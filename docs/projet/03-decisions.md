@@ -25,11 +25,12 @@ Une ligne par décision, la plus récente en bas. On ne réécrit pas une décis
 | 2026-12-31 | D19 | Répartition des modèles confirmée en entier : Sonnet pour le tri des messages et l'extraction des faits, Opus pour la rédaction des synthèses, Fable pour l'arbitrage des contradictions. Complète D15. | — |
 | 2026-12-31 | D20 | L'archive du fil est publiée telle quelle dans le dépôt. Contrôle fait : pages chargées sans connexion au forum, aucune donnée de la machine, aucune coordonnée de particulier dans les messages (seule adresse trouvée : le contact professionnel d'un éditeur, cité par l'auteur). | Le fil est public ; la copie fidèle sert de référence vérifiable. |
 | 2026-12-31 | D21 | Le projet est conçu dès le départ pour les contributions extérieures : copie du dépôt, propositions de modification, et travail direct pour les personnes autorisées. Conséquences : contenu séparé du code et modèle généré depuis les paramètres, fichiers fusionnables, outils libres, contrôles automatiques, critère de choix de la technologie (cahier des charges, section 4). | L'auteur et la communauté doivent pouvoir faire évoluer le projet sans dépendre de ses initiateurs. |
+| 2026-12-31 | D22 | Pas de branches pour l'instant : tant que le projet n'a qu'un seul poste de travail, on travaille directement sur `main`. Le travail par branches (une branche par modification, `main` jamais modifiée directement, fusion après vérification, une copie de travail par travail parallèle) est la règle à activer à l'arrivée d'autres contributeurs. | Inutile de s'imposer cette mécanique seul ; elle devient nécessaire dès que plusieurs personnes modifient le dépôt. |
 
 ## En attente
 
 - Licence du projet (bloque l'étape 0.2). Elle ne peut couvrir que le travail propre au projet (code, synthèses) ; les textes et images de l'auteur et les messages du forum restent la propriété de leurs auteurs.
 - Médias archivés : même dépôt ou dépôt séparé, à décider d'après leur poids à la fin de l'étape 1.2, avant leur premier envoi.
-- Règles de la branche principale : envois directs tant que le projet démarre ; passage aux propositions relues au moment de l'ouverture à la communauté.
+- À l'ouverture aux contributeurs : activer le travail par branches (D22), l'inscrire dans `CLAUDE.md` et le guide de contribution, et protéger `main` côté GitHub (réglage du dépôt, à faire par le propriétaire du compte).
 - Premier envoi vers le dépôt distant `ashraycure/arche-interstellaire` (GitHub) : après création du dépôt en ligne, enregistrement de la clé du projet sur le compte, fin de l'étape 1.1 et contrôle d'absence de données personnelles.
 - Contrôle avant chaque envoi : recherche automatique de noms, adresses et chemins absolus dans les fichiers suivis.
