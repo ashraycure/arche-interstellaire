@@ -23,26 +23,36 @@ Exécute l'étape E1 de docs/projet/05-sessions.md.
 
 Même phrase pour E2, E3 et E4, en changeant le numéro. Pour savoir où on en est, dans n'importe quelle session : « Lis docs/projet/ETAT.md et dis-moi quelle étape lancer. »
 
+## Point de départ
+
+La feuille de route commence une fois terminés les deux travaux préalables menés en parallèle :
+
+- **l'outillage de l'analyse des images** : écrit et vérifié (307 fichiers image en 38 lots), et réécriture de tous les scripts de `outils/` avec des identifiants en anglais (décision D34) ;
+- **la reconnaissance des autres sources** : faite, dans `sources/autres/reconnaissance.md`. Elle montre notamment que le forum Futura-Sciences porte treize fils et environ 350 messages de l'auteur, et que ses pièces jointes contiennent déjà une dizaine d'images manquantes sur le fil.
+
+Ce travail n'est pas encore publié. L'étape E1 commence donc par le reprendre, comme l'indique la règle 2 ci-dessous. Ne pas lancer E1 tant que l'une de ces deux sessions tourne encore.
+
 ## Règles de la session d'étape
 
 1. **Lire** `CLAUDE.md`, `ETAT.md`, la section de l'étape ci-dessous, puis les briefs qu'elle cite. Les briefs fixent le détail ; cette page fixe l'enchaînement.
-2. **Déléguer au bon modèle**, par sous-agents :
+2. **Reprendre avant de produire.** Regarder l'état du dépôt. S'il reste du travail non publié d'une session précédente, le vérifier puis le publier avant toute autre chose ; pour des scripts modifiés, la vérification est une non-régression : relancés, ils doivent reproduire à l'identique les fichiers déjà publiés, et les validateurs doivent accepter les données existantes. Ne jamais refaire ce qui est déjà fait : repartir de ce que `ETAT.md` et les fichiers présents attestent.
+3. **Déléguer au bon modèle**, par sous-agents :
    - code et outillage : Opus ;
    - lecture en volume (tri, images, PDF, extraction) : Sonnet, un sous-agent par lot, par vagues de huit au plus, chaque lot contrôlé par son validateur, un lot non conforme relancé une fois ;
    - jugement d'un essai et révision d'un brief : un sous-agent Fable, à qui l'on donne l'essai et les sources, et qui regarde lui-même les pièces.
-3. **Essai avant exécution.** Toute lecture en volume commence par un essai sur trois lots, jugé avant de traiter le reste. Si le jugement révise le brief, l'essai est refait une fois.
-4. **Ne s'arrêter pour demander que si** une décision revient au responsable du projet : accès qui exige un compte, téléchargement de vidéos, dépense très supérieure à l'ordre de grandeur annoncé, contradiction que les sources ne tranchent pas. Le reste se décide dans l'étape et se consigne dans `03-decisions.md`.
-5. **Vérifier indépendamment** avant de clore : un sous-agent qui n'a pas produit le résultat le recontrôle sur les fichiers (couverture, cohérence avec les sources par sondage), en plus des validateurs.
-6. **Clore** : mettre à jour `ETAT.md` et cette page (étape faite, écarts, ce qui reste), contrôler l'absence de données personnelles dans les fichiers suivis, puis commit et envoi sur le dépôt. L'identité et l'accès sont réglés dans le dépôt : ne jamais toucher à la configuration globale de git ni utiliser l'outil `gh`.
-7. **Rendre un bilan court** : ce qui est fait, les chiffres, ce qui n'a pas pu être fait ou vérifié, les décisions prises en route.
+4. **Essai avant exécution.** Toute lecture en volume commence par un essai sur trois lots, jugé avant de traiter le reste. Si le jugement révise le brief, l'essai est refait une fois.
+5. **Ne s'arrêter pour demander que si** une décision revient au responsable du projet : accès qui exige un compte, téléchargement de vidéos, dépense très supérieure à l'ordre de grandeur annoncé, contradiction que les sources ne tranchent pas. Le reste se décide dans l'étape et se consigne dans `03-decisions.md`.
+6. **Vérifier indépendamment** avant de clore : un sous-agent qui n'a pas produit le résultat le recontrôle sur les fichiers (couverture, cohérence avec les sources par sondage), en plus des validateurs.
+7. **Clore** : mettre à jour `ETAT.md` et cette page (étape faite, écarts, ce qui reste), contrôler l'absence de données personnelles dans les fichiers suivis, puis commit et envoi sur le dépôt. L'identité et l'accès sont réglés dans le dépôt : ne jamais toucher à la configuration globale de git ni utiliser l'outil `gh`.
+8. **Rendre un bilan court** : ce qui est fait, les chiffres, ce qui n'a pas pu être fait ou vérifié, les décisions prises en route.
 
 ## E1 — Collecte complète
 
 Briefs : `1.3-autres-sources.md`, et pour le fil `outils/collecte/LISEZMOI.md`.
 
-1. Reconnaissance des autres sources, écrite dans `sources/autres/reconnaissance.md`. On enchaîne sans attendre, dans l'ordre de priorité du brief.
-2. Collecte de chaque source : pages brutes, textes au format des messages du fil, images et pièces jointes avec leur manifeste.
-3. Mise à jour du fil HardWare.fr (pages, messages, nouveaux médias).
+1. Reprise des travaux préalables (règle 2) : non-régression des scripts réécrits en anglais, contrôle de l'outillage des images, publication. La reconnaissance des autres sources est faite : ne pas la refaire.
+2. Collecte de chaque source d'après `sources/autres/reconnaissance.md`, dans l'ordre de priorité du brief : pages brutes, textes au format des messages du fil, images et pièces jointes avec leur manifeste.
+3. Mise à jour du fil HardWare.fr (pages, messages, nouveaux médias), s'il a bougé depuis la reconnaissance.
 4. Dernière reprise dans les archives du web pour les adresses `a_reprendre` et les images perdues de l'auteur, si l'index des captures répond ; sinon elles restent `a_reprendre`.
 5. Rapprochement : pour chaque image manquante ou en vignette sur le fil, chercher sa version dans les autres sources. Résultat dans un inventaire unique de tous les médias, toutes sources, qui indique pour chaque image sa meilleure version disponible.
 
@@ -52,7 +62,7 @@ Fait quand : chaque source du brief a un statut (collectée, vide, inaccessible 
 
 Briefs : `1.4-tri-messages.md` (grille), `1.5-analyse-images.md`.
 
-1. Adapter l'outillage existant de `outils/analyse` à toutes les sources : lots de textes, lots d'images à partir de l'inventaire unique, tri des PDF.
+1. Adapter l'outillage existant de `outils/analyse` à toutes les sources, sans le réécrire : lots de textes des nouvelles sources ; pour les images, repartir des 38 lots déjà composés, y ajouter à la suite les images nouvelles et, quand l'inventaire unique donne une meilleure version d'une image, substituer le fichier dans son lot ; tri des PDF, pas encore outillé.
 2. Tri des textes de l'auteur venus des autres sources et des nouveaux messages du fil, avec la grille 1.4.
 3. Images : essai sur trois lots, dont celui de `t74556255-01.png` ; jugement ; analyse de toutes les images dans leur meilleure version ; double description des schémas de référence et comparaison des deux.
 4. PDF : tri de pertinence, puis lecture des seuls documents liés à l'arche.
@@ -89,8 +99,9 @@ Même fonctionnement. Ses étapes seront écrites à la fin de E4 ; la première
 
 | Étape | État |
 |---|---|
-| Préalable | fait : archive du fil, tri des 1 317 messages, nomenclature provisoire, 340 médias, outillage des images |
-| E1 | à lancer |
+| Préalable, publié | archive du fil, tri des 1 317 messages, nomenclature provisoire, 340 médias |
+| Préalable, non publié | outillage des images, scripts réécrits avec des identifiants en anglais, reconnaissance des autres sources : à vérifier et publier au début de E1 |
+| E1 | à lancer quand les deux sessions préalables sont terminées |
 | E2 | — |
 | E3 | — |
 | E4 | — |
