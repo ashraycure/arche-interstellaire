@@ -1,6 +1,6 @@
 # Projet Arche
 
-Interface web 3D permettant de naviguer autour et à l'intérieur de l'arche interstellaire conçue par « Gilgamesh d'Uruk » (alias « Humwawa ») sur le forum HardWare.fr, avec une représentation aussi fidèle que possible à sa conception.
+Interface web 3D permettant de naviguer autour et à l'intérieur de l'arche interstellaire conçue par « Gilgamesh d'Uruk » (alias « Gilga ») sur le forum HardWare.fr, avec une représentation aussi fidèle que possible à sa conception.
 
 ## Reprendre le travail
 
@@ -25,6 +25,7 @@ Toute session se termine en mettant à jour `ETAT.md`, et `03-decisions.md` si q
 8. **Performance.** La fluidité est une exigence de premier rang, mesurée à chaque étape de la phase 2, pas une optimisation finale.
 
 9. **Contributions.** Le dépôt est public et pensé pour être repris par d'autres. Le contenu (paramètres, fiches, traductions, visites) vit dans des fichiers texte séparés du code, et le modèle 3D est généré depuis les paramètres. Fichiers petits et fusionnables, générateurs déterministes, outils libres uniquement, rien qui exige un éditeur ou une licence. Détail : `docs/projet/01-cahier-des-charges.md`, section 4.
+10. **Crédit à l'auteur.** L'arche est l'œuvre de Gilgamesh d'Uruk. Il est crédité en tête du `README.md` et, de façon visible, dans l'application, sous la forme « Gilgamesh d'Uruk (alias Gilga) ». On n'emploie que son pseudonyme, sauf s'il demande autre chose. « Humwawa », son second compte sur le forum, ne sert qu'à identifier ses messages dans l'archive. Ce que le projet extrapole n'est jamais présenté comme venant de lui.
 
 ## Modèles par type de tâche
 

@@ -59,6 +59,7 @@ L'auteur n'est pas sollicité à ce stade. Le dossier pourra lui être transmis 
 
 - À l'approche d'un élément : son nom, son rôle, ses dimensions, sa masse et les autres données connues.
 - Chaque fiche indique sa source et son niveau de confiance.
+- L'auteur de l'arche est crédité de façon visible dès l'écran d'accueil, avec un lien vers son fil.
 - Interface en français et en anglais.
 
 ### 3.4 Phases de la vie de l'arche
