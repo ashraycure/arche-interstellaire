@@ -1,0 +1,31 @@
+# Journal des décisions
+
+Une ligne par décision, la plus récente en bas. On ne réécrit pas une décision passée : on en ajoute une nouvelle qui la remplace.
+
+| Date | # | Décision | Raison |
+|---|---|---|---|
+| 2026-12-31 | D1 | Deux phases strictes : documentation, puis 3D après validation. | Une base documentaire solide évite de modéliser sur des suppositions. |
+| 2026-12-31 | D2 | Toutes les sources possibles sont exploitées, pas seulement le fil. | Exhaustivité. |
+| 2026-12-31 | D3 | Tout le fil est archivé ; analyse détaillée des messages de l'auteur ; des autres, on garde les questions auxquelles il répond et les idées qu'il adopte. | Le contexte des réponses est nécessaire, le reste est du bruit. |
+| 2026-12-31 | D4 | L'auteur n'est pas sollicité pour l'instant. Le dossier lui sera peut-être transmis plus tard. | Avancer d'abord de façon autonome. |
+| 2026-12-31 | D5 | La dernière déclaration de l'auteur fait foi ; historique conservé ; chaque fait cite son message daté. | Le design a évolué sur vingt ans. |
+| 2026-12-31 | D6 | Trois niveaux de confiance visibles dans les documents et l'interface : sourcé, déduit, extrapolé. | Combler les lacunes sans les masquer. |
+| 2026-12-31 | D7 | Public : communauté du forum. Ordinateur d'abord ; mobile si cela ne dégrade pas la version ordinateur. | Les essais existants sont lents malgré peu de détail. |
+| 2026-12-31 | D8 | Pilotage arcade par défaut, mode physique réaliste en option. | Accessible, sans renoncer à la fidélité. |
+| 2026-12-31 | D9 | Les phases de la vie de l'arche sont représentées, avec transitions animées et expliquées, déclenchées depuis la frise. | — |
+| 2026-12-31 | D10 | Tous les modèles 3D sont produits par l'IA ; aucun travail manuel dans un logiciel de modélisation ou un éditeur. | Pas de compétence ni d'envie côté contributeurs. |
+| 2026-12-31 | D11 | Documentation en français, interface en français et en anglais. | — |
+| 2026-12-31 | D12 | Fonctions retenues : éclatés, comparateur d'échelle, frise, calques (liste la plus complète possible), simulateur (large), visite guidée (priorité haute). | — |
+| 2026-12-31 | D13 | Dossier partageable : aucune donnée personnelle, aucune copie de conversations. `.claude/` et `_prive/` restent locaux. | Transmission prévue à l'auteur. |
+| 2026-12-31 | D14 | Le contexte du projet est sauvegardé dans `docs/projet/` et tenu à jour à chaque session. | Reprise possible sans historique, par n'importe qui. |
+| 2026-12-31 | D15 | Modèles : Fable pour la conception, Opus pour le code et la rédaction des synthèses, Sonnet pour l'analyse d'images et les tâches de lecture en volume. | Maîtrise du coût et bon outil par tâche. La part « rédaction des synthèses → Opus » et « tri et extraction → Sonnet » est une proposition à confirmer. |
+| 2026-12-31 | D16 | Le choix de la technologie 3D est reporté à l'étape 2.1, sur comparatif mesuré. | Pas assez d'éléments pour trancher. |
+| 2026-12-31 | D17 | Le dossier est versionné avec git et hébergé en ligne sous un compte dédié au projet, distinct de tout compte personnel. L'identité des commits et l'accès au dépôt distant sont réglés dans le dépôt seulement, sans toucher à la configuration globale de la machine. | Partage facile avec l'auteur et la communauté, sans lien avec une identité personnelle (D13). |
+| 2026-12-31 | D18 | Hébergement sur GitHub, dépôt public, sous le compte dédié. Le site de l'application est publié depuis ce même dépôt. Condition : rien de privé n'y est envoyé (D13). | Un dépôt public ne pose pas de problème tant qu'il ne contient aucune donnée personnelle ; c'est le montage le plus simple. |
+| 2026-12-31 | D19 | Répartition des modèles confirmée en entier : Sonnet pour le tri des messages et l'extraction des faits, Opus pour la rédaction des synthèses, Fable pour l'arbitrage des contradictions. Complète D15. | — |
+| 2026-12-31 | D20 | L'archive du fil est publiée telle quelle dans le dépôt. Contrôle fait : pages chargées sans connexion au forum, aucune donnée de la machine, aucune coordonnée de particulier dans les messages (seule adresse trouvée : le contact professionnel d'un éditeur, cité par l'auteur). | Le fil est public ; la copie fidèle sert de référence vérifiable. |
+
+## En attente
+
+- Premier envoi vers le dépôt distant `ashraycure/arche-interstellaire` (GitHub) : après création du dépôt en ligne, enregistrement de la clé du projet sur le compte, fin de l'étape 1.1 et contrôle d'absence de données personnelles.
+- Contrôle avant chaque envoi : recherche automatique de noms, adresses et chemins absolus dans les fichiers suivis.

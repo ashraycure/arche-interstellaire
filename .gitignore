@@ -1,0 +1,12 @@
+# Non partagé
+.claude/
+_prive/
+
+# Environnement
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+dist/
+.DS_Store
+Thumbs.db

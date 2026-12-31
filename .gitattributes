@@ -1,0 +1,2 @@
+# Les archives sont conservées octet pour octet : aucune conversion de fins de ligne.
+sources/** -text
