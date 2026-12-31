@@ -105,6 +105,15 @@ Le modèle 3D est généré à partir de ces paramètres : changer une dimension
 - Fonctionne sous Windows, macOS et Linux pour tout ce qu'un contributeur doit lancer.
 - Documentation de contribution en français : comment proposer une correction, une source, une amélioration.
 
+**Guide pour débutant complet.** Le `README.md` contient une rubrique destinée à quelqu'un qui ne connaît ni GitHub ni Claude, et qui doit pouvoir, en la suivant, modifier le projet et partager sa modification :
+
+- installer Claude Code, créer un dossier, lui demander de récupérer le contenu du dépôt ;
+- une mise en place aussi automatique que possible : le projet fournit de quoi détecter les outils manquants et les installer, chaque installation étant validée par la personne ; configuration réduite au minimum ;
+- des exemples de demandes prêtes à copier : récupérer le projet, le lancer, corriger une valeur ou une fiche, vérifier, proposer sa modification ;
+- les étapes qui ne peuvent pas être automatisées (créer un compte, autoriser un accès) expliquées pas à pas.
+
+Cette rubrique doit exister avant tout partage du projet. Elle se teste en la suivant depuis une machine vierge.
+
 ### 4.4 Contrôles automatiques sur chaque proposition
 
 Chaque proposition de modification déclenche automatiquement : validation du format des fichiers de contenu, contrôle de traçabilité (pas de fait sans source ni niveau de confiance), recalcul de cohérence des chiffres, construction de l'application, contrôle d'absence de données personnelles. La mise en ligne du site se fait automatiquement depuis la branche principale.

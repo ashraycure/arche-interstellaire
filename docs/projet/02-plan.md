@@ -7,7 +7,7 @@ Chaque étape a un livrable et un modèle. Les étapes confiées à Opus ou Sonn
 | # | Étape | Livrable | Modèle |
 |---|---|---|---|
 | 0.1 | Reconnaissance du fil, questions, cadrage | `01-cahier-des-charges.md`, `03-decisions.md`, `04-sources.md` | Fable |
-| 0.2 | Ouverture aux contributions : licence, guide de contribution, modèles de proposition et de signalement, contrôles automatiques de base (format, confidentialité) | `LICENCE`, `CONTRIBUER.md`, `.github/` | Fable (règles), Opus (contrôles) |
+| 0.2 | Ouverture aux contributions : licences, guide pour débutant complet dans le `README.md` (installer Claude Code, récupérer le dépôt, mise en place assistée des outils, exemples de demandes), guide de contribution, modèles de proposition et de signalement, contrôles automatiques de base (format, confidentialité) | fichiers de licence, rubrique du `README.md`, script de mise en place, `CONTRIBUER.md`, `.github/` | Fable (règles, guide), Opus (script, contrôles) |
 
 L'étape 0.2 est reportée : elle se fait juste avant l'ouverture du projet, qui n'aura lieu que sur décision explicite, après les premiers rendus 3D et la mise en ligne d'une page (décision D23). D'ici là, rien n'est annoncé. Les contrôles automatiques s'enrichissent ensuite à chaque étape (traçabilité en phase 1, construction et performance en phase 2).
 
