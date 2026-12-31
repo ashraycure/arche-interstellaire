@@ -22,7 +22,7 @@ Toute session se termine en mettant à jour `ETAT.md`, et `03-decisions.md` si q
 4. **Exhaustivité technique.** Tout ce qui touche à la technique de l'arche est documenté. Les aspects humains (gouvernement, nation, société) sont hors périmètre ; on peut les garder en archive mais ils ne sont pas synthétisés.
 5. **Confidentialité.** Ce dossier est destiné à être partagé. Il ne contient aucune donnée personnelle sur ses contributeurs (nom, adresse électronique, identifiants, chemins absolus de machine) et aucune copie de prompts ou de conversations : les demandes sont reformulées en exigences et décisions neutres. Les scripts n'utilisent que des chemins relatifs à la racine du projet. Les dossiers `.claude/` et `_prive/` ne sont pas partagés.
 6. **Accès au forum.** Le forum est protégé contre les robots : on y accède par un vrai navigateur, à rythme lent, sans technique de contournement. En cas de blocage, on s'arrête et on le signale.
-7. **Langues.** Documentation en français. Interface en français et en anglais. Identifiants de code en anglais, commentaires en français.
+7. **Langues.** Documentation en français. Interface en français et en anglais. Dans l'application (`app/`), identifiants en anglais et commentaires en français. Les scripts de `outils/` restent en français, identifiants compris, comme ils ont été commencés ; les nouveaux scripts d'un dossier suivent la langue de ceux qui s'y trouvent.
 8. **Performance.** La fluidité est une exigence de premier rang, mesurée à chaque étape de la phase 2, pas une optimisation finale.
 
 9. **Contributions.** Le dépôt est public et pensé pour être repris par d'autres. Le contenu (paramètres, fiches, traductions, visites) vit dans des fichiers texte séparés du code, et le modèle 3D est généré depuis les paramètres. Fichiers petits et fusionnables, générateurs déterministes, outils libres uniquement, rien qui exige un éditeur ou une licence. Détail : `docs/projet/01-cahier-des-charges.md`, section 4.
@@ -37,7 +37,7 @@ Toute session se termine en mettant à jour `ETAT.md`, et `03-decisions.md` si q
 | Rédaction des synthèses techniques à partir des faits extraits | Opus |
 | Analyse d'images, lecture de PDF, tri et étiquetage de messages, extraction de faits | Sonnet |
 
-Une session de conception délègue les tâches des autres lignes à des sous-agents lancés avec le modèle indiqué. Une étape longue et autonome peut aussi être exécutée dans une session dédiée, ouverte avec le bon modèle, à partir de son brief dans `docs/projet/briefs/`. Chaque brief indique son modèle en en-tête.
+Le travail avance par grandes étapes, une session par étape (`docs/projet/05-sessions.md`). La session d'étape orchestre : elle confie chaque sous-tâche à un sous-agent lancé avec le modèle de ce tableau, y compris un sous-agent Fable pour juger un essai ou réviser un brief. Les briefs de `docs/projet/briefs/` fixent le détail de chaque sous-tâche.
 
 ## Structure du dossier
 

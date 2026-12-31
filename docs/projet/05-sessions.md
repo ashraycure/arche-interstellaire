@@ -1,137 +1,96 @@
-# Feuille de route des sessions
+# Feuille de route : une session par grande étape
 
-Comment enchaîner les étapes du plan, une session à la fois, avec le bon modèle. Le détail de chaque étape est dans son brief (`docs/projet/briefs/`) ; l'avancement réel est dans `ETAT.md`.
+La phase 1 se termine en quatre étapes. Chacune se lance par **un seul prompt**, dans une session ouverte dans le dossier du projet avec le modèle indiqué. La session d'étape orchestre elle-même ses sous-tâches et les confie au bon modèle. On ne lance pas deux étapes en même temps.
 
-## Le principe
-
-Chaque étape suit le même cycle :
-
-| Temps | Qui | Quoi |
-|---|---|---|
-| 1. Conception | Fable | écrit ou révise le brief de l'étape |
-| 2. Outillage | Opus | écrit les scripts : préparation des lots, validateur, fusion |
-| 3. Essai | Sonnet (ou Opus selon l'étape) | traite un petit échantillon, puis s'arrête |
-| 4. Jugement | Fable, avec le responsable du projet | lit l'essai, corrige le brief si besoin |
-| 5. Exécution | même modèle qu'à l'essai | traite tout |
-| 6. Clôture | Fable | vérifie indépendamment, met à jour `ETAT.md`, publie |
-
-Les temps 2, 3 et 5 se lancent chacun dans une session dédiée, ouverte dans le dossier du projet avec le modèle indiqué. Les temps 1, 4 et 6 se font dans une session de conception.
-
-Règles communes à toutes les sessions d'exécution :
-
-- elles commencent par lire `CLAUDE.md`, puis le brief ;
-- elles ne font pas de commit : la publication se fait à la clôture, après vérification par un autre que celui qui a produit ;
-- elles mettent à jour `ETAT.md` en terminant ;
-- deux sessions ne tournent en même temps que si elles n'écrivent pas dans les mêmes dossiers.
-
-Pour savoir où reprendre, dans n'importe quelle session : « Lis docs/projet/ETAT.md et dis-moi quelle est la prochaine session à lancer. »
-
-## Phase 1 — Documentation
-
-| # | Étape | Modèle | Dépend de | Prompt |
+| Étape | Contenu | Modèle de la session | Dépend de | Ordre de grandeur |
 |---|---|---|---|---|
-| S1 | Images : outillage | Opus | médias (fait) | P1 |
-| S2 | Images : essai sur trois lots | Sonnet | S1 | P2 |
-| S3 | Images : jugement de l'essai | Fable | S2 | P3 |
-| S4 | Images : analyse complète, et PDF | Sonnet | S3 | P4 |
-| S5 | Autres sources : brief (fait) | Fable | — | — |
-| S6a | Autres sources : reconnaissance, puis arrêt | Opus | — | P6a |
-| S6b | Autres sources : collecte, après lecture de la reconnaissance | Opus | S6a | P6b |
-| S6c | Autres sources : tri des textes de l'auteur avec la grille 1.4 | Sonnet | S6b | P6c |
-| S7 | Faits : outillage | Opus | S4 | P7 |
-| S8 | Faits : essai en double extraction sur trois lots | Sonnet | S7 | P8 |
-| S9 | Faits : jugement de l'essai | Fable | S8 | P3 |
-| S10 | Faits : extraction complète, puis relecture des oublis | Sonnet | S9 | P9 |
-| S11 | Faits : autres sources | Sonnet | S6c, S10 | P10 |
-| S12 | Arbitrage : nomenclature définitive, contradictions, géométrie, plan de la documentation | Fable | S10, S11 | P11 |
-| S13 | Rédaction de la documentation et du fichier de paramètres | Opus | S12 | brief à écrire en S12 |
-| S14 | Vérification des chiffres et de la traçabilité | Opus | S13 | brief à écrire en S12 |
-| S15 | Clôture de la phase 1 et relecture | Fable | S14 | — |
+| E1 | **Collecte complète** : autres sources, mise à jour du fil, dernière reprise dans les archives du web | Opus | — | 1 à 2 millions de jetons Opus |
+| E2 | **Lecture** : tri des nouveaux textes, analyse de toutes les images et des PDF | Opus | E1 | 4 à 6 millions de jetons Sonnet |
+| E3 | **Extraction des faits**, toutes sources | Opus | E2 | 8 à 16 millions de jetons Sonnet |
+| E4 | **Documentation** : arbitrage, rédaction, vérification des chiffres | Fable | E3 | 1 à 2 millions Fable, 3 millions Opus |
 
-S6a à S6c ne dépendent pas des images : elles peuvent se faire pendant S1 à S4, puisqu'elles écrivent dans d'autres dossiers.
+Les ordres de grandeur sont des estimations tirées du coût mesuré pendant le tri des messages ; ils servent à décider du moment où lancer une étape, pas à la facturer.
 
-Après S15 vient le jalon : la documentation est validée avant toute 3D.
+On collecte tout avant de lire : une image retrouvée en taille réelle sur une autre source remplace la vignette du fil, et l'outillage de lecture n'est réglé qu'une fois, sur l'ensemble.
+
+Après E4 vient le jalon : la documentation est relue et validée avant toute 3D.
 
 ## Prompts
 
-**P1 — Opus**
-
 ```text
-Exécute la partie « outillage » du brief docs/projet/briefs/1.5-analyse-images.md : préparation des lots d'images avec leur contexte, validateur des fiches, fusion et rapport. Ne fais pas l'analyse elle-même. Vérifie ton travail sur les fichiers réels, mets à jour docs/projet/ETAT.md, et ne fais pas de commit.
+Exécute l'étape E1 de docs/projet/05-sessions.md.
 ```
 
-**P2 — Sonnet**
+Même phrase pour E2, E3 et E4, en changeant le numéro. Pour savoir où on en est, dans n'importe quelle session : « Lis docs/projet/ETAT.md et dis-moi quelle étape lancer. »
 
-```text
-Exécute l'analyse du brief docs/projet/briefs/1.5-analyse-images.md avec l'outillage en place dans outils/analyse, sur trois lots seulement, dont celui qui contient l'image t74556255-01.png. Délègue chaque lot à un sous-agent sous Sonnet, contrôle chaque lot avec le validateur, puis arrête-toi et montre-moi les fiches. Ne fais pas de commit.
-```
+## Règles de la session d'étape
 
-**P3 — Fable** (jugement d'un essai ; remplacer le nom de l'étape)
+1. **Lire** `CLAUDE.md`, `ETAT.md`, la section de l'étape ci-dessous, puis les briefs qu'elle cite. Les briefs fixent le détail ; cette page fixe l'enchaînement.
+2. **Déléguer au bon modèle**, par sous-agents :
+   - code et outillage : Opus ;
+   - lecture en volume (tri, images, PDF, extraction) : Sonnet, un sous-agent par lot, par vagues de huit au plus, chaque lot contrôlé par son validateur, un lot non conforme relancé une fois ;
+   - jugement d'un essai et révision d'un brief : un sous-agent Fable, à qui l'on donne l'essai et les sources, et qui regarde lui-même les pièces.
+3. **Essai avant exécution.** Toute lecture en volume commence par un essai sur trois lots, jugé avant de traiter le reste. Si le jugement révise le brief, l'essai est refait une fois.
+4. **Ne s'arrêter pour demander que si** une décision revient au responsable du projet : accès qui exige un compte, téléchargement de vidéos, dépense très supérieure à l'ordre de grandeur annoncé, contradiction que les sources ne tranchent pas. Le reste se décide dans l'étape et se consigne dans `03-decisions.md`.
+5. **Vérifier indépendamment** avant de clore : un sous-agent qui n'a pas produit le résultat le recontrôle sur les fichiers (couverture, cohérence avec les sources par sondage), en plus des validateurs.
+6. **Clore** : mettre à jour `ETAT.md` et cette page (étape faite, écarts, ce qui reste), contrôler l'absence de données personnelles dans les fichiers suivis, puis commit et envoi sur le dépôt. L'identité et l'accès sont réglés dans le dépôt : ne jamais toucher à la configuration globale de git ni utiliser l'outil `gh`.
+7. **Rendre un bilan court** : ce qui est fait, les chiffres, ce qui n'a pas pu être fait ou vérifié, les décisions prises en route.
 
-```text
-Lis docs/projet/ETAT.md. L'essai de l'étape « analyse des images » est fait. Juge sa qualité en regardant toi-même les sources, dis-moi ce qui ne va pas, et révise le brief si nécessaire. Ne lance pas la suite.
-```
+## E1 — Collecte complète
 
-**P4 — Sonnet**
+Briefs : `1.3-autres-sources.md`, et pour le fil `outils/collecte/LISEZMOI.md`.
 
-```text
-Exécute l'analyse complète du brief docs/projet/briefs/1.5-analyse-images.md : toutes les images, puis le tri et la lecture des PDF. Délègue chaque lot à un sous-agent sous Sonnet par vagues de huit, contrôle chaque vague avec le validateur, relance une fois un lot non conforme, puis fusionne. Mets à jour docs/projet/ETAT.md, et ne fais pas de commit.
-```
+1. Reconnaissance des autres sources, écrite dans `sources/autres/reconnaissance.md`. On enchaîne sans attendre, dans l'ordre de priorité du brief.
+2. Collecte de chaque source : pages brutes, textes au format des messages du fil, images et pièces jointes avec leur manifeste.
+3. Mise à jour du fil HardWare.fr (pages, messages, nouveaux médias).
+4. Dernière reprise dans les archives du web pour les adresses `a_reprendre` et les images perdues de l'auteur, si l'index des captures répond ; sinon elles restent `a_reprendre`.
+5. Rapprochement : pour chaque image manquante ou en vignette sur le fil, chercher sa version dans les autres sources. Résultat dans un inventaire unique de tous les médias, toutes sources, qui indique pour chaque image sa meilleure version disponible.
 
-**P6a — Opus**
+Fait quand : chaque source du brief a un statut (collectée, vide, inaccessible et pourquoi), l'inventaire unique existe, le rapport 1.3 liste les images du fil retrouvées ailleurs.
 
-```text
-Exécute le premier temps du brief docs/projet/briefs/1.3-autres-sources.md : la reconnaissance de chaque source, sans collecte en masse. Écris sources/autres/reconnaissance.md, puis arrête-toi et donne-moi le tableau. Ne fais pas de commit.
-```
+## E2 — Lecture
 
-**P6b — Opus**
+Briefs : `1.4-tri-messages.md` (grille), `1.5-analyse-images.md`.
 
-```text
-Exécute le second temps du brief docs/projet/briefs/1.3-autres-sources.md : la collecte, dans l'ordre de priorité du brief, d'après sources/autres/reconnaissance.md. Mets à jour docs/projet/ETAT.md, et ne fais pas de commit.
-```
+1. Adapter l'outillage existant de `outils/analyse` à toutes les sources : lots de textes, lots d'images à partir de l'inventaire unique, tri des PDF.
+2. Tri des textes de l'auteur venus des autres sources et des nouveaux messages du fil, avec la grille 1.4.
+3. Images : essai sur trois lots, dont celui de `t74556255-01.png` ; jugement ; analyse de toutes les images dans leur meilleure version ; double description des schémas de référence et comparaison des deux.
+4. PDF : tri de pertinence, puis lecture des seuls documents liés à l'arche.
 
-**P6c — Sonnet**
+Fait quand : chaque texte de l'auteur a son étiquette, chaque image distincte sa fiche, chaque PDF sa ligne de tri, et les désaccords entre doubles descriptions sont listés.
 
-```text
-Applique la grille de tri du brief docs/projet/briefs/1.4-tri-messages.md (partie B) aux textes de l'auteur collectés à l'étape 1.3, avec les outils de outils/analyse adaptés si nécessaire par un sous-agent sous Opus. Un sous-agent sous Sonnet par lot, validateur après chaque vague, puis fusion. Mets à jour docs/projet/ETAT.md, et ne fais pas de commit.
-```
+## E3 — Extraction des faits
 
-**P7 — Opus**
+Brief : `1.6-extraction-faits.md`, sous-étapes B à F.
 
-```text
-Exécute la sous-étape B (outillage) du brief docs/projet/briefs/1.6-extraction-faits.md : lots d'extraction avec les descriptions d'images insérées et la nomenclature en tête, validateur des faits avec contrôle des citations, fusion, comparateur de deux extractions. N'extrais rien toi-même. Vérifie sur les fichiers réels, mets à jour docs/projet/ETAT.md, et ne fais pas de commit.
-```
+1. Outillage : lots d'extraction avec les descriptions d'images insérées et la nomenclature en tête, validateur avec contrôle des citations, fusion, comparateur.
+2. Essai en double extraction sur trois lots ; jugement, qui fixe aussi l'ampleur de la relecture des oublis.
+3. Extraction complète des messages du fil, relecture des oublis, puis extraction des autres sources et des PDF de l'auteur.
+4. Fusion en une base unique de faits, avec son rapport.
 
-**P8 — Sonnet**
+Fait quand : chaque message retenu a au moins une ligne, toutes les citations sont vérifiées, le rapport donne les faits par élément, par thème et par année, et un sondage indépendant de cinquante faits confirme leur fidélité.
 
-```text
-Exécute la sous-étape C du brief docs/projet/briefs/1.6-extraction-faits.md : trois lots, chacun extrait deux fois par deux sous-agents indépendants sous Sonnet, dans deux dossiers distincts. Contrôle avec le validateur, lance le comparateur, puis arrête-toi et donne-moi les écarts. Ne fais pas de commit.
-```
+## E4 — Documentation
 
-**P9 — Sonnet**
+Briefs : à écrire dans l'étape, après l'arbitrage.
 
-```text
-Exécute les sous-étapes D et E du brief docs/projet/briefs/1.6-extraction-faits.md : extraction de tous les lots, puis relecture des oublis selon ce que le brief fixe. Un sous-agent sous Sonnet par lot, par vagues de huit, validateur après chaque vague, une relance par lot non conforme, puis fusion. Mets à jour docs/projet/ETAT.md, et ne fais pas de commit.
-```
+1. Arbitrage, par la session elle-même : regrouper les faits par élément et par grandeur, établir l'historique de chaque valeur, trancher les contradictions, fixer la géométrie en regardant les schémas de référence, arrêter la nomenclature définitive et le plan de `docs/arche/`.
+2. Questions au responsable du projet, groupées en une fois, sur ce que les sources ne tranchent pas.
+3. Rédaction des documents par thème et du fichier de paramètres, confiée à Opus.
+4. Vérification : recalcul de cohérence des chiffres et contrôle de traçabilité, confiés à Opus ; relecture finale par la session.
 
-**P10 — Sonnet**
-
-```text
-Exécute la sous-étape F du brief docs/projet/briefs/1.6-extraction-faits.md sur les autres sources collectées à l'étape 1.3. Même méthode que pour les messages du fil. Mets à jour docs/projet/ETAT.md, et ne fais pas de commit.
-```
-
-**P11 — Fable**
-
-```text
-Lis docs/projet/ETAT.md. Fais l'arbitrage de l'étape 1.7 : nomenclature définitive, contradictions entre faits, géométrie d'après les schémas de référence que tu regardes toi-même, plan de la documentation. Écris ensuite les briefs des étapes 1.8 et 1.9. Pose-moi les questions que les sources ne tranchent pas.
-```
-
-**Clôture d'une étape — Fable**
-
-```text
-Lis docs/projet/ETAT.md. L'étape qui vient d'être exécutée est à clôturer : vérifie le résultat indépendamment de son rapport, contrôle l'absence de données personnelles, mets à jour ETAT.md et publie.
-```
+Fait quand : la documentation se suffit à elle-même, chaque fait renvoie à sa source avec son niveau de confiance, le registre des lacunes et la liste des questions ouvertes existent.
 
 ## Phase 2 — Application 3D
 
-Même cycle. La première session est une session de conception, qui écrit le protocole du comparatif des technologies (étape 2.1) ; les prototypes sont ensuite confiés à Opus. La feuille de route de la phase 2 sera écrite à la clôture de la phase 1.
+Même fonctionnement. Ses étapes seront écrites à la fin de E4 ; la première est le comparatif mesuré des technologies.
+
+## Suivi
+
+| Étape | État |
+|---|---|
+| Préalable | fait : archive du fil, tri des 1 317 messages, nomenclature provisoire, 340 médias, outillage des images |
+| E1 | à lancer |
+| E2 | — |
+| E3 | — |
+| E4 | — |

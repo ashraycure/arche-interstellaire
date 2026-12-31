@@ -25,7 +25,7 @@ L'étape 0.2 est reportée : elle se fait juste avant l'ouverture du projet, qui
 | 1.8 | Rédaction des documents par thème et du fichier de paramètres | `docs/arche/*.md`, `docs/arche/parametres.yaml` | Opus |
 | 1.9 | Vérification : recalcul de cohérence des chiffres, contrôle de traçabilité | `outils/calculs/`, rapport d'écarts | Opus, revue Fable |
 
-Ordre et dépendances : 1.2 → 1.5 → 1.6. L'extraction attend l'analyse des images, dont les descriptions sont insérées dans les messages à l'endroit de chaque image. Seule la nomenclature provisoire (début de 1.6) peut se faire avant.
+Ordre réel d'exécution, qui diffère de la numérotation : on collecte tout (1.2 puis 1.3), puis on lit (1.4 pour les nouveaux textes, 1.5), puis on extrait (1.6), puis on arbitre et on rédige (1.7 à 1.9). L'analyse des images attend la collecte des autres sources, pour porter sur la meilleure version de chaque image ; l'extraction attend l'analyse des images, dont les descriptions sont insérées dans les messages. Ces étapes sont regroupées en quatre sessions : voir `05-sessions.md`.
 
 **Jalon de validation.** La documentation est relue et validée avant toute 3D.
 
