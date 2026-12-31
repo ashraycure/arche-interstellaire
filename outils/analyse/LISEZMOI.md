@@ -1,6 +1,6 @@
 # Analyse des textes, des images et des PDF
 
-Huit scripts, sans dépendance hors bibliothèque standard (Python 3.9 ou plus). À lancer depuis la racine du projet, après `outils/collecte/extraire.py`. Cahier des charges et schéma des étiquettes (grille en version 2 pour le fil, en version 3 pour les autres sources) : `docs/projet/briefs/1.4-tri-messages.md`. Si la grille change, reporter ses listes de valeurs en tête de `valider_etiquettes.py`.
+Douze scripts, sans dépendance hors bibliothèque standard (Python 3.9 ou plus). À lancer depuis la racine du projet, après `outils/collecte/extraire.py`. Cahier des charges et schéma des étiquettes (grille en version 2 pour le fil, en version 3 pour les autres sources) : `docs/projet/briefs/1.4-tri-messages.md`. Si la grille change, reporter ses listes de valeurs en tête de `valider_etiquettes.py`.
 
 | Script | Lit | Écrit |
 |---|---|---|
@@ -12,6 +12,10 @@ Huit scripts, sans dépendance hors bibliothèque standard (Python 3.9 ou plus).
 | `comparer_fiches_images.py` | `sources/analyses/images.jsonl`, l'index et la fusion de `sources/analyses/images-relecture/`, les désaccords écrits par les agents | `index.jsonl`, `une-seule-serie.jsonl` et `lots/lot-NNN.md` dans `sources/analyses/images-relecture/comparaison/` ; `sources/analyses/desaccords-images.jsonl`, `sources/analyses/rapport-1.5-relecture.md` |
 | `preparer_lots_pdf.py` | `sources/medias.jsonl`, les messages et pages de toutes les sources, les PDF récupérés | `index.jsonl` et `lots/lot-NNN.md` dans `sources/analyses/pdf/` |
 | `valider_pdf.py` | cet index, `sources/analyses/pdf/tri/lot-NNN.jsonl`, `sources/analyses/pdf/lectures/` | `sources/analyses/pdf.jsonl`, `sources/analyses/rapport-1.5-pdf.md` |
+| `preparer_lots_faits.py` | les textes et les étiquettes de toutes les sources, `images.jsonl`, `desaccords-images.jsonl`, `pdf.jsonl` et `pdf/lectures/` dans `sources/analyses/`, `docs/arche/nomenclature.yaml` | `index.jsonl` et `lot-NNN.md` dans `sources/faits/lots/` |
+| `valider_faits.py` | cet index et les mêmes sources, `extraction/lot-NNN.jsonl` et `relecture/lot-NNN.jsonl` dans `sources/faits/` | `faits.jsonl`, `rapport-1.6.md` et `remarques.md` dans `sources/faits/` |
+| `comparer_faits.py` | cet index et les mêmes sources, deux dossiers d'extraction | `comparaison.jsonl` et `comparaison.md` dans `sources/faits/essai/` |
+| `controler_couverture_faits.py` | cet index et les mêmes sources, `extraction/lot-NNN.jsonl` et `relecture/lot-NNN.jsonl` dans `sources/faits/` | `couverture.jsonl` et `couverture.md` dans `sources/faits/` |
 
 ## Tri (étape 1.4)
 
@@ -269,3 +273,117 @@ Le validateur vérifie aussi que chaque fichier existe et n'a pas changé depuis
 ### Résultat du tri
 
 `pdf.jsonl` : une ligne par fichier, copies comprises, dans l'ordre des lots, avec les dix champs puis `lot`, `media` et `occurrences` (`source`, `message`, `date`, `contexte`). Le rapport donne la répartition par `nature` et par `lie_a_l_arche`, et la liste des documents `oui` et `appui`.
+
+## Faits (étape 1.6)
+
+Méthode, schéma d'un fait et règles d'extraction : `docs/projet/briefs/1.6-extraction-faits.md`. À lancer après le tri de toutes les sources, l'analyse des images et la lecture des PDF.
+
+```
+python -I -X utf8 outils/analyse/preparer_lots_faits.py
+python -I -X utf8 outils/analyse/valider_faits.py --lot 1
+python -I -X utf8 outils/analyse/valider_faits.py --passe relecture --lot 1
+python -I -X utf8 outils/analyse/valider_faits.py --partiel
+python -I -X utf8 outils/analyse/valider_faits.py
+```
+
+La première commande prépare les lots, la deuxième contrôle l'extraction d'un lot sans fusionner, la troisième contrôle sa relecture, la quatrième fusionne les lots déjà extraits et liste les autres, la dernière exige l'extraction de tous les lots. Un lot fautif empêche toute fusion. `--passe` sans `--lot` contrôle tous les lots de cette passe, sans fusionner. La relecture peut ne porter que sur un échantillon : la fusion prend les fichiers de relecture présents, sans réclamer les autres.
+
+Pour un essai, `--faits` désigne un dossier qui contient `extraction/` et `relecture/` ; pour fusionner, il exige `--sortie`, vers un autre dossier que `sources/faits`.
+
+### Composition des lots de faits
+
+- **Corpus** : textes de l'auteur d'importance 1 à 3, ou de nature `technique_arche` ou `fiction`, ou portant une image de sa main d'utilité 2 ou 3. Une image qui ne figure que dans un message cité ne compte pas. S'y ajoutent les lectures de `sources/analyses/pdf/lectures/`, sous l'identifiant `pdf-<nom du fichier>`, datées du message qui présente le document.
+- **Séries** : `hfr`, `futura`, `strangepaths`, `astronautique`, `pages`, `pdf`, à la suite dans une seule numérotation, jamais deux dans un même lot ; ordre chronologique dans chacune.
+- **Taille** : 25 000 caractères au plus, descriptions d'images comprises, en-tête du lot et nomenclature exclus. Un texte qui dépasse à lui seul cette taille est découpé en parties de tailles voisines, une par lot : aux paragraphes, aux lignes pour des sous-titres, aux titres de page pour un PDF. Une image ou une citation va dans la partie où se trouve son repère, les liens dans la dernière.
+- **Images** : un bloc `IMAGE N` par repère `[image N]`. Les images sans repère (seulement liées, citées, vignette d'une vidéo) prolongent la numérotation, avec la mention `(sans repère)`, pour qu'un fait puisse les désigner par son champ `image`. « Image non récupérée » : aucune fiche. « Points contestés » : désaccords majeurs de `desaccords-images.jsonl`, la fiche A étant celle du bloc.
+- **Nomenclature** : recopiée en tête de chaque lot depuis `docs/arche/nomenclature.yaml`. Le lecteur ne connaît que la forme de ce fichier (scalaires, listes et correspondances en ligne) et s'arrête sur toute autre construction, avec le numéro de ligne. Après une modification de la nomenclature, relancer la préparation pour mettre les lots à jour.
+
+`index.jsonl` fait foi et il est versionné ; les fichiers `.md` se reconstruisent. Relancer le script garde les lots existants et range les textes nouveaux dans des lots ajoutés à la suite. Un texte sorti du corpus quitte son lot. Rien n'est renuméroté. Le script nomme les lots déjà extraits dont la composition ou la taille a changé. `--tout` recompose depuis le lot 1 : ne l'employer qu'avant l'extraction.
+
+Une ligne d'index par lot : `lot`, `fichier`, `serie`, `textes` (nombre), `debut`, `fin`, `caracteres`, `ids`, et pour un texte découpé `parties` (`id`, `rang` de la partie, `nombre` de parties).
+
+### Formats contrôlés pour les faits
+
+Un fait JSON par ligne, dans `extraction/lot-NNN.jsonl` ou `relecture/lot-NNN.jsonl`. Les vingt champs du schéma sont tous obligatoires, sans aucun autre.
+
+| Champ | Format |
+|---|---|
+| `message` | un identifiant du lot |
+| `type` | `grandeur`, `hypothese_calcul`, `exigence`, `description`, `relation`, `fonction`, `fonctionnement`, `justification`, `nom`, `changement`, `question_ouverte`, `aucun` |
+| `element` | identifiant d'un élément ou d'une phase de la nomenclature, ou `nouveau:<nom>` |
+| `element_lie` | de même, pour le type `relation` ; `""` pour tout autre type |
+| `theme` | un des vingt thèmes de conception du tri, de `geometrie_dimensions` à `bilan_masse` |
+| `enonce` | chaîne non vide |
+| `valeur`, `valeur_max` | nombre sans guillemets, ou `null`. `valeur` est due pour le type `grandeur`, facultative pour `hypothese_calcul` et `changement`, `null` pour tout autre type ; remplie, elle exige les champs `grandeur` et `precision` ; `valeur_max` exige `valeur` |
+| `precision` | `exacte`, `arrondie`, `ordre_de_grandeur`, `borne_min`, `borne_max`, ou `""` |
+| `statut` | `affirme`, `envisage`, `abandonne`, `ancien`, `fiction`, `tiers` |
+| `origine` | `texte`, `image`, `texte_et_image` |
+| `image` | le N d'un bloc `IMAGE N` décrit, pour les origines `image` et `texte_et_image` ; `null` pour l'origine `texte` et pour toute la série `pdf` |
+| `visuel` | `true` ou `false` |
+| `citation` | passage exact, 300 caractères au plus |
+| `grandeur`, `unite`, `calcul`, `variante`, `condition`, `remarque` | chaînes, éventuellement vides |
+
+- **Citation** : cherchée dans le bloc TEXTE du message entier, toutes parties réunies, ou dans le bloc `IMAGE N` pour l'origine `image` ; dans toute la lecture pour un PDF. Mêmes tolérances que le relevé de nomenclature. Un passage tiré d'une citation d'un autre participant est refusé, sauf s'il figure aussi dans le texte de l'auteur.
+- **Fait d'origine `image`** : le bloc doit être de provenance `auteur` ou `incertaine`, et ne pas être « hors propos ». Si le fait porte une `valeur`, sa citation doit se trouver dans `texte_lisible` ou dans la liste `cotes` du bloc : une proportion estimée sur le dessin n'est pas une valeur. Sans objet pour la série `pdf`.
+- **Message sans fait** : une seule ligne de type `aucun`, où seuls `message`, `type` et `enonce` sont remplis (`visuel` y vaut `false`). Dans la passe `extraction`, chaque message du lot a au moins une ligne ; pour un texte découpé, chaque partie.
+- **Relecture** : seulement ce qui manque, donc ni ligne `aucun`, ni ligne déjà présente dans l'extraction du même lot. Sans ajout, le fichier est vide, mais il existe.
+- **Doublon** : même message, même citation et même énoncé ; cherché aussi d'une partie à l'autre d'un texte découpé, à la fusion.
+
+Le script reconstruit les textes et les blocs d'images depuis les sources, comme le fait la préparation des lots : il n'a pas besoin des `.md`. Il ne juge ni la justesse des énoncés ni l'exhaustivité, et ne sait pas reconnaître le nom civil de l'auteur ni les phrases d'autrui citées sans balise.
+
+**Avertissements**, qui ne bloquent pas :
+
+- type `grandeur` sans unité, sauf si le champ `grandeur` commence par « rapport », « rendement », « facteur », « densité », « part » ou « nombre » ; `unite` qui vaut « rendement », « ratio » ou « sans unité », ou qui commence par « fois », « du » ou « de la » ; `unite` ou `precision` sans valeur ; `valeur_max` qui n'est pas plus grande que `valeur` ;
+- statut `abandonne` avec le type `justification` ou `exigence` ;
+- énoncé de moins de vingt caractères, ou qui commence par un pronom ; « barre d'échelle » dans l'énoncé ou la grandeur ;
+- `nouveau:` suivi d'un nom ou d'un alias de la nomenclature ;
+- à l'échelle du lot, signalés à la ligne du premier cas : une même remarque sur plus de dix faits ; plus de soixante-dix faits d'origine `image` pour une même image.
+
+### Base des faits
+
+`faits.jsonl` : une ligne par fait, dans l'ordre des lots, l'extraction d'un lot avant sa relecture. Avant les vingt champs : `id` (`<message>-<rang>`, l'extraction étant numérotée avant la relecture), `source` (la série), `date`, `lot`, `passe`. Après : `fichier_image` (`""` sans image), `image_contestee`, `page` (série `pdf` seulement ; `null` hors des pages, par exemple dans le plan), `attribution` (`auteur` ou `incertaine`).
+
+Une ligne `aucun` disparaît de la base si le message a un fait ailleurs, dans une autre partie ou à la relecture. Les identifiants ne sont stables qu'une fois tous les lots extraits.
+
+Le rapport donne la couverture, les répartitions (série, passe, type, statut, origine, thème, année, élément), les éléments nouveaux et les avertissements ; `remarques.md` liste les faits qui portent une remarque.
+
+### Contrôle de couverture
+
+```
+python -I -X utf8 outils/analyse/controler_couverture_faits.py --strict
+python -I -X utf8 outils/analyse/controler_couverture_faits.py --strict --lot 7 12 --sortie DOSSIER
+```
+
+Repère ce qu'une extraction a pu oublier, dans les lots déjà extraits, relecture comprise si elle existe. Un signalement est un passage à relire, pas une erreur : le code de sortie reste 0. Il vaut 1 si un fichier est illisible ou si un lot demandé n'est pas extrait ; rien n'est alors écrit. `--faits` désigne un autre dossier contenant `extraction/` ; les résultats vont dans ce dossier, ou dans celui de `--sortie`. `--lot` réécrit les résultats avec ces seuls lots.
+
+- **Nombres** : tout nombre suivi d'une unité (ou d'une pièce de l'arche comptée, comme « douze pétales ») dans le bloc TEXTE, en chiffres ou en lettres. Il est couvert si la citation d'un fait du message le contient, ou si un champ `calcul` le reprend avec la même unité ou sans unité. Dates, heures, adresses, numéros de page et repères sont ignorés. Un texte découpé est contrôlé partie par partie, avec les faits de toutes ses parties extraites.
+- **Cotes** : chaque ligne `cotes` des images de l'auteur d'utilité 2 ou 3, sauf les barres d'échelle. Elle est reprise si un fait de cette image en porte la valeur, dans `valeur`, `valeur_max` ou sa citation. Deux cotes de même valeur demandent deux faits.
+- **`--strict`**, employé pour le passage complet : signale aussi un nombre cité ou repris dans un calcul, mais qu'aucun fait du message ne donne dans `valeur`, `valeur_max` ou `enonce`. À la contre-épreuve (dix faits chiffrés retirés de quatre fichiers), il en retrouve 35 sur 40, contre 27 sans l'option.
+
+`couverture.jsonl` : `lot`, `message`, `nature` (`nombre` ou `cote`), `image` (N ou `null`), `passage`, `valeur`. `couverture.md` donne les comptes par série et par lot, la liste des lots signalés, puis les passages lot par lot. « Valeur déjà portée » : un autre fait du message a la même valeur dans la même unité, souvent une redite.
+
+Les deux fichiers de résultat ne sont pas versionnés : ils se reconstruisent, et ils recopient des passages bruts des sources, dont un qui porte le nom civil de l'auteur de l'arche.
+
+Limites : le script ne voit ni les oublis sans nombre, ni les nombres sans unité (rapports, rendements, « 5 fois »). Un fait manquant lui échappe si un autre fait du message donne le même nombre pour autre chose.
+
+### Comparaison de deux extractions
+
+```
+python -I -X utf8 outils/analyse/comparer_faits.py --a sources/faits/essai/a/extraction --b sources/faits/essai/b/extraction --lot 1 2 73 127 --sans-controle
+```
+
+`--a` (par défaut `sources/faits/extraction`) et `--b` désignent les dossiers qui contiennent directement les `lot-NNN.jsonl`. Sans `--lot`, tous les lots présents des deux côtés sont comparés. `comparaison.jsonl` et `comparaison.md` vont dans `sources/faits/essai`, ou dans le dossier de `--sortie`.
+
+Les fichiers doivent être conformes au validateur. `--sans-controle` lève cette exigence pour des fichiers écrits sous un autre état du schéma : il suffit que chaque ligne soit du JSON lisible, qu'elle désigne un message du lot et que sa citation se retrouve à l'endroit que dit l'origine. Un champ absent est tenu pour vide. Une ligne qui ne remplit pas ces conditions est signalée et bloque la comparaison.
+
+Deux faits d'un même message sont appariés en trois passes, un fait ne servant qu'une fois :
+
+1. leurs citations se recouvrent d'au moins la moitié de la plus courte, au même endroit (texte ou même image) ;
+2. à défaut, ils ont le même type et la même valeur chiffrée ;
+3. à défaut, ils sont au même endroit, ont le même élément ou la même valeur, et leurs énoncés partagent au moins la moitié de leurs mots. Deux énoncés qui s'opposent par un mot (avant et arrière…), par leurs nombres ou par leur valeur ne sont pas appariés : un isolé de trop vaut mieux qu'une paire fausse.
+
+Quand plusieurs faits s'appuient sur la même phrase, le recouvrement des citations départage, puis la ressemblance des énoncés ; deux valeurs contraires passent en dernier. Les lignes `aucun` ne sont pas comparées.
+
+Un fait sans pendant est dit **contenu** si sa citation est contenue dans celle d'un fait de l'autre côté, ou la contient : en général un découpage différent du même passage, pas un oubli. Le fait voisin est donné pour en juger, car il peut dire autre chose du même passage. Les autres sont dits **seuls**. Un fait seul n'est pas toujours un oubli : son pendant peut être fondu dans un fait plus large, cité dans une autre ligne du bloc d'image.
+
+`comparaison.jsonl` : `lot`, `message`, `nature` (`paire`, `a_contenu`, `b_contenu`, `a_seul`, `b_seul`), `passe` (1 à 3 pour une paire), `recouvrement`, `ecarts` (champs qui diffèrent, `origine` et `precision` compris), `a`, `b` (les deux faits), `sens` (`contenue` ou `contient`, pour la citation d'un fait contenu) et `voisin` (le fait de l'autre côté). Le rapport donne les comptes et l'accord par lot, puis séparément pour le texte et pour les images (`texte_et_image` compte dans le texte), les paires par passe, les écarts par champ, le détail des paires en écart ou issues des passes 2 et 3, enfin les faits seuls et les faits contenus, message par message. L'« accord » ne compte que les faits appariés ; l'« accord large » y ajoute les faits contenus.

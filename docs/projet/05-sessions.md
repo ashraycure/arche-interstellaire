@@ -6,7 +6,7 @@ La phase 1 se termine en quatre étapes. Chacune se lance par **un seul prompt**
 |---|---|---|---|---|
 | E1 | **Collecte complète** : autres sources, mise à jour du fil, dernière reprise dans les archives du web | Opus | — | 1 à 2 millions de jetons Opus |
 | E2 | **Lecture** : tri des nouveaux textes, analyse de toutes les images et des PDF | Opus | E1 | 4 à 6 millions de jetons Sonnet |
-| E3 | **Extraction des faits**, toutes sources | Opus | E2 | 8 à 16 millions de jetons Sonnet |
+| E3 | **Extraction des faits**, toutes sources | Opus | E2 | 8 à 16 millions de jetons Sonnet annoncés ; une trentaine mesurés |
 | E4 | **Documentation** : arbitrage, rédaction, vérification des chiffres | Fable | E3 | 1 à 2 millions Fable, 3 millions Opus |
 
 Les ordres de grandeur sont des estimations tirées du coût mesuré pendant le tri des messages ; ils servent à décider du moment où lancer une étape, pas à la facturer.
@@ -25,7 +25,7 @@ Même phrase pour E2, E3 et E4, en changeant le numéro. Pour savoir où on en e
 
 ## Point de départ
 
-Les étapes E1 et E2 sont faites : toutes les sources sont collectées, chaque texte de l'auteur a son étiquette, chaque image distincte sa fiche et chaque PDF sa ligne de tri. L'étape E3 part de `docs/projet/ETAT.md` (section « Prochaine étape »), du brief `1.6-extraction-faits.md` et de `outils/analyse/LISEZMOI.md`.
+Les étapes E1, E2 et E3 sont faites : toutes les sources sont collectées, chaque texte de l'auteur a son étiquette, chaque image distincte sa fiche, chaque PDF sa ligne de tri, et la base des faits est fusionnée (`sources/faits/faits.jsonl`). L'étape E4 part de `docs/projet/ETAT.md` (section « Prochaine étape »), du rapport `sources/faits/rapport-1.6.md` et du brief `1.6-extraction-faits.md`, qui dit ce qu'est un fait et ce que valent ses champs.
 
 ## Règles de la session d'étape
 
@@ -91,6 +91,8 @@ Fait quand : chaque message retenu a au moins une ligne, toutes les citations so
 
 Briefs : à écrire dans l'étape, après l'arbitrage.
 
+Avant de lancer une lecture en volume, mesurer le coût sur l'essai et le rapporter à la limite d'usage : pendant E3, une trentaine d'agents de lecture lancés ensemble ont épuisé la fenêtre d'usage en cours. Les passages complets se reprennent sans perte si chaque orchestrateur écarte d'abord les lots déjà conformes (D56).
+
 1. Arbitrage, par la session elle-même : regrouper les faits par élément et par grandeur, établir l'historique de chaque valeur, trancher les contradictions, fixer la géométrie en regardant les schémas de référence, arrêter la nomenclature définitive et le plan de `docs/arche/`.
 2. Questions au responsable du projet, groupées en une fois, sur ce que les sources ne tranchent pas.
 3. Rédaction des documents par thème et du fichier de paramètres, confiée à Opus.
@@ -109,5 +111,5 @@ Même fonctionnement. Ses étapes seront écrites à la fin de E4 ; la première
 | Préalable, publié | archive du fil, tri des 1 317 messages, nomenclature provisoire, médias du fil, outillage des images, scripts aux identifiants anglais, reconnaissance des autres sources |
 | E1 | **faite le 2026-12-31.** Toutes les sources du brief ont un statut ; inventaire unique dans `sources/medias.jsonl` ; bilan dans `sources/autres/rapport-1.3.md`. Écarts : 28 fils de plus que prévu dans les forums (D39, D40, D41) ; sous-titres relevés par navigateur piloté ; aucune image nouvelle pour le fil dans les archives du web. Reste : 23 adresses du fil et six fils de groupes de discussion à reprendre, sans enjeu ; éditions de messages anciens du fil non recherchées. |
 | E2 | **faite le 2026-12-31.** 871 textes des autres sources étiquetés (grille en version 3), 421 images décrites dans leur meilleure version (481 fichiers couverts), 36 PDF triés dont un document de l'auteur lu en entier, 65 schémas de référence décrits deux fois et leurs désaccords listés. Écarts : essai des images refait sur deux lots et non trois (D45) ; passages complets confiés à des agents orchestrateurs (D49) ; treize pages du wiki d'attribution incertaine (D47). Reste : rien de bloquant ; les désaccords de géométrie se tranchent à l'étape E4, image sous les yeux. |
-| E3 | — |
+| E3 | **faite le 2026-12-31.** 20 267 faits tirés de 1 271 textes, toutes sources, en 241 lots ; chaque citation contrôlée par programme ; rapport dans `sources/faits/rapport-1.6.md`. Écarts : essai sur quatre lots et non trois (D52) ; brief révisé après l'essai, surtout pour les images (D53) ; pas de relecture complète des oublis, remplacée par un contrôle de couverture par programme, une relecture ciblée et des lots témoins (D55, D57) ; coût double de l'annonce, les descriptions d'images n'ayant pas été comptées (D56) ; une interruption par la limite d'usage, reprise sans perte. Reste : rien de bloquant ; nomenclature définitive, dédoublonnage et arbitrage des valeurs se font à l'étape E4. |
 | E4 | — |

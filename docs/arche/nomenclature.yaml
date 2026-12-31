@@ -16,6 +16,11 @@
 #
 # La conception a évolué sur vingt ans. Un même élément a pu changer de nom et de forme :
 # les anciens noms figurent en alias, avec la période quand elle est connue.
+#
+# Ajouts après l'essai d'extraction (étape 1.6 C), pour des sujets que deux extracteurs
+# rangeaient à des endroits différents faute d'entrée : population, fusion, evacuation_chaleur,
+# atmosphere, ecosysteme, et la phase arrivee. Notes complétées : corps, centrale_fusion,
+# moteur, trajet.
 
 version: 0
 date: 2026-12-31
@@ -29,13 +34,34 @@ elements:
     alias: [arche interstellaire]
     note: L'ensemble du vaisseau.
 
+  - id: population
+    nom: population
+    parent: arche
+    statut: actuel
+    alias: [habitants, passagers, équipage, communauté humaine, hôtes bâtisseurs]
+    note: Effectif, densité et besoins matériels des habitants ; l'organisation sociale est hors périmètre.
+
+  - id: fusion
+    nom: fusion thermonucléaire
+    parent: arche
+    statut: actuel
+    alias: [réaction de fusion, réactions de fusion, fusion nucléaire, fusion thermonucléaire civile, réaction D-D]
+    note: Choix des réactions et des noyaux, pour la propulsion comme pour l'électricité de bord. La masse et le stockage du carburant vont à bouclier_carburant, les machines à moteur et à centrale_fusion.
+
+  - id: evacuation_chaleur
+    nom: évacuation de la chaleur
+    parent: arche
+    statut: actuel
+    alias: [refroidissement, bilan thermique, rejet de chaleur, échangeurs]
+    note: Le dispositif pris dans son ensemble et son bilan. Les organes gardent leur entrée — sinus_thermohalin pour le principe ancien, passerelle pour les radiateurs, toron pour l'eau des torons, epiderme pour la surface rayonnante.
+
   # ───────────── Corps : la partie tournante habitée ─────────────
   - id: corps
     nom: corps de l'Arche
     parent: arche
     statut: actuel
-    alias: [Corps, module d'habitation, habitacle, cylindre, corps cylindrique, cylindre végétal, diabolo, diabolo central]
-    note: Partie tournante où se trouve le milieu naturel. Forme NON TRANCHÉE — « diabolo » apparaît en 2006, « cylindre » ensuite ; les deux mots peuvent désigner des choses différentes (enveloppe extérieure, profil des parois intérieures) plutôt que deux époques. À établir sur les schémas.
+    alias: [Corps, module d'habitation, habitacle, cylindre, corps cylindrique, cylindre végétal, diabolo, diabolo central, volume intérieur]
+    note: Partie tournante où se trouve le milieu naturel. Forme NON TRANCHÉE — « diabolo » apparaît en 2006, « cylindre » ensuite ; les deux mots peuvent désigner des choses différentes (enveloppe extérieure, profil des parois intérieures) plutôt que deux époques. À établir sur les schémas. L'air qu'il contient va à atmosphere, le vivant à ecosysteme.
 
   - id: paroi
     nom: paroi
@@ -118,7 +144,7 @@ elements:
     parent: corps
     statut: actuel
     alias: [plancher, plancher des vaches, surface habitable, sol de l'Arche]
-    note: Niveau habitable : océan, plates-formes, cours d'eau, ville.
+    note: "Niveau habitable : océan, plates-formes, cours d'eau, ville."
 
   - id: ocean
     nom: océan
@@ -180,6 +206,20 @@ elements:
     alias: [zone humide, zone sèche, zone tempérée humide, zone glaciaire, pôles climatiques, piano climatique, biome]
     note: Le nombre et la nature des compartiments ont varié ; configuration « 3+1 » relevée en 2020.
 
+  - id: atmosphere
+    nom: atmosphère
+    parent: corps
+    statut: actuel
+    alias: [atmosphère intérieure, air intérieur, air de l'Arche]
+    note: Air du corps — composition, masse, pression selon l'altitude, circulation, nuages et précipitations.
+
+  - id: ecosysteme
+    nom: écosystème
+    parent: corps
+    statut: actuel
+    alias: [milieu naturel, écosystèmes, faune, flore, végétation, diversité écosystémique, gradient ombrothermique]
+    note: Le vivant à bord pris dans son ensemble. Le découpage en zones et la régulation du climat vont à compartiment_climatique.
+
   - id: voile_climatique
     nom: voile climatique
     parent: compartiment_climatique
@@ -212,6 +252,7 @@ elements:
     parent: moyeu
     statut: actuel
     alias: [centrales de production électriques, générateur électrique à fusion, unité de production d'électricité, noyau de production d'énergie de fusion]
+    note: Production d'électricité de bord, y compris la puissance à fournir et la consommation de carburant qu'elle entraîne.
 
   - id: arche_de_noe
     nom: Arche de Noé
@@ -259,7 +300,7 @@ elements:
     parent: mat
     statut: actuel
     alias: [corolle propulsive, corolle motrice, corolle moteur, Corole, système propulsif, propulseur]
-    note: Ensemble propulsif. Dans un message de 2009, « corole » désigne le bouclier avant : homonyme à surveiller.
+    note: "Ensemble propulsif. Dans un message de 2009, « corole » désigne le bouclier avant : homonyme à surveiller."
 
   - id: petale
     nom: pétale
@@ -272,7 +313,7 @@ elements:
     parent: corolle
     statut: actuel
     alias: [capsule, tore, boule de neige, pastille de deutérium, charge de deutérium, barillet, moteurs thermonucléoélectriques, hexagones des moteurs à fusion]
-    note: Le principe du moteur a changé (régime continu, puis propulsion pulsée évoquée en 2026). Regroupement provisoire.
+    note: Le principe du moteur a changé (régime continu, puis propulsion pulsée évoquée en 2026). Regroupement provisoire. Reçoit le principe de la propulsion, c'est-à-dire la façon dont la poussée est produite ; la forme et la structure de l'ensemble vont à corolle.
 
   - id: tuyere_magnetique
     nom: tuyère magnétique
@@ -373,4 +414,5 @@ phases:
   - {id: acceleration, nom: accélération, alias: [phase d'accélération, phase propulsive, A1, A2]}
   - {id: vol_libre, nom: vol libre, alias: [durée quiescente]}
   - {id: freinage, nom: freinage, alias: [phase décélératrice, inversion de poussée, A3]}
-  - {id: trajet, nom: Trajet, alias: [Trajet de l'Arche], note: Le voyage dans son ensemble.}
+  - {id: trajet, nom: Trajet, alias: [Trajet de l'Arche, voyage, voyage interstellaire, mission], note: "Le voyage et la mission dans leur ensemble, dont la distance, la durée, la vitesse de croisière et la stratégie."}
+  - {id: arrivee, nom: Arrivée, alias: [destination, planète de destination, système de destination, installation, colonisation], note: "Ce qui se passe à destination et ce qu'est la cible ; la distance et la durée du voyage restent à trajet."}
