@@ -1,0 +1,376 @@
+# Nomenclature provisoire des éléments de l'arche
+#
+# État : PROVISOIRE (étape 1.6 A). Établie à partir du relevé des noms dans 128 messages
+# de l'auteur (sources/faits/nomenclature/releve.jsonl), avant l'extraction des faits.
+# Elle sert de vocabulaire commun à l'extraction ; elle sera révisée à l'étape 1.7,
+# quand les faits permettront de trancher les rattachements marqués « incertain ».
+#
+# Champs
+#   id        identifiant stable, en minuscules sans accents
+#   nom       nom retenu, tel que l'auteur l'emploie le plus souvent
+#   parent    id de l'élément qui le contient
+#   statut    actuel | ancien (nom ou concept remplacé) | fiction (n'apparaît que dans les récits)
+#             | envisage | externe (hors de l'arche elle-même)
+#   alias     autres noms relevés pour le même élément
+#   note      ce qu'il faut savoir ; « incertain » signale un rattachement à confirmer
+#
+# La conception a évolué sur vingt ans. Un même élément a pu changer de nom et de forme :
+# les anciens noms figurent en alias, avec la période quand elle est connue.
+
+version: 0
+date: 2026-12-31
+
+elements:
+
+  # ───────────── Ensemble ─────────────
+  - id: arche
+    nom: Arche
+    statut: actuel
+    alias: [arche interstellaire]
+    note: L'ensemble du vaisseau.
+
+  # ───────────── Corps : la partie tournante habitée ─────────────
+  - id: corps
+    nom: corps de l'Arche
+    parent: arche
+    statut: actuel
+    alias: [Corps, module d'habitation, habitacle, cylindre, corps cylindrique, cylindre végétal, diabolo, diabolo central]
+    note: Partie tournante où se trouve le milieu naturel. « diabolo » est la forme de 2006 ; les messages ultérieurs parlent d'un cylindre.
+
+  - id: paroi
+    nom: paroi
+    parent: corps
+    statut: actuel
+    alias: [paroi végétale, enveloppe, coque, architecture végétale, double paroi]
+    note: Enveloppe vivante du corps, faite de torons végétaux.
+
+  - id: paroi_perimetrique
+    nom: paroi périmétrique
+    parent: paroi
+    statut: actuel
+    alias: [paroi extérieure, cage, cage d'écureuil, semelle, parois sub-océaniques, plancher océanique]
+    note: Paroi de grand diamètre, sous le sol ; porte l'essentiel de la charge. Rattachement de « semelle » incertain.
+
+  - id: paroi_radiale
+    nom: paroi radiale
+    parent: paroi
+    statut: actuel
+    alias: [flancs, paroi rayonnante, double paroi radiale, paroi axiale]
+    note: Parois des deux extrémités du corps. Rattachement de « paroi axiale » incertain.
+
+  - id: toron
+    nom: toron
+    parent: paroi
+    statut: actuel
+    alias: [toron végétal, toron périmétrique, toron radial, toron central, toron humide, boucle toronique, fibre, fibres creuses, fibres cylindriques, fibre végétale]
+    note: Corde creuse de fibres, unité de structure de la paroi. « lumière centrale » désigne sa cavité (homonyme de la cavité de l'arche).
+
+  - id: epiderme
+    nom: épiderme
+    parent: paroi
+    statut: actuel
+    alias: [surface épidermique, couche de bitume/latex]
+    note: Couche externe au contact du vide.
+
+  - id: interparoi
+    nom: interparois
+    parent: paroi
+    statut: actuel
+    alias: [espace interparois, espace intrapariétal, paroi interne, paroi intérieure]
+    note: Espace entre paroi extérieure et paroi interne, où l'eau recondense.
+
+  - id: structure_carbone
+    nom: structure de carbone
+    parent: paroi
+    statut: actuel
+    alias: [nappe de carbone, partie abiotique, structure "carbone", accroche creuse en carbone, surcouche de fibres de carbone]
+    note: Partie non vivante de la structure.
+
+  - id: peigne
+    nom: peigne
+    parent: paroi
+    statut: actuel
+    alias: [peigne de carbone, peignes transversaux, cavalier]
+    note: Pièce de carbone servant d'échangeur de chaleur ; le relevé signale deux pièces sous ce nom. Incertain.
+
+  - id: sinus_thermohalin
+    nom: sinus thermohalin
+    parent: paroi
+    statut: actuel
+    alias: [circulation thermohaline, circulation d'eau sous l'épiderme, eau des parois]
+    note: Circulation d'eau salée qui évacue la chaleur vers l'espace. L'auteur est revenu sur ce principe vers 2015 ; à préciser.
+
+  - id: passerelle
+    nom: passerelle
+    parent: paroi
+    statut: actuel
+    alias: [passerelle de circulation, passerelle d'inspection et d'entretien, passerelles extérieures, passerelle radiante, radiateur, radiateur périmétrique, surface radiative]
+    note: Passerelles extérieures sur l'épiderme, qui servent aussi de radiateur. Regroupement incertain.
+
+  - id: sas
+    nom: sas
+    parent: paroi
+    statut: actuel
+    alias: [sas périphérique, écluse]
+
+  - id: sol
+    nom: Sol
+    parent: corps
+    statut: actuel
+    alias: [plancher, plancher des vaches, surface habitable, sol de l'Arche]
+    note: Niveau habitable : océan, plates-formes, cours d'eau, ville.
+
+  - id: ocean
+    nom: océan
+    parent: sol
+    statut: actuel
+    alias: [eau océanique, nappe océanique, océan intérieur, océan de l'Arche, quille liquide, plancher liquide océanique, surface océanique, fond océanique]
+    note: Sa profondeur a varié selon les époques ; « quille liquide » désigne son rôle de découplage mécanique.
+
+  - id: plateforme
+    nom: plate-forme
+    parent: sol
+    statut: actuel
+    alias: [hexagone, plateforme, plate-forme hexagonale, élément hexagonal, plaque continentale, continents, îlots mobiles, plateforme océanique, plateforme en flottaison]
+    note: Unité flottante portant le sol. « plaque continentale » est le nom de 2006.
+
+  - id: ballast
+    nom: ballast
+    parent: plateforme
+    statut: actuel
+    alias: [ballast d'air, ballasts sous pression, puits des ballasts, surface d'eau libre sous ballast]
+    note: Volume d'air sous la plate-forme.
+
+  - id: bordure_plateforme
+    nom: bordure d'hexagone
+    parent: plateforme
+    statut: actuel
+    alias: [double anneau sous pression, anneaux internes portants, jupe, jupe souple, digue]
+
+  - id: sol_naturel
+    nom: sol naturel
+    parent: plateforme
+    statut: actuel
+    alias: [milieu filtrant imputrescible, drains]
+
+  - id: reseau_fluvial
+    nom: réseau de cours d'eau
+    parent: sol
+    statut: actuel
+    alias: [fleuve, circuit fluvial, Euphrate, Eufrat, lacs, lac émissaire, lac exutoire, lac déversoir, bassin déversoir]
+    note: « Euphrate » est le nom du cours d'eau principal.
+
+  - id: bordure
+    nom: bordure
+    parent: sol
+    statut: actuel
+    note: Bande de jonction entre le sol et les parois radiales.
+
+  - id: ville
+    nom: ville
+    parent: sol
+    statut: actuel
+    alias: [Kaluga, cité flottante, hexagone urbanisé, plateforme d'habitation]
+    note: Plate-forme habitée. « Kaluga » est son nom dans les récits.
+
+  - id: compartiment_climatique
+    nom: compartiment climatique
+    parent: corps
+    statut: actuel
+    alias: [zone humide, zone sèche, zone tempérée humide, zone glaciaire, pôles climatiques, piano climatique, biome]
+    note: Le nombre et la nature des compartiments ont varié ; configuration « 3+1 » relevée en 2020.
+
+  - id: voile_climatique
+    nom: voile climatique
+    parent: compartiment_climatique
+    statut: actuel
+    alias: [vélum, velum climatique, voile, membrane, membranes de séparation climatiques, tente froide, toit froid, voile arctique, vélum chaud, voile opaque]
+    note: Surface tendue qui cloisonne le volume intérieur.
+
+  - id: source_lumineuse
+    nom: fuseau solaire
+    parent: corps
+    statut: actuel
+    alias: [fuseau, soleil de l'Arche, soleil intérieur, Soleil artificiel, Anneau solaire, Râ]
+    note: Source de lumière intérieure. Formes successives à démêler — en bout (ancienne), anneau (2006-2012), fuseau (2012-2020).
+
+  # ───────────── Moyeu ─────────────
+  - id: moyeu
+    nom: Moyeu
+    parent: arche
+    statut: actuel
+    alias: [moyeu central, moyeu industriel, cylindre du Moyeu, moyeu intérieur]
+    note: Élément central en micropesanteur. Homonymes signalés (pièce des fibres, pièce du camp de base).
+
+  - id: chemise_eau
+    nom: chemise d'eau
+    parent: moyeu
+    statut: actuel
+
+  - id: centrale_fusion
+    nom: centrale à fusion
+    parent: moyeu
+    statut: actuel
+    alias: [centrales de production électriques, générateur électrique à fusion, unité de production d'électricité, noyau de production d'énergie de fusion]
+
+  - id: arche_de_noe
+    nom: Arche de Noé
+    parent: moyeu
+    statut: actuel
+    alias: [arche de Noé du Moyeu, Arche de Noé dans l'Arche, banque de gènes terrestre, banque cryogénique]
+
+  - id: locaux_moyeu
+    nom: locaux du Moyeu
+    parent: moyeu
+    statut: actuel
+    alias: [cabine, anneau à pesanteur, anneau épais habité du moyeu, hall torique, ateliers]
+    note: Regroupement provisoire des espaces habités et de travail du Moyeu.
+
+  - id: lieux_recits
+    nom: lieux des récits
+    parent: moyeu
+    statut: fiction
+    alias: [château arrière, secteur des Baumes, Stix, hôpital 0G, H0G, loge, Stèle d'Argile]
+    note: Lieux décrits dans les nouvelles ; illustrations, pas spécifications.
+
+  # ───────────── Mât et propulsion ─────────────
+  - id: mat
+    nom: Mât central
+    parent: arche
+    statut: actuel
+    alias: [mât, poutre, poutre centrale, poutre de proue, poutre de poupe, poutre avant, mât de Proue, mât moteur, superstructure axiale]
+    note: Axe non tournant portant la propulsion. La relation entre « mât » et « poutre(s) » n'est pas dite ; structure « mono mât » adoptée vers 2014.
+
+  - id: palier
+    nom: palier
+    parent: mat
+    statut: actuel
+    alias: [palier central, palier porteur, palier de butée, paliers de transmission de la poussée]
+    note: Jonction entre partie tournante et partie fixe ; transmet la poussée.
+
+  - id: cables
+    nom: câbles
+    parent: mat
+    statut: actuel
+    alias: [câble, hauban, haubannage, câblerie, câble interne]
+
+  - id: corolle
+    nom: corolle
+    parent: mat
+    statut: actuel
+    alias: [corolle propulsive, corolle motrice, corolle moteur, Corole, système propulsif, propulseur]
+    note: Ensemble propulsif. Dans un message de 2009, « corole » désigne le bouclier avant : homonyme à surveiller.
+
+  - id: petale
+    nom: pétale
+    parent: corolle
+    statut: actuel
+    alias: [panneau de la corolle, panneau, alvéoles]
+
+  - id: moteur
+    nom: moteur
+    parent: corolle
+    statut: actuel
+    alias: [capsule, tore, boule de neige, pastille de deutérium, charge de deutérium, barillet, moteurs thermonucléoélectriques, hexagones des moteurs à fusion]
+    note: Le principe du moteur a changé (régime continu, puis propulsion pulsée évoquée en 2026). Regroupement provisoire.
+
+  - id: tuyere_magnetique
+    nom: tuyère magnétique
+    parent: corolle
+    statut: actuel
+    alias: [turbine magnétique]
+
+  - id: bouclier_carburant
+    nom: bouclier carburant
+    parent: mat
+    statut: actuel
+    alias: [bouclier de glace, bouclier de glace-carburant, masse carburant, glace carburant, carburant, anneau de carburant, disque carburant, corole bouclier, réservoirs]
+    note: Masse de glace à l'avant, à la fois carburant et protection. Sa composition (glace d'eau, glaces d'hydrogène) diverge selon les messages.
+
+  - id: bouclier_eau
+    nom: bouclier d'eau
+    parent: mat
+    statut: actuel
+    alias: [collerette de protection neutronique, écran au rayonnement, bouclier d'eau borée, bouclier thermique]
+    note: Protection contre le rayonnement de la propulsion ; délimite la « zone irradiée ».
+
+  - id: canon
+    nom: canon de l'Arche
+    parent: mat
+    statut: actuel
+    alias: [canon électromagnétique, canon à particules, canon, Balafré, contre-projectile]
+    note: Défense contre les débris sur l'axe avant. « Balafré » est son nom dans les récits.
+
+  - id: proue
+    nom: proue
+    parent: mat
+    statut: actuel
+    alias: [observatoire de Proue, télescope de Proue, télescopes de grand diamètre, sphère de proue, sphère des Oboles]
+
+  - id: poupe
+    nom: poupe
+    parent: mat
+    statut: actuel
+    alias: [section arrière]
+
+  # ───────────── Circulation et vaisseaux annexes ─────────────
+  - id: navette
+    nom: navette
+    parent: arche
+    statut: actuel
+    alias: [coque d'eau, navette sèche, navettes atmosphériques, mule atmosphérique, quai des navettes, moteurs électromagnétiques]
+    note: Engin circulant sur câbles entre les parties de l'arche.
+
+  - id: transports_internes
+    nom: transports intérieurs
+    parent: corps
+    statut: actuel
+    alias: [réseau de câbles téléphériques, nacelle téléphérique, nacelle, planeur, ascenseur]
+
+  - id: sonde
+    nom: sonde
+    parent: arche
+    statut: actuel
+    alias: [sonde éclaireuse, microsonde, nanosonde, essaim de microsondes, satellite d'observation]
+
+  - id: communications
+    nom: communications
+    parent: arche
+    statut: actuel
+    alias: [lien laser, Lien laser IR, lien radio terrestre, antenne gravitationnelle]
+
+  # ───────────── Hors de l'arche ─────────────
+  - id: camp_de_base
+    nom: Camp de base
+    statut: externe
+    alias: [Camps de base, module, aileron]
+    note: Habitat orbital précédant la construction de l'arche.
+
+  - id: precurseurs
+    nom: habitats précurseurs
+    statut: externe
+    alias: [HBO, Biosphère III, biosphère artificielle]
+
+  - id: chantier
+    nom: chantier et approvisionnement
+    statut: externe
+    alias: [mineuse, raffinerie à glace, pipeline spatial, ombilic, usine orbitale, Alambic, aire d'assemblages, navette interplanétaire]
+
+  - id: variantes_propulsion
+    nom: variantes de propulsion
+    statut: envisage
+    alias: [voile solaire, source laser, ice rocket]
+
+  - id: flottille
+    nom: flottille
+    statut: envisage
+    alias: [flotille, arche "exobiologique", arche "terrestre", arche « sacrificielle »]
+
+phases:
+  - {id: croissance, nom: croissance de l'Arche, alias: [stade embryonnaire, embryon, cocon embryonnaire, croissance du cylindre]}
+  - {id: acclimatation, nom: acclimatation, alias: [temps d'acclimatation et d'équilibration démographique, peuplement et acclimatation]}
+  - {id: depart, nom: Départ, alias: [Grand Départ]}
+  - {id: acceleration, nom: accélération, alias: [phase d'accélération, phase propulsive, A1, A2]}
+  - {id: vol_libre, nom: vol libre, alias: [durée quiescente]}
+  - {id: freinage, nom: freinage, alias: [phase décélératrice, inversion de poussée, A3]}
+  - {id: trajet, nom: Trajet, alias: [Trajet de l'Arche], note: Le voyage dans son ensemble.}

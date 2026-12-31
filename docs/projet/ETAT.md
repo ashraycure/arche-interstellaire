@@ -9,6 +9,7 @@ Mis à jour le 2026-12-31.
   - 1.1 archivage brut du fil : **fait et vérifié**. 110 pages et 4 327 messages uniques, dont 1 317 de l'auteur de l'arche ; 637 adresses de médias inventoriées. Chiffres et anomalies : `sources/hfr/rapport-1.1.md` ; format et mise à jour : `outils/collecte/LISEZMOI.md`.
   - 1.2 récupération des médias : **lancée**, brief `docs/projet/briefs/1.2-medias.md`. Résultat à vérifier dans `sources/hfr/rapport-1.2.md`.
   - 1.4 tri des messages de l'auteur : **fait et vérifié**. Les 1 317 messages sont étiquetés (nature, thèmes, importance, drapeaux, résumé) dans `sources/hfr/etiquettes.jsonl` ; bilan dans `sources/hfr/rapport-1.4.md` ; grille dans `docs/projet/briefs/1.4-tri-messages.md`. 438 messages décrivent la conception de l'arche ; 476 ont une importance de 2 ou 3 (environ un million de caractères), 693 une importance d'au moins 1.
+  - 1.6 A nomenclature provisoire : **faite**. Relevé de 1 054 lignes et 650 noms distincts dans `sources/faits/nomenclature/` ; arbitrage en 52 éléments et 7 phases dans `docs/arche/nomenclature.yaml`. Les rattachements marqués « incertain » et la longue traîne des noms rares seront repris à l'étape 1.7, avec les faits.
 - **Phase 2 (3D)** : non commencée. Technologie non choisie.
 - **Dépôt** : `ashraycure/arche-interstellaire` sur GitHub, public.
 
