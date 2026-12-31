@@ -10,6 +10,7 @@ Toute session commence par lire, dans cet ordre :
 2. `docs/projet/02-plan.md` — les étapes, leurs livrables, le modèle prévu pour chacune.
 3. `docs/projet/01-cahier-des-charges.md` — ce que le projet doit faire.
 4. `docs/projet/03-decisions.md` — ce qui a été tranché et pourquoi.
+5. `docs/projet/05-sessions.md` — quelle session lancer ensuite, avec quel modèle et quel prompt.
 
 Toute session se termine en mettant à jour `ETAT.md`, et `03-decisions.md` si quelque chose a été tranché. Le contexte du projet vit dans ces fichiers, pas dans l'historique des conversations.
 
