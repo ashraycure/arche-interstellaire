@@ -57,7 +57,7 @@ Pour les disparus : chercher dans les archives du web (Wayback Machine), et vér
 | Wiki de l'arche | évoqué par l'auteur en 2015 | existence à vérifier |
 | Fil Futura-Sciences | lié depuis la page 1 (`forums.futura-sciences.com/thread52274.html`) | à examiner |
 | Fil du forum d'astronautique | lié depuis la page 1 | à examiner |
-| Site `space-nation.org` | héberge 18 images du fil | à examiner : peut-être le wiki ou le site de l'auteur |
+| Site `space-nation.org` | héberge 18 images du fil ; c'était un wiki (MediaWiki) | le site d'origine ne répond plus, mais les archives du web en conservent environ 1 800 adresses, dont plus de 700 pages et 3 PDF : source majeure à collecter à l'étape 1.3 |
 | Ancien « projet Unity » | cité par l'auteur le 28-12-2026 | à rechercher dans le fil |
 | Prototype récent partagé sur le fil | lien posté le 29-12-2026 | point de comparaison seulement |
 
