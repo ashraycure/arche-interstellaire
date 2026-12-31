@@ -8,13 +8,15 @@ Mis à jour le 2026-12-31.
 - **Phase 1 (documentation)** :
   - 1.1 archivage brut du fil : **fait et vérifié**. 110 pages et 4 327 messages uniques, dont 1 317 de l'auteur de l'arche ; 637 adresses de médias inventoriées. Chiffres et anomalies : `sources/hfr/rapport-1.1.md` ; format et mise à jour : `outils/collecte/LISEZMOI.md`.
   - 1.2 récupération des médias : **lancée**, brief `docs/projet/briefs/1.2-medias.md`. Résultat à vérifier dans `sources/hfr/rapport-1.2.md`.
+  - 1.4 tri des messages de l'auteur : **fait et vérifié**. Les 1 317 messages sont étiquetés (nature, thèmes, importance, drapeaux, résumé) dans `sources/hfr/etiquettes.jsonl` ; bilan dans `sources/hfr/rapport-1.4.md` ; grille dans `docs/projet/briefs/1.4-tri-messages.md`. 438 messages décrivent la conception de l'arche ; 476 ont une importance de 2 ou 3 (environ un million de caractères), 693 une importance d'au moins 1.
 - **Phase 2 (3D)** : non commencée. Technologie non choisie.
 - **Dépôt** : `ashraycure/arche-interstellaire` sur GitHub, public.
 
 ## Prochaine étape
 
 1. Vérifier le résultat de l'étape 1.2.
-2. Écrire les briefs 1.3 (autres sources : PDF hors fil, chaîne YouTube, site `space-nation.org`, fils d'autres forums) et 1.4 (tri et étiquetage des messages de l'auteur, sous Sonnet). L'étape 1.4 ne dépend que de `sources/hfr/messages.jsonl` et peut démarrer sans attendre les médias.
+2. Écrire le brief 1.3 (autres sources : PDF hors fil, chaîne YouTube, site `space-nation.org`, fils d'autres forums).
+3. Écrire les briefs 1.5 (analyse des images et PDF, sous Sonnet, une fois les médias récupérés) et 1.6 (extraction des faits, sous Sonnet, à partir des messages d'importance 1 à 3 regroupés par thème).
 
 ## Points d'attention pour la suite
 
@@ -22,6 +24,10 @@ Mis à jour le 2026-12-31.
 - 52 messages cités n'existent plus dans le fil ; seul le texte cité en subsiste.
 - « Profil supprimé » (314 messages) regroupe d'anciens comptes ; on ne peut pas savoir si certains messages viennent de l'auteur.
 - Le fil est actif : relancer la collecte avant de figer la documentation.
+- Le tri est un index, pas une vérité : 138 classements sont marqués incertains (`a_revoir`) et l'importance 3 est attribuée largement (270 messages). C'est sans danger pour l'extraction, qui relit les messages en entier.
+- 157 messages portent une `note` sur leur contenu, dont 41 divergences de valeurs. Les erreurs de calcul signalées sont des recalculs du modèle de tri, non vérifiés : à reprendre à l'étape 1.9.
+- L'auteur a écrit dix récits situés dans l'arche (nature `fiction`). Leurs détails sont des illustrations, pas des spécifications.
+- Thèmes libres apparus au tri et absents de la grille : conscience, science-fiction, exploitation des astéroïdes, noms des arches. À intégrer si la grille est réutilisée.
 
 ## Points en attente d'une décision
 
@@ -32,3 +38,4 @@ Voir la section « En attente » de `03-decisions.md`.
 - 2026-12-31 — Reconnaissance du fil. Accès possible par navigateur seulement. Cadrage rédigé. Brief 1.1 écrit et lancé.
 - 2026-12-31 — Étape 1.1 exécutée. Le navigateur intégré bloque l'envoi vers la boucle locale ; repli retenu : navigateur installé, fenêtre réduite, profil temporaire, piloté par son interface de débogage. Aucune vérification anti-robot rencontrée.
 - 2026-12-31 — Étape 1.1 vérifiée indépendamment : 110 pages, 4 327 identifiants uniques, tous présents dans le HTML brut et réciproquement ; sondage de 25 messages conforme au brut. Contrôle de confidentialité fait (D20). Dépôt initialisé, premier envoi. Brief 1.2 écrit et lancé.
+- 2026-12-31 — Étape 1.4 : lots préparés (53), essai sur trois lots, grille révisée en version 2, tri complet sous Sonnet. Vérifié indépendamment : 1 317 identifiants couverts, 98,9 % des nombres cités dans les résumés se retrouvent dans le message correspondant.
