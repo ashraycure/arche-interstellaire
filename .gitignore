@@ -10,3 +10,6 @@ __pycache__/
 dist/
 .DS_Store
 Thumbs.db
+
+# Reconstructible par outils/analyse/preparer_lots.py
+sources/hfr/lots/
