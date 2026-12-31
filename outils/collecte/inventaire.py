@@ -228,11 +228,12 @@ class Inventory:
             field = {"autre_version": "versions_voisines", "incertain": "a_verifier"}.get(m["verdict"])
             if not field:
                 continue
-            for here, there in ((image, candidate), (candidate, image)):
+            for here, there, role in ((image, candidate, "candidat"), (candidate, image, "image")):   # role : celui de la voisine
                 a, b = self.group_of[here["_n"]], self.group_of[there["_n"]]
                 if a is not b and b["id"] not in [x["id"] for x in a[field]]:
                     a[field].append({"id": b["id"], "nom": b["nom"], "fichier": b["meilleure_version"], "adresse": there["url"], "source": there["source"],
-                                     "message": there["premier_message"], "methode": m["methode"], "controle": m["controle"], "note": m["note"]})
+                                     "message": there["premier_message"], "methode": m["methode"], "controle": m["controle"],
+                                     "note": m["note"], "role_dans_la_note": role})
 
     def _describe(self, members):
         first = members[0]

@@ -2,10 +2,13 @@
 
 Lit sources/hfr/lots/index.jsonl et sources/hfr/etiquettes/lot-NNN.jsonl.
 Si tout est conforme, écrit sources/hfr/etiquettes.jsonl et sources/hfr/rapport-1.4.md.
+Avec --source, fait de même dans le dossier d'une autre source, avec les thèmes de la version 3 de la grille.
 Bibliothèque standard seulement, aucun accès réseau.
 Usage (depuis la racine du projet) :
     python -I -X utf8 outils/analyse/valider_etiquettes.py              tout contrôler, puis fusionner
     python -I -X utf8 outils/analyse/valider_etiquettes.py --lot 7 12   contrôler ces lots seulement
+    python -I -X utf8 outils/analyse/valider_etiquettes.py --source futura [--lot 7 12]
+                                                    autre source : futura, strangepaths, astronautique, pages
 Code de sortie : 0 si conforme, 1 sinon.
 """
 import argparse
@@ -16,10 +19,12 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-HFR = ROOT / "sources" / "hfr"
+# Avec -I, Python n'ajoute pas le dossier du script aux chemins d'import.
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from preparer_lots import SOURCE_TYPES, load_texts, source_folder  # noqa: E402
 
-# Grille en version 2 : docs/projet/briefs/1.4-tri-messages.md, partie B.
+# Grille : docs/projet/briefs/1.4-tri-messages.md, partie B. Version 2 pour le fil, version 3 pour les autres sources.
 NATURES = ["technique_arche", "technique_contexte", "humain", "fiction", "meta", "hors_sujet"]
 THEMES = [
     "geometrie_dimensions", "paroi_structure", "habitat_interieur", "ecosysteme_climat", "eclairage",
@@ -28,6 +33,8 @@ THEMES = [
     "systemes_internes", "navigation_communication", "vaisseaux_annexes", "risques_pannes", "bilan_masse",
     "societe", "motivations", "vie_extraterrestre", "astronomie", "physique_generale", "diffusion_projet",
 ]
+THEMES_V3 = THEMES + ["conscience", "science_fiction", "exploitation_asteroides", "noms_des_arches",
+                      "habitats_spatiaux", "technologie_spatiale"]
 IMPORTANCES = [0, 1, 2, 3]
 FLAGS = ["chiffres", "calcul", "image_commentee", "image_non_commentee", "modifie_design", "valeur_divergente",
          "speculatif", "nomme_element", "renvoi_auteur", "renvoi_tiers", "reponse_objection"]
@@ -71,7 +78,7 @@ def check_list(field, value, allowed, free=None):
     return errors
 
 
-def check_label(e):
+def check_label(e, theme_list=THEMES):
     """Erreurs de schéma d'une étiquette."""
     if not isinstance(e, dict):
         return ["un objet JSON est attendu"]
@@ -82,7 +89,7 @@ def check_label(e):
     if "nature" in e and e["nature"] not in NATURES:
         errors.append(not_allowed("nature", e["nature"], NATURES))
     if "themes" in e:
-        errors += check_list("themes", e["themes"], THEMES, FREE_THEME)
+        errors += check_list("themes", e["themes"], theme_list, FREE_THEME)
     # type() et non isinstance : true vaudrait 1.
     if "importance" in e and (type(e["importance"]) is not int or e["importance"] not in IMPORTANCES):
         errors.append(f"importance : {show(e['importance'])} (attendu un entier parmi 0, 1, 2, 3)")
@@ -106,7 +113,7 @@ def unique_keys(pairs):
     return dict(pairs)
 
 
-def check_lot(path, expected):
+def check_lot(path, expected, theme_list=THEMES):
     """Renvoie (étiquettes, erreurs) pour un fichier de lot."""
     try:
         text = path.read_bytes().decode("utf-8-sig")
@@ -125,8 +132,9 @@ def check_lot(path, expected):
             errors.append(f"ligne {n} : JSON illisible ({exc})")
             continue
         ident = e.get("id") if isinstance(e, dict) else None
-        place = f"ligne {n}, {ident if isinstance(ident, str) and re.fullmatch(r't[0-9]+', ident) else 'id ' + show(ident)}"
-        errors += [f"{place} : {x}" for x in check_label(e)]
+        known = isinstance(ident, str) and (ident in expected or re.fullmatch(r"t[0-9]+", ident))
+        place = f"ligne {n}, {ident if known else 'id ' + show(ident)}"
+        errors += [f"{place} : {x}" for x in check_label(e, theme_list)]
         if isinstance(ident, str):
             lines_by_id.setdefault(ident, []).append(n)
             labels.append(e)
@@ -139,8 +147,8 @@ def check_lot(path, expected):
     return labels, errors
 
 
-def table(title, count, order, total):
-    lines = [f"| {title} | Messages | Part |", "|---|---:|---:|"]
+def table(title, count, order, total, noun="Messages"):
+    lines = [f"| {title} | {noun} | Part |", "|---|---:|---:|"]
     lines += [f"| {k} | {count[k]} | {100 * count[k] / total:.1f} % |" for k in order]
     return lines + [""]
 
@@ -150,45 +158,57 @@ def one_line(text):
     return re.sub(r"([\\`*_\[\]<>|])", r"\\\1", " ".join(text.split()))
 
 
-def write_report(messages, labels):
+def location(m):
+    """Date et emplacement d'un texte, pour les listes du rapport."""
+    if "nature_texte" in m:
+        return f"{m['date'][:10]}, {m['nature_texte']} « {one_line(m['titre'])} »"
+    thread = f"fil « {one_line(m['titre_fil'])} », " if m.get("titre_fil") else ""
+    return f"{m['date'][:10]}, {thread}page {m['page']}"
+
+
+def write_report(messages, labels, source="hfr", theme_list=THEMES):
+    pages = source == "pages"
+    noun, title = ("Textes", "Tri des textes de l'auteur") if pages else ("Messages", "Tri des messages de l'auteur")
+    if source != "hfr":
+        title += f" (source : {source})"
     total = len(messages)
     pairs = [(m, labels[m["id"]]) for m in messages]
     es = [e for _, e in pairs]
     themes = Counter(t for e in es for t in e["themes"])
-    free_themes = Counter({t: n for t, n in themes.items() if t not in THEMES})
+    free_themes = Counter({t: n for t, n in themes.items() if t not in theme_list})
     years = sorted({m["date"][:4] for m in messages})
     by_year = Counter((m["date"][:4], e["nature"]) for m, e in pairs)
     major = [(m, e) for m, e in pairs if e["importance"] == 3]
     doubts = [(m, e) for m, e in pairs if e["a_revoir"].strip()]
     notes = [(m, e) for m, e in pairs if e["note"].strip()]
 
-    r = ["# Rapport 1.4 — Tri des messages de l'auteur", "",
+    r = [f"# Rapport 1.4 — {title}", "",
          "Produit par `outils/analyse/valider_etiquettes.py`, ne pas modifier à la main.", "",
-         f"{total} messages étiquetés, du {messages[0]['date'][:10]} au {messages[-1]['date'][:10]}.", "",
+         f"{total} {noun.lower()} étiquetés, du {messages[0]['date'][:10]} au {messages[-1]['date'][:10]}.", "",
          "## Par nature", ""]
-    r += table("Nature", Counter(e["nature"] for e in es), NATURES, total)
-    r += ["## Par thème", "", "Un message peut porter plusieurs thèmes, ou aucun.", ""]
-    r += table("Thème", themes, sorted(THEMES, key=lambda t: (-themes[t], t)), total)
-    r += [f"Messages sans thème : {sum(not e['themes'] for e in es)}.", "", "### Thèmes libres", ""]
-    r += table("Thème", free_themes, sorted(free_themes, key=lambda t: (-free_themes[t], t)), total) \
+    r += table("Nature", Counter(e["nature"] for e in es), NATURES, total, noun)
+    r += ["## Par thème", "", f"Un {noun.lower()[:-1]} peut porter plusieurs thèmes, ou aucun.", ""]
+    r += table("Thème", themes, sorted(theme_list, key=lambda t: (-themes[t], t)), total, noun)
+    r += [f"{noun} sans thème : {sum(not e['themes'] for e in es)}.", "", "### Thèmes libres", ""]
+    r += table("Thème", free_themes, sorted(free_themes, key=lambda t: (-free_themes[t], t)), total, noun) \
         if free_themes else ["Aucun.", ""]
     r += ["## Par importance", ""]
-    r += table("Importance", Counter(e["importance"] for e in es), IMPORTANCES, total)
-    r += ["## Par année", "", "| Année | Messages | " + " | ".join(NATURES) + " |",
+    r += table("Importance", Counter(e["importance"] for e in es), IMPORTANCES, total, noun)
+    r += ["## Par année", "", f"| Année | {noun} | " + " | ".join(NATURES) + " |",
           "|---|---:|" + "---:|" * len(NATURES)]
     for a in years:
         values = [by_year[a, n] for n in NATURES]
         r.append(f"| {a} | {sum(values)} | " + " | ".join(map(str, values)) + " |")
     r += ["", "## Par drapeau", ""]
-    r += table("Drapeau", Counter(d for e in es for d in e["drapeaux"]), FLAGS, total)
-    r += [f"## Messages d'importance 3 ({len(major)})", ""]
-    r += [f"- `{m['id']}` ({m['date'][:10]}, page {m['page']}) — {', '.join(e['themes']) or 'sans thème'} : "
+    r += table("Drapeau", Counter(d for e in es for d in e["drapeaux"]), FLAGS, total, noun)
+    r += [f"## {noun} d'importance 3 ({len(major)})", ""]
+    r += [f"- `{m['id']}` ({location(m)}) — {', '.join(e['themes']) or 'sans thème'} : "
           f"{one_line(e['resume'])}" for m, e in major] or ["Aucun."]
     r += ["", f"## Classements à revoir ({len(doubts)})", ""]
-    r += [f"- `{m['id']}` ({m['date'][:10]}, page {m['page']}) — {one_line(e['a_revoir'])}"
+    r += [f"- `{m['id']}` ({location(m)}) — {one_line(e['a_revoir'])}"
           for m, e in doubts] or ["Aucun."]
     r += ["", f"## Notes sur le contenu ({len(notes)})", ""]
-    r += [f"- `{m['id']}` ({m['date'][:10]}, page {m['page']}) — {one_line(e['note'])}"
+    r += [f"- `{m['id']}` ({location(m)}) — {one_line(e['note'])}"
           for m, e in notes] or ["Aucune."]
     return "\n".join(r) + "\n"
 
@@ -200,20 +220,28 @@ def read_jsonl(path):
 
 def main():
     p = argparse.ArgumentParser(description="Contrôle et fusion des étiquettes de l'étape 1.4.")
+    p.add_argument("--source", choices=SOURCE_TYPES, default="hfr", help="textes étiquetés (défaut : hfr, le fil)")
     p.add_argument("--lot", type=int, nargs="+", metavar="N", help="contrôler ces lots seulement, sans fusionner")
-    p.add_argument("--etiquettes", type=Path, default=HFR / "etiquettes", metavar="DOSSIER",
+    p.add_argument("--etiquettes", type=Path, metavar="DOSSIER",
                    help="dossier des étiquettes (pour un essai)")
-    p.add_argument("--sortie", type=Path, default=HFR, metavar="DOSSIER",
+    p.add_argument("--sortie", type=Path, metavar="DOSSIER",
                    help="dossier de la fusion et du rapport (pour un essai)")
     args = p.parse_args()
 
-    index_path = HFR / "lots" / "index.jsonl"
+    folder = source_folder(args.source)
+    label_folder, output = args.etiquettes or folder / "etiquettes", args.sortie or folder
+    theme_list = THEMES if args.source == "hfr" else THEMES_V3
+    noun = "textes" if args.source == "pages" else "messages"
+    prepare = "outils/analyse/preparer_lots.py" + ("" if args.source == "hfr" else f" --source {args.source}")
+
+    index_path = folder / "lots" / "index.jsonl"
     if not index_path.is_file():
-        sys.exit("Index absent : lancer d'abord outils/analyse/preparer_lots.py")
+        sys.exit(f"Index absent : lancer d'abord {prepare}")
     index = read_jsonl(index_path)
-    messages = [m for m in read_jsonl(HFR / "messages.jsonl") if m["est_auteur_arche"]]
+    messages = load_texts(args.source)
     if sorted(i for x in index for i in x["ids"]) != sorted(m["id"] for m in messages):
-        sys.exit("Les lots ne correspondent plus à messages.jsonl : relancer outils/analyse/preparer_lots.py")
+        archive = "l'archive" if args.source == "pages" else "messages.jsonl"
+        sys.exit(f"Les lots ne correspondent plus à {archive} : relancer {prepare}")
 
     known = {x["lot"] for x in index}
     chosen = index
@@ -225,16 +253,16 @@ def main():
 
     labels, faulty, total = {}, 0, 0
     for x in chosen:
-        read, errors = check_lot(args.etiquettes / f"{x['lot']}.jsonl", x["ids"])
+        read, errors = check_lot(label_folder / f"{x['lot']}.jsonl", x["ids"], theme_list)
         if errors:
             faulty, total = faulty + 1, total + len(errors)
             print(f"{x['lot']} : {len(errors)} erreur(s)")
             print("".join(f"  - {e}\n" for e in errors))
         elif args.lot:
-            print(f"{x['lot']} : conforme ({len(read)} messages)")
+            print(f"{x['lot']} : conforme ({len(read)} {noun})")
         labels.update((e["id"], e) for e in read)
     if not args.lot:
-        for f in sorted(args.etiquettes.glob("*")):
+        for f in sorted(label_folder.glob("*")):
             if f.suffix != ".jsonl" or f.stem not in known:
                 faulty, total = faulty + 1, total + 1
                 print(f"{f.name} : fichier en trop, ne correspond à aucun lot\n")
@@ -243,15 +271,16 @@ def main():
         print(f"{total} erreur(s) dans {faulty} fichier(s) sur {len(chosen)} lot(s) contrôlé(s)."
               + ("" if args.lot else " Fusion non effectuée : une fusion antérieure éventuelle n'est pas à jour."))
         return 1
-    print(f"{len(chosen)} lot(s) conforme(s), {len(labels)} messages.")
+    print(f"{len(chosen)} lot(s) conforme(s), {len(labels)} {noun}.")
     if args.lot:
         return 0
 
-    args.sortie.mkdir(parents=True, exist_ok=True)
-    (args.sortie / "etiquettes.jsonl").write_text(
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "etiquettes.jsonl").write_text(
         "".join(json.dumps({c: labels[m["id"]][c] for c in FIELDS}, ensure_ascii=False) + "\n" for m in messages),
         encoding="utf-8", newline="\n")
-    (args.sortie / "rapport-1.4.md").write_text(write_report(messages, labels), encoding="utf-8", newline="\n")
+    (output / "rapport-1.4.md").write_text(
+        write_report(messages, labels, args.source, theme_list), encoding="utf-8", newline="\n")
     print("Écrits : etiquettes.jsonl et rapport-1.4.md")
     return 0
 

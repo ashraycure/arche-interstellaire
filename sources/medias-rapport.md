@@ -264,149 +264,19 @@ Aucune.
 
 Fichiers des lots de `sources/analyses/images/index.jsonl` pour lesquels l'inventaire a une meilleure version de la même image. « Déjà dans » : cette version est elle-même dans un lot, il suffit de ne pas décrire la moins bonne.
 
-| Lot | Fichier actuel | Meilleure version | Dimensions | Action |
-|---|---|---|---|---|
-| lot-001 | sources/hfr/medias/t7640805-01.png | sources/futura/medias/fs-422654-01.png | 1498×1418 | à substituer |
-| lot-003 | sources/hfr/medias/t10418249-01.jpg | sources/strangepaths/medias/sp-article-fr-10.jpg | 500×332 | à substituer |
-| lot-011 | sources/hfr/medias/t17937843-02.png | sources/hfr/medias/t58487733-02.png | 878×522 | déjà dans lot-022 |
-| lot-011 | sources/hfr/medias/t21388011-02.jpg | sources/hfr/medias/t21388011-01.jpg | 1600×900 | déjà dans lot-011 |
-| lot-012 | sources/hfr/medias/t31320566-04.png | sources/futura/medias/fs-4136719-01.png | 834×511 | à substituer |
-| lot-019 | sources/hfr/medias/t49828372-01.png | sources/futura/medias/fs-5731383-01.jpg | 839×629 | à substituer |
-| lot-021 | sources/hfr/medias/t58053251-02.png | sources/strangepaths/medias/sp-1063-01.png | 1137×788 | à substituer |
-| lot-021 | sources/hfr/medias/t58053251-03.png | sources/strangepaths/medias/sp-1063-02.png | 1137×578 | à substituer |
-| lot-021 | sources/hfr/medias/t58053251-04.png | sources/strangepaths/medias/sp-1063-03.png | 1137×578 | à substituer |
-| lot-021 | sources/hfr/medias/t58053251-05.png | sources/strangepaths/medias/sp-1063-04.png | 1022×700 | à substituer |
-| lot-022 | sources/hfr/medias/t58053251-06.png | sources/strangepaths/medias/sp-1063-05.png | 1166×823 | à substituer |
-| lot-022 | sources/hfr/medias/t58053251-07.png | sources/futura/medias/fs-422654-01.png | 1498×1418 | à substituer |
-| lot-026 | sources/hfr/medias/t74556255-01.png | sources/hfr/medias/t56998013-01.png | 703×512 | déjà dans lot-021 |
-| lot-027 | sources/hfr/medias/t7645011-01.jpg | sources/futura/medias/fs-422654-01.png | 1498×1418 | à substituer |
-| lot-027 | sources/hfr/medias/t7645011-02.jpg | sources/hfr/medias/t7640805-02.png | 643×655 | déjà dans lot-001 |
-| lot-033 | sources/hfr/medias/t58177673-03.png | sources/hfr/medias/t58177673-02.png | 1920×1080 | déjà dans lot-033 |
-| lot-033 | sources/hfr/medias/t58388675-03.png | sources/hfr/medias/t58388675-01.png | 766×833 | déjà dans lot-033 |
-| lot-033 | sources/hfr/medias/t58388675-04.png | sources/hfr/medias/t58388675-02.png | 515×582 | déjà dans lot-033 |
+Aucune.
 
 ## Images à ajouter en nouveaux lots
 
 ### Images du fil retrouvées, absentes des lots
 
-| Fichier | Nom | Dimensions | Date | De l'auteur | Message | Versions voisines |
-|---|---|---|---|---|---|---|
-| sources/strangepaths/medias/sp-c294-08.png | d100alcp1.th.png | 1024×768 | 2006-07-27 | oui | t9051233 |  |
-| sources/strangepaths/medias/sp-c294-05.png | d10alfb9.th.png | 1024×768 | 2006-07-27 | oui | t9051233 |  |
-| sources/strangepaths/medias/sp-c294-07.png | d50aliy6.th.png | 1024×768 | 2006-07-27 | oui | t9051233 |  |
-| sources/strangepaths/medias/sp-c294-06.png | d25alwr7.th.png | 1024×768 | 2006-07-27 | oui | t9051233 |  |
-| sources/strangepaths/medias/sp-article-fr-15.png | maccftei5.png | 640×560 | 2007-01-19 | oui | t10418249 |  |
-| sources/futura/medias/fs-995624-01.gif | campsdebaseorbitalfs1.gif | 604×598 | 2007-02-12 | oui | t10655937 |  |
-| sources/strangepaths/medias/sp-819-01.png | reacteurmhdom5.png | 640×401 | 2007-06-09 | oui | t11773770 |  |
-| sources/futura/medias/fs-3737252-02.png | Arche_enveloppe.png | 765×404 | 2007-09-29 | oui | t33552392 |  |
-| sources/space-nation/medias/sn-propulsion-a-monoergol-01.gif | monoergol.gif | 230×368 | 2007-12-15 | oui | t33046017 |  |
-| sources/astronautique/medias/cs-219908-01.gif | Interstellar_ark.gif | 800×578 | 2010-10-24 | oui | t24363491 | fs-3930449-01.png |
-| sources/futura/medias/fs-3737252-04.png | Compartiments_climatiques_arche_interstellaire.png | 800×465 | 2011-09-12 | oui | t27738732 | t58487733-01.png, t53444368-01.jpg |
-| sources/futura/medias/fs-3737252-03.png | 388px-Arche_coupe_paroi_&_ocean.png | 388×600 | 2011-09-14 | oui | t32528633 | t50363041-01.png, bordhaxagonepetit.png |
-| sources/futura/medias/fs-3737252-01.png | 800px-Interstellar_ark_dimensions.png | 800×539 | 2011-10-11 | oui | t33552392 | fs-4597112-01.png, t42071033-02.png, sp-1246-01.png |
-| sources/futura/medias/fs-3752053-02.png | d889fe0c2cd2525ba15047fbca7ffaa7ca9695d5.png | 522×56 | 2011-10-22 | oui | t28163402 |  |
-| sources/futura/medias/fs-3752053-03.jpg | c72c9a4f34fbee06364de140951caceef84e7518.jpeg | 500×192 | 2011-10-22 | oui | t28163402 |  |
-| sources/futura/medias/fs-3752053-01.png | 43082683923d7261a784bc4a7417524fab130a0d.png | 455×97 | 2011-10-22 | oui | t28163402 |  |
-| sources/futura/medias/fs-3930449-01.png | 800px-Arche_accélération.png | 800×464 | 2012-01-13 | oui | t32526944 | cs-219908-01.gif, fs-4477172-01.jpg, cs-112268-01.png, 90f910acddee7ed14bf80a0fd90853d6e6086479.png |
-| sources/futura/medias/fs-3930449-03.png | 800px-Arche_freinage.png | 800×462 | 2012-01-13 | oui | t32526944 |  |
-| sources/futura/medias/fs-3930449-02.png | 800px-Arche_vol_libre.png | 800×463 | 2012-01-13 | oui | t32526944 |  |
-| sources/futura/medias/fs-3927662-02.png | 800px-Changement_de_trajectoire.png | 961×644 | 2012-02-25 | oui | t32526944 | t8790495-01.jpg |
-| sources/futura/medias/fs-3934122-02.png | 800px-Arche_moyeu.png | 1187×765 | 2012-03-01 | oui | t30748051 | sp-article-fr-20.jpg |
+Aucune.
 
 ### Images des autres sources sans équivalent dans le fil
 
 Les formules et les images de présentation des vidéos ne sont pas listées.
 
-| Fichier | Nom | Dimensions | Date | De l'auteur | Message | Versions voisines |
-|---|---|---|---|---|---|---|
-| sources/strangepaths/medias/sp-article-fr-18.jpg | arche-esquisse.jpg | 640×584 | 2007-02-14 | oui | sp-article-fr |  |
-| sources/strangepaths/medias/sp-article-fr-20.jpg | arche-moyeu.jpg | 640×485 | 2007-02-14 | oui | sp-article-fr | t8723385-02.jpg, t8834348-01.jpg, fs-3934122-02.png |
-| sources/futura/medias/fs-3027883-01.jpg | reactions.jpg | 400×542 | 2007-02-14 | oui | sp-article-fr |  |
-| sources/strangepaths/medias/sp-article-fr-21.jpg | arche-sol.jpg | 568×431 | 2007-02-14 | oui | sp-article-fr | t8723385-01.jpg |
-| sources/strangepaths/medias/sp-article-fr-09.jpg | epsilon-eridani-artiste.jpg | 600×450 | 2007-02-14 | oui | sp-article-fr |  |
-| sources/strangepaths/medias/sp-article-fr-17.jpg | the-wild-swans.jpg | 644×400 | 2007-02-14 | oui | sp-article-fr |  |
-| sources/strangepaths/medias/sp-article-fr-19.jpg | arche-coupe.jpg | 640×530 | 2007-02-14 | oui | sp-article-fr | t8510226-01.jpg, t8718923-01.gif, sp-989-01.jpg |
-| sources/strangepaths/medias/sp-article-fr-07.jpg | epsilon-eridani-dist.jpg | 640×485 | 2007-02-14 | oui | sp-article-fr |  |
-| sources/strangepaths/medias/sp-article-fr-08.jpg | epsilon-eridani-syst.jpg | 800×652 | 2007-02-14 | oui | sp-article-fr |  |
-| sources/strangepaths/medias/sp-c212-01.jpg | RWFig7.jpg | 300×350 | 2007-02-19 | oui | sp-c212 |  |
-| sources/futura/medias/fs-1006146-01.png | 500px-Stellar_evolution_sun.svg.png | 500×438 | 2007-03-05 | oui | fs-1006146 |  |
-| sources/strangepaths/medias/sp-686-01.jpg | archetensiongm9.jpg | 650×818 | 2007-04-23 | oui | sp-686 |  |
-| sources/strangepaths/medias/sp-741-01.gif | Gfr.gif | 400×401 | 2007-05-14 | oui | sp-741 |  |
-| sources/strangepaths/medias/sp-846-01.gif | logo_01.gif | 119×107 | 2007-06-18 | oui | sp-846 |  |
-| sources/futura/medias/fs-1189132-01.gif | Bussard_ramjet.gif | 500×493 | 2007-07-08 | oui | sp-887 |  |
-| sources/strangepaths/medias/sp-956-01.png | crosssectionme6.png | 574×543 | 2007-08-28 | oui | sp-956 |  |
-| sources/strangepaths/medias/sp-958-01.jpg | fusion_star_system.jpg | 390×291 | 2007-08-28 | oui | sp-958 |  |
-| sources/strangepaths/medias/sp-989-01.jpg | f993fe85b836626b9beae1d007b72.jpg | 800×1391 | 2007-09-17 | oui | sp-989 | sp-article-fr-19.jpg |
-| sources/futura/medias/fs-2998987-01.jpg | ramjet-side-text.jpg | 600×410 | 2007-12-15 | oui | sp-1084 |  |
-| sources/strangepaths/medias/sp-1084-44.gif | se4075798002.gif | 440×188 | 2007-12-15 | oui | sp-1084 |  |
-| sources/strangepaths/medias/sp-1084-42.png | US3530497_-_Hirsch-Meek_fusor.png | 312×409 | 2007-12-15 | oui | sp-1084 |  |
-| sources/strangepaths/medias/sp-1084-45.gif | se4075798003.gif | 440×295 | 2007-12-15 | oui | sp-1084 |  |
-| sources/strangepaths/medias/sp-1106-04.jpg | 080116-black2-vmed-5p.standard.jpg | 185×298 | 2008-01-19 | oui | sp-1106 |  |
-| sources/strangepaths/medias/sp-1106-02.gif | tnl072369tf00004.gif | 75×97 | 2008-01-19 | oui | sp-1106 |  |
-| sources/strangepaths/medias/sp-1106-01.gif | tnl072369tf00002.gif | 75×68 | 2008-01-19 | oui | sp-1106 |  |
-| sources/strangepaths/medias/sp-1106-03.gif | tnl072369tf00003.gif | 75×81 | 2008-01-19 | oui | sp-1106 |  |
-| sources/strangepaths/medias/sp-c31840-01.gif | perc.gif | 423×422 | 2008-01-27 | oui | sp-c31840 |  |
-| sources/strangepaths/medias/sp-c38631-01.png | e4e958981eed1b09f29e256b39054.png | 525×513 | 2008-02-23 | oui | sp-c38631 |  |
-| sources/strangepaths/medias/sp-1173-02.jpg | sanstitre3copiergi8.jpg | 846×494 | 2008-03-22 | oui | sp-1173 |  |
-| sources/strangepaths/medias/sp-1240-02.gif | b2bc15e87f63c3cffcc8135ae8f9092e1f5df9cf.gif | 170×31 | 2008-04-24 | oui | cs-90362 |  |
-| sources/strangepaths/medias/sp-1240-03.gif | 56c0f4e8f34c7967b0f5d4490908f9ef3650eaf9.gif | 188×35 | 2008-04-24 | oui | cs-90362 |  |
-| sources/strangepaths/medias/sp-c50668-01.gif | atmosph.gif | 380×327 | 2008-05-01 | oui | sp-c50668 |  |
-| sources/strangepaths/medias/sp-1239-01.png | aebf6d55402133bd8972c034abbc0.png | 900×691 | 2008-05-17 | oui | sp-1239 |  |
-| sources/strangepaths/medias/sp-1246-02.gif | a98211d79746b1429f8d73394884cfbadfa0f92c.gif | 267×51 | 2008-06-01 | oui | sp-1246 |  |
-| sources/strangepaths/medias/sp-1246-01.png | 79babf6a3e95a7d99b676a051b9f3.png | 851×563 | 2008-06-01 | oui | sp-1246 | fs-3737252-01.png |
-| sources/strangepaths/medias/sp-1247-01.png | 786ea21e238e5906576e69c6c0be3.png | 707×542 | 2008-06-02 | oui | sp-1247 |  |
-| sources/strangepaths/medias/sp-1248-01.png | 453b1b9567442d9f7afd9a30fb424.png | 800×640 | 2008-06-03 | oui | sp-1248 | t9944471-01.png |
-| sources/futura/medias/fs-1797770-02.gif | 069e61ff7e6b04e93f8015d5815c9.gif | 392×176 | 2008-07-12 | oui | fs-1797770 |  |
-| sources/futura/medias/fs-1797770-01.gif | 91a84384cd6ce5d95c8bb14f1ded4.gif | 369×314 | 2008-07-12 | oui | fs-1797770 |  |
-| sources/strangepaths/medias/sp-1253-02.gif | 1e3d0cf08edff60e6b173f967c8ce7b59af1b453.gif | 75×29 | 2008-07-13 | oui | sp-1253 |  |
-| sources/futura/medias/fs-2002177-01.png | 72d6e71790f22d81fbe6c34bce7e7.png | 729×515 | 2008-11-12 | oui | fs-2002177 |  |
-| sources/astronautique/medias/cs-112268-01.png | b7d3de031459c0630eb0d645a4c17.png | 640×529 | 2008-11-13 | oui | cs-112268 | fs-3930449-01.png |
-| sources/strangepaths/medias/sp-1262-01.png | ac7843337ca527ffbf90351c35ebd.png | 1500×770 | 2008-11-16 | oui | sp-1262 |  |
-| sources/strangepaths/medias/sp-1305-02.gif | 12lys.gif | 640×480 | 2009-07-01 | oui | sp-1305 |  |
-| sources/strangepaths/medias/sp-1307-01.png | habstar.png | 640×434 | 2009-07-10 | oui | sp-1307 |  |
-| sources/futura/medias/fs-3596739-01.jpg | fig4-outr.jpg | 452×220 | 2011-06-15 | oui | fs-3596739 |  |
-| sources/futura/medias/fs-3737395-01.png | hypertelescope exo earth imager.png | 1075×726 | 2011-10-11 | oui | fs-3737395 |  |
-| sources/futura/medias/fs-3866638-04.png | 800px-Trajet_arche.png | 800×588 | 2012-01-13 | oui | fs-3866638 |  |
-| sources/futura/medias/fs-3927578-02.gif | img43.gif | 782×413 | 2012-02-25 | oui | fs-3927578 |  |
-| sources/futura/medias/fs-3927578-01.jpg | 800px-Proper_motion.JPG | 800×503 | 2012-02-25 | oui | fs-3927578 |  |
-| sources/futura/medias/fs-3927662-01.png | Géometrie_de_la_poussée.png | 904×520 | 2012-02-25 | oui | fs-3927662 |  |
-| sources/futura/medias/fs-3929258-01.png | sondes arche.png | 1012×593 | 2012-02-26 | oui | fs-3929258 |  |
-| sources/space-nation/medias/sn-accueil-01.gif | ark_corola.gif | 100×95 | 2013-04-24 | oui | sn-accueil |  |
-| sources/futura/medias/fs-4477172-01.jpg | arche 3 config.jpg | 590×1024 | 2013-04-25 | oui | fs-4477172 | fs-3930449-01.png |
-| sources/futura/medias/fs-4595086-01.png | centre poussée arche.png | 683×384 | 2013-09-07 | oui | fs-4595086 |  |
-| sources/futura/medias/fs-4595978-01.png | arche-monomat.png | 771×667 | 2013-09-08 | oui | fs-4595978 |  |
-| sources/futura/medias/fs-4597112-01.png | arche-dimensions.png | 757×691 | 2013-09-09 | oui | fs-4597112 | fs-3737252-01.png, t42071033-02.png |
-| sources/futura/medias/fs-4598135-01.png | arche-torons.png | 998×637 | 2013-09-10 | oui | fs-4598135 |  |
-| sources/futura/medias/fs-5459997-01.png | diapositive19.png | 960×720 | 2016-01-09 | oui | fs-5459997 | t47926169-01.png |
-| sources/futura/medias/fs-5484666-01.jpg | courbe-fonction-derivee.jpg | 509×559 | 2016-02-01 | oui | fs-5484666 |  |
-| sources/futura/medias/fs-5731417-01.jpg | arche-congress.jpg | 840×612 | 2016-11-11 | oui | fs-5731417 | t49841072-01.png |
-| sources/futura/medias/fs-5744621-04.jpg | Diapositive34.jpg | 959×719 | 2016-11-24 | oui | fs-5744621 | t16839090-02.jpg |
-| sources/futura/medias/fs-5744621-05.png | Diapositive28.PNG | 960×720 | 2016-11-24 | oui | fs-5744621 | t40956828-01.jpg |
-| sources/futura/medias/fs-5744621-03.png | Diapositive24.PNG | 960×720 | 2016-11-24 | oui | fs-5744621 |  |
-| sources/futura/medias/fs-5744621-02.png | Diapositive23.PNG | 960×720 | 2016-11-24 | oui | fs-5744621 |  |
-| sources/futura/medias/fs-5744623-05.png | Diapositive33.PNG | 960×720 | 2016-11-24 | oui | fs-5744623 | t53444368-05.jpg |
-| sources/futura/medias/fs-5744623-04.png | Diapositive32.PNG | 960×720 | 2016-11-24 | oui | fs-5744623 | t53444368-04.jpg |
-| sources/futura/medias/fs-5744623-01.png | Diapositive29.PNG | 960×720 | 2016-11-24 | oui | fs-5744623 | t53444368-01.jpg |
-| sources/futura/medias/fs-5744623-02.png | Diapositive30.PNG | 960×720 | 2016-11-24 | oui | fs-5744623 | t53444368-02.jpg |
-| sources/futura/medias/fs-5744623-03.png | Diapositive31.PNG | 960×720 | 2016-11-24 | oui | fs-5744623 | t53444368-03.jpg |
-| sources/futura/medias/fs-5752025-01.jpg | courbe arret proton.jpg | 637×429 | 2016-12-01 | oui | fs-5752025 |  |
-| sources/futura/medias/fs-488674-01.jpg | vaisseau1.JPG | 319×438 | 2006-01-27 |  | fs-488674 |  |
-| sources/futura/medias/fs-496186-01.jpg | PDVD_0071.JPG | 611×357 | 2006-02-02 |  | fs-496186 |  |
-| sources/strangepaths/medias/sp-c19905-01.jpg | Penning.jpg | 282×385 | 2007-11-01 |  | sp-c19905 |  |
-| sources/strangepaths/medias/sp-1128-01.png | economies.png | 480×297 | 2008-02-26 |  | sp-1128 |  |
-| sources/strangepaths/medias/sp-1152-01.png | arche.png | 886×518 | 2008-03-07 |  | sp-1152 |  |
-| sources/astronautique/medias/cs-91109-01.jpg | Orion_nucleaire_en_orbite_terrestre_1.jpg | 650×436 | 2008-04-30 |  | cs-91109 |  |
-| sources/astronautique/medias/cs-91109-02.jpg | Orion_nucleaire_en_orbite_terrestre_2.jpg | 800×347 | 2008-04-30 |  | cs-91109 |  |
-| sources/astronautique/medias/cs-91109-03.jpg | Orion_interstellaire-transatlantique.jpg | 413×300 | 2008-04-30 |  | cs-91109 |  |
-| sources/futura/medias/fs-3871609-01.jpg | spaceship.jpg | 607×443 | 2012-01-17 |  | fs-3871609 |  |
-| sources/futura/medias/fs-3871655-01.jpg | 1297436094_daedalusship2.jpg | 550×413 | 2012-01-17 |  | fs-3871655 |  |
-| sources/futura/medias/fs-4597292-01.jpg | P1010888.jpg | 2000×1513 | 2013-09-10 |  | fs-4597292 |  |
-| sources/futura/medias/fs-4924410-01.png | Trajectoire-Rosetta.png | 722×664 | 2014-08-16 |  | fs-4924410 |  |
-| sources/futura/medias/fs-4928032-01.jpg | faucon-yaka.jpg?w=439&h=436 | 439×439 | 2014-08-21 |  | fs-4928032 |  |
-| sources/futura/medias/fs-5133090-01.jpg | rendement propulsif.jpg | 582×322 | 2015-02-22 |  | fs-5133090 |  |
-| sources/futura/medias/fs-5149060-01.png | Gilga01.png | 107×75 | 2015-03-06 |  | fs-5149060 |  |
-| sources/space-nation/medias/sn-hors-page-01.png | Lune_avion.png | 800×346 |  |  |  |  |
-| sources/space-nation/medias/sn-hors-page-02.png | Lune_avion_photo.png | 1231×1123 |  |  |  |  |
+Aucune.
 
 ## Images de remplacement enregistrées à tort
 

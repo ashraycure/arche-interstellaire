@@ -19,14 +19,14 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from preparer_lots_images import (  # noqa: E402
-    OUTPUT, SECOND_LOOK_GENRES, file_hash, files_by_place, full_size, load_media, ranges, reference_key)
+    OUTPUT, SECOND_LOOK_GENRES, SOURCE_NAMES, entry_key, file_hash, load_media, ranges, source_rank)
 from valider_etiquettes import not_allowed, read_jsonl, show, unique_keys, one_line  # noqa: E402
 
 REPORT = "rapport-1.5-images.md"
 
 # Schéma : docs/projet/briefs/1.5-analyse-images.md, sections « Fiche d'une image » et « Décrire la géométrie ».
 FIELDS = ["fichier", "message", "rang", "genre", "provenance", "montre", "vue", "formes", "description",
-          "texte_lisible", "cotes", "elements", "echelle", "lisibilite", "utilite", "incertitudes"]
+          "texte_lisible", "cotes", "elements", "echelle", "lisibilite", "utilite", "incertitudes", "versions"]
 GENRES = ["schema_cote", "schema", "coupe", "rendu_3d", "graphique", "tableau", "capture", "photo",
           "illustration", "formule", "autre"]
 ORIGINS = ["auteur", "participant", "externe", "incertaine"]
@@ -37,6 +37,7 @@ SCORES = [0, 1, 2, 3]
 SHAPE_FIELDS = ["quoi", "contour", "position", "role_dans_le_dessin", "aspect", "proportion"]
 SHAPE_ROLES = ["silhouette_exterieure", "surface_interieure", "axe", "piece", "faisceau", "cote", "decor"]
 DIMENSION_FIELDS = ["quoi", "valeur", "unite"]
+VERSION_FIELDS = ["fichier", "ecart"]
 TOP_ELEMENTS = 40
 
 
@@ -72,9 +73,11 @@ def check_objects(field, value, fields, required):
     return errors
 
 
-def check_view(value, may_be_empty):
+def check_view(value, may_be_empty, formula=False):
     if not isinstance(value, str):
         return check_text("vue", value)
+    if formula:
+        return [] if value == "sans_objet" else [f"vue : {show(value)}, attendu \"sans_objet\" pour une formule"]
     if not value.strip():
         return [] if may_be_empty else ["vue : vide alors que l'utilité n'est pas 0"]
     base, sep, detail = value.partition(" : ")
@@ -94,15 +97,17 @@ def check_sheet(e):
     if "utilite" in e and not score_ok:
         errors.append(f"utilite : {show(score)} (attendu un entier parmi 0, 1, 2, 3)")
     useful = score_ok and score > 0
-    may_be_empty = not useful   # une utilité fautive est déjà signalée : pas d'erreurs en cascade
+    formula = e.get("genre") == "formule"   # transcription, vue et lisibilité dues quelle que soit l'utilité
+    may_be_empty = not useful and not formula   # une utilité fautive est déjà signalée : pas d'erreurs en cascade
     for field, allowed in (("genre", GENRES), ("provenance", ORIGINS)):
         if field in e and e[field] not in allowed:
             errors.append(not_allowed(field, e[field], allowed))
     for field in ("montre", "description", "texte_lisible", "echelle", "incertitudes"):
         if field in e:
-            errors += check_text(field, e[field], field == "montre" or (field == "description" and useful))
+            errors += check_text(field, e[field], field == "montre" or (field == "description" and useful)
+                                 or (field == "texte_lisible" and formula))
     if "vue" in e:
-        errors += check_view(e["vue"], may_be_empty)
+        errors += check_view(e["vue"], may_be_empty, formula)
     if "lisibilite" in e and e["lisibilite"] not in LEGIBILITIES and not (e["lisibilite"] == "" and may_be_empty):
         errors.append(not_allowed("lisibilite", e["lisibilite"], LEGIBILITIES))
     if "formes" in e:
@@ -117,6 +122,8 @@ def check_sheet(e):
         errors += check_objects("cotes", e["cotes"], DIMENSION_FIELDS, ["quoi", "valeur"])
     if "elements" in e:
         errors += check_elements(e["elements"])
+    if "versions" in e:   # la liste attendue dépend du lot : voir check_versions
+        errors += check_objects("versions", e["versions"], VERSION_FIELDS, VERSION_FIELDS)
     return errors
 
 
@@ -139,11 +146,27 @@ def check_reference(e, entry):
         errors.append(f"message : {show(e['message'])}, attendu {show(entry['message'])}")
     if "rang" in e and (type(e["rang"]) is not type(entry["rang"]) or e["rang"] != entry["rang"]):
         errors.append(f"rang : {show(e['rang'])}, attendu {show(entry['rang'])}")
+    if entry["type"] == "formule" and e.get("genre") in GENRES and e["genre"] != "formule":
+        errors.append(f"genre : {show(e['genre'])}, attendu \"formule\" (le lot donne cette image pour une formule)")
+    if isinstance(e.get("versions"), list):
+        errors += check_versions(e["versions"], [v["fichier"] for v in entry["versions_anterieures"]])
     found = file_hash(entry["fichier"])
     if found is None:
         errors.append("fichier : absent du disque")
     elif found != entry["sha256"]:
         errors.append("le fichier a changé depuis la préparation du lot, relancer preparer_lots_images.py")
+    return errors
+
+
+def check_versions(value, expected):
+    """Une entrée, et une seule, par version antérieure listée dans le lot."""
+    names = [v["fichier"] for v in value if isinstance(v, dict) and isinstance(v.get("fichier"), str)]
+    errors = [f"versions : version antérieure manquante : {name}" for name in expected if name not in names]
+    for name, count in Counter(names).items():
+        if name not in expected:
+            errors.append(f"versions : {show(name)} n'est pas une version antérieure listée dans le lot")
+        elif count > 1:
+            errors.append(f"versions : {name} en double")
     return errors
 
 
@@ -161,7 +184,7 @@ def find_warnings(e):
                  if "".join(c["valeur"].split()) not in text]
     if e["utilite"] == 3 and e["lisibilite"] == "mauvaise":
         warnings.append("utilité 3 avec une mauvaise lisibilité")
-    if e["utilite"] >= 2 and not e["formes"]:
+    if e["utilite"] >= 2 and not e["formes"] and e["genre"] != "formule":
         warnings.append(f"utilité {e['utilite']} sans aucune forme décrite")
     return warnings
 
@@ -211,20 +234,19 @@ def check_lot(path, entries):
 
 # Fusion et rapport
 
-def merge(lots, sheets, messages):
-    """Une ligne par fichier : la fiche d'une image est recopiée pour ses doublons."""
+def merge(lots, sheets, documents):
+    """Une ligne par fichier : la fiche d'une image est recopiée pour ses autres fichiers."""
     rows = []
     for x in lots:
         for image in x["images"]:
-            sheet = sheets[image["fichier"]]
-            for target in [image, *image["doublons"]]:
-                row = {c: sheet[c] for c in FIELDS}
-                row.update((c, target[c]) for c in ("fichier", "message", "rang"))
-                row["lot"] = x["lot"]
-                row["copie_de"] = "" if target is image else image["fichier"]
-                row["occurrences"] = [{c: o[c] for c in ("message", "rang", "contexte")} for o in target["occurrences"]]
-                rows.append(row)
-    rows.sort(key=lambda r: reference_key(r["message"], r["rang"], r["fichier"], messages))
+            sheet = {c: sheets[image["fichier"]][c] for c in FIELDS}
+            occurrences = [{c: o[c] for c in ("source", "message", "rang", "contexte")} for o in image["occurrences"]]
+            for name in [image["fichier"], *image["copies"]]:
+                rows.append({**sheet, "fichier": name, "lot": x["lot"],
+                             "copie_de": "" if name == image["fichier"] else image["fichier"],
+                             "media": image["media"], "occurrences": occurrences})
+    rows.sort(key=lambda r: (entry_key({**r, "fichier": r["copie_de"] or r["fichier"]}, documents),
+                             r["copie_de"] != "", r["fichier"]))
     return rows
 
 
@@ -236,12 +258,14 @@ def table(title, values, order):
     return lines + [""]
 
 
-def write_report(index, lots, rows, warnings, messages, media):
+def write_report(index, lots, rows, warnings, documents, media):
     sheets = [r for r in rows if not r["copie_de"]]
-    places = files_by_place(media)
 
     def item(r, text):
-        return f"- `{r['fichier']}` (`{r['message']}`, {messages[r['message']]['date'][:10]}) — {text}"
+        if not r["message"]:
+            return f"- `{r['fichier']}` (sans message ni page) — {text}"
+        date = (documents[r["message"]]["date"] or "sans date")[:10]
+        return f"- `{r['fichier']}` (`{r['message']}`, {date}) — {text}"
 
     def section(title, items, none="Aucune."):
         return ["", f"## {title} ({len(items)})", "", *(items or [none])]
@@ -252,13 +276,24 @@ def write_report(index, lots, rows, warnings, messages, media):
          "## Couverture", "",
          f"- Lots contrôlés : {len(lots)} sur {len(index)}",
          f"- Images distinctes analysées : {len(sheets)} sur {sum(len(x['images']) for x in index)}",
-         f"- Fichiers couverts : {len(rows)}, dont {len(rows) - len(sheets)} doublons (mêmes octets, fiche recopiée)"]
+         f"- Fichiers couverts : {len(rows)}, dont {len(rows) - len(sheets)} autres fichiers d'une même image "
+         "(copie, vignette, version réduite : fiche recopiée)"]
     if missing:
         r.append(f"- Lots restant à analyser : {ranges(int(x['lot'][4:]) for x in missing)}")
     r += [f"- Fiches minimales (utilité 0) : {sum(e['utilite'] == 0 for e in sheets)}",
           f"- Formes décrites : {sum(len(e['formes']) for e in sheets)}",
           f"- Cotes relevées : {sum(len(e['cotes']) for e in sheets)}", "",
           "Les tableaux et les listes comptent les images distinctes.", ""]
+    r += ["## Par source", "",
+          "« Présentes » : images qui apparaissent dans la source, une même image pouvant compter dans plusieurs. "
+          "« Fichier décrit » : images dont le fichier décrit vient de cette source.", "",
+          "| Source | Présentes | Fichier décrit |", "|---|---:|---:|"]
+    present = Counter(s for e in sheets for s in {o["source"] for o in e["occurrences"]})
+    described = Counter(media[e["media"]]["main_file"]["source"] for e in sheets)
+    r += [f"| {SOURCE_NAMES.get(s, s)} | {present[s]} | {described[s]} |"
+          for s in sorted({*present, *described}, key=lambda s: (source_rank(s), s))]
+    without = sum(not e["occurrences"] for e in sheets)
+    r += [f"| Sans aucune apparition connue | {without} | |"] * bool(without) + [""]
     r += ["## Par genre", "", *table("Genre", [e["genre"] for e in sheets], GENRES)]
     r += ["## Par provenance", "", *table("Provenance", [e["provenance"] for e in sheets], ORIGINS)]
     r += ["## Par vue", "", *table("Vue", [e["vue"].strip().partition(" : ")[0] for e in sheets], VIEWS + [""])]
@@ -276,15 +311,21 @@ def write_report(index, lots, rows, warnings, messages, media):
         r += ["", "Utilité 3 et genre " + ", ".join(f"`{g}`" for g in SECOND_LOOK_GENRES) + ". Préparer leurs lots :", "",
               "```", "python -I -X utf8 outils/analyse/preparer_lots_images.py --relecture "
                      "--sortie sources/analyses/images-relecture", "```"]
+    versioned = [e for e in sheets if e["versions"]]
+    r += section("Images à versions", ["\n".join([
+        item(e, one_line(e["montre"])),
+        *(f"  - par rapport à `{v['fichier']}` : {one_line(v['ecart'])}" for v in e["versions"])]) for e in versioned])
     reduced = []
     for e in sheets:
-        record = media[e["fichier"]]
-        states = [s for s, key in (("vignette", "vignette"), ("tronquée", "tronque")) if record.get(key)]
-        if e["utilite"] >= 2 and states and not full_size(e["fichier"], media, places):
+        record = media[e["media"]]
+        states = [label for label, wanted in (
+            ("vignette", record["main_file"]["vignette"]),
+            ("largeur réduite", record["taille_reelle_manquante"] and not record["main_file"]["vignette"]),
+            ("tronquée", record["main_file"].get("tronque"))) if wanted]
+        if e["utilite"] >= 2 and states:
             reduced.append(item(e, f"{', '.join(states)}, utilité {e['utilite']} : {one_line(e['montre'])}"))
-    r += section("Images utiles disponibles seulement en vignette ou tronquées", reduced)
-    r += ["", "Utilité 2 ou 3 : à rechercher en priorité à la reprise des archives. "
-              "Une vignette dont la taille réelle est aussi archivée n'est pas listée."]
+    r += section("Images utiles disponibles seulement en vignette, réduites ou tronquées", reduced)
+    r += ["", "Utilité 2 ou 3 : à rechercher en priorité si les archives sont reprises."]
     r += section("Incertitudes des images utiles", [item(e, one_line(e["incertitudes"])) for e in sheets
                                                    if e["utilite"] >= 2 and e["incertitudes"].strip()])
     count = Counter(" ".join(x.split()) for e in sheets for x in e["elements"])
@@ -299,10 +340,13 @@ def write_report(index, lots, rows, warnings, messages, media):
 
 
 def check_index(index, media, complete):
-    """L'index doit correspondre au manifeste ; un index de relecture n'en couvre qu'une partie."""
-    known = {f["fichier"] for x in index for i in x["images"] for f in [i, *i["doublons"]]}
-    if known - set(media) or (complete and set(media) - known):
-        sys.exit("Les lots ne correspondent plus au manifeste : relancer outils/analyse/preparer_lots_images.py")
+    """L'index doit correspondre à l'inventaire ; un index de relecture n'en couvre qu'une partie."""
+    known = {i.get("media"): i for x in index for i in x["images"]}
+    current = all(ident in media and [i["fichier"], i["sha256"], i["copies"], i["versions_anterieures"], i["occurrences"]]
+                  == [media[ident]["fichier"], media[ident]["sha256"], [f["chemin"] for f in media[ident]["copies"]],
+                      media[ident]["versions_anterieures"], media[ident]["occurrences"]] for ident, i in known.items())
+    if not current or (complete and set(media) - set(known)):
+        sys.exit("Les lots ne correspondent plus à l'inventaire : relancer outils/analyse/preparer_lots_images.py")
 
 
 def main():
@@ -324,7 +368,7 @@ def main():
     if not (args.dossier / "index.jsonl").is_file():
         sys.exit("Index absent : lancer d'abord outils/analyse/preparer_lots_images.py")
     index = read_jsonl(args.dossier / "index.jsonl")
-    messages, media = load_media()
+    documents, media = load_media()
     check_index(index, media, main_folder)
 
     known = {x["lot"] for x in index}
@@ -371,8 +415,8 @@ def main():
         print("Aucune fiche à fusionner : rien n'a été écrit.")
         return 1
 
-    rows = merge(chosen, sheets, messages)
-    report = write_report(index, chosen, rows, warnings, messages, media)
+    rows = merge(chosen, sheets, documents)
+    report = write_report(index, chosen, rows, warnings, documents, media)
     args.sortie.mkdir(parents=True, exist_ok=True)
     (args.sortie / "images.jsonl").write_text(
         "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8", newline="\n")

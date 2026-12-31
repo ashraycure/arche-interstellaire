@@ -1,14 +1,17 @@
-# Analyse des messages et des images
+# Analyse des textes, des images et des PDF
 
-Cinq scripts, sans dépendance hors bibliothèque standard (Python 3.9 ou plus). À lancer depuis la racine du projet, après `outils/collecte/extraire.py`. Cahier des charges et schéma des étiquettes (grille en version 2) : `docs/projet/briefs/1.4-tri-messages.md`. Si la grille change, reporter ses listes de valeurs en tête de `valider_etiquettes.py`.
+Huit scripts, sans dépendance hors bibliothèque standard (Python 3.9 ou plus). À lancer depuis la racine du projet, après `outils/collecte/extraire.py`. Cahier des charges et schéma des étiquettes (grille en version 2 pour le fil, en version 3 pour les autres sources) : `docs/projet/briefs/1.4-tri-messages.md`. Si la grille change, reporter ses listes de valeurs en tête de `valider_etiquettes.py`.
 
 | Script | Lit | Écrit |
 |---|---|---|
-| `preparer_lots.py` | `sources/hfr/messages.jsonl` | `sources/hfr/lots/lot-NNN.md`, `sources/hfr/lots/index.jsonl` (autre dossier avec `--sortie`) |
-| `valider_etiquettes.py` | les lots, `sources/hfr/etiquettes/lot-NNN.jsonl` | `sources/hfr/etiquettes.jsonl`, `sources/hfr/rapport-1.4.md` |
+| `preparer_lots.py` | `sources/hfr/messages.jsonl` ; avec `--source`, les textes d'une autre source | `lots/lot-NNN.md` et `lots/index.jsonl` dans `sources/hfr/` ou dans le dossier de la source (autre dossier avec `--sortie`) |
+| `valider_etiquettes.py` | les lots, `etiquettes/lot-NNN.jsonl` du même dossier | `etiquettes.jsonl` et `rapport-1.4.md` dans ce dossier |
 | `valider_nomenclature.py` | les lots du relevé, `sources/faits/nomenclature/lot-NNN.jsonl` | `releve.jsonl` et `rapport.md` dans `sources/faits/nomenclature/` |
-| `preparer_lots_images.py` | `sources/hfr/medias-manifeste.jsonl`, `sources/hfr/messages.jsonl`, les fichiers de `sources/hfr/medias/` | `index.jsonl` et `lots/lot-NNN.md` dans `sources/analyses/images/` |
-| `valider_fiches_images.py` | cet index, `sources/analyses/images/fiches/lot-NNN.jsonl` | `sources/analyses/images.jsonl`, `sources/analyses/rapport-1.5-images.md` |
+| `preparer_lots_images.py` | `sources/medias.jsonl`, les messages, pages et articles de toutes les sources, `sources/videos-auteur.jsonl`, les fichiers médias | `index.jsonl` et `lots/lot-NNN.md` dans `sources/analyses/images/` |
+| `valider_fiches_images.py` | cet index, l'inventaire et les sources, `sources/analyses/images/fiches/lot-NNN.jsonl` | `sources/analyses/images.jsonl`, `sources/analyses/rapport-1.5-images.md` |
+| `comparer_fiches_images.py` | `sources/analyses/images.jsonl`, l'index et la fusion de `sources/analyses/images-relecture/`, les désaccords écrits par les agents | `index.jsonl`, `une-seule-serie.jsonl` et `lots/lot-NNN.md` dans `sources/analyses/images-relecture/comparaison/` ; `sources/analyses/desaccords-images.jsonl`, `sources/analyses/rapport-1.5-relecture.md` |
+| `preparer_lots_pdf.py` | `sources/medias.jsonl`, les messages et pages de toutes les sources, les PDF récupérés | `index.jsonl` et `lots/lot-NNN.md` dans `sources/analyses/pdf/` |
+| `valider_pdf.py` | cet index, `sources/analyses/pdf/tri/lot-NNN.jsonl`, `sources/analyses/pdf/lectures/` | `sources/analyses/pdf.jsonl`, `sources/analyses/rapport-1.5-pdf.md` |
 
 ## Tri (étape 1.4)
 
@@ -30,9 +33,37 @@ python -I -X utf8 outils/analyse/valider_etiquettes.py
 
 La fusion n'a lieu que si tous les lots sont conformes. Le code de sortie vaut 1 à la moindre erreur. `--etiquettes` et `--sortie` changent les dossiers, pour faire un essai sans toucher aux vrais fichiers.
 
+### Autres sources
+
+Sans option, les deux scripts traitent le fil HardWare.fr. `--source` les applique aux autres textes de l'auteur :
+
+```
+python -I -X utf8 outils/analyse/preparer_lots.py --source futura
+python -I -X utf8 outils/analyse/valider_etiquettes.py --source futura --lot 1
+python -I -X utf8 outils/analyse/valider_etiquettes.py --source futura
+```
+
+| `--source` | Textes | Dossier | Identifiants |
+|---|---|---|---|
+| `hfr` (défaut) | messages du fil | `sources/hfr/` | `t<n>` |
+| `futura` | messages de Futura-Sciences | `sources/futura/` | `fs-<n>` |
+| `strangepaths` | messages du forum et commentaires de l'article, en trois langues | `sources/strangepaths/` | `sp-<n>`, `sp-c<n>`, `sp-ce<n>`, `sp-ci<n>` |
+| `astronautique` | messages du Forum de la conquête spatiale | `sources/astronautique/` | `cs-<n>` |
+| `pages` | textes qui ne sont pas des messages | `sources/autres/pages/` | celui de la page, ou `yt-<identifiant de la vidéo>` |
+
+Chaque dossier reçoit `lots/`, `etiquettes/` (à remplir), `etiquettes.jsonl` et `rapport-1.4.md`. Pour les forums, seuls les messages de l'auteur de l'arche sont retenus ; les rétroliens de strangepaths sont écartés.
+
+`pages` réunit :
+
+- l'article de 2007 en français (`sources/strangepaths/pages.jsonl`) ; ses traductions ne sont pas de l'auteur ;
+- les pages converties du wiki et les articles convertis du blog (`sources/space-nation/`) ;
+- les sous-titres français des vidéos (`sources/videos/sous-titres/*.fr.txt`, décrits dans `sources/videos-auteur.jsonl`).
+
+Une étiquette par page ou par vidéo, avec les mêmes huit champs. Le wiki a eu au moins un autre contributeur, actif en juillet et août 2011 d'après l'historique archivé de sa page d'accueil ; l'archive ne donne pas l'auteur de chaque page. Avant d'attribuer à l'auteur de l'arche le contenu d'une page du wiki, le vérifier.
+
 ## Lots
 
-Un lot contient au plus 45 000 caractères, délimiteurs, citations et liens compris, en-tête du lot exclu. Un message plus long forme un lot à lui seul. Les lots se remplissent dans l'ordre chronologique : des messages ajoutés à la fin du fil ne changent que le dernier lot et les suivants. Un ancien message édité peut en revanche décaler tous les lots qui le suivent ; les étiquettes de ces lots seront alors signalées par le validateur.
+Un lot contient au plus 45 000 caractères, délimiteurs, citations et liens compris, en-tête du lot exclu. Un texte plus long forme un lot à lui seul. Les lots se remplissent dans l'ordre chronologique : des messages ajoutés à la fin du fil ne changent que le dernier lot et les suivants. Un ancien message édité peut en revanche décaler tous les lots qui le suivent ; les étiquettes de ces lots seront alors signalées par le validateur. De même, une page ajoutée à une source décale les lots à partir de sa date.
 
 Le texte est celui de l'archive, à quatre détails près :
 
@@ -41,13 +72,22 @@ Le texte est celui de l'archive, à quatre détails près :
 - les citations sont tronquées à 800 caractères, avec mention de la longueur d'origine ;
 - le caractère `━`, réservé aux délimiteurs, serait remplacé par `-` s'il apparaissait dans un message.
 
-Les liens de la signature et les liens internes au forum ne sont pas listés.
+Les liens de la signature et les liens internes au site ne sont pas listés.
 
-`index.jsonl`, un lot par ligne : `lot`, `fichier`, `messages` (nombre), `debut`, `fin`, `caracteres`, `ids`.
+Selon la source, le lot donne en plus :
+
+- **forums** : le titre du fil et, pour strangepaths, la langue, sur la ligne d'en-tête du message. Une pièce jointe figure dans la liste des images avec `contexte : piece_jointe` ;
+- **pages** : un bloc PRÉSENTATION avec la nature du texte, son titre, sa date et le sens de cette date (publication, dernière modification ou mise en ligne), sa langue. S'il y a lieu : autres versions archivées (seule la version courante est à étiqueter), passages retirés, page jugée hors du périmètre technique à la collecte, sous-titres automatiques ou manuels, titres de chapitre générés par la plateforme. Les légendes suivent l'adresse des images.
+
+Les formules restent en LaTeX entre `[TEX]` et `[/TEX]`. Celles de strangepaths qui n'existent qu'en image apparaissent comme des images.
+
+`index.jsonl`, un lot par ligne : `lot`, `fichier`, `messages` (nombre de textes), `debut`, `fin`, `caracteres`, `ids`.
 
 ## Contrôles
 
 Outre le schéma et la couverture exacte des identifiants, le validateur refuse un champ inconnu ou répété, une valeur en double dans une liste, un thème libre qui n'est pas de la forme `autre:<un ou deux mots>` ou qui reprend un thème de la liste, un drapeau `valeur_divergente` sans `note`, et un fichier qui ne correspond à aucun lot. L'ordre des lignes n'est pas contrôlé : la fusion le rétablit. Le rapport liste les messages d'importance 3, les classements `a_revoir` et les `note` non vides.
+
+Le fil est contrôlé avec les thèmes de la version 2 de la grille (`THEMES`), les autres sources avec ceux de la version 3 (`THEMES_V3`), qui ajoute `conscience`, `science_fiction`, `exploitation_asteroides`, `noms_des_arches`, `habitats_spatiaux` et `technologie_spatiale`. Un même sujet peut donc s'écrire `autre:conscience` dans le fil et `conscience` ailleurs : en tenir compte en réunissant les étiquettes de toutes les sources.
 
 Le validateur ne juge pas la qualité du classement ni des résumés.
 
@@ -70,7 +110,7 @@ La première commande prépare les lots, la deuxième contrôle un lot relevé s
 
 ## Images (étape 1.5)
 
-Méthode et sens des champs : `docs/projet/briefs/1.5-analyse-images.md`. Les PDF ne passent pas par ces scripts.
+Méthode et sens des champs : `docs/projet/briefs/1.5-analyse-images.md`. Les PDF ont leurs propres scripts (section « PDF »). À lancer après `outils/collecte/inventaire.py`.
 
 ```
 python -I -X utf8 outils/analyse/preparer_lots_images.py
@@ -83,52 +123,149 @@ La première commande prépare les lots, la deuxième contrôle un lot décrit s
 
 ### Composition des lots
 
-- **Unité** : un contenu distinct, reconnu à son empreinte SHA-256. Les autres fichiers de mêmes octets sont ses `doublons` : on ne les décrit pas, la fusion recopie la fiche. Une vignette et sa taille réelle ont des octets différents : chacune a sa fiche, et le lot signale l'autre.
-- **Message de référence** : le premier message qui porte l'image dans son corps, à défaut le premier qui la cite.
-- **Rang** : N quand l'image, ou la vignette cliquable qui y mène, est au repère `[image N]` de ce message ; `null` quand elle est seulement liée. Le rang est cherché parmi les images de même contexte (corps ou citation).
-- **Ordre** : images présentes dans un message de l'auteur de l'arche, puis les autres ; par date du message de référence dans chaque série. Huit images au plus par lot, jamais deux séries dans un même lot.
-- **Contexte** : texte entier jusqu'à 5 000 caractères, sinon le début et des extraits autour des images du lot. Si l'image n'est que citée, le message d'origine suit.
+- **Unité** : une entrée de l'inventaire unique `sources/medias.jsonl`, de type `image` ou `formule`, dont un fichier est disponible. On décrit sa `meilleure_version` ; ses autres fichiers (mêmes octets, vignette, version réduite, autre source) sont ses `copies`, auxquelles la fusion recopie la fiche.
+- **Message de référence** : la première apparition, par date et toutes sources confondues, dans le corps d'un message (pièces jointes comprises) ou d'une page, à défaut la première citation. Le fichier décrit peut venir d'un autre message ou d'une autre source : le lot le dit et donne la note du rapprochement.
+- **Identifiants** : ceux des sources, `t…`, `fs-…`, `sp-…`, `cs-…`, `sn-…`, pages comprises ; `yt-<identifiant de la vidéo>` pour une image de présentation, comme pour les sous-titres. Une image sans aucune apparition connue a `message` à `""` et `rang` à `null`.
+- **Rang** : N quand l'image, ou la vignette cliquable qui y mène, est au repère `[image N]` ; `null` sinon (image seulement liée, logo du site, présentation d'une vidéo). L'inventaire ne donne qu'un rang par adresse et par message, et le plus souvent aucun pour les images que le wiki affiche en largeur réduite : le script retrouve les rangs manquants.
+- **Séries** : `auteur` (entrée `auteur_arche`), `autres`, `formules`, par date du message de référence dans chacune. Huit images au plus par lot, jamais deux séries dans un même lot. Une formule déjà rangée dans un lot d'images y reste.
+- **Versions antérieures** : les `versions_voisines` de l'inventaire qui ont un fichier et une date antérieure (à date égale ou absente, l'identifiant départage). Une paire n'est donc listée que d'un côté. La note du rapprochement oppose une « image » et un « candidat » : le lot dit lequel des deux est l'image à décrire, de même pour un fichier venu d'ailleurs.
+- **Contexte** : texte entier jusqu'à 5 000 caractères, sinon le début et des extraits autour des images du lot. Si l'image n'est que citée, le message d'origine suit, quand la citation le désigne. Les autres apparitions sont listées sans leur texte. La date d'une page du wiki est celle de sa dernière modification.
 
-`index.jsonl` fait foi et il est versionné ; les fichiers `.md` se reconstruisent. Relancer le script garde les lots existants tels quels et range les contenus nouveaux dans des lots ajoutés à la suite. Une image disparue du manifeste, ou dont le contenu a changé, est retirée de son lot sans renumérotation ; le script nomme alors les fiches à reprendre. `--tout` recompose depuis le lot 1 : les fiches déjà écrites ne correspondraient plus, ne l'employer qu'avant l'analyse.
+`index.jsonl` fait foi et il est versionné ; les fichiers `.md` se reconstruisent. Relancer le script garde les lots existants, avec leurs messages et leurs rangs, et range les images nouvelles dans des lots ajoutés à la suite. Un emplacement suit son image : si l'inventaire en a une meilleure version, elle remplace le fichier sur place ; si deux emplacements se révèlent être la même image, seul le premier reste. Rien n'est renuméroté. Le script affiche chaque substitution et chaque retrait, et nomme les lots dont les fiches sont à reprendre. `--tout` recompose depuis le lot 1 : les fiches déjà écrites ne correspondraient plus, ne l'employer qu'avant l'analyse.
 
-Une ligne d'index par lot : `lot`, `fichier`, `serie` (`auteur` ou `autres`), `images` ; pour chaque image `fichier`, `sha256`, `message`, `rang`, `doublons`, `occurrences`.
+Une ligne d'index par lot : `lot`, `fichier`, `serie`, `images` ; pour chaque image `fichier`, `sha256`, `media` (identifiant d'inventaire), `type`, `message`, `rang`, `copies`, `versions_anterieures` (`fichier`, `date`, `note`, `role_dans_la_note` : `image` ou `candidat`, le terme qui désigne la version antérieure dans la note), `occurrences` (`source`, `message`, `date`, `contexte`, `origine`, `rang`).
 
 ### Formats contrôlés
 
-Une fiche JSON par ligne, une par fichier attendu. Les 16 champs sont tous obligatoires, sans aucun autre. Un champ sans objet s'écrit `""` ou `[]`, jamais `null` (sauf `rang`).
+Une fiche JSON par ligne, une par fichier attendu. Les 17 champs sont tous obligatoires, sans aucun autre. Un champ sans objet s'écrit `""` ou `[]`, jamais `null` (sauf `rang`).
 
 | Champ | Format |
 |---|---|
-| `fichier`, `message`, `rang` | recopiés du lot ; `rang` est un entier ou `null`, sans guillemets |
+| `fichier`, `message`, `rang` | recopiés du lot ; `message` peut être `""` et `rang` `null`, si le lot le dit ; `rang` s'écrit sans guillemets |
 | `genre` | `schema_cote`, `schema`, `coupe`, `rendu_3d`, `graphique`, `tableau`, `capture`, `photo`, `illustration`, `formule`, `autre` |
 | `provenance` | `auteur`, `participant`, `externe`, `incertaine` |
 | `montre` | chaîne non vide |
 | `vue` | `coupe_longitudinale`, `coupe_transversale`, `exterieur_profil`, `exterieur_face`, `perspective`, `interieur`, `detail` ou `sans_objet`, seul ou suivi de ` : ` et d'une précision : `coupe_longitudinale : axe horizontal, avant à droite` |
 | `formes` | liste d'objets à six chaînes : `quoi`, `contour`, `position` (non vides), `role_dans_le_dessin`, `aspect`, `proportion`. `role_dans_le_dessin` : `silhouette_exterieure`, `surface_interieure`, `axe`, `piece`, `faisceau`, `cote`, `decor`. Au moins une forme si l'utilité est de 1 ou plus et le genre `schema_cote`, `schema` ou `coupe` |
 | `description` | chaîne, non vide si l'utilité est de 1 ou plus |
-| `texte_lisible`, `echelle`, `incertitudes` | chaînes, éventuellement vides |
+| `texte_lisible`, `echelle`, `incertitudes` | chaînes, éventuellement vides ; `texte_lisible` est non vide pour une formule |
 | `cotes` | liste d'objets `quoi`, `valeur` (non vides), `unite` (éventuellement vide). `valeur` est une chaîne, telle qu'écrite sur l'image : `"3,8"` et non `3.8` |
 | `elements` | liste de chaînes non vides, sans doublon |
 | `lisibilite` | `bonne`, `moyenne`, `mauvaise` |
 | `utilite` | entier de 0 à 3, sans guillemets |
+| `versions` | liste d'objets `fichier`, `ecart` (non vides) : exactement un par version antérieure donnée dans le lot, `[]` s'il n'y en a pas |
 
-Fiche minimale (image hors propos, `utilite` 0) : `vue`, `description`, `texte_lisible`, `echelle`, `lisibilite` et `incertitudes` valent `""` ; `formes`, `cotes` et `elements` valent `[]`. `vue` et `lisibilite` ne peuvent être vides que dans ce cas.
+Fiche minimale (image hors propos, `utilite` 0) : `vue`, `description`, `texte_lisible`, `echelle`, `lisibilite` et `incertitudes` valent `""` ; `formes`, `cotes` et `elements` valent `[]`. `vue` et `lisibilite` ne peuvent être vides que dans ce cas. `versions` reste dû s'il y a des versions antérieures.
 
-Le validateur vérifie aussi que chaque fichier existe et n'a pas changé depuis la préparation du lot. Il ne juge pas la justesse des descriptions.
+Formule : quand le lot donne une image pour une formule, `genre` vaut `formule`. Toute fiche de ce genre a, même à l'utilité 0, `texte_lisible` rempli (transcription LaTeX), `vue` à `sans_objet` sans précision et `lisibilite` remplie ; `formes` et `cotes` peuvent rester vides.
 
-**Avertissements**, qui ne bloquent pas : utilité 0 avec `formes`, `description` ou `cotes` remplis ; `schema_cote` sans cote, si l'utilité est de 1 ou plus ; `valeur` absente de `texte_lisible` (espaces ignorés) ; utilité 3 et lisibilité mauvaise ; utilité 2 ou 3 sans forme.
+Le validateur vérifie aussi que chaque fichier existe et n'a pas changé depuis la préparation du lot, et que l'index correspond à l'inventaire. Il ne juge pas la justesse des descriptions.
+
+**Avertissements**, qui ne bloquent pas : utilité 0 avec `formes`, `description` ou `cotes` remplis ; `schema_cote` sans cote, si l'utilité est de 1 ou plus ; `valeur` absente de `texte_lisible` (espaces ignorés) ; utilité 3 et lisibilité mauvaise ; utilité 2 ou 3 sans forme, sauf pour une formule.
 
 ### Résultat
 
-`images.jsonl` : une ligne par fichier, doublons compris, avec les 16 champs puis `lot`, `copie_de` (vide, ou le fichier dont la fiche est recopiée) et `occurrences` (`message`, `rang`, `contexte`). Pour retrouver ce que montre `[image N]` dans un message, chercher l'occurrence de ce message et de ce rang. Il peut y en avoir plusieurs : vignette et taille réelle, ou copies de mêmes octets.
+`images.jsonl` : une ligne par fichier, copies comprises, avec les 17 champs puis `lot`, `copie_de` (vide, ou le fichier dont la fiche est recopiée), `media` et `occurrences` (`source`, `message`, `rang`, `contexte`). Les copies portent le `message`, le `rang` et les `occurrences` de l'image décrite.
+
+Pour retrouver ce que montre `[image N]` dans un message ou une page, de n'importe quelle source, chercher parmi les lignes où `copie_de` est vide l'occurrence de ce message et de ce rang. Aucune réponse : l'image n'a pas été récupérée.
+
+Le rapport donne la couverture, la répartition par source, genre, provenance, vue, lisibilité et utilité, les images d'utilité 3, les images à versions avec leurs écarts, les images utiles disponibles seulement en petite taille, les incertitudes et les avertissements.
 
 ### Seconde description
 
-Les images d'utilité 3 et de genre `schema_cote`, `schema` ou `coupe` sont décrites une seconde fois, par un autre agent. Après la fusion :
+Les images d'utilité 3 et de genre `schema_cote`, `schema` ou `coupe` sont décrites une seconde fois, par un autre agent, avec les mêmes `message` et `rang`. Après la fusion :
 
 ```
 python -I -X utf8 outils/analyse/preparer_lots_images.py --relecture --sortie sources/analyses/images-relecture
 python -I -X utf8 outils/analyse/valider_fiches_images.py --dossier sources/analyses/images-relecture --sortie sources/analyses/images-relecture
 ```
 
-La comparaison des deux séries de fiches n'est pas outillée.
+### Comparaison des deux séries
+
+Une fois les deux séries fusionnées :
+
+```
+python -I -X utf8 outils/analyse/comparer_fiches_images.py
+python -I -X utf8 outils/analyse/comparer_fiches_images.py --lot 1
+python -I -X utf8 outils/analyse/comparer_fiches_images.py --fusion --partiel
+python -I -X utf8 outils/analyse/comparer_fiches_images.py --fusion
+```
+
+La première commande prépare les lots, la deuxième contrôle les désaccords d'un lot sans fusionner, la troisième fusionne les lots déjà comparés et liste les autres, la quatrième exige tous les lots. Un lot fautif empêche toute fusion. Pour un essai : `--premiere` (fichier de la première série), `--dossier` (dossier de la seconde, qui reçoit `comparaison/`), `--sortie` (fusion et rapport).
+
+**Lots.** Six images au plus, dans l'ordre de l'index de relecture. « Fiche A » est celle de la première série, « fiche B » celle de la seconde. Une image présente dans une seule série n'est pas comparée : le script la signale et l'inscrit dans `une-seule-serie.jsonl`. Relancer le script garde la composition des lots existants, ajoute les images nouvelles dans des lots à la suite et nomme les lots dont les désaccords sont à reprendre parce qu'une fiche a changé ; `--tout` recompose depuis le lot 1.
+
+**Écarts mécaniques.** Calculés par le script, ce sont des pistes à vérifier :
+
+- `genre`, `provenance`, `vue`, `lisibilite`, `utilite` et nombre de formes ;
+- cotes, rapprochées par valeur et unité, le libellé ne servant qu'à départager les valeurs répétées. Espaces, virgule ou point décimal et écriture de l'unité (`km²` et `km2`, `m/s2` et `m.s-2`) ne comptent pas. Un même nombre rattaché à deux objets différents n'est pas signalé : le tableau des cotes, face à face, permet de le voir ;
+- fragments de `texte_lisible`, comparés sans tenir compte des espaces, de la casse, de l'ordre ni du découpage en lignes. L'oubli d'une étiquette n'est donc pas signalé si le même texte figure ailleurs sur l'image, fût-ce dans une autre casse (`M1` et `m1`) ;
+- `elements`, sans tenir compte des accents, des tirets, du pluriel simple ni de la précision entre parenthèses.
+
+Ni les formes, ni la disposition, ni les descriptions ne sont comparées par le script.
+
+**Désaccords.** Un agent écrit `comparaison/desaccords/lot-NNN.jsonl` : une ligne JSON par désaccord, ou une seule ligne de `nature` `aucun` pour une image sans désaccord. Les huit champs sont tous obligatoires, sans aucun autre.
+
+| Champ | Format |
+|---|---|
+| `fichier` | une image du lot |
+| `nature` | `aucun`, `forme` (décrite d'un seul côté, ou de contour différent), `disposition` (position, orientation, emboîtement, symétrie, nombre de pièces), `proportion`, `cote` (valeur, unité ou objet coté), `texte` (transcription), `interpretation` (ce que la forme représente, vue, sens avant-arrière), `classement` (genre, provenance, utilité) |
+| `gravite` | `majeur` (changerait la modélisation ou une valeur) ou `mineur` ; `""` si `nature` vaut `aucun` |
+| `objet` | chaîne non vide : sur quoi porte le désaccord (« corps central », « cote L ») ; `""` si `aucun` |
+| `fiche_a`, `fiche_b` | chaînes non vides : ce que dit chaque fiche, cité ou résumé fidèlement, « non mentionné » si elle n'en dit rien ; `""` si `aucun` |
+| `constat` | chaîne : ce que le comparateur voit lui-même sur l'image ; ne peut être vide que si `aucun` |
+| `avis` | `a`, `b`, `aucune_des_deux`, `indecidable` ; `""` si `aucun` |
+
+Le script refuse aussi une image sans aucune ligne, une ligne `aucun` accompagnée d'une autre pour la même image, une ligne répétée, et des lots préparés sur des fiches modifiées depuis. Il ne juge pas la justesse des constats.
+
+**Résultat.** `desaccords-images.jsonl` : toutes les lignes, `aucun` compris, avec les huit champs puis `lot` et `message`. Le rapport donne la couverture, la répartition par nature et gravité, les désaccords majeurs par image et les images présentes dans une seule série. Le modèle de conception tranche ensuite, image sous les yeux.
+
+## PDF (étape 1.5)
+
+Méthode : `docs/projet/briefs/1.5-analyse-images.md`, section « PDF ».
+
+```
+python -I -X utf8 outils/analyse/preparer_lots_pdf.py
+python -I -X utf8 outils/analyse/valider_pdf.py --lot 1
+python -I -X utf8 outils/analyse/valider_pdf.py --partiel
+python -I -X utf8 outils/analyse/valider_pdf.py
+```
+
+La première commande prépare les lots, la deuxième contrôle un lot trié sans fusionner, la troisième fusionne les lots déjà triés et liste les autres, la quatrième exige tous les lots. Un lot fautif empêche toute fusion. Pour un essai, `--sortie` (préparation) change le dossier de l'index et des lots ; `--dossier` (index, tri, lectures) et `--sortie` (fusion, rapport) changent ceux du validateur.
+
+### Composition des lots de PDF
+
+- **Unité** : une entrée `pdf` de `sources/medias.jsonl` qui a un fichier, représentée par sa meilleure version. Ses autres fichiers éventuels sont ses `copies` : on ne les trie pas, la fusion recopie la ligne.
+- **Référence** : la première occurrence par date, toutes sources confondues. Une page du wiki `space-nation.org` sans date d'occurrence prend celle de sa dernière modification.
+- **Ordre** : documents présents dans un message ou une page de l'auteur de l'arche (`auteur_arche` de l'inventaire, vrai aussi pour les pages du wiki), puis les autres ; par date dans chaque série. Six PDF au plus par lot, jamais deux séries dans un même lot.
+- **Contexte** : texte entier jusqu'à 5 000 caractères, sinon le début et des extraits autour des liens vers les PDF du lot ; puis les autres occurrences, avec leur extrait s'il diffère. Quand le message de référence vient d'un autre participant, le message suivant de l'auteur dans le même fil est joint : il peut porter sur autre chose.
+- **Première page et nombre de pages** : donnés par l'outil libre `pdftotext` (Poppler ou Xpdf), cherché dans le chemin de recherche puis dans l'installation de Git pour Windows. Sans lui, ou pour une page numérisée, le lot renvoie au fichier. Seuls les `.md` en dépendent, jamais l'index.
+
+`index.jsonl` fait foi et il est versionné ; les fichiers `.md` se reconstruisent. Relancer le script garde les lots existants et range les PDF nouveaux dans des lots ajoutés à la suite, sans renumérotation. Un PDF disparu de l'inventaire, ou dont le contenu a changé, est retiré de son lot ; le script nomme alors les lots à retrier.
+
+Une ligne d'index par lot : `lot`, `fichier`, `serie` (`auteur` ou `autres`), `pdf` ; pour chaque PDF `fichier`, `sha256`, `media` (identifiant dans l'inventaire), `message`, `copies`, `occurrences`.
+
+### Formats contrôlés pour les PDF
+
+Une ligne JSON par PDF attendu, dans `sources/analyses/pdf/tri/lot-NNN.jsonl`. Les dix champs sont tous obligatoires, sans aucun autre.
+
+| Champ | Format |
+|---|---|
+| `fichier`, `message` | recopiés du lot ; `message` vaut `""` si le lot le dit |
+| `titre` | chaîne non vide : titre tel qu'écrit dans le document ; à défaut, description entre crochets |
+| `auteur`, `date` | chaînes, éventuellement vides, telles qu'écrites dans le document |
+| `nature` | `article_scientifique`, `rapport_technique`, `presentation`, `document_de_l_auteur`, `ouvrage`, `presse`, `autre` |
+| `lie_a_l_arche` | `oui` (document de l'auteur sur l'arche, ou étude qui la décrit), `appui` (source sur laquelle il fonde un choix), `non` |
+| `presentation` | chaîne non vide : une phrase disant de quoi il s'agit et pourquoi il est cité |
+| `apport` | chaîne, non vide si et seulement si `lie_a_l_arche` vaut `appui` : un paragraphe sur ce que l'auteur de l'arche en retient, avec la page |
+| `pages` | entier positif sans guillemets, ou `null` si le nombre n'a pas pu être déterminé |
+
+Le validateur vérifie aussi que chaque fichier existe et n'a pas changé depuis la préparation du lot, et que l'index correspond à l'inventaire. Il ne juge pas la justesse du tri.
+
+**Lectures complètes.** Celle d'un document `oui` s'écrit dans `sources/analyses/pdf/lectures/`, sous le nom du PDF, en `.md`. Elles sont contrôlées au passage complet seulement (sans option) : tout fichier de ce dossier qui ne correspond à aucun document `oui` est refusé.
+
+**Avertissements**, qui ne bloquent pas : lecture d'un document `oui` absente ou vide ; `apport` sans mention de page (`p.`, `page`).
+
+### Résultat du tri
+
+`pdf.jsonl` : une ligne par fichier, copies comprises, dans l'ordre des lots, avec les dix champs puis `lot`, `media` et `occurrences` (`source`, `message`, `date`, `contexte`). Le rapport donne la répartition par `nature` et par `lie_a_l_arche`, et la liste des documents `oui` et `appui`.
