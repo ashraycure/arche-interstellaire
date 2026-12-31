@@ -25,6 +25,7 @@ Mis à jour le 2026-12-31.
 - 52 messages cités n'existent plus dans le fil ; seul le texte cité en subsiste.
 - « Profil supprimé » (314 messages) regroupe d'anciens comptes ; on ne peut pas savoir si certains messages viennent de l'auteur.
 - Le fil est actif : relancer la collecte avant de figer la documentation.
+- **Forme du corps non tranchée.** Le relevé des noms donne « diabolo » en 2006 et « cylindre » ensuite, ce qui ne prouve pas un changement de forme. Hypothèse de travail, non sourcée, à vérifier sur les schémas : enveloppe extérieure cylindrique, et parois intérieures dont le profil se resserre vers l'axe, donnant à l'intérieur une forme de diabolo arrondi. Ne rien conclure avant l'analyse des images.
 - Le tri est un index, pas une vérité : 138 classements sont marqués incertains (`a_revoir`) et l'importance 3 est attribuée largement (270 messages). C'est sans danger pour l'extraction, qui relit les messages en entier.
 - 157 messages portent une `note` sur leur contenu, dont 41 divergences de valeurs. Les erreurs de calcul signalées sont des recalculs du modèle de tri, non vérifiés : à reprendre à l'étape 1.9.
 - L'auteur a écrit dix récits situés dans l'arche (nature `fiction`). Leurs détails sont des illustrations, pas des spécifications.

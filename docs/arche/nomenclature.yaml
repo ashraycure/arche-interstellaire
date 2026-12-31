@@ -35,7 +35,7 @@ elements:
     parent: arche
     statut: actuel
     alias: [Corps, module d'habitation, habitacle, cylindre, corps cylindrique, cylindre végétal, diabolo, diabolo central]
-    note: Partie tournante où se trouve le milieu naturel. « diabolo » est la forme de 2006 ; les messages ultérieurs parlent d'un cylindre.
+    note: Partie tournante où se trouve le milieu naturel. Forme NON TRANCHÉE — « diabolo » apparaît en 2006, « cylindre » ensuite ; les deux mots peuvent désigner des choses différentes (enveloppe extérieure, profil des parois intérieures) plutôt que deux époques. À établir sur les schémas.
 
   - id: paroi
     nom: paroi
