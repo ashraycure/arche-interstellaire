@@ -11,6 +11,8 @@ dist/
 .DS_Store
 Thumbs.db
 
-# Reconstructible par outils/analyse/preparer_lots.py
+# Reconstructible par outils/analyse/preparer_lots.py et preparer_lots_images.py
 sources/hfr/lots/
 sources/faits/nomenclature/lots/
+sources/analyses/images/lots/
+sources/analyses/images-relecture/lots/

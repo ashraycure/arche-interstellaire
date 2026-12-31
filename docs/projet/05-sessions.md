@@ -40,6 +40,8 @@ Ce travail n'est pas encore publié. L'étape E1 commence donc par le reprendre,
    - code et outillage : Opus ;
    - lecture en volume (tri, images, PDF, extraction) : Sonnet, un sous-agent par lot, par vagues de huit au plus, chaque lot contrôlé par son validateur, un lot non conforme relancé une fois ;
    - jugement d'un essai et révision d'un brief : un sous-agent Fable, à qui l'on donne l'essai et les sources, et qui regarde lui-même les pièces.
+
+   Cette répartition est la règle par défaut, pas une obligation de découpage : quand une sous-tâche mêle deux types de travail et qu'il est plus simple de la confier d'un bloc à un seul agent, sur un seul modèle, on ne la coupe pas en deux pour suivre le tableau à la lettre (décision D37).
 4. **Essai avant exécution.** Toute lecture en volume commence par un essai sur trois lots, jugé avant de traiter le reste. Si le jugement révise le brief, l'essai est refait une fois.
 5. **Ne s'arrêter pour demander que si** une décision revient au responsable du projet : accès qui exige un compte, téléchargement de vidéos, dépense très supérieure à l'ordre de grandeur annoncé, contradiction que les sources ne tranchent pas. Le reste se décide dans l'étape et se consigne dans `03-decisions.md`.
 6. **Vérifier indépendamment** avant de clore : un sous-agent qui n'a pas produit le résultat le recontrôle sur les fichiers (couverture, cohérence avec les sources par sondage), en plus des validateurs.

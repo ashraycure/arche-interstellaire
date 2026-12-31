@@ -16,8 +16,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-RACINE = Path(__file__).resolve().parents[2]
-HFR = RACINE / "sources" / "hfr"
+ROOT = Path(__file__).resolve().parents[2]
+HFR = ROOT / "sources" / "hfr"
 
 # Grille en version 2 : docs/projet/briefs/1.4-tri-messages.md, partie B.
 NATURES = ["technique_arche", "technique_contexte", "humain", "fiction", "meta", "hors_sujet"]
@@ -29,172 +29,173 @@ THEMES = [
     "societe", "motivations", "vie_extraterrestre", "astronomie", "physique_generale", "diffusion_projet",
 ]
 IMPORTANCES = [0, 1, 2, 3]
-DRAPEAUX = ["chiffres", "calcul", "image_commentee", "image_non_commentee", "modifie_design", "valeur_divergente",
-            "speculatif", "nomme_element", "renvoi_auteur", "renvoi_tiers", "reponse_objection"]
+FLAGS = ["chiffres", "calcul", "image_commentee", "image_non_commentee", "modifie_design", "valeur_divergente",
+         "speculatif", "nomme_element", "renvoi_auteur", "renvoi_tiers", "reponse_objection"]
 # Valeurs de la version 1 : la ressemblance seule ne suggérerait qu'une des deux remplaçantes.
-REMPLACEES = {"renvoi_document": "renvoi_auteur ou renvoi_tiers"}
-CHAMPS = ["id", "nature", "themes", "importance", "drapeaux", "resume", "a_revoir", "note"]
-THEME_LIBRE = re.compile(r"autre:[^\W_][^\s:]*(?: [^\W_][^\s:]*)?")   # autre:<un ou deux mots>
+REPLACED = {"renvoi_document": "renvoi_auteur ou renvoi_tiers"}
+FIELDS = ["id", "nature", "themes", "importance", "drapeaux", "resume", "a_revoir", "note"]
+FREE_THEME = re.compile(r"autre:[^\W_][^\s:]*(?: [^\W_][^\s:]*)?")   # autre:<un ou deux mots>
 
 
-def montrer(valeur):
+def show(value):
     """Valeur citée dans un message d'erreur : échappée et bornée, car non fiable."""
-    texte = json.dumps(valeur, ensure_ascii=True)
-    return texte if len(texte) <= 80 else texte[:77] + "..."
+    text = json.dumps(value, ensure_ascii=True)
+    return text if len(text) <= 80 else text[:77] + "..."
 
 
-def hors_liste(champ, valeur, permises):
-    if isinstance(valeur, str) and valeur in REMPLACEES:
-        return f"{champ} : {montrer(valeur)} hors liste (remplacé par {REMPLACEES[valeur]})"
-    proche = difflib.get_close_matches(valeur, permises, 1) if isinstance(valeur, str) else []
-    aide = f"proche : {proche[0]}" if proche else "valeurs permises : " + ", ".join(map(str, permises))
-    return f"{champ} : {montrer(valeur)} hors liste ({aide})"
+def not_allowed(field, value, allowed):
+    if isinstance(value, str) and value in REPLACED:
+        return f"{field} : {show(value)} hors liste (remplacé par {REPLACED[value]})"
+    close = difflib.get_close_matches(value, allowed, 1) if isinstance(value, str) else []
+    hint = f"proche : {close[0]}" if close else "valeurs permises : " + ", ".join(map(str, allowed))
+    return f"{field} : {show(value)} hors liste ({hint})"
 
 
-def controler_liste(champ, valeur, permises, libre=None):
-    if not isinstance(valeur, list):
-        return [f"{champ} : une liste est attendue, reçu {montrer(valeur)}"]
-    erreurs, vus = [], []
-    for v in valeur:
-        if v in vus:
-            erreurs.append(f"{champ} : {montrer(v)} en double")
-        vus.append(v)
-        if libre and isinstance(v, str) and v.startswith("autre:") and v[6:].replace(" ", "_") in permises:
-            erreurs.append(f"{champ} : {montrer(v)} existe dans la liste, écrire {v[6:].replace(' ', '_')}")
+def check_list(field, value, allowed, free=None):
+    if not isinstance(value, list):
+        return [f"{field} : une liste est attendue, reçu {show(value)}"]
+    errors, seen = [], []
+    for v in value:
+        if v in seen:
+            errors.append(f"{field} : {show(v)} en double")
+        seen.append(v)
+        if free and isinstance(v, str) and v.startswith("autre:") and v[6:].replace(" ", "_") in allowed:
+            errors.append(f"{field} : {show(v)} existe dans la liste, écrire {v[6:].replace(' ', '_')}")
             continue
-        if isinstance(v, str) and (v in permises or (libre and libre.fullmatch(v))):
+        if isinstance(v, str) and (v in allowed or (free and free.fullmatch(v))):
             continue
-        if libre and isinstance(v, str) and v.startswith("autre"):
-            erreurs.append(f"{champ} : {montrer(v)} mal formé (attendu autre:<un ou deux mots>, sans espace après « : »)")
+        if free and isinstance(v, str) and v.startswith("autre"):
+            errors.append(f"{field} : {show(v)} mal formé (attendu autre:<un ou deux mots>, sans espace après « : »)")
         else:
-            erreurs.append(hors_liste(champ, v, permises))
-    return erreurs
+            errors.append(not_allowed(field, v, allowed))
+    return errors
 
 
-def controler_ligne(e):
+def check_label(e):
     """Erreurs de schéma d'une étiquette."""
     if not isinstance(e, dict):
         return ["un objet JSON est attendu"]
-    erreurs = [f"champ manquant : {c}" for c in CHAMPS if c not in e]
-    erreurs += [f"champ inconnu : {montrer(c)}" for c in e if c not in CHAMPS]
+    errors = [f"champ manquant : {c}" for c in FIELDS if c not in e]
+    errors += [f"champ inconnu : {show(c)}" for c in e if c not in FIELDS]
     if "id" in e and not isinstance(e["id"], str):
-        erreurs.append(f"id : une chaîne est attendue, reçu {montrer(e['id'])}")
+        errors.append(f"id : une chaîne est attendue, reçu {show(e['id'])}")
     if "nature" in e and e["nature"] not in NATURES:
-        erreurs.append(hors_liste("nature", e["nature"], NATURES))
+        errors.append(not_allowed("nature", e["nature"], NATURES))
     if "themes" in e:
-        erreurs += controler_liste("themes", e["themes"], THEMES, THEME_LIBRE)
+        errors += check_list("themes", e["themes"], THEMES, FREE_THEME)
     # type() et non isinstance : true vaudrait 1.
     if "importance" in e and (type(e["importance"]) is not int or e["importance"] not in IMPORTANCES):
-        erreurs.append(f"importance : {montrer(e['importance'])} (attendu un entier parmi 0, 1, 2, 3)")
+        errors.append(f"importance : {show(e['importance'])} (attendu un entier parmi 0, 1, 2, 3)")
     if "drapeaux" in e:
-        erreurs += controler_liste("drapeaux", e["drapeaux"], DRAPEAUX)
-    for champ in ("resume", "a_revoir", "note"):
-        if champ in e and not isinstance(e[champ], str):
-            erreurs.append(f"{champ} : une chaîne est attendue, reçu {montrer(e[champ])}")
+        errors += check_list("drapeaux", e["drapeaux"], FLAGS)
+    for field in ("resume", "a_revoir", "note"):
+        if field in e and not isinstance(e[field], str):
+            errors.append(f"{field} : une chaîne est attendue, reçu {show(e[field])}")
     if isinstance(e.get("resume"), str) and not e["resume"].strip() and e.get("nature") != "hors_sujet":
-        erreurs.append("resume : vide alors que la nature n'est pas hors_sujet")
+        errors.append("resume : vide alors que la nature n'est pas hors_sujet")
     if (isinstance(e.get("drapeaux"), list) and "valeur_divergente" in e["drapeaux"]
             and isinstance(e.get("note"), str) and not e["note"].strip()):
-        erreurs.append("note : vide alors que le drapeau valeur_divergente est posé (y préciser les deux valeurs)")
-    return erreurs
+        errors.append("note : vide alors que le drapeau valeur_divergente est posé (y préciser les deux valeurs)")
+    return errors
 
 
-def objet_sans_doublon(paires):
-    noms = [k for k, _ in paires]
-    if len(set(noms)) != len(noms):
+def unique_keys(pairs):
+    names = [k for k, _ in pairs]
+    if len(set(names)) != len(names):
         raise ValueError("champ répété dans l'objet")
-    return dict(paires)
+    return dict(pairs)
 
 
-def controler_lot(chemin, attendus):
+def check_lot(path, expected):
     """Renvoie (étiquettes, erreurs) pour un fichier de lot."""
     try:
-        texte = chemin.read_bytes().decode("utf-8-sig")
+        text = path.read_bytes().decode("utf-8-sig")
     except FileNotFoundError:
         return [], ["fichier absent"]
     except UnicodeDecodeError as exc:
         return [], [f"le fichier n'est pas en UTF-8 (octet {exc.start})"]
-    etiquettes, erreurs, lignes_par_id = [], [], {}
+    labels, errors, lines_by_id = [], [], {}
     # split("\n") et non splitlines(), qui couperait aussi sur des caractères permis dans une chaîne JSON.
-    for n, ligne in enumerate(texte.split("\n"), 1):
-        if not ligne.strip():
+    for n, line in enumerate(text.split("\n"), 1):
+        if not line.strip():
             continue
         try:
-            e = json.loads(ligne, object_pairs_hook=objet_sans_doublon)
+            e = json.loads(line, object_pairs_hook=unique_keys)
         except (ValueError, RecursionError) as exc:
-            erreurs.append(f"ligne {n} : JSON illisible ({exc})")
+            errors.append(f"ligne {n} : JSON illisible ({exc})")
             continue
         ident = e.get("id") if isinstance(e, dict) else None
-        lieu = f"ligne {n}, {ident if isinstance(ident, str) and re.fullmatch(r't[0-9]+', ident) else 'id ' + montrer(ident)}"
-        erreurs += [f"{lieu} : {x}" for x in controler_ligne(e)]
+        place = f"ligne {n}, {ident if isinstance(ident, str) and re.fullmatch(r't[0-9]+', ident) else 'id ' + show(ident)}"
+        errors += [f"{place} : {x}" for x in check_label(e)]
         if isinstance(ident, str):
-            lignes_par_id.setdefault(ident, []).append(n)
-            etiquettes.append(e)
-    for ident, lignes in lignes_par_id.items():
-        if ident not in attendus:
-            erreurs.append(f"identifiant en trop : {montrer(ident)} (ligne {', '.join(map(str, lignes))})")
-        elif len(lignes) > 1:
-            erreurs.append(f"identifiant en double : {ident} (lignes {', '.join(map(str, lignes))})")
-    erreurs += [f"identifiant manquant : {i}" for i in attendus if i not in lignes_par_id]
-    return etiquettes, erreurs
+            lines_by_id.setdefault(ident, []).append(n)
+            labels.append(e)
+    for ident, lines in lines_by_id.items():
+        if ident not in expected:
+            errors.append(f"identifiant en trop : {show(ident)} (ligne {', '.join(map(str, lines))})")
+        elif len(lines) > 1:
+            errors.append(f"identifiant en double : {ident} (lignes {', '.join(map(str, lines))})")
+    errors += [f"identifiant manquant : {i}" for i in expected if i not in lines_by_id]
+    return labels, errors
 
 
-def tableau(titre, compte, ordre, total):
-    lignes = [f"| {titre} | Messages | Part |", "|---|---:|---:|"]
-    lignes += [f"| {k} | {compte[k]} | {100 * compte[k] / total:.1f} % |" for k in ordre]
-    return lignes + [""]
+def table(title, count, order, total):
+    lines = [f"| {title} | Messages | Part |", "|---|---:|---:|"]
+    lines += [f"| {k} | {count[k]} | {100 * count[k] / total:.1f} % |" for k in order]
+    return lines + [""]
 
 
-def une_ligne(texte):
+def one_line(text):
     """Texte produit par un modèle, rendu inerte dans une liste Markdown."""
-    return re.sub(r"([\\`*_\[\]<>|])", r"\\\1", " ".join(texte.split()))
+    return re.sub(r"([\\`*_\[\]<>|])", r"\\\1", " ".join(text.split()))
 
 
-def rediger_rapport(messages, etiquettes):
+def write_report(messages, labels):
     total = len(messages)
-    paires = [(m, etiquettes[m["id"]]) for m in messages]
-    es = [e for _, e in paires]
+    pairs = [(m, labels[m["id"]]) for m in messages]
+    es = [e for _, e in pairs]
     themes = Counter(t for e in es for t in e["themes"])
-    libres = Counter({t: n for t, n in themes.items() if t not in THEMES})
-    annees = sorted({m["date"][:4] for m in messages})
-    par_annee = Counter((m["date"][:4], e["nature"]) for m, e in paires)
-    fortes = [(m, e) for m, e in paires if e["importance"] == 3]
-    doutes = [(m, e) for m, e in paires if e["a_revoir"].strip()]
-    notes = [(m, e) for m, e in paires if e["note"].strip()]
+    free_themes = Counter({t: n for t, n in themes.items() if t not in THEMES})
+    years = sorted({m["date"][:4] for m in messages})
+    by_year = Counter((m["date"][:4], e["nature"]) for m, e in pairs)
+    major = [(m, e) for m, e in pairs if e["importance"] == 3]
+    doubts = [(m, e) for m, e in pairs if e["a_revoir"].strip()]
+    notes = [(m, e) for m, e in pairs if e["note"].strip()]
 
     r = ["# Rapport 1.4 — Tri des messages de l'auteur", "",
          "Produit par `outils/analyse/valider_etiquettes.py`, ne pas modifier à la main.", "",
          f"{total} messages étiquetés, du {messages[0]['date'][:10]} au {messages[-1]['date'][:10]}.", "",
          "## Par nature", ""]
-    r += tableau("Nature", Counter(e["nature"] for e in es), NATURES, total)
+    r += table("Nature", Counter(e["nature"] for e in es), NATURES, total)
     r += ["## Par thème", "", "Un message peut porter plusieurs thèmes, ou aucun.", ""]
-    r += tableau("Thème", themes, sorted(THEMES, key=lambda t: (-themes[t], t)), total)
+    r += table("Thème", themes, sorted(THEMES, key=lambda t: (-themes[t], t)), total)
     r += [f"Messages sans thème : {sum(not e['themes'] for e in es)}.", "", "### Thèmes libres", ""]
-    r += tableau("Thème", libres, sorted(libres, key=lambda t: (-libres[t], t)), total) if libres else ["Aucun.", ""]
+    r += table("Thème", free_themes, sorted(free_themes, key=lambda t: (-free_themes[t], t)), total) \
+        if free_themes else ["Aucun.", ""]
     r += ["## Par importance", ""]
-    r += tableau("Importance", Counter(e["importance"] for e in es), IMPORTANCES, total)
+    r += table("Importance", Counter(e["importance"] for e in es), IMPORTANCES, total)
     r += ["## Par année", "", "| Année | Messages | " + " | ".join(NATURES) + " |",
           "|---|---:|" + "---:|" * len(NATURES)]
-    for a in annees:
-        valeurs = [par_annee[a, n] for n in NATURES]
-        r.append(f"| {a} | {sum(valeurs)} | " + " | ".join(map(str, valeurs)) + " |")
+    for a in years:
+        values = [by_year[a, n] for n in NATURES]
+        r.append(f"| {a} | {sum(values)} | " + " | ".join(map(str, values)) + " |")
     r += ["", "## Par drapeau", ""]
-    r += tableau("Drapeau", Counter(d for e in es for d in e["drapeaux"]), DRAPEAUX, total)
-    r += [f"## Messages d'importance 3 ({len(fortes)})", ""]
+    r += table("Drapeau", Counter(d for e in es for d in e["drapeaux"]), FLAGS, total)
+    r += [f"## Messages d'importance 3 ({len(major)})", ""]
     r += [f"- `{m['id']}` ({m['date'][:10]}, page {m['page']}) — {', '.join(e['themes']) or 'sans thème'} : "
-          f"{une_ligne(e['resume'])}" for m, e in fortes] or ["Aucun."]
-    r += ["", f"## Classements à revoir ({len(doutes)})", ""]
-    r += [f"- `{m['id']}` ({m['date'][:10]}, page {m['page']}) — {une_ligne(e['a_revoir'])}"
-          for m, e in doutes] or ["Aucun."]
+          f"{one_line(e['resume'])}" for m, e in major] or ["Aucun."]
+    r += ["", f"## Classements à revoir ({len(doubts)})", ""]
+    r += [f"- `{m['id']}` ({m['date'][:10]}, page {m['page']}) — {one_line(e['a_revoir'])}"
+          for m, e in doubts] or ["Aucun."]
     r += ["", f"## Notes sur le contenu ({len(notes)})", ""]
-    r += [f"- `{m['id']}` ({m['date'][:10]}, page {m['page']}) — {une_ligne(e['note'])}"
+    r += [f"- `{m['id']}` ({m['date'][:10]}, page {m['page']}) — {one_line(e['note'])}"
           for m, e in notes] or ["Aucune."]
     return "\n".join(r) + "\n"
 
 
-def lire_jsonl(chemin):
-    with chemin.open(encoding="utf-8") as f:
-        return [json.loads(ligne) for ligne in f]
+def read_jsonl(path):
+    with path.open(encoding="utf-8") as f:
+        return [json.loads(line) for line in f]
 
 
 def main():
@@ -206,51 +207,51 @@ def main():
                    help="dossier de la fusion et du rapport (pour un essai)")
     args = p.parse_args()
 
-    chemin_index = HFR / "lots" / "index.jsonl"
-    if not chemin_index.is_file():
+    index_path = HFR / "lots" / "index.jsonl"
+    if not index_path.is_file():
         sys.exit("Index absent : lancer d'abord outils/analyse/preparer_lots.py")
-    index = lire_jsonl(chemin_index)
-    messages = [m for m in lire_jsonl(HFR / "messages.jsonl") if m["est_auteur_arche"]]
+    index = read_jsonl(index_path)
+    messages = [m for m in read_jsonl(HFR / "messages.jsonl") if m["est_auteur_arche"]]
     if sorted(i for x in index for i in x["ids"]) != sorted(m["id"] for m in messages):
         sys.exit("Les lots ne correspondent plus à messages.jsonl : relancer outils/analyse/preparer_lots.py")
 
-    connus = {x["lot"] for x in index}
-    choisis = index
+    known = {x["lot"] for x in index}
+    chosen = index
     if args.lot:
-        demandes = {f"lot-{n:03d}" for n in args.lot}
-        if demandes - connus:
-            sys.exit("Lot inconnu : " + ", ".join(sorted(demandes - connus)))
-        choisis = [x for x in index if x["lot"] in demandes]
+        wanted = {f"lot-{n:03d}" for n in args.lot}
+        if wanted - known:
+            sys.exit("Lot inconnu : " + ", ".join(sorted(wanted - known)))
+        chosen = [x for x in index if x["lot"] in wanted]
 
-    etiquettes, fautifs, total = {}, 0, 0
-    for x in choisis:
-        lues, erreurs = controler_lot(args.etiquettes / f"{x['lot']}.jsonl", x["ids"])
-        if erreurs:
-            fautifs, total = fautifs + 1, total + len(erreurs)
-            print(f"{x['lot']} : {len(erreurs)} erreur(s)")
-            print("".join(f"  - {e}\n" for e in erreurs))
+    labels, faulty, total = {}, 0, 0
+    for x in chosen:
+        read, errors = check_lot(args.etiquettes / f"{x['lot']}.jsonl", x["ids"])
+        if errors:
+            faulty, total = faulty + 1, total + len(errors)
+            print(f"{x['lot']} : {len(errors)} erreur(s)")
+            print("".join(f"  - {e}\n" for e in errors))
         elif args.lot:
-            print(f"{x['lot']} : conforme ({len(lues)} messages)")
-        etiquettes.update((e["id"], e) for e in lues)
+            print(f"{x['lot']} : conforme ({len(read)} messages)")
+        labels.update((e["id"], e) for e in read)
     if not args.lot:
         for f in sorted(args.etiquettes.glob("*")):
-            if f.suffix != ".jsonl" or f.stem not in connus:
-                fautifs, total = fautifs + 1, total + 1
+            if f.suffix != ".jsonl" or f.stem not in known:
+                faulty, total = faulty + 1, total + 1
                 print(f"{f.name} : fichier en trop, ne correspond à aucun lot\n")
 
-    if fautifs:
-        print(f"{total} erreur(s) dans {fautifs} fichier(s) sur {len(choisis)} lot(s) contrôlé(s)."
+    if faulty:
+        print(f"{total} erreur(s) dans {faulty} fichier(s) sur {len(chosen)} lot(s) contrôlé(s)."
               + ("" if args.lot else " Fusion non effectuée : une fusion antérieure éventuelle n'est pas à jour."))
         return 1
-    print(f"{len(choisis)} lot(s) conforme(s), {len(etiquettes)} messages.")
+    print(f"{len(chosen)} lot(s) conforme(s), {len(labels)} messages.")
     if args.lot:
         return 0
 
     args.sortie.mkdir(parents=True, exist_ok=True)
     (args.sortie / "etiquettes.jsonl").write_text(
-        "".join(json.dumps({c: etiquettes[m["id"]][c] for c in CHAMPS}, ensure_ascii=False) + "\n" for m in messages),
+        "".join(json.dumps({c: labels[m["id"]][c] for c in FIELDS}, ensure_ascii=False) + "\n" for m in messages),
         encoding="utf-8", newline="\n")
-    (args.sortie / "rapport-1.4.md").write_text(rediger_rapport(messages, etiquettes), encoding="utf-8", newline="\n")
+    (args.sortie / "rapport-1.4.md").write_text(write_report(messages, labels), encoding="utf-8", newline="\n")
     print("Écrits : etiquettes.jsonl et rapport-1.4.md")
     return 0
 

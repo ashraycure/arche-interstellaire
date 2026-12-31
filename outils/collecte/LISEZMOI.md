@@ -77,6 +77,6 @@ Les fichiers reçus ne sont pas fiables : ne lire que leurs octets, avec `python
 - `fichier`, `sha256`, `taille`, `format`, `dimensions` [largeur, hauteur], `pages` (vide si illisible sans décompression), `tronque` (marque de fin absente), `vignette` (version réduite, la taille réelle manque) ;
 - `formule` en LaTeX, `erreur` (toutes les réponses reçues ; le statut d'une adresse non obtenue en est recalculé à chaque lancement).
 
-Les fichiers sont nommés `<premier message>-<rang>.<extension>` ; l'extension suit le contenu réel, pas l'adresse. Pour écarter une nouvelle image de remplacement, ajouter son empreinte à `REMPLACEMENTS` dans le script et le relancer : le fichier est retiré et l'adresse retentée.
+Les fichiers sont nommés `<premier message>-<rang>.<extension>` ; l'extension suit le contenu réel, pas l'adresse. Pour écarter une nouvelle image de remplacement, ajouter son empreinte à `REPLACEMENTS` dans le script et le relancer : le fichier est retiré et l'adresse retentée.
 
 `videos.jsonl` : `plateforme`, `video` (identifiant), `titre`, `chaine`, `etat`, et les messages d'origine. Aucune vidéo n'est téléchargée.
