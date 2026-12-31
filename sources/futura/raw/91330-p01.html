@@ -1,0 +1,672 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> <html xmlns="http://www.w3.org/1999/xhtml" dir="ltr" lang="fr" id="vbulletin_html"> <head>
+<base href="https://forums.futura-sciences.com/" /><!--[if IE]></base><![endif]--> <link rel="canonical" href="https://forums.futura-sciences.com/mathematiques-superieur/91330-equation-differentielle-non-lineaire-2nd-ordre.html" /> <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" /> <meta name="viewport" content="width=device-width" /> <meta id="e_vb_meta_bburl" name="vb_meta_bburl" content="https://forums.futura-sciences.com" /> <meta http-equiv="X-UA-Compatible" content="IE=9" /> <meta name="google-site-verification" content="XNJ1bd1czTONcJJZn159NxJFl_OxuQTadaQPKc7_WoY" /> <link rel="Shortcut Icon" href="/favicon.ico" type="image/x-icon" /> <meta name="keywords" content="Equation,différentielle,non,linéaire,2nd,ordre,,forum, science, futura-sciences, discussion, sciences, environnement, santé, maison, informatique" /> <script type="text/javascript"> <!--
+	if (typeof YAHOO === 'undefined') // Load ALL YUI Local
+	{
+		document.write('<script type="text/javascript" src="https://forums.futura-sciences.com/clientscript/yui/yuiloader-dom-event/yuiloader-dom-event.js?v="><\/script>');
+		document.write('<script type="text/javascript" src="https://forums.futura-sciences.com/clientscript/yui/connection/connection-min.js?v="><\/script>');
+		var yuipath = 'clientscript/yui';
+		var yuicombopath = '';
+		var remoteyui = false;
+	}
+	else	// Load Rest of YUI remotely (where possible)
+	{
+		var yuipath = 'https://ajax.googleapis.com/ajax/libs/yui/2.9.0/build';
+		var yuicombopath = '';
+		var remoteyui = true;
+		if (!yuicombopath)
+		{
+			document.write('<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/yui/2.9.0/build/connection/connection-min.js?v="><\/script>');
+		}
+	}
+	var SESSIONURL = "s=f84a78c2a4c97c632d43567a10f269a6&";
+	var SECURITYTOKEN = "guest";
+	var IMGDIR_MISC = "images/SultanThemeVB4R/misc";
+	var IMGDIR_BUTTON = "images/SultanThemeVB4R/buttons";
+	var vb_disable_ajax = parseInt("0", 10);
+	var SIMPLEVERSION = "";
+	var BBURL = "https://forums.futura-sciences.com";
+	var LOGGEDIN = 0 > 0 ? true : false;
+	var THIS_SCRIPT = "showthread";
+	var RELPATH = "showthread.php?t=91330";
+	var PATHS = {
+		forum : "",
+		cms   : "",
+		blog  : ""
+	};
+	var AJAXBASEURL = "";
+// --> </script> <script type="text/javascript" src="https://forums.futura-sciences.com/clientscript/vbulletin-core.js?v="></script> <script language='JavaScript' type='text/javascript'> <!--
+			function spoiler(obj)
+			{
+			  	for (var i = 0; i < obj.childNodes.length; i++)
+			  	{
+			  	  	if (obj.childNodes[i].id == 'idTitle')
+			  	  		titleRow = obj.childNodes[i];
+				    if (obj.childNodes[i].id == 'idSpoiler')
+				    {
+				    	if (obj.childNodes[i].style.display != 'none')
+				    	{
+				    		obj.childNodes[i].style.display = 'none';
+				    		titleRow.innerHTML = '<b>Cliquez pour afficher</b>';
+				    	}
+				    	else
+				    	{
+					    	obj.childNodes[i].style.display = 'block';
+				    		titleRow.innerHTML = '<b>Cliquez pour cacher</b>';
+					    }
+				    }
+				}
+			}
+		//--> </script> <script type="text/javascript" charset="UTF-8" src="https://forums.futura-sciences.com/fast.js"></script> <script charset="UTF-8" async="true" data-no-optimize="1" data-wpmeteor-nooptimize="true" data-cfasync="false" nowprocket src="https://static.fastcmp.com/fast-cmp-stub.js"></script>  <script src="https://www.flashb.id/universal/82fc4502-57f8-5fd9-8eeb-b25d9225bcd0.js" async data-cfasync="false"></script> <script type="text/javascript" data-cfasync="false">
+    window._hbdbrk = window._hbdbrk || [];
+    window._hbdbrk.push(['_vars', {
+      page_type: 'forum-sujet-sciences'
+    }]);
+  </script> <script type="text/javascript" data-cfasync="false">
+window._hbdbrk = window._hbdbrk || [];
+window._hbdbrk.push(['_adserver', {
+gam: {
+zoneOverrides: [ // array of objects
+{ slot: "top-page", adUnitPath: "/67851769/forums.futura-sciences.com/sciences" }, 
+{ slot: "aside-desktop-atf", adUnitPath: "/67851769/forums.futura-sciences.com/sciences" },
+{ slot: "aside-desktop", adUnitPath: "/67851769/forums.futura-sciences.com/sciences" },
+{ slot: "intext-atf", adUnitPath: "/67851769/forums.futura-sciences.com/sciences" },
+{ slot: "intext", adUnitPath: "/67851769/forums.futura-sciences.com/sciences" },
+{ slot: "slide-up", adUnitPath: "/67851769/forums.futura-sciences.com/sciences" },
+{ slot: "interstitial", adUnitPath: "/67851769/forums.futura-sciences.com/sciences" }
+]
+}
+}]);
+</script> <script id="xieg6Sie" src="https://cdn.viously.com/js/sdk/boot.js"></script> <script type="text/javascript">
+var futuraApp_initHabillage=function(isFixed){isFixed = isFixed !== true ? isFixed : true; var el = document.querySelector("body");el.classList.add("ctWallpaper");}
+var futuraApp_initHabillageFixed=function(){futuraApp_initHabillage(true);}
+var futuraApp_initHabillageNonFixed=function(){futuraApp_initHabillage(false);}
+</script> <script data-cmp-src="https://forums.futura-sciences.com/clientscript/grvty/tag.js" data-cmp-vendor="501" data-cmp-purposes="1,2,3,4,7,9" async="true"></script> <script type="text/javascript">
+  window._taboola = window._taboola || [];
+  _taboola.push({other:'auto'});
+  !function (e, f, u, i) {
+    if (!document.getElementById(i)){
+      e.async = 1;
+      e.src = u;
+      e.id = i;
+      f.parentNode.insertBefore(e, f);
+    }
+  }(document.createElement('script'),
+  document.getElementsByTagName('script')[0],
+  '//cdn.taboola.com/libtrc/futurasciences/loader.js',
+  'tb_loader_script');
+  if(window.performance && typeof window.performance.mark == 'function')
+    {window.performance.mark('tbl_ic');}
+</script> <style type="text/css">
+div[data-actirise-slot="top-page"]{
+  display: none;
+  margin: 10px auto;
+}
+@media screen and (min-width: 770px){
+  div[data-actirise-slot="top-page"].device-desktop{
+    display: flex !important;
+    width: 100%;
+    min-height: 250px;
+  }
+}
+</style> <link rel="alternate" type="application/rss+xml" title="Forum FS Generation Flux RSS" href="https://forums.futura-sciences.com/external.php?type=RSS2" /> <link rel="alternate" type="application/rss+xml" title="Forum FS Generation - Mathématiques du supérieur - Flux RSS" href="https://forums.futura-sciences.com/external.php?type=RSS2&amp;forumids=34" /> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/main-rollup.css?d=1788629275" /> <!--[if lt IE 8]> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/popupmenu-ie.css?d=1788629275" /> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/vbulletin-ie.css?d=1788629275" /> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/vbulletin-chrome-ie.css?d=1788629275" /> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/vbulletin-formcontrols-ie.css?d=1788629275" /> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/editor-ie.css?d=1788629275" /> <![endif]-->  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PRD363M');</script>   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PRD363M"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>  <meta name="description" content="Bonjour, je voudrais trouver l'équation du mouvement d'une voile solaire s'éloignant vers l'infini depuis une orbite terrestre, mue par la seule" /> <title> Equation différentielle non linéaire du 2nd ordre</title> <link rel="canonical" href="/mathematiques-superieur/91330-equation-differentielle-non-lineaire-2nd-ordre.html" /> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/showthread-rollup.css?d=1788629275" /> <!--[if lt IE 8]><link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/toolsmenu-ie.css?d=1788629275" /> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/postlist-ie.css?d=1788629275" /> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/showthread-ie.css?d=1788629275" /> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/postbit-ie.css?d=1788629275" /> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/poll-ie.css?d=1788629275" /><![endif]--> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/additional.css?d=1788629275" /> <link href='https://forums.futura-sciences.com/images/SultanThemeVB4R/css/STbase.css' rel='stylesheet' type='text/css' /> <link href='https://forums.futura-sciences.com/images/SultanThemeVB4R/css/st-responsive.css' rel='stylesheet' type='text/css' /> <link href='https://forums.futura-sciences.com/images/SultanThemeVB4R/font/Montserrat/stylesheet.css' rel='stylesheet' type='text/css' /> <link href='https://forums.futura-sciences.com/images/SultanThemeVB4R/font/MontserratLight/stylesheet.css' rel='stylesheet' type='text/css' /> <style type="text/css">@font-face {font-family:'Open Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/open-sans/5.2.7/latin/400/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/open-sans/5.2.7/vietnamese/400/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/open-sans/5.2.7/cyrillic/400/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/open-sans/5.2.7/greek-ext/400/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/open-sans/5.2.7/symbols/400/normal.woff2);unicode-range:U+0001-000C,U+000E-001F,U+007F-009F,U+20DD-20E0,U+20E2-20E4,U+2150-218F,U+2190,U+2192,U+2194-2199,U+21AF,U+21E6-21F0,U+21F3,U+2218-2219,U+2299,U+22C4-22C6,U+2300-243F,U+2440-244A,U+2460-24FF,U+25A0-27BF,U+2800-28FF,U+2921-2922,U+2981,U+29BF,U+29EB,U+2B00-2BFF,U+4DC0-4DFF,U+FFF9-FFFB,U+10140-1018E,U+10190-1019C,U+101A0,U+101D0-101FD,U+102E0-102FB,U+10E60-10E7E,U+1D2C0-1D2D3,U+1D2E0-1D37F,U+1F000-1F0FF,U+1F100-1F1AD,U+1F1E6-1F1FF,U+1F30D-1F30F,U+1F315,U+1F31C,U+1F31E,U+1F320-1F32C,U+1F336,U+1F378,U+1F37D,U+1F382,U+1F393-1F39F,U+1F3A7-1F3A8,U+1F3AC-1F3AF,U+1F3C2,U+1F3C4-1F3C6,U+1F3CA-1F3CE,U+1F3D4-1F3E0,U+1F3ED,U+1F3F1-1F3F3,U+1F3F5-1F3F7,U+1F408,U+1F415,U+1F41F,U+1F426,U+1F43F,U+1F441-1F442,U+1F444,U+1F446-1F449,U+1F44C-1F44E,U+1F453,U+1F46A,U+1F47D,U+1F4A3,U+1F4B0,U+1F4B3,U+1F4B9,U+1F4BB,U+1F4BF,U+1F4C8-1F4CB,U+1F4D6,U+1F4DA,U+1F4DF,U+1F4E3-1F4E6,U+1F4EA-1F4ED,U+1F4F7,U+1F4F9-1F4FB,U+1F4FD-1F4FE,U+1F503,U+1F507-1F50B,U+1F50D,U+1F512-1F513,U+1F53E-1F54A,U+1F54F-1F5FA,U+1F610,U+1F650-1F67F,U+1F687,U+1F68D,U+1F691,U+1F694,U+1F698,U+1F6AD,U+1F6B2,U+1F6B9-1F6BA,U+1F6BC,U+1F6C6-1F6CF,U+1F6D3-1F6D7,U+1F6E0-1F6EA,U+1F6F0-1F6F3,U+1F6F7-1F6FC,U+1F700-1F7FF,U+1F800-1F80B,U+1F810-1F847,U+1F850-1F859,U+1F860-1F887,U+1F890-1F8AD,U+1F8B0-1F8BB,U+1F8C0-1F8C1,U+1F900-1F90B,U+1F93B,U+1F946,U+1F984,U+1F996,U+1F9E9,U+1FA00-1FA6F,U+1FA70-1FA7C,U+1FA80-1FA89,U+1FA8F-1FAC6,U+1FACE-1FADC,U+1FADF-1FAE9,U+1FAF0-1FAF8,U+1FB00-1FBFF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/open-sans/5.2.7/cyrillic-ext/400/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/open-sans/5.2.7/math/400/normal.woff2);unicode-range:U+0302-0303,U+0305,U+0307-0308,U+0310,U+0312,U+0315,U+031A,U+0326-0327,U+032C,U+032F-0330,U+0332-0333,U+0338,U+033A,U+0346,U+034D,U+0391-03A1,U+03A3-03A9,U+03B1-03C9,U+03D1,U+03D5-03D6,U+03F0-03F1,U+03F4-03F5,U+2016-2017,U+2034-2038,U+203C,U+2040,U+2043,U+2047,U+2050,U+2057,U+205F,U+2070-2071,U+2074-208E,U+2090-209C,U+20D0-20DC,U+20E1,U+20E5-20EF,U+2100-2112,U+2114-2115,U+2117-2121,U+2123-214F,U+2190,U+2192,U+2194-21AE,U+21B0-21E5,U+21F1-21F2,U+21F4-2211,U+2213-2214,U+2216-22FF,U+2308-230B,U+2310,U+2319,U+231C-2321,U+2336-237A,U+237C,U+2395,U+239B-23B7,U+23D0,U+23DC-23E1,U+2474-2475,U+25AF,U+25B3,U+25B7,U+25BD,U+25C1,U+25CA,U+25CC,U+25FB,U+266D-266F,U+27C0-27FF,U+2900-2AFF,U+2B0E-2B11,U+2B30-2B4C,U+2BFE,U+3030,U+FF5B,U+FF5D,U+1D400-1D7FF,U+1EE00-1EEFF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/open-sans/5.2.7/greek/400/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/open-sans/5.2.7/latin-ext/400/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/open-sans/5.2.7/hebrew/400/normal.woff2);unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/open-sans/5.2.7/latin-ext/700/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/open-sans/5.2.7/cyrillic-ext/700/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/open-sans/5.2.7/cyrillic/700/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/open-sans/5.2.7/latin/700/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/open-sans/5.2.7/greek-ext/700/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/open-sans/5.2.7/greek/700/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/open-sans/5.2.7/vietnamese/700/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/open-sans/5.2.7/math/700/normal.woff2);unicode-range:U+0302-0303,U+0305,U+0307-0308,U+0310,U+0312,U+0315,U+031A,U+0326-0327,U+032C,U+032F-0330,U+0332-0333,U+0338,U+033A,U+0346,U+034D,U+0391-03A1,U+03A3-03A9,U+03B1-03C9,U+03D1,U+03D5-03D6,U+03F0-03F1,U+03F4-03F5,U+2016-2017,U+2034-2038,U+203C,U+2040,U+2043,U+2047,U+2050,U+2057,U+205F,U+2070-2071,U+2074-208E,U+2090-209C,U+20D0-20DC,U+20E1,U+20E5-20EF,U+2100-2112,U+2114-2115,U+2117-2121,U+2123-214F,U+2190,U+2192,U+2194-21AE,U+21B0-21E5,U+21F1-21F2,U+21F4-2211,U+2213-2214,U+2216-22FF,U+2308-230B,U+2310,U+2319,U+231C-2321,U+2336-237A,U+237C,U+2395,U+239B-23B7,U+23D0,U+23DC-23E1,U+2474-2475,U+25AF,U+25B3,U+25B7,U+25BD,U+25C1,U+25CA,U+25CC,U+25FB,U+266D-266F,U+27C0-27FF,U+2900-2AFF,U+2B0E-2B11,U+2B30-2B4C,U+2BFE,U+3030,U+FF5B,U+FF5D,U+1D400-1D7FF,U+1EE00-1EEFF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/open-sans/5.2.7/hebrew/700/normal.woff2);unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/open-sans/5.2.7/symbols/700/normal.woff2);unicode-range:U+0001-000C,U+000E-001F,U+007F-009F,U+20DD-20E0,U+20E2-20E4,U+2150-218F,U+2190,U+2192,U+2194-2199,U+21AF,U+21E6-21F0,U+21F3,U+2218-2219,U+2299,U+22C4-22C6,U+2300-243F,U+2440-244A,U+2460-24FF,U+25A0-27BF,U+2800-28FF,U+2921-2922,U+2981,U+29BF,U+29EB,U+2B00-2BFF,U+4DC0-4DFF,U+FFF9-FFFB,U+10140-1018E,U+10190-1019C,U+101A0,U+101D0-101FD,U+102E0-102FB,U+10E60-10E7E,U+1D2C0-1D2D3,U+1D2E0-1D37F,U+1F000-1F0FF,U+1F100-1F1AD,U+1F1E6-1F1FF,U+1F30D-1F30F,U+1F315,U+1F31C,U+1F31E,U+1F320-1F32C,U+1F336,U+1F378,U+1F37D,U+1F382,U+1F393-1F39F,U+1F3A7-1F3A8,U+1F3AC-1F3AF,U+1F3C2,U+1F3C4-1F3C6,U+1F3CA-1F3CE,U+1F3D4-1F3E0,U+1F3ED,U+1F3F1-1F3F3,U+1F3F5-1F3F7,U+1F408,U+1F415,U+1F41F,U+1F426,U+1F43F,U+1F441-1F442,U+1F444,U+1F446-1F449,U+1F44C-1F44E,U+1F453,U+1F46A,U+1F47D,U+1F4A3,U+1F4B0,U+1F4B3,U+1F4B9,U+1F4BB,U+1F4BF,U+1F4C8-1F4CB,U+1F4D6,U+1F4DA,U+1F4DF,U+1F4E3-1F4E6,U+1F4EA-1F4ED,U+1F4F7,U+1F4F9-1F4FB,U+1F4FD-1F4FE,U+1F503,U+1F507-1F50B,U+1F50D,U+1F512-1F513,U+1F53E-1F54A,U+1F54F-1F5FA,U+1F610,U+1F650-1F67F,U+1F687,U+1F68D,U+1F691,U+1F694,U+1F698,U+1F6AD,U+1F6B2,U+1F6B9-1F6BA,U+1F6BC,U+1F6C6-1F6CF,U+1F6D3-1F6D7,U+1F6E0-1F6EA,U+1F6F0-1F6F3,U+1F6F7-1F6FC,U+1F700-1F7FF,U+1F800-1F80B,U+1F810-1F847,U+1F850-1F859,U+1F860-1F887,U+1F890-1F8AD,U+1F8B0-1F8BB,U+1F8C0-1F8C1,U+1F900-1F90B,U+1F93B,U+1F946,U+1F984,U+1F996,U+1F9E9,U+1FA00-1FA6F,U+1FA70-1FA7C,U+1FA80-1FA89,U+1FA8F-1FAC6,U+1FACE-1FADC,U+1FADF-1FAE9,U+1FAF0-1FAF8,U+1FB00-1FBFF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/open-sans/5.2.7/vietnamese/600/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/open-sans/5.2.7/latin/600/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/open-sans/5.2.7/latin-ext/600/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/open-sans/5.2.7/math/600/normal.woff2);unicode-range:U+0302-0303,U+0305,U+0307-0308,U+0310,U+0312,U+0315,U+031A,U+0326-0327,U+032C,U+032F-0330,U+0332-0333,U+0338,U+033A,U+0346,U+034D,U+0391-03A1,U+03A3-03A9,U+03B1-03C9,U+03D1,U+03D5-03D6,U+03F0-03F1,U+03F4-03F5,U+2016-2017,U+2034-2038,U+203C,U+2040,U+2043,U+2047,U+2050,U+2057,U+205F,U+2070-2071,U+2074-208E,U+2090-209C,U+20D0-20DC,U+20E1,U+20E5-20EF,U+2100-2112,U+2114-2115,U+2117-2121,U+2123-214F,U+2190,U+2192,U+2194-21AE,U+21B0-21E5,U+21F1-21F2,U+21F4-2211,U+2213-2214,U+2216-22FF,U+2308-230B,U+2310,U+2319,U+231C-2321,U+2336-237A,U+237C,U+2395,U+239B-23B7,U+23D0,U+23DC-23E1,U+2474-2475,U+25AF,U+25B3,U+25B7,U+25BD,U+25C1,U+25CA,U+25CC,U+25FB,U+266D-266F,U+27C0-27FF,U+2900-2AFF,U+2B0E-2B11,U+2B30-2B4C,U+2BFE,U+3030,U+FF5B,U+FF5D,U+1D400-1D7FF,U+1EE00-1EEFF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/open-sans/5.2.7/cyrillic/600/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/open-sans/5.2.7/symbols/600/normal.woff2);unicode-range:U+0001-000C,U+000E-001F,U+007F-009F,U+20DD-20E0,U+20E2-20E4,U+2150-218F,U+2190,U+2192,U+2194-2199,U+21AF,U+21E6-21F0,U+21F3,U+2218-2219,U+2299,U+22C4-22C6,U+2300-243F,U+2440-244A,U+2460-24FF,U+25A0-27BF,U+2800-28FF,U+2921-2922,U+2981,U+29BF,U+29EB,U+2B00-2BFF,U+4DC0-4DFF,U+FFF9-FFFB,U+10140-1018E,U+10190-1019C,U+101A0,U+101D0-101FD,U+102E0-102FB,U+10E60-10E7E,U+1D2C0-1D2D3,U+1D2E0-1D37F,U+1F000-1F0FF,U+1F100-1F1AD,U+1F1E6-1F1FF,U+1F30D-1F30F,U+1F315,U+1F31C,U+1F31E,U+1F320-1F32C,U+1F336,U+1F378,U+1F37D,U+1F382,U+1F393-1F39F,U+1F3A7-1F3A8,U+1F3AC-1F3AF,U+1F3C2,U+1F3C4-1F3C6,U+1F3CA-1F3CE,U+1F3D4-1F3E0,U+1F3ED,U+1F3F1-1F3F3,U+1F3F5-1F3F7,U+1F408,U+1F415,U+1F41F,U+1F426,U+1F43F,U+1F441-1F442,U+1F444,U+1F446-1F449,U+1F44C-1F44E,U+1F453,U+1F46A,U+1F47D,U+1F4A3,U+1F4B0,U+1F4B3,U+1F4B9,U+1F4BB,U+1F4BF,U+1F4C8-1F4CB,U+1F4D6,U+1F4DA,U+1F4DF,U+1F4E3-1F4E6,U+1F4EA-1F4ED,U+1F4F7,U+1F4F9-1F4FB,U+1F4FD-1F4FE,U+1F503,U+1F507-1F50B,U+1F50D,U+1F512-1F513,U+1F53E-1F54A,U+1F54F-1F5FA,U+1F610,U+1F650-1F67F,U+1F687,U+1F68D,U+1F691,U+1F694,U+1F698,U+1F6AD,U+1F6B2,U+1F6B9-1F6BA,U+1F6BC,U+1F6C6-1F6CF,U+1F6D3-1F6D7,U+1F6E0-1F6EA,U+1F6F0-1F6F3,U+1F6F7-1F6FC,U+1F700-1F7FF,U+1F800-1F80B,U+1F810-1F847,U+1F850-1F859,U+1F860-1F887,U+1F890-1F8AD,U+1F8B0-1F8BB,U+1F8C0-1F8C1,U+1F900-1F90B,U+1F93B,U+1F946,U+1F984,U+1F996,U+1F9E9,U+1FA00-1FA6F,U+1FA70-1FA7C,U+1FA80-1FA89,U+1FA8F-1FAC6,U+1FACE-1FADC,U+1FADF-1FAE9,U+1FAF0-1FAF8,U+1FB00-1FBFF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/open-sans/5.2.7/cyrillic-ext/600/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/open-sans/5.2.7/greek-ext/600/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/open-sans/5.2.7/hebrew/600/normal.woff2);unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/open-sans/5.2.7/greek/600/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}</style> <link rel="stylesheet" href="https://forums.futura-sciences.com/images/SultanThemeVB4R/font/STselection/style.css" /> <!--[if lt IE 8]> <link rel="stylesheet" href="https://forums.futura-sciences.com/images/SultanThemeVB4R/font/STselection/ie7/ie7.css" /> <![endif]--> <script type="text/javascript">
+// Called by Adapt.js
+function myCallback(i, width) {
+  // Alias HTML tag.
+  var html = document.documentElement;
+
+  // Find all instances of range_NUMBER and kill 'em.
+  html.className = html.className.replace(/(\s+)?range_\d/g, '');
+
+  // Check for valid range.
+  if (i > -1) {
+    // Add class="range_NUMBER"
+    html.className += ' range_' + i;
+  }
+
+  // Note: Not making use of width here, but I'm sure
+  // you could think of an interesting way to use it.
+}
+
+// Edit to suit your needs.
+var ADAPT_CONFIG = {
+  // false = Only run once, when page first loads.
+  // true = Change on window resize and page tilt.
+  dynamic: true,
+
+  // Optional callback... myCallback(i, width)
+  callback: myCallback,
+
+  // First range entry is the minimum.
+  // Last range entry is the maximum.
+  // Separate ranges by "to" keyword.
+  range: [
+    '0 to 320',
+    '320 to 480',
+    '480 to 780',
+    '780 to 980',
+    '980 to 1280',
+    '1280'
+  ]
+};
+</script> <script type="text/javascript" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/js/adapt.min.js"></script> <script type="text/javascript">
+  'article aside footer header nav section time'.replace(/\w+/g,function(n){document.createElement(n)})
+</script> <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.0/jquery.min.js"></script> <script type="text/javascript">
+jQuery(function(){
+    jQuery("html[lang=ar]").attr("dir", "rtl")
+            .find("body").addClass("RTLsupport");
+    jQuery(".mobilenavblock").css("display","none");
+});
+</script> <link href='https://forums.futura-sciences.com/images/SultanThemeVB4R/css/st-responsive-rtl.css' rel='stylesheet' type='text/css' /> </head> <body> <div id="toplinks" class="toplinks"> <ul class="nouser"> <li class="loginforum"> <script type="text/javascript" src="https://forums.futura-sciences.com/clientscript/vbulletin_md5.js?v="></script> <form id="navbar_loginform" action="/login.php?do=login" method="post" onsubmit="md5hash(vb_login_password, vb_login_md5password, vb_login_md5password_utf, 0)"> <fieldset id="logindetails" class="logindetails"> <input type="text" class="textbox default-value" name="vb_login_username" id="navbar_username" size="10" accesskey="u" tabindex="101" value="Identifiant" /> <input type="password" class="textbox" tabindex="102" name="vb_login_password" id="navbar_password" size="10" /> <input type="text" class="textbox default-value" tabindex="102" name="vb_login_password_hint" id="navbar_password_hint" size="10" value="Mot de passe" style="display:none;" /> <label for="cb_cookieuser_navbar"><input type="checkbox" name="cookieuser" value="1" id="cb_cookieuser_navbar" class="cb_cookieuser_navbar" accesskey="c" tabindex="103" /> Se souvenir de moi ?</label> <input type="submit" class="loginbutton" tabindex="104" value="S'identifier" title="Insérez votre identifiant et mot de passe dans les cases correspondantes pour vous connecter, ou cliquez sur le bouton « S'inscrire » pour créer un profil personnel." accesskey="s" /> </fieldset> <input type="hidden" name="s" value="f84a78c2a4c97c632d43567a10f269a6" /> <input type="hidden" name="securitytoken" value="guest" /> <input type="hidden" name="do" value="login" /> <input type="hidden" name="vb_login_md5password" /> <input type="hidden" name="vb_login_md5password_utf" /> </form> <script type="text/javascript">
+			YAHOO.util.Dom.setStyle('navbar_password_hint', "display", "inline");
+			YAHOO.util.Dom.setStyle('navbar_password', "display", "none");
+			vB_XHTML_Ready.subscribe(function()
+			{
+			//
+				YAHOO.util.Event.on('navbar_username', "focus", navbar_username_focus);
+				YAHOO.util.Event.on('navbar_username', "blur", navbar_username_blur);
+				YAHOO.util.Event.on('navbar_password_hint', "focus", navbar_password_hint);
+				YAHOO.util.Event.on('navbar_password', "blur", navbar_password);
+			});
+			
+			function navbar_username_focus(e)
+			{
+			//
+				var textbox = YAHOO.util.Event.getTarget(e);
+				if (textbox.value == 'Identifiant')
+				{
+				//
+					textbox.value='';
+					textbox.style.color='';
+				}
+			}
+
+			function navbar_username_blur(e)
+			{
+			//
+				var textbox = YAHOO.util.Event.getTarget(e);
+				if (textbox.value == '')
+				{
+				//
+					textbox.value='Identifiant';
+					textbox.style.color='#777777';
+				}
+			}
+			
+			function navbar_password_hint(e)
+			{
+			//
+				var textbox = YAHOO.util.Event.getTarget(e);
+				
+				YAHOO.util.Dom.setStyle('navbar_password_hint', "display", "none");
+				YAHOO.util.Dom.setStyle('navbar_password', "display", "inline");
+				YAHOO.util.Dom.get('navbar_password').focus();
+			}
+
+			function navbar_password(e)
+			{
+			//
+				var textbox = YAHOO.util.Event.getTarget(e);
+				
+				if (textbox.value == '')
+				{
+					YAHOO.util.Dom.setStyle('navbar_password_hint', "display", "inline");
+					YAHOO.util.Dom.setStyle('navbar_password', "display", "none");
+				}
+			}
+			</script> </li> <li class="help"><a href="https://www.futura-sciences.com">Retour sur Futura</a></li> <li class="register"><a href="/register.php" rel="nofollow"><i class="material-icons">&#xE52D;</i>S'inscrire</a></li> </ul> </div> <div id="ctBoc"> <div id="page_wrap"> <div id="header" class="floatcontainer doc_header"> <div><a name="top" href="/" class="logo-image"><img src="https://cdn.futura-sciences.com/sources/mkt/Futura_Logo_Container_200.jpg" alt="Forum FS Generation - Powered by vBulletin" /></a></div> <div class="ad_global_header"> </div> </div> <div class="body_wrapper">  </div> <div class="body_wrapper"> <div id="breadcrumb" class="breadcrumb"> <ul class="floatcontainer"> <li class="navbithome"><a href="/" accesskey="1"><img src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/navbit-home.png" alt="Accueil" /></a></li> <li class="navbit"><a href="/">Forum</a></li> <li class="navbit"><a href="/futura-sciences-forums-de-science/">Futura-Sciences : les forums de la science</a></li> <li class="navbit"><a href="/mathematiques/">MATHEMATIQUES</a></li> <li class="navbit"><a href="/mathematiques-superieur/">Mathématiques du supérieur</a></li> <li class="navbit lastnavbit"><span> Equation différentielle non linéaire du 2nd ordre</span></li> </ul> <hr /> </div> <div id="above_postlist" class="above_postlist"> <a rel="nofollow" href="/newreply.php?p=716860&amp;noquote=1" class="newcontent_textcontrol" id="newreplylink_top"><span><i class="material-icons">&#xE0D8;</i></span> Répondre à la discussion</a> <img style="display:none" id="progress_newreplylink_top" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> <div id="pagination_top" class="pagination_top"> <div id="postpagestats_above" class="postpagestats">
+				Affichage des résultats 1 à 8 sur 8
+			</div> </div> </div> <div id="pagetitle" class="pagetitle"> <h1> <span class="threadtitle">Equation différentielle non linéaire du 2nd ordre</span> </h1> </div> <br /><div align="center" style="border-bottom:1px solid #C8C8C8;padding-bottom:10px;margin-top:-15px">   <div style='display:none;' class="Wallpaper"></div>  <div data-actirise-slot="top-page" class="device-desktop ads"></div>  </div><br /> <div id="postlist_wrapper" class="with-sidebar"> <div id="postlist" class="postlist restrain"> <ol id="posts" class="posts" start="1"> <li class="postbitlegacy postbitim postcontainer old" id="post_715701">  <div class="posthead"> <span class="postdate old"> <span class="date">08/08/2006,&nbsp;<span class="time">09h38</span></span> </span> <span class="nodecontrols">
+				
+					#1
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:green;font-weight:bold;'><b>Gilgamesh</b></span></span> </div> <span class="usertitle"> </span> <span class="rank"><b>Modérateur</b></span> <br /> <div class="mobileusernavwrapper">  <div id="post2_715701" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>janvier 2003</dd> <dt>Localisation</dt> <dd>Tyumen</dd> <dt>Âge</dt> <dd>56</dd> <dt>Messages</dt> <dd>15&nbsp;339</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Equation différentielle non linéaire du 2nd ordre
+				</h2> <br />  <div style='display:none;' class="Mobile_Pos1"></div>
+------
+<br /><br /> <div class="content"> <div id="post_message_715701"> <blockquote class="postcontent restore ">
+							Bonjour,<br /> <br />
+je voudrais trouver l'équation du mouvement d'une voile solaire s'éloignant vers l'infini depuis une orbite terrestre, mue par la seule poussée radiative, qui est en 1/x² (x étant la distance au Soleil) et qui se freine pareillement par la seule force du rayonnement en arrivant de l'infini sur une étoile distante (de même puissance radiative que le Soleil pour simplifier).<br /> <br />
+J'ai un truc de la forme :<br /> <br />
+d²x/dt² = k/x(t)²<br /> <br />
+k = A.P.x0²/M<br /> <br />
+avec<br /> <br />
+A : surface de la voile<br />
+P : poussée radiative surfacique au niveau de l'orbite terrestre (4,8 µN/m²)<br />
+M : masse de l'engin (structure + câblerie + voile)<br />
+x0 : 1 UA (dist. Terre Soleil)<br /> <br />
+Et je cherche l'expression exacte de x(t).<br /> <br /> <u>Conditions initiales </u><br /> <br />
+en t = 0 j'ai :<br />
+x0 = 1 UA <br />
+v0 = 0<br />
+a0 = k/x0² = AP/M<br /> <br />
+La vitesse limite et l'accélération nulle sont vite atteinte et la plus grande partie du trajet est purement galiléenne. <br /> <br />
+Ensuite la voile doit freiner en arrivant près d'une étoile distante. <br /> <br />
+Je me doute pour l'avoir simulé que je dois prévoir deux constantes : l'une d'accélération k1 ~ A1 (l'aire de la voile d'accélération) et l'autre de freinage k2 ~ A2 (l'aire de la voile de freinage). <br /> <br />
+Pour le freinage, x(t) désigne la distance à l'astre de destination ; x(t) est donc cette fois une fonction décroissante avec le temps et t le temps est compté à partir du début de la décélération. <br /> <br />
+t = 0 (début du freinage)<br />
+x0 = ? (c'est ce que je cherche, en fonction de k2)<br />
+v0 = max<br />
+a0 = 0<br /> <br />
+et je veux arriver à vitesse nulle à x=1UA.<br /> <br />
+J'ai cherché des solutions exactes ici :<br /> <a rel="nofollow" href="http://eqworld.ipmnet.ru/en/solutions/ode.htm" target="_blank">http://eqworld.ipmnet.ru/en/solutions/ode.htm</a><br /> <br />
+Mais je n'ai pas trouvé qqchose qui colle à mon problème cad qqchose de la forme :<br /> <br />
+y'' = Ax<sup>a</sup><br /> <br />
+Quelqu'un pourrait t'il m'indiquer comment m'y prendre (changement de variable judicieux ou autre). Merci.<br /> <br /> <br />
+a+
+						</blockquote> <br />
+----- 
+<br />  <div id='optidigital-adslot-Native_1' style='display:none;' class="Native_1"></div>  </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_715701" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=715701" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_715716">  <div class="posthead"> <span class="postdate old"> <span class="date">08/08/2006,&nbsp;<span class="time">09h56</span></span> </span> <span class="nodecontrols">
+				
+					#2
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:rgb(70,100,160);'><b>invite51605009</span></b></span> </div> <span class="usertitle"> </span> <br /> <div class="mobileusernavwrapper">  <div id="post2_715716" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>septembre 2004</dd> <dt>Messages</dt> <dd>4&nbsp;744</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow has_after_content"> <h2 class="title icon">
+					Re : Equation différentielle non linéaire du 2nd ordre
+				</h2> <div class="content"> <div id="post_message_715716"> <blockquote class="postcontent restore ">
+							Hello,<br /> <br />
+Et le x proportionnel à t^2/3 ca marche pas ? (je te laiss trouver les coefs devant)<br /> <br />
+Normalement cette solution devrait marcher, sinon tu dois utiliser une forme parametrique en ch(theta) et sh(theta).<br /> <br />
+J'espere ne pas avoir répondu à coté de la plaque j'ai maalll dormi.
+						</blockquote> </div> </div> </div> <div class="after_content">  <blockquote class="postcontent lastedited">
+					
+						Dernière modification par BioBen ; 08/08/2006 à <span class="time">10h01</span>.
+					
+					
+				</blockquote>  </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_715716" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=715716" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_715802">  <div class="posthead"> <span class="postdate old"> <span class="date">08/08/2006,&nbsp;<span class="time">11h16</span></span> </span> <span class="nodecontrols">
+				
+					#3
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";>invite6b1e2c2e</span> </div> <span class="usertitle"> </span> <span class="rank"><img src="https://forums.futura-sciences.com/images/ranks/accro.gif" alt="" border="" /></span> <br /> <div class="mobileusernavwrapper">  <div id="post2_715802" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>janvier 1970</dd> <dt>Messages</dt> <dd>1&nbsp;377</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Equation différentielle non linéaire du 2nd ordre
+				</h2> <div class="content"> <div id="post_message_715802"> <blockquote class="postcontent restore ">
+							Salut, <br /> <br />
+Si j'étais toi, je multiplierai par dx/dt, j'intégrerai, et je prendrai la racine, pour tomber sur un truc encore bien moche, mais je pense que ça va être résoluble.<br /> <br />
+__<br />
+rvz
+						</blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_715802" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=715802" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_716126">  <div class="posthead"> <span class="postdate old"> <span class="date">08/08/2006,&nbsp;<span class="time">16h15</span></span> </span> <span class="nodecontrols">
+				
+					#4
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:green;font-weight:bold;'><b>Gilgamesh</b></span></span> </div> <span class="usertitle"> </span> <span class="rank"><b>Modérateur</b></span> <br /> <div class="mobileusernavwrapper">  <div id="post2_716126" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>janvier 2003</dd> <dt>Localisation</dt> <dd>Tyumen</dd> <dt>Âge</dt> <dd>56</dd> <dt>Messages</dt> <dd>15&nbsp;339</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Equation différentielle non linéaire du 2nd ordre
+				</h2> <div class="content"> <div id="post_message_716126"> <blockquote class="postcontent restore ">
+							Salut, merci à vous deux pour vos réponses.<br /> <br />
+Alors oui, Bio Ben, j'ai une solution en ^2/3 de type :<br /> <br /> <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?x(t) = \left(\frac{-9k}{2}\right)^{1/3}(t+C)^{2/3}"><br /> <br />
+woué \o/ <br /> <br />
+Mais je n'arrive pas à lui faire correspondre les conditions initiales...<br /> <br />
+ en t = 0 j'ai :<br />
+x0 = 1 UA<br />
+v0 = 0<br />
+a0 = k/x0² = AP/M<br /> <br />
+Plein d'espoir, je pose le système d'équation correspondant aux conditions initiales  t = 0 :<br /> <br /> <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?x(0) = \left(\frac{-9k}{2}\right)^{1/3}C^{2/3} = 1 UA"><br /> <br />
+---------------------<br /> <br /> <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?v(0) = \frac{dx}{dt} = 0"><br /> <br /> <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?v(0) = \frac{2}{3} \left(\frac{-9k}{2}\right)^{1/3}{C}^{-1/3} = 0"><br /> <br />
+---------------------<br /> <br /> <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?a(0) = \frac{dv}{dt} = \frac{k}{x_0^2}"><br /> <br /> <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?a(0) =\frac{-2}{9}\left(\frac{-9k}{2}\right)^{1/3}{C}^{-4/3} = \frac{k}{x_0^2}"><br /> <br />
+Sauf erreur, c'est peut être moi qui me vautre, mais je ne trouve pas de solution cohérente. Pi je sais pas, mais sous Open Office, quand je veux calculer la racine cubique d'un nombre négatif, -9/2 au hasard, ça me renvoit un signal d'erreur. <br />
+Quoi ça ?? <img src="https://forums.futura-sciences.com/images/smilies/Mecontent08.gif" border="0" alt="" title="pas content" class="inlineimg" /> <br /> <br /> <br />
+Je n'ai pas encore essayé la piste de rvz &quot;<i>multiplier par dx/dt, intégrer, et prendre la racine</i>&quot;. Hum... Déjà je vais essayer de comprendre <img src="https://forums.futura-sciences.com/images/smilies/pousse_cannette.gif" border="0" alt="" title="lonely" class="inlineimg" /> <br />
+a+
+						</blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_716126" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=716126" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_716126"> <div class="posthead"> <span class="postdate old"> <span class="date">Aujourd'hui </span> </span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";>A voir en vidéo sur Futura</span> </div> </div> <div class="postbody"> <div class="postrow"> <div class="content"> <div id="post_message_716126"> <blockquote class="postcontent restore "> <div class="vsly-player" id="PLFB3OH-PCR01" data-template="PVmbP2Bp1LSAR" data-vast-primary-custom-macro="&cust_params=[AJOUTER DYNAMIQUEMENT VOS ADS_PARAMS]" data-vast-passback-custom-macro="&cust_params=[AJOUTER DYNAMIQUEMENT VOS ADS_PARAMS]" style="background:#ddd;padding-top:56.25%;font-size:0;position:relative;overflow:hidden;width:100%;"></div>  </blockquote> </div> </div> </div> <div class="after_content"> </div> <div class="cleardiv"></div> </div> </div> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_716237">  <div class="posthead"> <span class="postdate old"> <span class="date">08/08/2006,&nbsp;<span class="time">17h52</span></span> </span> <span class="nodecontrols">
+				
+					#5
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:rgb(70,100,160);'><b>invite51605009</span></b></span> </div> <span class="usertitle"> </span> <br /> <div class="mobileusernavwrapper">  <div id="post2_716237" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>septembre 2004</dd> <dt>Messages</dt> <dd>4&nbsp;744</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Equation différentielle non linéaire du 2nd ordre
+				</h2> <div class="content"> <div id="post_message_716237"> <blockquote class="postcontent restore "> <div class="bbcode_container"> <div class="bbcode_quote"> <div class="quote_container"> <div class="bbcode_quote_container"></div>
+			
+				Je n'ai pas encore essayé la piste de rvz &quot;multiplier par dx/dt, intégrer, et prendre la racine&quot;. Hum... Déjà je vais essayer de comprendre
+			
+		</div> </div> </div> Ca revient au meme que chez moi<br /> <br /> <div class="bbcode_container"> <div class="bbcode_quote"> <div class="quote_container"> <div class="bbcode_quote_container"></div>
+			
+				Mais je n'arrive pas à lui faire correspondre les conditions initiales...
+			
+		</div> </div> </div> J'ai déja eu le meme problème <img src="https://forums.futura-sciences.com/images/smilies/icon10.gif" border="0" alt="" title="yes !" class="inlineimg" />. En fait la solution en 3/2 ne marche que avec C=0 (constante d'integration) dans l'équation sur  donnée par rvz, ce qui n'est pas ton cas.<br />
+En gros avec ce que te dit rvz tu obtiens un truc style :<br />
+v² = 2k/x + C (à verifier).<br />
+Tu dois passer en forme parametrique :<br /> <br />
+Si C&gt;0<br />
+ x=A( 1 - cos(thêta)) et t=B(thêta - sin(thêta))<br /> <br />
+Si C&lt;0<br />
+ x=A(ch( thêta ) &#8211; 1) et t=t=B(sh(thêta)-thêta)<br /> <br />
+avec B=(A^3 / k )^1/2<br /> <br />
+Ca doit etre trouvable sur internet en plus explicite que dans ce message mais là j'ai po trop le temps...<img src="https://forums.futura-sciences.com/images/smilies/sourire116.gif" border="0" alt="" title="clin d'oeil" class="inlineimg" /> </blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_716237" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=716237" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_716243">  <div class="posthead"> <span class="postdate old"> <span class="date">08/08/2006,&nbsp;<span class="time">17h57</span></span> </span> <span class="nodecontrols">
+				
+					#6
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:rgb(70,100,160);'><b>invite51605009</span></b></span> </div> <span class="usertitle"> </span> <br /> <div class="mobileusernavwrapper">  <div id="post2_716243" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>septembre 2004</dd> <dt>Messages</dt> <dd>4&nbsp;744</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Equation différentielle non linéaire du 2nd ordre
+				</h2> <div class="content"> <div id="post_message_716243"> <blockquote class="postcontent restore "> <div class="bbcode_container"> <div class="bbcode_quote"> <div class="quote_container"> <div class="bbcode_quote_container"></div>
+			
+				Déjà je vais essayer de comprendre
+			
+		</div> </div> </div> En fait c'est une ptite astuce :<br />
+Tu as d²x/dt² = k/x(t)²<br />
+Si tu multiplies par dx/dt (enfin v c'est plus court) à gauche et à droite, tu vois que tu obtiens des trucs reconnaissables et ca donne<br />
+d/dt{ v^2 - 2k/x} = 0<br />
+donc  v² = 2k/x + C<br />
+etc...
+						</blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_716243" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=716243" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_716850">  <div class="posthead"> <span class="postdate old"> <span class="date">09/08/2006,&nbsp;<span class="time">12h01</span></span> </span> <span class="nodecontrols">
+				
+					#7
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:green;font-weight:bold;'><b>Gilgamesh</b></span></span> </div> <span class="usertitle"> </span> <span class="rank"><b>Modérateur</b></span> <br /> <div class="mobileusernavwrapper">  <div id="post2_716850" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>janvier 2003</dd> <dt>Localisation</dt> <dd>Tyumen</dd> <dt>Âge</dt> <dd>56</dd> <dt>Messages</dt> <dd>15&nbsp;339</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Equation différentielle non linéaire du 2nd ordre
+				</h2> <div class="content"> <div id="post_message_716850"> <blockquote class="postcontent restore ">
+							Merci je vais essayer de m'y mettre alors.<br /> <br />
+a+
+						</blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_716850" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=716850" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_716860">  <div class="posthead"> <span class="postdate old"> <span class="date">09/08/2006,&nbsp;<span class="time">12h14</span></span> </span> <span class="nodecontrols">
+				
+					#8
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:green;font-weight:bold;'><b>Gilgamesh</b></span></span> </div> <span class="usertitle"> </span> <span class="rank"><b>Modérateur</b></span> <br /> <div class="mobileusernavwrapper">  <div id="post2_716860" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>janvier 2003</dd> <dt>Localisation</dt> <dd>Tyumen</dd> <dt>Âge</dt> <dd>56</dd> <dt>Messages</dt> <dd>15&nbsp;339</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow has_after_content"> <h2 class="title icon">
+					Re : Equation différentielle non linéaire du 2nd ordre
+				</h2> <div class="content"> <div id="post_message_716860"> <blockquote class="postcontent restore ">
+							====== erreur =============
+						</blockquote> </div> </div> </div> <div class="after_content">  <blockquote class="postcontent lastedited">
+					
+						Dernière modification par Gilgamesh ; 09/08/2006 à <span class="time">12h19</span>.
+					
+					
+				</blockquote>  </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_716860" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=716860" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> </ol> <div class="separator"></div> <div class="postlistfoot"> </div> </div> <div id="postlist_sidebar" class="cell-block-container">  <div class="flex-grow1"> <div class="side-stick grid-x"> <div class="side-bloc"> <div style='display:none;' class="HalfpageAd_1"></div> <div style='display:none;' class="Mobile_Pos7"></div> </div> <div class="side-bloc"> </div> </div> </div> <div class="flex-grow1"> <div class="side-stick grid-x"> <div class="side-bloc"> <div style='display:none;' class="HalfpageAd_2"></div> </div> </div> </div>  </div> </div> <div id="below_postlist" class="noinlinemod below_postlist"> <div id="taboola-below-article-thumbnails"></div> <script type="text/javascript">
+  window._taboola = window._taboola || [];
+  _taboola.push({
+    mode: 'thumbnails-forum',
+    container: 'taboola-below-article-thumbnails',
+    placement: 'Below Article Thumbnails',
+    target_type: 'mix'
+  });
+</script> <div id="pagination_bottom" class="pagination_bottom"> </div> </div> </div>  <div class="navlinks"> <strong>&laquo;</strong> <a href="/mathematiques-superieur/91409-fonction-rationelle.html" >fonction rationelle</a>
+			|
+			<a href="/mathematiques-superieur/91468-crakpot-de-lete-fonctions-holomorphes.html" >Crakpot de l'été sur les fonctions holomorphes ?</a> <strong>&raquo;</strong> </div>  <div id="thread_info" class="thread_info block"> <div id="similar_threads"> <h4 class="threadinfohead blockhead">Discussions similaires</h4> <div id="similar_threads_list" class="thread_info_block blockbody formcontrols"> <ol class="similar_threads"> <li class="floatcontainer"> <div class="titleblock"> <h6><a href="/mathematiques-superieur/133878-equation-differentielle-non-lineaire-1er-ordre.html" title="Bonjour, 
+ 
+est ce que quelqu'un a une idée comment résoudre une equation différentielle non linéaire de premier ordre de la forme : 
+ 
+g(x)y' + y = h(y,x) 
+ 
+Merci d'avance.">Equation différentielle non linéaire du 1er ordre !!!</a></h6> <div class="starter_forum">
+      Par invitec3d8ddeb dans le forum Mathématiques du supérieur
+    </div> </div> <div class="dateblock"> <span class="shade">Réponses:</span> 0
+      <div class="starter_forum"> <span class="shade">Dernier message:</span> 15/03/2007, <span class="time">11h11</span> </div> </div> </li> <li class="floatcontainer"> <div class="titleblock"> <h6><a href="/mathematiques-superieur/132141-solutions-contradictoires-une-equation-differentielle-lineaire-second-ordre.html" title="Bonjour à tous, 
+ 
+Dans un cours, j'ai trouvé qu'une équation de type \frac{d^2y}{dx^2}+2a \frac{dy}{dx}+by=0 (c'est-à-dire une équation différentielle linéaire du second ordre sans second membre), avait une solution de forme y_1=e^{-ax} (Ae^{x...">Solutions contradictoires dans une équation différentielle linéaire du second ordre ?</a></h6> <div class="starter_forum">
+      Par Seirios dans le forum Mathématiques du supérieur
+    </div> </div> <div class="dateblock"> <span class="shade">Réponses:</span> 4
+      <div class="starter_forum"> <span class="shade">Dernier message:</span> 09/03/2007, <span class="time">21h15</span> </div> </div> </li> <li class="floatcontainer"> <div class="titleblock"> <h6><a href="/mathematiques-superieur/129171-equation-differentielle-lineaire-second-ordre.html" title="Bonjour à tous, 
+ 
+J'ai un petit problème à propos de ce type d'équations ; parce que dans un de mes cours, j'ai la démonstration des solutions d'une équation différentielle linéaire du second ordre sans second ordre, mais il y a quelques points qui...">Equation différentielle linéaire du second ordre</a></h6> <div class="starter_forum">
+      Par Seirios dans le forum Mathématiques du supérieur
+    </div> </div> <div class="dateblock"> <span class="shade">Réponses:</span> 12
+      <div class="starter_forum"> <span class="shade">Dernier message:</span> 25/02/2007, <span class="time">19h26</span> </div> </div> </li> <li class="floatcontainer"> <div class="titleblock"> <h6><a href="/mathematiques-college-lycee/95079-equation-differentielle-lineaire-second-ordre-oscillateur-harmonique.html" title="bonjour 
+je ne vous apprends rien en vous ecrivant que l equation differentielle generale d un oscillateur harmonique est de la forme si l on appelle X toute grandeur perturbee relative a l oscillateur 
+d^2X/dt^2 + (omega 0)^2X = 0 
+Si l on resoud...">équation différentielle linéaire du second ordre - oscillateur harmonique</a></h6> <div class="starter_forum">
+      Par inviteae72e011 dans le forum Mathématiques du collège et du lycée
+    </div> </div> <div class="dateblock"> <span class="shade">Réponses:</span> 3
+      <div class="starter_forum"> <span class="shade">Dernier message:</span> 31/08/2006, <span class="time">20h14</span> </div> </div> </li> <li class="floatcontainer"> <div class="titleblock"> <h6><a href="/mathematiques-superieur/13259-resolution-equation-differentielle-lineaire-n-lineaire.html" title="la resolution aprochée des equation différentielle, utilise plusieurs methodes tel que celle de Ritz-Rayleigh, Galerkin, ..., pour ma part je cherche une méthode pas vraiment celebre, celle de Kantorovitch, j'ai bon chercher sur le net je ne trouve...">resolution des equation differentielle lineaire et n-lineaire</a></h6> <div class="starter_forum">
+      Par invitec6663e68 dans le forum Mathématiques du supérieur
+    </div> </div> <div class="dateblock"> <span class="shade">Réponses:</span> 3
+      <div class="starter_forum"> <span class="shade">Dernier message:</span> 10/08/2004, <span class="time">15h02</span> </div> </div> </li> </ol> </div> </div> <div class="options_block_container"> </div> </div> <script>
+var texImgs = document.querySelectorAll("img.tex-img");
+if(texImgs.length > 0){
+  texImgs.forEach(function(texImg) {
+  var src = encodeURI(texImg.getAttribute("data-src"));
+    texImg.src = src;
+  });
+}
+</script> <div style="clear: left"> </div> <div class="below_body"> <script src="https://auto-linker.affilizz.com/auto-linker.js?mediaId=63ce655f854fb5049c111fab" async></script> <div id="footer_time" class="shade footer_time">Fuseau horaire GMT +1. Il est actuellement <span class="time">16h06</span>.</div> </div>  </div> </div> </div>  <div align="center" style='margin-bottom:50px;padding-bottom:50px;'>  </div> <footer class="footerwrap"> <div class="footwrap">  <nav class="row2"> <div class="footersmallcolumn"> </div> <div class="footersmallcolumn"> </div>  </nav> <nav class="row2 row-small"> <div class="col-copyright"> <div id="footer" class="floatcontainer footer">  <ul id="footer_links" class="footer_links">
+		
+		-<li><a rel="nofollow" href="https://www.futura-sciences.com">Futura</a></li>
+		
+		
+		-<li><a href="https://forums.futura-sciences.com/archive/index.php/">Archives</a></li>
+		
+		
+				
+-<li><a href="https://www.futura-sciences.com/conso/" alt="Bons plans et guides d'achats">Conso</a></li>
+
+-<li><a href="javascript:window.FastCMP.open()">Gestion des cookies</a></li>
+-<li><a href="https://www.futura-sciences.com/charte-protection-donnees-personnelles/">Politique de confidentialité</a></li>
+
+
+
+		-<li><a href="/mathematiques-superieur/91330-equation-differentielle-non-lineaire-2nd-ordre.html#top" onclick="document.location.hash='top'; return false;">Haut de page</a></li> </ul>       <script type="text/javascript"> <!--
+		// Main vBulletin Javascript Initialization
+		vBulletin_init();
+		function md5hash(B,A,E,C){if(navigator.userAgent.indexOf("Mozilla/")==1&&parseInt(navigator.appVersion)>=4){var D=hex_md5(str_to_ent(trim(B.value)));A.value=D;if(E){D=hex_md5(trim(B.value));E.value=D}if(!C){B.value=""}}return true};
+	//--> </script>  <script src="https://tag.aticdn.net/piano-analytics.js"></script> <script type="text/javascript">
+      pa.setConfigurations({ // Basic configuration to send events
+        site:173668, 
+        collectDomain:'https://logs.xiti.com',
+        enableUTMTracking: true
+      }); 
+
+pa.sendEvent('page.display', {
+  'page': '',
+  'site_level2_id': 1,
+  'page_chapter1': 'forum',
+  'page_chapter2': '',
+  'page_chapter3': ''
+});
+ 
+
+
+
+  </script>  <script type='text/javascript'>$(function(){$(window).scroll(function(){if($(this).scrollTop()!=0){$('#backtotop').fadeIn();}else{$('#backtotop').fadeOut();}});$('#backtotop').click(function(){$('body,html').animate({scrollTop:0},800);});});</script> </div> </div> </nav> </div> </footer>  <footer class="footerwrap2"> <div class="footwrap"> <div id="footer_copyright" class="shade footer_copyright">   </div> <div id="footer_morecopyright" class="shade footer_morecopyright">   </div> </div> </footer> <script type="text/javascript" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/js/fluidvids.js"></script> <script type="text/javascript">
+    fluidvids.init({
+      selector: ['iframe'],
+      players: ['www.youtube.com', 'web.facebook.com']
+    });
+</script> <script data-cmp-src="/clientscript/ga/ga.js" data-cmp-vendor="755" data-cmp-purposes="1,3,6,7,8,9,10"></script> <script data-cmp-src="/clientscript/ga/contentGroup1.js" data-cmp-vendor="755" data-cmp-purposes="1,3,6,7,8,9,10"></script>  <div id="optidigital-adslot-Tracking" style="display:none;" class="Tracking"></div> <script type='text/javascript'>
+  (function(){
+    var loc = window.location.href;
+    var dd = document.createElement('script'); 
+    dd.type = 'text/javascript';
+    dd.setAttribute('data-cmp-src', '//static.digidip.net/forums-futura-sciences.js?loc=' + loc);
+    dd.setAttribute('data-cmp-vendor', '899');
+    dd.setAttribute('data-cmp-purposes', '1');
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(dd, s);
+  })();
+</script> <script type="text/javascript">
+var _nAdzq=_nAdzq||[];(function(){
+_nAdzq.push(["setIds","123f89393a875b73"]);
+var e="https://notifpush.com/scripts/";
+var t=document.createElement("script");
+t.type="text/javascript";
+t.defer=true;
+t.async=true;
+t.src=e+"nadz-sdk.js";
+var s=document.getElementsByTagName("script")[0];
+s.parentNode.insertBefore(t,s)})();
+</script> <script data-cmp-src="/clientscript/fb.js" data-cmp-provider="89" data-cmp-vendor="755" data-cmp-purposes="1,2,3,4,6,7,8,9,10"></script> 
+<script type="text/javascript">
+//<![CDATA[
+
+window.orig_onload = window.onload;
+window.onload = function() {
+var cpost=document.location.hash.substring(1);var cpost2='';if(cpost){ var ispost=cpost.substring(0,4)=='post';if(ispost)cpost2='post_'+cpost.substring(4);if((cobj = fetch_object(cpost))||(cobj = fetch_object(cpost2))){cobj.scrollIntoView(true);}else if(ispost){cpostno = cpost.substring(4,cpost.length);if(parseInt(cpostno)>0){location.replace('https://forums.futura-sciences.com/showthread.php?p='+cpostno);};} }
+
+if(typeof window.orig_onload == "function") window.orig_onload();
+}
+
+//]]>
+</script>
+</body> </html> 

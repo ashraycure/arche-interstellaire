@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="fr-FR">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<link rel="profile" href="https://gmpg.org/xfn/11" />
+	<title>Flux &#8211; La Nation spatiale</title>
+<meta name='robots' content='max-image-preview:large' />
+
+<!-- Async WordPress.com Remote Login -->
+<script id="wpcom_remote_login_js">
+var wpcom_remote_login_extra_auth = '';
+function wpcom_remote_login_remove_dom_node_id( element_id ) {
+	var dom_node = document.getElementById( element_id );
+	if ( dom_node ) { dom_node.parentNode.removeChild( dom_node ); }
+}
+function wpcom_remote_login_remove_dom_node_classes( class_name ) {
+	var dom_nodes = document.querySelectorAll( '.' + class_name );
+	for ( var i = 0; i < dom_nodes.length; i++ ) {
+		dom_nodes[ i ].parentNode.removeChild( dom_nodes[ i ] );
+	}
+}
+function wpcom_remote_login_final_cleanup() {
+	wpcom_remote_login_remove_dom_node_classes( "wpcom_remote_login_msg" );
+	wpcom_remote_login_remove_dom_node_id( "wpcom_remote_login_key" );
+	wpcom_remote_login_remove_dom_node_id( "wpcom_remote_login_validate" );
+	wpcom_remote_login_remove_dom_node_id( "wpcom_remote_login_js" );
+	wpcom_remote_login_remove_dom_node_id( "wpcom_request_access_iframe" );
+	wpcom_remote_login_remove_dom_node_id( "wpcom_request_access_styles" );
+}
+
+// Watch for messages back from the remote login
+window.addEventListener( "message", function( e ) {
+	if ( e.origin === "https://r-login.wordpress.com" ) {
+		var data = {};
+		try {
+			data = JSON.parse( e.data );
+		} catch( e ) {
+			wpcom_remote_login_final_cleanup();
+			return;
+		}
+
+		if ( data.msg === 'LOGIN' ) {
+			// Clean up the login check iframe
+			wpcom_remote_login_remove_dom_node_id( "wpcom_remote_login_key" );
+
+			var id_regex = new RegExp( /^[0-9]+$/ );
+			var token_regex = new RegExp( /^.*|.*|.*$/ );
+			if (
+				token_regex.test( data.token )
+				&& id_regex.test( data.wpcomid )
+			) {
+				// We have everything we need to ask for a login
+				var script = document.createElement( "script" );
+				script.setAttribute( "id", "wpcom_remote_login_validate" );
+				script.src = '/remote-login.php?wpcom_remote_login=validate'
+					+ '&wpcomid=' + data.wpcomid
+					+ '&token=' + encodeURIComponent( data.token )
+					+ '&host=' + window.location.protocol
+					+ '//' + window.location.hostname
+					+ '&postid=3'
+					+ '&is_singular=';
+				document.body.appendChild( script );
+			}
+
+			return;
+		}
+
+		// Safari ITP, not logged in, so redirect
+		if ( data.msg === 'LOGIN-REDIRECT' ) {
+			window.location = 'https://wordpress.com/log-in?redirect_to=' + window.location.href;
+			return;
+		}
+
+		// Safari ITP, storage access failed, remove the request
+		if ( data.msg === 'LOGIN-REMOVE' ) {
+			var css_zap = 'html { -webkit-transition: margin-top 1s; transition: margin-top 1s; } /* 9001 */ html { margin-top: 0 !important; } * html body { margin-top: 0 !important; } @media screen and ( max-width: 782px ) { html { margin-top: 0 !important; } * html body { margin-top: 0 !important; } }';
+			var style_zap = document.createElement( 'style' );
+			style_zap.type = 'text/css';
+			style_zap.appendChild( document.createTextNode( css_zap ) );
+			document.body.appendChild( style_zap );
+
+			var e = document.getElementById( 'wpcom_request_access_iframe' );
+			e.parentNode.removeChild( e );
+
+			document.cookie = 'wordpress_com_login_access=denied; path=/; max-age=31536000';
+
+			return;
+		}
+
+		// Safari ITP
+		if ( data.msg === 'REQUEST_ACCESS' ) {
+			console.log( 'request access: safari' );
+
+			// Check ITP iframe enable/disable knob
+			if ( wpcom_remote_login_extra_auth !== 'safari_itp_iframe' ) {
+				return;
+			}
+
+			// If we are in a "private window" there is no ITP.
+			var private_window = false;
+			try {
+				var opendb = window.openDatabase( null, null, null, null );
+			} catch( e ) {
+				private_window = true;
+			}
+
+			if ( private_window ) {
+				console.log( 'private window' );
+				return;
+			}
+
+			var iframe = document.createElement( 'iframe' );
+			iframe.id = 'wpcom_request_access_iframe';
+			iframe.setAttribute( 'scrolling', 'no' );
+			iframe.setAttribute( 'sandbox', 'allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-top-navigation-by-user-activation' );
+			iframe.src = 'https://r-login.wordpress.com/remote-login.php?wpcom_remote_login=request_access&origin=' + encodeURIComponent( data.origin ) + '&wpcomid=' + encodeURIComponent( data.wpcomid );
+
+			var css = 'html { -webkit-transition: margin-top 1s; transition: margin-top 1s; } /* 9001 */ html { margin-top: 46px !important; } * html body { margin-top: 46px !important; } @media screen and ( max-width: 660px ) { html { margin-top: 71px !important; } * html body { margin-top: 71px !important; } #wpcom_request_access_iframe { display: block; height: 71px !important; } } #wpcom_request_access_iframe { border: 0px; height: 46px; position: fixed; top: 0; left: 0; width: 100%; min-width: 100%; z-index: 99999; background: #23282d; } ';
+
+			var style = document.createElement( 'style' );
+			style.type = 'text/css';
+			style.id = 'wpcom_request_access_styles';
+			style.appendChild( document.createTextNode( css ) );
+			document.body.appendChild( style );
+
+			document.body.appendChild( iframe );
+		}
+
+		if ( data.msg === 'DONE' ) {
+			wpcom_remote_login_final_cleanup();
+		}
+	}
+}, false );
+
+// Inject the remote login iframe after the page has had a chance to load
+// more critical resources
+window.addEventListener( "DOMContentLoaded", function( e ) {
+	var iframe = document.createElement( "iframe" );
+	iframe.style.display = "none";
+	iframe.setAttribute( "scrolling", "no" );
+	iframe.setAttribute( "id", "wpcom_remote_login_key" );
+	iframe.src = "https://r-login.wordpress.com/remote-login.php"
+		+ "?wpcom_remote_login=key"
+		+ "&origin=aHR0cHM6Ly9zcGFjZS1uYXRpb24ub3Jn"
+		+ "&wpcomid=169156003"
+		+ "&time=1680244669";
+	document.body.appendChild( iframe );
+}, false );
+</script>
+<link rel='dns-prefetch' href='//s1.wp.com' />
+<link rel='dns-prefetch' href='//spacenationorg.wordpress.com' />
+<link rel='dns-prefetch' href='//s2.wp.com' />
+<link rel='dns-prefetch' href='//s0.wp.com' />
+<link rel='dns-prefetch' href='//fonts-api.wp.com' />
+<link href='https://fonts.gstatic.com' crossorigin rel='preconnect' />
+<link rel="alternate" type="application/rss+xml" title="La Nation spatiale &raquo; Flux" href="https://space-nation.org/feed/" />
+<link rel="alternate" type="application/rss+xml" title="La Nation spatiale &raquo; Flux des commentaires" href="https://space-nation.org/comments/feed/" />
+	<script type="text/javascript">
+		/* <![CDATA[ */
+		function addLoadEvent(func) {
+			var oldonload = window.onload;
+			if (typeof window.onload != 'function') {
+				window.onload = func;
+			} else {
+				window.onload = function () {
+					oldonload();
+					func();
+				}
+			}
+		}
+		/* ]]> */
+	</script>
+	<script type="text/javascript">
+window._wpemojiSettings = {"baseUrl":"https:\/\/s0.wp.com\/wp-content\/mu-plugins\/wpcom-smileys\/twemoji\/2\/72x72\/","ext":".png","svgUrl":"https:\/\/s0.wp.com\/wp-content\/mu-plugins\/wpcom-smileys\/twemoji\/2\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/s0.wp.com\/wp-includes\/js\/wp-emoji-release.min.js?m=1677072837h&ver=6.2-RC2-55570"}};
+/*! This file is auto-generated */
+!function(e,a,t){var n,r,o,i=a.createElement("canvas"),p=i.getContext&&i.getContext("2d");function s(e,t){p.clearRect(0,0,i.width,i.height),p.fillText(e,0,0);e=i.toDataURL();return p.clearRect(0,0,i.width,i.height),p.fillText(t,0,0),e===i.toDataURL()}function c(e){var t=a.createElement("script");t.src=e,t.defer=t.type="text/javascript",a.getElementsByTagName("head")[0].appendChild(t)}for(o=Array("flag","emoji"),t.supports={everything:!0,everythingExceptFlag:!0},r=0;r<o.length;r++)t.supports[o[r]]=function(e){if(p&&p.fillText)switch(p.textBaseline="top",p.font="600 32px Arial",e){case"flag":return s("\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!s("\ud83c\uddfa\ud83c\uddf3","\ud83c\uddfa\u200b\ud83c\uddf3")&&!s("\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!s("\ud83e\udef1\ud83c\udffb\u200d\ud83e\udef2\ud83c\udfff","\ud83e\udef1\ud83c\udffb\u200b\ud83e\udef2\ud83c\udfff")}return!1}(o[r]),t.supports.everything=t.supports.everything&&t.supports[o[r]],"flag"!==o[r]&&(t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&t.supports[o[r]]);t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&!t.supports.flag,t.DOMReady=!1,t.readyCallback=function(){t.DOMReady=!0},t.supports.everything||(n=function(){t.readyCallback()},a.addEventListener?(a.addEventListener("DOMContentLoaded",n,!1),e.addEventListener("load",n,!1)):(e.attachEvent("onload",n),a.attachEvent("onreadystatechange",function(){"complete"===a.readyState&&t.readyCallback()})),(e=t.source||{}).concatemoji?c(e.concatemoji):e.wpemoji&&e.twemoji&&(c(e.twemoji),c(e.wpemoji)))}(window,document,window._wpemojiSettings);
+</script>
+<style type="text/css">
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 0.07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+	<link crossorigin='anonymous' rel='stylesheet' id='all-css-0-1' href='https://s0.wp.com/_static/??-eJytjNEKAiEQAH8o3ZOy6CH6lrTFrF0VVzv8+46D4Oi5x2GYgbkon1PD1IC7KtRDTAJz8ZmVcCQcP6S9yA422bcJfUGHNSymIryN1Qc9geuR7uAo+5ei6OqtDpA2CP8xag/kdXTlizmeztaYye6fH54mTYE=&cssminify=yes' type='text/css' media='all' />
+<style id='wp-block-library-inline-css'>
+.has-text-align-justify {
+	text-align:justify;
+}
+.wp-block-cover__image-background.has-parallax {
+	background-size: cover;
+}
+</style>
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-2-1' href='https://s2.wp.com/_static/??-eJyVkF1OAzEMhC+Eky5/LQ+oZ8l6reDWyUZxQrW3x0hQWLUq4iXS2P5mNPGnApxR+kTqD+oTTRxIKFFuK1EkLFRBKAZcXOLsUPXO38Jt91uvIJxz+7wp0iNn9bGbHKlGGGXGo5lRKwGPYLFzbxArT17bIvR/ixoa56h/4Dh/Yfdu2LkBlFMRgkrv7sFPrO18AWujc38beJSgygjtzTrr1cqpw09mJZunEi5/6wZ2KsbAOJZKqmBv4p6+I43bp9fhebt72W42T4+HDwGetMY=&cssminify=yes' type='text/css' media='all' />
+<style id='global-styles-inline-css'>
+body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--primary: #897248;--wp--preset--color--secondary: #c4493f;--wp--preset--color--background: #FFFFFF;--wp--preset--color--foreground: #181818;--wp--preset--color--foreground-light: #686868;--wp--preset--color--foreground-dark: #020202;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--duotone--dark-grayscale: url('#wp-duotone-dark-grayscale');--wp--preset--duotone--grayscale: url('#wp-duotone-grayscale');--wp--preset--duotone--purple-yellow: url('#wp-duotone-purple-yellow');--wp--preset--duotone--blue-red: url('#wp-duotone-blue-red');--wp--preset--duotone--midnight: url('#wp-duotone-midnight');--wp--preset--duotone--magenta-yellow: url('#wp-duotone-magenta-yellow');--wp--preset--duotone--purple-green: url('#wp-duotone-purple-green');--wp--preset--duotone--blue-orange: url('#wp-duotone-blue-orange');--wp--preset--font-size--small: 16.6px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 28.8px;--wp--preset--font-size--x-large: 42px;--wp--preset--font-size--normal: 20px;--wp--preset--font-size--huge: 34.56px;--wp--preset--font-family--albert-sans: 'Albert Sans';--wp--preset--font-family--alegreya: Alegreya;--wp--preset--font-family--arvo: Arvo;--wp--preset--font-family--bodoni-moda: 'Bodoni Moda';--wp--preset--font-family--cabin: Cabin;--wp--preset--font-family--chivo: Chivo;--wp--preset--font-family--commissioner: Commissioner;--wp--preset--font-family--cormorant: Cormorant;--wp--preset--font-family--courier-prime: 'Courier Prime';--wp--preset--font-family--crimson-pro: 'Crimson Pro';--wp--preset--font-family--dm-mono: 'DM Mono';--wp--preset--font-family--dm-sans: 'DM Sans';--wp--preset--font-family--domine: Domine;--wp--preset--font-family--eb-garamond: 'EB Garamond';--wp--preset--font-family--epilogue: Epilogue;--wp--preset--font-family--figtree: Figtree;--wp--preset--font-family--fira-sans: 'Fira Sans';--wp--preset--font-family--fraunces: Fraunces;--wp--preset--font-family--ibm-plex-mono: 'IBM Plex Mono';--wp--preset--font-family--ibm-plex-sans: 'IBM Plex Sans';--wp--preset--font-family--inter: Inter;--wp--preset--font-family--josefin-sans: 'Josefin Sans';--wp--preset--font-family--jost: Jost;--wp--preset--font-family--libre-baskerville: 'Libre Baskerville';--wp--preset--font-family--libre-franklin: 'Libre Franklin';--wp--preset--font-family--literata: Literata;--wp--preset--font-family--lora: Lora;--wp--preset--font-family--merriweather: Merriweather;--wp--preset--font-family--montserrat: Montserrat;--wp--preset--font-family--newsreader: Newsreader;--wp--preset--font-family--nunito: Nunito;--wp--preset--font-family--open-sans: 'Open Sans';--wp--preset--font-family--overpass: Overpass;--wp--preset--font-family--petrona: Petrona;--wp--preset--font-family--piazzolla: Piazzolla;--wp--preset--font-family--playfair-display: 'Playfair Display';--wp--preset--font-family--plus-jakarta-sans: 'Plus Jakarta Sans';--wp--preset--font-family--poppins: Poppins;--wp--preset--font-family--raleway: Raleway;--wp--preset--font-family--roboto-slab: 'Roboto Slab';--wp--preset--font-family--roboto: Roboto;--wp--preset--font-family--rubik: Rubik;--wp--preset--font-family--sora: Sora;--wp--preset--font-family--source-sans-pro: 'Source Sans Pro';--wp--preset--font-family--source-serif-pro: 'Source Serif Pro';--wp--preset--font-family--space-mono: 'Space Mono';--wp--preset--font-family--texturina: Texturina;--wp--preset--font-family--work-sans: 'Work Sans';--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1);--wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);}body .is-layout-flow > *{margin-block-start: 0;margin-block-end: 0;}body .is-layout-flow > * + *{margin-block-start: 24px;margin-block-end: 0;}body .is-layout-constrained > *{margin-block-start: 0;margin-block-end: 0;}body .is-layout-constrained > * + *{margin-block-start: 24px;margin-block-end: 0;}body .is-layout-flex{gap: 24px;}body .is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}body .is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}body .is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}body .is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}body .is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}body .is-layout-flex{flex-wrap: wrap;align-items: center;}body .is-layout-flex > *{margin: 0;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+.wp-block-pullquote{font-size: 1.5em;line-height: 1.6;}
+.wp-block-navigation a:where(:not(.wp-element-button)){color: inherit;}
+</style>
+<link crossorigin='anonymous' rel='stylesheet' id='print-css-5-1' href='https://s1.wp.com/wp-content/themes/pub/varia/print.css?m=1571655471h&cssminify=yes' type='text/css' media='print' />
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-6-1' href='https://s1.wp.com/_static/??-eJx9i0EKwjAQAD9kXIpg04P4lm1c40qSDdnE0N9b8aIovc3ADPRsnKRKqUK9USSF3GaIuHSRC2hdAu2d6g7+hw8sjMDJvVPTs5P4M8Rmcmiek4InMUEcVpb0JeYakMvWWmgO4lf0sFYf+prO8TQcRzvZwzjY+xNK2U+6&cssminify=yes' type='text/css' media='all' />
+<link rel='stylesheet' id='maywood-fonts-css' href='https://fonts-api.wp.com/css?family=IBM+Plex+Sans%3A300%2C300i%2C500%2C500i%2C700&#038;subset=latin%2Clatin-ext' media='all' />
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-8-1' href='https://s2.wp.com/wp-content/themes/pub/maywood/style.css?m=1678983718h&cssminify=yes' type='text/css' media='all' />
+<style id='jetpack-global-styles-frontend-style-inline-css'>
+:root { --font-headings: unset; --font-base: unset; --font-headings-default: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif; --font-base-default: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;}
+</style>
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-10-1' href='https://s0.wp.com/wp-content/themes/h4/global.css?m=1420737423h&cssminify=yes' type='text/css' media='all' />
+<script id='wpcom-actionbar-placeholder-js-extra'>
+var actionbardata = {"siteID":"169156003","siteURL":"https:\/\/space-nation.org","xhrURL":"https:\/\/space-nation.org\/wp-admin\/admin-ajax.php","nonce":"6ea6710aaa","isLoggedIn":"","statusMessage":"","subsEmailDefault":"instantly","proxyScriptUrl":"https:\/\/s0.wp.com\/wp-content\/js\/wpcom-proxy-request.js?ver=20211021","i18n":{"followedText":"Les nouveaux articles de ce site appara\u00eetront d\u00e9sormais dans votre <a href=\"https:\/\/wordpress.com\/\">Lecteur<\/a>","foldBar":"R\u00e9duire cette barre","unfoldBar":"\u00c9tendre cette barre"}};
+</script>
+<script crossorigin='anonymous' type='text/javascript' src='https://s1.wp.com/_static/??-eJzTLy/QTc7PK0nNK9HPKtbPzU/KzEnVLS1OLUpMB4rpZual5etlFevoo6oryinRLSjKr6iEyWXmJeeUpqQWgySzCktTiyqhlF5uZh5BRbq5melFiSWpUMX2ubaGZuYWlhYGlhaGWQCPrjue'></script>
+<script type='text/javascript'>
+	window.addEventListener( 'DOMContentLoaded', function() {
+		rltInitialize( {"token":null,"iframeOrigins":["https:\/\/widgets.wp.com"]} );
+	} );
+</script>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://spacenationorg.wordpress.com/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="https://s1.wp.com/wp-includes/wlwmanifest.xml" />
+<meta name="generator" content="WordPress.com" />
+
+<!-- Jetpack Open Graph Tags -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="La Nation spatiale" />
+<meta property="og:description" content="Sur les trajets interstellaires" />
+<meta property="og:url" content="https://space-nation.org/blog-feed/" />
+<meta property="og:site_name" content="La Nation spatiale" />
+<meta property="og:image" content="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale-1.png?w=200" />
+<meta property="og:image:width" content="200" />
+<meta property="og:image:height" content="200" />
+<meta property="og:image:alt" content="" />
+<meta property="og:locale" content="fr_FR" />
+
+<!-- End Jetpack Open Graph Tags -->
+<link rel="search" type="application/opensearchdescription+xml" href="https://space-nation.org/osd.xml" title="La Nation spatiale" />
+<link rel="search" type="application/opensearchdescription+xml" href="https://s1.wp.com/opensearch.xml" title="WordPress.com" />
+<meta name="application-name" content="La Nation spatiale" /><meta name="msapplication-window" content="width=device-width;height=device-height" /><meta name="msapplication-tooltip" content="Sur les trajets interstellaires" /><meta name="msapplication-task" content="name=Souscrire;action-uri=https://space-nation.org/feed/;icon-uri=https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale-1.png?w=16" /><meta name="msapplication-task" content="name=Inscrivez-vous pour créer un blog gratuitement;action-uri=http://wordpress.com/signup/;icon-uri=https://s1.wp.com/i/favicon.ico" /><meta name="msapplication-task" content="name=Assistance WordPress.com;action-uri=http://support.wordpress.com/;icon-uri=https://s1.wp.com/i/favicon.ico" /><meta name="msapplication-task" content="name=Forums WordPress.com;action-uri=http://forums.wordpress.com/;icon-uri=https://s1.wp.com/i/favicon.ico" /><meta name="description" content="Sur les trajets interstellaires" />
+<link rel="icon" href="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale-1.png?w=32" sizes="32x32" />
+<link rel="icon" href="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale-1.png?w=192" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale-1.png?w=180" />
+<meta name="msapplication-TileImage" content="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale-1.png?w=270" />
+</head>
+
+<body class="blog wp-custom-logo wp-embed-responsive customizer-styles-applied hfeed image-filters-enabled hide-homepage-title highlander-enabled highlander-light">
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-dark-grayscale"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0 0.49803921568627" /><feFuncG type="table" tableValues="0 0.49803921568627" /><feFuncB type="table" tableValues="0 0.49803921568627" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-grayscale"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0 1" /><feFuncG type="table" tableValues="0 1" /><feFuncB type="table" tableValues="0 1" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-purple-yellow"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0.54901960784314 0.98823529411765" /><feFuncG type="table" tableValues="0 1" /><feFuncB type="table" tableValues="0.71764705882353 0.25490196078431" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-blue-red"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0 1" /><feFuncG type="table" tableValues="0 0.27843137254902" /><feFuncB type="table" tableValues="0.5921568627451 0.27843137254902" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-midnight"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0 0" /><feFuncG type="table" tableValues="0 0.64705882352941" /><feFuncB type="table" tableValues="0 1" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-magenta-yellow"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0.78039215686275 1" /><feFuncG type="table" tableValues="0 0.94901960784314" /><feFuncB type="table" tableValues="0.35294117647059 0.47058823529412" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-purple-green"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0.65098039215686 0.40392156862745" /><feFuncG type="table" tableValues="0 1" /><feFuncB type="table" tableValues="0.44705882352941 0.4" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-blue-orange"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0.098039215686275 1" /><feFuncG type="table" tableValues="0 0.66274509803922" /><feFuncB type="table" tableValues="0.84705882352941 0.41960784313725" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg>
+<div id="page" class="site">
+	<a class="skip-link screen-reader-text" href="#content">Accéder au contenu</a>
+
+	
+<header id="masthead" class="site-header responsive-max-width has-logo has-title-and-tagline" role="banner">
+	<div class="site-branding">
+
+			<div class="site-logo"><a href="https://space-nation.org/" class="custom-logo-link" rel="home"><img width="529" height="507" src="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale.png" class="custom-logo" alt="La Nation spatiale" decoding="async" srcset="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale.png 529w, https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale.png?w=150&amp;h=144 150w, https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale.png?w=300&amp;h=288 300w" sizes="(max-width: 529px) 100vw, 529px" data-attachment-id="101" data-permalink="https://space-nation.org/cropped-logo-nation-spatiale-png/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale.png" data-orig-size="529,507" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="cropped-logo-nation-spatiale.png" data-image-description="&lt;p&gt;https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale.png&lt;/p&gt;
+" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale.png?w=300" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale.png?w=529" /></a></div>
+								<p class="site-title"><a href="https://space-nation.org/" rel="home">La Nation spatiale</a></p>
+			
+				<p class="site-description">
+				Sur les trajets interstellaires			</p>
+	</div><!-- .site-branding -->
+		</header><!-- #masthead -->
+
+	<div id="content" class="site-content">
+
+	<section id="primary" class="content-area">
+		<main id="main" class="site-main">
+
+		
+<article id="post-3" class="post-3 post type-post status-publish format-standard sticky hentry category-conquete-spatiale category-science-fiction category-voyage-interstellaire entry">
+	<header class="entry-header responsive-max-width">
+		<span class="sticky-post">Mis en avant</span><h2 class="entry-title"><a href="https://space-nation.org/2019/11/11/la-prophetie-de-tsiolkovski/" rel="bookmark">La Prophétie de&nbsp;Tsiolkovski</a></h2>	</header><!-- .entry-header -->
+
+	
+	<div class="entry-content">
+		
+<div class="wp-block-coblocks-gallery-stacked alignfull"><ul class="coblocks-gallery has-filter-sepia has-fullwidth-images has-margin"><li class="coblocks-gallery--item"><figure class="coblocks-gallery--figure has-margin-bottom-15 has-margin-bottom-mobile-15"><img src="https://a8cvm2.files.wordpress.com/2019/06/calm.jpg" alt="" data-id="103" data-imglink="" class="wp-image-103 has-shadow-none" /></figure></li><li class="coblocks-gallery--item"><figure class="coblocks-gallery--figure has-margin-bottom-15 has-margin-bottom-mobile-15"><img data-attachment-id="32" data-permalink="https://space-nation.org/tsitaty-d0bfd0bbd0b0d0bdd0b5d182d0b0-d0b5d181d182d18c-d0bad0bed0bbd18bd0b1d0b5d0bbd18c-d180d0b0d0b7d183d0bcd0b0-d0bdd0be-d0bdd0b5d0bbd18cd0b7d18f-d0b2d0b5d187d0bdd0be-d0bad0bed0bdd181d18-1/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/tsitaty-d0bfd0bbd0b0d0bdd0b5d182d0b0-d0b5d181d182d18c-d0bad0bed0bbd18bd0b1d0b5d0bbd18c-d180d0b0d0b7d183d0bcd0b0-d0bdd0be-d0bdd0b5d0bbd18cd0b7d18f-d0b2d0b5d187d0bdd0be-d0bad0bed0bdd181d18-1.jpg" data-orig-size="850,400" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="tsitaty-d0bfd0bbd0b0d0bdd0b5d182d0b0-d0b5d181d182d18c-d0bad0bed0bbd18bd0b1d0b5d0bbd18c-d180d0b0d0b7d183d0bcd0b0-d0bdd0be-d0bdd0b5d0bbd18cd0b7d18f-d0b2d0b5d187d0bdd0be-d0bad0bed0bdd181d18-1" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/tsitaty-d0bfd0bbd0b0d0bdd0b5d182d0b0-d0b5d181d182d18c-d0bad0bed0bbd18bd0b1d0b5d0bbd18c-d180d0b0d0b7d183d0bcd0b0-d0bdd0be-d0bdd0b5d0bbd18cd0b7d18f-d0b2d0b5d187d0bdd0be-d0bad0bed0bdd181d18-1.jpg?w=300" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/tsitaty-d0bfd0bbd0b0d0bdd0b5d182d0b0-d0b5d181d182d18c-d0bad0bed0bbd18bd0b1d0b5d0bbd18c-d180d0b0d0b7d183d0bcd0b0-d0bdd0be-d0bdd0b5d0bbd18cd0b7d18f-d0b2d0b5d187d0bdd0be-d0bad0bed0bdd181d18-1.jpg?w=750" src="https://spacenationorg.files.wordpress.com/2019/11/tsitaty-d0bfd0bbd0b0d0bdd0b5d182d0b0-d0b5d181d182d18c-d0bad0bed0bbd18bd0b1d0b5d0bbd18c-d180d0b0d0b7d183d0bcd0b0-d0bdd0be-d0bdd0b5d0bbd18cd0b7d18f-d0b2d0b5d187d0bdd0be-d0bad0bed0bdd181d18-1.jpg" alt="" data-id="32" data-link="https://spacenationorg.wordpress.com/tsitaty-d0bfd0bbd0b0d0bdd0b5d182d0b0-d0b5d181d182d18c-d0bad0bed0bbd18bd0b1d0b5d0bbd18c-d180d0b0d0b7d183d0bcd0b0-d0bdd0be-d0bdd0b5d0bbd18cd0b7d18f-d0b2d0b5d187d0bdd0be-d0bad0bed0bdd181d18-1/" class="wp-image-32 has-shadow-none" /></figure></li></ul></div>
+
+
+
+<p> En 1911, celui que l’on considère aujourd’hui comme le père et le théoricien de l&rsquo;astronautique moderne, <strong>Constantin Édouardovitch Tsiolkovski</strong> (17 septembre 1857 &#8211; 19 septembre 1935), alors simple professeur de mathématiques et de physique à&nbsp; Kalouga, en Russie centrale, écrivait ceci dans une lettre à un ami : </p>
+
+
+
+<blockquote class="wp-block-quote has-text-align-left"><p>  <em>Планета есть колыбель разума, </em><br><em>но нельзя&nbsp;вечно жить в колыбели</em></p></blockquote>
+
+
+
+<p>Dans le traduction de cette phrase il est toujours question d&rsquo;un berceau qu&rsquo;il faudrait quitter un jour, mais il existe au moins quatre ou cinq versions, ce qui a un côté irritant, alors procédons dans l&rsquo;ordre :<br> <em>Планета </em> (planyeta) : la planète (~ la Terre)<br> <em>есть </em> (yest&rsquo;) : est <br> <em>колыбель </em> (kolybyel ): le berceau<br> <em>разума</em> (razuma) : l&rsquo;esprit, la raison  <br> <em>но </em> (no) : mais<br> <em>нельзя </em> (nyelzya) : non autorisé, on ne peut pas<br> <em>вечно </em> (vietchno) : pour toujours <br> <em>жить </em> ( zhit&rsquo;) : vivre<br>  <em>в</em>  (v) : dans<br> <em>колыбели</em>  (kolybyeli) : berceau (au locatif)</p>
+
+
+
+<p>soit :</p>
+
+
+
+<p>La Terre (litt: une/la planète) est le berceau de l&rsquo;humanité (litt: de l&rsquo;esprit, de la raison), mais on ne peut pas vivre toute sa vie dans un berceau.</p>
+
+
+
+<p>J’ai toujours trouvé cette phrase très inspirante et je pense ne pas être le seul. Tous ceux qui se sont intéressés au moins un temps à la conquête spatiale ont pu tomber sur cette maxime, légendant une image de la Terre trônant en majesté sur fond de ciel étoilé et autres illustrations invitant au rêve de voyages lointains. Elle a inspiré des titres d’ouvrages comme par exemple ce recueil de space art <em>Out of the craddle</em> que l’on peut traduire par <em>Hors du berceau</em>. </p>
+
+
+
+<div class="wp-block-image"><figure class="aligncenter size-large"><img data-attachment-id="20" data-permalink="https://space-nation.org/out_of_the_cradle_book_cover/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/out_of_the_cradle_book_cover.jpg" data-orig-size="356,279" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="out_of_the_cradle_book_cover" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/out_of_the_cradle_book_cover.jpg?w=300" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/out_of_the_cradle_book_cover.jpg?w=356" src="https://spacenationorg.files.wordpress.com/2019/11/out_of_the_cradle_book_cover.jpg?w=356" alt="" class="wp-image-20" srcset="https://spacenationorg.files.wordpress.com/2019/11/out_of_the_cradle_book_cover.jpg 356w, https://spacenationorg.files.wordpress.com/2019/11/out_of_the_cradle_book_cover.jpg?w=150 150w, https://spacenationorg.files.wordpress.com/2019/11/out_of_the_cradle_book_cover.jpg?w=300 300w" sizes="(max-width: 356px) 100vw, 356px" /></figure></div>
+
+
+
+<p>Et elle contient quelque chose qui renverse l’argument de ceux qui pensent, non sans une forme de bon sens, que ce serait folie que de prétendre s’aventurer dans le vide hostile de l’espace et, pire encore, de prétendre le faire pour toujours. L’idée exprimée par ce que j’appelle “la prophétie de Tsiolkovski” consiste à renverser ce bon sens et à considérer que puisque le berceau n’est qu’un court instant dans la vie d’un homme, il y aurait une forme de ridicule, voire d’indignité, à continuer de s’y prélasser arrivé à l’âge adulte.&nbsp;</p>
+
+
+
+<p>Le but de la réflexion que je veux entamer avec sur blog et la chaîne Space Nation qui lui est associée, c&rsquo;est d&rsquo;envisager de quelle manière il serait possible de réaliser cette prophétie. Par quels moyens humains et matériels nous pourrions envisager, en tant qu&rsquo;espèce, quitter la Terre et diffuser dans la Galaxie.  </p>
+
+
+
+<p>Et pour entamer cette réflexion, il me semble salutaire de commencer par examiner le moteur dont nous nous servons pour penser, l&rsquo;esprit lui même. L&rsquo;idée de trajet vers les étoiles y fait tintinnabuler un monceau de références plus ou moins hétéroclites issues des univers de science-fiction. Des images de vaisseaux, des aventures héroïques, des planètes peuplées de créatures fabuleuses.  Et, à mon sens, il y a quelques chose qui doit <em>passer</em>, comme on dit qu&rsquo;une personne passe à son décès, pour laisser la place à une réflexion rationnelle.</p>
+
+
+
+<h2 class="wp-block-heading"> Souvenir d’enfance, les VaisseauX de l’espace </h2>
+
+
+
+<p>Je devais avoir entre 8 et 10 ans et on avait offert à mon frère aîné un livre d’illustration de  Steward Cowley, les <strong><em>Vaisseaux de l’espace</em></strong>, qui se présentait comme un genre d’encyclopédie fictive des vaisseaux spatiaux projetée dans le futur, un peu comme on raconte l’histoire des chasseurs et des bombardiers de la Seconde Guerre mondiale, avec leur caractéristiques techniques et les hauts faits où ils s’étaient illustrés dans tel ou tel conflit, mais avec ici des conflits entre systèmes stellaires. En recherchant sur le web, je trouve que tout ceci prenait place dans un univers de science-fiction,&nbsp; la <em><a href="https://fr.wikipedia.org/wiki/Vaisseaux_de_l%27espace_2000-2100">Terran Trade Authority</a></em>, présenté dans une collection de quatre grands ouvrages illustrés, dont celui que j’avais entre les mains, publiés par Stewart Cowley entre 1978 et 1980. </p>
+
+
+
+<figure class="wp-block-image size-large"><img data-attachment-id="23" data-permalink="https://space-nation.org/vaisseaux-de-lespace-de-lan-2000-c3a0-lan-2100/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-de-lan-2000-c3a0-lan-2100.jpg" data-orig-size="500,688" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="vaisseaux-de-lespace-de-lan-2000-c3a0-lan-2100" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-de-lan-2000-c3a0-lan-2100.jpg?w=218" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-de-lan-2000-c3a0-lan-2100.jpg?w=500" src="https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-de-lan-2000-c3a0-lan-2100.jpg?w=500" alt="" class="wp-image-23" srcset="https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-de-lan-2000-c3a0-lan-2100.jpg 500w, https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-de-lan-2000-c3a0-lan-2100.jpg?w=109 109w, https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-de-lan-2000-c3a0-lan-2100.jpg?w=218 218w" sizes="(max-width: 500px) 100vw, 500px" /></figure>
+
+
+
+<blockquote class="wp-block-quote"><p><strong>Résumé </strong><br><br> Voici enfin publié, après avoir été longtemps jalousement tenu secret, le premier ouvrage complet sur les vaisseaux spatiaux qui ont marqué l&rsquo;évolution de la conquête de l&rsquo;espace entre 2000 et 2100, à la suite des essais timides et hésitants du XXe siècle.<br><br> Ce Guide d&rsquo;identification décrit les quarante vaisseaux les plus représentatifs de cette période, y compris les appareils appartenant aux systèmes habités d&rsquo;Alpha et de Proxima du Centaure, avec l&rsquo;histoire de leur mise au point et leurs principales caractéristiques techniques.<br><br> Cet ouvrage traite aussi bien des intercepteurs légers que des vaisseaux scientifiques ou des yachts privés, selon leur fonction militaire, civile ou commerciale. On a inclu un chapitre sur les vaisseaux non identifiés, dont l&rsquo;origine reste mystérieuse.<br><br> Les contacts avec d&rsquo;autres habitants de notre galaxie, en 2036, ouvrent une ère de paix et de progrès technologiques sans précédent dans l&rsquo;histoire de l&rsquo;humanité, notamment en ce qui concerne la recherche spatiale.<br><br> On retrace, ici, les événements historiques et scientifiques qui ont motivé leur construction et ont conduit à imaginer des spationefs de plus en plus fiables et sophistiqués.</p></blockquote>
+
+
+
+<figure class="wp-block-image size-large"><img data-attachment-id="27" data-permalink="https://space-nation.org/vaisseaux-de-lespace-j/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-j.jpg" data-orig-size="3861,2401" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="vaisseaux-de-lespace-j" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-j.jpg?w=300" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-j.jpg?w=750" src="https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-j.jpg?w=1024" alt="" class="wp-image-27" srcset="https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-j.jpg?w=1024 1024w, https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-j.jpg?w=2048 2048w, https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-j.jpg?w=150 150w, https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-j.jpg?w=300 300w, https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-j.jpg?w=768 768w" sizes="(max-width: 1024px) 100vw, 1024px" /><figcaption>Un exemple de planche explicative</figcaption></figure>
+
+
+
+<figure class="wp-block-image size-large"><img data-attachment-id="29" data-permalink="https://space-nation.org/vaisseaux-de-lespace-planche-1/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-planche-1.jpg" data-orig-size="663,863" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="vaisseaux-de-lespace-planche-1" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-planche-1.jpg?w=230" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-planche-1.jpg?w=663" src="https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-planche-1.jpg?w=663" alt="" class="wp-image-29" srcset="https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-planche-1.jpg 663w, https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-planche-1.jpg?w=115 115w, https://spacenationorg.files.wordpress.com/2019/11/vaisseaux-de-lespace-planche-1.jpg?w=230 230w" sizes="(max-width: 663px) 100vw, 663px" /></figure>
+
+
+
+<p>J’étais fasciné par cet univers et j’ai passé de longues heures à scruter ces vaisseaux, mais sans jamais pouvoir me départir d’un sentiment d’arrière-plan qui confinait au malaise. Oui, le mot n’est pas trop fort. <br><br>Il n’y avait manifestement, dans ces vaisseaux, aucun début de réflexion scientifique ou technique. Les formes et les motorisations étaient complètement fantaisistes, je m’en rendais bien compte malgré mes maigres connaissances de collégien. Et quelque-chose en moi regimbait, comme la sourde révolte d&rsquo;une rationalité naissante. Je voyais bien que seul le look comptait, et que l’artiste travaillait sans contraintes. Ces vaisseaux avaient de la gueule, et c’était tout. Ils étaient farcis de zigouigouis qui n&rsquo;avaient d&rsquo;autre fonction que de meubler les contours et les surfaces. Et puis, ces idées de guerre avec l’étoile de Barnard dans les années 2010 ! Non, je n’y croyais pas, je ne parvenais pas à mordre à l&rsquo;hameçon et j’en voulais un peu, je pense, à ceux qui nous inventait ce genre de future irréaliste. </p>
+
+
+
+<h2 class="wp-block-heading">Les trajets interstellaires en science-fiction</h2>
+
+
+
+<p>Avec les VaisseauX de l’espace, j’ai évoqué un ouvrage quasi confidentiel et l’imaginaire du plus grand nombre a été façonné par des œuvres beaucoup plus fameuses. À travers elles, le&nbsp; thème du trajet vers les étoiles, de système planétaire à système planétaire, nous est devenu tout à fait familier. Nous avons certainement tous en tête des histoires de science-fiction ayant pour cadre une galaxie (la nôtre, ou éventuellement une autre, lointaine, très lointaine…), dans laquelle les planètes jouent le rôle de nations ou de provinces d’empire.&nbsp;  <br><br> A titre d’illustration j’ai sélectionné une dizaine d’œuvres que j’estime majeures au moins en considérant l’impact qu’elles ont pu avoir dans l’imaginaires du plus grand nombre, pour les examiner de plus près.  </p>
+
+
+
+<p> On commencera avec les trois “Stars” : <em><strong>Star Wars</strong></em>, <strong><em>Star Trek</em></strong>, <strong><em>Stargate</em></strong>. Je rajouterais <strong><em>Starship Troopers</em></strong> à l&rsquo;origine un roman de Robert A. Heinlein, paru en 1959, adapté au cinéma en 1997 par Paul Verhoeven. <br><br>Dans le domaine littéraire j’ai également sélectionné le <strong><em>Cycle de Fondation</em></strong> de Isaac Asimov, <strong><em>Dune </em></strong>de Frank Herbert (également adapté au cinéma), le space opera <strong><em>Hypérion </em></strong>de Dan Simmons et <strong><em>The Forever War</em> </strong>(en français <strong><em>la Guerre Éternelle</em></strong>) de Joe Haldeman.&nbsp;  <br><br>Au cinéma de nouveau, le film <strong><em>Alien </em></strong>de Ridley Scott et ses suites et <strong><em>Avatar </em></strong>de James Cameron. <br><br>Pour finir, et parce que la bande dessinée ne doit pas rester en reste, j’appellerai à la barre la série des <strong><em>Valerian </em></strong>de Mézières et Christin, qui a bercé mon enfance, ainsi que celle des <strong><em>Yoko Tsuno</em></strong> de Roger Leloup&nbsp; dont je collectionnais les albums. Enfin nous terminerons cette petite promenade par une série plus récente, les <strong><em>Mondes d&rsquo;Aldébaran</em></strong> de Luiz Eduardo de Oliveira, dit Leo.   </p>
+
+
+
+<div class="wp-block-coblocks-gallery-masonry alignwide"><div class="coblocks-gallery has-caption-style-dark has-gutter"><ul class="has-grid-lrg has-gutter-15 has-gutter-mobile-15"><li class="coblocks-gallery--item"><figure class="coblocks-gallery--figure"><img data-attachment-id="45" data-permalink="https://space-nation.org/01-star-wars/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/01-star-wars.jpg" data-orig-size="611,950" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="01-star-wars" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/01-star-wars.jpg?w=193" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/01-star-wars.jpg?w=611" src="https://spacenationorg.files.wordpress.com/2019/11/01-star-wars.jpg?w=611" alt="" data-id="45" data-imglink="" data-link="https://spacenationorg.wordpress.com/01-star-wars/" class="wp-image-45" srcset="https://spacenationorg.files.wordpress.com/2019/11/01-star-wars.jpg 611w, https://spacenationorg.files.wordpress.com/2019/11/01-star-wars.jpg?w=96 96w, https://spacenationorg.files.wordpress.com/2019/11/01-star-wars.jpg?w=193 193w" sizes="(max-width: 611px) 100vw, 611px" /></figure></li><li class="coblocks-gallery--item"><figure class="coblocks-gallery--figure"><img data-attachment-id="46" data-permalink="https://space-nation.org/02-star-trek/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/02-star-trek.jpg" data-orig-size="756,1148" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="02-star-trek" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/02-star-trek.jpg?w=198" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/02-star-trek.jpg?w=674" src="https://spacenationorg.files.wordpress.com/2019/11/02-star-trek.jpg?w=674" alt="" data-id="46" data-imglink="" data-link="https://spacenationorg.wordpress.com/02-star-trek/" class="wp-image-46" srcset="https://spacenationorg.files.wordpress.com/2019/11/02-star-trek.jpg?w=674 674w, https://spacenationorg.files.wordpress.com/2019/11/02-star-trek.jpg?w=99 99w, https://spacenationorg.files.wordpress.com/2019/11/02-star-trek.jpg?w=198 198w, https://spacenationorg.files.wordpress.com/2019/11/02-star-trek.jpg 756w" sizes="(max-width: 674px) 100vw, 674px" /></figure></li><li class="coblocks-gallery--item"><figure class="coblocks-gallery--figure"><img data-attachment-id="47" data-permalink="https://space-nation.org/03-stargate/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/03-stargate.jpg" data-orig-size="1400,2100" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="03-stargate" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/03-stargate.jpg?w=200" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/03-stargate.jpg?w=683" src="https://spacenationorg.files.wordpress.com/2019/11/03-stargate.jpg?w=683" alt="" data-id="47" data-imglink="" data-link="https://spacenationorg.wordpress.com/03-stargate/" class="wp-image-47" srcset="https://spacenationorg.files.wordpress.com/2019/11/03-stargate.jpg?w=683 683w, https://spacenationorg.files.wordpress.com/2019/11/03-stargate.jpg?w=1366 1366w, https://spacenationorg.files.wordpress.com/2019/11/03-stargate.jpg?w=100 100w, https://spacenationorg.files.wordpress.com/2019/11/03-stargate.jpg?w=200 200w, https://spacenationorg.files.wordpress.com/2019/11/03-stargate.jpg?w=768 768w" sizes="(max-width: 683px) 100vw, 683px" /></figure></li><li class="coblocks-gallery--item"><figure class="coblocks-gallery--figure"><img data-attachment-id="48" data-permalink="https://space-nation.org/04-starship-troopers/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/04-starship-troopers.jpg" data-orig-size="334,499" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="04-starship-troopers" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/04-starship-troopers.jpg?w=201" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/04-starship-troopers.jpg?w=334" src="https://spacenationorg.files.wordpress.com/2019/11/04-starship-troopers.jpg?w=334" alt="" data-id="48" data-imglink="" data-link="https://spacenationorg.wordpress.com/04-starship-troopers/" class="wp-image-48" srcset="https://spacenationorg.files.wordpress.com/2019/11/04-starship-troopers.jpg 334w, https://spacenationorg.files.wordpress.com/2019/11/04-starship-troopers.jpg?w=100 100w, https://spacenationorg.files.wordpress.com/2019/11/04-starship-troopers.jpg?w=201 201w" sizes="(max-width: 334px) 100vw, 334px" /></figure></li><li class="coblocks-gallery--item"><figure class="coblocks-gallery--figure"><img data-attachment-id="49" data-permalink="https://space-nation.org/05-fondation-asimov/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/05-fondation-asimov.jpg" data-orig-size="564,880" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="05-fondation-asimov" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/05-fondation-asimov.jpg?w=192" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/05-fondation-asimov.jpg?w=564" src="https://spacenationorg.files.wordpress.com/2019/11/05-fondation-asimov.jpg?w=564" alt="" data-id="49" data-imglink="" data-link="https://spacenationorg.wordpress.com/05-fondation-asimov/" class="wp-image-49" srcset="https://spacenationorg.files.wordpress.com/2019/11/05-fondation-asimov.jpg 564w, https://spacenationorg.files.wordpress.com/2019/11/05-fondation-asimov.jpg?w=96 96w, https://spacenationorg.files.wordpress.com/2019/11/05-fondation-asimov.jpg?w=192 192w" sizes="(max-width: 564px) 100vw, 564px" /></figure></li><li class="coblocks-gallery--item"><figure class="coblocks-gallery--figure"><img data-attachment-id="50" data-permalink="https://space-nation.org/06-dune-herbert/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/06-dune-herbert.jpg" data-orig-size="564,846" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="06-dune-herbert" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/06-dune-herbert.jpg?w=200" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/06-dune-herbert.jpg?w=564" src="https://spacenationorg.files.wordpress.com/2019/11/06-dune-herbert.jpg?w=564" alt="" data-id="50" data-imglink="" data-link="https://spacenationorg.wordpress.com/06-dune-herbert/" class="wp-image-50" srcset="https://spacenationorg.files.wordpress.com/2019/11/06-dune-herbert.jpg 564w, https://spacenationorg.files.wordpress.com/2019/11/06-dune-herbert.jpg?w=100 100w, https://spacenationorg.files.wordpress.com/2019/11/06-dune-herbert.jpg?w=200 200w" sizes="(max-width: 564px) 100vw, 564px" /></figure></li><li class="coblocks-gallery--item"><figure class="coblocks-gallery--figure"><img data-attachment-id="51" data-permalink="https://space-nation.org/07-hyperion-simmons/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/07-hyperion-simmons.jpg" data-orig-size="488,800" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="07-hyperion-simmons" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/07-hyperion-simmons.jpg?w=183" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/07-hyperion-simmons.jpg?w=488" src="https://spacenationorg.files.wordpress.com/2019/11/07-hyperion-simmons.jpg?w=488" alt="" data-id="51" data-imglink="" data-link="https://spacenationorg.wordpress.com/07-hyperion-simmons/" class="wp-image-51" srcset="https://spacenationorg.files.wordpress.com/2019/11/07-hyperion-simmons.jpg 488w, https://spacenationorg.files.wordpress.com/2019/11/07-hyperion-simmons.jpg?w=92 92w, https://spacenationorg.files.wordpress.com/2019/11/07-hyperion-simmons.jpg?w=183 183w" sizes="(max-width: 488px) 100vw, 488px" /></figure></li><li class="coblocks-gallery--item"><figure class="coblocks-gallery--figure"><img data-attachment-id="52" data-permalink="https://space-nation.org/08-forever-war-haldeman/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/08-forever-war-haldeman.jpg" data-orig-size="564,942" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="08-forever-war-haldeman" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/08-forever-war-haldeman.jpg?w=180" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/08-forever-war-haldeman.jpg?w=564" src="https://spacenationorg.files.wordpress.com/2019/11/08-forever-war-haldeman.jpg?w=564" alt="" data-id="52" data-imglink="" data-link="https://spacenationorg.wordpress.com/08-forever-war-haldeman/" class="wp-image-52" srcset="https://spacenationorg.files.wordpress.com/2019/11/08-forever-war-haldeman.jpg 564w, https://spacenationorg.files.wordpress.com/2019/11/08-forever-war-haldeman.jpg?w=90 90w, https://spacenationorg.files.wordpress.com/2019/11/08-forever-war-haldeman.jpg?w=180 180w" sizes="(max-width: 564px) 100vw, 564px" /></figure></li><li class="coblocks-gallery--item"><figure class="coblocks-gallery--figure"><img data-attachment-id="53" data-permalink="https://space-nation.org/09-alien-scott/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/09-alien-scott.jpg" data-orig-size="564,835" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="09-alien-scott" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/09-alien-scott.jpg?w=203" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/09-alien-scott.jpg?w=564" src="https://spacenationorg.files.wordpress.com/2019/11/09-alien-scott.jpg?w=564" alt="" data-id="53" data-imglink="" data-link="https://spacenationorg.wordpress.com/09-alien-scott/" class="wp-image-53" srcset="https://spacenationorg.files.wordpress.com/2019/11/09-alien-scott.jpg 564w, https://spacenationorg.files.wordpress.com/2019/11/09-alien-scott.jpg?w=101 101w, https://spacenationorg.files.wordpress.com/2019/11/09-alien-scott.jpg?w=203 203w" sizes="(max-width: 564px) 100vw, 564px" /></figure></li><li class="coblocks-gallery--item"><figure class="coblocks-gallery--figure"><img data-attachment-id="54" data-permalink="https://space-nation.org/10-avatar-cameron/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/10-avatar-cameron.jpg" data-orig-size="768,1088" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="10-avatar-cameron" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/10-avatar-cameron.jpg?w=212" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/10-avatar-cameron.jpg?w=723" src="https://spacenationorg.files.wordpress.com/2019/11/10-avatar-cameron.jpg?w=723" alt="" data-id="54" data-imglink="" data-link="https://spacenationorg.wordpress.com/10-avatar-cameron/" class="wp-image-54" srcset="https://spacenationorg.files.wordpress.com/2019/11/10-avatar-cameron.jpg?w=723 723w, https://spacenationorg.files.wordpress.com/2019/11/10-avatar-cameron.jpg?w=106 106w, https://spacenationorg.files.wordpress.com/2019/11/10-avatar-cameron.jpg?w=212 212w, https://spacenationorg.files.wordpress.com/2019/11/10-avatar-cameron.jpg 768w" sizes="(max-width: 723px) 100vw, 723px" /></figure></li><li class="coblocks-gallery--item"><figure class="coblocks-gallery--figure"><img data-attachment-id="55" data-permalink="https://space-nation.org/11-valerian-le-pays-sans-etoiles/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/11-valerian-le-pays-sans-etoiles.jpg" data-orig-size="381,500" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="11-valerian-le-pays-sans-etoiles" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/11-valerian-le-pays-sans-etoiles.jpg?w=229" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/11-valerian-le-pays-sans-etoiles.jpg?w=381" src="https://spacenationorg.files.wordpress.com/2019/11/11-valerian-le-pays-sans-etoiles.jpg?w=381" alt="" data-id="55" data-imglink="" data-link="https://spacenationorg.wordpress.com/11-valerian-le-pays-sans-etoiles/" class="wp-image-55" srcset="https://spacenationorg.files.wordpress.com/2019/11/11-valerian-le-pays-sans-etoiles.jpg 381w, https://spacenationorg.files.wordpress.com/2019/11/11-valerian-le-pays-sans-etoiles.jpg?w=114 114w, https://spacenationorg.files.wordpress.com/2019/11/11-valerian-le-pays-sans-etoiles.jpg?w=229 229w" sizes="(max-width: 381px) 100vw, 381px" /></figure></li><li class="coblocks-gallery--item"><figure class="coblocks-gallery--figure"><img data-attachment-id="56" data-permalink="https://space-nation.org/12-yoko-tsuno-3-soleils-de-vinea/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/12-yoko-tsuno-3-soleils-de-vinea.jpg" data-orig-size="362,499" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="12-yoko-tsuno-3-soleils-de-vinea" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/12-yoko-tsuno-3-soleils-de-vinea.jpg?w=218" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/12-yoko-tsuno-3-soleils-de-vinea.jpg?w=362" src="https://spacenationorg.files.wordpress.com/2019/11/12-yoko-tsuno-3-soleils-de-vinea.jpg?w=362" alt="" data-id="56" data-imglink="" data-link="https://spacenationorg.wordpress.com/12-yoko-tsuno-3-soleils-de-vinea/" class="wp-image-56" srcset="https://spacenationorg.files.wordpress.com/2019/11/12-yoko-tsuno-3-soleils-de-vinea.jpg 362w, https://spacenationorg.files.wordpress.com/2019/11/12-yoko-tsuno-3-soleils-de-vinea.jpg?w=109 109w, https://spacenationorg.files.wordpress.com/2019/11/12-yoko-tsuno-3-soleils-de-vinea.jpg?w=218 218w" sizes="(max-width: 362px) 100vw, 362px" /></figure></li><li class="coblocks-gallery--item"><figure class="coblocks-gallery--figure"><img data-attachment-id="59" data-permalink="https://space-nation.org/13-aldebaran-leo-1/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/13-aldebaran-leo-1.jpg" data-orig-size="378,505" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="13-aldebaran-leo-1" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/13-aldebaran-leo-1.jpg?w=225" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/13-aldebaran-leo-1.jpg?w=378" src="https://spacenationorg.files.wordpress.com/2019/11/13-aldebaran-leo-1.jpg" alt="" data-id="59" data-link="https://spacenationorg.wordpress.com/13-aldebaran-leo-1/" class="wp-image-59" /></figure></li><li class="coblocks-gallery--item"><figure class="coblocks-gallery--figure"><img data-attachment-id="60" data-permalink="https://space-nation.org/14-antares-leo/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/14-antares-leo.jpg" data-orig-size="400,527" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="14-antares-leo" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/14-antares-leo.jpg?w=228" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/14-antares-leo.jpg?w=400" src="https://spacenationorg.files.wordpress.com/2019/11/14-antares-leo.jpg" alt="" data-id="60" data-link="https://spacenationorg.wordpress.com/14-antares-leo/" class="wp-image-60" /></figure></li><li class="coblocks-gallery--item"><figure class="coblocks-gallery--figure"><img data-attachment-id="61" data-permalink="https://space-nation.org/15-betelgeuse-leo/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/15-betelgeuse-leo.jpg" data-orig-size="400,523" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="15-betelgeuse-leo" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/15-betelgeuse-leo.jpg?w=229" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/15-betelgeuse-leo.jpg?w=400" src="https://spacenationorg.files.wordpress.com/2019/11/15-betelgeuse-leo.jpg" alt="" data-id="61" data-link="https://spacenationorg.wordpress.com/15-betelgeuse-leo/" class="wp-image-61" /></figure></li></ul></div></div>
+
+
+
+<p>Dans toutes ces œuvres, les protagonistes se déplacent  d’une planète à la suivante dans des durées compatibles avec la tenue de la narration. Le trajet interstellaire parait une formalité à portée de main des prochaines avancées d&rsquo;une Physique triomphante. Ce qui va m’intéresser ici ce sont les divers moyens imaginés pour s’extraire des limites imposées par la Physique actuelle. Comme vous vous en doutez je pense, je suis un grand fan de science-fiction mais vous devinez que mon but ici est presque offensif à son endroit. Il s’agit d’arraisonner ce délicieux carburant de contrebande qui circule dans notre imaginaire et de le mettre à l’ombre, au fond de la cale, entre parenthèse de la réflexion, afin de faire resurgir l’autorité de la Physique et de réfléchir enfin sous contrainte. Et pour mener à bien cette saisie de douane, il faut commencer par répertorier la came.</p>
+
+
+
+<p>On va considérer 4 cas :</p>
+
+
+
+<ul><li><strong>Cas 1</strong>, symbolisé par (<strong>&#8211;</strong>) : aucun processus physiquement intelligible n’est proposé. On a éventuellement un vocable mais aucune réflexion ne peut être conduite pour en évaluer la faisabilité. </li><li><strong>Cas 2</strong> symbolisé par (<strong>+</strong>), un  processus physiquement intelligible est proposé, mais il est spéculatif et situé en dehors de notre horizon technologique.  </li><li><strong>Cas 3</strong> symbolisé par (<strong>++</strong>), un processus correspondant à de la physique établie est proposé mais sans souci de dimensionnement ou d’ordre de grandeur des énergies impliquées.  </li><li><strong>Cas 4</strong> symbolisé par (<strong>+++</strong>), un processus correspondant à de la physique établie est proposé et un premier pas a été fait pour dimensionner la solution. </li></ul>
+
+
+
+<h3 class="wp-block-heading"> StarWars </h3>
+
+
+
+<p>Commençons par Star Wars, sans doute la plus populaire de toutes. Dans ce <em>space opera</em> d’une très grande richesse,  le mode de propulsion à longue distance est très uniforme et réglé d’un trait de plume. Les vaisseaux pulvérisent la vitesse de la lumière grâce une <strong>hyperpropulsion </strong>(<strong>hyperdrive </strong>en VO), en sautant dans une sorte de dimension parallèle à l&rsquo;espace réel, l&rsquo;<strong>hyperespace</strong>. L’hyperdrive permet à des voyageurs de traverser une galaxie en quelques dizaines d&rsquo;heures. Toutes sortes de vaisseaux existent sur ce principe et il existe des fans qui se sont même donné la peine de les classer. </p>
+
+
+
+<figure data-carousel-extra='{"blog_id":169156003,"permalink":"https:\/\/space-nation.org\/2019\/11\/11\/la-prophetie-de-tsiolkovski\/"}'  class="wp-block-gallery aligncenter columns-1 is-cropped wp-block-gallery-1 is-layout-flex wp-block-gallery-is-layout-flex"><ul class="blocks-gallery-grid"><li class="blocks-gallery-item"><figure><img data-attachment-id="63" data-permalink="https://space-nation.org/star-wars-hyperdrive-class/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/star-wars-hyperdrive-class.jpg" data-orig-size="638,479" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="star-wars-hyperdrive-class" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/star-wars-hyperdrive-class.jpg?w=300" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/star-wars-hyperdrive-class.jpg?w=638" src="https://spacenationorg.files.wordpress.com/2019/11/star-wars-hyperdrive-class.jpg?w=638" alt="" data-id="63" data-link="https://spacenationorg.wordpress.com/star-wars-hyperdrive-class/" class="wp-image-63" srcset="https://spacenationorg.files.wordpress.com/2019/11/star-wars-hyperdrive-class.jpg 638w, https://spacenationorg.files.wordpress.com/2019/11/star-wars-hyperdrive-class.jpg?w=150 150w, https://spacenationorg.files.wordpress.com/2019/11/star-wars-hyperdrive-class.jpg?w=300 300w" sizes="(max-width: 638px) 100vw, 638px" /></figure></li></ul><figcaption class="blocks-gallery-caption"><a href="http://www.theforce.net/swtc/units.html" target="_blank" rel="noreferrer noopener" aria-label=" (ouverture dans un nouvel onglet)">Source </a>&#8211; MGLT pourrait signifier &laquo;&nbsp;megalights per hour&nbsp;&raquo;, voir discussion <a href="http://www.starwars-holonet.com/encyclopedie/technologie-unites-vaisseaux.html" target="_blank" rel="noreferrer noopener" aria-label=" (ouverture dans un nouvel onglet)">ici</a></figcaption></figure>
+
+
+
+<p>Bien que grand amateur de <em>Star Wars</em> depuis mon enfance, j’avoue me perdre un peu en conjectures quand aux motivations profondes qui sous tendent un tel classement, dans la mesure où l’arbitraire domine en maître dans la conception de ces vaisseaux. Cela croise ma réflexion sur le malaise d’arrière plan qui m’étreignait à la contemplation des <em>Vaisseaux de l’espace</em>. On est clairement dans le cas 1. L’hyperespace de <em>Star Wars</em> ne correspond a aucun concept physique reconnu. </p>
+
+
+
+<h3 class="wp-block-heading">Star Trek</h3>
+
+
+
+<p>Dans les épisodes de <em>Star Trek</em> les vaisseaux se déplacent au sein des systèmes stellaires à l&rsquo;aide de moteurs à fusion (moteur à impulsion) et pour les trajets interstellaires, qui doivent être supraluminiques, ils utilisent le phénomène de&nbsp; distorsion de l’espace  (<strong>warpdrive</strong>), avec un carburant d’<strong>antimatière</strong> pour fournir l’énergie. La série fait également un usage abondant de la <a rel="noreferrer noopener" aria-label=" (ouverture dans un nouvel onglet)" href="https://memory-alpha.fandom.com/fr/wiki/T%C3%A9l%C3%A9porteur" target="_blank"><strong>téléportation</strong></a>, avec dématérialisation et rematérialisation des sujets au sein de cabines dédiées. </p>
+
+
+
+<p>Avec le warpdrive, on rentre dans le cas 2, cela correspond&nbsp; à la <a rel="noreferrer noopener" aria-label=" (ouverture dans un nouvel onglet)" href="https://fr.wikipedia.org/wiki/M%C3%A9trique_d%27Alcubierre" target="_blank">propulsion Alcubierre</a> qui peut se décrire par des équations de physique <em>bona fide</em>, mais ça reste très en dehors de notre horizon technologique.&nbsp;</p>
+
+
+
+<p>Concernant la téléportation, même si ce concept existe pour décrire un phénomène physique sa mise en oeuvre, en plus d’être absurdement difficile au plan technologique, implique des particules intriquées prépositionnées au point de départ et d’arrivée. La téléportation de <em>Star Trek</em> n’est soumise à aucune contrainte et rentre dans le cas 1.&nbsp;</p>
+
+
+
+<p>Enfin l’usage d’antimatière fait appel à un concept physique reconnu, mais rien n’est dimensionné au niveau des quantités requises ce qui rentre dans le cas 3.&nbsp;</p>
+
+
+
+<figure data-carousel-extra='{"blog_id":169156003,"permalink":"https:\/\/space-nation.org\/2019\/11\/11\/la-prophetie-de-tsiolkovski\/"}'  class="wp-block-gallery aligncenter columns-2 is-cropped wp-block-gallery-3 is-layout-flex wp-block-gallery-is-layout-flex"><ul class="blocks-gallery-grid"><li class="blocks-gallery-item"><figure><img data-attachment-id="69" data-permalink="https://space-nation.org/artwork-star_trek_discovery_uss_enterprise/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/artwork-star_trek_discovery_uss_enterprise.jpg" data-orig-size="1095,730" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="artwork-star_trek_discovery_uss_enterprise" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/artwork-star_trek_discovery_uss_enterprise.jpg?w=300" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/artwork-star_trek_discovery_uss_enterprise.jpg?w=750" src="https://spacenationorg.files.wordpress.com/2019/11/artwork-star_trek_discovery_uss_enterprise.jpg?w=1024" alt="" data-id="69" data-link="https://spacenationorg.wordpress.com/artwork-star_trek_discovery_uss_enterprise/" class="wp-image-69" srcset="https://spacenationorg.files.wordpress.com/2019/11/artwork-star_trek_discovery_uss_enterprise.jpg?w=1024 1024w, https://spacenationorg.files.wordpress.com/2019/11/artwork-star_trek_discovery_uss_enterprise.jpg?w=150 150w, https://spacenationorg.files.wordpress.com/2019/11/artwork-star_trek_discovery_uss_enterprise.jpg?w=300 300w, https://spacenationorg.files.wordpress.com/2019/11/artwork-star_trek_discovery_uss_enterprise.jpg?w=768 768w, https://spacenationorg.files.wordpress.com/2019/11/artwork-star_trek_discovery_uss_enterprise.jpg 1095w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure></li><li class="blocks-gallery-item"><figure><img data-attachment-id="70" data-permalink="https://space-nation.org/star-trek-warpdrive/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/star-trek-warpdrive.jpg" data-orig-size="564,564" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="star-trek-warpdrive" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/star-trek-warpdrive.jpg?w=300" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/star-trek-warpdrive.jpg?w=564" src="https://spacenationorg.files.wordpress.com/2019/11/star-trek-warpdrive.jpg?w=564" alt="" data-id="70" data-link="https://spacenationorg.wordpress.com/star-trek-warpdrive/" class="wp-image-70" srcset="https://spacenationorg.files.wordpress.com/2019/11/star-trek-warpdrive.jpg 564w, https://spacenationorg.files.wordpress.com/2019/11/star-trek-warpdrive.jpg?w=150 150w, https://spacenationorg.files.wordpress.com/2019/11/star-trek-warpdrive.jpg?w=300 300w" sizes="(max-width: 564px) 100vw, 564px" /></figure></li></ul><figcaption class="blocks-gallery-caption">A gauche  le vaisseau <em>U.S.S. Enterprise</em>, emblématique de la série (<a href="https://www.deviantart.com/thraxllisylia/art/Star-Trek-Discovery-Uss-Enterprise-Refit-778929456">source</a>).  <br>A droite une représentation de l&rsquo;extension &#8211; compression de  l&rsquo;espace devant et derrière le vaisseau qui constituent le principe du warpdrive.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Stargate</h3>
+
+
+
+<p>Dans Stargate SG-1, l&rsquo;hyperespace, encore lui, est utilisée par les vaisseaux spatiaux. Ils y entrent grâce à un <strong>générateur d&rsquo;hyperpropulsion</strong> qui peut ouvrir une fenêtre, assimilée à un trou noir artificiel depuis n&rsquo;importe quel point de l&rsquo;univers (excepté près des trous noirs). Ce principe est également à l’oeuvre dans le réseau de <strong>portes des étoiles</strong> (dont la surface active porte le nom évocateur d’<em>horizon des événements</em>, directement inspiré de la physique des trous noirs). C’est donc encore le concept d’hyperespace qui est utilisé mais on va retenir quand même un effort pour relier ça au concept de trou noir et on comprend que le mode de déplacement est probablement inspiré du concept fascinant de <a rel="noreferrer noopener" aria-label="pont Einstein-Rosen (ouverture dans un nouvel onglet)" href="https://fr.wikipedia.org/wiki/Trou_de_ver" target="_blank">pont Einstein-Rosen</a> qui permet en théorie de relier deux trous noirs à travers l’espace-temps. On n’a pas le temps de détailler, mais allez, ça vaut un petit (+).</p>
+
+
+
+<figure data-carousel-extra='{"blog_id":169156003,"permalink":"https:\/\/space-nation.org\/2019\/11\/11\/la-prophetie-de-tsiolkovski\/"}'  class="wp-block-gallery aligncenter columns-1 is-cropped wp-block-gallery-5 is-layout-flex wp-block-gallery-is-layout-flex"><ul class="blocks-gallery-grid"><li class="blocks-gallery-item"><figure><img data-attachment-id="66" data-permalink="https://space-nation.org/artwork-stargate/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/artwork-stargate.jpg" data-orig-size="1024,768" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="artwork-stargate" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/artwork-stargate.jpg?w=300" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/artwork-stargate.jpg?w=750" src="https://spacenationorg.files.wordpress.com/2019/11/artwork-stargate.jpg?w=1024" alt="" data-id="66" data-link="https://spacenationorg.wordpress.com/artwork-stargate/" class="wp-image-66" srcset="https://spacenationorg.files.wordpress.com/2019/11/artwork-stargate.jpg 1024w, https://spacenationorg.files.wordpress.com/2019/11/artwork-stargate.jpg?w=150 150w, https://spacenationorg.files.wordpress.com/2019/11/artwork-stargate.jpg?w=300 300w, https://spacenationorg.files.wordpress.com/2019/11/artwork-stargate.jpg?w=768 768w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure></li></ul><figcaption class="blocks-gallery-caption">Fan-art d&rsquo;une porte des étoiles &#8211;  <a href="http://www.thescifiworld.net/wallpapers_stargate_netseawolf.htm" target="_blank" rel="noreferrer noopener" aria-label=" (ouverture dans un nouvel onglet)">source</a> </figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Starship Troopers</h3>
+
+
+
+<p>Dans Starship Troopers, on apprend dans le roman éponyme que les engins spatiaux sont mû par un <strong>propulseur Tcherenkov</strong> et qu’ils peuvent voyager de Sol à Capella, soit une distance de quarante-six années-lumière, en moins de six semaines (<a rel="noreferrer noopener" aria-label=" (ouverture dans un nouvel onglet)" href="https://en.wikipedia.org/wiki/Starship_Troopers#cite_note-FOOTNOTEHeinlein1987262%E2%80%93268-38" target="_blank">source</a>). On n’en saura pas plus. On rappelle que le <a rel="noreferrer noopener" aria-label="rayonnement de Tcherenkov (ouverture dans un nouvel onglet)" href="https://fr.wikipedia.org/wiki/Effet_Vavilov-Tcherenkov" target="_blank">rayonnement de Tcherenkov</a> désigne la lumière bleutée émise par un milieu, de l’eau ou de l’air typiquement, traversé par des particules qui vont plus vite que la vitesse de la lumière dans ledit milieu. L&rsquo;appellation de propulsion Tcherenkov est donc astucieusement forgée puisqu’il évoque un dépassement de la vitesse de la lumière, mais ça s’arrête là. Les croiseurs de classe Athéna qui mènent les troupes sur les zones de conflits et dont on voir ci-dessous un <em>fan art</em> ont belle allure mais on ignore tout à fait à quoi ils carburent.&nbsp; On est dans le cas 1, sans discussion possible, et je vais mettre ça dans la catégorie “Tachyon”, on verra après ce que cela désigne. </p>
+
+
+
+<figure data-carousel-extra='{"blog_id":169156003,"permalink":"https:\/\/space-nation.org\/2019\/11\/11\/la-prophetie-de-tsiolkovski\/"}'  class="wp-block-gallery aligncenter columns-1 is-cropped wp-block-gallery-7 is-layout-flex wp-block-gallery-is-layout-flex"><ul class="blocks-gallery-grid"><li class="blocks-gallery-item"><figure><img data-attachment-id="65" data-permalink="https://space-nation.org/artwork-starship-troopers-athena-class-2/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/artwork-starship-troopers-athena-class-2.jpg" data-orig-size="1320,605" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="artwork-starship-troopers-athena-class-2" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/artwork-starship-troopers-athena-class-2.jpg?w=300" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/artwork-starship-troopers-athena-class-2.jpg?w=750" src="https://spacenationorg.files.wordpress.com/2019/11/artwork-starship-troopers-athena-class-2.jpg?w=1024" alt="" data-id="65" data-link="https://spacenationorg.wordpress.com/artwork-starship-troopers-athena-class-2/" class="wp-image-65" srcset="https://spacenationorg.files.wordpress.com/2019/11/artwork-starship-troopers-athena-class-2.jpg?w=1024 1024w, https://spacenationorg.files.wordpress.com/2019/11/artwork-starship-troopers-athena-class-2.jpg?w=150 150w, https://spacenationorg.files.wordpress.com/2019/11/artwork-starship-troopers-athena-class-2.jpg?w=300 300w, https://spacenationorg.files.wordpress.com/2019/11/artwork-starship-troopers-athena-class-2.jpg?w=768 768w, https://spacenationorg.files.wordpress.com/2019/11/artwork-starship-troopers-athena-class-2.jpg 1320w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure></li></ul><figcaption class="blocks-gallery-caption">Croiseur de la classe Athéna &#8211;  <a href="https://www.deviantart.com/roen911/art/The-Athena-353904880" target="_blank" rel="noreferrer noopener" aria-label=" (ouverture dans un nouvel onglet)">source</a> &#8211; <a href="https://www.youtube.com/watch?v=TImCMSaCw0s" target="_blank" rel="noreferrer noopener" aria-label=" (ouverture dans un nouvel onglet)">Animation 3D</a>  </figcaption></figure>
+
+
+
+<h3 class="wp-block-heading"> Fondation</h3>
+
+
+
+<p>Dans le Cycle de Fondation d’Asimov, on retrouve l&rsquo;<strong>hyperespace</strong>, et les voyages au sein de l’<a rel="noreferrer noopener" aria-label="Empire trantorien (ouverture dans un nouvel onglet)" href="https://fr.wikipedia.org/wiki/Empire_galactique_(Asimov)" target="_blank">Empire trantorien</a>, qui s&rsquo;étend d&rsquo;un bout à l&rsquo;autre de la Galaxie, se font en empruntant cette dimension parallèle.  Le seul inconfort que présente le trajet est une légère crispation au niveau de l&rsquo;abdomen au moment du bond. Cas 1, sans discussion. </p>
+
+
+
+<figure data-carousel-extra='{"blog_id":169156003,"permalink":"https:\/\/space-nation.org\/2019\/11\/11\/la-prophetie-de-tsiolkovski\/"}'  class="wp-block-gallery columns-1 is-cropped wp-block-gallery-9 is-layout-flex wp-block-gallery-is-layout-flex"><ul class="blocks-gallery-grid"><li class="blocks-gallery-item"><figure><img data-attachment-id="88" data-permalink="https://space-nation.org/fondation-cartographie-galactique/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/fondation-cartographie-galactique.jpg" data-orig-size="792,853" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="fondation-cartographie-galactique" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/fondation-cartographie-galactique.jpg?w=279" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/fondation-cartographie-galactique.jpg?w=750" src="https://spacenationorg.files.wordpress.com/2019/11/fondation-cartographie-galactique.jpg?w=792" alt="" data-id="88" data-link="https://spacenationorg.wordpress.com/fondation-cartographie-galactique/" class="wp-image-88" srcset="https://spacenationorg.files.wordpress.com/2019/11/fondation-cartographie-galactique.jpg 792w, https://spacenationorg.files.wordpress.com/2019/11/fondation-cartographie-galactique.jpg?w=139 139w, https://spacenationorg.files.wordpress.com/2019/11/fondation-cartographie-galactique.jpg?w=279 279w, https://spacenationorg.files.wordpress.com/2019/11/fondation-cartographie-galactique.jpg?w=768 768w" sizes="(max-width: 792px) 100vw, 792px" /></figure></li></ul><figcaption class="blocks-gallery-caption">Cartographie de la Galaxie dans l&rsquo;univers de Fondation (<a href="http://monot.jc.pagesperso-orange.fr/themes/galaxie.htm" target="_blank" rel="noreferrer noopener" aria-label=" (ouverture dans un nouvel onglet)">source</a>)</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading"> Dune </h3>
+
+
+
+<p>Dans le cycle de <em>Dune </em>de Franck Herbert, nous avons une Guilde Spatiale qui dispose du monopole du voyage spatial et utilise à cet effet de gigantesques vaisseaux, les Longs-Courriers, propulsés par des <a href="https://fr.wikipedia.org/wiki/Tio_Holtzman"><strong>générateurs Holtzmann</strong></a>, qui autorisent des déplacements spatiaux instantanés. L’effet Holtzman qui permet de telles prouesses n’est, ô surprise, pas détaillé dans la série, on sait seulement qu’il permet de plier l&rsquo;espace pour naviguer sans se déplacer. Il est dit également que le modèle mathématique qui base cet effet est bien trop compliqué pour être manipulé par l&rsquo;esprit humain, aussi la Guilde spatiale utilise-t-elle l&rsquo;Épice pour produire des Navigateurs doués de prescience, seuls capables de guider les navires dans les  méandres des plis spatiaux. On a bien compris que l’effet Holtzman n’est qu’un nom, mais, là encore, on note l’effort de relier ça au concept de <strong>warpdrive </strong>ce qui vaut un petit (+)</p>
+
+
+
+<figure data-carousel-extra='{"blog_id":169156003,"permalink":"https:\/\/space-nation.org\/2019\/11\/11\/la-prophetie-de-tsiolkovski\/"}'  class="wp-block-gallery aligncenter columns-1 is-cropped wp-block-gallery-11 is-layout-flex wp-block-gallery-is-layout-flex"><ul class="blocks-gallery-grid"><li class="blocks-gallery-item"><figure><img data-attachment-id="71" data-permalink="https://space-nation.org/artwork-dune-heighliner/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/artwork-dune-heighliner.jpg" data-orig-size="1131,707" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="artwork-dune-heighliner" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/artwork-dune-heighliner.jpg?w=300" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/artwork-dune-heighliner.jpg?w=750" src="https://spacenationorg.files.wordpress.com/2019/11/artwork-dune-heighliner.jpg?w=1024" alt="" data-id="71" data-link="https://spacenationorg.wordpress.com/artwork-dune-heighliner/" class="wp-image-71" srcset="https://spacenationorg.files.wordpress.com/2019/11/artwork-dune-heighliner.jpg?w=1024 1024w, https://spacenationorg.files.wordpress.com/2019/11/artwork-dune-heighliner.jpg?w=150 150w, https://spacenationorg.files.wordpress.com/2019/11/artwork-dune-heighliner.jpg?w=300 300w, https://spacenationorg.files.wordpress.com/2019/11/artwork-dune-heighliner.jpg?w=768 768w, https://spacenationorg.files.wordpress.com/2019/11/artwork-dune-heighliner.jpg 1131w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure></li></ul><figcaption class="blocks-gallery-caption">Représentation d&rsquo;un Long-Lourrier (Heighliner en VO) de la Guilde Spatiale &#8211; <a href="https://www.deviantart.com/euderion/art/Guild-Liner-573987571" target="_blank" rel="noreferrer noopener" aria-label=" (ouverture dans un nouvel onglet)">source</a>, <a href="https://en.wikipedia.org/wiki/List_of_technology_in_the_Dune_universe#Heighliner" target="_blank" rel="noreferrer noopener" aria-label=" (ouverture dans un nouvel onglet)">wiki</a></figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Hypérion</h3>
+
+
+
+<p>Dans l’univers des <a rel="noreferrer noopener" aria-label=" (ouverture dans un nouvel onglet)" href="https://fr.wikipedia.org/wiki/Univers_des_Cantos_d%27Hyp%C3%A9rion" target="_blank"><em>Cantos d&rsquo;Hypérion</em></a> les voyages entre les différentes planètes de l&rsquo;Hégémonie s&rsquo;effectuent de deux façons, soit par un système élaboré de téléportation, le réseau de portails <strong><em>distrans </em></strong>, qui permet des déplacements instantanés entre deux points munis de portes, soit par transport plus classique à bord de vaisseaux spatiaux équipés de <strong><em>moteurs à propulsion Hawking</em></strong> (<em>Hawking Drive</em> en VO),  qui apparaissent pour la première fois dans l&rsquo;<em>Eveil d&rsquo;Endymion</em> et dont le nom rend hommage bien entendu au très estimé savant du XXIe siècle, Stephen Hawking. On n&rsquo;en saura pas plus sur ces merveilles de la technologie, seulement qu&rsquo;ils sont capable de vous emmener mille fois plus vite que la lumière. Les vaisseaux à propulsion Hawking sont en outre conçus pour maintenir les voyageurs en état de sommeil cryotechnique, appelé « état de fugue » durant le trajet. </p>
+
+
+
+<p>L’efficacité des portail <em>distrans </em>est phénoménale. À l&rsquo;occasion du cinquième centenaire de l&rsquo;Hégémonie, les mystérieuses IA, les Intelligences Artificielles, qui vivent à part de l&rsquo;Humanité dans un espace énigmatique, le Technocentre, et qui sont en charge de ces portails, ont utilisé des portes <em>distrans </em>pour faire circuler un fleuve, le Téthys, de planètes en planètes, sur l’ensemble de la Galaxie, permettant ainsi le développement spectaculaire d&rsquo;un commerce fluvial interstellaire. Et un des personnages de la saga est suffisamment fortuné pour se payer un appartement dont chaque pièce est située sur une planète différente. </p>
+
+
+
+<p>Quoique l’auteur passe pas mal de temps à détailler ces divers modes de déplacement, qui jouent un rôle crucial dans la narration, ils sont tous aussi infondés les uns que les autres et on a donc trois (-).</p>
+
+
+
+<figure data-carousel-extra='{"blog_id":169156003,"permalink":"https:\/\/space-nation.org\/2019\/11\/11\/la-prophetie-de-tsiolkovski\/"}'  class="wp-block-gallery columns-1 is-cropped wp-block-gallery-13 is-layout-flex wp-block-gallery-is-layout-flex"><ul class="blocks-gallery-grid"><li class="blocks-gallery-item"><figure><img data-attachment-id="72" data-permalink="https://space-nation.org/hyperion-portail-distrans/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/hyperion-portail-distrans.jpg" data-orig-size="640,486" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="hyperion-portail-distrans" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/hyperion-portail-distrans.jpg?w=300" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/hyperion-portail-distrans.jpg?w=640" src="https://spacenationorg.files.wordpress.com/2019/11/hyperion-portail-distrans.jpg?w=640" alt="" data-id="72" data-link="https://spacenationorg.wordpress.com/hyperion-portail-distrans/" class="wp-image-72" srcset="https://spacenationorg.files.wordpress.com/2019/11/hyperion-portail-distrans.jpg 640w, https://spacenationorg.files.wordpress.com/2019/11/hyperion-portail-distrans.jpg?w=150 150w, https://spacenationorg.files.wordpress.com/2019/11/hyperion-portail-distrans.jpg?w=300 300w" sizes="(max-width: 640px) 100vw, 640px" /></figure></li></ul><figcaption class="blocks-gallery-caption">Un portail distrans sur le fleuve Thétis, permettant de passer d&rsquo;une planète à l&rsquo;autre au fil de l&rsquo;eau&#8230; (<a rel="noreferrer noopener" aria-label=" (ouverture dans un nouvel onglet)" href="http://yannick.breuil.free.fr/sf_fty/hyperion/main.htm" target="_blank">source</a>)</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">La Guerre Éternelle</h3>
+
+
+
+<p>Dans <em>La Guerre éternelle</em> de Haldeman, les vaisseaux sont munis de <strong>moteurs tachyoniques</strong> permettant de s’approcher très près de la vitesse de la lumière, et l’auteur prend en compte habilement les effets temporels relativistes qui sont en fait au cœur de l’intrigue. Pour les trajets interstellaires ces vaisseaux relativistes vont rejoindre des <strong>collapsars </strong>(des étoiles effondrées, on dirait aujourd&rsquo;hui des trous noirs) autorisant des saut instantanés d&rsquo;un système stellaire à un autre. L’auteur est titulaire de l’équivalent d’une licence  en astronomie (<em>baccalauréat </em>dans le monde anglo-saxon), il fait un usage correct des effets relativistes et les collapsars sont reliés par des ponts Einstein-Rosen, ça vaut un (+). Pour la propulsion tachyonique par contre, c’est un (-). Le <a href="https://fr.wikipedia.org/wiki/Tachyon">tachyon </a>désigne en Physique une particule dont la masse serait imaginaire dans la théorie de la Relativité. C’est donc bien un terme scientifique, mais qui désigne quelque chose qui n’existe pas  et aucun concept de propulsion tachyonique n’a jamais été proposé.</p>
+
+
+
+<h3 class="wp-block-heading"> Alien</h3>
+
+
+
+<p>L’univers des <em>Alien </em>est plus <em>low-tech</em>, donc plus réaliste en un sens, il s’affronte plus courageusement, dirais-je, à l’obstacle de la durée des trajets. Ceux-ci peuvent durer des années, voire des décennies, durant lesquelles il faut placer l’équipage en en hibernation, ou <strong>biostase</strong>. Je n&rsquo;ai par contre aucun détail sur le mode de propulsion des vaisseaux. J’ai mis un (+) pour l’hibernation, quoique, de mon point de vue, on ne dispose d’aucun moyen, dans les sciences du vivant, permettant de stopper complètement les processus biologiques.</p>
+
+
+
+<h3 class="wp-block-heading"> Avatar</h3>
+
+
+
+<p>Dans <em>Avatar</em>, un réel effort de réalisme a été consenti, au point que l’excellent Roland Lehoucq, physicien au CEA-Saclay, et qui s&rsquo;est fait une spécialité de décrypter scientifiquement les univers de science fiction,  a pu effectuer une analyse du <em>Venture Star</em>, le vaisseau utilisé pour atteindre Alpha du Centaure.  </p>
+
+
+
+<figure data-carousel-extra='{"blog_id":169156003,"permalink":"https:\/\/space-nation.org\/2019\/11\/11\/la-prophetie-de-tsiolkovski\/"}'  class="wp-block-gallery columns-1 is-cropped wp-block-gallery-15 is-layout-flex wp-block-gallery-is-layout-flex"><ul class="blocks-gallery-grid"><li class="blocks-gallery-item"><figure><img data-attachment-id="75" data-permalink="https://space-nation.org/avatar-analyse-vaisseau/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/avatar-analyse-vaisseau.jpg" data-orig-size="1502,1067" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="avatar-analyse-vaisseau" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/avatar-analyse-vaisseau.jpg?w=300" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/avatar-analyse-vaisseau.jpg?w=750" src="https://spacenationorg.files.wordpress.com/2019/11/avatar-analyse-vaisseau.jpg?w=1024" alt="" data-id="75" data-link="https://spacenationorg.wordpress.com/avatar-analyse-vaisseau/" class="wp-image-75" srcset="https://spacenationorg.files.wordpress.com/2019/11/avatar-analyse-vaisseau.jpg?w=1024 1024w, https://spacenationorg.files.wordpress.com/2019/11/avatar-analyse-vaisseau.jpg?w=150 150w, https://spacenationorg.files.wordpress.com/2019/11/avatar-analyse-vaisseau.jpg?w=300 300w, https://spacenationorg.files.wordpress.com/2019/11/avatar-analyse-vaisseau.jpg?w=768 768w, https://spacenationorg.files.wordpress.com/2019/11/avatar-analyse-vaisseau.jpg 1502w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure></li></ul><figcaption class="blocks-gallery-caption"> <a href="https://youtu.be/o03Z6uOA1Kg?t=2767">Analyse&nbsp; du Venture Star</a>  par Roland Lehoucq</figcaption></figure>
+
+
+
+<p>Le vaisseau est censé atteindre les deux tiers  de la vitesse de la lumière, en incluant &#8211; c&rsquo;est notable &#8211; un freinage, et pour que la taille des réservoirs soit réaliste il faut, selon mon analyse, envisager un cas très idéal (du carburant d’antimatière, éjecté à au moins 30% de la vitesse de la lumière, en valeur estimée, ce qui reste technologiquement irréaliste). Quoique peu réaliste, le cas d’<em>Avatar</em> mérite donc d’être considéré à part au sein de notre petit échantillon. La technologie y est certes fictive, mais la science est correctement traitée et l’architecture du vaisseau peut être analysée rationnellement. Il mérite ses trois petits (+++).</p>
+
+
+
+<h3 class="wp-block-heading"> Valérian </h3>
+
+
+
+<p>Dans le monde de <em>Valérian et Laureline</em>, retour à la science fictive, on y pratique sans contrainte le saut spatio-temporel qui permet un déplacement instantané et sans effort, non seulement dans l’espace mais également dans le temps, donnant une totale liberté à la narration. On est en présence d’un cas 1 caractérisé.</p>
+
+
+
+<figure data-carousel-extra='{"blog_id":169156003,"permalink":"https:\/\/space-nation.org\/2019\/11\/11\/la-prophetie-de-tsiolkovski\/"}'  class="wp-block-gallery columns-3 is-cropped wp-block-gallery-17 is-layout-flex wp-block-gallery-is-layout-flex"><ul class="blocks-gallery-grid"><li class="blocks-gallery-item"><figure><img data-attachment-id="77" data-permalink="https://space-nation.org/valerian-alpha-drawn-mezieres/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/valerian-alpha-drawn-mezieres.jpg" data-orig-size="1240,1646" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="valerian-alpha-drawn-mezieres" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/valerian-alpha-drawn-mezieres.jpg?w=226" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/valerian-alpha-drawn-mezieres.jpg?w=750" src="https://spacenationorg.files.wordpress.com/2019/11/valerian-alpha-drawn-mezieres.jpg?w=771" alt="" data-id="77" data-link="https://spacenationorg.wordpress.com/valerian-alpha-drawn-mezieres/" class="wp-image-77" srcset="https://spacenationorg.files.wordpress.com/2019/11/valerian-alpha-drawn-mezieres.jpg?w=771 771w, https://spacenationorg.files.wordpress.com/2019/11/valerian-alpha-drawn-mezieres.jpg?w=113 113w, https://spacenationorg.files.wordpress.com/2019/11/valerian-alpha-drawn-mezieres.jpg?w=226 226w, https://spacenationorg.files.wordpress.com/2019/11/valerian-alpha-drawn-mezieres.jpg?w=768 768w, https://spacenationorg.files.wordpress.com/2019/11/valerian-alpha-drawn-mezieres.jpg 1240w" sizes="(max-width: 771px) 100vw, 771px" /></figure></li><li class="blocks-gallery-item"><figure><img data-attachment-id="78" data-permalink="https://space-nation.org/valerian-saut-spatio-temporel/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/valerian-saut-spatio-temporel.jpg" data-orig-size="150,206" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="valerian-saut-spatio-temporel" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/valerian-saut-spatio-temporel.jpg?w=150" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/valerian-saut-spatio-temporel.jpg?w=150" src="https://spacenationorg.files.wordpress.com/2019/11/valerian-saut-spatio-temporel.jpg?w=150" alt="" data-id="78" data-link="https://spacenationorg.wordpress.com/valerian-saut-spatio-temporel/" class="wp-image-78" srcset="https://spacenationorg.files.wordpress.com/2019/11/valerian-saut-spatio-temporel.jpg 150w, https://spacenationorg.files.wordpress.com/2019/11/valerian-saut-spatio-temporel.jpg?w=109 109w" sizes="(max-width: 150px) 100vw, 150px" /></figure></li><li class="blocks-gallery-item"><figure><img data-attachment-id="79" data-permalink="https://space-nation.org/valerian-spaceship/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/valerian-spaceship.jpg" data-orig-size="1240,696" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="valerian-spaceship" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/valerian-spaceship.jpg?w=300" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/valerian-spaceship.jpg?w=750" src="https://spacenationorg.files.wordpress.com/2019/11/valerian-spaceship.jpg?w=1024" alt="" data-id="79" data-link="https://spacenationorg.wordpress.com/valerian-spaceship/" class="wp-image-79" srcset="https://spacenationorg.files.wordpress.com/2019/11/valerian-spaceship.jpg?w=1024 1024w, https://spacenationorg.files.wordpress.com/2019/11/valerian-spaceship.jpg?w=150 150w, https://spacenationorg.files.wordpress.com/2019/11/valerian-spaceship.jpg?w=300 300w, https://spacenationorg.files.wordpress.com/2019/11/valerian-spaceship.jpg?w=768 768w, https://spacenationorg.files.wordpress.com/2019/11/valerian-spaceship.jpg 1240w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure></li></ul><figcaption class="blocks-gallery-caption">A gauche, Galaxicity, la mégapole de l&#8217;empire galactique, au centre, représentation d&rsquo;un saut spatio-temporel, à droite le vaisseau de Valérian  et Laureline, qui va les accompagner dans toutes leurs aventures. </figcaption></figure>
+
+
+
+<h3 class="wp-block-heading"> Yoko Tsuno </h3>
+
+
+
+<p>Yoko Tsuno évolue dans un monde qui semble moins fantaisiste, et la plupart des aventures se déroulent sur Terre avec des technologies de notre temps, mais notre héroïne, dès les premiers albums, fait la connaissance d&rsquo;êtres étranges à la peau bleue, les Vinéens. Des êtres ma foi forts fréquentables mais plus qu’extra-terrestres : carrément extra-galactiques ! Des habitants de M33, la galaxie du Triangle, la petite cadette de notre Groupe Local de galaxies, située à quelques 2,8 millions d’années-lumière de la Terre, qui dit mieux ? Et au tome 6 de la série dans l’album intitulé <em>Les 3 Soleils de Vinéa</em>, elle va être conviée avec ses fidèles compagnons Vic et Pol, à rejoindre la planète d’origine de ces vinéens  dans une navette galactique dont l’auteur prend soin de nous expliquer les arcanes. J’ai lu et relu ces deux bandes de vignettes, je vous les remets pour le plaisir.</p>
+
+
+
+<figure data-carousel-extra='{"blog_id":169156003,"permalink":"https:\/\/space-nation.org\/2019\/11\/11\/la-prophetie-de-tsiolkovski\/"}'  class="wp-block-gallery columns-1 is-cropped wp-block-gallery-19 is-layout-flex wp-block-gallery-is-layout-flex"><ul class="blocks-gallery-grid"><li class="blocks-gallery-item"><figure><img data-attachment-id="80" data-permalink="https://space-nation.org/yoko-tsuno-explications/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/yoko-tsuno-explications.jpg" data-orig-size="1170,741" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="yoko-tsuno-explications" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/yoko-tsuno-explications.jpg?w=300" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/yoko-tsuno-explications.jpg?w=750" src="https://spacenationorg.files.wordpress.com/2019/11/yoko-tsuno-explications.jpg?w=1024" alt="" data-id="80" data-link="https://spacenationorg.wordpress.com/yoko-tsuno-explications/" class="wp-image-80" srcset="https://spacenationorg.files.wordpress.com/2019/11/yoko-tsuno-explications.jpg?w=1024 1024w, https://spacenationorg.files.wordpress.com/2019/11/yoko-tsuno-explications.jpg?w=150 150w, https://spacenationorg.files.wordpress.com/2019/11/yoko-tsuno-explications.jpg?w=300 300w, https://spacenationorg.files.wordpress.com/2019/11/yoko-tsuno-explications.jpg?w=768 768w, https://spacenationorg.files.wordpress.com/2019/11/yoko-tsuno-explications.jpg 1170w" sizes="(max-width: 1024px) 100vw, 1024px" /></figure></li></ul><figcaption class="blocks-gallery-caption">Extrait des l&rsquo;album <em>Les 3 Soleils de Vinéa</em> </figcaption></figure>
+
+
+
+<p>Qu’en dites-vous ? <strong>Un milieu dont la lumière a été supprimée</strong> et qui permet de dépasser la vitesse de la lumière, c’est classe ou c’est pas classe ? Oui allez, c’est pas mal. Mais ça reste complètement et définitivement vide de sens au plan de la physique théorique. Et non Yoko,  un trou noir ce n&rsquo;est pas un endroit dont on a supprimé la lumière, même de très loin, ce n&rsquo;est pas le concept.  On n’échappe pas au cas 1. Un (-) que je vais mettre dans la catégorie “Tachyons” (on dépasse la vitesse de la lumière sans passer par un raccourcis hyperspatial et sans non plus replier l’espace).</p>
+
+
+
+<h3 class="wp-block-heading"> Aldébaran</h3>
+
+
+
+<p>On passe pour finir au monde d’Aldébaran, où on apprend, je cite un résumé de l’oeuvre, qu’en 2037, le professeur Alvin Benevides reçoit le Prix Nobel de Physique pour ses travaux sur un procédé de transfert quantique. Le <strong>Benevides Transfert</strong> permet d&rsquo;aller plus vite que la vitesse de la lumière, ce qui va marquer le début d&rsquo;une ère de colonisation spatiale en commençant par la planète <em>Aldébaran-4</em>, en orbite autour de l&rsquo;étoile Aldébaran, à 64 années-lumière de la Terre. En 2078, après 30 de préparatif, l’astronef <em>Johannes Kepler</em> va croiser vers Aldébaran avec 1500 colons à bord, et le rejoindra en 255 jours. 255 jour pour parcourir donc 64 années-lumière. Même si l’oeuvre de Léo est beaucoup plus hard science, plus réaliste si vous voulez, que l’univers de Valérian, la propulsion relève quand même du cas 1, aucun principe physique intelligible ne peut être convoqué. Comme on parle de transfert quantique je mets le moins dans la catégorie Téléportation, mais à dire vrai celle de Tachyon pourrait tout aussi bien convenir. </p>
+
+
+
+<figure data-carousel-extra='{"blog_id":169156003,"permalink":"https:\/\/space-nation.org\/2019\/11\/11\/la-prophetie-de-tsiolkovski\/"}'  class="wp-block-gallery aligncenter columns-1 is-cropped wp-block-gallery-21 is-layout-flex wp-block-gallery-is-layout-flex"><ul class="blocks-gallery-grid"><li class="blocks-gallery-item"><figure><img data-attachment-id="82" data-permalink="https://space-nation.org/aldebaran-vaisseau/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/aldebaran-vaisseau.png" data-orig-size="758,441" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="aldebaran-vaisseau" data-image-description="" data-image-caption="" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/aldebaran-vaisseau.png?w=300" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/aldebaran-vaisseau.png?w=750" src="https://spacenationorg.files.wordpress.com/2019/11/aldebaran-vaisseau.png?w=758" alt="" data-id="82" data-link="https://spacenationorg.wordpress.com/aldebaran-vaisseau/" class="wp-image-82" srcset="https://spacenationorg.files.wordpress.com/2019/11/aldebaran-vaisseau.png 758w, https://spacenationorg.files.wordpress.com/2019/11/aldebaran-vaisseau.png?w=150 150w, https://spacenationorg.files.wordpress.com/2019/11/aldebaran-vaisseau.png?w=300 300w" sizes="(max-width: 758px) 100vw, 758px" /></figure></li></ul><figcaption class="blocks-gallery-caption">Un vaisseau interstellaire dans le Monde d&rsquo;Aldébaran.</figcaption></figure>
+
+
+
+<h3 class="wp-block-heading">Conclusions</h3>
+
+
+
+<p>Au bilan de ce minuscule sondage, une vingtaine de “moyens” ont été invoqués, dont <strong>la moitié sans aucun soucis de justification théorique</strong>. Ce sont simplement des mots qui évoquent vaguement l’univers de la relativité générale ( propulsion Hawking) ou de la mécanique quantique (téléportation), ou d’un mélange des deux. </p>
+
+
+
+<p>Parmi les moyens qui s’appuient sur une physique spéculative on a le warpdrive et les ponts Einstein-Rosen (tous les moyens de déplacement à base de trous noirs). J’ajoute à cela l’hibernation ou biostase, qui semble un moyen relativement moins fantaisiste que ce qui précède, et nettement moins gourmand en énergie à l’évidence, mais qui implique un arrêt complet des processus biologique ce qui reste extrêmement spéculatif. </p>
+
+
+
+<p>L’usage d’antimatière (ou de fusion)  nous fait entrer dans de la physique mieux établie mais dans un seul cas, celui d’Avatar les concepteurs ont semblé se préoccuper des ordres de grandeurs (notamment en prévoyant des réservoirs au vaisseau). </p>
+
+
+
+<p>Treize œuvres on est d’accord que ce n’est pas beaucoup pour faire une statistique, et dans les commentaires je vous invites à compléter avec vos lectures, pour rallonger le tableau et aboutir à des ratios plus solides.  </p>
+
+
+
+<figure class="wp-block-table"><table><tbody><tr><td>&nbsp;</td><td class="has-text-align-center" data-align="center"><strong>Hyper<br>espace</strong></td><td class="has-text-align-center" data-align="center"><strong>Warp<br>drive</strong></td><td class="has-text-align-center" data-align="center"><strong>Télépor<br>tation</strong></td><td class="has-text-align-center" data-align="center"><strong>Tach<br>yon</strong></td><td class="has-text-align-center" data-align="center"><strong>Anti<br>matière</strong></td><td class="has-text-align-center" data-align="center"><strong>Hiber<br>nation</strong></td></tr><tr><td><strong>Star Wars</strong> (1977)</td><td class="has-text-align-center" data-align="center">&#8211;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td></tr><tr><td><strong>Star Trek</strong> (1966)</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">+</td><td class="has-text-align-center" data-align="center">&#8211;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">++</td><td class="has-text-align-center" data-align="center">&nbsp;</td></tr><tr><td><strong>Stargate </strong>(1997)</td><td class="has-text-align-center" data-align="center">&nbsp;+</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td></tr><tr><td><strong>Starship Troopers</strong> (1959)</td><td class="has-text-align-center" data-align="center"></td><td class="has-text-align-center" data-align="center"></td><td class="has-text-align-center" data-align="center"></td><td class="has-text-align-center" data-align="center">&#8211;</td><td class="has-text-align-center" data-align="center"></td><td class="has-text-align-center" data-align="center"></td></tr><tr><td><strong>Fondation </strong>(1951) </td><td class="has-text-align-center" data-align="center">&#8211;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td></tr><tr><td><strong>Dune </strong>(1965)</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">+</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td></tr><tr><td><strong>Hypérion </strong>(1989)</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&#8211;</td><td class="has-text-align-center" data-align="center">&nbsp;&#8211;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&#8211;</td></tr><tr><td><strong>La Guerre Éternelle</strong> (1974)</td><td class="has-text-align-center" data-align="center">+</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&#8211;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td></tr><tr><td><strong>Alien </strong>(1979)</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">+</td></tr><tr><td><strong>Avatar  </strong>(2009)</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">+++</td><td class="has-text-align-center" data-align="center">+</td></tr><tr><td><strong>Valérian </strong>(1970)</td><td class="has-text-align-center" data-align="center">&#8211;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td><td class="has-text-align-center" data-align="center">&nbsp;</td></tr><tr><td><strong>Yoko Tsuno</strong> (1976)</td><td class="has-text-align-center" data-align="center"></td><td class="has-text-align-center" data-align="center"></td><td class="has-text-align-center" data-align="center"></td><td class="has-text-align-center" data-align="center">&#8211;</td><td class="has-text-align-center" data-align="center"></td><td class="has-text-align-center" data-align="center"></td></tr><tr><td><strong>Aldébaran </strong>(1994)</td><td class="has-text-align-center" data-align="center"></td><td class="has-text-align-center" data-align="center"></td><td class="has-text-align-center" data-align="center">&#8211;</td><td class="has-text-align-center" data-align="center"></td><td class="has-text-align-center" data-align="center"></td><td class="has-text-align-center" data-align="center">+</td></tr><tr><td>TOTAL</td><td class="has-text-align-center" data-align="center">5</td><td class="has-text-align-center" data-align="center">2</td><td class="has-text-align-center" data-align="center">3</td><td class="has-text-align-center" data-align="center">4</td><td class="has-text-align-center" data-align="center">2</td><td class="has-text-align-center" data-align="center">4</td></tr></tbody></table></figure>
+
+
+
+<h2 class="wp-block-heading">La contrainte narrative du temps</h2>
+
+
+
+<p>La raison sous-jacente à cette aisance des déplacements dans toute ces œuvres de fiction relève essentiellement d’une contrainte narrative. Un récit, quel qu’il soit, met en scène très généralement un personnage central, ou un petit groupe de protagonistes, a qui il arrive diverses péripéties, et si on veut que ce récit se déroule en divers lieux situés sur des planètes distantes, il faut que le trajet qui les relie tienne en bien moins qu’une vie humaine. Difficile de trouver une intrigue capable de rebondir sur plusieurs générations, plusieurs millénaires même, avec nécessité à chaque fois qu’on veut faire avancer le récit de reconstruire un nouveau set de personnages qu’il faut relier aux précédents. Mais voilà, cette contrainte est , répétons le, toute littéraire et en tant que telle, elle ne doit tenir aucune part à notre réflexion. Strictement aucune. Et voilà un premier obstacle à affronter. Pour plonger dans le sujet, à la recherche d’une voie permettant de rejoindre un autre système stellaire, il va falloir pour commencer nous contraindre à une forme d’ascèse afin de nous débarrasser des tous les réflexes mentaux qui résultent de cette imprégnation culturelle. Et particulier, si on veut prétendre réaliser la prophétie, il va falloir considérer la contrainte temporelle du voyage bien en face.</p>
+	</div><!-- .entry-content -->
+
+	<footer class="entry-footer responsive-max-width">
+		<span class="byline"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Publié par</span><span class="author vcard"><a class="url fn n" href="https://space-nation.org/author/gilgameshduruk/">Gilgamesh</a></span></span><span class="posted-on"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><path id="a" d="M0 0h24v24H0V0z"></path></defs><clipPath id="b"><use xlink:href="#a" overflow="visible"></use></clipPath><path clip-path="url(#b)" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"></path></svg><a href="https://space-nation.org/2019/11/11/la-prophetie-de-tsiolkovski/" rel="bookmark"><time class="entry-date published" datetime="2019-11-11T16:28:34+01:00">11 novembre 2019</time><time class="updated" datetime="2020-03-31T10:31:16+01:00">31 mars 2020</time></a></span><span class="cat-links"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Publié dans</span><a href="https://space-nation.org/category/conquete-spatiale/" rel="category tag">Conquête spatiale</a>, <a href="https://space-nation.org/category/science-fiction/" rel="category tag">Science-fiction</a>, <a href="https://space-nation.org/category/voyage-interstellaire/" rel="category tag">Voyage interstellaire</a></span><span class="comments-link"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><a href="https://space-nation.org/2019/11/11/la-prophetie-de-tsiolkovski/#respond">Laisser un commentaire<span class="screen-reader-text"> sur La Prophétie de&nbsp;Tsiolkovski</span></a></span>	</footer><!-- .entry-footer -->
+</article><!-- #post-${ID} -->
+
+<article id="post-130" class="post-130 post type-post status-publish format-standard hentry category-astronautique category-conquete-spatiale category-voyage-interstellaire entry">
+	<header class="entry-header responsive-max-width">
+		<h2 class="entry-title"><a href="https://space-nation.org/2020/05/09/question-denergie/" rel="bookmark">Question d&rsquo;énergie</a></h2>	</header><!-- .entry-header -->
+
+	
+	<div class="entry-content">
+		
+<p> Les trajets interstellaires impliquent non seulement des durées mais également des énergies considérables.  C&rsquo;est l’idée toute simple. Ce qu’on va essayer d’exposer ici, c’est le raisonnement qui permet d’arriver à cette conclusion.</p>
+
+
+
+<p>Le premier soucis auquel on se confronte pour aborder le problème est qu’un physicien pourrait très bien répondre à ça que : non, pas du tout. L’énergie nécessaire au trajet peut être rendue aussi petite que l’on veut. Il suffit de se donner plus de temps pour accomplie le trajet.  L’énergie dépend de la masse et de la vitesse à atteindre. La vitesse à atteindre c’est simplement le ratio de la distance à parcourir sur le temps que l’on se donne pour effectuer le trajet.</p>
+
+
+
+<p>v = d/t</p>
+
+
+
+<p>L’énergie nécessaire pour atteindre cette vitesse est donnée par la formule bien connue de l’énergie cinétique.</p>
+
+
+
+<p>E = 1/2 mv² (en J)</p>
+
+
+
+<p>Pour commencer on va raisonner pour une unité de masse, m = 1kg et la formule se simplifie en</p>
+
+
+
+<p>E = 1/2 v² (en J/kg)</p>
+
+
+
+<p>Jusqu’ici rien de bien révolutionnaire, mais l’énergie nécessaire pour effectuer un trajet dans l’espace ne dépend pas de la même façon que sur Terre de la longueur du trajet. </p>
+
+
+
+<p>Sur Terre on peut toujours ramener nos besoins en énergie propulsive, c’est à dire généralement en carburant, en une certaine quantité par unité de distance parcourue, en litre ou en tonne pour cent km par exemple.&nbsp;</p>
+
+
+
+<p>Que ce soit en voiture, en bateau, en avion&#8230; on progresse dans un milieu visqueux et résistant, de l’air ou de l’eau. Tout mouvement non entretenu par une force motrice finit par s’interrompre au bout de quelques m, quelques km au maximum, quasi instantanément à l’échelle du trajet.</p>
+
+
+
+<p>L’espace lui, est vide, il n’oppose aucune résistance au mouvement. Une fois qu’on a lancé un corps il conserve sa vitesse pour les siècles des siècles. Voilà pourquoi on peut se dire qu’une énergie arbitrairement faible permet d’aller aussi loin qu’on veut dans la Galaxie.&nbsp;</p>
+
+
+
+<p>Par contre vu qu’on est dans le vide, si on veut arriver à vitesse nulle à destination, on ne peut pas compter sur les frottements pour s’arrêter. Il va falloir dépenser exactement la même quantité d’énergie pour se freiner qu’on en avait dépensé pour accélerer.</p>
+
+
+
+<p>L’énergie totale nécessaire par unité de masse utile est juste le double de ce qui précède soit :</p>
+
+
+
+<p>E = v²</p>
+
+
+
+<p>Et si on remplace la vitesse par son expression en fonction de la distance à franchir et de la durée de trajet on a donc :</p>
+
+
+
+<p>E = d²/t²</p>
+
+
+
+<p>Voyager très loin coûte cher, car la distance compte au carré, accomplir ce trajet en une durée breve coûte cher également car c’est à l’inverse du carré de la durée.</p>
+
+
+
+<p>De quel choix dispose t’on face aux termes de cette équation ? Concernant la distance, on va considérer que le choix s’impose de lui même : on va tenter de rejoindre le système le plus proche, Proxima du Centaure, situé à 4,2 années-lumière de la Terre. Concernant le durée de trajet par contre on a le choix ce n’est pas la physique qui va nous le dire.&nbsp;</p>
+
+
+
+<p>Le tableau ci-contre donne l’énergie et la durée du trajet en fonction de la vitesse, en considérant (ce qui est inexact) que&nbsp; l’accélération et le freinage sont instantanés:</p>
+
+
+
+<figure class="wp-block-table is-style-stripes"><table><tbody><tr><td>Vitesse</td><td>Energie<br>(par kg)</td><td class="has-text-align-right" data-align="right">Durée du trajet</td></tr><tr><td>1 km/s</td><td>10<sup>6 </sup>J</td><td class="has-text-align-right" data-align="right">1,2 millions d’années</td></tr><tr><td>10 km/s</td><td>10<sup>8 </sup>J</td><td class="has-text-align-right" data-align="right">120 000 ans</td></tr><tr><td>100 km/s</td><td>10<sup>10 </sup>J</td><td class="has-text-align-right" data-align="right">12 000 ans</td></tr><tr><td>1 000 km/s</td><td>10<sup>12 </sup>J</td><td class="has-text-align-right" data-align="right">1 200 ans</td></tr><tr><td>3000 km/s</td><td>10<sup>13 </sup>J</td><td class="has-text-align-right" data-align="right">420 ans</td></tr><tr><td>10 000 km/s</td><td>10<sup>14 </sup>J</td><td class="has-text-align-right" data-align="right">120 ans</td></tr><tr><td>30 000 km/s</td><td>10<sup>15 </sup>J</td><td class="has-text-align-right" data-align="right">42 ans</td></tr></tbody></table></figure>
+
+
+
+<p>Je ne vais pas au delà de 30 000 km/s parce que la solution technique qui s’offre à nous, la fusion thermonucléaire, ne nous permet pas d’aller tellement au delà. C’est un premier point très important et qui sera détaillé dans les épisodes concernant la propulsion, mais nous ne disposons d’aucune motorisation dans notre horizon technologique nous permettant de propulser de grandes masses au delà de c/10. ce qui signifie que le trajet vers l’étoile la plus proche s’approche ou dépasse la durée d’une vie humaine.&nbsp;&nbsp;</p>
+
+
+
+<p>Quelle durée vous semble raisonnable ? Aucune peut être. Mais la plus raisonnable disons ? Et qu’est ce que signifie pour commencer une durée raisonnable ? Je propose d’introduire un concept pour rationaliser cela, celui d’horizon temporel. L’horizon spatial, par exemple l’horizon pour un homme qui se tient sur un bateau au milieu de l’océan, c’est la distance où porte son regard. Derrière l’horizon, c’est l’inconnu, voila l’idée. De la même façon, l’horizon temporel c’est la durée dans le futur à laquelle on parvient à se projeter. L’idée est que les hommes qui entreprendront ce trajet ne vont pas se lancer, et lancer leur descendance, dans l’inconnu au delà d’une certaine durée, au delà de cet horizon temporel justement. Le trajet doit être conçu pour qu’on en voit la fin. </p>
+
+
+
+<p>Donc posons nous la question : à quelle distance peut-on voir dans le futur ? C’est une question étrange et pour y réfléchir on peut la retourner et regarder dans le passé. A un million d’années dans le passé, l’espèce humaine moderne n’était pas encore formée. C’est une durée qui dépasse totalement notre capacité de projection. </p>
+
+
+
+<p>A cent mille ans en arrière, on a les début de l’homme moderne et l’essentielle de la durée qui nous sépare de ces époques est perdue dans une brume épaisse d’où émergent quelques traces de campements et des ossements fossiles.&nbsp;</p>
+
+
+
+<p>A dix mille ans en arrière on aborde la Révolution Néolithique et les limites de l’Histoire qui commence à Sumer il y&nbsp; a environ 5000 ans, avec l’invention de l’écriture. Envisager un trajet qui excede d’un facteur deux la totalité de l’Histoire humaine me semble encore excessif.&nbsp;</p>
+
+
+
+<p>Je propose de considérer que le millénaire forme la borne haute de notre horizon temporel. Un millénaire, c’est en ordre de grandeur la durée des plus vieilles structures sociales formées par l’être humain, à savoir les nations, ou les empires. Mais ici la notion d’empire est sans objet et on restera sur l’idée de nation.</p>
+
+
+
+<p>La notion d’horizon temporel du trajet oblige ainsi à introduire dès maintenant un idée qu’on développera plus loin : pour entreprendre ce genre d’entreprise, la bonne échelle à laquelle se placer est celle de la nation. Quelques choses qui&nbsp; situe l’échelle d’organisation bien au delà de celle de l’équipage d’un navire.&nbsp;</p>
+
+
+
+<p>L’idée est donc que pour partir il faut former une nation, parce que c’est ce qui permet de se projetter le plus loin possible dans le futur, à l’horizon du millénaire, pour réduire notre besoin en énergie qui augmente avec l’inverse du carré du temps.&nbsp;</p>
+
+
+
+<p>Est ce que le raisonnement qui précède est bien rigoureux ? Pas franchement. Mais si j’ai tort, et qu’en fait le trajet pourrait durer par exemple dix fois plus longtemps, eh bien on aurait besoin de cent fois moins d’énergie, ce qui rend l’entreprise d’autant plus jouable. Du point de vue énergétique, plus c’est long, plus c’est facile. Ce que je dis en fait, c’est que se projetter au dela du siècle pour un trajet est possible mais qu’il faut changer d’échelle et se dire que pour y aller il faut trouver un mode d’organisation capable de perdurer sur des dizaines de générations, et que la nation est ce qu’on a de mieux en stock.&nbsp;</p>
+
+
+
+<p>Du coup, à quelle énergie ça correspond ? On va essayer de descendre en dessous du millénaire avec une vitesse située entre 1000 et 10 000 km/s, disons 3000 km/s, 1% de la vitesse de la lumière ce qui donne un rythme de progression d’une année-lumière par siècle et un besoin en énergie (en arrondissant) de 10<sup>13</sup> joule (dix mille milliards de joule) par kg. En ordre de grandeur cela représente l’énergie dépensée par une dizaine de fusée du format Ariane V, pour chaque kg de masse utile</p>
+
+
+
+<p>C’est déjà considérable mais en plus de cela, c’est un minorant. En plus du corps du vaisseau, la masse utile de masse m, il va falloir accélérer la masse de carburant destinée à propulser tout cela, qui est maximale au départ et qui va décroitre durant le trajet, et le calcul de la masse carburant n’est pas simple, simple.&nbsp;</p>
+
+
+
+<p>On détaillera tout ça dans d’autres épisodes, retenez à ce stade qu’on peut s’en tirer en multipliant le total par un facteur 2 (vraiment au minimum, car ça nécessiterait une masse de départ infinie) ou plus probablement 3 en maintenant la masse de départ dans des limites raisonnables et en comptant les pertes inévitables.&nbsp;</p>
+
+
+
+<p>Cela ne change pas les ordres de grandeur, mais disons ça : raisonnablement il faut compter au minimum 3v² joules par chaque kilogramme de charge utile.&nbsp;</p>
+
+
+
+<p>Il faut maintenant donner un ordre de grandeur pour cette charge utile, mais c’est très compliqué de faire ça bien, à ce stade de la réflexion.&nbsp;</p>
+
+
+
+<p>Demandons nous déjà quelle masse on pourrait envoyer avec l’énergie produite sur Terre. Wikipédia me dit que la production mondiale d&rsquo;énergie commercialisée (pétrole, gaz, charbon, nucléaire, hydroélectricité, éolien, biomasse, etc) était en 2017 de 13 511 millions de tonne équivalent pétrole, ce qui représente 5,7.10<sup>20</sup> joules.</p>
+
+
+
+<p>Avec ceci, on a de quoi propulser un vaisseau de 20 000 tonnes à 1% de la vitesse de la lumière. A 10% de la vitesse de la lumière on aurait de quoi envoyer 200 tonnes.&nbsp;</p>
+
+
+
+<p>Bon, c’est pas Byzance. Mais qu’à cela ne tienne, la maison ne reculant pas devant la dépense, prenons tout, toute l’énergie qu’on pourrait emporter dans l’espace. Toutes les ressources fossiles disons. Je vais me baser sur les très sérieuses estimation de la British Petroleum&nbsp; 2012 et 2014.&nbsp; Si on consacrait l’intégralité des 900 milliards de tonnes, des 187 tera mètre cube et des 1700 milliards de barils qui forment le total des réserves prouvées respectivement de charbon, gaz et pétrole dans le monde, on pourrait envoyer un vaisseau de 1,5 mégatonne à 1% de la vitesse de la lumière, ou 15 000 tonne à 10% de la vitesse de la lumière. Voilà posé le problème énergétique.&nbsp;</p>
+
+
+
+<p>Vous le voyez dès lors qu’on se propose de rejoindre les étoiles dans des durée disons concevable, qui se chiffre en siècle ou en millénaire au maximum, les besoins dépassent largement la capacité productive de l’humanité actuelle.&nbsp;</p>
+
+
+
+<p>Et en plus, ça ne marcherait pas. Techniquement parlant, je veux dire. Car on n’a pas besoin simplement d’énergie. Il faut qu’elle permette d’éjecter le carburant à grande vitesse.</p>
+
+
+
+<p>Cela se calcule comme ça. Si on veut atteindre la vitesse v en éjectant derrière soit un jet de gaz à la vitesse u, le rapport entre la masse de départ M0, incluant le carburant, et la masse finale M, quand les réservoirs sont vide, la masse utile en somme (plus la masse des moteur et des réservoir) et en incluant le freinage se calcule comme</p>
+
+
+
+<p>M0/M = exp(2v/u)</p>
+
+
+
+<p>Le chiffre 2 (qui met au carré l’exponentiel) c’est à cause du freinage. Pour votre culture c’est la la forme réciproque de l’équation de Tsiolkovski (je pense que le nom doit vous dire quelque chose maintenant). On détaillera ça plus tard.&nbsp;</p>
+
+
+
+<p>En imaginant qu’on puisse convertir toues nos ressources fossiles en kérozène, quon peut brûler avec de l’oxygène dans un tuyère, comme dans le premier étage de la fusée Saturn V qui a emené les cosmonautes sur la Lune, on arrive à des vitesse d’éjection de 3 km/s/. Si on veut atteindre une vitesse de 3000 km/s, on a 2v/u = 2000. Donc le rappport des masse est l’exponentiel de 2000. Bon c’est un chiffre qui se passe de commentaire. Même en mettant dans les réservoir la masse de l’univers on ne pourrait pas propulser même un proton à cette vitesse.&nbsp;</p>
+
+
+
+<p>Bon, de toute façon même si la technologie n’était pas un frein, on n’allait pas consacrer l’ensemble des ressources terrestres à la conquête des étoile et puis 1,5 mégatonne, ça n’est pas beaucoup.&nbsp;</p>
+
+
+
+<p>Les plus gros paquebot aujourd’hui déplacent 60 000 t, ici par exemple le paquebot Harmony of the Seas. Il peut abriter environ 8000 personnes en additionnant les passagers et les membres d’équipage. Au niveau de l’effectif c’est pas trop mal, mais les croisières durent 7 jours, et pas 4 siècles.&nbsp;</p>
+
+
+
+<p>L’augmentation de la durée du trajets joue à la fois sur l’effectif embarqué et sur l’espace disponible pour chacun.&nbsp;</p>
+
+
+
+<p>Commençons par évaluer l’espace disponible pour chacun et on va voir que toute la question se résout d’un seul mouvement. Imaginez que vous preniez place à bord d’un tel vaisseau. Le trajet est prévu pour durer mettons 4 siècles. Vous embarquez donc avec la perspective d’y passer le reste de votre vie. Vous et vos enfants. Et les enfants de vos enfants, de vos enfant, de vos enfants&#8230; Embarquer pour un tel trajet, c’est engager votre descendance sur au moins une quinzaine de générations. Cela représente une responsabilité morale écrasante. Vous engagez des centaines voire des milliers d’existences qui vont naître et mourir dans le vaisseau où vous décidez d’embarquer. Est ce que vous concevez de vivre et de faire vivre votre descendance dans les coursives d’un vaisseau, aussi luxueux soit il ? Certainement pas, j’imagine. A moi cette perpective même me donne la nausée.&nbsp;</p>
+
+
+
+<p>Pour envisager quelle <em>durée </em>donner au trajet on a fait appel à la notion d’horizon <em>temporel</em>. Pour la question de <em>l’espace </em>disponible, je propose d’utiliser celle de l’horizon <em>visuel</em>. Sur Terre, jusqu’à quelle distance porte le regard ? En ordre de grandeur ça représente à peu près dix kilomètres. De sorte que dans une bulle de dix kilomètres de diamètre vous ne vous sentez pas à l’étroit, on ne se sent pas enfermé. Disons le comme ça : on passe du sentiment d’être à l’intérieur à celui d’être à l’extérieur.&nbsp;&nbsp;</p>
+
+
+
+<p>Et ça concerne bien sur également toutes les personnes qui embarquent avec vous, on ne fait pas une bulle de dix kilomètre pour chaque personne, toutes les personnes qui vivent dans la bulle auront le même sentiment d’espace. Et ça concerne également toutes les personne qui vivront après vous au sein de cet espace. Je prend dix kilomètres parce que je pense que c’est le bon ordre de grandeur, c’est peut être un peu moins ou un peu plus. Mais l’idée est que la taille de l’habitacle pour un trajet qui se chiffre en siècle devrait être commensurable à notre horizon visuel pour défaire complètement le sentiment d’enfermement.&nbsp;</p>
+
+
+
+<p>Et je pense que du coup vous préssentez que même 1,5 million de tonne, la masse maximale que l’on pourrait accélérer jusqu’à 1% de la vitesse de la lumière en utilisant toutes les ressources fossiles de la Terre, ça ne représente pas grand chose quand le projet est d’édifier un vaisseau dont l’espace intérieur permet de voir à près de 10 km.&nbsp;</p>
+
+
+
+<p>Quelle forme lui donner d’ailleurs ? Elle est assez bien contrainte par la nécessité de reproduire la gravité à l’intérieur. La surface habitable du vaisseau est un cylindre en rotation. Vous pouvez voir ici à quoi ça pourrait ressembler à l’échelle, avec la vitesse de rotation correspondante. On détaillera son architecture et sa construction en détail dans de futurs épisodes.&nbsp;&nbsp;&nbsp;</p>
+
+
+
+<p>Et on peut déjà donner la masse de cet immense cylindre. Environ 20 gigatonnes. 20 milliards de tonnes. Oui, les 1,5 mégatonne de tout à l’heure font pâle figure. Et qu’est ce qui nous a fait basculer dans ce gigantisme ? La simple question de l’horizon visuel.&nbsp;</p>
+
+
+
+<p>Je reprend brièvement les étapes du raisonnement : nos moyens technologiques ne nous permettent pas de dépasser une faible fraction de la vitesse de la lumière et l’immense coût énergétique du trajet nous pousse à réduire encore la vitesse, ce qui implique un voyage multi générationnel. Ce qui aboutit à la question de savoir à quelle condition il est possible de vivre une vie entière dans un vaisseau. Question à laquelle on peut approcher une réponse par le biais de ce concept d’horizon visuel. On veut vivre dans un monde qui développe un extérieur, un monde qui ressemble à notre monde terrestre à l’échelle de l’individu.&nbsp;</p>
+
+
+
+<p>L’idée est que l’espace disponible doit être tel qu’une vie humaine dans toute sa richesse, les diverses activités qui la façonnent, soient rendues possibles par la diversité des environnements offerts. Si une existence accomplie est possible alors la succession des générations ne pose plus de problème.&nbsp;</p>
+
+
+
+<p>En quelque sorte, la succession des génération nous permet d’effacer l’immensité des distances à parcourir entre notre système et l’étoile la plus proche, elle nous permet de voyager aussi longtemps que l’on veut tandis que l’immensité de l’espace intérieur du vaisseau nous permet d’effacer la contrainte temporelle à l’échelle d’une vie humaine. On n’est plus tendu sur le but à atteindre à l’échelle de sa propre existence on vit dans un monde qui vaut la peine d’être vécu.&nbsp;</p>
+
+
+
+<p>Ce raisonnement je pense est compréhensible bien que pas très rigoureux. Il n’y a pas malheureusement de théorie de l’espace disponible pour un vaisseau multigénérationnel. On prendra donc garde à ne pas fétichiser ces dimensions, les 10 km de l’horizon intérieur et les 20 gigatonne de la masse utile. Simplement comme ces quantités sont très dimensionnantes, on s’y référera invariablement dans la suite de l’exposé. On se donne en quelques sorte un cas d’école pour mener la réflexion avec des quantités concrètes. Dans les épisodes traitant de l’architecture du vaisseau on cherchera tous les moyens qui permettraient de maximiser l’espace de vie en minimisant la masse de la structure.&nbsp;</p>
+
+
+
+<p>Il reste encore une question ouverte : combien de personne pour peupler le cylindre ? Là encore il n’existe pas beaucoup de moyen de rationnaliser cela avec précision mais on est maintenant assez détendu pour l’aborder sereinement car pour satisfaire le critère d’horizon visuel on a ouvert un espace intérieur largement assez vaste pour loger la population que l’on veut. Disons que la réponse peut varier sur environ deux ordre de grandeurs, entre dix mille et un millions de personnes sans que ça influe sur la masse totale et donc sur l’énergie requise pour la propulsion. Les bornes elles même sont approximatives. La borne inférieure est donnée par un critère de diversité génétique et surtout par la nécessité d’entretien de l’écosystème intérieur, de la structure et de la propulsion. Dix mille c’est sans doute un peu limite pour mener à bien toutes les tâches requises. La borne supérieure est donnée par la nécessité de limiter la place des surfaces anthropisée (les surfaces d’habitation en gros) pour donner le maximum d’extension aux milieux naturels.</p>
+
+
+
+<p>&nbsp;Prenons la moyenne géométrique de ces deux extrêmes soit environ cent mille personnes. Divisé par la masse utile totale de 20 Gt cela représente 200 000 t soit plus de trois paquebots géants par passager.&nbsp;</p>
+
+
+
+<p>Et là vous vous demandez peut être si je n’ai pas un peu trop chargé la barque. Ces 200 kt par passager ne résultent pas d’une méthode de calcul éprouvée, scientifiquement validée, et on pourrait déjà réduire cette quantité en réduisant la durée du trajet. Mais regardez la formule : E = 3 mv² par kg. Disons qu’on veuille diviser le temps de trajet par dix. Cela implique de multiplier la vitesse par dix. Et comme elle figure au carré dans la formule, il faut multiplier l’énergie par cent.&nbsp;</p>
+
+
+
+<p>Par contre, si on garde notre méthode de calcul d’une masse par passager&nbsp; proportionnelle au temps de trajet, on divise cette masse également par dix. Au total on multiplie par cent et on divise par dix, ce qui revient à multiplier le total par dix&nbsp; seulement.&nbsp;</p>
+
+
+
+<p>Mais ce n’est pas tout. Si on parvient à voyager à 10% de la vitesse de la lumière, il ne nous faut plus que 42 ans pour rejoindre Proxima. C’est certes long à l’échelle d’une vie humaine, mais ça reste concevable pour de valeureux pionniers et le vaisseau n’est plus multigénérationnel. Il naitra sans doute des enfants durant le trajet (il vaudrait mieux) mais ceux ci arriveront à destination bien avant leur mort. Et de la sorte certainement qu’on peut réduire drastiquement la taille de l’expédition ! De combien ?&nbsp;</p>
+
+
+
+<p>Là encore, il n’existe pas de méthode de calcul rigoureuse. Mais faisons l’hypothèse que l’effectif de l’équipage dépende comme de la masse par passager d’une fonction linéaire du temps de trajet. Si la durée du trajet est dix fois plus courte, on aura besoin d’un équipage dix fois plus réduit. Du coup on diminue à nouveau par dix la masse utile du vaisseau et l’énergie totale nécessaire est donc la même que pour un trajet plus long.&nbsp;</p>
+
+
+
+<p>Que retenir de tout ça ? Eh bien que l’énergie totale est sans doute une quantité robuste : on a vu qu’elle ne dépendait pas de la distance et on voit par le raisonnement qui précède qu’elle ne dépend pas non plus énormément de la durée du trajet, que l’on voyage des décennies ou des siècles, l&rsquo;ordre de grandeur devrait&nbsp; rester le même. Et très élevé. Bon, par contre si le trajet est plus court, le vaisseau à construire devrait être plus petit. Autrement dit, si on ne racourcis pas substantiellement le budget énergétique, on diminue grandement l’effort de construction, car évidemment édifier un habitacle de 20 gigatonnes représente un effort assez formidable.&nbsp;</p>
+
+
+
+<p>Mais c’est sans compter une troisième contrainte oubliée, qui concerne la planète de destination. C’est un sujet qui mérite à lui tout seul un épisode.</p>
+
+
+
+<p> </p>
+	</div><!-- .entry-content -->
+
+	<footer class="entry-footer responsive-max-width">
+		<span class="byline"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Publié par</span><span class="author vcard"><a class="url fn n" href="https://space-nation.org/author/gilgameshduruk/">Gilgamesh</a></span></span><span class="posted-on"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><path id="a" d="M0 0h24v24H0V0z"></path></defs><clipPath id="b"><use xlink:href="#a" overflow="visible"></use></clipPath><path clip-path="url(#b)" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"></path></svg><a href="https://space-nation.org/2020/05/09/question-denergie/" rel="bookmark"><time class="entry-date published updated" datetime="2020-05-09T11:23:22+01:00">9 mai 2020</time></a></span><span class="cat-links"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Publié dans</span><a href="https://space-nation.org/category/astronautique/" rel="category tag">Astronautique</a>, <a href="https://space-nation.org/category/conquete-spatiale/" rel="category tag">Conquête spatiale</a>, <a href="https://space-nation.org/category/voyage-interstellaire/" rel="category tag">Voyage interstellaire</a></span><span class="comments-link"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><a href="https://space-nation.org/2020/05/09/question-denergie/#respond">Laisser un commentaire<span class="screen-reader-text"> sur Question d&rsquo;énergie</span></a></span>	</footer><!-- .entry-footer -->
+</article><!-- #post-${ID} -->
+
+<article id="post-5" class="post-5 post type-post status-publish format-standard hentry category-non-classe entry">
+	<header class="entry-header responsive-max-width">
+		<h2 class="entry-title"><a href="https://space-nation.org/2019/11/11/welcome-to-my-blog/" rel="bookmark">Présentation personnelle (exemple&nbsp;d’article)</a></h2>	</header><!-- .entry-header -->
+
+	
+	<div class="entry-content">
+		
+<p><em>Voici un exemple d’article, publié initialement dans le cadre de la </em><a href="https://dailypost.wordpress.com/blogging-university/"><em>Blogging University</em></a><em>. Inscrivez-vous à l’un de nos dix programmes et lancez votre blog.</em></p>
+
+
+
+<p>Vous allez publier un article aujourd’hui. Ne vous inquiétez pas pour l’apparence de votre blog. Ne vous inquiétez pas si vous ne lui avez pas encore donné de nom ou si vous vous sentez dépassé. Cliquez simplement sur le bouton « Nouvel article » et dites-nous pourquoi vous êtes ici.</p>
+
+
+
+<p>Quel est votre objectif ? </p>
+
+
+
+<ul><li>Vos nouveaux lecteurs ont besoin de contexte. De quoi parlerez-vous ? Pourquoi devraient-ils lire votre blog ?</li><li>Cela vous aidera à vous concentrer sur vos idées à propos de votre blog et sur la façon dont vous souhaitez le développer. </li></ul>
+
+
+
+<p>L’article peut être court ou long, contenir une introduction personnelle sur votre vie, décrire la mission de votre blog, présenter un manifeste pour l’avenir ou énoncer simplement vos sujets de publication.</p>
+
+
+
+<p>Pour vous aider à commencer, voici quelques questions : </p>
+
+
+
+<ul><li>Pourquoi créez-vous un blog public au lieu de tenir un journal personnel ?</li><li>Quels seront les thèmes que vous aborderez ?</li><li>Quelle est la cible privilégiée de votre blog ?</li><li>Si votre blog passe la première année avec succès, qu’espérez-vous avoir accompli ? </li></ul>
+
+
+
+<p>Répondre à ces questions ne vous enferme pas définitivement dans une voie. Ce qui est magnifique avec les blogs, c’est qu’ils sont en constante évolution au fur et à mesure de vos apprentissages, de votre développement et des interactions avec autrui. Il est toutefois opportun de savoir où et pourquoi vous vous lancez. L’articulation de vos objectifs peut simplement contribuer à apporter de nouvelles idées d’articles.</p>
+
+
+
+<p>Vous ne savez pas trop comment commencer ? Écrivez simplement la première chose qui vous passe par la tête. Anne Lamott, auteur d’un excellent livre sur le processus d’écriture, affirme qu’il est nécessaire de s’autoriser un « premier jet bordélique ». C’est un enseignement essentiel : commencez par écrire, vous vous occuperez de retoucher votre texte plus tard.</p>
+
+
+
+<p>Une fois que vous êtes prêt à publier, attribuez à votre article trois à cinq étiquettes qui décrivent son sujet : littérature, photographie, fiction, parentalité, alimentation, voitures, films, sports, etc. Ces étiquettes aideront les internautes intéressés par ces sujets à vous trouver dans le Lecteur. Veillez à ce que l’une de ces étiquettes soit « zerotohero », afin que les nouveaux blogueurs puissent vous trouver également.</p>
+	</div><!-- .entry-content -->
+
+	<footer class="entry-footer responsive-max-width">
+		<span class="byline"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Publié par</span><span class="author vcard"><a class="url fn n" href="https://space-nation.org/author/gilgameshduruk/">Gilgamesh</a></span></span><span class="posted-on"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><path id="a" d="M0 0h24v24H0V0z"></path></defs><clipPath id="b"><use xlink:href="#a" overflow="visible"></use></clipPath><path clip-path="url(#b)" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"></path></svg><a href="https://space-nation.org/2019/11/11/welcome-to-my-blog/" rel="bookmark"><time class="entry-date published" datetime="2019-11-11T16:28:32+01:00">11 novembre 2019</time><time class="updated" datetime="2019-11-11T16:33:36+01:00">11 novembre 2019</time></a></span><span class="cat-links"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Publié dans</span><a href="https://space-nation.org/category/non-classe/" rel="category tag">Non classé</a></span><span class="comments-link"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><a href="https://space-nation.org/2019/11/11/welcome-to-my-blog/#respond">Laisser un commentaire<span class="screen-reader-text"> sur Présentation personnelle (exemple&nbsp;d’article)</span></a></span>	</footer><!-- .entry-footer -->
+</article><!-- #post-${ID} -->
+
+		</main><!-- .site-main -->
+	</section><!-- .content-area -->
+
+
+	</div><!-- #content -->
+
+	
+	<footer id="colophon" class="site-footer responsive-max-width">
+			
+	
+		<div class="site-info">
+		<a class="site-name" href="https://space-nation.org/" rel="home">La Nation spatiale</a><span class="comma">,</span>
+<a href="https://wordpress.com/?ref=footer_segment_blog" rel="nofollow">Propulsé par WordPress.com.</a>	</div><!-- .site-info -->
+	</footer><!-- #colophon -->
+
+</div><!-- #page -->
+
+<!--  -->
+<script src='//0.gravatar.com/js/gprofiles.js?ver=202313z' id='grofiles-cards-js'></script>
+<script id='wpgroho-js-extra'>
+var WPGroHo = {"my_hash":""};
+</script>
+<script crossorigin='anonymous' type='text/javascript' src='https://s1.wp.com/wp-content/mu-plugins/gravatar-hovercards/wpgroho.js?m=1610363240h'></script>
+
+	<script>
+		// Initialize and attach hovercards to all gravatars
+		( function() {
+			function init() {
+				if ( typeof Gravatar === 'undefined' ) {
+					return;
+				}
+
+				if ( typeof Gravatar.init !== 'function' ) {
+					return;
+				}
+
+				Gravatar.profile_cb = function ( hash, id ) {
+					WPGroHo.syncProfileData( hash, id );
+				};
+
+				Gravatar.my_hash = WPGroHo.my_hash;
+				Gravatar.init( 'body', '#wp-admin-bar-my-account' );
+			}
+
+			if ( document.readyState !== 'loading' ) {
+				init();
+			} else {
+				document.addEventListener( 'DOMContentLoaded', init );
+			}
+		} )();
+	</script>
+
+		<div style="display:none">
+	</div>
+	<div id="actionbar" style="display: none;"
+			class="actnbr-pub-maywood actnbr-has-follow">
+		<ul>
+								<li class="actnbr-btn actnbr-hidden">
+								<a class="actnbr-action actnbr-actn-follow " href="">
+			<svg class="gridicon gridicons-reader-follow" height="24" width="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g><path d="M23 16v2h-3v3h-2v-3h-3v-2h3v-3h2v3h3zM20 2v9h-4v3h-3v4H4c-1.1 0-2-.9-2-2V2h18zM8 13v-1H4v1h4zm3-3H4v1h7v-1zm0-2H4v1h7V8zm7-4H4v2h14V4z"/></g></svg><span>Suivre</span>
+		</a>
+		<a class="actnbr-action actnbr-actn-following  no-display" href="">
+			<svg class="gridicon gridicons-reader-following" height="24" width="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g><path d="M23 13.482L15.508 21 12 17.4l1.412-1.388 2.106 2.188 6.094-6.094L23 13.482zm-7.455 1.862L20 10.89V2H2v14c0 1.1.9 2 2 2h4.538l4.913-4.832 2.095 2.176zM8 13H4v-1h4v1zm3-2H4v-1h7v1zm0-2H4V8h7v1zm7-3H4V4h14v2z"/></g></svg><span>Abonné∙e</span>
+		</a>
+							<div class="actnbr-popover tip tip-top-left actnbr-notice" id="follow-bubble">
+							<div class="tip-arrow"></div>
+							<div class="tip-inner actnbr-follow-bubble">
+															<ul>
+											<li class="actnbr-sitename">
+			<a href="https://space-nation.org">
+				<img alt='' src='https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale-1.png?w=50' class='avatar avatar-50' height='50' width='50' />				La Nation spatiale			</a>
+		</li>
+										<form method="post" action="https://subscribe.wordpress.com" accept-charset="utf-8" style="display: none;">
+																				<div>
+										<input type="email" name="email" placeholder="Entrez votre adresse e-mail" class="actnbr-email-field" aria-label="Entrez votre adresse e-mail" />
+										</div>
+										<input type="hidden" name="action" value="subscribe" />
+										<input type="hidden" name="blog_id" value="169156003" />
+										<input type="hidden" name="source" value="https://space-nation.org/blog-feed/" />
+										<input type="hidden" name="sub-type" value="actionbar-follow" />
+										<input type="hidden" id="_wpnonce" name="_wpnonce" value="c859b83196" />										<div class="actnbr-button-wrap">
+											<button type="submit" value="M’inscrire">
+												M’inscrire											</button>
+										</div>
+									</form>
+									<li class="actnbr-login-nudge">
+										<div>
+											Vous disposez déjà dʼun compte WordPress ? <a href="https://wordpress.com/log-in?redirect_to=https%3A%2F%2Fr-login.wordpress.com%2Fremote-login.php%3Faction%3Dlink%26back%3Dhttps%253A%252F%252Fspace-nation.org%252F2019%252F11%252F11%252Fla-prophetie-de-tsiolkovski%252F">Connectez-vous maintenant.</a>										</div>
+									</li>
+								</ul>
+															</div>
+						</div>
+					</li>
+							<li class="actnbr-ellipsis actnbr-hidden">
+				<svg class="gridicon gridicons-ellipsis" height="24" width="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g><path d="M7 12c0 1.104-.896 2-2 2s-2-.896-2-2 .896-2 2-2 2 .896 2 2zm12-2c-1.104 0-2 .896-2 2s.896 2 2 2 2-.896 2-2-.896-2-2-2zm-7 0c-1.104 0-2 .896-2 2s.896 2 2 2 2-.896 2-2-.896-2-2-2z"/></g></svg>				<div class="actnbr-popover tip tip-top-left actnbr-more">
+					<div class="tip-arrow"></div>
+					<div class="tip-inner">
+						<ul>
+									<li class="actnbr-sitename">
+			<a href="https://space-nation.org">
+				<img alt='' src='https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale-1.png?w=50' class='avatar avatar-50' height='50' width='50' />				La Nation spatiale			</a>
+		</li>
+								<li class="actnbr-folded-customize">
+								<a href="https://spacenationorg.wordpress.com/wp-admin/customize.php?url=https%3A%2F%2Fspacenationorg.wordpress.com%2Fblog-feed%2F">
+									<svg class="gridicon gridicons-customize" height="20" width="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g><path d="M2 6c0-1.505.78-3.08 2-4 0 .845.69 2 2 2 1.657 0 3 1.343 3 3 0 .386-.08.752-.212 1.09.74.594 1.476 1.19 2.19 1.81L8.9 11.98c-.62-.716-1.214-1.454-1.807-2.192C6.753 9.92 6.387 10 6 10c-2.21 0-4-1.79-4-4zm12.152 6.848l1.34-1.34c.607.304 1.283.492 2.008.492 2.485 0 4.5-2.015 4.5-4.5 0-.725-.188-1.4-.493-2.007L18 9l-2-2 3.507-3.507C18.9 3.188 18.225 3 17.5 3 15.015 3 13 5.015 13 7.5c0 .725.188 1.4.493 2.007L3 20l2 2 6.848-6.848c1.885 1.928 3.874 3.753 5.977 5.45l1.425 1.148 1.5-1.5-1.15-1.425c-1.695-2.103-3.52-4.092-5.448-5.977z"/></g></svg>									<span>Personnaliser</span>
+								</a>
+							</li>
+																<li class="actnbr-folded-follow">
+												<a class="actnbr-action actnbr-actn-follow " href="">
+			<svg class="gridicon gridicons-reader-follow" height="24" width="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g><path d="M23 16v2h-3v3h-2v-3h-3v-2h3v-3h2v3h3zM20 2v9h-4v3h-3v4H4c-1.1 0-2-.9-2-2V2h18zM8 13v-1H4v1h4zm3-3H4v1h7v-1zm0-2H4v1h7V8zm7-4H4v2h14V4z"/></g></svg><span>Suivre</span>
+		</a>
+		<a class="actnbr-action actnbr-actn-following  no-display" href="">
+			<svg class="gridicon gridicons-reader-following" height="24" width="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g><path d="M23 13.482L15.508 21 12 17.4l1.412-1.388 2.106 2.188 6.094-6.094L23 13.482zm-7.455 1.862L20 10.89V2H2v14c0 1.1.9 2 2 2h4.538l4.913-4.832 2.095 2.176zM8 13H4v-1h4v1zm3-2H4v-1h7v1zm0-2H4V8h7v1zm7-3H4V4h14v2z"/></g></svg><span>Abonné∙e</span>
+		</a>
+										</li>
+																	<li class="actnbr-signup"><a href="https://wordpress.com/start/">S’inscrire</a></li>
+									<li class="actnbr-login"><a href="https://wordpress.com/log-in?redirect_to=https%3A%2F%2Fr-login.wordpress.com%2Fremote-login.php%3Faction%3Dlink%26back%3Dhttps%253A%252F%252Fspace-nation.org%252F2019%252F11%252F11%252Fla-prophetie-de-tsiolkovski%252F">Connexion</a></li>
+																	<li class="flb-report"><a href="http://en.wordpress.com/abuse/">Signaler ce contenu</a></li>
+																	<li class="actnbr-reader">
+										<a href="https://wordpress.com/read/feeds/101695794">
+											Voir le site dans le Lecteur										</a>
+									</li>
+																	<li class="actnbr-subs">
+										<a href="https://subscribe.wordpress.com/">Gérer les abonnements</a>
+									</li>
+																		<li class="actnbr-fold"><a href="">Réduire cette barre</a></li>
+															</ul>
+					</div>
+				</div>
+			</li>
+		</ul>
+	</div>
+	
+<script>
+window.addEventListener( "load", function( event ) {
+	var link = document.createElement( "link" );
+	link.href = "https://s0.wp.com/wp-content/mu-plugins/actionbar/actionbar.css?v=20210915";
+	link.type = "text/css";
+	link.rel = "stylesheet";
+	document.head.appendChild( link );
+
+	var script = document.createElement( "script" );
+	script.src = "https://s0.wp.com/wp-content/mu-plugins/actionbar/actionbar.js?v=20220329";
+	script.defer = true;
+	document.body.appendChild( script );
+} );
+</script>
+
+			<div id="jp-carousel-loading-overlay">
+			<div id="jp-carousel-loading-wrapper">
+				<span id="jp-carousel-library-loading">&nbsp;</span>
+			</div>
+		</div>
+		<div class="jp-carousel-overlay" style="display: none;">
+
+		<div class="jp-carousel-container">
+			<!-- The Carousel Swiper -->
+			<div
+				class="jp-carousel-wrap swiper-container jp-carousel-swiper-container jp-carousel-transitions"
+				itemscope
+				itemtype="https://schema.org/ImageGallery">
+				<div class="jp-carousel swiper-wrapper"></div>
+				<div class="jp-swiper-button-prev swiper-button-prev">
+					<svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<mask id="maskPrev" mask-type="alpha" maskUnits="userSpaceOnUse" x="8" y="6" width="9" height="12">
+							<path d="M16.2072 16.59L11.6496 12L16.2072 7.41L14.8041 6L8.8335 12L14.8041 18L16.2072 16.59Z" fill="white"/>
+						</mask>
+						<g mask="url(#maskPrev)">
+							<rect x="0.579102" width="23.8823" height="24" fill="#FFFFFF"/>
+						</g>
+					</svg>
+				</div>
+				<div class="jp-swiper-button-next swiper-button-next">
+					<svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<mask id="maskNext" mask-type="alpha" maskUnits="userSpaceOnUse" x="8" y="6" width="8" height="12">
+							<path d="M8.59814 16.59L13.1557 12L8.59814 7.41L10.0012 6L15.9718 12L10.0012 18L8.59814 16.59Z" fill="white"/>
+						</mask>
+						<g mask="url(#maskNext)">
+							<rect x="0.34375" width="23.8822" height="24" fill="#FFFFFF"/>
+						</g>
+					</svg>
+				</div>
+			</div>
+			<!-- The main close buton -->
+			<div class="jp-carousel-close-hint">
+				<svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<mask id="maskClose" mask-type="alpha" maskUnits="userSpaceOnUse" x="5" y="5" width="15" height="14">
+						<path d="M19.3166 6.41L17.9135 5L12.3509 10.59L6.78834 5L5.38525 6.41L10.9478 12L5.38525 17.59L6.78834 19L12.3509 13.41L17.9135 19L19.3166 17.59L13.754 12L19.3166 6.41Z" fill="white"/>
+					</mask>
+					<g mask="url(#maskClose)">
+						<rect x="0.409668" width="23.8823" height="24" fill="#FFFFFF"/>
+					</g>
+				</svg>
+			</div>
+			<!-- Image info, comments and meta -->
+			<div class="jp-carousel-info">
+				<div class="jp-carousel-info-footer">
+					<div class="jp-carousel-pagination-container">
+						<div class="jp-swiper-pagination swiper-pagination"></div>
+						<div class="jp-carousel-pagination"></div>
+					</div>
+					<div class="jp-carousel-photo-title-container">
+						<h2 class="jp-carousel-photo-caption"></h2>
+					</div>
+					<div class="jp-carousel-photo-icons-container">
+						<a href="#" class="jp-carousel-icon-btn jp-carousel-icon-info" aria-label="Activer la visibilité des métadonnées sur les photos">
+							<span class="jp-carousel-icon">
+								<svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<mask id="maskInfo" mask-type="alpha" maskUnits="userSpaceOnUse" x="2" y="2" width="21" height="20">
+										<path fill-rule="evenodd" clip-rule="evenodd" d="M12.7537 2C7.26076 2 2.80273 6.48 2.80273 12C2.80273 17.52 7.26076 22 12.7537 22C18.2466 22 22.7046 17.52 22.7046 12C22.7046 6.48 18.2466 2 12.7537 2ZM11.7586 7V9H13.7488V7H11.7586ZM11.7586 11V17H13.7488V11H11.7586ZM4.79292 12C4.79292 16.41 8.36531 20 12.7537 20C17.142 20 20.7144 16.41 20.7144 12C20.7144 7.59 17.142 4 12.7537 4C8.36531 4 4.79292 7.59 4.79292 12Z" fill="white"/>
+									</mask>
+									<g mask="url(#maskInfo)">
+										<rect x="0.8125" width="23.8823" height="24" fill="#FFFFFF"/>
+									</g>
+								</svg>
+							</span>
+						</a>
+												<a href="#" class="jp-carousel-icon-btn jp-carousel-icon-comments" aria-label="Activer la visibilité des commentaires sur les photos">
+							<span class="jp-carousel-icon">
+								<svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<mask id="maskComments" mask-type="alpha" maskUnits="userSpaceOnUse" x="2" y="2" width="21" height="20">
+										<path fill-rule="evenodd" clip-rule="evenodd" d="M4.3271 2H20.2486C21.3432 2 22.2388 2.9 22.2388 4V16C22.2388 17.1 21.3432 18 20.2486 18H6.31729L2.33691 22V4C2.33691 2.9 3.2325 2 4.3271 2ZM6.31729 16H20.2486V4H4.3271V18L6.31729 16Z" fill="white"/>
+									</mask>
+									<g mask="url(#maskComments)">
+										<rect x="0.34668" width="23.8823" height="24" fill="#FFFFFF"/>
+									</g>
+								</svg>
+
+								<span class="jp-carousel-has-comments-indicator" aria-label="Cette image comporte des commentaires."></span>
+							</span>
+						</a>
+											</div>
+				</div>
+				<div class="jp-carousel-info-extra">
+					<div class="jp-carousel-info-content-wrapper">
+						<div class="jp-carousel-photo-title-container">
+							<h2 class="jp-carousel-photo-title"></h2>
+						</div>
+						<div class="jp-carousel-comments-wrapper">
+															<div id="jp-carousel-comments-loading">
+									<span>Chargement des commentaires&hellip;</span>
+								</div>
+								<div class="jp-carousel-comments"></div>
+								<div id="jp-carousel-comment-form-container">
+									<span id="jp-carousel-comment-form-spinner">&nbsp;</span>
+									<div id="jp-carousel-comment-post-results"></div>
+																														<form id="jp-carousel-comment-form">
+												<label for="jp-carousel-comment-form-comment-field" class="screen-reader-text">Écrire un commentaire...</label>
+												<textarea
+													name="comment"
+													class="jp-carousel-comment-form-field jp-carousel-comment-form-textarea"
+													id="jp-carousel-comment-form-comment-field"
+													placeholder="Écrire un commentaire..."
+												></textarea>
+												<div id="jp-carousel-comment-form-submit-and-info-wrapper">
+													<div id="jp-carousel-comment-form-commenting-as">
+																													<fieldset>
+																<label for="jp-carousel-comment-form-email-field">E-mail (requis)</label>
+																<input type="text" name="email" class="jp-carousel-comment-form-field jp-carousel-comment-form-text-field" id="jp-carousel-comment-form-email-field" />
+															</fieldset>
+															<fieldset>
+																<label for="jp-carousel-comment-form-author-field">Nom (requis)</label>
+																<input type="text" name="author" class="jp-carousel-comment-form-field jp-carousel-comment-form-text-field" id="jp-carousel-comment-form-author-field" />
+															</fieldset>
+															<fieldset>
+																<label for="jp-carousel-comment-form-url-field">Site web</label>
+																<input type="text" name="url" class="jp-carousel-comment-form-field jp-carousel-comment-form-text-field" id="jp-carousel-comment-form-url-field" />
+															</fieldset>
+																											</div>
+													<input
+														type="submit"
+														name="submit"
+														class="jp-carousel-comment-form-button"
+														id="jp-carousel-comment-form-button-submit"
+														value="Laisser un commentaire" />
+												</div>
+											</form>
+																											</div>
+													</div>
+						<div class="jp-carousel-image-meta">
+							<div class="jp-carousel-title-and-caption">
+								<div class="jp-carousel-photo-info">
+									<h3 class="jp-carousel-caption" itemprop="caption description"></h3>
+								</div>
+
+								<div class="jp-carousel-photo-description"></div>
+							</div>
+							<ul class="jp-carousel-image-exif" style="display: none;"></ul>
+							<a class="jp-carousel-image-download" target="_blank" style="display: none;">
+								<svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<mask id="mask0" mask-type="alpha" maskUnits="userSpaceOnUse" x="3" y="3" width="19" height="18">
+										<path fill-rule="evenodd" clip-rule="evenodd" d="M5.84615 5V19H19.7775V12H21.7677V19C21.7677 20.1 20.8721 21 19.7775 21H5.84615C4.74159 21 3.85596 20.1 3.85596 19V5C3.85596 3.9 4.74159 3 5.84615 3H12.8118V5H5.84615ZM14.802 5V3H21.7677V10H19.7775V6.41L9.99569 16.24L8.59261 14.83L18.3744 5H14.802Z" fill="white"/>
+									</mask>
+									<g mask="url(#mask0)">
+										<rect x="0.870605" width="23.8823" height="24" fill="#FFFFFF"/>
+									</g>
+								</svg>
+								<span class="jp-carousel-download-text"></span>
+							</a>
+							<div class="jp-carousel-image-map" style="display: none;"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		</div>
+		<link crossorigin='anonymous' rel='stylesheet' id='all-css-0-2' href='https://s2.wp.com/_static/??-eJyljFsKhDAMRTc0naAMPj7EtTgxSLVNQ9Pg9lXQFfh37uFyYBeHiQtxgWhOgi2eFVYqMuF2b5CcZsPiE0M8KZACTjmZUgDdvVB2f+M50BdVP/C6+VwfcWXHOFRNW/e/tq669QC1DUV1&cssminify=yes' type='text/css' media='all' />
+<style id='core-block-supports-inline-css'>
+.wp-block-gallery.wp-block-gallery-1,.wp-block-gallery.wp-block-gallery-3,.wp-block-gallery.wp-block-gallery-5,.wp-block-gallery.wp-block-gallery-7,.wp-block-gallery.wp-block-gallery-9,.wp-block-gallery.wp-block-gallery-11,.wp-block-gallery.wp-block-gallery-13,.wp-block-gallery.wp-block-gallery-15,.wp-block-gallery.wp-block-gallery-17,.wp-block-gallery.wp-block-gallery-19,.wp-block-gallery.wp-block-gallery-21{--wp--style--unstable-gallery-gap:var( --wp--style--gallery-gap-default, var( --gallery-block--gutter-size, var( --wp--style--block-gap, 0.5em ) ) );gap:var( --wp--style--gallery-gap-default, var( --gallery-block--gutter-size, var( --wp--style--block-gap, 0.5em ) ) );}
+</style>
+<script id='coblocks-lightbox-js-extra'>
+var coblocksLigthboxData = {"closeLabel":"Fermer la galerie","leftLabel":"Pr\u00e9c\u00e9dent","rightLabel":"Prochain"};
+</script>
+<script id='jetpack-carousel-js-extra'>
+var jetpackSwiperLibraryPath = {"url":"https:\/\/s2.wp.com\/wp-content\/mu-plugins\/jetpack-plugin\/production\/_inc\/build\/carousel\/swiper-bundle.min.js"};
+var jetpackCarouselStrings = {"widths":[370,700,1000,1200,1400,2000],"is_logged_in":"","lang":"fr","ajaxurl":"https:\/\/space-nation.org\/wp-admin\/admin-ajax.php","nonce":"d42128df90","display_exif":"1","display_comments":"1","single_image_gallery":"1","single_image_gallery_media_file":"","background_color":"black","comment":"Commentaire","post_comment":"Laisser un commentaire","write_comment":"\u00c9crire un commentaire...","loading_comments":"Chargement des commentaires\u2026","download_original":"Afficher dans sa taille r\u00e9elle <span class=\"photo-size\">{0}<span class=\"photo-size-times\">\u00d7<\/span>{1}<\/span>.","no_comment_text":"Veuillez ajouter du contenu \u00e0 votre commentaire.","no_comment_email":"Merci de renseigner une adresse e-mail.","no_comment_author":"Merci de renseigner votre nom.","comment_post_error":"Une erreur s\u2019est produite \u00e0 la publication de votre commentaire. Veuillez nous en excuser, et r\u00e9essayer dans quelques instants.","comment_approved":"Votre commentaire a \u00e9t\u00e9 approuv\u00e9.","comment_unapproved":"Votre commentaire est en attente de validation.","camera":"Appareil photo","aperture":"Ouverture","shutter_speed":"Vitesse d\u2019obturation","focal_length":"Focale","copyright":"Copyright","comment_registration":"0","require_name_email":"1","login_url":"https:\/\/spacenationorg.wordpress.com\/wp-login.php?redirect_to=https%3A%2F%2Fspace-nation.org%2F2019%2F11%2F11%2Fla-prophetie-de-tsiolkovski%2F","blog_id":"169156003","meta_data":["camera","aperture","shutter_speed","focal_length","copyright"],"stats_query_args":"blog=169156003&v=wpcom&tz=1&user_id=0&subd=spacenationorg","is_public":"1"};
+</script>
+<script crossorigin='anonymous' type='text/javascript' src='https://s2.wp.com/_static/??-eJytkNFuQiEMhl9IqMdtR2+Mj2I40Bx7BpRQUPf2w2UsZjHzZndt/69fCnBJynIsGAssAg7PZDFd9SIraBFF66tDuWUUzIzi2Th0OlB8xAQjHPPHfdztydeZooDlybN9F9joYacHJRSSR5XxrF/AkXzd0SH170JP86lMfH1kDFV1qXEtV5PJtycVzK1SJZtm+GNpwZIa8t1DyuyqLcQRju2TYKrkHViTuQr6H7oPnlzUMXVJlsOvtu0dwn4Yt+P4tntdr5dPlL2twg=='></script>
+	<script>
+	/(trident|msie)/i.test(navigator.userAgent)&&document.getElementById&&window.addEventListener&&window.addEventListener("hashchange",function(){var t,e=location.hash.substring(1);/^[A-z0-9_-]+$/.test(e)&&(t=document.getElementById(e))&&(/^(?:a|select|input|button|textarea)$/i.test(t.tagName)||(t.tabIndex=-1),t.focus())},!1);
+	</script>
+	<script type="text/javascript">
+// <![CDATA[
+(function() {
+try{
+  if ( window.external &&'msIsSiteMode' in window.external) {
+    if (window.external.msIsSiteMode()) {
+      var jl = document.createElement('script');
+      jl.type='text/javascript';
+      jl.async=true;
+      jl.src='/wp-content/plugins/ie-sitemode/custom-jumplist.php';
+      var s = document.getElementsByTagName('script')[0];
+      s.parentNode.insertBefore(jl, s);
+    }
+  }
+}catch(e){}
+})();
+// ]]>
+</script><script src="//stats.wp.com/w.js?63" defer></script> <script type="text/javascript">
+_tkq = window._tkq || [];
+_stq = window._stq || [];
+_tkq.push(['storeContext', {'blog_id':'169156003','blog_tz':'1','user_lang':'fr','blog_lang':'fr','user_id':'0'}]);
+_stq.push(['view', {'blog':'169156003','v':'wpcom','tz':'1','user_id':'0','subd':'spacenationorg'}]);
+_stq.push(['extra', {'crypt':'UE40eW5QN0p8M2Y/RE1mNzc2NTVTamdsd0xoLz9RQkM2K298TXY9bERQMXc2MjhEaVZfb2wwakRoSj0mUkp1THptM1NdbkV1WjZIcU9mVWQmPUIvMlN6Jk8wL2M1RytzaSwyVUpiUjFuZkJwbFFNTGJHaS4zcG1jOVNdaVhXSUdlaTF3N058ODdlSVNYa3pbX3BWK0phTUkxeWp1X2JMZzdkWEwrJWgsQV92d3htb0NRQS1bWUJddGtWT3FnfCtoYXV+cjBfZzU/fC92a2pXSFQsMlJCU3hbQ2omaGVEdCt+OF1bTmlfUjdsb1VkS2p0a3VmZzBMPy55ZiVxOERwcDR1WHRoYyxybWtPem0mQS9hbUJJSA=='}]);
+_stq.push([ 'clickTrackerInit', '169156003', '0' ]);
+	</script>
+<noscript><img src="https://pixel.wp.com/b.gif?v=noscript" style="height:1px;width:1px;overflow:hidden;position:absolute;bottom:1px;" alt="" /></noscript>
+<script defer id="bilmur" data-customproperties="{&quot;enq_jquery&quot;:&quot;1&quot;,&quot;logged_in&quot;:&quot;0&quot;,&quot;wptheme&quot;:&quot;pub\/maywood&quot;}" data-provider="wordpress.com" data-service="simple"  src="/wp-content/js/bilmur.min.js?i=7&m=202313"></script><script>
+if ( 'object' === typeof wpcom_mobile_user_agent_info ) {
+
+	wpcom_mobile_user_agent_info.init();
+	var mobileStatsQueryString = "";
+	
+	if( false !== wpcom_mobile_user_agent_info.matchedPlatformName )
+		mobileStatsQueryString += "&x_" + 'mobile_platforms' + '=' + wpcom_mobile_user_agent_info.matchedPlatformName;
+	
+	if( false !== wpcom_mobile_user_agent_info.matchedUserAgentName )
+		mobileStatsQueryString += "&x_" + 'mobile_devices' + '=' + wpcom_mobile_user_agent_info.matchedUserAgentName;
+	
+	if( wpcom_mobile_user_agent_info.isIPad() )
+		mobileStatsQueryString += "&x_" + 'ipad_views' + '=' + 'views';
+
+	if( "" != mobileStatsQueryString ) {
+		new Image().src = document.location.protocol + '//pixel.wp.com/g.gif?v=wpcom-no-pv' + mobileStatsQueryString + '&baba=' + Math.random();
+	}
+	
+}
+</script>
+</body>
+</html>

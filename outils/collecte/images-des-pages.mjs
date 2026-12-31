@@ -176,6 +176,7 @@ async function main() {
   const profile = mkdtempSync(join(tmpdir(), 'arche-medias-'));
   const browser = spawn(findBrowser(), [
     `--user-data-dir=${profile}`, '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check',
+    '--guest', '--disable-sync', '--disable-extensions',
     '--start-minimized', 'about:blank',
   ], { stdio: 'ignore' });
   let session;

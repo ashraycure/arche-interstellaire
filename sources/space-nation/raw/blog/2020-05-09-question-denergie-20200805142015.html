@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="fr-FR">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<link rel="profile" href="https://gmpg.org/xfn/11" />
+	<title>Question d&rsquo;énergie &#8211; La Nation spatiale</title>
+
+<!-- Async WordPress.com Remote Login -->
+<script id="wpcom_remote_login_js">
+var wpcom_remote_login_extra_auth = '';
+function wpcom_remote_login_remove_dom_node_id( element_id ) {
+	var dom_node = document.getElementById( element_id );
+	if ( dom_node ) { dom_node.remove(); }
+}
+function wpcom_remote_login_remove_dom_node_classes( class_name ) {
+	var dom_nodes = document.querySelectorAll( '.' + class_name );
+	for ( var i = 0; i < dom_nodes.length; i++ ) {
+		dom_nodes[i].remove();
+	}
+}
+function wpcom_remote_login_final_cleanup() {
+	wpcom_remote_login_remove_dom_node_classes( "wpcom_remote_login_msg" );
+	wpcom_remote_login_remove_dom_node_id( "wpcom_remote_login_key" );
+	wpcom_remote_login_remove_dom_node_id( "wpcom_remote_login_validate" );
+	wpcom_remote_login_remove_dom_node_id( "wpcom_remote_login_js" );
+	wpcom_remote_login_remove_dom_node_id( "wpcom_request_access_iframe" );
+	wpcom_remote_login_remove_dom_node_id( "wpcom_request_access_styles" );
+}
+
+// Watch for messages back from the remote login
+window.addEventListener( "message", function( e ) {
+	if ( e.origin === "https://r-login.wordpress.com" ) {
+		var data = {};
+		try {
+			data = JSON.parse( e.data );
+		} catch( e ) {
+			wpcom_remote_login_final_cleanup();
+			return;
+		}
+
+		if ( data.msg === 'LOGIN' ) {
+			// Clean up the login check iframe
+			wpcom_remote_login_remove_dom_node_id( "wpcom_remote_login_key" );
+
+			var id_regex = new RegExp( /^[0-9]+$/ );
+			var token_regex = new RegExp( /^.*|.*|.*$/ );
+			if (
+				token_regex.test( data.token )
+				&& id_regex.test( data.wpcomid )
+			) {
+				// We have everything we need to ask for a login
+				var script = document.createElement( "script" );
+				script.setAttribute( "id", "wpcom_remote_login_validate" );
+				script.src = '/remote-login.php?wpcom_remote_login=validate'
+					+ '&wpcomid=' + data.wpcomid
+					+ '&token=' + encodeURIComponent( data.token )
+					+ '&host=' + window.location.protocol
+						+ '//' + window.location.hostname;
+				document.body.appendChild( script );
+			}
+
+			return;
+		}
+
+		// Safari ITP, not logged in, so redirect
+		if ( data.msg === 'LOGIN-REDIRECT' ) {
+			window.location = 'https://wordpress.com/log-in?redirect_to=' + window.location.href;
+			return;
+		}
+
+		// Safari ITP, storage access failed, remove the request
+		if ( data.msg === 'LOGIN-REMOVE' ) {
+			var css_zap = 'html { -webkit-transition: margin-top 1s; transition: margin-top 1s; } /* 9001 */ html { margin-top: 0 !important; } * html body { margin-top: 0 !important; } @media screen and ( max-width: 782px ) { html { margin-top: 0 !important; } * html body { margin-top: 0 !important; } }';
+			var style_zap = document.createElement( 'style' );
+			style_zap.type = 'text/css';
+			style_zap.appendChild( document.createTextNode( css_zap ) );
+			document.body.appendChild( style_zap );
+
+			var e = document.getElementById( 'wpcom_request_access_iframe' );
+			e.parentNode.removeChild( e );
+
+			document.cookie = 'wordpress_com_login_access=denied; path=/; max-age=31536000';
+
+			return;
+		}
+
+		// Safari ITP
+		if ( data.msg === 'REQUEST_ACCESS' ) {
+			console.log( 'request access: safari' );
+
+			// Check ITP iframe enable/disable knob
+			if ( wpcom_remote_login_extra_auth !== 'safari_itp_iframe' ) {
+				return;
+			}
+
+			// If we are in a "private window" there is no ITP.
+			var private_window = false;
+			try {
+				var opendb = window.openDatabase( null, null, null, null );
+			} catch( e ) {
+				private_window = true;
+			}
+
+			if ( private_window ) {
+				console.log( 'private window' );
+				return;
+			}
+
+			var iframe = document.createElement( 'iframe' );
+			iframe.id = 'wpcom_request_access_iframe';
+			iframe.setAttribute( 'scrolling', 'no' );
+			iframe.setAttribute( 'sandbox', 'allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-top-navigation-by-user-activation' );
+			iframe.src = 'https://r-login.wordpress.com/remote-login.php?wpcom_remote_login=request_access&origin=' + encodeURIComponent( data.origin ) + '&wpcomid=' + encodeURIComponent( data.wpcomid );
+
+			var css = 'html { -webkit-transition: margin-top 1s; transition: margin-top 1s; } /* 9001 */ html { margin-top: 46px !important; } * html body { margin-top: 46px !important; } @media screen and ( max-width: 660px ) { html { margin-top: 71px !important; } * html body { margin-top: 71px !important; } #wpcom_request_access_iframe { display: block; height: 71px !important; } } #wpcom_request_access_iframe { border: 0px; height: 46px; position: fixed; top: 0; left: 0; width: 100%; min-width: 100%; z-index: 99999; background: #23282d; } ';
+
+			var style = document.createElement( 'style' );
+			style.type = 'text/css';
+			style.id = 'wpcom_request_access_styles';
+			style.appendChild( document.createTextNode( css ) );
+			document.body.appendChild( style );
+
+			document.body.appendChild( iframe );
+		}
+
+		if ( data.msg === 'DONE' ) {
+			wpcom_remote_login_final_cleanup();
+		}
+	}
+}, false );
+
+// Inject the remote login iframe after the page has had a chance to load
+// more critical resources
+window.addEventListener( "DOMContentLoaded", function( e ) {
+	var iframe = document.createElement( "iframe" );
+	iframe.style.display = "none";
+	iframe.setAttribute( "scrolling", "no" );
+	iframe.setAttribute( "id", "wpcom_remote_login_key" );
+	iframe.src = "https://r-login.wordpress.com/remote-login.php"
+		+ "?wpcom_remote_login=key"
+		+ "&origin=aHR0cHM6Ly9zcGFjZS1uYXRpb24ub3Jn"
+		+ "&wpcomid=169156003"
+		+ "&time=1596637215";
+	document.body.appendChild( iframe );
+}, false );
+</script>
+<link rel='dns-prefetch' href='//s2.wp.com' />
+<link rel='dns-prefetch' href='//s1.wp.com' />
+<link rel='dns-prefetch' href='//spacenationorg.wordpress.com' />
+<link rel='dns-prefetch' href='//s0.wp.com' />
+<link rel='dns-prefetch' href='//wordpress.com' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel="alternate" type="application/rss+xml" title="La Nation spatiale &raquo; Flux" href="https://space-nation.org/feed/" />
+<link rel="alternate" type="application/rss+xml" title="La Nation spatiale &raquo; Flux des commentaires" href="https://space-nation.org/comments/feed/" />
+<link rel="alternate" type="application/rss+xml" title="La Nation spatiale &raquo; Question d&rsquo;énergie Flux des commentaires" href="https://space-nation.org/2020/05/09/question-denergie/feed/" />
+	<script type="text/javascript">
+		/* <![CDATA[ */
+		function addLoadEvent(func) {
+			var oldonload = window.onload;
+			if (typeof window.onload != 'function') {
+				window.onload = func;
+			} else {
+				window.onload = function () {
+					oldonload();
+					func();
+				}
+			}
+		}
+		/* ]]> */
+	</script>
+			<script type="text/javascript">
+			window._wpemojiSettings = {"baseUrl":"https:\/\/s0.wp.com\/wp-content\/mu-plugins\/wpcom-smileys\/twemoji\/2\/72x72\/","ext":".png","svgUrl":"https:\/\/s0.wp.com\/wp-content\/mu-plugins\/wpcom-smileys\/twemoji\/2\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/s2.wp.com\/wp-includes\/js\/wp-emoji-release.min.js?m=1596548281h&ver=5.5-wpcom-484341"}};
+			!function(e,a,t){var r,n,o,i,p=a.createElement("canvas"),s=p.getContext&&p.getContext("2d");function c(e,t){var a=String.fromCharCode;s.clearRect(0,0,p.width,p.height),s.fillText(a.apply(this,e),0,0);var r=p.toDataURL();return s.clearRect(0,0,p.width,p.height),s.fillText(a.apply(this,t),0,0),r===p.toDataURL()}function l(e){if(!s||!s.fillText)return!1;switch(s.textBaseline="top",s.font="600 32px Arial",e){case"flag":return!c([127987,65039,8205,9895,65039],[127987,65039,8203,9895,65039])&&(!c([55356,56826,55356,56819],[55356,56826,8203,55356,56819])&&!c([55356,57332,56128,56423,56128,56418,56128,56421,56128,56430,56128,56423,56128,56447],[55356,57332,8203,56128,56423,8203,56128,56418,8203,56128,56421,8203,56128,56430,8203,56128,56423,8203,56128,56447]));case"emoji":return!c([55357,56424,8205,55356,57212],[55357,56424,8203,55356,57212])}return!1}function d(e){var t=a.createElement("script");t.src=e,t.defer=t.type="text/javascript",a.getElementsByTagName("head")[0].appendChild(t)}for(i=Array("flag","emoji"),t.supports={everything:!0,everythingExceptFlag:!0},o=0;o<i.length;o++)t.supports[i[o]]=l(i[o]),t.supports.everything=t.supports.everything&&t.supports[i[o]],"flag"!==i[o]&&(t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&t.supports[i[o]]);t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&!t.supports.flag,t.DOMReady=!1,t.readyCallback=function(){t.DOMReady=!0},t.supports.everything||(n=function(){t.readyCallback()},a.addEventListener?(a.addEventListener("DOMContentLoaded",n,!1),e.addEventListener("load",n,!1)):(e.attachEvent("onload",n),a.attachEvent("onreadystatechange",function(){"complete"===a.readyState&&t.readyCallback()})),(r=t.source||{}).concatemoji?d(r.concatemoji):r.wpemoji&&r.twemoji&&(d(r.twemoji),d(r.wpemoji)))}(window,document,window._wpemojiSettings);
+		</script>
+		<style type="text/css">
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 .07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+	<link rel='stylesheet' id='all-css-0-1' href='https://s2.wp.com/_static/??-eJylkt1uwjAMhV9oqdsiEL2Y9ixJ6mWB/Cl2hPr2SzNAiCGGtNzZ8Xd0cmI4JaFjYAwMvojkirGB4JR09IK8dbjcVZ0meoPHmLNHJDggJ6mPolW/xi+zptRSYTb1JiPsu03XgyrWzaBcbLjKMi9AvDj8vwx/oX9FplE3j5BLLCxMtvPLTu4ksmQbDP2BfxbnBFlGgbNdgXOqMEzbqZ5+Aymjt8Vf0eeCOp59DN24hjJb4mtTPGZv/nKNs/Z9krxO+OpKoqsZBn6G/eyKUtUrkbg4buG3Xfjw78N22u3Gsd/3h282J+1T?cssminify=yes' type='text/css' media='all' />
+<style id='wp-block-library-inline-css'>
+.has-text-align-justify {
+	text-align:justify;
+}
+</style>
+<style id='global-styles-inline-css'>
+:root {
+	--wp--preset--color--primary: #897248;
+	--wp--preset--color--secondary: #c4493f;
+	--wp--preset--color--foreground-dark: #020202;
+	--wp--preset--color--foreground: #181818;
+	--wp--preset--color--foreground-light: #686868;
+	--wp--preset--color--background-dark: #CCCCCC;
+	--wp--preset--color--background-light: #F7F7F7;
+	--wp--preset--color--background: #FFFFFF;
+	--wp--preset--font-size--small: 16.6;
+	--wp--preset--font-size--normal: 20;
+	--wp--preset--font-size--large: 28.8;
+	--wp--preset--font-size--huge: 34.56;
+	--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);
+	--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);
+	--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);
+	--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);
+	--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);
+	--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);
+	--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);
+	--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);
+	--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);
+	--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);
+	--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);
+	--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);
+}
+
+</style>
+<link rel='stylesheet' id='all-css-2-1' href='https://s1.wp.com/_static/??/wp-content/mu-plugins/comment-likes/css/comment-likes.css,/i/noticons/noticons.css?m=1436783281j&cssminify=yes' type='text/css' media='all' />
+<link rel='stylesheet' id='print-css-3-1' href='https://s1.wp.com/wp-content/themes/pub/varia/print.css?m=1571655471h&cssminify=yes' type='text/css' media='print' />
+<link rel='stylesheet' id='all-css-4-1' href='https://s1.wp.com/_static/??-eJx9i0EOwiAQAD8kbj3U4MH4li1uEQMsYRdJf28bLxqNt5lkBnoxjrNSVtAbJRIobYKES2e+gugSae9EdvA7fGANCCG7V2p6cZy+htRMic2HLOCJTWSHGjh/iJkjhvpvrTRF9it6WKs33aZLOh9Ga+0wjMfT/QlKm0+y?cssminify=yes' type='text/css' media='all' />
+<link crossorigin="anonymous" rel='stylesheet' id='maywood-fonts-css'  href='https://fonts.googleapis.com/css?family=IBM+Plex+Sans%3A300%2C300i%2C500%2C500i%2C700&#038;subset=latin%2Clatin-ext' media='all' />
+<link rel='stylesheet' id='all-css-6-1' href='https://s1.wp.com/_static/??/wp-content/themes/pub/maywood/style.css,/wp-content/mu-plugins/actionbar/actionbar.css?m=1588800569j&cssminify=yes' type='text/css' media='all' />
+<style id='jetpack-global-styles-frontend-style-inline-css'>
+:root { --font-headings: unset; --font-base: unset; --font-headings-default: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif; --font-base-default: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;}
+</style>
+<link rel='stylesheet' id='all-css-8-1' href='https://s1.wp.com/_static/??-eJxti0EKgCAQAD+ULUUlHaK3mJgaqyuu0vejQ4eo0zAwA2cSmmIxsUCoImG1PjIk4iJ2VD4DO5V9tA9bzdzA/8WkvUKBZOktn6k4EwyDG8AibQrvYA1LN85jLycpu+MCZVw32Q==?cssminify=yes' type='text/css' media='all' />
+<script type='text/javascript' src='https://s0.wp.com/_static/??-eJx9jEkOwjAMRS+E67SoFVkgztLBjRzFSclAxe0JYliwwLJk6f/nh/sG7GdXFkpo614Lxfv7NDYd8B8AwiaOmRph/4Hn4DP5/GQlTOwISqI4mppV0Rp+uc0Vwz7hWpyDxJmAFs7sDbwabHWv66gjbpGEi3xfb0x71V3k3PZ6GLpOnZR9AHCdTDU='></script>
+<link rel='stylesheet' id='all-css-0-2' href='https://s0.wp.com/wp-content/mu-plugins/highlander-comments/style.css?m=1530132353h&cssminify=yes' type='text/css' media='all' />
+<!--[if lt IE 8]>
+<link rel='stylesheet' id='highlander-comments-ie7-css'  href='https://s2.wp.com/wp-content/mu-plugins/highlander-comments/style-ie7.css?m=1351637563h&#038;ver=20110606' media='all' />
+<![endif]-->
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://spacenationorg.wordpress.com/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="https://s1.wp.com/wp-includes/wlwmanifest.xml" /> 
+<link rel='prev' title='La Prophétie de&nbsp;Tsiolkovski' href='https://space-nation.org/2019/11/11/la-prophetie-de-tsiolkovski/' />
+<meta name="generator" content="WordPress.com" />
+<link rel="canonical" href="https://space-nation.org/2020/05/09/question-denergie/" />
+<link rel='shortlink' href='https://wp.me/pbrLcD-26' />
+<link rel="alternate" type="application/json+oembed" href="https://public-api.wordpress.com/oembed/?format=json&amp;url=https%3A%2F%2Fspace-nation.org%2F2020%2F05%2F09%2Fquestion-denergie%2F&amp;for=wpcom-auto-discovery" /><link rel="alternate" type="application/xml+oembed" href="https://public-api.wordpress.com/oembed/?format=xml&amp;url=https%3A%2F%2Fspace-nation.org%2F2020%2F05%2F09%2Fquestion-denergie%2F&amp;for=wpcom-auto-discovery" />
+<!-- Jetpack Open Graph Tags -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Question d&rsquo;énergie" />
+<meta property="og:url" content="https://space-nation.org/2020/05/09/question-denergie/" />
+<meta property="og:description" content=" Les trajets interstellaires impliquent non seulement des durées mais également des énergies considérables.  C&rsquo;est l’idée toute simple. Ce qu’on va essayer d’exposer ici, c’est le raisonnemen…" />
+<meta property="article:published_time" content="2020-05-09T10:23:22+00:00" />
+<meta property="article:modified_time" content="2020-05-09T10:23:22+00:00" />
+<meta property="og:site_name" content="La Nation spatiale" />
+<meta property="og:image" content="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale-1.png?w=200" />
+<meta property="og:image:width" content="200" />
+<meta property="og:image:height" content="200" />
+<meta property="og:locale" content="fr_FR" />
+<meta name="twitter:site" content="@wordpressdotcom" />
+<meta name="twitter:text:title" content="Question d&rsquo;énergie" />
+<meta name="twitter:image" content="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale-1.png?w=240" />
+<meta name="twitter:card" content="summary" />
+<meta property="article:publisher" content="https://www.facebook.com/WordPresscom" />
+
+<!-- End Jetpack Open Graph Tags -->
+<link rel="search" type="application/opensearchdescription+xml" href="https://space-nation.org/osd.xml" title="La Nation spatiale" />
+<link rel="search" type="application/opensearchdescription+xml" href="https://s1.wp.com/opensearch.xml" title="WordPress.com" />
+<link rel="pingback" href="https://space-nation.org/xmlrpc.php"><meta name="application-name" content="La Nation spatiale" /><meta name="msapplication-window" content="width=device-width;height=device-height" /><meta name="msapplication-tooltip" content="Sur les trajets interstellaires" /><meta name="msapplication-task" content="name=Souscrire;action-uri=https://space-nation.org/feed/;icon-uri=https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale-1.png?w=16" /><meta name="msapplication-task" content="name=Inscrivez-vous pour créer un blog gratuitement;action-uri=http://wordpress.com/signup/;icon-uri=https://s1.wp.com/i/favicon.ico" /><meta name="msapplication-task" content="name=Assistance WordPress.com;action-uri=http://support.wordpress.com/;icon-uri=https://s1.wp.com/i/favicon.ico" /><meta name="msapplication-task" content="name=Forums WordPress.com;action-uri=http://forums.wordpress.com/;icon-uri=https://s1.wp.com/i/favicon.ico" /><meta name="description" content=" Les trajets interstellaires impliquent non seulement des durées mais également des énergies considérables.  C&#039;est l’idée toute simple. Ce qu’on va essayer d’exposer ici, c’est le raisonnement qui permet d’arriver à cette conclusion. Le premier soucis auquel on se confronte pour aborder le problème est qu’un physicien pourrait très bien répondre à ça que : non,&hellip;" />
+<link rel="amphtml" href="https://space-nation.org/2020/05/09/question-denergie/amp/"><link rel="icon" href="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale-1.png?w=32" sizes="32x32" />
+<link rel="icon" href="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale-1.png?w=192" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale-1.png?w=180" />
+<meta name="msapplication-TileImage" content="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale-1.png?w=270" />
+</head>
+
+<body class="post-template-default single single-post postid-130 single-format-standard wp-custom-logo wp-embed-responsive customizer-styles-applied singular image-filters-enabled hide-homepage-title highlander-enabled highlander-light">
+
+	
+<div id="page" class="site">
+	<a class="skip-link screen-reader-text" href="#content">Accéder au contenu</a>
+
+	
+		<header id="masthead" class="site-header responsive-max-width">
+
+			<div class="site-branding">
+
+			<div class="site-logo"><a href="https://space-nation.org/" class="custom-logo-link" rel="home"><img width="529" height="507" src="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale.png" class="custom-logo" alt="La Nation spatiale" srcset="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale.png 529w, https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale.png?w=150&amp;h=144 150w, https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale.png?w=300&amp;h=288 300w" sizes="(max-width: 529px) 100vw, 529px" data-attachment-id="101" data-permalink="https://space-nation.org/cropped-logo-nation-spatiale-png/" data-orig-file="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale.png" data-orig-size="529,507" data-comments-opened="1" data-image-meta="{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}" data-image-title="cropped-logo-nation-spatiale.png" data-image-description="&lt;p&gt;https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale.png&lt;/p&gt;
+" data-medium-file="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale.png?w=300" data-large-file="https://spacenationorg.files.wordpress.com/2019/11/cropped-logo-nation-spatiale.png?w=529" /></a></div>
+								<p class="site-title"><a href="https://space-nation.org/" rel="home">La Nation spatiale</a></p>
+			
+				<p class="site-description">
+				Sur les trajets interstellaires			</p>
+	</div><!-- .site-branding -->
+
+			
+			
+		</header><!-- #masthead -->
+
+	
+	<div id="content" class="site-content">
+
+	<section id="primary" class="content-area">
+		<main id="main" class="site-main">
+
+			
+<article id="post-130" class="post-130 post type-post status-publish format-standard hentry category-astronautique category-conquete-spatiale category-voyage-interstellaire entry">
+
+	<header class="entry-header responsive-max-width">
+		<h1 class="entry-title">Question d&rsquo;énergie</h1>				<div class="entry-meta">
+			<span class="byline"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Publié par</span><span class="author vcard"><a class="url fn n" href="https://space-nation.org/author/gilgameshduruk/">Gilgamesh</a></span></span><span class="posted-on"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><path id="a" d="M0 0h24v24H0V0z"></path></defs><clipPath id="b"><use xlink:href="#a" overflow="visible"></use></clipPath><path clip-path="url(#b)" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"></path></svg><a href="https://space-nation.org/2020/05/09/question-denergie/" rel="bookmark"><time class="entry-date published updated" datetime="2020-05-09T11:23:22+01:00">9 mai 2020</time></a></span><span class="cat-links"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Publié dans</span><a href="https://space-nation.org/category/astronautique/" rel="category tag">Astronautique</a>, <a href="https://space-nation.org/category/conquete-spatiale/" rel="category tag">Conquête spatiale</a>, <a href="https://space-nation.org/category/voyage-interstellaire/" rel="category tag">Voyage interstellaire</a></span>		</div><!-- .meta-info -->
+			</header>
+
+	
+	<div class="entry-content">
+		
+<p> Les trajets interstellaires impliquent non seulement des durées mais également des énergies considérables.  C&rsquo;est l’idée toute simple. Ce qu’on va essayer d’exposer ici, c’est le raisonnement qui permet d’arriver à cette conclusion.</p>
+
+
+
+<p>Le premier soucis auquel on se confronte pour aborder le problème est qu’un physicien pourrait très bien répondre à ça que : non, pas du tout. L’énergie nécessaire au trajet peut être rendue aussi petite que l’on veut. Il suffit de se donner plus de temps pour accomplie le trajet.  L’énergie dépend de la masse et de la vitesse à atteindre. La vitesse à atteindre c’est simplement le ratio de la distance à parcourir sur le temps que l’on se donne pour effectuer le trajet.</p>
+
+
+
+<p>v = d/t</p>
+
+
+
+<p>L’énergie nécessaire pour atteindre cette vitesse est donnée par la formule bien connue de l’énergie cinétique.</p>
+
+
+
+<p>E = 1/2 mv² (en J)</p>
+
+
+
+<p>Pour commencer on va raisonner pour une unité de masse, m = 1kg et la formule se simplifie en</p>
+
+
+
+<p>E = 1/2 v² (en J/kg)</p>
+
+
+
+<p>Jusqu’ici rien de bien révolutionnaire, mais l’énergie nécessaire pour effectuer un trajet dans l’espace ne dépend pas de la même façon que sur Terre de la longueur du trajet. </p>
+
+
+
+<p>Sur Terre on peut toujours ramener nos besoins en énergie propulsive, c’est à dire généralement en carburant, en une certaine quantité par unité de distance parcourue, en litre ou en tonne pour cent km par exemple.&nbsp;</p>
+
+
+
+<p>Que ce soit en voiture, en bateau, en avion&#8230; on progresse dans un milieu visqueux et résistant, de l’air ou de l’eau. Tout mouvement non entretenu par une force motrice finit par s’interrompre au bout de quelques m, quelques km au maximum, quasi instantanément à l’échelle du trajet.</p>
+
+
+
+<p>L’espace lui, est vide, il n’oppose aucune résistance au mouvement. Une fois qu’on a lancé un corps il conserve sa vitesse pour les siècles des siècles. Voilà pourquoi on peut se dire qu’une énergie arbitrairement faible permet d’aller aussi loin qu’on veut dans la Galaxie.&nbsp;</p>
+
+
+
+<p>Par contre vu qu’on est dans le vide, si on veut arriver à vitesse nulle à destination, on ne peut pas compter sur les frottements pour s’arrêter. Il va falloir dépenser exactement la même quantité d’énergie pour se freiner qu’on en avait dépensé pour accélerer.</p>
+
+
+
+<p>L’énergie totale nécessaire par unité de masse utile est juste le double de ce qui précède soit :</p>
+
+
+
+<p>E = v²</p>
+
+
+
+<p>Et si on remplace la vitesse par son expression en fonction de la distance à franchir et de la durée de trajet on a donc :</p>
+
+
+
+<p>E = d²/t²</p>
+
+
+
+<p>Voyager très loin coûte cher, car la distance compte au carré, accomplir ce trajet en une durée breve coûte cher également car c’est à l’inverse du carré de la durée.</p>
+
+
+
+<p>De quel choix dispose t’on face aux termes de cette équation ? Concernant la distance, on va considérer que le choix s’impose de lui même : on va tenter de rejoindre le système le plus proche, Proxima du Centaure, situé à 4,2 années-lumière de la Terre. Concernant le durée de trajet par contre on a le choix ce n’est pas la physique qui va nous le dire.&nbsp;</p>
+
+
+
+<p>Le tableau ci-contre donne l’énergie et la durée du trajet en fonction de la vitesse, en considérant (ce qui est inexact) que&nbsp; l’accélération et le freinage sont instantanés:</p>
+
+
+
+<figure class="wp-block-table is-style-stripes"><table><tbody><tr><td>Vitesse</td><td>Energie<br>(par kg)</td><td class="has-text-align-right" data-align="right">Durée du trajet</td></tr><tr><td>1 km/s</td><td>10<sup>6 </sup>J</td><td class="has-text-align-right" data-align="right">1,2 millions d’années</td></tr><tr><td>10 km/s</td><td>10<sup>8 </sup>J</td><td class="has-text-align-right" data-align="right">120 000 ans</td></tr><tr><td>100 km/s</td><td>10<sup>10 </sup>J</td><td class="has-text-align-right" data-align="right">12 000 ans</td></tr><tr><td>1 000 km/s</td><td>10<sup>12 </sup>J</td><td class="has-text-align-right" data-align="right">1 200 ans</td></tr><tr><td>3000 km/s</td><td>10<sup>13 </sup>J</td><td class="has-text-align-right" data-align="right">420 ans</td></tr><tr><td>10 000 km/s</td><td>10<sup>14 </sup>J</td><td class="has-text-align-right" data-align="right">120 ans</td></tr><tr><td>30 000 km/s</td><td>10<sup>15 </sup>J</td><td class="has-text-align-right" data-align="right">42 ans</td></tr></tbody></table></figure>
+
+
+
+<p>Je ne vais pas au delà de 30 000 km/s parce que la solution technique qui s’offre à nous, la fusion thermonucléaire, ne nous permet pas d’aller tellement au delà. C’est un premier point très important et qui sera détaillé dans les épisodes concernant la propulsion, mais nous ne disposons d’aucune motorisation dans notre horizon technologique nous permettant de propulser de grandes masses au delà de c/10. ce qui signifie que le trajet vers l’étoile la plus proche s’approche ou dépasse la durée d’une vie humaine.&nbsp;&nbsp;</p>
+
+
+
+<p>Quelle durée vous semble raisonnable ? Aucune peut être. Mais la plus raisonnable disons ? Et qu’est ce que signifie pour commencer une durée raisonnable ? Je propose d’introduire un concept pour rationaliser cela, celui d’horizon temporel. L’horizon spatial, par exemple l’horizon pour un homme qui se tient sur un bateau au milieu de l’océan, c’est la distance où porte son regard. Derrière l’horizon, c’est l’inconnu, voila l’idée. De la même façon, l’horizon temporel c’est la durée dans le futur à laquelle on parvient à se projeter. L’idée est que les hommes qui entreprendront ce trajet ne vont pas se lancer, et lancer leur descendance, dans l’inconnu au delà d’une certaine durée, au delà de cet horizon temporel justement. Le trajet doit être conçu pour qu’on en voit la fin. </p>
+
+
+
+<p>Donc posons nous la question : à quelle distance peut-on voir dans le futur ? C’est une question étrange et pour y réfléchir on peut la retourner et regarder dans le passé. A un million d’années dans le passé, l’espèce humaine moderne n’était pas encore formée. C’est une durée qui dépasse totalement notre capacité de projection. </p>
+
+
+
+<p>A cent mille ans en arrière, on a les début de l’homme moderne et l’essentielle de la durée qui nous sépare de ces époques est perdue dans une brume épaisse d’où émergent quelques traces de campements et des ossements fossiles.&nbsp;</p>
+
+
+
+<p>A dix mille ans en arrière on aborde la Révolution Néolithique et les limites de l’Histoire qui commence à Sumer il y&nbsp; a environ 5000 ans, avec l’invention de l’écriture. Envisager un trajet qui excede d’un facteur deux la totalité de l’Histoire humaine me semble encore excessif.&nbsp;</p>
+
+
+
+<p>Je propose de considérer que le millénaire forme la borne haute de notre horizon temporel. Un millénaire, c’est en ordre de grandeur la durée des plus vieilles structures sociales formées par l’être humain, à savoir les nations, ou les empires. Mais ici la notion d’empire est sans objet et on restera sur l’idée de nation.</p>
+
+
+
+<p>La notion d’horizon temporel du trajet oblige ainsi à introduire dès maintenant un idée qu’on développera plus loin : pour entreprendre ce genre d’entreprise, la bonne échelle à laquelle se placer est celle de la nation. Quelques choses qui&nbsp; situe l’échelle d’organisation bien au delà de celle de l’équipage d’un navire.&nbsp;</p>
+
+
+
+<p>L’idée est donc que pour partir il faut former une nation, parce que c’est ce qui permet de se projetter le plus loin possible dans le futur, à l’horizon du millénaire, pour réduire notre besoin en énergie qui augmente avec l’inverse du carré du temps.&nbsp;</p>
+
+
+
+<p>Est ce que le raisonnement qui précède est bien rigoureux ? Pas franchement. Mais si j’ai tort, et qu’en fait le trajet pourrait durer par exemple dix fois plus longtemps, eh bien on aurait besoin de cent fois moins d’énergie, ce qui rend l’entreprise d’autant plus jouable. Du point de vue énergétique, plus c’est long, plus c’est facile. Ce que je dis en fait, c’est que se projetter au dela du siècle pour un trajet est possible mais qu’il faut changer d’échelle et se dire que pour y aller il faut trouver un mode d’organisation capable de perdurer sur des dizaines de générations, et que la nation est ce qu’on a de mieux en stock.&nbsp;</p>
+
+
+
+<p>Du coup, à quelle énergie ça correspond ? On va essayer de descendre en dessous du millénaire avec une vitesse située entre 1000 et 10 000 km/s, disons 3000 km/s, 1% de la vitesse de la lumière ce qui donne un rythme de progression d’une année-lumière par siècle et un besoin en énergie (en arrondissant) de 10<sup>13</sup> joule (dix mille milliards de joule) par kg. En ordre de grandeur cela représente l’énergie dépensée par une dizaine de fusée du format Ariane V, pour chaque kg de masse utile</p>
+
+
+
+<p>C’est déjà considérable mais en plus de cela, c’est un minorant. En plus du corps du vaisseau, la masse utile de masse m, il va falloir accélérer la masse de carburant destinée à propulser tout cela, qui est maximale au départ et qui va décroitre durant le trajet, et le calcul de la masse carburant n’est pas simple, simple.&nbsp;</p>
+
+
+
+<p>On détaillera tout ça dans d’autres épisodes, retenez à ce stade qu’on peut s’en tirer en multipliant le total par un facteur 2 (vraiment au minimum, car ça nécessiterait une masse de départ infinie) ou plus probablement 3 en maintenant la masse de départ dans des limites raisonnables et en comptant les pertes inévitables.&nbsp;</p>
+
+
+
+<p>Cela ne change pas les ordres de grandeur, mais disons ça : raisonnablement il faut compter au minimum 3v² joules par chaque kilogramme de charge utile.&nbsp;</p>
+
+
+
+<p>Il faut maintenant donner un ordre de grandeur pour cette charge utile, mais c’est très compliqué de faire ça bien, à ce stade de la réflexion.&nbsp;</p>
+
+
+
+<p>Demandons nous déjà quelle masse on pourrait envoyer avec l’énergie produite sur Terre. Wikipédia me dit que la production mondiale d&rsquo;énergie commercialisée (pétrole, gaz, charbon, nucléaire, hydroélectricité, éolien, biomasse, etc) était en 2017 de 13 511 millions de tonne équivalent pétrole, ce qui représente 5,7.10<sup>20</sup> joules.</p>
+
+
+
+<p>Avec ceci, on a de quoi propulser un vaisseau de 20 000 tonnes à 1% de la vitesse de la lumière. A 10% de la vitesse de la lumière on aurait de quoi envoyer 200 tonnes.&nbsp;</p>
+
+
+
+<p>Bon, c’est pas Byzance. Mais qu’à cela ne tienne, la maison ne reculant pas devant la dépense, prenons tout, toute l’énergie qu’on pourrait emporter dans l’espace. Toutes les ressources fossiles disons. Je vais me baser sur les très sérieuses estimation de la British Petroleum&nbsp; 2012 et 2014.&nbsp; Si on consacrait l’intégralité des 900 milliards de tonnes, des 187 tera mètre cube et des 1700 milliards de barils qui forment le total des réserves prouvées respectivement de charbon, gaz et pétrole dans le monde, on pourrait envoyer un vaisseau de 1,5 mégatonne à 1% de la vitesse de la lumière, ou 15 000 tonne à 10% de la vitesse de la lumière. Voilà posé le problème énergétique.&nbsp;</p>
+
+
+
+<p>Vous le voyez dès lors qu’on se propose de rejoindre les étoiles dans des durée disons concevable, qui se chiffre en siècle ou en millénaire au maximum, les besoins dépassent largement la capacité productive de l’humanité actuelle.&nbsp;</p>
+
+
+
+<p>Et en plus, ça ne marcherait pas. Techniquement parlant, je veux dire. Car on n’a pas besoin simplement d’énergie. Il faut qu’elle permette d’éjecter le carburant à grande vitesse.</p>
+
+
+
+<p>Cela se calcule comme ça. Si on veut atteindre la vitesse v en éjectant derrière soit un jet de gaz à la vitesse u, le rapport entre la masse de départ M0, incluant le carburant, et la masse finale M, quand les réservoirs sont vide, la masse utile en somme (plus la masse des moteur et des réservoir) et en incluant le freinage se calcule comme</p>
+
+
+
+<p>M0/M = exp(2v/u)</p>
+
+
+
+<p>Le chiffre 2 (qui met au carré l’exponentiel) c’est à cause du freinage. Pour votre culture c’est la la forme réciproque de l’équation de Tsiolkovski (je pense que le nom doit vous dire quelque chose maintenant). On détaillera ça plus tard.&nbsp;</p>
+
+
+
+<p>En imaginant qu’on puisse convertir toues nos ressources fossiles en kérozène, quon peut brûler avec de l’oxygène dans un tuyère, comme dans le premier étage de la fusée Saturn V qui a emené les cosmonautes sur la Lune, on arrive à des vitesse d’éjection de 3 km/s/. Si on veut atteindre une vitesse de 3000 km/s, on a 2v/u = 2000. Donc le rappport des masse est l’exponentiel de 2000. Bon c’est un chiffre qui se passe de commentaire. Même en mettant dans les réservoir la masse de l’univers on ne pourrait pas propulser même un proton à cette vitesse.&nbsp;</p>
+
+
+
+<p>Bon, de toute façon même si la technologie n’était pas un frein, on n’allait pas consacrer l’ensemble des ressources terrestres à la conquête des étoile et puis 1,5 mégatonne, ça n’est pas beaucoup.&nbsp;</p>
+
+
+
+<p>Les plus gros paquebot aujourd’hui déplacent 60 000 t, ici par exemple le paquebot Harmony of the Seas. Il peut abriter environ 8000 personnes en additionnant les passagers et les membres d’équipage. Au niveau de l’effectif c’est pas trop mal, mais les croisières durent 7 jours, et pas 4 siècles.&nbsp;</p>
+
+
+
+<p>L’augmentation de la durée du trajets joue à la fois sur l’effectif embarqué et sur l’espace disponible pour chacun.&nbsp;</p>
+
+
+
+<p>Commençons par évaluer l’espace disponible pour chacun et on va voir que toute la question se résout d’un seul mouvement. Imaginez que vous preniez place à bord d’un tel vaisseau. Le trajet est prévu pour durer mettons 4 siècles. Vous embarquez donc avec la perspective d’y passer le reste de votre vie. Vous et vos enfants. Et les enfants de vos enfants, de vos enfant, de vos enfants&#8230; Embarquer pour un tel trajet, c’est engager votre descendance sur au moins une quinzaine de générations. Cela représente une responsabilité morale écrasante. Vous engagez des centaines voire des milliers d’existences qui vont naître et mourir dans le vaisseau où vous décidez d’embarquer. Est ce que vous concevez de vivre et de faire vivre votre descendance dans les coursives d’un vaisseau, aussi luxueux soit il ? Certainement pas, j’imagine. A moi cette perpective même me donne la nausée.&nbsp;</p>
+
+
+
+<p>Pour envisager quelle <em>durée </em>donner au trajet on a fait appel à la notion d’horizon <em>temporel</em>. Pour la question de <em>l’espace </em>disponible, je propose d’utiliser celle de l’horizon <em>visuel</em>. Sur Terre, jusqu’à quelle distance porte le regard ? En ordre de grandeur ça représente à peu près dix kilomètres. De sorte que dans une bulle de dix kilomètres de diamètre vous ne vous sentez pas à l’étroit, on ne se sent pas enfermé. Disons le comme ça : on passe du sentiment d’être à l’intérieur à celui d’être à l’extérieur.&nbsp;&nbsp;</p>
+
+
+
+<p>Et ça concerne bien sur également toutes les personnes qui embarquent avec vous, on ne fait pas une bulle de dix kilomètre pour chaque personne, toutes les personnes qui vivent dans la bulle auront le même sentiment d’espace. Et ça concerne également toutes les personne qui vivront après vous au sein de cet espace. Je prend dix kilomètres parce que je pense que c’est le bon ordre de grandeur, c’est peut être un peu moins ou un peu plus. Mais l’idée est que la taille de l’habitacle pour un trajet qui se chiffre en siècle devrait être commensurable à notre horizon visuel pour défaire complètement le sentiment d’enfermement.&nbsp;</p>
+
+
+
+<p>Et je pense que du coup vous préssentez que même 1,5 million de tonne, la masse maximale que l’on pourrait accélérer jusqu’à 1% de la vitesse de la lumière en utilisant toutes les ressources fossiles de la Terre, ça ne représente pas grand chose quand le projet est d’édifier un vaisseau dont l’espace intérieur permet de voir à près de 10 km.&nbsp;</p>
+
+
+
+<p>Quelle forme lui donner d’ailleurs ? Elle est assez bien contrainte par la nécessité de reproduire la gravité à l’intérieur. La surface habitable du vaisseau est un cylindre en rotation. Vous pouvez voir ici à quoi ça pourrait ressembler à l’échelle, avec la vitesse de rotation correspondante. On détaillera son architecture et sa construction en détail dans de futurs épisodes.&nbsp;&nbsp;&nbsp;</p>
+
+
+
+<p>Et on peut déjà donner la masse de cet immense cylindre. Environ 20 gigatonnes. 20 milliards de tonnes. Oui, les 1,5 mégatonne de tout à l’heure font pâle figure. Et qu’est ce qui nous a fait basculer dans ce gigantisme ? La simple question de l’horizon visuel.&nbsp;</p>
+
+
+
+<p>Je reprend brièvement les étapes du raisonnement : nos moyens technologiques ne nous permettent pas de dépasser une faible fraction de la vitesse de la lumière et l’immense coût énergétique du trajet nous pousse à réduire encore la vitesse, ce qui implique un voyage multi générationnel. Ce qui aboutit à la question de savoir à quelle condition il est possible de vivre une vie entière dans un vaisseau. Question à laquelle on peut approcher une réponse par le biais de ce concept d’horizon visuel. On veut vivre dans un monde qui développe un extérieur, un monde qui ressemble à notre monde terrestre à l’échelle de l’individu.&nbsp;</p>
+
+
+
+<p>L’idée est que l’espace disponible doit être tel qu’une vie humaine dans toute sa richesse, les diverses activités qui la façonnent, soient rendues possibles par la diversité des environnements offerts. Si une existence accomplie est possible alors la succession des générations ne pose plus de problème.&nbsp;</p>
+
+
+
+<p>En quelque sorte, la succession des génération nous permet d’effacer l’immensité des distances à parcourir entre notre système et l’étoile la plus proche, elle nous permet de voyager aussi longtemps que l’on veut tandis que l’immensité de l’espace intérieur du vaisseau nous permet d’effacer la contrainte temporelle à l’échelle d’une vie humaine. On n’est plus tendu sur le but à atteindre à l’échelle de sa propre existence on vit dans un monde qui vaut la peine d’être vécu.&nbsp;</p>
+
+
+
+<p>Ce raisonnement je pense est compréhensible bien que pas très rigoureux. Il n’y a pas malheureusement de théorie de l’espace disponible pour un vaisseau multigénérationnel. On prendra donc garde à ne pas fétichiser ces dimensions, les 10 km de l’horizon intérieur et les 20 gigatonne de la masse utile. Simplement comme ces quantités sont très dimensionnantes, on s’y référera invariablement dans la suite de l’exposé. On se donne en quelques sorte un cas d’école pour mener la réflexion avec des quantités concrètes. Dans les épisodes traitant de l’architecture du vaisseau on cherchera tous les moyens qui permettraient de maximiser l’espace de vie en minimisant la masse de la structure.&nbsp;</p>
+
+
+
+<p>Il reste encore une question ouverte : combien de personne pour peupler le cylindre ? Là encore il n’existe pas beaucoup de moyen de rationnaliser cela avec précision mais on est maintenant assez détendu pour l’aborder sereinement car pour satisfaire le critère d’horizon visuel on a ouvert un espace intérieur largement assez vaste pour loger la population que l’on veut. Disons que la réponse peut varier sur environ deux ordre de grandeurs, entre dix mille et un millions de personnes sans que ça influe sur la masse totale et donc sur l’énergie requise pour la propulsion. Les bornes elles même sont approximatives. La borne inférieure est donnée par un critère de diversité génétique et surtout par la nécessité d’entretien de l’écosystème intérieur, de la structure et de la propulsion. Dix mille c’est sans doute un peu limite pour mener à bien toutes les tâches requises. La borne supérieure est donnée par la nécessité de limiter la place des surfaces anthropisée (les surfaces d’habitation en gros) pour donner le maximum d’extension aux milieux naturels.</p>
+
+
+
+<p>&nbsp;Prenons la moyenne géométrique de ces deux extrêmes soit environ cent mille personnes. Divisé par la masse utile totale de 20 Gt cela représente 200 000 t soit plus de trois paquebots géants par passager.&nbsp;</p>
+
+
+
+<p>Et là vous vous demandez peut être si je n’ai pas un peu trop chargé la barque. Ces 200 kt par passager ne résultent pas d’une méthode de calcul éprouvée, scientifiquement validée, et on pourrait déjà réduire cette quantité en réduisant la durée du trajet. Mais regardez la formule : E = 3 mv² par kg. Disons qu’on veuille diviser le temps de trajet par dix. Cela implique de multiplier la vitesse par dix. Et comme elle figure au carré dans la formule, il faut multiplier l’énergie par cent.&nbsp;</p>
+
+
+
+<p>Par contre, si on garde notre méthode de calcul d’une masse par passager&nbsp; proportionnelle au temps de trajet, on divise cette masse également par dix. Au total on multiplie par cent et on divise par dix, ce qui revient à multiplier le total par dix&nbsp; seulement.&nbsp;</p>
+
+
+
+<p>Mais ce n’est pas tout. Si on parvient à voyager à 10% de la vitesse de la lumière, il ne nous faut plus que 42 ans pour rejoindre Proxima. C’est certes long à l’échelle d’une vie humaine, mais ça reste concevable pour de valeureux pionniers et le vaisseau n’est plus multigénérationnel. Il naitra sans doute des enfants durant le trajet (il vaudrait mieux) mais ceux ci arriveront à destination bien avant leur mort. Et de la sorte certainement qu’on peut réduire drastiquement la taille de l’expédition ! De combien ?&nbsp;</p>
+
+
+
+<p>Là encore, il n’existe pas de méthode de calcul rigoureuse. Mais faisons l’hypothèse que l’effectif de l’équipage dépende comme de la masse par passager d’une fonction linéaire du temps de trajet. Si la durée du trajet est dix fois plus courte, on aura besoin d’un équipage dix fois plus réduit. Du coup on diminue à nouveau par dix la masse utile du vaisseau et l’énergie totale nécessaire est donc la même que pour un trajet plus long.&nbsp;</p>
+
+
+
+<p>Que retenir de tout ça ? Eh bien que l’énergie totale est sans doute une quantité robuste : on a vu qu’elle ne dépendait pas de la distance et on voit par le raisonnement qui précède qu’elle ne dépend pas non plus énormément de la durée du trajet, que l’on voyage des décennies ou des siècles, l&rsquo;ordre de grandeur devrait&nbsp; rester le même. Et très élevé. Bon, par contre si le trajet est plus court, le vaisseau à construire devrait être plus petit. Autrement dit, si on ne racourcis pas substantiellement le budget énergétique, on diminue grandement l’effort de construction, car évidemment édifier un habitacle de 20 gigatonnes représente un effort assez formidable.&nbsp;</p>
+
+
+
+<p>Mais c’est sans compter une troisième contrainte oubliée, qui concerne la planète de destination. C’est un sujet qui mérite à lui tout seul un épisode.</p>
+
+
+
+<p> </p>
+<div id="jp-post-flair" class="sharedaddy sd-like-enabled sd-sharing-enabled"><div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-icon-text sd-sharing"><h3 class="sd-title">Partager :</h3><div class="sd-content"><ul><li class="share-twitter"><a rel="nofollow noopener noreferrer" data-shared="sharing-twitter-130" class="share-twitter sd-button share-icon" href="https://space-nation.org/2020/05/09/question-denergie/?share=twitter" target="_blank" title="Cliquez pour partager sur Twitter"><span>Twitter</span></a></li><li class="share-facebook"><a rel="nofollow noopener noreferrer" data-shared="sharing-facebook-130" class="share-facebook sd-button share-icon" href="https://space-nation.org/2020/05/09/question-denergie/?share=facebook" target="_blank" title="Cliquez pour partager sur Facebook"><span>Facebook</span></a></li><li class="share-end"></li></ul></div></div></div><div class='sharedaddy sd-block sd-like jetpack-likes-widget-wrapper jetpack-likes-widget-unloaded' id='like-post-wrapper-169156003-130-5f2ac01f1e3cc' data-src='//widgets.wp.com/likes/index.html?ver=20190321#blog_id=169156003&amp;post_id=130&amp;origin=spacenationorg.wordpress.com&amp;obj_id=169156003-130-5f2ac01f1e3cc&amp;domain=space-nation.org' data-name='like-post-frame-169156003-130-5f2ac01f1e3cc'><h3 class='sd-title'>WordPress:</h3><div class='likes-widget-placeholder post-likes-widget-placeholder' style='height: 55px;'><span class='button'><span>J&#039;aime</span></span> <span class="loading">chargement&hellip;</span></div><span class='sd-text-color'></span><a class='sd-link-color'></a></div></div>	</div><!-- .entry-content -->
+
+	<footer class="entry-footer responsive-max-width">
+		<span class="byline"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Publié par</span><span class="author vcard"><a class="url fn n" href="https://space-nation.org/author/gilgameshduruk/">Gilgamesh</a></span></span><span class="posted-on"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><path id="a" d="M0 0h24v24H0V0z"></path></defs><clipPath id="b"><use xlink:href="#a" overflow="visible"></use></clipPath><path clip-path="url(#b)" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"></path></svg><a href="https://space-nation.org/2020/05/09/question-denergie/" rel="bookmark"><time class="entry-date published updated" datetime="2020-05-09T11:23:22+01:00">9 mai 2020</time></a></span><span class="cat-links"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Publié dans</span><a href="https://space-nation.org/category/astronautique/" rel="category tag">Astronautique</a>, <a href="https://space-nation.org/category/conquete-spatiale/" rel="category tag">Conquête spatiale</a>, <a href="https://space-nation.org/category/voyage-interstellaire/" rel="category tag">Voyage interstellaire</a></span>	</footer><!-- .entry-footer -->
+
+				
+</article><!-- #post-${ID} -->
+
+	<nav class="navigation post-navigation" role="navigation" aria-label="Articles">
+		<h2 class="screen-reader-text">Navigation des articles</h2>
+		<div class="nav-links"><div class="nav-previous"><a href="https://space-nation.org/2019/11/11/la-prophetie-de-tsiolkovski/" rel="prev"><span class="meta-nav" aria-hidden="true">Article précédent</span> <span class="screen-reader-text">Article précédent :</span> <br/><span class="post-title">La Prophétie de&nbsp;Tsiolkovski</span></a></div></div>
+	</nav>
+<div id="comments" class="comments-area responsive-max-width">
+
+		<div id="respond" class="comment-respond">
+		<h3 id="reply-title" class="comment-reply-title">Votre commentaire <small><a rel="nofollow" id="cancel-comment-reply-link" href="/2020/05/09/question-denergie/#respond" style="display:none;">Annuler la réponse.</a></small></h3><form action="https://space-nation.org/wp-comments-post.php" method="post" id="commentform" class="comment-form" novalidate><input type="hidden" id="highlander_comment_nonce" name="highlander_comment_nonce" value="3364d6c0d1" /><input type="hidden" name="_wp_http_referer" value="/2020/05/09/question-denergie/" />
+<input type="hidden" name="hc_post_as" id="hc_post_as" value="guest" />
+
+<div class="comment-form-field comment-textarea">
+	<label for="comment">Entrez votre commentaire...</label>
+	<div id="comment-form-comment"><textarea id="comment" name="comment" title="Entrez votre commentaire..."></textarea></div>
+</div>
+
+<div id="comment-form-identity">
+	<div id="comment-form-nascar">
+		<p>Entrez vos coordonnées ci-dessous ou cliquez sur une icône pour vous connecter:</p>
+		<ul>
+			<li class="selected" style="display:none;">
+				<a href="#comment-form-guest" id="postas-guest" class="nascar-signin-link"
+                   title="Connexion avec Visiteur">
+									</a>
+			</li>
+			<li>
+				<a href="#comment-form-load-service:WordPress.com" id="postas-wordpress" class="nascar-signin-link"
+                   title="Connexion avec WordPress.com">
+					<svg xmlns="http://www.w3.org/2000/svg" role="presentation" viewBox="0 0 24 24" ><rect x="0" fill="none" width="24" height="24"/><g><path fill="#0087be" d="M12.158 12.786l-2.698 7.84c.806.236 1.657.365 2.54.365 1.047 0 2.05-.18 2.986-.51-.024-.037-.046-.078-.065-.123l-2.762-7.57zM3.008 12c0 3.56 2.07 6.634 5.068 8.092L3.788 8.342c-.5 1.117-.78 2.354-.78 3.658zm15.06-.454c0-1.112-.398-1.88-.74-2.48-.456-.74-.883-1.368-.883-2.11 0-.825.627-1.595 1.51-1.595.04 0 .078.006.116.008-1.598-1.464-3.73-2.36-6.07-2.36-3.14 0-5.904 1.613-7.512 4.053.21.008.41.012.58.012.94 0 2.395-.114 2.395-.114.484-.028.54.684.057.74 0 0-.487.058-1.03.086l3.275 9.74 1.968-5.902-1.4-3.838c-.485-.028-.944-.085-.944-.085-.486-.03-.43-.77.056-.742 0 0 1.484.114 2.368.114.94 0 2.397-.114 2.397-.114.486-.028.543.684.058.74 0 0-.488.058-1.03.086l3.25 9.665.897-2.997c.456-1.17.684-2.137.684-2.907zm1.82-3.86c.04.286.06.593.06.924 0 .912-.17 1.938-.683 3.22l-2.746 7.94c2.672-1.558 4.47-4.454 4.47-7.77 0-1.564-.4-3.033-1.1-4.314zM12 22C6.486 22 2 17.514 2 12S6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></g></svg>				</a>
+			</li>
+			<li>
+				<a href="#comment-form-load-service:Twitter" id="postas-twitter" class="nascar-signin-link"
+                   title="Connexion avec Twitter">
+					<svg xmlns="http://www.w3.org/2000/svg" role="presentation" viewBox="0 0 24 24" ><rect x="0" fill="none" width="24" height="24"/><g><path fill="#1DA1F2" d="M22.23 5.924c-.736.326-1.527.547-2.357.646.847-.508 1.498-1.312 1.804-2.27-.793.47-1.67.812-2.606.996C18.325 4.498 17.258 4 16.078 4c-2.266 0-4.103 1.837-4.103 4.103 0 .322.036.635.106.935-3.41-.17-6.433-1.804-8.457-4.287-.353.607-.556 1.312-.556 2.064 0 1.424.724 2.68 1.825 3.415-.673-.022-1.305-.207-1.86-.514v.052c0 1.988 1.415 3.647 3.293 4.023-.344.095-.707.145-1.08.145-.265 0-.522-.026-.773-.074.522 1.63 2.038 2.817 3.833 2.85-1.404 1.1-3.174 1.757-5.096 1.757-.332 0-.66-.02-.98-.057 1.816 1.164 3.973 1.843 6.29 1.843 7.547 0 11.675-6.252 11.675-11.675 0-.178-.004-.355-.012-.53.802-.578 1.497-1.3 2.047-2.124z"/></g></svg>				</a>
+			</li>
+			<li>
+				<a href="#comment-form-load-service:Facebook" id="postas-facebook" class="nascar-signin-link"
+                   title="Connexion avec Facebook">
+					<svg xmlns="http://www.w3.org/2000/svg" role="presentation" viewBox="0 0 24 24" ><rect x="0" fill="none" width="24" height="24"/><g><path fill="#3B5998" d="M20.007 3H3.993C3.445 3 3 3.445 3 3.993v16.013c0 .55.445.994.993.994h8.62v-6.97H10.27V11.31h2.346V9.31c0-2.325 1.42-3.59 3.494-3.59.993 0 1.847.073 2.096.106v2.43h-1.438c-1.128 0-1.346.537-1.346 1.324v1.734h2.69l-.35 2.717h-2.34V21h4.587c.548 0 .993-.445.993-.993V3.993c0-.548-.445-.993-.993-.993z"/></g></svg>				</a>
+			</li>
+		</ul>
+	</div>
+
+	<div id="comment-form-guest" class="comment-form-service selected">
+		<div class="comment-form-padder">
+			<div class="comment-form-avatar">
+<a href="https://gravatar.com/site/signup/" target="_blank">				<img src="https://1.gravatar.com/avatar/ad516503a11cd5ca435acc9bb6523536?s=25&amp;d=identicon&amp;forcedefault=y&amp;r=G" alt="Gravatar" width="25" class="no-grav" />
+</a>			</div>
+
+				<div class="comment-form-fields">
+				<div class="comment-form-field comment-form-email">
+					<label for="email">E-mail <span class="required">(obligatoire)</span> <span class="nopublish">(adresse strictement confidentielle)</span></label>
+					<div class="comment-form-input"><input id="email" name="email" type="email" value="" /></div>
+				</div>
+				<div class="comment-form-field comment-form-author">
+					<label for="author">Nom <span class="required">(obligatoire)</span></label>
+					<div class="comment-form-input"><input id="author" name="author" type="text" value="" /></div>
+				</div>
+				<div class="comment-form-field comment-form-url">
+					<label for="url">Site web</label>
+					<div class="comment-form-input"><input id="url" name="url" type="url" value="" /></div>
+				</div>
+			</div>
+			
+		</div>
+	</div>
+
+	<div id="comment-form-wordpress" class="comment-form-service">
+		<div class="comment-form-padder">
+			<div class="comment-form-avatar">
+				<img src="https://1.gravatar.com/avatar/ad516503a11cd5ca435acc9bb6523536?s=25&amp;d=identicon&amp;forcedefault=y&amp;r=G" alt="Logo WordPress.com" width="25" class="no-grav" />
+			</div>
+
+				<div class="comment-form-fields">
+				<input type="hidden" name="wp_avatar" id="wordpress-avatar" class="comment-meta-wordpress" value="" />
+				<input type="hidden" name="wp_user_id" id="wordpress-user_id" class="comment-meta-wordpress" value="" />
+				<input type="hidden" name="wp_access_token" id="wordpress-access_token" class="comment-meta-wordpress" value="" />
+						<p class="comment-form-posting-as pa-wordpress">
+			<strong></strong>
+			Vous commentez à l’aide de votre compte WordPress.com.			<span class="comment-form-log-out">
+				(&nbsp;<a href="javascript:HighlanderComments.doExternalLogout( 'wordpress' );">Déconnexion</a>&nbsp;/&nbsp;
+				<a href="#" onclick="javascript:HighlanderComments.switchAccount();return false;">Changer</a>&nbsp;)
+			</span>
+			<span class="pa-icon"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" viewBox="0 0 24 24" ><rect x="0" fill="none" width="24" height="24"/><g><path fill="#0087be" d="M12.158 12.786l-2.698 7.84c.806.236 1.657.365 2.54.365 1.047 0 2.05-.18 2.986-.51-.024-.037-.046-.078-.065-.123l-2.762-7.57zM3.008 12c0 3.56 2.07 6.634 5.068 8.092L3.788 8.342c-.5 1.117-.78 2.354-.78 3.658zm15.06-.454c0-1.112-.398-1.88-.74-2.48-.456-.74-.883-1.368-.883-2.11 0-.825.627-1.595 1.51-1.595.04 0 .078.006.116.008-1.598-1.464-3.73-2.36-6.07-2.36-3.14 0-5.904 1.613-7.512 4.053.21.008.41.012.58.012.94 0 2.395-.114 2.395-.114.484-.028.54.684.057.74 0 0-.487.058-1.03.086l3.275 9.74 1.968-5.902-1.4-3.838c-.485-.028-.944-.085-.944-.085-.486-.03-.43-.77.056-.742 0 0 1.484.114 2.368.114.94 0 2.397-.114 2.397-.114.486-.028.543.684.058.74 0 0-.488.058-1.03.086l3.25 9.665.897-2.997c.456-1.17.684-2.137.684-2.907zm1.82-3.86c.04.286.06.593.06.924 0 .912-.17 1.938-.683 3.22l-2.746 7.94c2.672-1.558 4.47-4.454 4.47-7.77 0-1.564-.4-3.033-1.1-4.314zM12 22C6.486 22 2 17.514 2 12S6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></g></svg></span>
+		</p>
+					</div>
+	
+		</div>
+	</div>
+
+	<div id="comment-form-googleplus" class="comment-form-service">
+		<div class="comment-form-padder">
+			<div class="comment-form-avatar">
+				<img src="https://1.gravatar.com/avatar/ad516503a11cd5ca435acc9bb6523536?s=25&amp;d=identicon&amp;forcedefault=y&amp;r=G" alt="Photo Google" width="25" class="no-grav" />
+			</div>
+
+				<div class="comment-form-fields">
+				<input type="hidden" name="googleplus_avatar" id="googleplus-avatar" class="comment-meta-googleplus" value="" />
+				<input type="hidden" name="googleplus_user_id" id="googleplus-user_id" class="comment-meta-googleplus" value="" />
+				<input type="hidden" name="googleplus_access_token" id="googleplus-access_token" class="comment-meta-googleplus" value="" />
+						<p class="comment-form-posting-as pa-googleplus">
+			<strong></strong>
+			Vous commentez à l’aide de votre compte Google.			<span class="comment-form-log-out">
+				(&nbsp;<a href="javascript:HighlanderComments.doExternalLogout( 'googleplus' );">Déconnexion</a>&nbsp;/&nbsp;
+				<a href="#" onclick="javascript:HighlanderComments.switchAccount();return false;">Changer</a>&nbsp;)
+			</span>
+			<span class="pa-icon"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" x="0px" y="0px" viewBox="0 0 60 60" ><path fill="#519bf7" d="M56.3,30c0,-1.6 -0.2,-3.4 -0.6,-5h-3.1H42.2H30v10.6h14.8C44,39.3 42,42 39.1,43.9l8.8,6.8C53,46 56.3,39 56.3,30z" /><path fill="#3db366" d="M30,57.5c6.7,0 13.1,-2.4 17.9,-6.8l-8.8,-6.8c-2.5,1.6 -5.6,2.4 -9.1,2.4c-7.2,0 -13.3,-4.7 -15.4,-11.2l-9.3,7.1C9.8,51.3 19.1,57.5 30,57.5z" /><path fill="#fdc600" d="M5.3,42.2l9.3,-7.1c-0.5,-1.6 -0.8,-3.3 -0.8,-5.1s0.3,-3.5 0.8,-5.1l-9.3,-7.1C3.5,21.5 2.5,25.6 2.5,30S3.5,38.5 5.3,42.2z" /><path fill="#f15b44" d="M40.1,17.4l8,-8C43.3,5.1 37,2.5 30,2.5C19.1,2.5 9.8,8.7 5.3,17.8l9.3,7.1c2.1,-6.5 8.2,-11.1 15.4,-11.1C33.9,13.7 37.4,15.1 40.1,17.4z" /></svg></span>
+		</p>
+					</div>
+	
+		</div>
+	</div>
+
+	<div id="comment-form-twitter" class="comment-form-service">
+		<div class="comment-form-padder">
+			<div class="comment-form-avatar">
+				<img src="https://1.gravatar.com/avatar/ad516503a11cd5ca435acc9bb6523536?s=25&amp;d=identicon&amp;forcedefault=y&amp;r=G" alt="Image Twitter" width="25" class="no-grav" />
+			</div>
+
+				<div class="comment-form-fields">
+				<input type="hidden" name="twitter_avatar" id="twitter-avatar" class="comment-meta-twitter" value="" />
+				<input type="hidden" name="twitter_user_id" id="twitter-user_id" class="comment-meta-twitter" value="" />
+				<input type="hidden" name="twitter_access_token" id="twitter-access_token" class="comment-meta-twitter" value="" />
+						<p class="comment-form-posting-as pa-twitter">
+			<strong></strong>
+			Vous commentez à l’aide de votre compte Twitter.			<span class="comment-form-log-out">
+				(&nbsp;<a href="javascript:HighlanderComments.doExternalLogout( 'twitter' );">Déconnexion</a>&nbsp;/&nbsp;
+				<a href="#" onclick="javascript:HighlanderComments.switchAccount();return false;">Changer</a>&nbsp;)
+			</span>
+			<span class="pa-icon"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" viewBox="0 0 24 24" ><rect x="0" fill="none" width="24" height="24"/><g><path fill="#1DA1F2" d="M22.23 5.924c-.736.326-1.527.547-2.357.646.847-.508 1.498-1.312 1.804-2.27-.793.47-1.67.812-2.606.996C18.325 4.498 17.258 4 16.078 4c-2.266 0-4.103 1.837-4.103 4.103 0 .322.036.635.106.935-3.41-.17-6.433-1.804-8.457-4.287-.353.607-.556 1.312-.556 2.064 0 1.424.724 2.68 1.825 3.415-.673-.022-1.305-.207-1.86-.514v.052c0 1.988 1.415 3.647 3.293 4.023-.344.095-.707.145-1.08.145-.265 0-.522-.026-.773-.074.522 1.63 2.038 2.817 3.833 2.85-1.404 1.1-3.174 1.757-5.096 1.757-.332 0-.66-.02-.98-.057 1.816 1.164 3.973 1.843 6.29 1.843 7.547 0 11.675-6.252 11.675-11.675 0-.178-.004-.355-.012-.53.802-.578 1.497-1.3 2.047-2.124z"/></g></svg></span>
+		</p>
+					</div>
+	
+		</div>
+	</div>
+
+	<div id="comment-form-facebook" class="comment-form-service">
+		<div class="comment-form-padder">
+			<div class="comment-form-avatar">
+				<img src="https://1.gravatar.com/avatar/ad516503a11cd5ca435acc9bb6523536?s=25&amp;d=identicon&amp;forcedefault=y&amp;r=G" alt="Photo Facebook" width="25" class="no-grav" />
+			</div>
+
+				<div class="comment-form-fields">
+				<input type="hidden" name="fb_avatar" id="facebook-avatar" class="comment-meta-facebook" value="" />
+				<input type="hidden" name="fb_user_id" id="facebook-user_id" class="comment-meta-facebook" value="" />
+				<input type="hidden" name="fb_access_token" id="facebook-access_token" class="comment-meta-facebook" value="" />
+						<p class="comment-form-posting-as pa-facebook">
+			<strong></strong>
+			Vous commentez à l’aide de votre compte Facebook.			<span class="comment-form-log-out">
+				(&nbsp;<a href="javascript:HighlanderComments.doExternalLogout( 'facebook' );">Déconnexion</a>&nbsp;/&nbsp;
+				<a href="#" onclick="javascript:HighlanderComments.switchAccount();return false;">Changer</a>&nbsp;)
+			</span>
+			<span class="pa-icon"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" viewBox="0 0 24 24" ><rect x="0" fill="none" width="24" height="24"/><g><path fill="#3B5998" d="M20.007 3H3.993C3.445 3 3 3.445 3 3.993v16.013c0 .55.445.994.993.994h8.62v-6.97H10.27V11.31h2.346V9.31c0-2.325 1.42-3.59 3.494-3.59.993 0 1.847.073 2.096.106v2.43h-1.438c-1.128 0-1.346.537-1.346 1.324v1.734h2.69l-.35 2.717h-2.34V21h4.587c.548 0 .993-.445.993-.993V3.993c0-.548-.445-.993-.993-.993z"/></g></svg></span>
+		</p>
+					</div>
+	
+		</div>
+	</div>
+
+
+	<div id="comment-form-load-service" class="comment-form-service">
+		<div class="comment-form-posting-as-cancel"><a href="javascript:HighlanderComments.cancelExternalWindow();">Annuler</a></div>
+		<p>Connexion à %s</p>
+	</div>
+
+</div>
+
+<script type="text/javascript">
+var highlander_expando_javascript = function(){
+	var input = document.createElement( 'input' ),
+	    comment = jQuery( '#comment' );
+
+	if ( 'placeholder' in input ) {
+		comment.attr( 'placeholder', jQuery( '.comment-textarea label' ).remove().text() );
+	}
+
+	// Expando Mode: start small, then auto-resize on first click + text length
+	jQuery( '#comment-form-identity' ).hide();
+	jQuery( '#comment-form-subscribe' ).hide();
+	jQuery( '#commentform .form-submit' ).hide();
+
+	comment.css( { 'height':'10px' } ).one( 'focus', function() {
+		var timer = setInterval( HighlanderComments.resizeCallback, 10 )
+		jQuery( this ).animate( { 'height': HighlanderComments.initialHeight } ).delay( 100 ).queue( function(n) { clearInterval( timer ); HighlanderComments.resizeCallback(); n(); } );
+		jQuery( '#comment-form-identity' ).slideDown();
+		jQuery( '#comment-form-subscribe' ).slideDown();
+		jQuery( '#commentform .form-submit' ).slideDown();
+	});
+}
+jQuery(document).ready( highlander_expando_javascript );
+</script>
+
+<div id="comment-form-subscribe">
+	<p class="comment-subscription-form"><input type="checkbox" name="subscribe" id="subscribe" value="subscribe" style="width: auto;"/> <label class="subscribe-label" id="subscribe-label" for="subscribe" style="display: inline;">Avertissez-moi par e-mail des nouveaux commentaires.</label></p><p class="post-subscription-form"><input type="checkbox" name="subscribe_blog" id="subscribe_blog" value="subscribe" style="width: auto;"/> <label class="subscribe-label" id="subscribe-blog-label" for="subscribe_blog"  style="display: inline;">Avertissez-moi par e-mail des nouveaux articles.</label></p></div>
+
+
+
+
+
+<p class="form-submit"><input name="submit" type="submit" id="comment-submit" class="submit" value="Laisser un commentaire" /> <input type='hidden' name='comment_post_ID' value='130' id='comment_post_ID' />
+<input type='hidden' name='comment_parent' id='comment_parent' value='0' />
+</p><p style="display: none;"><input type="hidden" id="akismet_comment_nonce" name="akismet_comment_nonce" value="e2428622ce" /></p>
+<input type="hidden" name="genseq" value="1596637215" />
+<p style="display: none;"><input type="hidden" id="ak_js" name="ak_js" value="193"/></p></form>	</div><!-- #respond -->
+	<div style="clear: both"></div>
+</div><!-- #comments -->
+
+		</main><!-- #main -->
+	</section><!-- #primary -->
+
+
+	</div><!-- #content -->
+
+		<footer id="colophon" class="site-footer responsive-max-width">
+	
+		<div class="site-info">
+										<a class="site-name" href="https://space-nation.org/" rel="home">La Nation spatiale</a><span class="comma">,</span>
+						<a href="https://wordpress.com/?ref=footer_segment_blog" rel="nofollow">Propulsé par WordPress.com.</a>					</div><!-- .site-info -->
+	</footer><!-- #colophon -->
+
+</div><!-- #page -->
+
+<!--  -->
+<script src='//0.gravatar.com/js/gprofiles.js?ver=202032y'></script>
+<script>
+var WPGroHo = {"my_hash":""};
+</script>
+<script type='text/javascript' src='https://s1.wp.com/wp-content/mu-plugins/gravatar-hovercards/wpgroho.js?m=1380573781h'></script>
+
+	<script>
+		//initialize and attach hovercards to all gravatars
+		jQuery( document ).ready( function( $ ) {
+
+			if (typeof Gravatar === "undefined"){
+				return;
+			}
+
+			if ( typeof Gravatar.init !== "function" ) {
+				return;
+			}			
+
+			Gravatar.profile_cb = function( hash, id ) {
+				WPGroHo.syncProfileData( hash, id );
+			};
+			Gravatar.my_hash = WPGroHo.my_hash;
+			Gravatar.init( 'body', '#wp-admin-bar-my-account' );
+		});
+	</script>
+
+		<div style="display:none">
+	</div>
+<script>
+var HighlanderComments = {"loggingInText":"Connexion\u2026","submittingText":"Publication d\u2019un Commentaire\u2026","postCommentText":"Laisser un commentaire","connectingToText":"Connexion \u00e0 %s","commentingAsText":"%1$s: Vous commentez \u00e0 l\u2019aide de votre compte %2$s.","logoutText":"Se d\u00e9connecter","loginText":"Se connecter","connectURL":"https:\/\/spacenationorg.wordpress.com\/public.api\/connect\/?action=request&domain=space-nation.org","logoutURL":"https:\/\/spacenationorg.wordpress.com\/wp-login.php?action=logout&_wpnonce=7e25a4be27","homeURL":"https:\/\/space-nation.org\/","postID":"130","gravDefault":"identicon","enterACommentError":"Entrez un commentaire","enterEmailError":"Veuillez entrer votre adresse mail","invalidEmailError":"Adresse email invalide","enterAuthorError":"Veuillez entrer votre nom","gravatarFromEmail":"L\u2019image s\u2019affiche lorsque vous postez un commentaire. Cliquez pour personnaliser.","logInToExternalAccount":"Connectez-vous pour utiliser les informations li\u00e9es \u00e0 un de ces comptes:","change":"Changer","changeAccount":"Changer de compte","comment_registration":"0","userIsLoggedIn":"","isJetpack":"","text_direction":"ltr"};
+</script>
+<script type='text/javascript' src='https://s0.wp.com/_static/??/wp-content/js/jquery/jquery.autoresize.js,/wp-content/mu-plugins/highlander-comments/script.js?m=1573483029j'></script>
+
+	<script type="text/javascript">
+		window.WPCOM_sharing_counts = {"https:\/\/space-nation.org\/2020\/05\/09\/question-denergie\/":130};
+	</script>
+				<script>
+var comment_like_text = {"loading":"chargement\u2026"};
+</script>
+<script>
+var actionbardata = {"siteID":"169156003","siteName":"La Nation spatiale","siteURL":"https:\/\/space-nation.org","icon":"<img alt='' src='https:\/\/spacenationorg.files.wordpress.com\/2019\/11\/cropped-logo-nation-spatiale-1.png?w=50' class='avatar avatar-50' height='50' width='50' \/>","canManageOptions":"","canCustomizeSite":"","isFollowing":"","themeSlug":"pub\/maywood","signupURL":"https:\/\/wordpress.com\/start\/","loginURL":"https:\/\/wordpress.com\/log-in?redirect_to=https%3A%2F%2Fspace-nation.org%2F2020%2F05%2F09%2Fquestion-denergie%2F&signup_flow=account&domain=space-nation.org","themeURL":"https:\/\/wordpress.com\/theme\/maywood\/","xhrURL":"https:\/\/space-nation.org\/wp-admin\/admin-ajax.php","nonce":"5c2183c8a2","isSingular":"1","isFolded":"","isLoggedIn":"","isMobile":"","subscribeNonce":"<input type=\"hidden\" id=\"_wpnonce\" name=\"_wpnonce\" value=\"5536d8163e\" \/>","referer":"https:\/\/space-nation.org\/2020\/05\/09\/question-denergie\/","canFollow":"1","feedID":"101695794","statusMessage":"","customizeLink":"https:\/\/spacenationorg.wordpress.com\/wp-admin\/customize.php?url=https%3A%2F%2Fspacenationorg.wordpress.com%2F2020%2F05%2F09%2Fquestion-denergie%2F","postID":"130","shortlink":"https:\/\/wp.me\/pbrLcD-26","canEditPost":"","editLink":"https:\/\/wordpress.com\/post\/space-nation.org\/130","statsLink":"https:\/\/wordpress.com\/stats\/post\/130\/space-nation.org","i18n":{"view":"Afficher le site","follow":"Suivre","following":"Abonn\u00e9","edit":"Modifier","login":"Connexion","signup":"S'inscrire","customize":"Personnaliser","report":"Signaler ce contenu","themeInfo":"Obtenir le th\u00e8me: Maywood","shortlink":"Copier shortlink","copied":"Copi\u00e9","followedText":"Les nouveaux articles de ce site appara\u00eetront d\u00e9sormais dans votre <a href=\"https:\/\/wordpress.com\/\">Lecteur<\/a>","foldBar":"R\u00e9duire cette barre","unfoldBar":"\u00c9tendre cette barre","editSubs":"G\u00e9rer les abonnements","viewReader":"Voir le site dans le Lecteur","viewReadPost":"Voir l\u2019article dans le Lecteur","subscribe":"M\u2019inscrire","enterEmail":"Entrez votre adresse e-mail","followers":"","alreadyUser":"Vous disposez d\u00e9j\u00e0 d\u02bcun compte WordPress ? <a href=\"https:\/\/wordpress.com\/log-in?redirect_to=https%3A%2F%2Fspace-nation.org%2F2020%2F05%2F09%2Fquestion-denergie%2F&signup_flow=account&domain=space-nation.org\">Connectez-vous maintenant.<\/a>","stats":"Statistiques"}};
+</script>
+<script>
+var sharing_js_options = {"lang":"fr","counts":"1","is_stats_active":"1"};
+</script>
+<script type='text/javascript' src='https://s1.wp.com/_static/??-eJyVks1OwzAQhF8IZ1NKDxwQj4JcZ5uu4z927YTy9DiCVoqKjDjtama+sWwZlqRMDBlDBisw4EwG00dn5QG2VoqSPYroEX9x7XtBvvyMjsJMuPwZs5iTNpNiFPq8a/VFJVdGCgKOJhSoUMGzDoNDboRN9L5K6huyK30EWSi1TriDNsIVpGBcGbYBxuQunafQaNdD9dVRM3gtGbluKs7ITGvZTftnQ+b6eNKCTKYYVui2tdITices9l0Pb/WmcIrsG/n1Q6iT08QgZ80Uxuus0Kt/2R2eD/unftc/2i/hEeW0'></script>
+<script type='text/javascript'>
+var windowOpen;
+			jQuery( document.body ).on( 'click', 'a.share-twitter', function() {
+				// If there's another sharing window open, close it.
+				if ( 'undefined' !== typeof windowOpen ) {
+					windowOpen.close();
+				}
+				windowOpen = window.open( jQuery( this ).attr( 'href' ), 'wpcomtwitter', 'menubar=1,resizable=1,width=600,height=350' );
+				return false;
+			});
+var windowOpen;
+			jQuery( document.body ).on( 'click', 'a.share-facebook', function() {
+				// If there's another sharing window open, close it.
+				if ( 'undefined' !== typeof windowOpen ) {
+					windowOpen.close();
+				}
+				windowOpen = window.open( jQuery( this ).attr( 'href' ), 'wpcomfacebook', 'menubar=1,resizable=1,width=600,height=400' );
+				return false;
+			});
+</script>
+	<script>
+	/(trident|msie)/i.test(navigator.userAgent)&&document.getElementById&&window.addEventListener&&window.addEventListener("hashchange",function(){var t,e=location.hash.substring(1);/^[A-z0-9_-]+$/.test(e)&&(t=document.getElementById(e))&&(/^(?:a|select|input|button|textarea)$/i.test(t.tagName)||(t.tabIndex=-1),t.focus())},!1);
+	</script>
+	<script type="text/javascript">
+// <![CDATA[
+(function() {
+try{
+  if ( window.external &&'msIsSiteMode' in window.external) {
+    if (window.external.msIsSiteMode()) {
+      var jl = document.createElement('script');
+      jl.type='text/javascript';
+      jl.async=true;
+      jl.src='/wp-content/plugins/ie-sitemode/custom-jumplist.php';
+      var s = document.getElementsByTagName('script')[0];
+      s.parentNode.insertBefore(jl, s);
+    }
+  }
+}catch(e){}
+})();
+// ]]>
+</script>		<iframe src='https://widgets.wp.com/likes/master.html?ver=20190321#ver=20190321&amp;lang=fr' scrolling='no' id='likes-master' name='likes-master' style='display:none;'></iframe>
+		<div id='likes-other-gravatars'><div class="likes-text"><span>%d</span> blogueurs aiment cette page :</div><ul class="wpl-avatars sd-like-gravatars"></ul></div>
+<script src="//stats.wp.com/w.js?61" type="text/javascript" async defer></script>
+<script type="text/javascript">
+_tkq = window._tkq || [];
+_stq = window._stq || [];
+_tkq.push(['storeContext', {'blog_id':'169156003','blog_tz':'1','user_lang':'fr','blog_lang':'fr','user_id':'0'}]);
+_stq.push(['view', {'blog':'169156003','v':'wpcom','tz':'1','user_id':'0','post':'130','subd':'spacenationorg'}]);
+_stq.push(['extra', {'crypt':'UE40eW5QN0p8M2Y/RE1TaVhzUzFMbjdWNHpwZGhTayxPSUFCMGNrd29+Smw0TDhnZmRTK0hlRi9QSGh6bi9GXVhBJWIlZlR5PVZEZGpQNVhfSjd4SHV4cEYvQ3pzMz9QSWlfUjIwd3FFJUs2dVpLdVs0ZTZ+d1ZsSF8zQkhHbDZnV1U4aTdxL05wZ3owVDBoN294W1JFLEdUVXo/NS1PNmR6RVErMUVpcVNRYzhYclclJk9qMjYwa3dSYVtiLUxYRXh8fEZjdT9fWlN6YUc/Ji1yQ1NJZFdYSzc2Rnx2aTdVSk1aU2tyQTBRSWVZMU51TmZiVnlGX0lVWWt5SWhOdmVod3pqajEyZC9UYjMzWlMwUFdrMG9TWX45'}]);
+_stq.push([ 'clickTrackerInit', '169156003', '130' ]);
+	</script>
+<noscript><img src="https://pixel.wp.com/b.gif?v=noscript" style="height:0px;width:0px;overflow:hidden" alt="" /></noscript>
+<script>
+if ( 'object' === typeof wpcom_mobile_user_agent_info ) {
+
+	wpcom_mobile_user_agent_info.init();
+	var mobileStatsQueryString = "";
+	
+	if( false !== wpcom_mobile_user_agent_info.matchedPlatformName )
+		mobileStatsQueryString += "&x_" + 'mobile_platforms' + '=' + wpcom_mobile_user_agent_info.matchedPlatformName;
+	
+	if( false !== wpcom_mobile_user_agent_info.matchedUserAgentName )
+		mobileStatsQueryString += "&x_" + 'mobile_devices' + '=' + wpcom_mobile_user_agent_info.matchedUserAgentName;
+	
+	if( wpcom_mobile_user_agent_info.isIPad() )
+		mobileStatsQueryString += "&x_" + 'ipad_views' + '=' + 'views';
+
+	if( "" != mobileStatsQueryString ) {
+		new Image().src = document.location.protocol + '//pixel.wp.com/g.gif?v=wpcom-no-pv' + mobileStatsQueryString + '&baba=' + Math.random();
+	}
+	
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1195 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> <html xmlns="http://www.w3.org/1999/xhtml" dir="ltr" lang="fr" id="vbulletin_html"> <head>
+<base href="https://forums.futura-sciences.com/" /><!--[if IE]></base><![endif]--> <link rel="canonical" href="https://forums.futura-sciences.com/physique/161272-etude-thermique-dune-paroi-regime-harmonique.html" /> <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" /> <meta name="viewport" content="width=device-width" /> <meta id="e_vb_meta_bburl" name="vb_meta_bburl" content="https://forums.futura-sciences.com" /> <meta http-equiv="X-UA-Compatible" content="IE=9" /> <meta name="google-site-verification" content="XNJ1bd1czTONcJJZn159NxJFl_OxuQTadaQPKc7_WoY" /> <link rel="Shortcut Icon" href="/favicon.ico" type="image/x-icon" /> <meta name="keywords" content="Etude,thermique,d,une,paroi,régime,harmonique,,forum, science, futura-sciences, discussion, sciences, environnement, santé, maison, informatique" /> <script type="text/javascript"> <!--
+	if (typeof YAHOO === 'undefined') // Load ALL YUI Local
+	{
+		document.write('<script type="text/javascript" src="https://forums.futura-sciences.com/clientscript/yui/yuiloader-dom-event/yuiloader-dom-event.js?v="><\/script>');
+		document.write('<script type="text/javascript" src="https://forums.futura-sciences.com/clientscript/yui/connection/connection-min.js?v="><\/script>');
+		var yuipath = 'clientscript/yui';
+		var yuicombopath = '';
+		var remoteyui = false;
+	}
+	else	// Load Rest of YUI remotely (where possible)
+	{
+		var yuipath = 'https://ajax.googleapis.com/ajax/libs/yui/2.9.0/build';
+		var yuicombopath = '';
+		var remoteyui = true;
+		if (!yuicombopath)
+		{
+			document.write('<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/yui/2.9.0/build/connection/connection-min.js?v="><\/script>');
+		}
+	}
+	var SESSIONURL = "s=f84a78c2a4c97c632d43567a10f269a6&";
+	var SECURITYTOKEN = "guest";
+	var IMGDIR_MISC = "images/SultanThemeVB4R/misc";
+	var IMGDIR_BUTTON = "images/SultanThemeVB4R/buttons";
+	var vb_disable_ajax = parseInt("0", 10);
+	var SIMPLEVERSION = "";
+	var BBURL = "https://forums.futura-sciences.com";
+	var LOGGEDIN = 0 > 0 ? true : false;
+	var THIS_SCRIPT = "showthread";
+	var RELPATH = "showthread.php?t=161272";
+	var PATHS = {
+		forum : "",
+		cms   : "",
+		blog  : ""
+	};
+	var AJAXBASEURL = "";
+// --> </script> <script type="text/javascript" src="https://forums.futura-sciences.com/clientscript/vbulletin-core.js?v="></script> <script language='JavaScript' type='text/javascript'> <!--
+			function spoiler(obj)
+			{
+			  	for (var i = 0; i < obj.childNodes.length; i++)
+			  	{
+			  	  	if (obj.childNodes[i].id == 'idTitle')
+			  	  		titleRow = obj.childNodes[i];
+				    if (obj.childNodes[i].id == 'idSpoiler')
+				    {
+				    	if (obj.childNodes[i].style.display != 'none')
+				    	{
+				    		obj.childNodes[i].style.display = 'none';
+				    		titleRow.innerHTML = '<b>Cliquez pour afficher</b>';
+				    	}
+				    	else
+				    	{
+					    	obj.childNodes[i].style.display = 'block';
+				    		titleRow.innerHTML = '<b>Cliquez pour cacher</b>';
+					    }
+				    }
+				}
+			}
+		//--> </script> <script type="text/javascript" charset="UTF-8" src="https://forums.futura-sciences.com/fast.js"></script> <script charset="UTF-8" async="true" data-no-optimize="1" data-wpmeteor-nooptimize="true" data-cfasync="false" nowprocket src="https://static.fastcmp.com/fast-cmp-stub.js"></script>  <script src="https://www.flashb.id/universal/82fc4502-57f8-5fd9-8eeb-b25d9225bcd0.js" async data-cfasync="false"></script> <script type="text/javascript" data-cfasync="false">
+    window._hbdbrk = window._hbdbrk || [];
+    window._hbdbrk.push(['_vars', {
+      page_type: 'forum-sujet-sciences'
+    }]);
+  </script> <script type="text/javascript" data-cfasync="false">
+window._hbdbrk = window._hbdbrk || [];
+window._hbdbrk.push(['_adserver', {
+gam: {
+zoneOverrides: [ // array of objects
+{ slot: "top-page", adUnitPath: "/67851769/forums.futura-sciences.com/sciences" }, 
+{ slot: "aside-desktop-atf", adUnitPath: "/67851769/forums.futura-sciences.com/sciences" },
+{ slot: "aside-desktop", adUnitPath: "/67851769/forums.futura-sciences.com/sciences" },
+{ slot: "intext-atf", adUnitPath: "/67851769/forums.futura-sciences.com/sciences" },
+{ slot: "intext", adUnitPath: "/67851769/forums.futura-sciences.com/sciences" },
+{ slot: "slide-up", adUnitPath: "/67851769/forums.futura-sciences.com/sciences" },
+{ slot: "interstitial", adUnitPath: "/67851769/forums.futura-sciences.com/sciences" }
+]
+}
+}]);
+</script> <script id="xieg6Sie" src="https://cdn.viously.com/js/sdk/boot.js"></script> <script type="text/javascript">
+var futuraApp_initHabillage=function(isFixed){isFixed = isFixed !== true ? isFixed : true; var el = document.querySelector("body");el.classList.add("ctWallpaper");}
+var futuraApp_initHabillageFixed=function(){futuraApp_initHabillage(true);}
+var futuraApp_initHabillageNonFixed=function(){futuraApp_initHabillage(false);}
+</script> <script data-cmp-src="https://forums.futura-sciences.com/clientscript/grvty/tag.js" data-cmp-vendor="501" data-cmp-purposes="1,2,3,4,7,9" async="true"></script> <script type="text/javascript">
+  window._taboola = window._taboola || [];
+  _taboola.push({other:'auto'});
+  !function (e, f, u, i) {
+    if (!document.getElementById(i)){
+      e.async = 1;
+      e.src = u;
+      e.id = i;
+      f.parentNode.insertBefore(e, f);
+    }
+  }(document.createElement('script'),
+  document.getElementsByTagName('script')[0],
+  '//cdn.taboola.com/libtrc/futurasciences/loader.js',
+  'tb_loader_script');
+  if(window.performance && typeof window.performance.mark == 'function')
+    {window.performance.mark('tbl_ic');}
+</script> <style type="text/css">
+div[data-actirise-slot="top-page"]{
+  display: none;
+  margin: 10px auto;
+}
+@media screen and (min-width: 770px){
+  div[data-actirise-slot="top-page"].device-desktop{
+    display: flex !important;
+    width: 100%;
+    min-height: 250px;
+  }
+}
+</style> <link rel="alternate" type="application/rss+xml" title="Forum FS Generation Flux RSS" href="https://forums.futura-sciences.com/external.php?type=RSS2" /> <link rel="alternate" type="application/rss+xml" title="Forum FS Generation - Physique - Flux RSS" href="https://forums.futura-sciences.com/external.php?type=RSS2&amp;forumids=32" /> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/main-rollup.css?d=1788629275" /> <!--[if lt IE 8]> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/popupmenu-ie.css?d=1788629275" /> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/vbulletin-ie.css?d=1788629275" /> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/vbulletin-chrome-ie.css?d=1788629275" /> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/vbulletin-formcontrols-ie.css?d=1788629275" /> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/editor-ie.css?d=1788629275" /> <![endif]-->  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PRD363M');</script>   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PRD363M"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>  <meta name="description" content="Bonjour, Soit une paroi homogène infinie d'épaisseur constituée d'un matériau de masse volumique , ayant un coefficient de diffusion et une chaleur" /> <title> Etude thermique d'une paroi en régime harmonique</title> <link rel="canonical" href="/physique/161272-etude-thermique-dune-paroi-regime-harmonique.html" /> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/showthread-rollup.css?d=1788629275" /> <!--[if lt IE 8]><link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/toolsmenu-ie.css?d=1788629275" /> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/postlist-ie.css?d=1788629275" /> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/showthread-ie.css?d=1788629275" /> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/postbit-ie.css?d=1788629275" /> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/poll-ie.css?d=1788629275" /><![endif]--> <link rel="stylesheet" type="text/css" href="https://forums.futura-sciences.com/clientscript/vbulletin_css/style00041l/additional.css?d=1788629275" /> <link href='https://forums.futura-sciences.com/images/SultanThemeVB4R/css/STbase.css' rel='stylesheet' type='text/css' /> <link href='https://forums.futura-sciences.com/images/SultanThemeVB4R/css/st-responsive.css' rel='stylesheet' type='text/css' /> <link href='https://forums.futura-sciences.com/images/SultanThemeVB4R/font/Montserrat/stylesheet.css' rel='stylesheet' type='text/css' /> <link href='https://forums.futura-sciences.com/images/SultanThemeVB4R/font/MontserratLight/stylesheet.css' rel='stylesheet' type='text/css' /> <style type="text/css">@font-face {font-family:'Open Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/open-sans/5.2.7/cyrillic/400/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/open-sans/5.2.7/latin-ext/400/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/open-sans/5.2.7/vietnamese/400/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/open-sans/5.2.7/greek-ext/400/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/open-sans/5.2.7/cyrillic-ext/400/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/open-sans/5.2.7/hebrew/400/normal.woff2);unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/open-sans/5.2.7/latin/400/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/open-sans/5.2.7/math/400/normal.woff2);unicode-range:U+0302-0303,U+0305,U+0307-0308,U+0310,U+0312,U+0315,U+031A,U+0326-0327,U+032C,U+032F-0330,U+0332-0333,U+0338,U+033A,U+0346,U+034D,U+0391-03A1,U+03A3-03A9,U+03B1-03C9,U+03D1,U+03D5-03D6,U+03F0-03F1,U+03F4-03F5,U+2016-2017,U+2034-2038,U+203C,U+2040,U+2043,U+2047,U+2050,U+2057,U+205F,U+2070-2071,U+2074-208E,U+2090-209C,U+20D0-20DC,U+20E1,U+20E5-20EF,U+2100-2112,U+2114-2115,U+2117-2121,U+2123-214F,U+2190,U+2192,U+2194-21AE,U+21B0-21E5,U+21F1-21F2,U+21F4-2211,U+2213-2214,U+2216-22FF,U+2308-230B,U+2310,U+2319,U+231C-2321,U+2336-237A,U+237C,U+2395,U+239B-23B7,U+23D0,U+23DC-23E1,U+2474-2475,U+25AF,U+25B3,U+25B7,U+25BD,U+25C1,U+25CA,U+25CC,U+25FB,U+266D-266F,U+27C0-27FF,U+2900-2AFF,U+2B0E-2B11,U+2B30-2B4C,U+2BFE,U+3030,U+FF5B,U+FF5D,U+1D400-1D7FF,U+1EE00-1EEFF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/open-sans/5.2.7/symbols/400/normal.woff2);unicode-range:U+0001-000C,U+000E-001F,U+007F-009F,U+20DD-20E0,U+20E2-20E4,U+2150-218F,U+2190,U+2192,U+2194-2199,U+21AF,U+21E6-21F0,U+21F3,U+2218-2219,U+2299,U+22C4-22C6,U+2300-243F,U+2440-244A,U+2460-24FF,U+25A0-27BF,U+2800-28FF,U+2921-2922,U+2981,U+29BF,U+29EB,U+2B00-2BFF,U+4DC0-4DFF,U+FFF9-FFFB,U+10140-1018E,U+10190-1019C,U+101A0,U+101D0-101FD,U+102E0-102FB,U+10E60-10E7E,U+1D2C0-1D2D3,U+1D2E0-1D37F,U+1F000-1F0FF,U+1F100-1F1AD,U+1F1E6-1F1FF,U+1F30D-1F30F,U+1F315,U+1F31C,U+1F31E,U+1F320-1F32C,U+1F336,U+1F378,U+1F37D,U+1F382,U+1F393-1F39F,U+1F3A7-1F3A8,U+1F3AC-1F3AF,U+1F3C2,U+1F3C4-1F3C6,U+1F3CA-1F3CE,U+1F3D4-1F3E0,U+1F3ED,U+1F3F1-1F3F3,U+1F3F5-1F3F7,U+1F408,U+1F415,U+1F41F,U+1F426,U+1F43F,U+1F441-1F442,U+1F444,U+1F446-1F449,U+1F44C-1F44E,U+1F453,U+1F46A,U+1F47D,U+1F4A3,U+1F4B0,U+1F4B3,U+1F4B9,U+1F4BB,U+1F4BF,U+1F4C8-1F4CB,U+1F4D6,U+1F4DA,U+1F4DF,U+1F4E3-1F4E6,U+1F4EA-1F4ED,U+1F4F7,U+1F4F9-1F4FB,U+1F4FD-1F4FE,U+1F503,U+1F507-1F50B,U+1F50D,U+1F512-1F513,U+1F53E-1F54A,U+1F54F-1F5FA,U+1F610,U+1F650-1F67F,U+1F687,U+1F68D,U+1F691,U+1F694,U+1F698,U+1F6AD,U+1F6B2,U+1F6B9-1F6BA,U+1F6BC,U+1F6C6-1F6CF,U+1F6D3-1F6D7,U+1F6E0-1F6EA,U+1F6F0-1F6F3,U+1F6F7-1F6FC,U+1F700-1F7FF,U+1F800-1F80B,U+1F810-1F847,U+1F850-1F859,U+1F860-1F887,U+1F890-1F8AD,U+1F8B0-1F8BB,U+1F8C0-1F8C1,U+1F900-1F90B,U+1F93B,U+1F946,U+1F984,U+1F996,U+1F9E9,U+1FA00-1FA6F,U+1FA70-1FA7C,U+1FA80-1FA89,U+1FA8F-1FAC6,U+1FACE-1FADC,U+1FADF-1FAE9,U+1FAF0-1FAF8,U+1FB00-1FBFF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:400;src:url(/cf-fonts/s/open-sans/5.2.7/greek/400/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/open-sans/5.2.7/greek/700/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/open-sans/5.2.7/hebrew/700/normal.woff2);unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/open-sans/5.2.7/vietnamese/700/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/open-sans/5.2.7/latin/700/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/open-sans/5.2.7/cyrillic/700/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/open-sans/5.2.7/math/700/normal.woff2);unicode-range:U+0302-0303,U+0305,U+0307-0308,U+0310,U+0312,U+0315,U+031A,U+0326-0327,U+032C,U+032F-0330,U+0332-0333,U+0338,U+033A,U+0346,U+034D,U+0391-03A1,U+03A3-03A9,U+03B1-03C9,U+03D1,U+03D5-03D6,U+03F0-03F1,U+03F4-03F5,U+2016-2017,U+2034-2038,U+203C,U+2040,U+2043,U+2047,U+2050,U+2057,U+205F,U+2070-2071,U+2074-208E,U+2090-209C,U+20D0-20DC,U+20E1,U+20E5-20EF,U+2100-2112,U+2114-2115,U+2117-2121,U+2123-214F,U+2190,U+2192,U+2194-21AE,U+21B0-21E5,U+21F1-21F2,U+21F4-2211,U+2213-2214,U+2216-22FF,U+2308-230B,U+2310,U+2319,U+231C-2321,U+2336-237A,U+237C,U+2395,U+239B-23B7,U+23D0,U+23DC-23E1,U+2474-2475,U+25AF,U+25B3,U+25B7,U+25BD,U+25C1,U+25CA,U+25CC,U+25FB,U+266D-266F,U+27C0-27FF,U+2900-2AFF,U+2B0E-2B11,U+2B30-2B4C,U+2BFE,U+3030,U+FF5B,U+FF5D,U+1D400-1D7FF,U+1EE00-1EEFF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/open-sans/5.2.7/greek-ext/700/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/open-sans/5.2.7/cyrillic-ext/700/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/open-sans/5.2.7/latin-ext/700/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:700;src:url(/cf-fonts/s/open-sans/5.2.7/symbols/700/normal.woff2);unicode-range:U+0001-000C,U+000E-001F,U+007F-009F,U+20DD-20E0,U+20E2-20E4,U+2150-218F,U+2190,U+2192,U+2194-2199,U+21AF,U+21E6-21F0,U+21F3,U+2218-2219,U+2299,U+22C4-22C6,U+2300-243F,U+2440-244A,U+2460-24FF,U+25A0-27BF,U+2800-28FF,U+2921-2922,U+2981,U+29BF,U+29EB,U+2B00-2BFF,U+4DC0-4DFF,U+FFF9-FFFB,U+10140-1018E,U+10190-1019C,U+101A0,U+101D0-101FD,U+102E0-102FB,U+10E60-10E7E,U+1D2C0-1D2D3,U+1D2E0-1D37F,U+1F000-1F0FF,U+1F100-1F1AD,U+1F1E6-1F1FF,U+1F30D-1F30F,U+1F315,U+1F31C,U+1F31E,U+1F320-1F32C,U+1F336,U+1F378,U+1F37D,U+1F382,U+1F393-1F39F,U+1F3A7-1F3A8,U+1F3AC-1F3AF,U+1F3C2,U+1F3C4-1F3C6,U+1F3CA-1F3CE,U+1F3D4-1F3E0,U+1F3ED,U+1F3F1-1F3F3,U+1F3F5-1F3F7,U+1F408,U+1F415,U+1F41F,U+1F426,U+1F43F,U+1F441-1F442,U+1F444,U+1F446-1F449,U+1F44C-1F44E,U+1F453,U+1F46A,U+1F47D,U+1F4A3,U+1F4B0,U+1F4B3,U+1F4B9,U+1F4BB,U+1F4BF,U+1F4C8-1F4CB,U+1F4D6,U+1F4DA,U+1F4DF,U+1F4E3-1F4E6,U+1F4EA-1F4ED,U+1F4F7,U+1F4F9-1F4FB,U+1F4FD-1F4FE,U+1F503,U+1F507-1F50B,U+1F50D,U+1F512-1F513,U+1F53E-1F54A,U+1F54F-1F5FA,U+1F610,U+1F650-1F67F,U+1F687,U+1F68D,U+1F691,U+1F694,U+1F698,U+1F6AD,U+1F6B2,U+1F6B9-1F6BA,U+1F6BC,U+1F6C6-1F6CF,U+1F6D3-1F6D7,U+1F6E0-1F6EA,U+1F6F0-1F6F3,U+1F6F7-1F6FC,U+1F700-1F7FF,U+1F800-1F80B,U+1F810-1F847,U+1F850-1F859,U+1F860-1F887,U+1F890-1F8AD,U+1F8B0-1F8BB,U+1F8C0-1F8C1,U+1F900-1F90B,U+1F93B,U+1F946,U+1F984,U+1F996,U+1F9E9,U+1FA00-1FA6F,U+1FA70-1FA7C,U+1FA80-1FA89,U+1FA8F-1FAC6,U+1FACE-1FADC,U+1FADF-1FAE9,U+1FAF0-1FAF8,U+1FB00-1FBFF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/open-sans/5.2.7/cyrillic-ext/600/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/open-sans/5.2.7/cyrillic/600/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/open-sans/5.2.7/greek/600/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/open-sans/5.2.7/latin/600/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/open-sans/5.2.7/math/600/normal.woff2);unicode-range:U+0302-0303,U+0305,U+0307-0308,U+0310,U+0312,U+0315,U+031A,U+0326-0327,U+032C,U+032F-0330,U+0332-0333,U+0338,U+033A,U+0346,U+034D,U+0391-03A1,U+03A3-03A9,U+03B1-03C9,U+03D1,U+03D5-03D6,U+03F0-03F1,U+03F4-03F5,U+2016-2017,U+2034-2038,U+203C,U+2040,U+2043,U+2047,U+2050,U+2057,U+205F,U+2070-2071,U+2074-208E,U+2090-209C,U+20D0-20DC,U+20E1,U+20E5-20EF,U+2100-2112,U+2114-2115,U+2117-2121,U+2123-214F,U+2190,U+2192,U+2194-21AE,U+21B0-21E5,U+21F1-21F2,U+21F4-2211,U+2213-2214,U+2216-22FF,U+2308-230B,U+2310,U+2319,U+231C-2321,U+2336-237A,U+237C,U+2395,U+239B-23B7,U+23D0,U+23DC-23E1,U+2474-2475,U+25AF,U+25B3,U+25B7,U+25BD,U+25C1,U+25CA,U+25CC,U+25FB,U+266D-266F,U+27C0-27FF,U+2900-2AFF,U+2B0E-2B11,U+2B30-2B4C,U+2BFE,U+3030,U+FF5B,U+FF5D,U+1D400-1D7FF,U+1EE00-1EEFF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/open-sans/5.2.7/symbols/600/normal.woff2);unicode-range:U+0001-000C,U+000E-001F,U+007F-009F,U+20DD-20E0,U+20E2-20E4,U+2150-218F,U+2190,U+2192,U+2194-2199,U+21AF,U+21E6-21F0,U+21F3,U+2218-2219,U+2299,U+22C4-22C6,U+2300-243F,U+2440-244A,U+2460-24FF,U+25A0-27BF,U+2800-28FF,U+2921-2922,U+2981,U+29BF,U+29EB,U+2B00-2BFF,U+4DC0-4DFF,U+FFF9-FFFB,U+10140-1018E,U+10190-1019C,U+101A0,U+101D0-101FD,U+102E0-102FB,U+10E60-10E7E,U+1D2C0-1D2D3,U+1D2E0-1D37F,U+1F000-1F0FF,U+1F100-1F1AD,U+1F1E6-1F1FF,U+1F30D-1F30F,U+1F315,U+1F31C,U+1F31E,U+1F320-1F32C,U+1F336,U+1F378,U+1F37D,U+1F382,U+1F393-1F39F,U+1F3A7-1F3A8,U+1F3AC-1F3AF,U+1F3C2,U+1F3C4-1F3C6,U+1F3CA-1F3CE,U+1F3D4-1F3E0,U+1F3ED,U+1F3F1-1F3F3,U+1F3F5-1F3F7,U+1F408,U+1F415,U+1F41F,U+1F426,U+1F43F,U+1F441-1F442,U+1F444,U+1F446-1F449,U+1F44C-1F44E,U+1F453,U+1F46A,U+1F47D,U+1F4A3,U+1F4B0,U+1F4B3,U+1F4B9,U+1F4BB,U+1F4BF,U+1F4C8-1F4CB,U+1F4D6,U+1F4DA,U+1F4DF,U+1F4E3-1F4E6,U+1F4EA-1F4ED,U+1F4F7,U+1F4F9-1F4FB,U+1F4FD-1F4FE,U+1F503,U+1F507-1F50B,U+1F50D,U+1F512-1F513,U+1F53E-1F54A,U+1F54F-1F5FA,U+1F610,U+1F650-1F67F,U+1F687,U+1F68D,U+1F691,U+1F694,U+1F698,U+1F6AD,U+1F6B2,U+1F6B9-1F6BA,U+1F6BC,U+1F6C6-1F6CF,U+1F6D3-1F6D7,U+1F6E0-1F6EA,U+1F6F0-1F6F3,U+1F6F7-1F6FC,U+1F700-1F7FF,U+1F800-1F80B,U+1F810-1F847,U+1F850-1F859,U+1F860-1F887,U+1F890-1F8AD,U+1F8B0-1F8BB,U+1F8C0-1F8C1,U+1F900-1F90B,U+1F93B,U+1F946,U+1F984,U+1F996,U+1F9E9,U+1FA00-1FA6F,U+1FA70-1FA7C,U+1FA80-1FA89,U+1FA8F-1FAC6,U+1FACE-1FADC,U+1FADF-1FAE9,U+1FAF0-1FAF8,U+1FB00-1FBFF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/open-sans/5.2.7/hebrew/600/normal.woff2);unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/open-sans/5.2.7/greek-ext/600/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/open-sans/5.2.7/vietnamese/600/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Open Sans';font-style:normal;font-weight:600;src:url(/cf-fonts/s/open-sans/5.2.7/latin-ext/600/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}</style> <link rel="stylesheet" href="https://forums.futura-sciences.com/images/SultanThemeVB4R/font/STselection/style.css" /> <!--[if lt IE 8]> <link rel="stylesheet" href="https://forums.futura-sciences.com/images/SultanThemeVB4R/font/STselection/ie7/ie7.css" /> <![endif]--> <script type="text/javascript">
+// Called by Adapt.js
+function myCallback(i, width) {
+  // Alias HTML tag.
+  var html = document.documentElement;
+
+  // Find all instances of range_NUMBER and kill 'em.
+  html.className = html.className.replace(/(\s+)?range_\d/g, '');
+
+  // Check for valid range.
+  if (i > -1) {
+    // Add class="range_NUMBER"
+    html.className += ' range_' + i;
+  }
+
+  // Note: Not making use of width here, but I'm sure
+  // you could think of an interesting way to use it.
+}
+
+// Edit to suit your needs.
+var ADAPT_CONFIG = {
+  // false = Only run once, when page first loads.
+  // true = Change on window resize and page tilt.
+  dynamic: true,
+
+  // Optional callback... myCallback(i, width)
+  callback: myCallback,
+
+  // First range entry is the minimum.
+  // Last range entry is the maximum.
+  // Separate ranges by "to" keyword.
+  range: [
+    '0 to 320',
+    '320 to 480',
+    '480 to 780',
+    '780 to 980',
+    '980 to 1280',
+    '1280'
+  ]
+};
+</script> <script type="text/javascript" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/js/adapt.min.js"></script> <script type="text/javascript">
+  'article aside footer header nav section time'.replace(/\w+/g,function(n){document.createElement(n)})
+</script> <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.0/jquery.min.js"></script> <script type="text/javascript">
+jQuery(function(){
+    jQuery("html[lang=ar]").attr("dir", "rtl")
+            .find("body").addClass("RTLsupport");
+    jQuery(".mobilenavblock").css("display","none");
+});
+</script> <link href='https://forums.futura-sciences.com/images/SultanThemeVB4R/css/st-responsive-rtl.css' rel='stylesheet' type='text/css' /> </head> <body> <div id="toplinks" class="toplinks"> <ul class="nouser"> <li class="loginforum"> <script type="text/javascript" src="https://forums.futura-sciences.com/clientscript/vbulletin_md5.js?v="></script> <form id="navbar_loginform" action="/login.php?do=login" method="post" onsubmit="md5hash(vb_login_password, vb_login_md5password, vb_login_md5password_utf, 0)"> <fieldset id="logindetails" class="logindetails"> <input type="text" class="textbox default-value" name="vb_login_username" id="navbar_username" size="10" accesskey="u" tabindex="101" value="Identifiant" /> <input type="password" class="textbox" tabindex="102" name="vb_login_password" id="navbar_password" size="10" /> <input type="text" class="textbox default-value" tabindex="102" name="vb_login_password_hint" id="navbar_password_hint" size="10" value="Mot de passe" style="display:none;" /> <label for="cb_cookieuser_navbar"><input type="checkbox" name="cookieuser" value="1" id="cb_cookieuser_navbar" class="cb_cookieuser_navbar" accesskey="c" tabindex="103" /> Se souvenir de moi ?</label> <input type="submit" class="loginbutton" tabindex="104" value="S'identifier" title="Insérez votre identifiant et mot de passe dans les cases correspondantes pour vous connecter, ou cliquez sur le bouton « S'inscrire » pour créer un profil personnel." accesskey="s" /> </fieldset> <input type="hidden" name="s" value="f84a78c2a4c97c632d43567a10f269a6" /> <input type="hidden" name="securitytoken" value="guest" /> <input type="hidden" name="do" value="login" /> <input type="hidden" name="vb_login_md5password" /> <input type="hidden" name="vb_login_md5password_utf" /> </form> <script type="text/javascript">
+			YAHOO.util.Dom.setStyle('navbar_password_hint', "display", "inline");
+			YAHOO.util.Dom.setStyle('navbar_password', "display", "none");
+			vB_XHTML_Ready.subscribe(function()
+			{
+			//
+				YAHOO.util.Event.on('navbar_username', "focus", navbar_username_focus);
+				YAHOO.util.Event.on('navbar_username', "blur", navbar_username_blur);
+				YAHOO.util.Event.on('navbar_password_hint', "focus", navbar_password_hint);
+				YAHOO.util.Event.on('navbar_password', "blur", navbar_password);
+			});
+			
+			function navbar_username_focus(e)
+			{
+			//
+				var textbox = YAHOO.util.Event.getTarget(e);
+				if (textbox.value == 'Identifiant')
+				{
+				//
+					textbox.value='';
+					textbox.style.color='';
+				}
+			}
+
+			function navbar_username_blur(e)
+			{
+			//
+				var textbox = YAHOO.util.Event.getTarget(e);
+				if (textbox.value == '')
+				{
+				//
+					textbox.value='Identifiant';
+					textbox.style.color='#777777';
+				}
+			}
+			
+			function navbar_password_hint(e)
+			{
+			//
+				var textbox = YAHOO.util.Event.getTarget(e);
+				
+				YAHOO.util.Dom.setStyle('navbar_password_hint', "display", "none");
+				YAHOO.util.Dom.setStyle('navbar_password', "display", "inline");
+				YAHOO.util.Dom.get('navbar_password').focus();
+			}
+
+			function navbar_password(e)
+			{
+			//
+				var textbox = YAHOO.util.Event.getTarget(e);
+				
+				if (textbox.value == '')
+				{
+					YAHOO.util.Dom.setStyle('navbar_password_hint', "display", "inline");
+					YAHOO.util.Dom.setStyle('navbar_password', "display", "none");
+				}
+			}
+			</script> </li> <li class="help"><a href="https://www.futura-sciences.com">Retour sur Futura</a></li> <li class="register"><a href="/register.php" rel="nofollow"><i class="material-icons">&#xE52D;</i>S'inscrire</a></li> </ul> </div> <div id="ctBoc"> <div id="page_wrap"> <div id="header" class="floatcontainer doc_header"> <div><a name="top" href="/" class="logo-image"><img src="https://cdn.futura-sciences.com/sources/mkt/Futura_Logo_Container_200.jpg" alt="Forum FS Generation - Powered by vBulletin" /></a></div> <div class="ad_global_header"> </div> </div> <div class="body_wrapper">  </div> <div class="body_wrapper"> <div id="breadcrumb" class="breadcrumb"> <ul class="floatcontainer"> <li class="navbithome"><a href="/" accesskey="1"><img src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/navbit-home.png" alt="Accueil" /></a></li> <li class="navbit"><a href="/">Forum</a></li> <li class="navbit"><a href="/futura-sciences-forums-de-science/">Futura-Sciences : les forums de la science</a></li> <li class="navbit"><a href="/matiere/">MATIERE</a></li> <li class="navbit"><a href="/physique/">Physique</a></li> <li class="navbit lastnavbit"><span> Etude thermique d'une paroi en régime harmonique</span></li> </ul> <hr /> </div> <div id="above_postlist" class="above_postlist"> <a rel="nofollow" href="/newreply.php?p=1241155&amp;noquote=1" class="newcontent_textcontrol" id="newreplylink_top"><span><i class="material-icons">&#xE0D8;</i></span> Répondre à la discussion</a> <img style="display:none" id="progress_newreplylink_top" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> <div id="pagination_top" class="pagination_top"> <div id="postpagestats_above" class="postpagestats">
+				Affichage des résultats 1 à 25 sur 25
+			</div> </div> </div> <div id="pagetitle" class="pagetitle"> <h1> <span class="threadtitle">Etude thermique d'une paroi en régime harmonique</span> </h1> </div> <br /><div align="center" style="border-bottom:1px solid #C8C8C8;padding-bottom:10px;margin-top:-15px">   <div style='display:none;' class="Wallpaper"></div>  <div data-actirise-slot="top-page" class="device-desktop ads"></div>  </div><br /> <div id="postlist_wrapper" class="with-sidebar"> <div id="postlist" class="postlist restrain"> <ol id="posts" class="posts" start="1"> <li class="postbitlegacy postbitim postcontainer old" id="post_1238718">  <div class="posthead"> <span class="postdate old"> <span class="date">17/08/2007,&nbsp;<span class="time">16h32</span></span> </span> <span class="nodecontrols">
+				
+					#1
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";>invite359f3846</span> </div> <span class="usertitle"> </span> <span class="rank"><img src="https://forums.futura-sciences.com/images/ranks/insatiable.gif" alt="" border="" /></span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1238718" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>janvier 1970</dd> <dt>Messages</dt> <dd>493</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Etude thermique d'une paroi en régime harmonique
+				</h2> <br />  <div style='display:none;' class="Mobile_Pos1"></div>
+------
+<br /><br /> <div class="content"> <div id="post_message_1238718"> <blockquote class="postcontent restore ">
+							Bonjour,<br /> <br />
+Soit une paroi homogène infinie d'épaisseur <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?e"> constituée d'un matériau de masse volumique <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?\rho">, ayant un coefficient de diffusion <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?\lambda"> et une chaleur massique <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?C_p">.<br /> <br />
+La paroi est soumise sur son côté gauche (en x=0) a une température:<br /> <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?T_g(t) = A \; \cos(w \; t)"><br /> <br />
+Comment va évoluer la température sur le côté droit (en x=e) de la paroi?<br /> <br />
+Je m'attends à ce qu'elle ait la forme:<br /> <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?T_d(t) = A \; \alpha \; \cos(w \; t + \phi)"><br />
+avec <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?\alpha"> un facteur d'amortissement<br />
+et <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?\phi"> un déphasage<br /> <br />
+Un très grand merci!<br /> <u><br />
+Equation de la chaleur (monodimensionnelle):</u><br /> <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?\frac{\partial T}{\partial t} = \frac{\lambda}{Cp \; \rho} \; \frac{\partial^2 T}{\partial x^2}"> </blockquote> <br />
+----- 
+<br />  <div id='optidigital-adslot-Native_1' style='display:none;' class="Native_1"></div>  </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1238718" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1238718" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1238736">  <div class="posthead"> <span class="postdate old"> <span class="date">17/08/2007,&nbsp;<span class="time">16h52</span></span> </span> <span class="nodecontrols">
+				
+					#2
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:rgb(70,100,160);'><b>obi76</span></b></span> </div> <span class="usertitle"> </span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1238736" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>mai 2007</dd> <dt>Localisation</dt> <dd>Normandie</dd> <dt>Âge</dt> <dd>41</dd> <dt>Messages</dt> <dd>17&nbsp;669</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1238736"> <blockquote class="postcontent restore ">
+							C'est une equation diff du 2° ordre, donc il faut 2 conditions limites.<br />
+On a la première (variation de température de la première paroi), la seconde equation devrai être le coefficient de convection de la seconde paroi.<br />
+La première condition limite nous donnera la température effectivement, la seconde le gradient de température, ce qui nous permettra de déterminer les 2 inconnues de la résolution.<br /> <br />
+D'où ma question : l'équation n'étant pas soluble sans le coefficient de convection, le connais-tu ?
+						</blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1238736" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1238736" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1238792">  <div class="posthead"> <span class="postdate old"> <span class="date">17/08/2007,&nbsp;<span class="time">17h31</span></span> </span> <span class="nodecontrols">
+				
+					#3
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:rgb(70,100,160);'><b>obi76</span></b></span> </div> <span class="usertitle"> </span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1238792" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>mai 2007</dd> <dt>Localisation</dt> <dd>Normandie</dd> <dt>Âge</dt> <dd>41</dd> <dt>Messages</dt> <dd>17&nbsp;669</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1238792"> <blockquote class="postcontent restore ">
+							Si ça peut t'aider c'est en <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?W.m^{-2}.K{-1}"> </blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1238792" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1238792" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1238802">  <div class="posthead"> <span class="postdate old"> <span class="date">17/08/2007,&nbsp;<span class="time">17h35</span></span> </span> <span class="nodecontrols">
+				
+					#4
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:rgb(70,100,160);'><b>obi76</span></b></span> </div> <span class="usertitle"> </span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1238802" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>mai 2007</dd> <dt>Localisation</dt> <dd>Normandie</dd> <dt>Âge</dt> <dd>41</dd> <dt>Messages</dt> <dd>17&nbsp;669</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow has_after_content"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1238802"> <blockquote class="postcontent restore ">
+							Trouvé :<br /> <br />
+- conductivité du béton l = 1,1 W.m-1.K-1,<br />
+- résistance thermique superficielle interne : 1/hi = ri = 0,11 m2.K.W-1,<br />
+- résistance thermique superficielle externe : 1/he = re = 0,06 m2.K.W-1<br /> <br />
+le coeff de convection est de <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?16,66 W.m{-2}.K{-1}"> </blockquote> </div> </div> </div> <div class="after_content">  <blockquote class="postcontent lastedited">
+					
+						Dernière modification par obi76 ; 17/08/2007 à <span class="time">17h39</span>.
+					
+					
+				</blockquote>  </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1238802" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1238802" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1238802"> <div class="posthead"> <span class="postdate old"> <span class="date">Aujourd'hui </span> </span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";>A voir en vidéo sur Futura</span> </div> </div> <div class="postbody"> <div class="postrow"> <div class="content"> <div id="post_message_1238802"> <blockquote class="postcontent restore "> <div class="vsly-player" id="PLFB3OH-PCR01" data-template="PVmbP2Bp1LSAR" data-vast-primary-custom-macro="&cust_params=[AJOUTER DYNAMIQUEMENT VOS ADS_PARAMS]" data-vast-passback-custom-macro="&cust_params=[AJOUTER DYNAMIQUEMENT VOS ADS_PARAMS]" style="background:#ddd;padding-top:56.25%;font-size:0;position:relative;overflow:hidden;width:100%;"></div>  </blockquote> </div> </div> </div> <div class="after_content"> </div> <div class="cleardiv"></div> </div> </div> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1238803">  <div class="posthead"> <span class="postdate old"> <span class="date">17/08/2007,&nbsp;<span class="time">17h35</span></span> </span> <span class="nodecontrols">
+				
+					#5
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";>invite359f3846</span> </div> <span class="usertitle"> </span> <span class="rank"><img src="https://forums.futura-sciences.com/images/ranks/insatiable.gif" alt="" border="" /></span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1238803" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>janvier 1970</dd> <dt>Messages</dt> <dd>493</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1238803"> <blockquote class="postcontent restore ">
+							Ah zut! Pourtant, je viens de solutionner l'équation mdr <img src="https://forums.futura-sciences.com/images/smilies/whistling.gif" border="0" alt="" title="moi ?" class="inlineimg" />... J'ai encore certainement dû laisser qqchose. Je vais scanner ça de suite et je t'envoie mon calcul (les résultats ont l'air correct; p-e ai-je laissé tomber une partie de la solution)...
+						</blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1238803" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1238803" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1238819">  <div class="posthead"> <span class="postdate old"> <span class="date">17/08/2007,&nbsp;<span class="time">17h52</span></span> </span> <span class="nodecontrols">
+				
+					#6
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";>invite359f3846</span> </div> <span class="usertitle"> </span> <span class="rank"><img src="https://forums.futura-sciences.com/images/ranks/insatiable.gif" alt="" border="" /></span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1238819" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>janvier 1970</dd> <dt>Messages</dt> <dd>493</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1238819"> <blockquote class="postcontent restore "> <a rel="nofollow" href="http://img407.imageshack.us/my.php?image=paroi1wa1.jpg" target="_blank"><img src="http://img407.imageshack.us/img407/10/paroi1wa1.th.jpg" border="0" alt="" /></a><br /> <a rel="nofollow" href="http://img201.imageshack.us/my.php?image=paroi2um3.jpg" target="_blank"><img src="http://img201.imageshack.us/img201/3066/paroi2um3.th.jpg" border="0" alt="" /></a><br /> <a rel="nofollow" href="http://img201.imageshack.us/my.php?image=paroi3mj5.jpg" target="_blank"><img src="http://img201.imageshack.us/img201/6443/paroi3mj5.th.jpg" border="0" alt="" /></a><br /> <br />
+Dites-moi ce que vous en pensez!
+						</blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1238819" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1238819" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1238846">  <div class="posthead"> <span class="postdate old"> <span class="date">17/08/2007,&nbsp;<span class="time">18h13</span></span> </span> <span class="nodecontrols">
+				
+					#7
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:rgb(70,100,160);'><b>obi76</span></b></span> </div> <span class="usertitle"> </span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1238846" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>mai 2007</dd> <dt>Localisation</dt> <dd>Normandie</dd> <dt>Âge</dt> <dd>41</dd> <dt>Messages</dt> <dd>17&nbsp;669</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1238846"> <blockquote class="postcontent restore ">
+							Ha ok, non c'est que dans ton hypothèse de départ tu considère une forme de T(x,t) dont tu dis volontairement (à tort ou a raison je ne sais pas) que les 2 inconnues sont nulles (à priori c'est ça puisqu'elles n'apparaissent pas).
+						</blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1238846" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1238846" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1238886">  <div class="posthead"> <span class="postdate old"> <span class="date">17/08/2007,&nbsp;<span class="time">18h51</span></span> </span> <span class="nodecontrols">
+				
+					#8
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";>invite359f3846</span> </div> <span class="usertitle"> </span> <span class="rank"><img src="https://forums.futura-sciences.com/images/ranks/insatiable.gif" alt="" border="" /></span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1238886" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>janvier 1970</dd> <dt>Messages</dt> <dd>493</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1238886"> <blockquote class="postcontent restore ">
+							Oui voilà par contre ce qui me turlupinne un peu c'est que je n'obtiens pas les mêmes valeurs que pour la méthode de Camia:<br /> <a rel="nofollow" href="http://archi.climatic.free.fr/01questce.html" target="_blank">http://archi.climatic.free.fr/01questce.html</a> </blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1238886" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1238886" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1238927">  <div class="posthead"> <span class="postdate old"> <span class="date">17/08/2007,&nbsp;<span class="time">19h14</span></span> </span> <span class="nodecontrols">
+				
+					#9
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";>invite359f3846</span> </div> <span class="usertitle"> </span> <span class="rank"><img src="https://forums.futura-sciences.com/images/ranks/insatiable.gif" alt="" border="" /></span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1238927" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>janvier 1970</dd> <dt>Messages</dt> <dd>493</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1238927"> <blockquote class="postcontent restore ">
+							En remplaçant <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?w"> par <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?\frac{2 \; \pi}{T}">, on retombe à peu de chose près sur les mêmes formules...<br />
+En ce qui concerne, le déphasage j'ai:<br /> <br /> <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?1,772 \; e \; \sqrt{\frac{Cp}{\lambda}} = \sqrt{\pi \; \rho} \; e \; \sqrt{\frac{Cp}{\lambda}}"><br /> <br />
+1,772 serait alors égal à <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?\sqrt{\pi \; \rho}"> ? <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?\rho"> est alors égale 1 kg/m³...<br /> <br />
+et pour le gain (je n'arrive pas bien à lire la formule sur le site):<br /> <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?2 \; \exp^{- \sqrt{\pi} \; \sqrt{\frac{Cp}{\lambda}} \; e} = \exp^{- \sqrt{\pi} \; \sqrt{\frac{Cp}{\lambda}} \; e \; \sqrt{\rho}}"><br /> <br />
+Je ne vois pas alors d'où peut venir ce coefficient 2! Sinon je tombe pile sur la même formule <img src="https://forums.futura-sciences.com/images/smilies/Bravo1.gif" border="0" alt="" title="bravo" class="inlineimg" /><br /> <br />
+Note: il manque une racine pour mon coefficient alpha dans mes notes scannées. De plus, il ne faut pas de signe pour mon coefficient de déphasage...
+						</blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1238927" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1238927" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1238962">  <div class="posthead"> <span class="postdate old"> <span class="date">17/08/2007,&nbsp;<span class="time">19h31</span></span> </span> <span class="nodecontrols">
+				
+					#10
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";>invite359f3846</span> </div> <span class="usertitle"> </span> <span class="rank"><img src="https://forums.futura-sciences.com/images/ranks/insatiable.gif" alt="" border="" /></span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1238962" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>janvier 1970</dd> <dt>Messages</dt> <dd>493</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1238962"> <blockquote class="postcontent restore ">
+							A ton avis pour du multicouche ? Il me suffit d'appliquer successivement la formule ?
+						</blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1238962" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1238962" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1239338">  <div class="posthead"> <span class="postdate old"> <span class="date">18/08/2007,&nbsp;<span class="time">01h21</span></span> </span> <span class="nodecontrols">
+				
+					#11
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:rgb(70,100,160);'><b>obi76</span></b></span> </div> <span class="usertitle"> </span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1239338" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>mai 2007</dd> <dt>Localisation</dt> <dd>Normandie</dd> <dt>Âge</dt> <dd>41</dd> <dt>Messages</dt> <dd>17&nbsp;669</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow has_after_content"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1239338"> <blockquote class="postcontent restore ">
+							pour du multicouche je ne pense pas pour une raison simple, ici tu imposes la température, alors que si tu remet du béton à coté la condition limite (je deviens chiant avec mes conditions limites mais bon en simulation j'en ai besoin) ne seront plus les mêmes.<br />
+Tu n'impose pas la température de l'autre coté de ton mur, si tu met un autre mur tu imposerra le gradient le température.<br />
+la seconde formule à appliquer sera donc une formule te donnant le gradient de température à la sortie en fonction du gradient de température à l'entrée (condition de Dirichlet au lieu de Neumann).
+						</blockquote> </div> </div> </div> <div class="after_content">  <blockquote class="postcontent lastedited">
+					
+						Dernière modification par obi76 ; 18/08/2007 à <span class="time">01h24</span>.
+					
+					
+				</blockquote>  </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1239338" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1239338" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1239986">  <div class="posthead"> <span class="postdate old"> <span class="date">18/08/2007,&nbsp;<span class="time">17h40</span></span> </span> <span class="nodecontrols">
+				
+					#12
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";>invite359f3846</span> </div> <span class="usertitle"> </span> <span class="rank"><img src="https://forums.futura-sciences.com/images/ranks/insatiable.gif" alt="" border="" /></span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1239986" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>janvier 1970</dd> <dt>Messages</dt> <dd>493</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1239986"> <blockquote class="postcontent restore "> <div class="bbcode_container"> <div class="bbcode_quote"> <div class="quote_container"> <div class="bbcode_quote_container"></div> <div class="bbcode_postedby"> <img src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/quote_icon.png" alt="Citation" /> Envoyé par <strong>obi76</strong> <a href="/physique/161272-etude-thermique-dune-paroi-regime-harmonique.html#post1239338" rel="nofollow"><img class="inlineimg" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/buttons/viewpost-right.png" alt="Voir le message" /></a> </div> <div class="message">pour du multicouche je ne pense pas pour une raison simple, ici tu imposes la température</div> </div> </div> </div> Je ne crois pas! J'impose la température:<br /> <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?T(x,t) = T_{0} \; exp^{-i \; w \; t} \; f(x)"><br /> <br />
+la fonction f(x) &quot;module&quot; la température ...<br /> <br />
+D'aileurs, dans ma solution la valeur de celle-ci est égale à:<br /> <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?T0 \; . \; exp^{- \alpha . x}"><br />
+elle est multipliée par un facteur d'amortissement...<br /> <br /> <div class="bbcode_container"> <div class="bbcode_quote"> <div class="quote_container"> <div class="bbcode_quote_container"></div>
+			
+				 Tu n'impose pas la température de l'autre coté de ton mur, si tu met un autre mur tu imposerra le gradient le température.<br />
+la seconde formule à appliquer sera donc une formule te donnant le gradient de température à la sortie en fonction du gradient de température à l'entrée (condition de Dirichlet au lieu de Neumann).
+			
+		</div> </div> </div> Désolé je ne comprends pas <img src="https://forums.futura-sciences.com/images/smilies/sad.gif" border="0" alt="" title="Sad" class="inlineimg" /> </blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1239986" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1239986" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1239998">  <div class="posthead"> <span class="postdate old"> <span class="date">18/08/2007,&nbsp;<span class="time">17h51</span></span> </span> <span class="nodecontrols">
+				
+					#13
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:rgb(70,100,160);'><b>obi76</span></b></span> </div> <span class="usertitle"> </span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1239998" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>mai 2007</dd> <dt>Localisation</dt> <dd>Normandie</dd> <dt>Âge</dt> <dd>41</dd> <dt>Messages</dt> <dd>17&nbsp;669</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1239998"> <blockquote class="postcontent restore ">
+							Pour résoudre ton problème tu es parti de <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?T(0,t) = T_0 e^{i \omega t}"> si je me rappelle bien.<br />
+Ta température à la première paroi est donc imposée, de là tu en déduis f(x) etc.<br />
+La fonction que tu trouve, c'est donc la température que tu obtiens à T(e,t) (enfin c'est la fonction de transfert à travers le bloc).<br />
+or, cette fonction de transfert n'est pas la même selon que la condition limite en T(0,t) soit une température imposée ou un gradient imposé (en quel cas c'est le taux de convection qui joue).<br /> <br />
+Si tu colle un second bloc sur le premier, la TEMPERATURE que tu aura déduite à la sortie du premier bloc (T(e,t)) ne SERA PAS la température du second bloc à l'entrée, cette température te permettra de déduire la puissance  mise en jeu en fonction de la température à la sortie du premier bloc et de l'entrée du deuxième, ce qui n'a rien à voir du point de vue résolution !<br />
+C'est un peu comme si dans la résolution que tu as faite, au lieu de dire &quot;T(0,t) c'est ça&quot; tu disais &quot;la température de l'air à la surface du bloc est T(t)&quot;. Et là ça change tout car la résolution de ton équation devra tenir compte de la puissance émise (ou absorbée) par le bloc, ce qui n'était pas le cas précédemment.<br /> <br />
+Je me demande si en utilisant les résistances thermiques ce ne serai pas beaucoup plus simple par contre. <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?\frac {1}{R_{bloc}} = \frac {e}{\lambda S} + \frac{1}{h_e} + \frac {1}{h_{beton/beton}}<br />
+"><br />
+Tu as le  flux a travers le bloc : <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?\phi = R_{bloc} \Delta T"><br />
+Deux bloc contigus = 2 résistances en série, donc tu peux directement déduire la température après les 2 blocs.<br />
+Si c'est l'astuce que tu cherchais, regarde les résistances thermiques c'est plus pratique (et c'est magique <img src="https://forums.futura-sciences.com/images/smilies/icon10.gif" border="0" alt="" title="yes !" class="inlineimg" />) <a rel="nofollow" href="http://fr.wikipedia.org/wiki/R%C3%A9sistance_thermique" target="_blank">http://fr.wikipedia.org/wiki/R%C3%A9sistance_thermique</a> </blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1239998" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1239998" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1240008">  <div class="posthead"> <span class="postdate old"> <span class="date">18/08/2007,&nbsp;<span class="time">18h01</span></span> </span> <span class="nodecontrols">
+				
+					#14
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:rgb(70,100,160);'><b>obi76</span></b></span> </div> <span class="usertitle"> </span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1240008" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>mai 2007</dd> <dt>Localisation</dt> <dd>Normandie</dd> <dt>Âge</dt> <dd>41</dd> <dt>Messages</dt> <dd>17&nbsp;669</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1240008"> <blockquote class="postcontent restore ">
+							Quelques liens :<br /> <br /> <a rel="nofollow" href="http://mrw.wallonie.be/energieplus/CDRom/toitureplate/theorie/tptheochalparoi.htm" target="_blank">http://mrw.wallonie.be/energieplus/C...ochalparoi.htm</a><br /> <a rel="nofollow" href="http://www.iut-lannion.fr/LEMEN/Mpdoc/Cmther/thcincd.htm" target="_blank">http://www.iut-lannion.fr/LEMEN/Mpdo...er/thcincd.htm</a><br /> <br />
+Le deuxième contient toute la théorie de la résistance thermique <img src="https://forums.futura-sciences.com/images/smilies/sourire116.gif" border="0" alt="" title="clin d'oeil" class="inlineimg" /> (enfin toute... ce qui est amplement suffisant lol)
+						</blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1240008" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1240008" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1240040">  <div class="posthead"> <span class="postdate old"> <span class="date">18/08/2007,&nbsp;<span class="time">18h30</span></span> </span> <span class="nodecontrols">
+				
+					#15
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:green;font-weight:bold;'><b>Gilgamesh</b></span></span> </div> <span class="usertitle"> </span> <span class="rank"><b>Modérateur</b></span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1240040" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>janvier 2003</dd> <dt>Localisation</dt> <dd>Tyumen</dd> <dt>Âge</dt> <dd>56</dd> <dt>Messages</dt> <dd>15&nbsp;339</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow has_after_content"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1240040"> <blockquote class="postcontent restore ">
+							Dans un fil voisin, je me pose la question pour un pb un peu similaire :<br /> <br /> <a href="http://forums.futura-sciences.com/thread161334.html" target="_blank">http://forums.futura-sciences.com/thread161334.html</a><br /> <br /> <br />
+Entre deux parois de bois (0,75 m) j'ai un flux d'eau (épaisseur 1,5 m) assez lent qui circule a débit constant et vitesse décroissante. <br /> <br />
+La durée de parcours de la parois (0 --&gt; R) est longue, de l'ordre du mois. <br /> <br />
+J'ai à la fois un flux &quot;série&quot; : sandwich bois - eau - bois et un flux &quot;parallèle&quot; car l'eau en circulant emporte les calories reçue plus bas...<br /> <br />
+J'aimerais avoir des conseil sur la stratégie de résolution. Comment vous vous y prendriez ?<br /> <br /> <br />
+merci<br /> <br />
+a+
+						</blockquote> </div> </div> </div> <div class="after_content"> <blockquote class="signature restore"><div class="signaturecontainer">Parcours Etranges</div></blockquote> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1240040" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1240040" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1240081">  <div class="posthead"> <span class="postdate old"> <span class="date">18/08/2007,&nbsp;<span class="time">19h12</span></span> </span> <span class="nodecontrols">
+				
+					#16
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:rgb(70,100,160);'><b>obi76</span></b></span> </div> <span class="usertitle"> </span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1240081" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>mai 2007</dd> <dt>Localisation</dt> <dd>Normandie</dd> <dt>Âge</dt> <dd>41</dd> <dt>Messages</dt> <dd>17&nbsp;669</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1240081"> <blockquote class="postcontent restore ">
+							Dans ce cas c'est (encore) plus complexe vu que tu fais intervenir des transfert thermiques par rayonnement etc.<br /> <br />
+Bref, déjà si le débit d'eau est si faible, on peut le considérer comme négligeables face aux temps caractéristiques du transfert de chaleur.<br />
+De plus, tu ne travaille qu'avec des coefficients de convection.<br />
+Il te faudrai connaître le coefficient de convection vapeur / plaque et plaque / eau.<br />
+Pour la seconde plaque (en &quot;contact&quot; avec le vide) on utilisera la stationnarité du système.<br /> <br />
+En gros tu voudrai connaître le flux transmit par ton système.<br />
+pour cela utilise de même les résistances thermiques <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?\frac {1}{R_{th}} = \frac {1}{h_{vapeur/plaque}} + \frac {p}{\lambda_{plaque} S} + \frac {2}{h_{plaque/eau}} + \frac {p}{\lambda_{eau} S} "><br /> <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?\phi = R_{th} (T_{vapeur}-{T_{plaque2}})"> (plaque 2 au contact avec l'eau)<br />
+Le coefficient 2 c'est parce que tu as 2 interfaces plaque / eau.<br />
+cela te donnera 2 inconnues : le flux (en W) reçu par la seconde plaque et la température de la seconde plaque en contact avec l'eau.<br />
+Ensuite, en admettant ton système comme stationnaire, la puissance reçue et la puissance rayonnée par la seconde plaque est la même.<br />
+Ton équation d'émission par IR en fonction de la température de la plaque <b><u>en contact avec le vide</u></b> et l'équation que je t'ai donnée avant te permettront de connaître les 2 inconnues (dans le cas d'une stationnarité j'insiste sinon ce n'est plus valable et beaucoup plus complexe), càd la température de la plaque 2 au contact avec le vide et sa température entre la plaque et l'eau (ce qui te permettra de déduire toutes les autres températures, le flux reste égal dans tout ton système, pas d'accumulation de chaleur).<br />
+En fait le but c'est &quot;juste&quot; de connaître la température en surface de la plaque 2 qui permette d'avoir un état stationnaire, cela te donnera la puissance (en <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?\sigma T^4">) évacuable par cette plaque et donc la puissance évacuée de la vapeur.
+						</blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1240081" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1240081" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1240103">  <div class="posthead"> <span class="postdate old"> <span class="date">18/08/2007,&nbsp;<span class="time">19h27</span></span> </span> <span class="nodecontrols">
+				
+					#17
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:rgb(70,100,160);'><b>obi76</span></b></span> </div> <span class="usertitle"> </span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1240103" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>mai 2007</dd> <dt>Localisation</dt> <dd>Normandie</dd> <dt>Âge</dt> <dd>41</dd> <dt>Messages</dt> <dd>17&nbsp;669</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1240103"> <blockquote class="postcontent restore ">
+							Précision : si tu veux prendre en compte l'évacuation des calories par l'eau, tu considère ça comme une perte.<br />
+Si tu considère le nombre de Nusselt suffisamment grand dans ce système, tu peux considérer que la distribution de température de l'eau qui sort est linéaire en fonction de la distance.<br />
+Dans ton flux total, entre les 2 plaques (donc dans l'eau) tu introduit un terme de perte de chaleur : <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?2*v_{eau} \int \int_{surface} C_p*T(x,y) dxdy = 2*v_{eau} \int \int_{surface} C_p*T(x) dxdy"> (pour simplifier).<br />
+T(x) est linéaire : <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?T(x) = x \frac {(T_{eau2}-T_{eau1})}{L} + T_{eau1}"><br />
+on obtient la perte de chaleur : <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?2*v_{eau} C_p*\frac {T_{eau2}+T_{eau1}}{2} L">, <br />
+- avec L l'épaisseur du canal d'eau<br />
+- <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?T_{eau1}"> la température de l'eau au niveau de l'interface eau/plaque 1<br />
+- <img class="tex-img" src="/clear.gif" data-src="https://latex.futura-sciences.com/cgi-bin/mimetex.cgi?T_{eau2}"> idem avec la 2° plaque
+						</blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1240103" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1240103" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1240428">  <div class="posthead"> <span class="postdate old"> <span class="date">18/08/2007,&nbsp;<span class="time">23h56</span></span> </span> <span class="nodecontrols">
+				
+					#18
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:green;font-weight:bold;'><b>Gilgamesh</b></span></span> </div> <span class="usertitle"> </span> <span class="rank"><b>Modérateur</b></span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1240428" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>janvier 2003</dd> <dt>Localisation</dt> <dd>Tyumen</dd> <dt>Âge</dt> <dd>56</dd> <dt>Messages</dt> <dd>15&nbsp;339</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow has_after_content"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1240428"> <blockquote class="postcontent restore ">
+							Merci obi. Ça m'aide beaucoup. Mais je peine encore à me représenter ce que je dois faire :<br /> <br />
+* est ce que je considère un intervalle infinitésimale <i>dr</i>, j'exprime la la relation très proprement sans rien négliger puis j'intègre (risque : une expression assez horrible et l'impasse)<br /> <br />
+ou :<br /> <br />
+* est ce que je peux espérer directement obtenir une expression analytique du flux total par convection - conduction - rayonnement sur toute la hauteur de circulation alors que la température de chacun des compartiment (sauf l'intérieur et l'extérieur) va d'un maxima et d'un minima de bas en haut (risque : je vais dans les choux) <br /> <br />
+ou encore :<br /> <br />
+* est ce que je découpe intelligement ma hauteur R en segments en fonction <br />
+-des nombres caractéristiques concernant la convection, sachant que la gravité augmente de r = 0 (g très petit) à R (g = 9,81 m/s²) <br />
+- de l'intertie thermique des différents compartiment bois - eau -bois en fonction de la vitesse d'écoulement avec la encore la solution d'une solution en dr + intégration ou une expression analytique globale.<br /> <br /> <br /> <br />
+Je précise que ce que je recherche ce ne sont que les BONS ordres de grandeur. Pas une expression exacte, que je laisse aux ingénieurs archonautes <img src="https://forums.futura-sciences.com/images/smilies/icon10.gif" border="0" alt="" title="yes !" class="inlineimg" />. <br /> <br />
+En gros, l'enjeu c'est de savoir si :<br /> <br />
+* j'ai assez de surface pour évacuer mes 90 GW thermiques, de sorte qu'ils retournent à l'échangeur He-H2O avec une température assez basse pour permettre un bon rendement de production d'électricité. <br /> <br />
+* sur le trajet, l'eau ne risque pas de geler dans les tubes, bloquant l'écoulement, et le trajet comporte ce qu'on viens de voir suivis d'un un trajet à l'horizontal sur la longueur de l'Arche (10 km) puis le trajet retour vers le moyeu, de bas en haut (encore 10 km) soit en tout 30 km. <br /> <br />
+* je peux condenser toute l'eau interparoi pour permettre un système de précipitation naturelle dans mon arche.<br /> <br />
+Ma variable d'ajustement clé, c'est la vitesse du fluide que je contrôle au moyeu, sachant que j'aimerais la rendre la plus faible possible pour limiter les pertes de charges, mais ça c'est pas trop grave. Par contre, si ça rend le flux turbulent, ça change pas mal les calculs...<br /> <br />
+La grosse question en fait concerne les <b>longueurs caractéristiques</b> qui rentrent en jeu pour Grashof donc pour <acronym title="Google Page Ranking">Pr</acronym> et Nu... Si c'est l'épaisseur du canal, c'est e=1,5 m. Mais si c'est la hauteur de circulation c'est R = 10 km ! Ca change les ordres de grandeur. <br /> <br />
+Or le trajet du fluide suit une chainette (en gravité croissante, mais on va arrêter les frais : une chainette)... Typiquement le trajet batard, vertical au départ, horizontal à la fin.  J'ai simplifié sur le schéma, mais si la convection est le mode principal de transfert, la géométrie a son mot à dire...  Au sein du canal d'eau la convection pour moi s'exprime selon la hauteur verticale au sein du canal qui est en sinus quelque chose et qui varie sur le trajet. De même pour le trajet convectif de l'atmosphère raréfiée saturée de l'interparoi.<br /> <br /> <br />
+Il y a pas mal de stratégies, j'aimerais trouver la plus fiable tout en restant disons, élégants donc concis dans les calculs...<br /> <br />
+Comme c'est complexe, je me suis dis : posons très proprement le problème puis simplifions. Mais peut être aussi que je découpe les cheveux en quatre alors que les ordre de grandeurs sont simples à obtenir. Qu'en penses-tu ?<br /> <br />
+a+
+						</blockquote> </div> </div> </div> <div class="after_content"> <blockquote class="signature restore"><div class="signaturecontainer">Parcours Etranges</div></blockquote> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1240428" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1240428" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1240837">  <div class="posthead"> <span class="postdate old"> <span class="date">19/08/2007,&nbsp;<span class="time">13h51</span></span> </span> <span class="nodecontrols">
+				
+					#19
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:rgb(70,100,160);'><b>obi76</span></b></span> </div> <span class="usertitle"> </span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1240837" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>mai 2007</dd> <dt>Localisation</dt> <dd>Normandie</dd> <dt>Âge</dt> <dd>41</dd> <dt>Messages</dt> <dd>17&nbsp;669</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1240837"> <blockquote class="postcontent restore ">
+							Les nombres de Grashof, Nusselt etc ne sont pas à prendre en compte ici, sinon c'est pour faire une simulation sur pc (la théorie utilisée parces nombre est beaucoup trop complexe pour espérer avoir une solution analytique ici).<br /> <br />
+Je pense qu'il est possible de faire directement le calcul du flux sur la surface,  tu prend ton flux, il reste constant jusqu'à l'eau, ou tu enlève la valeur que je t'ai filée au dessus, et il reste constant après ou il s'évacue par IR.<br /> <br />
+Je te dis tout de suite en ordre de grandeur, 10GW en diffusion par IR ça me parait énorme (quoi que la surface est grande aussi...).
+						</blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1240837" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1240837" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1240848">  <div class="posthead"> <span class="postdate old"> <span class="date">19/08/2007,&nbsp;<span class="time">14h01</span></span> </span> <span class="nodecontrols">
+				
+					#20
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:rgb(70,100,160);'><b>obi76</span></b></span> </div> <span class="usertitle"> </span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1240848" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>mai 2007</dd> <dt>Localisation</dt> <dd>Normandie</dd> <dt>Âge</dt> <dd>41</dd> <dt>Messages</dt> <dd>17&nbsp;669</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1240848"> <blockquote class="postcontent restore ">
+							Les nombres adimensionnels c'est pour donner un ordre de grandeur oui mais disons qu'ils font intervenir des termes qui à mon avis sont à négliger dans ce cas (viscosité de l'eau etc).<br />
+Je pense que tu peux largement faire sans.
+						</blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1240848" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1240848" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1240895">  <div class="posthead"> <span class="postdate old"> <span class="date">19/08/2007,&nbsp;<span class="time">14h34</span></span> </span> <span class="nodecontrols">
+				
+					#21
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:rgb(70,100,160);'><b>obi76</span></b></span> </div> <span class="usertitle"> </span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1240895" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>mai 2007</dd> <dt>Localisation</dt> <dd>Normandie</dd> <dt>Âge</dt> <dd>41</dd> <dt>Messages</dt> <dd>17&nbsp;669</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1240895"> <blockquote class="postcontent restore "> <div class="bbcode_container"> <div class="bbcode_quote"> <div class="quote_container"> <div class="bbcode_quote_container"></div> <div class="bbcode_postedby"> <img src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/quote_icon.png" alt="Citation" /> Envoyé par <strong>Gilgamesh</strong> <a href="/physique/161272-etude-thermique-dune-paroi-regime-harmonique.html#post1240428" rel="nofollow"><img class="inlineimg" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/buttons/viewpost-right.png" alt="Voir le message" /></a> </div> <div class="message">Je précise que ce que je recherche ce ne sont que les BONS ordres de grandeur. Pas une expression exacte, que je laisse aux ingénieurs archonautes <img src="https://forums.futura-sciences.com/images/smilies/icon10.gif" border="0" alt="" title="yes !" class="inlineimg" />. </div> </div> </div> </div> Nul besoin d'être ingénieur <img src="https://forums.futura-sciences.com/images/smilies/sourire116.gif" border="0" alt="" title="clin d'oeil" class="inlineimg" /><br /> <br /> <div class="bbcode_container"> <div class="bbcode_quote"> <div class="quote_container"> <div class="bbcode_quote_container"></div> <div class="bbcode_postedby"> <img src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/quote_icon.png" alt="Citation" /> Envoyé par <strong>Gilgamesh</strong> <a href="/physique/161272-etude-thermique-dune-paroi-regime-harmonique.html#post1240428" rel="nofollow"><img class="inlineimg" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/buttons/viewpost-right.png" alt="Voir le message" /></a> </div> <div class="message">En gros, l'enjeu c'est de savoir si :<br /> <br />
+* j'ai assez de surface pour évacuer mes 90 GW thermiques, de sorte qu'ils retournent à l'échangeur He-H2O avec une température assez basse pour permettre un bon rendement de production d'électricité. </div> </div> </div> </div> Je t'ai dis que ça me parait beaucoup...<br /> <br /> <div class="bbcode_container"> <div class="bbcode_quote"> <div class="quote_container"> <div class="bbcode_quote_container"></div> <div class="bbcode_postedby"> <img src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/quote_icon.png" alt="Citation" /> Envoyé par <strong>Gilgamesh</strong> <a href="/physique/161272-etude-thermique-dune-paroi-regime-harmonique.html#post1240428" rel="nofollow"><img class="inlineimg" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/buttons/viewpost-right.png" alt="Voir le message" /></a> </div> <div class="message">* sur le trajet, l'eau ne risque pas de geler dans les tubes, bloquant l'écoulement, et le trajet comporte ce qu'on viens de voir suivis d'un un trajet à l'horizontal sur la longueur de l'Arche (10 km) puis le trajet retour vers le moyeu, de bas en haut (encore 10 km) soit en tout 30 km. </div> </div> </div> </div> Ca quand le système sera résolu tu l'aura la température ^^
+						</blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1240895" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1240895" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1240937">  <div class="posthead"> <span class="postdate old"> <span class="date">19/08/2007,&nbsp;<span class="time">15h11</span></span> </span> <span class="nodecontrols">
+				
+					#22
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";>invite359f3846</span> </div> <span class="usertitle"> </span> <span class="rank"><img src="https://forums.futura-sciences.com/images/ranks/insatiable.gif" alt="" border="" /></span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1240937" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>janvier 1970</dd> <dt>Messages</dt> <dd>493</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1240937"> <blockquote class="postcontent restore ">
+							Bon je laisse tomber cette solution alors (trop pauvre). <br /> <br />
+Pour ceux que ça intéresse, j'avais quand même trouvé dans les techniques de l'ingénieur la notion de quadripôles thermiques...<br />
+dans un autre article, il était question de prendre la transformée de Laplace de l'équation de la chaleur (en fct du temps). De là, l'auteur obtenait des matrices de transfert qui permettaient de relier &quot;linéairement&quot; (éléments de la matrice: somme de cosinus et de sinus hyperboliques tout de même) le flux et la température des deux côtés de la paroi. L'assemblage de paroi multicouche revenait alors à multiplier les matrices entre-elles. On obtenait dès lors une belle expresion à inverser (transformée de Laplace inverse). Ceci étant presque impossible sauf pour quelques cas particuliers, il fallait réaliser cette opération numériquement.<br /> <br />
+C'est pourquoi, au final, je vais me &quot;contenter&quot; de résoudre le problème numériquement. Je vais discrétiser l'équation de la chaleur par la méthode des différences finies.<br /> <br />
+Voilà! La suite de mon problème dans un autre post <img src="https://forums.futura-sciences.com/images/smilies/icon10.gif" border="0" alt="" title="yes !" class="inlineimg" />...
+						</blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1240937" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1240937" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1240946">  <div class="posthead"> <span class="postdate old"> <span class="date">19/08/2007,&nbsp;<span class="time">15h14</span></span> </span> <span class="nodecontrols">
+				
+					#23
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";><span style='color:rgb(70,100,160);'><b>obi76</span></b></span> </div> <span class="usertitle"> </span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1240946" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>mai 2007</dd> <dt>Localisation</dt> <dd>Normandie</dd> <dt>Âge</dt> <dd>41</dd> <dt>Messages</dt> <dd>17&nbsp;669</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1240946"> <blockquote class="postcontent restore ">
+							comme tu veux mais de manière analytique je crois que c'était possible, je me penche dessus bientôt...
+						</blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1240946" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1240946" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1240971">  <div class="posthead"> <span class="postdate old"> <span class="date">19/08/2007,&nbsp;<span class="time">15h30</span></span> </span> <span class="nodecontrols">
+				
+					#24
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";>invite359f3846</span> </div> <span class="usertitle"> </span> <span class="rank"><img src="https://forums.futura-sciences.com/images/ranks/insatiable.gif" alt="" border="" /></span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1240971" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>janvier 1970</dd> <dt>Messages</dt> <dd>493</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1240971"> <blockquote class="postcontent restore ">
+							Voici mon nouveau post: <a rel="nofollow" href="http://forums.futura-sciences.com/showthread.php?p=1240967&amp;posted=1#post1240967" target="_blank">http://forums.futura-sciences.com/sh...=1#post1240967</a> </blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1240971" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1240971" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> <li class="postbitlegacy postbitim postcontainer old" id="post_1241155">  <div class="posthead"> <span class="postdate old"> <span class="date">19/08/2007,&nbsp;<span class="time">17h40</span></span> </span> <span class="nodecontrols">
+				
+					#25
+				
+				
+				
+			</span> </div> <div class="postdetails"> <div class="userinfo"> <div class="username_container"> <span class="username" style="font-size:20px";>invite359f3846</span> </div> <span class="usertitle"> </span> <span class="rank"><img src="https://forums.futura-sciences.com/images/ranks/insatiable.gif" alt="" border="" /></span> <br /> <div class="mobileusernavwrapper">  <div id="post2_1241155" class="mobileusernavblock" style="display:none"> <hr /> <dl class="userinfo_extra"> <dt>Date d'inscription</dt> <dd>janvier 1970</dd> <dt>Messages</dt> <dd>493</dd> </dl> <div class="imlinks"> </div> </div> </div> </div> <div class="postbody"> <div class="postrow"> <h2 class="title icon">
+					Re : Etude thermique d'une paroi en régime harmonique
+				</h2> <div class="content"> <div id="post_message_1241155"> <blockquote class="postcontent restore ">
+							Si tu sais me montrer comment obtenir la formule pour une paroi multicouche, je suis preneur <img src="https://forums.futura-sciences.com/images/smilies/icon10.gif" border="0" alt="" title="yes !" class="inlineimg" />. <br />
+C'est parce que je me trouve dans une &quot;impasse&quot; que je change direction <img src="https://forums.futura-sciences.com/images/smilies/Mecontent08.gif" border="0" alt="" title="pas content" class="inlineimg" /> </blockquote> </div> </div> </div> <div class="cleardiv"></div> </div> </div> <div class="postfoot">  <div class="textcontrols floatcontainer"> <span class="postcontrols"> <img style="display:none" id="progress_1241155" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/misc/progress.gif" alt="" /> </span> <span class="postlinking">
+					
+						
+					
+
+					
+					
+					
+					
+
+					
+					
+						&nbsp;<a class="report" href="/report.php?p=1241155" rel="nofollow" title="Signaler un message hors-charte">&nbsp;</a> &nbsp;
+					
+
+					
+					
+					
+					
+					
+				</span>  </div> </div> <hr /> </li> </ol> <div class="separator"></div> <div class="postlistfoot"> </div> </div> <div id="postlist_sidebar" class="cell-block-container">  <div class="flex-grow1"> <div class="side-stick grid-x"> <div class="side-bloc"> <div style='display:none;' class="HalfpageAd_1"></div> <div style='display:none;' class="Mobile_Pos7"></div> </div> <div class="side-bloc"> </div> </div> </div> <div class="flex-grow1"> <div class="side-stick grid-x"> <div class="side-bloc"> <div style='display:none;' class="HalfpageAd_2"></div> </div> </div> </div>  </div> </div> <div id="below_postlist" class="noinlinemod below_postlist"> <div id="taboola-below-article-thumbnails"></div> <script type="text/javascript">
+  window._taboola = window._taboola || [];
+  _taboola.push({
+    mode: 'thumbnails-forum',
+    container: 'taboola-below-article-thumbnails',
+    placement: 'Below Article Thumbnails',
+    target_type: 'mix'
+  });
+</script> <div id="pagination_bottom" class="pagination_bottom"> </div> </div> </div>  <div class="navlinks"> <strong>&laquo;</strong> <a href="/physique/161277-fonction-caracteristique-interpretation-physique.html" >[Fonction caractéristique]interprétation physique</a>
+			|
+			<a href="/physique/161565-ununpentiums-autres-elements.html" >les ununpentiums et autres élements</a> <strong>&raquo;</strong> </div>  <div id="thread_info" class="thread_info block"> <div id="similar_threads"> <h4 class="threadinfohead blockhead">Discussions similaires</h4> <div id="similar_threads_list" class="thread_info_block blockbody formcontrols"> <ol class="similar_threads"> <li class="floatcontainer"> <div class="titleblock"> <h6><a href="/habitat-bioclimatique-isolation-chauffage/150841-monomur-vs-iso-exterieure-resultat-dune-etude-thermique.html" title="Bonjour à toutes et à tous, 
+ 
+J'ai déjà décrit mon projet de rénovation/agrandissement d'une vieille grange Lauraguaise ici 
+ 
+Ayant lu beaucoup de sujet sur ce forum et ayant bien compris l'interet d'une bonne isolation, je me suis donc lancé dans...">Monomur VS Iso Extérieure : Résultat d'une étude thermique</a></h6> <div class="starter_forum">
+      Par invite082a967f dans le forum Habitat bioclimatique, isolation et chauffage
+    </div> </div> <div class="dateblock"> <span class="shade">Réponses:</span> 66
+      <div class="starter_forum"> <span class="shade">Dernier message:</span> 10/03/2009, <span class="time">10h15</span> </div> </div> </li> <li class="floatcontainer"> <div class="titleblock"> <h6><a href="/habitat-bioclimatique-isolation-chauffage/175449-etude-thermique.html" title="Bonjour, 
+ 
+Nous sommes récemment installé dans une maison datant de 1978, et, il fallait s'y attendre, l'isolation n'est pas au rendez-vous ! 
+ 
+Je voulait savoir, ne connaissant pas les techniques de construction, comment connaitre les travaux...">Etude thermique</a></h6> <div class="starter_forum">
+      Par invite7ea46267 dans le forum Habitat bioclimatique, isolation et chauffage
+    </div> </div> <div class="dateblock"> <span class="shade">Réponses:</span> 3
+      <div class="starter_forum"> <span class="shade">Dernier message:</span> 26/10/2007, <span class="time">19h05</span> </div> </div> </li> <li class="floatcontainer"> <div class="titleblock"> <h6><a href="/habitat-bioclimatique-isolation-chauffage/141439-aide-composition-murs-sol-vue-dune-etude-thermique.html" title="Bonjour, 
+ 
+Je sollicite votre aide afin de m'aider à définir des bases de compositions de murs et de sols en vue de faire réaliser une simulation thermique dynamique par un Bureau d'Etude Thermique. 
+ 
+En effet le bureau d'étude me demande une...">Aide pour la composition des murs et sol en vue d'une étude thermique</a></h6> <div class="starter_forum">
+      Par invite082a967f dans le forum Habitat bioclimatique, isolation et chauffage
+    </div> </div> <div class="dateblock"> <span class="shade">Réponses:</span> 0
+      <div class="starter_forum"> <span class="shade">Dernier message:</span> 20/04/2007, <span class="time">14h51</span> </div> </div> </li> <li class="floatcontainer"> <div class="titleblock"> <h6><a href="/habitat-bioclimatique-isolation-chauffage/128118-pont-thermique-condensation-paroi-respirante.html" title="Bonjour à toutes et à tous, 
+ 
+Juste une question:un pont thermique peut engendrer de la condensation, mais si ma paroi est respirante cette condensation n'est plus vraiment problèmatique ? 
+Si je n'ai rien compris merci pour vos explications.">Pont thermique,condensation et paroi respirante</a></h6> <div class="starter_forum">
+      Par invite4d796684 dans le forum Habitat bioclimatique, isolation et chauffage
+    </div> </div> <div class="dateblock"> <span class="shade">Réponses:</span> 1
+      <div class="starter_forum"> <span class="shade">Dernier message:</span> 18/02/2007, <span class="time">06h44</span> </div> </div> </li> <li class="floatcontainer"> <div class="titleblock"> <h6><a href="/physique/121274-etude-dun-montage-2r-2c-regime-sinusoidal-permanent.html" title="Bonsoir! 
+Voilà j'ai un exo sur le montage 2R-2C(j'ai mis le sujet et ma résolution en pièces jointes) et j'aimerais bien que vous regardiez si ce que j'ai fait est juste (Je pense que j'ai fait une erreur quelque part parce-que à l'application...">étude d'un montage 2R-2C en régime sinusoïdal permanent</a></h6> <div class="starter_forum">
+      Par invitecda8323e dans le forum Physique
+    </div> </div> <div class="dateblock"> <span class="shade">Réponses:</span> 12
+      <div class="starter_forum"> <span class="shade">Dernier message:</span> 19/01/2007, <span class="time">19h25</span> </div> </div> </li> </ol> </div> </div> <div class="options_block_container"> </div> </div> <script>
+var texImgs = document.querySelectorAll("img.tex-img");
+if(texImgs.length > 0){
+  texImgs.forEach(function(texImg) {
+  var src = encodeURI(texImg.getAttribute("data-src"));
+    texImg.src = src;
+  });
+}
+</script> <div style="clear: left"> </div> <div class="below_body"> <script src="https://auto-linker.affilizz.com/auto-linker.js?mediaId=63ce655f854fb5049c111fab" async></script> <div id="footer_time" class="shade footer_time">Fuseau horaire GMT +1. Il est actuellement <span class="time">15h51</span>.</div> </div>  </div> </div> </div>  <div align="center" style='margin-bottom:50px;padding-bottom:50px;'>  </div> <footer class="footerwrap"> <div class="footwrap">  <nav class="row2"> <div class="footersmallcolumn"> </div> <div class="footersmallcolumn"> </div>  </nav> <nav class="row2 row-small"> <div class="col-copyright"> <div id="footer" class="floatcontainer footer">  <ul id="footer_links" class="footer_links">
+		
+		-<li><a rel="nofollow" href="https://www.futura-sciences.com">Futura</a></li>
+		
+		
+		-<li><a href="https://forums.futura-sciences.com/archive/index.php/">Archives</a></li>
+		
+		
+				
+-<li><a href="https://www.futura-sciences.com/conso/" alt="Bons plans et guides d'achats">Conso</a></li>
+
+-<li><a href="javascript:window.FastCMP.open()">Gestion des cookies</a></li>
+-<li><a href="https://www.futura-sciences.com/charte-protection-donnees-personnelles/">Politique de confidentialité</a></li>
+
+
+
+		-<li><a href="/physique/161272-etude-thermique-dune-paroi-regime-harmonique.html#top" onclick="document.location.hash='top'; return false;">Haut de page</a></li> </ul>       <script type="text/javascript"> <!--
+		// Main vBulletin Javascript Initialization
+		vBulletin_init();
+		function md5hash(B,A,E,C){if(navigator.userAgent.indexOf("Mozilla/")==1&&parseInt(navigator.appVersion)>=4){var D=hex_md5(str_to_ent(trim(B.value)));A.value=D;if(E){D=hex_md5(trim(B.value));E.value=D}if(!C){B.value=""}}return true};
+	//--> </script>  <script src="https://tag.aticdn.net/piano-analytics.js"></script> <script type="text/javascript">
+      pa.setConfigurations({ // Basic configuration to send events
+        site:173668, 
+        collectDomain:'https://logs.xiti.com',
+        enableUTMTracking: true
+      }); 
+
+pa.sendEvent('page.display', {
+  'page': '',
+  'site_level2_id': 1,
+  'page_chapter1': 'forum',
+  'page_chapter2': '',
+  'page_chapter3': ''
+});
+ 
+
+
+
+  </script>  <script type='text/javascript'>$(function(){$(window).scroll(function(){if($(this).scrollTop()!=0){$('#backtotop').fadeIn();}else{$('#backtotop').fadeOut();}});$('#backtotop').click(function(){$('body,html').animate({scrollTop:0},800);});});</script> </div> </div> </nav> </div> </footer>  <footer class="footerwrap2"> <div class="footwrap"> <div id="footer_copyright" class="shade footer_copyright">   </div> <div id="footer_morecopyright" class="shade footer_morecopyright">   </div> </div> </footer> <script type="text/javascript" src="https://forums.futura-sciences.com/images/SultanThemeVB4R/js/fluidvids.js"></script> <script type="text/javascript">
+    fluidvids.init({
+      selector: ['iframe'],
+      players: ['www.youtube.com', 'web.facebook.com']
+    });
+</script> <script data-cmp-src="/clientscript/ga/ga.js" data-cmp-vendor="755" data-cmp-purposes="1,3,6,7,8,9,10"></script> <script data-cmp-src="/clientscript/ga/contentGroup1.js" data-cmp-vendor="755" data-cmp-purposes="1,3,6,7,8,9,10"></script>  <div id="optidigital-adslot-Tracking" style="display:none;" class="Tracking"></div> <script type='text/javascript'>
+  (function(){
+    var loc = window.location.href;
+    var dd = document.createElement('script'); 
+    dd.type = 'text/javascript';
+    dd.setAttribute('data-cmp-src', '//static.digidip.net/forums-futura-sciences.js?loc=' + loc);
+    dd.setAttribute('data-cmp-vendor', '899');
+    dd.setAttribute('data-cmp-purposes', '1');
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(dd, s);
+  })();
+</script> <script type="text/javascript">
+var _nAdzq=_nAdzq||[];(function(){
+_nAdzq.push(["setIds","123f89393a875b73"]);
+var e="https://notifpush.com/scripts/";
+var t=document.createElement("script");
+t.type="text/javascript";
+t.defer=true;
+t.async=true;
+t.src=e+"nadz-sdk.js";
+var s=document.getElementsByTagName("script")[0];
+s.parentNode.insertBefore(t,s)})();
+</script> <script data-cmp-src="/clientscript/fb.js" data-cmp-provider="89" data-cmp-vendor="755" data-cmp-purposes="1,2,3,4,6,7,8,9,10"></script> 
+<script type="text/javascript">
+//<![CDATA[
+
+window.orig_onload = window.onload;
+window.onload = function() {
+var cpost=document.location.hash.substring(1);var cpost2='';if(cpost){ var ispost=cpost.substring(0,4)=='post';if(ispost)cpost2='post_'+cpost.substring(4);if((cobj = fetch_object(cpost))||(cobj = fetch_object(cpost2))){cobj.scrollIntoView(true);}else if(ispost){cpostno = cpost.substring(4,cpost.length);if(parseInt(cpostno)>0){location.replace('https://forums.futura-sciences.com/showthread.php?p='+cpostno);};} }
+
+if(typeof window.orig_onload == "function") window.orig_onload();
+}
+
+//]]>
+</script>
+</body> </html> 

@@ -25,12 +25,7 @@ Même phrase pour E2, E3 et E4, en changeant le numéro. Pour savoir où on en e
 
 ## Point de départ
 
-La feuille de route commence une fois terminés les deux travaux préalables menés en parallèle :
-
-- **l'outillage de l'analyse des images** : écrit et vérifié (307 fichiers image en 38 lots), et réécriture de tous les scripts de `outils/` avec des identifiants en anglais (décision D34) ;
-- **la reconnaissance des autres sources** : faite, dans `sources/autres/reconnaissance.md`. Elle montre notamment que le forum Futura-Sciences porte treize fils et environ 350 messages de l'auteur, et que ses pièces jointes contiennent déjà une dizaine d'images manquantes sur le fil.
-
-Ce travail n'est pas encore publié. L'étape E1 commence donc par le reprendre, comme l'indique la règle 2 ci-dessous. Ne pas lancer E1 tant que l'une de ces deux sessions tourne encore.
+L'étape E1 est faite : les travaux préalables (outillage de l'analyse des images, scripts réécrits avec des identifiants en anglais, reconnaissance des autres sources) sont publiés, et toutes les sources sont collectées. L'étape E2 part de `docs/projet/ETAT.md`, de `sources/autres/rapport-1.3.md` et de `sources/medias-rapport.md`.
 
 ## Règles de la session d'étape
 
@@ -41,7 +36,7 @@ Ce travail n'est pas encore publié. L'étape E1 commence donc par le reprendre,
    - lecture en volume (tri, images, PDF, extraction) : Sonnet, un sous-agent par lot, par vagues de huit au plus, chaque lot contrôlé par son validateur, un lot non conforme relancé une fois ;
    - jugement d'un essai et révision d'un brief : un sous-agent Fable, à qui l'on donne l'essai et les sources, et qui regarde lui-même les pièces.
 
-   Cette répartition est la règle par défaut, pas une obligation de découpage : quand une sous-tâche mêle deux types de travail et qu'il est plus simple de la confier d'un bloc à un seul agent, sur un seul modèle, on ne la coupe pas en deux pour suivre le tableau à la lettre (décision D37).
+   Cette répartition est la règle par défaut, pas une obligation de découpage : quand une sous-tâche mêle deux types de travail et qu'un seul agent, sur un seul modèle, donne un résultat plus fiable, plus pertinent ou plus rapide, on ne la coupe pas en deux pour suivre le tableau à la lettre. Le critère est la qualité du résultat, jamais la facilité de mise en œuvre (décisions D37 et D38).
 4. **Essai avant exécution.** Toute lecture en volume commence par un essai sur trois lots, jugé avant de traiter le reste. Si le jugement révise le brief, l'essai est refait une fois.
 5. **Ne s'arrêter pour demander que si** une décision revient au responsable du projet : accès qui exige un compte, téléchargement de vidéos, dépense très supérieure à l'ordre de grandeur annoncé, contradiction que les sources ne tranchent pas. Le reste se décide dans l'étape et se consigne dans `03-decisions.md`.
 6. **Vérifier indépendamment** avant de clore : un sous-agent qui n'a pas produit le résultat le recontrôle sur les fichiers (couverture, cohérence avec les sources par sondage), en plus des validateurs.
@@ -101,9 +96,8 @@ Même fonctionnement. Ses étapes seront écrites à la fin de E4 ; la première
 
 | Étape | État |
 |---|---|
-| Préalable, publié | archive du fil, tri des 1 317 messages, nomenclature provisoire, 340 médias |
-| Préalable, non publié | outillage des images, scripts réécrits avec des identifiants en anglais, reconnaissance des autres sources : à vérifier et publier au début de E1 |
-| E1 | à lancer quand les deux sessions préalables sont terminées |
+| Préalable, publié | archive du fil, tri des 1 317 messages, nomenclature provisoire, médias du fil, outillage des images, scripts aux identifiants anglais, reconnaissance des autres sources |
+| E1 | **faite le 2026-12-31.** Toutes les sources du brief ont un statut ; inventaire unique dans `sources/medias.jsonl` ; bilan dans `sources/autres/rapport-1.3.md`. Écarts : 28 fils de plus que prévu dans les forums (D39, D40, D41) ; sous-titres relevés par navigateur piloté ; aucune image nouvelle pour le fil dans les archives du web. Reste : 23 adresses du fil et six fils de groupes de discussion à reprendre, sans enjeu ; éditions de messages anciens du fil non recherchées. |
 | E2 | — |
 | E3 | — |
 | E4 | — |

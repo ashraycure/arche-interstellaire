@@ -1,0 +1,436 @@
+Transcription
+Rechercher dans la transcription
+Chapitre 1 : Début
+0:00
+0 seconde
+Bonjour à tous et très heureux de vous retrouver pour le troisième épisode de la chaîne qui traitera de la question de l'énergie nécessaire à un trajet interstellaire.
+Chapitre 2 : La question de l'énergie
+0:20
+20 secondes
+Je dois vous avouer pour commencer que j'ai beaucoup erré dans l'écriture de cet épisode parce que cette question de l'énergie n'est pas un problème très simple empoigné
+0:30
+30 secondes
+je vous ai déjà à tout spoilé dans le dernier épisode un voyage interstellaire implique non seulement des durées mais également des énergie considérable voilà l'idée toute simple
+0:40
+40 secondes
+ce qu'on va essayer d'exposer ici c'est le raisonnement qui permet d'arriver à cette conclusion.
+0:46
+46 secondes
+Le premier souci auquel on se confronte pour aborder le problème est qu'un physicien pourrait très bien prétendre que, pas du tout, l'énergie nécessaire aux trajets peut-être rendu aussi petit que l'on veut il suffit de se donner plus de temps.
+Chapitre 3 : Le problème de l'énergie
+1:00
+1 minute
+L'énergie, on va le voir, dépend de la masse et de la vitesse à atteindre. La vitesse à atteindre, c'est simplement le ratio de la distance à parcourir sur le temps que l'on se donne pour effectuer le trajet.
+1:11
+1 minute et 11 secondes
+vitesse = distance/temps L'énergie nécessaire pour atteindre cette vitesse est donnée par la formule bien connue de l'énergie cinétique
+1:20
+1 minute et 20 secondes
+E = 1/2 mv² Pour commencer on va raisonner
+1:26
+1 minute et 26 secondes
+pour une unité de masse m égale à 1 kg et la formule se simplifie en E = 1/2v² Jusqu'ici rien de bien révolutionnaire.
+1:37
+1 minute et 37 secondes
+Mais l'énergie nécessaire pour effectuer un trajet dans l'espace ne dépend pas de la même façon que sur Terre de la longueur du trajet.
+1:45
+1 minute et 45 secondes
+Sur Terre on peut toujours ramener nos besoins en énergie propulsif, c'est à dire généralement en carburant, en une certaine quantité par unités de distance parcourue. En litre ou en tonne pour 100 kilomètres par exemple.
+1:57
+1 minute et 57 secondes
+Que ce soit en voiture, en bateau ou en avion, on progresse dans un milieu visqueux et résistant, de l'air ou de l'eau typiquement, et tout mouvement non entretenu par une force motrice
+2:08
+2 minutes et 8 secondes
+finit par s'interrompre au bout de quelques mètres, quelques kilomètres au maximum, quasi instantanément à l'échelle du trajet.
+2:16
+2 minutes et 16 secondes
+L'espace, lui, est vide ! Il n'oppose aucune résistance au mouvement. Une fois qu'on a lancé un corps, il conserve sa vitesse pour les siècles des siècles.
+2:25
+2 minutes et 25 secondes
+Voilà pourquoi on peut se dire qu'une énergie arbitrairement faible permet d'aller aussi loin que l'on veut dans la Galaxie.
+2:33
+2 minutes et 33 secondes
+Par contre, vu qu'on est dans le vide, si on veut arriver à vitesse nulle à destination, on ne peut pas compter sur les frottements s'arrêter il va falloir dépenser exactement la même quantité d'énergie pour se freiner qu'on en avait dépensé pour accélérer.
+2:48
+2 minutes et 48 secondes
+L'énergie totale nécessaire par unité de masse est juste le double de ce qui précède.
+2:54
+2 minutes et 54 secondes
+Soit : E = v² Et, si on remplace la vitesse par son expression en fonction de la distance à franchir et de la durée du trajet,
+3:01
+3 minutes et 1 seconde
+on a donc que l'énergie est égale à d²/t² Voyager très loin coûte cher car la distance compte au carré,
+3:11
+3 minutes et 11 secondes
+et accomplir ce trajet sur une durée brève coûte cher également car c'est à l'inverse du carré du temps.
+3:18
+3 minutes et 18 secondes
+De quels choix dispose-t-on face aux termes de cette équation ? Concernant la distance, on va considérer que le choix s'impose de lui-même.
+3:25
+3 minutes et 25 secondes
+On va tenter de rejoindre le système le plus proche, Proxima du Centaure, situé à 4 2 années-lumière de la Terre. Concernant la durée du trajet, par contre, on a le choix. Ce n'est pas la Physique qui va nous le dire.
+Chapitre 4 : La durée du trajet
+3:36
+3 minutes et 36 secondes
+Le tableau ci-contre donne l'énergie et la durée du trajet en fonction de la vitesse, en considérant (ce qui est inexact),
+3:44
+3 minutes et 44 secondes
+que l'accélération et le freinage sont instantanés. Pour 1 km par seconde on dépense un mégajoule mais il faut 1,2 million d'années et pour 30 mille kilomètres par seconde, à l'opposé, on voit qu'il faut 10^15 joule et que ça prend quarante deux ans.
+3:59
+3 minutes et 59 secondes
+Je ne vais pas au delà de 30 mille kilomètres par seconde parce que la solution technique qui s'offre à nous, la fusion thermonucléaire, ne nous permet pas d'aller tellement au delà. Et c'est un premier point très important, qui sera détaillé dans les épisodes concernant la propulsion.
+4:11
+4 minutes et 11 secondes
+Nous ne ne disposons d'aucune motorisation dans notre horizon technologique nous permettant de propulser de grandes masses au-delà de c/10,
+4:19
+4 minutes et 19 secondes
+ce qui signifie que trajet vers l'étoile la plus proche approche ou dépassela durée d'une vie humaine Quelle durée vous semble raisonnable ?
+4:28
+4 minutes et 28 secondes
+Aucune peut-être :) Mais la plus raisonnable, disons ? Qu'est ce que signifie pour commencer une durée raisonnable ?
+4:34
+4 minutes et 34 secondes
+Je propose d'introduire un concept pour rationaliser cela, celui de l'horizon temporel.
+Chapitre 5 : L'horizon temporel
+4:40
+4 minutes et 40 secondes
+L'horizon spatial par exemple l'horizons pour un homme qui se tient sur un bateau au milieu de l'océan, c'est la distance où porte son regard. Derrière l'horizon, c'est l'inconnu, voilà l'idée.
+4:49
+4 minutes et 49 secondes
+De la même façon, l'horizon temporel c'est la durée dans le futur à laquelle on parvient à se projeter.
+4:55
+4 minutes et 55 secondes
+L'idée est que les hommes qui entreprendront ce trajet ne vont pas se lancer, et lancer leur descendance, dans l'inconnu au delà d'une certaine durée, de cet horizon temporel justement. Le trajet doit être conçu pour qu'on en voit la fin.
+5:08
+5 minutes et 8 secondes
+Donc, posons nous la question : à quelle distance peut-on voir dans le futur ? C'est une question étrange, et pour y réfléchir, on peut déjà retourner le regard et regarder dans le passé.
+5:18
+5 minutes et 18 secondes
+A 1 million d'années dans le passé, l'espèce humaine moderne n'était pas encore formée. C'est une durée qui dépasse totalement notre capacité de projection.
+5:25
+5 minutes et 25 secondes
+A cent mille ans en arrière, on a le début de l'homme moderne, et l'essentiel de la durée qui nous sépare de ces époques est perdu dans une brume épaisse, d'où émergent quelques traces de campements et des ossements fossiles.
+5:37
+5 minutes et 37 secondes
+A dix mille ans en arrière, on aborde la révolution Néolithique et les limites de l'Histoire qui commence à Sumer il y a environ 5000 ans, avec l'invention de l'écriture.
+5:47
+5 minutes et 47 secondes
+Envisager un trajet qui excède d'un facteur 2 la totalité de l'histoire humaine me semble encore excessif.
+5:54
+5 minutes et 54 secondes
+Je propose de considérer que le millénaire forme la borne haute de notre horizon temporel.
+5:59
+5 minutes et 59 secondes
+Un millénaire c'est, en ordre de grandeur, la durée des plus vieilles structures sociales formées par l'être humain, à savoir les nations.
+6:06
+6 minutes et 6 secondes
+Ou les empires. Mais ici la notion d'empire est sans objet, et on en restera à l'idée de nation.
+6:12
+6 minutes et 12 secondes
+La notion d'horizon temporel du trajet oblige donc à introduire dès maintenant une idée qu'on développera plus loin, c'est que pour entreprendre ce genre de trajet, la bonne échelle à laquelle se placer est celle de la nation.
+6:24
+6 minutes et 24 secondes
+Quelque chose qui situe l'échelle d'organisation bien au delà de celle de l'équipage d'un navire.
+6:32
+6 minutes et 32 secondes
+L'idée est donc que pour partir, il faut former une nation parce que c'est ce qui permet de se projeter le plus loin possible dans le futur, à l'horizon du millénaire, pour réduire notre besoin en énergie, qui augmente avec l'inverse du carré du temps.
+Chapitre 6 : Changer d'échelle
+6:44
+6 minutes et 44 secondes
+Est-ce que le raisonnement qui précède est bien rigoureux ? Pas franchement.
+6:48
+6 minutes et 48 secondes
+Mais si j'ai tort, et qu'en fait le trajet pourrait durer, par exemple, 10 fois plus longtemps, eh bien, on aurait besoin de 100 fois moins d'énergie ce qui rend l'entreprise d'autant plus jouable. Du point de vue énergétique, plus c'est long plus c'est facile.
+7:02
+7 minutes et 2 secondes
+Ce que je dis, en fait, c'est que se projeter au-delà du siècle pour un trajet est possible mais qu'il faut changer d'échelle
+7:07
+7 minutes et 7 secondes
+et se dire que pour y aller il faut trouver un mode d'organisation capable de perdurer sur des dizaines de générations et que la nation est ce que l'on a de mieux en stock.
+7:16
+7 minutes et 16 secondes
+Du coup à quelle énergie ça correspond ? On va essayer de descendre en dessous du millénaire avec une vitesse située entre 1000 et 10 mille kilomètres par seconde,
+7:24
+7 minutes et 24 secondes
+donc disons trois mille kilomètres par seconde, 1 % de la vitesse de la lumière, qui donne un rythme de progression de une année lumière par siècle et un besoin en énergie, en arrondissant, de 10^13 joules,
+7:34
+7 minutes et 34 secondes
+10 mille milliards de joules. Par kg. En ordre de grandeur cela représente l'énergie dépensée par une dizaine de fusées du format Ariane V. Pour chaque kilogramme de masse utile.
+7:46
+7 minutes et 46 secondes
+C'est déjà considérable, mais en plus de cela c'est un minorant. En plus du corps du vaisseau, la masse utile, il va falloir accélérer la masse de carburant destinée à propulser tout cela.
+7:56
+7 minutes et 56 secondes
+Cette masse qui est maximale au départ et qui va décroître durant le trajet.
+7:59
+7 minutes et 59 secondes
+Et le calcul de cette masse carburant n'est pas simple, simple. On détaillera tout ça dans d'autres épisodes,
+8:05
+8 minutes et 5 secondes
+mais retenez à ce stade qu'on peut s'en tirer en multipliant le total par un facteur 2, vraiment au minimum
+8:11
+8 minutes et 11 secondes
+car cela nécessiterait une masse de départ infinie, ou plus probablement 3, en maintenant la masse de départ dans des limites raisonnables et en comptant les pertes inévitables.
+8:21
+8 minutes et 21 secondes
+Cela ne change pas les ordres de grandeur mais disons ça : raisonnablement il faut compter au minimum 3v² joule par kg de charge utile.
+Chapitre 7 : Ordre de grandeur
+8:31
+8 minutes et 31 secondes
+Il faut maintenant donner un ordre de grandeur pour cette charge utile. Mais c'est très compliqué de faire ça bien, à ce stade de la réflexion.
+8:40
+8 minutes et 40 secondes
+Demandons-nous déjà quelle masse on pourrait envoyer avec l'énergie produite sur Terre ?
+8:45
+8 minutes et 45 secondes
+Wikipedia me dit que la production mondiale d'énergie, pétrole, gaz, charbon, hydroélectricité, etc
+8:52
+8 minutes et 52 secondes
+était en 2017 de13 511 millions de tonnes équivalent pétrole, ce qui représente 5,27.10^20 joules.
+9:01
+9 minutes et 1 seconde
+Avec ceci, on aurait de quoi propulser un vaisseau de 20 000 tonnes à 1 % de la vitesse de la lumière, et à 10 % de la vitesse de la lumière on aurait de quoi envoyer environ 200 tonnes.
+9:11
+9 minutes et 11 secondes
+Bon, c'est pas Byzance.
+9:13
+9 minutes et 13 secondes
+Mais qu'à cela ne tienne ! La maison de reculant devant aucune dépense, prenons tout ! Toute l'énergie qu'on pourrait emporter dans l'espace, toutes les ressources fossiles, disons.
+9:22
+9 minutes et 22 secondes
+Je vais me baser sur les très sérieuses estimations de la British Petroleum, 2012 et 2014.
+9:28
+9 minutes et 28 secondes
+Si on consacrait l'intégralité des 900 milliards de tonnes, des 187 téramètres cube et des 1700 milliards de barils
+9:37
+9 minutes et 37 secondes
+qui forment le total des réserves prouvées, respectivement, de charbon, gaz et pétrole, dans le monde, on pourrait envoyer un vaisseau de 1,5 mégatonnes à 1 % de la vitesse de la lumière ou 15 000 tonnes à 10 % de la vitesse de la lumière.
+9:50
+9 minutes et 50 secondes
+Voilà posé le problème de l'énergie.
+9:52
+9 minutes et 52 secondes
+Vous le voyez, dès lors qu'on se propose de rejoindre les étoiles dans des durées, disons, concevable, qui se chiffrent en siècles ou en millénaires
+10:00
+10 minutes
+au maximum, les besoins dépassent largement les capacités productives de l'humanité actuelle. Et en plus de ça, ça ne marcherait pas. Techniquement parlant, je veux dire.
+Chapitre 8 : L'éjection de carburant
+10:09
+10 minutes et 9 secondes
+Car on n'a pas besoin simplement d'énergie. Il faut une technologie qui permet d'éjecter le carburant à grande vitesse.
+10:15
+10 minutes et 15 secondes
+Cela se calcule comme ça. Si on veut atteindre la vitesse v en éjectant derrière soi un jet de gaz à la vitesse u,
+10:23
+10 minutes et 23 secondes
+le rapport entre la masse de départ, M0, incluant le carburant, et la masse finale, M, quand les réservoirs sont vides, la masse utile en somme,
+10:32
+10 minutes et 32 secondes
+incluant la masse des moteurs et des réservoirs vides, et en incluant le freinage, ça se calcule donc comme le ratio de M0/M= exp(2v/u).
+10:43
+10 minutes et 43 secondes
+Le chiffre 2, qui met au carré l'exponentielle, c'est à cause du freinage. Pour votre culture, c'est la forme réciproque de l'équation de Tsiolkovski.
+10:52
+10 minutes et 52 secondes
+Je pense que ce nom vous dit quelque chose maintenant. On détaillera ça plus tard.
+10:57
+10 minutes et 57 secondes
+En imaginant qu'on puisse convertir toutes nos ressources fossiles en kérosène, qu'on peut brûler avec de l'oxygène dans une tuyère, comme dans le premier étage de la fusée Saturn V, qui a emmené ces gens-là
+11:08
+11 minutes et 8 secondes
+sur la Lune, on arrive à des vitesses d'éjection de 3 kilomètres par seconde.
+11:13
+11 minutes et 13 secondes
+Si on veut atteindre une vitesse de 3000 kilomètres par seconde, on a 2v/u=2000, donc le rapport des masses est exp(2000) !
+11:23
+11 minutes et 23 secondes
+C'est un chiffre qui se passe de commentaire. Même en mettant dans les réservoirs la masse de l'Univers, on ne pourrait pas propulser ne serait-ce qu'un proton à cette vitesse.
+11:30
+11 minutes et 30 secondes
+Bon, et de toute façon, même si la technologie n'était pas un frein, on n'allait pas consacrer l'ensemble des ressources terrestres à la conquête des étoiles.
+11:41
+11 minutes et 41 secondes
+Et puis, 1,5 mégatonnes, ce n'est pas beaucoup. Les plus gros paquebots, aujourd'hui, déplacent 60 000 tonnes. Ici, par exemple, le paquebot Harmony of the Seas.
+11:52
+11 minutes et 52 secondes
+Il peut abriter environ 8000 personnes en additionnant les passagers et les membres d'équipage. Au niveau de l'effectif, c'est pas mal. Mais les croisières durent sept jours et par quatre siècles !
+12:02
+12 minutes et 2 secondes
+L'augmentation de la durée du trajet joue à la fois sur l'effectif embarqué et sur l'espace disponible pour chacun.
+12:08
+12 minutes et 8 secondes
+Commençons par évaluer l'espace disponible et on va voir que toute la question se résout d'un seul mouvement.
+12:15
+12 minutes et 15 secondes
+Imaginez que vous preniez place à bord d'un tel vaisseau.Le trajet est prévu pour durer, mettons, quatre siècles.
+12:22
+12 minutes et 22 secondes
+Vous embarquez donc avec la perspective d'y passer le reste de votre vie. Vous et vos enfants. Et les enfants de vos enfants, etc.
+12:31
+12 minutes et 31 secondes
+Embarquer pour un tel trajet, c'est engager votre descendance sur au moins une quinzaine de générations.
+12:38
+12 minutes et 38 secondes
+Cela représente une responsabilité morale écrasante. Vous engagez des centaines, voire des milliers d'existences qui vont naître et mourir dans le vaisseau où vous décidez d'embarquer.
+12:47
+12 minutes et 47 secondes
+Est-ce que vous concevez de vivre et de faire vivre votre descendance dans les coursives d'un vaisseau, aussi luxueux soit-il ?
+12:54
+12 minutes et 54 secondes
+Certainement non, j'imagine. A moi, cette perspective même donne la nausée ! Pour envisager quelle durée donner au trajets, on a fait appel à la notion d'horizon temporel.
+13:04
+13 minutes et 4 secondes
+Pour la question de l'espace disponible, je propose d'utiliser celle d'horizon visuel.
+13:09
+13 minutes et 9 secondes
+Sur Terre, jusqu'à quelle distance porte le regard ? En ordre de grandeur ça représente à peu près 10 km.
+13:15
+13 minutes et 15 secondes
+De sorte que dans une bulle de 10 km, vous ne vous sentez pas à l'étroit. On ne se sent pas enfermé. Disons-le comme ça :
+13:22
+13 minutes et 22 secondes
+on passe du sentiment d'être à l'intérieur à celui d'être à l'extérieur. Et ça concerne bien sûr également toutes les personnes qui embarquent avec vous. On ne fait pas une bulle de 10 km pour chaque personne.
+13:34
+13 minutes et 34 secondes
+Toutes les personnes qui vivent dans cette bulle auront donc le même sentiment d'espace. Et ça concerne également toutes les personnes qui vivront après vous au sein de cet espace.
+13:42
+13 minutes et 42 secondes
+Je prends 10 km parce que je pense que c'est le bon ordre de grandeur, mais c'est peut-être un peu plus ou un peu moins.
+13:48
+13 minutes et 48 secondes
+L'idée est que la taille de l'habitacle, pour un trajet qui se chiffre en siècles, devrait être commensurable à notre horizon visuel pour défaire complètement le sentiment d'enfermement.
+13:58
+13 minutes et 58 secondes
+Et je pense que, du coup, vous pressentez que même 1,5 million de tonnes, la masse maximale qu'on pourrait accélérer jusqu'à 1 % de la vitesse de la lumière en utilisant toutes les ressources fossiles de la Terre,
+14:08
+14 minutes et 8 secondes
+ça ne représente pas grand chose, quand le projet est d'édifier un vaisseau dont l'espace intérieur permet de voir à près de 10 km.
+Chapitre 9 : L'horizon visuel
+14:17
+14 minutes et 17 secondes
+Quelle forme lui donner, d'ailleurs ? Elle est assez bien contrainte par la nécessité de reproduire la gravité à l'intérieur. La surface habitable du vaisseau
+14:26
+14 minutes et 26 secondes
+est un cylindre en rotation. Vous pouvez voir ici à quoi ça pourrait ressembler à l'échelle, avec la vitesse de rotation correspondante.
+14:33
+14 minutes et 33 secondes
+On détaillera son architecture et sa construction en détail dans de futurs épisodes.
+14:39
+14 minutes et 39 secondes
+Et on peut déjà donner la masse de cet immense cylindre. Environ 20 gigatonnes, 20 milliards de tonnes, oui.
+14:47
+14 minutes et 47 secondes
+Et qu'est-ce qui nous fait basculer dans ce gigantisme ? La simple question de l'horizon visuel. Je reprends brièvement les étapes du raisonnement.
+14:55
+14 minutes et 55 secondes
+Nos moyens technologiques ne nous permettent d'atteindre qu'une faible fraction de la vitesse de la lumière. Et l'immense coût énergétique du trajet nous pousse à réduire encore la vitesse, ce qui implique un voyage multigénérationnel.
+15:07
+15 minutes et 7 secondes
+Ce qui aboutit à la question de savoir à quelles conditions il est possible de vivre une vie entière dans un vaisseau.
+15:13
+15 minutes et 13 secondes
+Question à laquelle on peut approcher une réponse par le biais de ce concept d'horizon visuel.
+15:18
+15 minutes et 18 secondes
+On veut vivre dans un monde qui développe un extérieur. Un monde qui ressemble à notre monde terrestre, vu à l'échelle de l'individu.
+15:27
+15 minutes et 27 secondes
+L'idée est que l'espace disponible doit être tel qu'une vie humaine, dans toute sa richesse,
+15:32
+15 minutes et 32 secondes
+les diverses activités qui la façonnent, soit rendue possible par la diversité des environnements offerts. Si une existence accomplie est possible, alors la succession des générations ne pose plus de problèmes.
+15:43
+15 minutes et 43 secondes
+en quelque sorte, la succession des générations nous permet d'effacer l'immensité des distances à parcourir entre notre système et l'étoile la plus proche.
+15:51
+15 minutes et 51 secondes
+Elle nous permet de voyager aussi longtemps que l'on veut. Tandis que l'immensité de l'espace intérieur du vaisseau nous permet d'effacer la contrainte temporelle, à l'échelle d'une vie humaine.
+16:02
+16 minutes et 2 secondes
+On n'est plus tendu sur le seul but à atteindre à l'échelle de sa propre existence. On vit dans un monde qui vaut la peine d'être vécu.
+16:10
+16 minutes et 10 secondes
+Ce raisonnement, je pense, est compréhensible, bien que pas très rigoureux. Il n'y a malheureusement pas de théorie de l'espace disponible pour un vaisseau multigénérationnel.
+16:20
+16 minutes et 20 secondes
+On prendra donc garde à ne pas fétichiser ces dimensions : les 10 km de l'horizon intérieur et les 20 Gt de la masse utile.
+16:29
+16 minutes et 29 secondes
+Simplement, comme ces quantités sont très dimensionnantes, on s'y référera invariablement dans la suite de l'exposé. On se donne en quelques sortes un cas d'école pour mener la réflexion avec des quantités concrètes.
+16:40
+16 minutes et 40 secondes
+Dans les épisodes traitant de l'architecture du vaisseau, on cherchera tous les moyens qui permettraient de maximiser l'espace de vie en minimisant la masse de la structure.
+Chapitre 10 : Combien de personnes pour peupler le cylindre ?
+16:50
+16 minutes et 50 secondes
+Il reste encore une question ouverte. Combien de personnes pour peupler le cylindre ? Là encore, il n'existe pas beaucoup de moyens de rationaliser cela avec précision.
+17:00
+17 minutes
+Mais on est maintenant assez détendu pour l'aborder sereinement.
+17:03
+17 minutes et 3 secondes
+Car, pour satisfaire le critère d'horizon visuel, on a ouvert un espace intérieur largement assez vaste pour loger la population que l'on veut. Disons que la réponse peut varier sur environ deux ordres de grandeur,
+17:13
+17 minutes et 13 secondes
+entre dix mille et un million de personnes, sans que ça influe sur la masse totale et donc sur l'énergie requise pour la propulsion. Les bornes elles-mêmes ne sont qu'approximatives.
+17:22
+17 minutes et 22 secondes
+la borne inférieure est donnée par un critère de diversité génétique et surtout par la nécessité d'entretiens de l'écosystème intérieur, de la structure et de la propulsion. Dix mille c'est même un peu limite pour mener à bien toutes les tâches requises.
+17:34
+17 minutes et 34 secondes
+La borne supérieure est donnée par la nécessité de limiter les surfaces anthropisées (les surfaces d'habitation en gros), pour donner le maximum d'extension aux milieux naturels.
+17:44
+17 minutes et 44 secondes
+Prenons la moyenne géométrique de ces deux extrêmes, environ cent mille personnes La masse utile totale de vingt gigatonnes ça représente 200 mille tonnes soit plus de trois paquebots géants par passager.
+17:56
+17 minutes et 56 secondes
+Et là vous vous demandez peut-être si j'ai pas un petit peu trop chargé la barque. Ces 200 kilotonnes par passager ne résulte pas d'une méthode de calcul éprouvée, scientifiquement validées.
+18:06
+18 minutes et 6 secondes
+Et on pourrait déjà réduire cette quantité en réduisant la durée du trajet. Mais regardez la formule E=3v² par kilogramme. Disons qu'on veuille diviser le temps de trajet par 10.
+18:17
+18 minutes et 17 secondes
+Cela implique de multiplier la vitesse par 10 et comme elle figure au carré dans la formule il faut multiplier l'énergie par 100
+Chapitre 11 : Conclusion
+18:24
+18 minutes et 24 secondes
+Par contre, si on garde notre méthode de calcul d'une masse par passager proportionnelle au temps de trajet, on divise cette masse également par 10.
+18:34
+18 minutes et 34 secondes
+Donc, au total, on multiplie par 100 et on divise par 10 ce qui revient à multiplier le total par 10 seulement.
+18:40
+18 minutes et 40 secondes
+Et ce n'est pas tout. Si on parvient à voyager à 10 % de la vitesse de la lumière il ne nous faut plus qu'une cinquantaine d'années pour rejoindre Proxima. Cinquante ans, c'est certes long à l'échelle d'une vie humaine, mais ça reste concevables pour de valeureux pionniers.
+18:54
+18 minutes et 54 secondes
+Et le vaisseau n'est plus multi-générationnel. Il naîtra sans doute des enfants durant le trajet (il vaudrait mieux), mais ceux-ci arriveront à destination bien avant leur mort. Et de la sorte certainement qu'on peut réduire drastiquement la taille de l'expédition.
+19:08
+19 minutes et 8 secondes
+De combien ? Là encore, il n'existe pas de méthode de calcul rigoureuse mais faisons l'hypothèse que l'effectif de l'équipage dépende, comme la masse par passager, d'une fonction linéaire du temps.
+19:18
+19 minutes et 18 secondes
+Si la durée de trajet est 10 fois plus courte on aura besoin d'un équipage 10 fois plus réduit. Du coup, on diminue à nouveau par 10 la masse utile du vaisseau.
+19:28
+19 minutes et 28 secondes
+L'énergie totale nécessaire est donc du même ordre de grandeur que pour un voyage plus long. Que retenir de tout ça ?
+19:35
+19 minutes et 35 secondes
+Eh bien, que l'énergie totale est sans doute une quantité assez robuste. On a vu qu'elle ne dépendait pas de la distance,
+19:41
+19 minutes et 41 secondes
+et on voit par le raisonnement qui précède qu'elle ne dépend pas non plus énormément de la durée du trajet. Que l'on voyage des décennies ou des siècles,
+19:49
+19 minutes et 49 secondes
+l'ordre de grandeur devrait rester à peu près le même. Et très élevé. Bon, par contre, si le trajet est plus court,
+19:55
+19 minutes et 55 secondes
+le vaisseau à construire devrait être plus petit. Autrement dit, si on ne raccourcit pas substantiellement le budget énergétique, on diminue grandement l'effort de construction.
+20:05
+20 minutes et 5 secondes
+Car évidemment édifier un habitacle de 20 Gt représente un effort assez formidable.
+20:11
+20 minutes et 11 secondes
+Mais c'est sans compter une troisième contrainte, souvent oubliée, qui concerne la planète de destination. Mais c'est un sujet qui mérite à lui tout seul un épisode. Alors c'est tout pour aujourd'hui.
+20:23
+20 minutes et 23 secondes
+On se retrouve bientôt dans un épisode qui s'intitulera "Le choix de la cible". En attendant, gardez le pied marin, parez pour la manœuvre ! Ciao !

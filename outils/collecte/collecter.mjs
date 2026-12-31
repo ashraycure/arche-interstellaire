@@ -86,6 +86,7 @@ async function main() {
   const profile = mkdtempSync(join(tmpdir(), 'arche-collecte-'));
   const browser = spawn(findBrowser(), [
     `--user-data-dir=${profile}`, '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check',
+    '--guest', '--disable-sync', '--disable-extensions',
     `${BASE}${start}.htm`,
   ], { stdio: 'ignore' });
   let session;

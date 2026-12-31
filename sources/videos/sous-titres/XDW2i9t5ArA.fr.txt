@@ -1,0 +1,63 @@
+[00:00] Планета есть колыбель разума, но нельзя вечно жить в колыбели.
+[00:11] Interprète ! Interprète ! Interprète ! Interprète ! Couillère !
+[00:22] Планета (planiéta) : la planète (~ la Terre) есть (iest) : est
+[00:29] колыбель (kolybiel ): le berceau разума (razuma) : l'esprit, la raison
+[00:37] но (no) mais нельзя (nielzya) : non autorisé, on ne peut pas
+[00:45] вечно (vietchno) : pour toujours жить ( zhit') : vivre v (ve) dans
+[00:52] колыбели (kolybyeli) : berceau (au locatif) Soit quelque chose comme ça : La Terre (litt: une/la planète)
+[01:01] est le berceau de l'Humanité (litt: de l'esprit, de la raison), mais on ne peut pas vivre toute sa vie dans un berceau.
+[01:10] Cette phrase figure dans la correspondance de celui que l’on considère aujourd’hui comme le père et le théoricien de l'astronautique moderne,
+[01:19] Constantin Édouardovitch Tsiolkovski, né en 1857 et mort en 1935.
+[01:25] Il était alors simple professeur de mathématiques et de physique à Kalouga, en Russie centrale, mais ses écrits prophétiques ont inspiré toute une génération,
+[01:35] dont un certain Serguei Korolev, fondateur du programme spatial russe, et qui a ouvert l’ère spatiale par l’envoi du premier Spoutnik, satellite en russe, un certain 4 octobre 1957.
+[01:49] En tout cas j'ai toujours trouvé cette histoire de berceau qu'il faudrait quitter un jour très inspirante et je pense ne pas être le seul.
+[01:56] Tous ceux qui se sont intéressés, au moins un temps, à la conquête spatiale, ont pu tomber sur cette maxime, légendant une image de la Terre
+[02:04] trônant en majesté sur fond de ciel étoilé et autres illustrations invitant aux rêves de voyages lointains.
+[02:11] Elle a inspiré des titres des ouvrages, comme par exemple ce recueil de space art "Out of the craddle" que l'on pourrait traduire par : "Hors du berceau".
+[02:20] Et elle contient quelque chose qui renverse l'argument de ceux qui pensent, non sans une certaine forme de bon sens
+[02:27] que ce serait folie que de prétendre s'aventurer dans le vide hostile de l'espace, et, pire encore, de prétendre le faire pour toujours.
+[02:36] L'idée exprimée par ce que j'appelle "La prophétie de Tsiolkovski" consiste à renverser ce bon sens et à considérer que, puisque le berceau n'est
+[02:44] qu'un court instant dans la vie d'un homme, il y aurait une forme de ridicule, voire d'indignité, a continuer de s'y prélasser arrivé à l'âge adulte.
+[02:55] Sur cette chaîne on va examiner de quelle manière il serait possible de réaliser cette prophétie.
+[03:02] [Générique : "D'un rêve à l'Arche"]
+[03:13] Dans cette première série qui devrait comporter trois épisodes nous allons essayer d'introduire le sujet par une réflexion sur la faisabilité
+[03:22] d'une telle entreprise en posant quelques ordres de grandeur qui permettront de se rendre compte, pour commencer, de la difficulté insensée de ce genre de projet.
+[03:34] Mais avant de parler chiffres, je voudrais d'abord introduire le sujet par un large détour du côté de notre imaginaire.
+[03:42] Car il est extrêmement fourni en la matière, par toutes sortes de références littéraires ou cinématographiques et mon propos pour commencer est de dire
+[03:52] qu'il va falloir faire passer cet imaginaire, comme on dit que quelqu'un est passé, en quelque sorte en faire son deuil.
+[04:00] Car il n'aura de cesse, sinon, de nous jouer des tours et d'égarer la réflexion.
+[04:07] Et pour commencer je voudrais évoquer un souvenir d'enfance.
+[04:10] Je devais avoir entre huit et dix ans et on avait offert à mon frère aîné un livre d'illustrations de Stewart Cowley : "Les Vaisseaux de l'espace",
+[04:21] qui se présentait comme un genre d'encyclopédie fictive des vaisseaux spatiaux projeté dans le futur, un peu comme on raconte l'histoire des chasseurs et bombardiers
+[04:29] de la Seconde Guerre mondiale, avec leurs caractéristiques techniques et les hauts faits où ils s'étaient illustrés, dans telle ou telle bataille.
+[04:38] Ici, il s'agissait de conflits entre la Terre et des colonies interstellaires, typiquement.
+[04:45] En recherchant sur le net je trouve que tout ceci prenait place dans un univers de science-fiction plus vaste : le Terran Trade Authority,
+[04:55] présenté dans une collection de quatre grands ouvrages illustrés dont celui que j'avais entre les mains.
+[05:02] Tout ça a été publié entre 1978 et 1981. Et si je remonte le fil des événements qui ont conduit à cette chaîne,
+[05:11] je pense que tout commence dans l'esprit de ce jeune garçon plongé dans ce beau livre.
+[05:17] J'étais fasciné par cet univers et j'ai passé de longues heures à scruter ces vaisseaux mais sans jamais pouvoir me départir d'un sentiment d'arrière-plan qui confinait au malaise. Oui, le mot n'est pas trop fort.
+[05:32] Il n'y avait manifestement, dans ces vaisseaux, aucun début de réflexion scientifique ou technique.
+[05:38] Les formes et les motorisations étaient complètement fantaisistes, je m'en rendais bien compte, malgré mes maigres connaissances de collégien.
+[05:46] Et quelque chose en moi regimbait, comme la sourde révolte d'une rationalité naissante.
+[05:52] Je voyais bien que seul le look comptait, que l'artiste travaillait sans contrainte.
+[05:58] Ces vaisseaux avaient de la gueule et c'était tout. Ils étaient fait de zigouigouis qui n'avaient d'autres fonctions que de meubler les contours et les surfaces.
+[06:09] Et ces idées de guerre avec l'étoile de Barnard ! L'étoile de Barnard c'était
+[06:16] durant l'année 2010 ! Non, je n'y croyais pas. Je ne parvenais pas à mordre à l'hameçon, et j'en voulais un peu, je pense, à ceux qui nous inventaient ce genre de futurs irréalistes.
+[06:29] Avec la réflexion que je souhaite conduire en votre compagnie,
+[06:34] je vais tenter de guérir ce malaise d'enfant. Cet enfant aimanté par la science et qui veut, qui désire, qu'on réfléchisse AVEC la Physique et non contre elle, pour envisager les futurs lointains.
+[06:48] Ici, nous allons nous obliger à travailler sous contrainte.
+[06:56] [Musique : Space Nation 01 de Peter FROG]
+[07:09] Voilà il est temps de conclure. Merci à tous d'avoir regardé ce premier épisode, j'espère que ça vous donnera le goût de regarder la suite. Si ça vous a plu, likez, commentez, abonnez-vous et partagez sur les réseaux sociaux.
+[07:21] Je répondrai à toutes vos questions dans les commentaires.
+[07:25] Dans le prochain épisode de la chaîne, on va continuer dans l'exploration de notre
+[07:31] imaginaire, en examinant de quelle manière la science-fiction a géré la question du temps (ou plutôt : a refusé de la gérer), quand il est question de trajets
+[07:41] interstellaires. Puis suivra un troisième épisode sur la question fondamentale de l'énergie nécessaire la propulsion. Suite à ces trois premiers épisodes
+[07:50] je mettrai en ligne une première note de blog qui reprendra le script de ces premiers épisodes. Ce blog comportera une partie commentaires et pour les
+[08:01] discussions les plus argumentées, qui nécessitent de longs développements, je vous demanderais de privilégier plutôt le blog que les commentaires
+[08:11] YouTube. La section commentaires de YouTube est très bien pour donner des appréciations et elle permet d'améliorer le référencement donc
+[08:20] ne vous en privez pas, mais elle n'est pas très pratique pour des échanges un peu soutenus. On abordera ensuite la question du système stellaire, le système
+[08:31] stellaire de destinations, toutes les questions qui se posent à ce sujet et on conclura cette longue introduction par une réflexion sur la nature des
+[08:41] motivations qui pourraient pousser l'Humanité à entreprendre un tel trajet. A la suite de cette intro en cinq épisodes
+[08:49] nous aborderons plus largement, pour plus de dix épisodes, la construction, l'architecture, le fonctionnement puis la propulsion d'une arche interstellaire,
+[09:00] le moyen concret qui s'offre à nous, selon moi, pour réaliser un jour la prophétie de Tsiolkovski. Alors bienvenue à bord, matelots de l'espace. Gardez le pied marin car nous allons aller bien loin dans l'espace et dans les temps futurs.
+[09:14] Parez pour la manœuvre ! Ciao !

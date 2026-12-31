@@ -1,0 +1,45 @@
+[00:00] en 1911 celui que l'on considère aujourd'hui comme le père est le théoricien de l'astronautique moderne
+[00:07] constantin eduardo vie tchaïkovski alors simple professeur de mathématiques et de
+[00:13] physique à kaluga en russie centrale écrivait ceci dans une lettre à un ami
+[00:21] quand j'étais bébé pour ceux d'entre vous qui ne sont pas
+[00:29] familiers avec la belle langue russe la traduction française la plus commune de cette phrase est la suivante la terre
+[00:38] est le berceau de l'humanité mais on ne peut pas vivre toute sa vie dans un berceau
+[00:45] j'ai toujours trouvé cette phrase très inspirante et je ne suis probablement pas le seul tous ceux qui se sont intéressés au moins un temps à la conquête spatiale
+[00:54] ont pu tomber sur cet aphorisme les gens dans une image de la terre trônes en majesté sur fond de ciel étoilé et
+[01:03] autres illustrations invitant rêves de voyages lointains elle a inspiré des titres d'ouvragés comme par exemple ce recueil de space
+[01:10] heart out of the cradle que l'on peut traduire par hors du berceau et elle
+[01:18] contient quelque chose qui renverse l'argument de ceux qui pensent non sans une forme de bon sens que ce serait
+[01:25] folie que de prétendre s'aventurer dans le vide et au style de l'espace et pire encore de prétendre le faire pour toujours
+[01:34] l'idée exprimée par ce que j'appelle la prophétie de tchaïkovski consiste à renverser ce bon sens et a considéré que
+[01:42] puisque le berceau n'est qu'un court instant dans la vie d'un homme il y aura une forme de ridicule voire d'indignité à continuer de s'y prélasser
+[01:51] arrivé à l'âge adulte sur cette chaîne on va examiner de quelle manière il
+[01:58] serait possible de réaliser cette prophétie
+[02:02] [Musique]
+[02:13] dans cette première série qui devrait comporter trois épisodes nous allons essayer d'introduire le sujet par une réflexion sur la
+[02:21] faisabilité d'une telle entreprise en posant quelques ordres de grandeur qui permettront de se rendre compte pour
+[02:28] qu'on recommence et de la difficulté insensé de ce genre de projet mais avant de parler chiffres je voudrais d'abord introduire le sujet
+[02:37] par une large détour du côté de notre imaginaire car il est extrêmement fourni en la matière par toutes sortes de
+[02:45] références littéraires ou cinématographiques et mon propos pour commencer et de dire qu'il va falloir faire passer cet imaginaire comme on dit
+[02:53] que quelqu'un est passé en quelque sorte en faire son deuil car il n'aura de cesse sinon de nous jouer des tours et
+[03:02] des gares et la réflexion et pour commencer je voudrais évoquer un souvenir d'enfance
+[03:08] je devais avoir entre huit et dix ans et on avait offert à mon frère aîné un livre d'illustrations de stewards paul
+[03:16] et les vaisseaux de l'espace qui se présentait comme un genre d'encyclopédie fictive des vaisseaux spatiaux projeter
+[03:24] dans le futur un peu comme on raconte l'histoire des chasseurs et bombardiers de la seconde guerre mondiale avec leurs caractéristiques techniques et les hauts
+[03:32] faits et où il s'était illustré dans telle ou telle bataille ici il s'agissait de conflit entre la terre et des colonies interstellaire
+[03:40] typiquement recherchant sur le net je trouve que tout ceci prenez place dans un univers de science-fiction plus vaste
+[03:49] le terreau and trade authority présenté dans une collection de quatre grands ouvrages illustrés dont celui que
+[03:58] j'avais entre les mains et qui a été publié tout ça a été publiée entre 78 et 81 et si je remonte le fil des
+[04:06] événements qui ont conduit à cette chaîne je pense que tout commence dans l'esprit de ce jeune garçon plonger dans ce beau livre
+[04:15] j'étais fasciné par cet univers j'ai passé de longues heures à scruter ses vaisseaux mais sans jamais pouvoir me
+[04:23] départir d'un sentiment d'arrière-plan qui confinait au malaise oui le mot n'est pas trop fort il n'y avait
+[04:31] manifestement dans ces vaisseaux aucun début de réflexion scientifique ou technique les formes et les motorisations était
+[04:38] complètement fantaisistes je me rendais bien compte malgré mes maigres connaissances de collégiens et quelque chose en moi
+[04:45] regimber comme la sourde révolte d'une rationalité naissante je voyais bien que seul le loup comptait
+[04:53] que l'artiste travaillé sans contrainte ces vaisseaux avait de la gueule et c'était tout il était fait de
+[05:01] zigouigouis qui n'avait d'autre fonction que de meubler les contours et les surfaces et ses idées de guerre avec
+[05:10] l'étoile de barnard l'étoile de barnard c'était en dur l'année 2010 non je n'y
+[05:17] croyais pas je ne parvenais pas à mordre à l'hameçon et j'en voulais un peu je pense à ceux qui nous inventer ce genre
+[05:24] de futurs irréaliste avec la réflexion que je souhaite conduire en votre compagnie
+[05:32] je vais tenter de guérir ce malaise d'enfants cet enfant aimanté par la science qui veut qui désire qu'on
+[05:41] réfléchisse avec la physique et non contre elle pour envisager le futur lointain ici nous allons nous obliger à
+[05:48] travailler sous contrainte

@@ -11,7 +11,7 @@ Usage (depuis la racine du projet) :
   python -I -X utf8 outils/collecte/medias.py --pages       relève les images reho.st en lisant les pages du fil (Node 22)
   python -I -X utf8 outils/collecte/medias.py --equivalents [N]  essaie sur reho.st, dans les pages du fil, ce qui manque des deux ré-hébergeurs
   python -I -X utf8 outils/collecte/medias.py --cache [N]  cherche dans le cache de reho.st les images perdues des autres hébergeurs
-  python -I -X utf8 outils/collecte/medias.py --archives    reprend les seules recherches dans les archives du web
+  python -I -X utf8 outils/collecte/medias.py --archives [--duree MINUTES]  reprend les seules recherches dans les archives du web
   python -I -X utf8 outils/collecte/medias.py --rapport     réécrit seulement le rapport (sans réseau)
 
 Les fichiers reçus sont des données non fiables : seuls leurs octets sont lus (signature,
@@ -50,7 +50,11 @@ TIMEOUT = 20                # attente maximale d'une réponse
 ARCHIVES = "web.archive.org"
 CONCURRENT_ARCHIVES = 3     # une seule après un premier 429
 ARCHIVE_PAUSE = 0.4
-ARCHIVE_RETRY_WAITS = (15,)
+SERIAL_ARCHIVE_PAUSE = 1.6  # une requête à la fois ; doublée à chaque demande de ralentir
+MAX_ARCHIVE_PAUSE = 12
+ARCHIVE_TIMEOUT = 90        # l'index met souvent plus de 20 secondes à répondre
+ARCHIVE_RETRY_WAITS = (20, 60)
+MAX_ARCHIVE_FAILURES = 8    # pannes de suite, toutes adresses confondues
 MAX_DURATION = 240          # durée maximale d'un téléchargement
 MAX_BYTES = 50 * 1024 * 1024
 MAX_CAPTURES = 5
@@ -58,12 +62,13 @@ DOWNLOADABLE = ("image", "pdf", "formule")
 ACQUIRED = ("recupere", "recupere_archive")
 THREAD_PAGE = "https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_{}.htm"
 REHOSTERS = ("reho.st", "hfr-rehost.net")
-DEFUNCT = ("hfr-rehost.net",)  # domaine repris par un autre site : seules les archives comptent
+DEFUNCT = ("hfr-rehost.net", "space-nation.org", "www.space-nation.org")  # domaine en vente ou repris par un autre site : seules les archives comptent
 MODES = r"(?:fullsize|view|preview|thumb|medium)/"
 
 # Images servies à la place d'un fichier disparu : SHA-256 -> explication.
 REPLACEMENTS = {
     "9b5936f4006146e4e1e9025b474c02863c0b5614132ad40db4b925a10e8bfbb9": "imgur, « image supprimée »",
+    "0abd843ce4058cc7b88e4cf429e6d0c8f4a1304050059fbf9772283d96cd4c5a": "annonce de l'hébergeur",
 }
 THUMBNAIL = re.compile(r"/(?:medium|thumb|preview)/|\.th\.\w+$")
 REPLACEMENT_NAME = re.compile(r"(removed|not[-_]?found|placeholder|no[-_]?image|missing|deleted|error|404)[^/]*$", re.I)
@@ -105,6 +110,18 @@ class HostQueue:
 QUEUES, QUEUES_LOCK = {}, threading.Lock()
 
 
+def is_archive(host):
+    """Vrai pour les deux services des archives du web : captures et index, disponibilité."""
+    return domain(host) == "archive.org"
+
+
+def slow_archives():
+    global SERIAL_ARCHIVE_PAUSE
+    if SERIAL.is_set():
+        SERIAL_ARCHIVE_PAUSE = min(SERIAL_ARCHIVE_PAUSE * 2, MAX_ARCHIVE_PAUSE)
+    SERIAL.set()
+
+
 def queue_for(host):
     with QUEUES_LOCK:
         return QUEUES.setdefault(domain(host), HostQueue())
@@ -114,7 +131,7 @@ def wait_turn(host):
     """Réserve le prochain créneau de l'hébergeur, puis attend jusque-là."""
     f = queue_for(host)
     with QUEUES_LOCK:
-        pause = ARCHIVE_PAUSE if host == ARCHIVES and not SERIAL.is_set() else PAUSE
+        pause = PAUSE if not is_archive(host) else SERIAL_ARCHIVE_PAUSE if SERIAL.is_set() else ARCHIVE_PAUSE
         f.last = slot = max(time.monotonic(), f.last + pause)
     time.sleep(max(0, slot - time.monotonic()))
 
@@ -226,7 +243,9 @@ def request(url, timeout=TIMEOUT):
 
 def fetch(url, waits=(), timeout=TIMEOUT):
     """Requête sérialisée par hébergeur, avec reprise après une attente croissante."""
-    f = queue_for(host_of(url))
+    f, archive = queue_for(host_of(url)), is_archive(host_of(url))
+    if archive:
+        timeout = max(timeout, ARCHIVE_TIMEOUT)
     with turn(f, host_of(url)):
         if f.dead:
             raise Refused(f.dead) if f.refusals >= 3 else Transient(f.dead)
@@ -244,15 +263,21 @@ def fetch(url, waits=(), timeout=TIMEOUT):
                 f.refusals = f.failures = 0
                 raise
             except Transient as e:
-                if host_of(url) == ARCHIVES and ("429" in str(e) or "ConnectionRefused" in str(e)):
-                    # Les archives signalent un excès de requêtes par un 429 ou en refusant la connexion.
-                    SERIAL.set()
-                    e.wait = getattr(e, "wait", None) or 60
+                if archive:
+                    f.failures += 1
+                    print(f"  panne des archives ({f.failures} de suite) : {e}", flush=True)
+                    if f.failures >= MAX_ARCHIVE_FAILURES:
+                        f.dead = f"{e} ({f.failures} pannes de suite, archives non sollicitées davantage)"
+                        raise
+                    if "429" in str(e) or "ConnectionRefused" in str(e):
+                        # Les archives signalent un excès de requêtes par un 429 ou en refusant la connexion.
+                        slow_archives()
+                        e.wait = getattr(e, "wait", None) or 60
                 if n < len(waits):
                     time.sleep(getattr(e, "wait", None) or waits[n])
                     continue
-                f.failures += 1
-                if f.failures >= 6 and "archive.org" not in host_of(url):
+                f.failures += not archive
+                if f.failures >= 6 and not archive:
                     f.dead = f"{e} (pannes répétées, hébergeur non sollicité davantage)"
                 raise
 
@@ -423,8 +448,7 @@ def query_index(errors, **q):
     """Lignes de l'index des archives. None si l'index n'a pas répondu correctement (à reprendre)."""
     q = {"output": "json", "fl": "timestamp,original,statuscode,mimetype,digest", "limit": "3000", **q}
     try:
-        data, _ = fetch(f"https://{ARCHIVES}/cdx/search/cdx?" + urlencode(q), waits=ARCHIVE_RETRY_WAITS,
-                            timeout=120 if "matchType" in q else TIMEOUT)
+        data, _ = fetch(f"https://{ARCHIVES}/cdx/search/cdx?" + urlencode(q), waits=ARCHIVE_RETRY_WAITS)
         # Sans résultat, l'index répond « [] ». Un corps vide ou une page HTML est une panne.
         lines = json.loads(data)
         if not isinstance(lines, list):
@@ -486,25 +510,88 @@ def try_captures(lines, route, kind, target, errors):
     return None
 
 
-def fetch_by_archive(url, kind, date, errors):
-    """Wayback Machine, adresse par adresse. Renvoie (moyen, octets, extension) ou None."""
-    tried = set()
+def query_availability(errors, address):
+    """Capture annoncée par le service de disponibilité, au format des lignes de l'index : liste d'une ligne ou vide.
+    None si le service n'a pas répondu correctement (à reprendre)."""
+    try:
+        data, _ = fetch("https://archive.org/wayback/available?" + urlencode({"url": address}), waits=ARCHIVE_RETRY_WAITS)
+        closest = json.loads(data)["archived_snapshots"].get("closest")
+        if not closest:
+            return []
+        original = re.sub(r"^https?://web\.archive\.org/web/\d+[a-z_]*/", "", closest["url"])
+        return [[closest["timestamp"], original, closest["status"], "", closest["timestamp"]]]
+    except (ValueError, KeyError, TypeError, AttributeError):
+        errors.append("archive (disponibilité) : réponse illisible")
+    except (Transient, Refused, Absent) as e:
+        # Ce service répond 200 même pour une adresse inconnue : toute autre réponse est une panne.
+        errors.append(f"archive (disponibilité) : non tenté jusqu'au bout ({e})")
+    return None
+
+
+def confirm_absence(url, keys, seen, kind, date, errors):
+    """Second avis avant de conclure à une absence. Renvoie un fichier si le service connaît une capture que l'index ignore.
+
+    « keys » : adresses sans capture dans l'index ; « seen » : dates des captures déjà lues ou écartées.
+    """
+    answers = []
+    for route, key in keys:
+        known = KNOWN_ABSENT.get(comparable(key))
+        lines = [] if known else query_availability(errors, normalize(key if "://" in key else "http://" + key))
+        answers.append(lines)
+        fresh = [l for l in lines or [] if l[0] not in seen]
+        if fresh and (found := try_captures(fresh, route, kind, datetime.fromisoformat(date), errors)):
+            return found
+    if None not in answers:
+        errors.append("archive (disponibilité) : " + ("aucune autre capture" if any(answers) or seen else "aucune capture"))
+    return None
+
+
+def comparable(url):
+    return unquote(re.sub(r"^https?://(www\.)?", "", url))
+
+
+def fetch_by_archive(url, kind, date, errors, confirm=False):
+    """Wayback Machine, adresse par adresse. Renvoie (moyen, octets, extension) ou None.
+
+    Avec « confirm », le service de disponibilité est consulté aussi avant de conclure à une absence.
+    """
+    tried, without, seen = set(), [], set()
     for route, u in candidates(url):
         key = re.sub(r"^https?://(www\.)?", "", u)
         if key in tried:
             continue
         tried.add(key)
-        lines = query_index(errors, url=normalize(key))
+        # Site dont tout l'index a déjà été relevé et rapproché par fetch_by_domain : rien de plus à demander.
+        covered = any(key.startswith(d + "/") and DOMAIN_INDEXES.get(d) is not None for d in ARCHIVED_DOMAINS)
+        lines = [] if covered else query_index(errors, url=normalize(key))
+        seen.update(l[0] for l in lines or [])
+        if lines == []:
+            without.append((route, key))
         if lines and (found := try_captures(lines, route, kind, datetime.fromisoformat(date), errors)):
             return found
     if not any(e.startswith("archive") for e in errors):
         errors.append("archive : aucune capture")
+    # Toujours au moins une demande : sa réponse, dans « erreur », montre que la vérification a été faite.
+    if confirm and not any(e.startswith("archive (index)") for e in errors):
+        return confirm_absence(url, without or [(candidates(url)[0][0], min(tried, key=len))], seen, kind, date, errors)
     return None
 
 
 # Sites dont tout l'index est relevé une fois, puis rapproché par nom de fichier.
 ARCHIVED_DOMAINS = ("space-nation.org",)
 DOMAIN_INDEXES = {}
+KNOWN_ABSENT = {}     # adresses que la collecte du site a déjà vérifiées auprès du service de disponibilité
+
+
+def load_domain_evidence():
+    """Index du site et réponses du service de disponibilité déjà relevés par wiki.py : rien n'est redemandé."""
+    raw = ROOT / "sources" / "space-nation" / "raw"
+    if not (raw / "index-captures.json").exists():
+        return
+    header, *lines = json.loads((raw / "index-captures.json").read_text(encoding="utf-8"))
+    columns = [header.index(c) for c in ("timestamp", "original", "statuscode", "mimetype", "digest")]
+    DOMAIN_INDEXES["space-nation.org"] = [[l[c] for c in columns] for l in lines]
+    KNOWN_ABSENT.update({comparable(x["adresse"]): True for x in read_jsonl(raw / "disponibilite.jsonl") if x["reponse"] == "aucune"})
 
 
 def file_name(url):
@@ -518,16 +605,19 @@ def fetch_by_domain(url, kind, date, errors):
     if not site_domain:
         return None
     if DOMAIN_INDEXES.get(site_domain) is None:
-        DOMAIN_INDEXES[site_domain] = query_index(errors, url=site_domain, matchType="domain", collapse="urlkey", limit="20000")
+        DOMAIN_INDEXES[site_domain] = query_index(errors, url=site_domain, matchType="domain", limit="20000")
     name = file_name(url)
     matching = {l[1] for l in DOMAIN_INDEXES[site_domain] or [] if file_name(l[1]) == name and "html" not in l[3]}
+
+    if not matching and DOMAIN_INDEXES[site_domain] is not None:
+        errors.append("archive (index du domaine) : aucune capture")
 
     def width(u):
         m = re.search(r"/(\d+)px-[^/]*$", u)
         return int(m[1]) if m else 10 ** 6     # sans préfixe : taille réelle
 
     for u in sorted(matching, key=width, reverse=True)[:6]:
-        lines = query_index(errors, url=u)
+        lines = [l for l in DOMAIN_INDEXES[site_domain] if l[1] == u]
         if lines and (found := try_captures(lines, "même nom dans l'index du site", kind, datetime.fromisoformat(date), errors)):
             return found
     return None
@@ -658,6 +748,7 @@ def load_entries():
         # Une image de remplacement reconnue après coup est retirée.
         if e.get("sha256") in REPLACEMENTS:
             (ROOT / e["fichier"]).unlink(missing_ok=True)
+            e["erreur"] = f"{host_of(e['moyen']['adresse'])} : image de remplacement ({REPLACEMENTS[e['sha256']]})"
             for c in ("moyen", "fichier", "sha256", "taille", "format", "dimensions", "tronque"):
                 e.pop(c, None)
             e["statut"] = None
@@ -712,16 +803,25 @@ def record_archive_result(e, found, errors, taken, lock, finish):
         finish(e, found[0]["capture"] if found else e["erreur"][:160])
 
 
-def run_archive_pass(entries, url_filter):
+def is_confirmed(e):
+    """Perte déjà vérifiée auprès des deux services des archives."""
+    return e["statut"] == "perdu" and "archive (disponibilité) : aucune" in (e.get("erreur") or "")
+
+
+def run_archive_pass(entries, url_filter, minutes=0, again=False):
     """Reprise des seules archives : adresses à reprendre, et images perdues ou bloquées de l'auteur."""
     pages = {}
     for o in read_jsonl(OUTPUT / "medias-inventaire.jsonl"):
         pages.setdefault((o["url"], o["message"]["id"]), o["message"]["page"])
     todo = [e for e in entries.values() if e["type"] in DOWNLOADABLE
-            and (e["statut"] in (None, "a_reprendre") or (e["statut"] in ("perdu", "bloque") and e["auteur_arche"])) and url_filter in e["url"]]
-    todo.sort(key=lambda e: not e["auteur_arche"])
+            and (e["statut"] in (None, "a_reprendre") or (e["statut"] in ("perdu", "bloque") and e["auteur_arche"]))
+            and url_filter in e["url"] and (again or not is_confirmed(e))]
+    todo.sort(key=lambda e: ("space-nation.org" in e["url"], not e["auteur_arche"]))
+    SERIAL.set()
+    load_domain_evidence()
+    start = time.monotonic()
     taken = {Path(e["fichier"]).stem for e in entries.values() if e["statut"] in ACQUIRED}
-    lock, done, failures = threading.Lock(), Counter(), 0
+    lock, done = threading.Lock(), Counter()
     print(f"{len(todo)} adresse(s) à chercher dans les archives", flush=True)
 
     def finish(e, text):
@@ -731,15 +831,17 @@ def run_archive_pass(entries, url_filter):
             save_entries(entries)
 
     for e in todo:
+        if minutes and time.monotonic() - start > minutes * 60:
+            print(f"Durée atteinte : {len(todo) - done['n']} adresse(s) non traitées, à relancer", flush=True)
+            break
         # Les réponses des autres voies restent acquises ; celles des archives sont refaites.
         others = [x for x in (e.get("erreur") or "").split(" ; ") if x and not x.startswith("archive")]
         fresh = []
         page = pages[(e["url"], e["premier_message"])]
-        found = (fetch_by_domain(e["url"], e["type"], e["date"], fresh) or fetch_by_archive(e["url"], e["type"], e["date"], fresh)
+        found = (fetch_by_domain(e["url"], e["type"], e["date"], fresh) or fetch_by_archive(e["url"], e["type"], e["date"], fresh, confirm=True)
                   or (fetch_by_archived_page(e["url"], page, e["type"], e["date"], fresh) if e["auteur_arche"] and e["type"] == "image" else None))
         record_archive_result(e, found, others + fresh, taken, lock, finish)
-        failures = failures + 1 if not found and any(x.startswith("archive (index)") for x in fresh) else 0
-        if failures >= 8:
+        if queue_for(ARCHIVES).dead:
             print("ARRÊT : archives indisponibles, à relancer plus tard", flush=True)
             break
     save_entries(entries)
@@ -1282,6 +1384,7 @@ def main():
     a.add_argument("--equivalents", type=int, nargs="?", const=0, metavar="N")
     a.add_argument("--cache", type=int, nargs="?", const=0, metavar="N")
     a.add_argument("--archives", action="store_true")
+    a.add_argument("--duree", type=float, default=0, metavar="MINUTES", help="avec --archives : arrêt après ce temps")
     a.add_argument("--adresse", default="", metavar="TEXTE", help="seulement les adresses contenant ce texte")
     a.add_argument("--rapport", action="store_true")
     a = a.parse_args()
@@ -1289,7 +1392,7 @@ def main():
     if a.navigateur:
         run_browser_pass(entries)
     elif a.archives:
-        run_archive_pass(entries, a.adresse)
+        run_archive_pass(entries, a.adresse, a.duree, a.reessayer)
     elif a.cache is not None:
         run_equivalent_pass(entries, a.cache, a.adresse, cache=True)
     elif a.equivalents is not None:

@@ -6,15 +6,15 @@ Une ligne compte une adresse distincte. « Auteur » : adresse présente dans le
 
 ## Résultat
 
-- Adresses à télécharger : 520 ; fichiers obtenus : 340, soit 328 contenus différents
+- Adresses à télécharger : 520 ; fichiers obtenus : 338, soit 327 contenus différents
 - Taille totale sur disque : 107,3 Mo
 - PDF récupérés : 33 sur 42
-- Non obtenues : 134 perdues, 2 bloquées, 44 à reprendre
+- Non obtenues : 156 perdues, 2 bloquées, 24 à reprendre
 - Fichiers sans marque de fin, peut-être tronqués : 0
 
 | Type | Adresses | Obtenues | Adresses (auteur) | Obtenues (auteur) |
 |---|---|---|---|---|
-| image | 466 | 306 | 308 | 208 |
+| image | 466 | 304 | 308 | 206 |
 | pdf | 42 | 33 | 31 | 23 |
 | formule | 12 | 1 | 10 | 1 |
 
@@ -22,11 +22,11 @@ Une ligne compte une adresse distincte. « Auteur » : adresse présente dans le
 
 | Hébergeur | Total | Récupéré par script | Récupéré par navigateur | Récupéré via archive | Perdu | Bloqué | À reprendre |
 |---|---|---|---|---|---|---|---|
-| hfr-rehost.net | 100 | 11 | 30 | 12 | 47 | 0 | 0 |
-| reho.st | 93 | 4 | 84 | 0 | 5 | 0 | 0 |
+| hfr-rehost.net | 100 | 11 | 29 | 12 | 48 | 0 | 0 |
+| reho.st | 93 | 4 | 83 | 0 | 6 | 0 | 0 |
 | imageshack.us (tous serveurs) | 74 | 0 | 17 | 11 | 46 | 0 | 0 |
 | imgur.com | 30 | 29 | 0 | 0 | 0 | 0 | 1 |
-| space-nation.org | 21 | 0 | 0 | 0 | 1 | 0 | 20 |
+| space-nation.org | 21 | 0 | 0 | 0 | 21 | 0 | 0 |
 | image-dream.com | 12 | 0 | 0 | 1 | 0 | 0 | 11 |
 | i.postimg.cc | 10 | 10 | 0 | 0 | 0 | 0 | 0 |
 | chart.apis.google.com | 8 | 0 | 0 | 1 | 7 | 0 | 0 |
@@ -41,16 +41,16 @@ Une ligne compte une adresse distincte. « Auteur » : adresse présente dans le
 | inserm.fr | 3 | 0 | 0 | 3 | 0 | 0 | 0 |
 | niac.usra.edu | 3 | 2 | 0 | 1 | 0 | 0 | 0 |
 | autres (110 hébergeurs) | 129 | 47 | 0 | 50 | 22 | 2 | 8 |
-| **Total** | 520 | 114 | 131 | 95 | 134 | 2 | 44 |
+| **Total** | 520 | 114 | 129 | 95 | 156 | 2 | 24 |
 
 ## Par hébergeur, médias de l'auteur de l'arche
 
 | Hébergeur | Total | Récupéré par script | Récupéré par navigateur | Récupéré via archive | Perdu | Bloqué | À reprendre |
 |---|---|---|---|---|---|---|---|
-| reho.st | 73 | 1 | 67 | 0 | 5 | 0 | 0 |
+| reho.st | 73 | 1 | 66 | 0 | 6 | 0 | 0 |
 | imageshack.us (tous serveurs) | 66 | 0 | 15 | 8 | 43 | 0 | 0 |
-| hfr-rehost.net | 62 | 4 | 27 | 8 | 23 | 0 | 0 |
-| space-nation.org | 21 | 0 | 0 | 0 | 1 | 0 | 20 |
+| hfr-rehost.net | 62 | 4 | 26 | 8 | 24 | 0 | 0 |
+| space-nation.org | 21 | 0 | 0 | 0 | 21 | 0 | 0 |
 | imgur.com | 11 | 11 | 0 | 0 | 0 | 0 | 0 |
 | i.postimg.cc | 9 | 9 | 0 | 0 | 0 | 0 | 0 |
 | chart.apis.google.com | 8 | 0 | 0 | 1 | 7 | 0 | 0 |
@@ -73,7 +73,7 @@ Une ligne compte une adresse distincte. « Auteur » : adresse présente dans le
 | sgc.engin.umich.edu | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
 | xplanes.free.fr | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
 | autres (44 hébergeurs) | 44 | 9 | 0 | 25 | 8 | 0 | 2 |
-| **Total** | 349 | 53 | 109 | 70 | 95 | 0 | 22 |
+| **Total** | 349 | 53 | 107 | 70 | 117 | 0 | 2 |
 
 ## Hébergeurs qui refusent les scripts
 
@@ -122,6 +122,8 @@ Une ligne compte une adresse distincte. « Auteur » : adresse présente dans le
 | [t16919731](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_26.htm#t16919731) | 2008-12-07 | http://img201.imageshack.us/img201/6130/p1uc4.png | Je pense que ce n'est pas très pertinent (je pense qu'il vaut mieux imaginer un transfert uniquement de la lumière du tube vers l'épiderme), mais les schémas donnent quand même une idée générale : |
 | [t16920902](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_26.htm#t16920902) | 2008-12-07 | http://hfr-rehost.net/pix.nofrag.com/9/9/7/2881361e820b058dcbfd8a3c0789c.png | A priori, ils feraient toute la longueur de l'arche pour les peignes transversaux et toute le périmètre de la paroi rayonnante comme ci dessous, mais y'a également la solution de les faire plus court et des les étager. |
 | [t16931551](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_26.htm#t16931551) | 2008-12-09 | http://pix.nofrag.com/4/b/8/fff70db3bed7c8e8b91b7148d2216.jpg | Comme la conduction directe est supposée négligeable (Qa ~ 0) on ne s'intéresse qu'au demi cylindre rayonnant dans l'espace. |
+| [t17486483](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_30.htm#t17486483) | 2009-02-08 | http://hfr-rehost.net/img530.imageshack.us/img530/2533/compositionchimiquearchjb0.png | (début du message) |
+| [t17640767](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_32.htm#t17640767) | 2009-02-24 | http://reho.st/img530.imageshack.us/img530/2533/compositionchimiquearchjb0.png | Rappel des besoins et du ratio arche/glaces planétaires |
 | [t17937843](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_32.htm#t17937843) | 2009-03-26 | http://img410.imageshack.us/img410/4498/biome.th.png | L'océan forme une surface en connexion, semi-disjointe de la circulation d'eau douce. |
 | [t18855478](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_32.htm#t18855478) | 2009-06-16 | http://img19.imageshack.us/img19/6461/bordhaxagonepetit.png | Bordure d'hexagone |
 | [t19986537](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_34.htm#t19986537) | 2009-09-27 | http://hfr-rehost.net/self/pic/f1621805a5dc484ffcde48a58f90817c30d055f5.png | Bon, eh ben voila [:bluewaave] |
@@ -137,15 +139,24 @@ Une ligne compte une adresse distincte. « Auteur » : adresse présente dans le
 | [t24006460](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_37.htm#t24006460) | 2010-09-19 | http://img825.imageshack.us/img825/2350/firstpagewiki.jpg | [:gaga_tusken] Le Wiki est installé ! http://space-nation.org Si y en a qui lisent est ce que vous pouvez vérifier que vous voyez bien ça (éventuellement après un F5) ? |
 | [t24286946](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_38.htm#t24286946) | 2010-10-16 | http://www.forkosh.dreamhost.com/mathtex.cgi?\Delta%20v%20=%20\sqrt{\frac{\mu}{r_1}}%20\left(%20\sqrt{\frac{2%20r_2}{r_1+r_2}}%20-%201%20\right) | L'énergie de ce transfert correspond à un delta-V de : |
 | [t24286946](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_38.htm#t24286946) | 2010-10-16 | http://www.forkosh.dreamhost.com/mathtex.cgi?t_H=\pi%20\sqrt{\frac%20{(r_1%20+%20r_2)^3}{8\mu}} | se d'éjection de 15000 km/s à 15 Mt de carburant (avec un débit massique de q=5,2 tonne/s, ça correspond à 33 jours de fonctionnement). La durée du trajet est : |
+| [t24363491](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_38.htm#t24363491) | 2010-10-24 | http://space-nation.org/images/f/fe/Interstellar_ark.gif | Schéma annoté de l'Arche (english version). |
 | [t24506203](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_38.htm#t24506203) | 2010-11-06 | http://hfr-rehost.net/self/pic/d09ce6414f272983f61a25b1f8f4c452b9bdf730.png | Et sinon, je rêve pas, y a plus que deux misérables tables : |
 | [t24514543](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_39.htm#t24514543) | 2010-11-07 | http://hfr-rehost.net/self/pic/74aebc0a45beae0377e0b77e9aa25254e505cc15.png | Juste histoire de se changer les idées, what is zat ? |
 | [t24545253](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_39.htm#t24545253) | 2010-11-10 | http://img221.imageshack.us/img221/2554/archevandale.gif | Putain 3h de boulot foutus en l'air :fou: |
 | [t24547591](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_39.htm#t24547591) | 2010-11-10 | http://img574.imageshack.us/img574/8125/shadok.png | pas moyen, la seule solution c'est de faire un apport continuel. Ou de constituer une calotte glaciaire (O2 + N2) qu'on fait fondre au fur et à mesure... Bref : |
+| [t25503846](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_39.htm#t25503846) | 2011-02-12 | http://space-nation.org/images/thumb/e/e3/Hexa_vue_test.jpg/800px-Hexa_vue_test.jpg | Il faut en imaginer environ 5000 de ce types |
+| [t25503846](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_39.htm#t25503846) | 2011-02-12 | http://space-nation.org/images/4/4d/Hexagone_pavage_hexagonal.jpg | e d'artiste d'un hexagone flottant sur l'océan. Il faut en imaginer environ 5000 de ce types Structure d'un hexagone avec pavage hexagonal. Diamètre max ~ 960 m |
+| [t25503846](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_39.htm#t25503846) | 2011-02-12 | http://space-nation.org/images/e/e0/Hexagone_pavage_triangulaire.jpg | Ca me semble à la réflexion l'option la plus solide (ça forme un pavage du plan plus souple). |
+| [t25506689](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_39.htm#t25506689) | 2011-02-12 | http://space-nation.org/images/thumb/d/d9/Arche_ecosystemes.png/200px-Arche_ecosystemes.png | Rappel du plan d'ensemble : |
+| [t27738732](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_40.htm#t27738732) | 2011-09-12 | http://space-nation.org/images/4/4d/Compartiments_climatiques_arche_interstellaire.png | Compartiments climatiques de l'Arche. |
+| [t27805536](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_41.htm#t27805536) | 2011-09-17 | http://www.space-nation.org/images/archive/d/d9/20110917204350%21Arche_ecosystemes.png | Mise à jour de la disposition des écosystèmes (biomes) tenant compte du cloisonnement. v1 : |
+| [t27805536](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_41.htm#t27805536) | 2011-09-17 | http://www.space-nation.org/images/d/d9/Arche_ecosystemes.png | Mise à jour de la disposition des écosystèmes (biomes) tenant compte du cloisonnement. v1 : v2 : |
 | [t28163402](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_41.htm#t28163402) | 2011-10-23 | https://reho.st/self/pic/43082683923d7261a784bc4a7417524fab130a0d.png | Cette station d'écoute retransmet ensuite le signal vers la Terre avec un lien conventionnel (radio ou laser). |
 | [t28163402](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_41.htm#t28163402) | 2011-10-23 | http://hfr-rehost.net/self/pic/d889fe0c2cd2525ba15047fbca7ffaa7ca9695d5.png | … la vitesse de la lumière, lambda la longueur d'onde du signal Et si on dispose une antenne symétriquement dans le système distant on peut réaliser un "pont radio" qui fonctionne en communication montante et descendante : |
 | [t28163402](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_41.htm#t28163402) | 2011-10-23 | http://hfr-rehost.net/self/pic/c72c9a4f34fbee06364de140951caceef84e7518.jpeg | … ser un "pont radio" qui fonctionne en communication montante et descendante : Dans ce cas, les gains se multiplient et on peut émettre dans les conditions susdites avec la fabuleuse puissance de 0,1 mW ! [:briseparpaing] |
 | [t30474412](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_41.htm#t30474412) | 2012-06-03 | http://hfr-rehost.net/self/pic/00fb4a71fbbf182812fe09ab91c90d7b734462c0.png | … ision du positionnement est donc importante uniquement sur 2 axes et surtout, logiquement ça marche dans les deux sens : il devrait être possible d'avoir un communication montante (Terre -> Arche) à haut gain [:canaille] |
 | [t30748051](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_42.htm#t30748051) | 2012-06-26 | http://reho.st//space-nation.org/images/5/57/Eclairement_arche.png | La puissance est produite au niveau d'un manchon ellipsoidale autours du Moyeu, l'anneau solaire (ou le fuseau solaire ?) |
+| [t30748051](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_42.htm#t30748051) | 2012-06-26 | http://space-nation.org/images/thumb/b/bb/Arche_moyeu.png/800px-Arche_moyeu.png | ) : c'est de cette manière que le cycle thermodynamique peut boucler, avec accès à la seule source froide disponible, l'espace profond. Schéma en coupe du Moyeu |
 | [t30748608](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_42.htm#t30748608) | 2012-06-26 | http://hfr-rehost.net/self/pic/781b388896c96779b1e585a3f0d9f528ef8a2270.png | Oui, et ce sont les mêmes moteurs mais déplacés vers l'avant. |
 | [t31320566](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_43.htm#t31320566) | 2012-08-13 | http://chart.apis.google.com/chart?cht=tx&chf=bg,s,FFFFFF00&chl=M_c=M%20\left(e^{2v/u}\%20-\%201%20\right) | On rappelle que la quantité de carburant Mc, éjecté à la vitesse u, nécessaire pour propulser une masse M une vitesse v puis pour revenir à vitesse nulle est : |
 | [t31320566](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_43.htm#t31320566) | 2012-08-13 | http://chart.apis.google.com/chart?cht=tx&chf=bg,s,FFFFFF00&chl=E_m=\frac{1}{2}%20Mv^2 | On rappelle que la quantité de carburant Mc, éjecté à la vitesse u, nécessaire pour propulser une masse M une vitesse v puis pour revenir à vitesse nulle est : L'énergie cinétique atteinte par la masse utile M est : |
@@ -155,7 +166,11 @@ Une ligne compte une adresse distincte. « Auteur » : adresse présente dans le
 | [t31320566](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_43.htm#t31320566) | 2012-08-13 | http://chart.apis.google.com/chart?cht=tx&chf=bg,s,FFFFFF00&chl=\epsilon%20=%208,7%20MeV/11,00931uma | … que) soit 91,6% (23,6 Gt) celle du proton est : M(p) = 1,007 uma soit 8,4% (2,1 Gt) Pour calculer la masse nécessaire en optimisant l'énergie il faut partir de la densité énergétique massique [TEX]\epsilon[/TEX] du B11 : |
 | [t31320566](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_43.htm#t31320566) | 2012-08-13 | http://chart.apis.google.com/chart?cht=tx&chf=bg,s,FFFFFF00&chl=M_{B11}%20=%20\frac{M_c%20u^2}{2%20\epsilon%20} | … ensité énergétique massique [TEX]\epsilon[/TEX] du B11 : soit (dans les bonnes unités SI) : epsilon =7,6e13 J/kg La masse de bore nécessaire est le ratio de l'énergie totale d'éjection sur la densité énergétique du B11 : |
 | [t31322580](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_43.htm#t31322580) | 2012-08-13 | http://hfr-rehost.net/self/pic/c0dee01ab3831f0137ed91a73702a90a3173a24c.png | Mais le bouclier avant est beaucoup plus dense et sa masse a triplé. |
+| [t32526944](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_47.htm#t32526944) | 2012-12-01 | http://space-nation.org/images/thumb/e/ec/Changement_de_trajectoire.png/800px-Changement_de_trajectoire.png | Pour le changement de trajectoire je prévoyais ceci initialement : |
 | [t32526944](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_47.htm#t32526944) | 2012-12-01 | http://space-nation.org/images/thumb/8/8e/Arche_acc%C3%A9l%C3%A9ration.png/800px-Arche_acc%C3%A9l%C3%A9ration.png | … oyais ceci initialement : Et dans la même idée, vu la contrainte induite par la rotation, l'arche ne se retourne pas, on inverse la position de la corolle et du bouclier carburant pour se mettre en position de freinage : |
+| [t32526944](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_47.htm#t32526944) | 2012-12-01 | http://space-nation.org/images/thumb/0/0a/Arche_vol_libre.png/800px-Arche_vol_libre.png | … oyais ceci initialement : Et dans la même idée, vu la contrainte induite par la rotation, l'arche ne se retourne pas, on inverse la position de la corolle et du bouclier carburant pour se mettre en position de freinage : |
+| [t32526944](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_47.htm#t32526944) | 2012-12-01 | http://space-nation.org/images/thumb/0/08/Arche_freinage.png/800px-Arche_freinage.png | … oyais ceci initialement : Et dans la même idée, vu la contrainte induite par la rotation, l'arche ne se retourne pas, on inverse la position de la corolle et du bouclier carburant pour se mettre en position de freinage : |
+| [t32528633](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_47.htm#t32528633) | 2012-12-01 | http://space-nation.org/images/thumb/7/72/Arche_coupe_paroi_%26_ocean.png/388px-Arche_coupe_paroi_%26_ocean.png | ement et garder la "bande de roulement" parfaitement plane. Les fibres rayonnantes (composant les flancs) ne font que passer à travers la parois. Vue en coupe : |
 | [t33046017](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_47.htm#t33046017) | 2013-01-21 | http://img204.imageshack.us/img204/3292/spaceshuttlesolidrocket.gif | … ts : - oxydant : Perchlorate d'ammonium 68% - réducteur : Aluminium 18% - liant/combustible : Polybutadiène PBHT 14% masse volumique : 1750 kg.m[sup]-3[/sup] Isp : 273 s Energie spécifique : 3,0 MJ/kg Schéma de principe. |
 | [t33046017](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_47.htm#t33046017) | 2013-01-21 | http://img267.imageshack.us/img267/2582/monoergol.gif | Le composant actif du catalyseur est l'iridium métallique déposé sur une grande surface d’alumine ou de nanofibres de carbone, ou plus récemment le nitrure de molybdène sur l'alumine, voire du nitrate de molybdène. |
 | [t33046017](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_47.htm#t33046017) | 2013-01-21 | http://img695.imageshack.us/img695/1189/biergol.gif | … kg.m[sup]-3[/sup] LF2/LH2 (fluor - hydrogène) constitue la limite actuelle de la propulsion chimique mais elle n'est pas en usage du fait de la grande toxicité du fluor et de sa forte agressivité vis-à-vis des matériaux. |
@@ -170,6 +185,12 @@ Une ligne compte une adresse distincte. « Auteur » : adresse présente dans le
 | [t33046017](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_47.htm#t33046017) | 2013-01-21 | http://img706.imageshack.us/img706/4482/laserramjet.gif | Les ions collectés dans le milieu interstellaire sont accélérés par un accélérateur linéaire alimenté par ce courant afin de fournir la propulsion. |
 | [t33046017](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_47.htm#t33046017) | 2013-01-21 | http://img824.imageshack.us/img824/4791/orion.gif | La forme de la vague en cigare et sa faible densité limitent le choc que la plaque subit. |
 | [t33046017](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_47.htm#t33046017) | 2013-01-21 | http://img441.imageshack.us/img441/760/dspimagevistaengine.gif | A mi-hauteur un anneau d'aimant supraconducteur forme une tuyère magnétique. |
+| [t33454126](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_49.htm#t33454126) | 2013-02-27 | http://space-nation.org/images/a/a2/Climat.png | Ca donne ça : Carte climatique |
+| [t33454126](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_49.htm#t33454126) | 2013-02-27 | http://space-nation.org/images/thumb/d/d9/Arche_ecosystemes.png/800px-Arche_ecosystemes.png | Ca donne ça : Carte climatique Carte écosystémique |
+| [t33454126](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_49.htm#t33454126) | 2013-02-27 | http://space-nation.org/images/thumb/4/4d/Compartiments_climatiques_arche_interstellaire.png/800px-Compartiments_climatiques_arche_interstellaire.png | Ca donne ça : Carte climatique Carte écosystémique Schéma des compartiments climatiques |
+| [t33552392](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_50.htm#t33552392) | 2013-03-08 | http://space-nation.org/images/6/6c/Arche_enveloppe.png | Elles ne supportent pas la charge de l'ensemble mais uniquement leur propre poids. |
+| [t33552392](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_50.htm#t33552392) | 2013-03-08 | http://space-nation.org/images/thumb/f/fa/Interstellar_ark_dimensions.png/800px-Interstellar_ark_dimensions.png | Cela se modélise avec un "sinus de Jacobi" mais comme c'est introuvable (à moins d'avoir Mathematica sous la main) un sinus classique fait bien l'affaire. |
+| [t33552392](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_50.htm#t33552392) | 2013-03-08 | http://space-nation.org/images/5/50/Arche_corolle_hauban.png | Détail du Moyeu : Haubannage de la corolle motrice (ne pas tenir compte des disques bleus, qui représentait les masses carburants dans une version précédente). |
 | [t33552735](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_50.htm#t33552735) | 2013-03-08 | http://img219.imageshack.us/img219/5831/79602392ju9.jpg | Structure du mât : |
 | [t34120822](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_52.htm#t34120822) | 2013-04-26 | http://hfr-rehost.net/self/9292ac4983665014722bb122c3c8bafe7c42d895.png | Sinon, je me suis payé ça :D |
 | [t34120822](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_52.htm#t34120822) | 2013-04-26 | http://hfr-rehost.net/self/f843562164ddf81066922982f11738247f92d5d9.png | Sinon, je me suis payé ça :D |
@@ -183,27 +204,7 @@ Une ligne compte une adresse distincte. « Auteur » : adresse présente dans le
 
 « À reprendre » : une des réponses n'était pas concluante (archives du web indisponibles, serveur muet). Relancer `medias.py --archives`.
 
-| Message | Date | Adresse | Ce qui précède |
-|---|---|---|---|
-| [t24363491](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_38.htm#t24363491) | 2010-10-24 | http://space-nation.org/images/f/fe/Interstellar_ark.gif | Schéma annoté de l'Arche (english version). |
-| [t25503846](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_39.htm#t25503846) | 2011-02-12 | http://space-nation.org/images/thumb/e/e3/Hexa_vue_test.jpg/800px-Hexa_vue_test.jpg | Il faut en imaginer environ 5000 de ce types |
-| [t25503846](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_39.htm#t25503846) | 2011-02-12 | http://space-nation.org/images/4/4d/Hexagone_pavage_hexagonal.jpg | e d'artiste d'un hexagone flottant sur l'océan. Il faut en imaginer environ 5000 de ce types Structure d'un hexagone avec pavage hexagonal. Diamètre max ~ 960 m |
-| [t25503846](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_39.htm#t25503846) | 2011-02-12 | http://space-nation.org/images/e/e0/Hexagone_pavage_triangulaire.jpg | Ca me semble à la réflexion l'option la plus solide (ça forme un pavage du plan plus souple). |
-| [t25506689](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_39.htm#t25506689) | 2011-02-12 | http://space-nation.org/images/thumb/d/d9/Arche_ecosystemes.png/200px-Arche_ecosystemes.png | Rappel du plan d'ensemble : |
-| [t27738732](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_40.htm#t27738732) | 2011-09-12 | http://space-nation.org/images/4/4d/Compartiments_climatiques_arche_interstellaire.png | Compartiments climatiques de l'Arche. |
-| [t27805536](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_41.htm#t27805536) | 2011-09-17 | http://www.space-nation.org/images/archive/d/d9/20110917204350%21Arche_ecosystemes.png | Mise à jour de la disposition des écosystèmes (biomes) tenant compte du cloisonnement. v1 : |
-| [t27805536](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_41.htm#t27805536) | 2011-09-17 | http://www.space-nation.org/images/d/d9/Arche_ecosystemes.png | Mise à jour de la disposition des écosystèmes (biomes) tenant compte du cloisonnement. v1 : v2 : |
-| [t30748051](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_42.htm#t30748051) | 2012-06-26 | http://space-nation.org/images/thumb/b/bb/Arche_moyeu.png/800px-Arche_moyeu.png | ) : c'est de cette manière que le cycle thermodynamique peut boucler, avec accès à la seule source froide disponible, l'espace profond. Schéma en coupe du Moyeu |
-| [t32526944](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_47.htm#t32526944) | 2012-12-01 | http://space-nation.org/images/thumb/e/ec/Changement_de_trajectoire.png/800px-Changement_de_trajectoire.png | Pour le changement de trajectoire je prévoyais ceci initialement : |
-| [t32526944](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_47.htm#t32526944) | 2012-12-01 | http://space-nation.org/images/thumb/0/0a/Arche_vol_libre.png/800px-Arche_vol_libre.png | … oyais ceci initialement : Et dans la même idée, vu la contrainte induite par la rotation, l'arche ne se retourne pas, on inverse la position de la corolle et du bouclier carburant pour se mettre en position de freinage : |
-| [t32526944](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_47.htm#t32526944) | 2012-12-01 | http://space-nation.org/images/thumb/0/08/Arche_freinage.png/800px-Arche_freinage.png | … oyais ceci initialement : Et dans la même idée, vu la contrainte induite par la rotation, l'arche ne se retourne pas, on inverse la position de la corolle et du bouclier carburant pour se mettre en position de freinage : |
-| [t32528633](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_47.htm#t32528633) | 2012-12-01 | http://space-nation.org/images/thumb/7/72/Arche_coupe_paroi_%26_ocean.png/388px-Arche_coupe_paroi_%26_ocean.png | ement et garder la "bande de roulement" parfaitement plane. Les fibres rayonnantes (composant les flancs) ne font que passer à travers la parois. Vue en coupe : |
-| [t33454126](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_49.htm#t33454126) | 2013-02-27 | http://space-nation.org/images/a/a2/Climat.png | Ca donne ça : Carte climatique |
-| [t33454126](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_49.htm#t33454126) | 2013-02-27 | http://space-nation.org/images/thumb/d/d9/Arche_ecosystemes.png/800px-Arche_ecosystemes.png | Ca donne ça : Carte climatique Carte écosystémique |
-| [t33454126](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_49.htm#t33454126) | 2013-02-27 | http://space-nation.org/images/thumb/4/4d/Compartiments_climatiques_arche_interstellaire.png/800px-Compartiments_climatiques_arche_interstellaire.png | Ca donne ça : Carte climatique Carte écosystémique Schéma des compartiments climatiques |
-| [t33552392](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_50.htm#t33552392) | 2013-03-08 | http://space-nation.org/images/6/6c/Arche_enveloppe.png | Elles ne supportent pas la charge de l'ensemble mais uniquement leur propre poids. |
-| [t33552392](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_50.htm#t33552392) | 2013-03-08 | http://space-nation.org/images/thumb/f/fa/Interstellar_ark_dimensions.png/800px-Interstellar_ark_dimensions.png | Cela se modélise avec un "sinus de Jacobi" mais comme c'est introuvable (à moins d'avoir Mathematica sous la main) un sinus classique fait bien l'affaire. |
-| [t33552392](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_50.htm#t33552392) | 2013-03-08 | http://space-nation.org/images/5/50/Arche_corolle_hauban.png | Détail du Moyeu : Haubannage de la corolle motrice (ne pas tenir compte des disques bleus, qui représentait les masses carburants dans une version précédente). |
+Aucun.
 
 ## Images de l'auteur bloquées
 
@@ -218,12 +219,12 @@ Aucun.
 | [t33046017](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_47.htm#t33046017) | 2013-01-21 | http://www.dlr.de/rd/Portaldata/28/Resources/dokumente/esa/Biebinger.pdf | … 0 mN Bibliographie: Présentations, information : "The HEMP thruster - an alternative to conventional ion sources ?" http://www.uni-leipzig.de/~iom/mue [...] 3_koch.pdf "ARTES 11 Small GEO Workshop", 29-30.06.2006, p21-27 |
 | [t33046017](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_47.htm#t33046017) | 2013-01-21 | http://sgc.engin.umich.edu/erps/IEPC_2007/PAPERS/IEPC-2007-108.pdf | … /~iom/mue [...] 3_koch.pdf "ARTES 11 Small GEO Workshop", 29-30.06.2006, p21-27 http://www.dlr.de/rd/Portaldata/28 [...] binger.pdf Technique : [1] "Physics and evolution of HEMP thrusters", Thales Electron Devicess GmbH |
 | [t33046017](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_47.htm#t33046017) | 2013-01-21 | http://amelia.db.erau.edu/nasacds/200508Disc2/research/20050199476_2005179362.pdf | Landis Un aperçu des projets de missions lointaines basées sur des voiles photoniques : |
+| [t41259209](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_58.htm#t41259209) | 2015-03-05 | http://www.space-nation.org/optimisation_energetique_arche.pdf | Han, ce plaisir d'éditer un truc propre avec des formules toutes mimis dedans [:cerveau plugin] |
 
 | Message | Date | Adresse | Ce qui précède |
 |---|---|---|---|
 | [t14208876](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_24.htm#t14208876) | 2008-03-01 | http://homepage.mac.com/nancy_n_sven/Files/Ultimate.pdf | (début du message) |
 | [t33046017](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_47.htm#t33046017) | 2013-01-21 | http://www.uni-leipzig.de/~iom/muehlleithen/2003/2003_koch.pdf | … 50: P = 1.5 kW Isp = 2000 s à 3000 s f = 50 à 80 mN HEMP-T-30250: P = 7.5 kW Isp = 2000 s à 3000 s f = 250 mN Bibliographie: Présentations, information : "The HEMP thruster - an alternative to conventional ion sources ?" |
-| [t41259209](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_58.htm#t41259209) | 2015-03-05 | http://www.space-nation.org/optimisation_energetique_arche.pdf | Han, ce plaisir d'éditer un truc propre avec des formules toutes mimis dedans [:cerveau plugin] |
 
 Aucun.
 
@@ -295,7 +296,6 @@ Contrôle des images de remplacement : une même image pour des adresses sans ra
 |---|---|---|
 | [400, 288] | 8167 | http://hfr-rehost.net/fullsize/http://nsm03.casimages.com/img/2010/04/06//100406115238754985782738.png — http://hfr-rehost.net/nsm03.casimages.com/img/2010/04/06//100406115238754985782738.png — http://hfr-rehost.net/http://nsm03.casimages.com/img/2010/04/06//100406115238754985782738.png |
 | [600, 542] | 141405 | http://strangepaths.com/forum/images/pimages/circuithermo2sn8.png — http://reho.st//strangepaths.com/forum/images/pimages/circuithermo2sn8.png |
-| [200, 200] | 7145 | http://hfr-rehost.net/img530.imageshack.us/img530/2533/compositionchimiquearchjb0.png — http://reho.st/img530.imageshack.us/img530/2533/compositionchimiquearchjb0.png |
 | [359, 143] | 6058 | http://hfr-rehost.net/img21.imageshack.us/img21/5025/ratiouy2.png — http://reho.st/img21.imageshack.us/img21/5025/ratiouy2.png |
 | [170, 153] | 5212 | http://hfr-rehost.net/badminton.lac.free.fr/images/divers/Volant_badminton.jpg — http://hfr-rehost.net/http://badminton.lac.free.fr/images/divers/Volant_badminton.jpg |
 | [392, 604] | 31241 | http://hfr-rehost.net/fullsize/http://imgs.xkcd.com/comics/tensile_vs_shear_strength.png — http://hfr-rehost.net/preview/imgs.xkcd.com/comics/tensile_vs_shear_strength.png |
