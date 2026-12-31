@@ -75,7 +75,48 @@ Les différentes phases sont représentées (croissance, départ, accélération
 - **Visite guidée** : priorité haute.
 - Mode photo, cycle jour/nuit.
 
-## 4. Contraintes du dossier
+## 4. Ouverture aux contributions
+
+Le dépôt est public. N'importe qui doit pouvoir le copier, le modifier de son côté et proposer ses modifications ; les personnes à qui on donne les droits doivent pouvoir travailler directement dedans. Ce mode de fonctionnement est une contrainte de conception dès le départ, pas un ajout tardif : aucun choix ne doit le rendre difficile, et les choix doivent le faciliter.
+
+### 4.1 Le contenu est séparé du code
+
+Tout ce qu'un contributeur sans compétence 3D peut vouloir corriger vit dans des fichiers texte simples, hors du code :
+
+- les paramètres de l'arche (dimensions, masses, vitesses…) ;
+- les fiches des éléments, les points d'intérêt, les étapes de la visite guidée, les phases et leurs explications ;
+- les traductions ;
+- la définition des calques et des paramètres du simulateur.
+
+Le modèle 3D est généré à partir de ces paramètres : changer une dimension dans le fichier de paramètres change l'arche affichée, sans toucher au code. C'est aussi ce qui permettra à l'auteur de faire évoluer son design.
+
+### 4.2 Des fichiers qui se fusionnent bien
+
+- Fichiers texte, petits, découpés par sujet ; pas de gros fichier unique que tout le monde modifie.
+- Ordre stable et générateurs déterministes : relancer un script sans rien changer ne produit aucune différence.
+- Ce qui est généré est séparé de ce qui est écrit à la main, et n'est pas versionné quand il peut être reconstruit.
+- Pas de format binaire propriétaire pour ce qui doit être modifié à plusieurs.
+
+### 4.3 Reprise sans friction
+
+- Installation et lancement en une commande chacun, versions des dépendances figées.
+- Uniquement des outils libres et gratuits, sans compte, sans clé, sans licence d'éditeur.
+- Fonctionne sous Windows, macOS et Linux pour tout ce qu'un contributeur doit lancer.
+- Documentation de contribution en français : comment proposer une correction, une source, une amélioration.
+
+### 4.4 Contrôles automatiques sur chaque proposition
+
+Chaque proposition de modification déclenche automatiquement : validation du format des fichiers de contenu, contrôle de traçabilité (pas de fait sans source ni niveau de confiance), recalcul de cohérence des chiffres, construction de l'application, contrôle d'absence de données personnelles. La mise en ligne du site se fait automatiquement depuis la branche principale.
+
+### 4.5 Qui décide du contenu
+
+La conception de l'arche reste celle de son auteur. Une contribution qui modifie un fait technique doit citer sa source dans les écrits de l'auteur, ou être marquée comme extrapolation. Les règles de `CLAUDE.md` s'appliquent à tous les contributeurs, humains ou IA.
+
+### 4.6 Poids du dépôt
+
+Chaque contributeur télécharge tout le dépôt. Les vidéos n'y entrent jamais, l'application construite non plus. Le sort des médias archivés (même dépôt ou dépôt séparé) est décidé d'après leur poids réel, avant leur premier envoi.
+
+## 5. Contraintes du dossier
 
 - Dossier partageable : pas de données personnelles, pas de copie de conversations (voir `CLAUDE.md`).
 - Contexte du projet intégralement sauvegardé dans le dossier, pour qu'une session ou un contributeur reparte sans historique.

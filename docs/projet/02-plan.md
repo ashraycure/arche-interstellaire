@@ -7,6 +7,9 @@ Chaque étape a un livrable et un modèle. Les étapes confiées à Opus ou Sonn
 | # | Étape | Livrable | Modèle |
 |---|---|---|---|
 | 0.1 | Reconnaissance du fil, questions, cadrage | `01-cahier-des-charges.md`, `03-decisions.md`, `04-sources.md` | Fable |
+| 0.2 | Ouverture aux contributions : licence, guide de contribution, modèles de proposition et de signalement, contrôles automatiques de base (format, confidentialité) | `LICENCE`, `CONTRIBUER.md`, `.github/` | Fable (règles), Opus (contrôles) |
+
+L'étape 0.2 est faite avant d'annoncer le dépôt à la communauté. Elle attend le choix de la licence. Les contrôles automatiques s'enrichissent ensuite à chaque étape (traçabilité en phase 1, construction et performance en phase 2).
 
 ## Phase 1 — Documentation
 
@@ -44,6 +47,6 @@ Cette structure sera révisée à l'étape 1.7 d'après le contenu réel des sou
 | 2.8 | Éclatés, calques, simulateur, visite guidée, comparateur d'échelle | — | Opus |
 | 2.9 | Optimisation, mobile si possible, mise en ligne | — | Opus |
 
-Le choix de la technologie n'est pas arrêté. Il fait l'objet de l'étape 2.1, sur la base de mesures et non d'a priori. Points durs à tester : échelle (habitat d'une dizaine de kilomètres, structures de plusieurs centaines), éclairage d'un monde intérieur courbe, océan, végétation en masse, temps de chargement.
+Le choix de la technologie n'est pas arrêté. Il fait l'objet de l'étape 2.1, sur la base de mesures et non d'a priori. La facilité de contribution est un critère du comparatif au même rang que le rendu et la fluidité : scènes et contenus en fichiers texte fusionnables, outils libres sans licence ni éditeur obligatoire, construction automatisable, hébergement statique gratuit (voir le cahier des charges, section 4). Points durs à tester : échelle (habitat d'une dizaine de kilomètres, structures de plusieurs centaines), éclairage d'un monde intérieur courbe, océan, végétation en masse, temps de chargement.
 
 Chaque étape de code se termine par une mesure de fluidité et des captures d'écran relues.
