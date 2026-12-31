@@ -39,6 +39,10 @@ Toute session se termine en mettant à jour `ETAT.md`, et `03-decisions.md` si q
 
 Le travail avance par grandes étapes, une session par étape (`docs/projet/05-sessions.md`). La session d'étape orchestre : elle confie chaque sous-tâche à un sous-agent lancé avec le modèle de ce tableau, y compris un sous-agent Fable pour juger un essai ou réviser un brief. Les briefs de `docs/projet/briefs/` fixent le détail de chaque sous-tâche.
 
+Ce tableau est la règle par défaut, pas une obligation de découpage. Quand une sous-tâche mêle deux types de travail et qu'un seul agent, sur un seul modèle, donne un résultat plus fiable, plus pertinent ou plus rapide, on ne la coupe pas en deux pour suivre le tableau à la lettre. Le critère est la qualité du résultat, jamais la facilité de mise en œuvre.
+
+Les sous-tâches indépendantes d'une étape se lancent en parallèle, sans attendre la fin de l'une pour commencer l'autre. Détail : `docs/projet/05-sessions.md`, règles 3 et 4.
+
 ## Structure du dossier
 
 ```
