@@ -34,19 +34,21 @@ Pour savoir où reprendre, dans n'importe quelle session : « Lis docs/projet/ET
 | S2 | Images : essai sur trois lots | Sonnet | S1 | P2 |
 | S3 | Images : jugement de l'essai | Fable | S2 | P3 |
 | S4 | Images : analyse complète, et PDF | Sonnet | S3 | P4 |
-| S5 | Autres sources : brief | Fable | — | P5 |
-| S6 | Autres sources : collecte (wiki archivé, vidéos, autres forums) | Opus | S5 | P6 |
+| S5 | Autres sources : brief (fait) | Fable | — | — |
+| S6a | Autres sources : reconnaissance, puis arrêt | Opus | — | P6a |
+| S6b | Autres sources : collecte, après lecture de la reconnaissance | Opus | S6a | P6b |
+| S6c | Autres sources : tri des textes de l'auteur avec la grille 1.4 | Sonnet | S6b | P6c |
 | S7 | Faits : outillage | Opus | S4 | P7 |
 | S8 | Faits : essai en double extraction sur trois lots | Sonnet | S7 | P8 |
 | S9 | Faits : jugement de l'essai | Fable | S8 | P3 |
 | S10 | Faits : extraction complète, puis relecture des oublis | Sonnet | S9 | P9 |
-| S11 | Faits : autres sources | Sonnet | S6, S10 | P10 |
+| S11 | Faits : autres sources | Sonnet | S6c, S10 | P10 |
 | S12 | Arbitrage : nomenclature définitive, contradictions, géométrie, plan de la documentation | Fable | S10, S11 | P11 |
 | S13 | Rédaction de la documentation et du fichier de paramètres | Opus | S12 | brief à écrire en S12 |
 | S14 | Vérification des chiffres et de la traçabilité | Opus | S13 | brief à écrire en S12 |
 | S15 | Clôture de la phase 1 et relecture | Fable | S14 | — |
 
-S5 et S6 ne dépendent pas des images : elles peuvent se faire pendant S1 à S4.
+S6a à S6c ne dépendent pas des images : elles peuvent se faire pendant S1 à S4, puisqu'elles écrivent dans d'autres dossiers.
 
 Après S15 vient le jalon : la documentation est validée avant toute 3D.
 
@@ -76,16 +78,22 @@ Lis docs/projet/ETAT.md. L'essai de l'étape « analyse des images » est fait. 
 Exécute l'analyse complète du brief docs/projet/briefs/1.5-analyse-images.md : toutes les images, puis le tri et la lecture des PDF. Délègue chaque lot à un sous-agent sous Sonnet par vagues de huit, contrôle chaque vague avec le validateur, relance une fois un lot non conforme, puis fusionne. Mets à jour docs/projet/ETAT.md, et ne fais pas de commit.
 ```
 
-**P5 — Fable**
+**P6a — Opus**
 
 ```text
-Écris le brief de l'étape 1.3 (collecte des autres sources) : wiki de l'auteur conservé par les archives du web, chaîne vidéo, fils d'autres forums, partages et documents non téléchargés. Inscris-le dans la feuille de route. Ne lance rien.
+Exécute le premier temps du brief docs/projet/briefs/1.3-autres-sources.md : la reconnaissance de chaque source, sans collecte en masse. Écris sources/autres/reconnaissance.md, puis arrête-toi et donne-moi le tableau. Ne fais pas de commit.
 ```
 
-**P6 — Opus**
+**P6b — Opus**
 
 ```text
-Exécute le brief docs/projet/briefs/1.3-autres-sources.md. Mets à jour docs/projet/ETAT.md, et ne fais pas de commit.
+Exécute le second temps du brief docs/projet/briefs/1.3-autres-sources.md : la collecte, dans l'ordre de priorité du brief, d'après sources/autres/reconnaissance.md. Mets à jour docs/projet/ETAT.md, et ne fais pas de commit.
+```
+
+**P6c — Sonnet**
+
+```text
+Applique la grille de tri du brief docs/projet/briefs/1.4-tri-messages.md (partie B) aux textes de l'auteur collectés à l'étape 1.3, avec les outils de outils/analyse adaptés si nécessaire par un sous-agent sous Opus. Un sous-agent sous Sonnet par lot, validateur après chaque vague, puis fusion. Mets à jour docs/projet/ETAT.md, et ne fais pas de commit.
 ```
 
 **P7 — Opus**

@@ -57,7 +57,9 @@ Pour les disparus : chercher dans les archives du web (Wayback Machine), et vér
 | Wiki de l'arche | évoqué par l'auteur en 2015 | existence à vérifier |
 | Fil Futura-Sciences | lié depuis la page 1 (`forums.futura-sciences.com/thread52274.html`) | à examiner |
 | Fil du forum d'astronautique | lié depuis la page 1 | à examiner |
-| Site `space-nation.org` | héberge 18 images du fil ; c'était un wiki (MediaWiki) | le site d'origine ne répond plus, mais les archives du web en conservent environ 1 800 adresses, dont plus de 700 pages et 3 PDF : source majeure à collecter à l'étape 1.3 |
+| Site `space-nation.org` | héberge 18 images du fil ; c'était un wiki (MediaWiki) | le site d'origine ne répond plus ; les archives du web en conservent environ 1 800 adresses, mais la plupart sont du spam (pages d'utilisateurs robots, articles publicitaires). Le contenu réel de l'auteur est à isoler : quelques dizaines de pages au plus, à confirmer à l'étape 1.3 |
+| Fils du forum Futura-Sciences | 13 liens dans les messages de l'auteur, dont « Arche interstellaire : refonte complète de structure » et « chapitre III » | à collecter ; ce forum héberge ses pièces jointes, qui peuvent contenir des schémas perdus sur le fil |
+| Site `strangepaths.com` | 24 liens : article « Arche interstellaire » de 2007 en trois langues, fils de forum, récit « Une Arche » | à collecter |
 | Ancien « projet Unity » | cité par l'auteur le 28-12-2026 | à rechercher dans le fil |
 | Prototype récent partagé sur le fil | lien posté le 29-12-2026 | point de comparaison seulement |
 
