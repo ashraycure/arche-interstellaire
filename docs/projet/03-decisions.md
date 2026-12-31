@@ -32,10 +32,10 @@ Une ligne par décision, la plus récente en bas. On ne réécrit pas une décis
 | 2026-12-31 | D26 | Avant tout partage, le `README.md` comporte un guide pour quelqu'un qui ne connaît ni GitHub ni Claude : installer Claude Code, récupérer le dépôt, laisser le projet installer les outils manquants après validation, exemples de demandes prêtes à copier, jusqu'au partage de sa modification. | Contribuer ne doit pas supposer de savoir se servir de ces outils. |
 | 2026-12-31 | D27 | Grille de tri des messages en version 2 après essai sur trois lots : nature et importance indépendantes, nature `fiction`, thèmes hors conception, drapeaux précisés, champ `note` pour les anomalies de contenu. | L'essai a montré des règles ambiguës et des cas non prévus (messages mixtes, récits, divergences de valeurs). |
 | 2026-12-31 | D28 | Conception de l'extraction des faits : un fait par affirmation, avec citation mot pour mot contrôlée par programme ; nomenclature provisoire des éléments établie avant ; images analysées d'abord et insérées dans les messages ; essai en double extraction pour mesurer ce qui échappe, puis relecture des oublis ; valeurs recopiées sans conversion ni correction ; un indicateur signale les faits utiles à la représentation visuelle. | L'exhaustivité et la fidélité doivent être mesurables, pas supposées. Un vocabulaire commun est nécessaire pour regrouper les faits. |
+| 2026-12-31 | D29 | Les médias archivés (340 fichiers, 107 Mo) sont versionnés dans le dépôt principal. | Tout au même endroit ; le poids reste acceptable pour un contributeur. |
 
 ## En attente
 
-- Médias archivés : même dépôt ou dépôt séparé, à décider d'après leur poids à la fin de l'étape 1.2, avant leur premier envoi.
 - À l'ouverture aux contributeurs : activer le travail par branches (D22), l'inscrire dans `CLAUDE.md` et le guide de contribution, et protéger `main` côté GitHub (réglage du dépôt, à faire par le propriétaire du compte).
 - Premier envoi vers le dépôt distant `ashraycure/arche-interstellaire` (GitHub) : après création du dépôt en ligne, enregistrement de la clé du projet sur le compte, fin de l'étape 1.1 et contrôle d'absence de données personnelles.
 - Contrôle avant chaque envoi : recherche automatique de noms, adresses et chemins absolus dans les fichiers suivis.
