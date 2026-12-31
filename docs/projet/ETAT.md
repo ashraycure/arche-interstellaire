@@ -16,7 +16,7 @@ Mis à jour le 2026-12-31.
 
 1. Vérifier le résultat de l'étape 1.2.
 2. Écrire le brief 1.3 (autres sources : PDF hors fil, chaîne YouTube, site `space-nation.org`, fils d'autres forums).
-3. Écrire les briefs 1.5 (analyse des images et PDF, sous Sonnet, une fois les médias récupérés) et 1.6 (extraction des faits, sous Sonnet, à partir des messages d'importance 1 à 3 regroupés par thème).
+3. Les briefs 1.5 (analyse des images et PDF) et 1.6 (extraction des faits) sont écrits. Ordre : médias (1.2), puis images (1.5), puis extraction (1.6). La nomenclature provisoire (1.6, sous-étape A) peut démarrer sans attendre.
 
 ## Points d'attention pour la suite
 

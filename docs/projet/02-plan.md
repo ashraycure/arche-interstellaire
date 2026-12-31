@@ -19,11 +19,13 @@ L'étape 0.2 est reportée : elle se fait juste avant l'ouverture du projet, qui
 | 1.2 | Récupération des médias : téléchargement des images vivantes, recherche des disparues dans les archives du web | `sources/hfr/medias/`, manifeste avec statut | Opus |
 | 1.3 | Collecte des autres sources : PDF, chaîne YouTube (liste des vidéos, transcriptions), wiki, fils d'autres forums, anciens prototypes | `sources/<source>/` | Opus |
 | 1.4 | Tri et étiquetage de chaque message de l'auteur : technique / humain / hors sujet, thèmes | `sources/hfr/etiquettes.jsonl` | Sonnet |
-| 1.5 | Analyse de chaque image et de chaque PDF : description, cotes, chiffres, lien avec les messages | `sources/analyses/` | Sonnet |
-| 1.6 | Extraction des faits : une fiche par fait (grandeur, valeur, unité, source, date, citation) | `sources/faits/` | Sonnet |
+| 1.5 | Analyse de chaque image dans le contexte de son message, et de chaque PDF : description, cotes, texte lisible, provenance | `sources/analyses/` | Sonnet (outillage Opus) |
+| 1.6 | Extraction des faits : nomenclature provisoire des éléments, puis une ligne par fait avec citation exacte vérifiée par programme ; essai en double extraction, extraction complète, relecture des oublis | `docs/arche/nomenclature.yaml`, `sources/faits/` | Sonnet (outillage Opus, arbitrage Fable) |
 | 1.7 | Structure de la documentation, arbitrage des contradictions, relecture des schémas décisifs pour la géométrie | plan de `docs/arche/`, liste des contradictions tranchées | Fable |
 | 1.8 | Rédaction des documents par thème et du fichier de paramètres | `docs/arche/*.md`, `docs/arche/parametres.yaml` | Opus |
 | 1.9 | Vérification : recalcul de cohérence des chiffres, contrôle de traçabilité | `outils/calculs/`, rapport d'écarts | Opus, revue Fable |
+
+Ordre et dépendances : 1.2 → 1.5 → 1.6. L'extraction attend l'analyse des images, dont les descriptions sont insérées dans les messages à l'endroit de chaque image. Seule la nomenclature provisoire (début de 1.6) peut se faire avant.
 
 **Jalon de validation.** La documentation est relue et validée avant toute 3D.
 
