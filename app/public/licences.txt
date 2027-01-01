@@ -1,5 +1,11 @@
 Composants libres embarqués par l'application / Free components bundled with the application
 
+== Étoiles / Stars ==
+HYG Stellar Database v4.4, David Nash (astronexus), https://codeberg.org/astronexus/hyg
+Licence / License : CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+Adapté : étoiles visibles à l'œil nu depuis les deux trajets de l'arche, colonnes réduites, nombres arrondis. Le fichier adapté reste sous CC BY-SA 4.0.
+Adapted: stars visible to the naked eye from the Ark's two routes, fewer columns, rounded numbers. The adapted file remains under CC BY-SA 4.0.
+
 == Saira (police / typeface) ==
 Copyright 2020 The Saira Project Authors (https://github.com/Omnibus-Type/Saira)
 

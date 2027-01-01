@@ -3,6 +3,7 @@ import type { ArkState, Materials, Part } from '../app/contracts.ts';
 import type { Dataset } from '../data/content.ts';
 import { createParameters, type Parameters } from '../data/parameters.ts';
 import { createAnchors } from './anchors.ts';
+import { createOutside, type Outside } from './exterior-light.ts';
 import { createFlip } from './flip.ts';
 import { createGeometry } from './geometry.ts';
 import { createIce } from './ice.ts';
@@ -29,6 +30,8 @@ export { eyeLongitude, eyeRadius, latticeU, latticeV, nearestInLattice, reliefSh
 export { interpolateState, partChanges, type States, type VoyageConfiguration } from './state.ts';
 export { convertPose, poseBasis, type Points } from './points.ts';
 export type { Light } from './light.ts';
+export { BRIGHTEST, type ExteriorValues, type Outside } from './exterior-light.ts';
+export { parseCatalogue, type CatalogueStar, type Star } from './sky.ts';
 export type { Obstacles, Region } from './obstacles.ts';
 export type { Geometry, Size } from './geometry.ts';
 export { placeRing, type AnchorCandidate, type ElementAnchors } from './anchors.ts';
@@ -53,6 +56,7 @@ export function createArk(data: Dataset, parameters: Parameters = createParamete
   const parts: readonly Part[] = [hullParts, cutawayParts, axisParts, mastParts, propulsionParts, shieldParts, linkParts, worldParts].flatMap((group) => group(workshop, make));
   const materials: Materials = createMaterials(representation.materials, parameters);
   const states = createStates(parameters, ice, representation.flip, representation.model.defaultOpening);
+  let outside: Outside | null = null;
   const anchorsOf = createAnchors(data, geometry, ice, flip, parts, states.stateAt(0));
   return {
     /** Points où accrocher l'étiquette d'un élément, et pièces qui le montrent. */
@@ -60,6 +64,8 @@ export function createArk(data: Dataset, parameters: Parameters = createParamete
     /** Distance (m) à laquelle un détail de cette taille (m) passe sous le pixel. */
     detailReach,
     data, parameters, geometry, ice, flip, parts, materials, light: createLight(geometry, representation.light),
+    /** Ciel vu de l'arche et lumière du dehors. Calculés à la première demande : tout le monde n'en a pas besoin. */
+    outside: (): Outside => (outside ??= createOutside(parameters, geometry, flip, states, representation.light)),
     ...states, ...createPoints(geometry, ice, flip, parameters), ...createObstacles(geometry, ice, flip),
     /** Une arche neuve, avec d'autres valeurs (SI) pour certains paramètres et tout ce qui en dépend : simulateur, essais. */
     withParameters: (overrides: Readonly<Record<string, number>>): Ark => createArk(data, parameters.with(overrides)),

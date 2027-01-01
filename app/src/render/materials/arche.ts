@@ -18,7 +18,7 @@ import {
   abs, add, atan2, attribute, clamp, degrees, discardBelow, div, dot, exp, fwidth, length, max, min, mix, mul,
   normalize, parameter, product, smoothstep, split, sqrt, step, sub, sum, system, transform, uniform, vec3, vec4, wrap, type Node,
 } from './graph.ts';
-import { exteriorLight } from './exterior-light.ts';
+import { exteriorEmission, exteriorLight } from './exterior-light.ts';
 import { blurred } from './filters.ts';
 import { patternOf } from './patterns/index.ts';
 import type { PatternSurface } from './patterns/pattern.ts';
@@ -161,6 +161,7 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
   const color = recipe.vertexColors ? mul(tint.xyzOut, split(attribute('color')).xyzOut) : tint.xyzOut;
   let emission = mul(color, surface.z);
   if (recipe.followsEngines) emission = mul(emission, uniform('archeEngines', 'Float', () => shared.engines));
+  if (!interior) emission = exteriorEmission(color, emission, recipe.followsEngines, shared);
   let seen: PatternSurface = { normal: n, base: color, emission, roughness: surface.x, opacity: tint.w };
   if (pattern) seen = { ...seen, ...pattern.shade(vocabulary, seen, { uv: attribute('uv'), local: attribute('position'), ray, view }, recipe.pattern!) };
   const { base } = seen;

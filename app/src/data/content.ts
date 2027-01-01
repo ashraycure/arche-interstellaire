@@ -80,8 +80,35 @@ export interface LightSettings {
   readonly exposure: number; readonly bloomThreshold: number; readonly bloomStrength: number;
   /** Carte d'ombres : largeur sous la caméra et étendue le long de la lumière, en mètres. */
   readonly shadowWidth: number; readonly shadowDepth: number;
-  /** Fond d'étoiles : nombre, et éclat par rapport au réglage d'origine. */
-  readonly starCount: number; readonly starBrightness: number;
+  readonly outside: OutsideSettings;
+}
+
+/** Les vraies sources de lumière du dehors, et les partis pris pour les montrer. Exposé des champs : representation/lumiere.yaml. */
+export interface OutsideSettings {
+  /** Lux à 1 UA ; cd/m² en moyenne sur le ciel ; part de la puissance rayonnée par la corolle ; UA entre l'étoile visée et l'arrivée. */
+  readonly sunIlluminance: number; readonly skyLuminance: number; readonly heatShare: number; readonly arrivalDistance: number;
+  /** Ascension droite et déclinaison, en degrés. */
+  readonly eclipticPole: readonly [number, number];
+  /** Longitude du Soleil au Départ, en degrés : fixe le roulis. */
+  readonly sunLongitude: number;
+  readonly stars: { readonly radius: number; readonly ceiling: number; readonly growth: number; readonly largest: number };
+  /** Parti en vigueur. */
+  readonly scheme: string;
+  readonly schemes: Readonly<Record<string, LightScheme>>;
+}
+export type LightSource = 'sun' | 'corolla';
+export interface LightScheme {
+  /** Part de la lumière d'appoint. */
+  readonly fill: number;
+  /** Luminance (cd/m²) qui sort blanche, pour chaque source réelle ; null : absente. */
+  readonly sun: number | null; readonly sky: number | null; readonly corolla: number | null;
+  /** Sources assez fortes pour commander l'exposition de toute l'image. */
+  readonly adapts: readonly LightSource[];
+  /** Chaque source ne commande que sa propre exposition : composition. */
+  readonly apart: boolean;
+  /** Magnitude qui sort presque blanche ; null : calcul d'un appareil photo. */
+  readonly fullStar: number | null;
+  readonly backdrop: number;
 }
 
 /** Dessin des reliefs. Parts sans dimension, longueurs en mètres. */

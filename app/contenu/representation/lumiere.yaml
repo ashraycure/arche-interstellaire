@@ -21,6 +21,40 @@ halo_seuil: 1.0
 halo_force: 0.35
 ombre_largeur: 600                      # m, sous la caméra
 ombre_profondeur: 1400                  # m, le long de la lumière
-# Fond d'étoiles : points tirés au hasard, toujours les mêmes, pour que les mouvements se lisent. Ce n'est pas le ciel vu de l'arche.
-etoiles_nombre: 5000
-etoiles_eclat: 1
+
+# Ce qui éclaire vraiment l'arche dehors : le Soleil, selon la date et la destination ; le ciel étoilé ; la corolle allumée. Calculs :
+# src/model/sky.ts, corolla-glow.ts, exterior-light.ts. Grandeurs de physique générale, hors des sources de l'arche.
+dehors:
+  soleil_eclairement: 128000       # lux, à 1 UA, hors atmosphère
+  ciel_luminance: 0.00007          # cd/m², moyenne de tout le ciel étoilé, étoiles trop faibles pour l'œil comprises
+  part_chaleur: 1                  # part de la puissance des moteurs que la corolle rayonne. Inconnue de l'auteur ; 1 est un maximum
+  arrivee_distance: 1              # UA, de l'étoile visée : où l'arche s'arrête n'est pas dit (arrivee-q01)
+  # Ascension droite et déclinaison du pôle de l'écliptique, en degrés. Il donne la place du Soleil au Départ, qui n'est pas tout à fait
+  # derrière l'arche : on part du point de l'orbite du chantier le plus proche de la route.
+  pole_ecliptique: [270, 66.56]
+  # Roulis de l'arche autour de son axe, que rien ne détermine : longitude où l'on voit le Soleil au Départ. À 120, il éclaire le côté que
+  # montrent les vues par défaut, d'un peu au-dessus, comme la lumière d'appoint.
+  soleil_depart_longitude: 120
+  # Étoiles à l'écran : rayon en pixels ; niveau au-delà duquel une étoile grossit au lieu de briller davantage ; puissance de ce
+  # grossissement, et grossissement le plus fort.
+  etoiles: {rayon: 1.6, plafond: 2, croissance: 0.12, croissance_max: 8}
+
+  # Partis de lumière. Aucun n'est choisi : `parti` garde la lumière d'appoint de la maquette. Planche d'images :
+  # docs/projet/briefs/2.4-pieces/choix-ciel.md. Dans la page de développement, `&lumiere=<nom>`.
+  #
+  # appoint : part de la lumière d'appoint (réglages exterieur_* ci-dessus). Chaque source réelle a son exposition, donnée par la luminance, en
+  # cd/m², qui sort comme un blanc mat en pleine lumière ; null : source absente. Une seule exposition pour toutes, et l'image est
+  # celle d'un œil ou d'un appareil ; des expositions différentes, et c'est une composition.
+  # adapte : l'exposition baisse quand la source citée l'exige : soleil, corolle, ou les deux (comme un œil). separees : chaque source citée ne
+  # baisse alors que la sienne, au lieu de celle de toute l'image.
+  # etoile_pleine : magnitude de l'étoile qui sort presque blanche, tant que rien n'éblouit ; null : calcul d'un appareil photo.
+  # fond : part montrée de la clarté des étoiles trop faibles pour être dessinées une à une.
+  parti: appoint
+  partis:
+    appoint:     {appoint: 1, soleil: null, ciel: null, corolle: null, adapte: [], etoile_pleine: 2.3, fond: 0}
+    oeil_nu:     {appoint: 0, soleil: 0.004, ciel: 0.004, corolle: 0.004, adapte: [soleil, corolle], etoile_pleine: 2.3, fond: 1}
+    longue_pose: {appoint: 0, soleil: 0.0004, ciel: 0.0004, corolle: 0.0004, adapte: [], etoile_pleine: null, fond: 1}
+    corolle:     {appoint: 0, soleil: 350000000, ciel: 350000000, corolle: 350000000, adapte: [], etoile_pleine: null, fond: 1}
+    soleil:      {appoint: 0, soleil: 0.0004, ciel: 0.0004, corolle: 0.0004, adapte: [soleil], etoile_pleine: null, fond: 1}
+    relais:      {appoint: 0, soleil: 0.00015, ciel: 0.00015, corolle: 0.00015, adapte: [soleil, corolle], separees: true, etoile_pleine: 2.3, fond: 0}
+    relais_relief: {appoint: 0.5, soleil: 0.0003, ciel: 0.0003, corolle: 0.0003, adapte: [soleil, corolle], separees: true, etoile_pleine: 2.3, fond: 0}

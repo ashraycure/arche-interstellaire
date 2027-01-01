@@ -142,6 +142,18 @@ export const materialsFile = object({
 /** Un fichier de dessin/ : des nombres nommés. */
 export const drawingFile = table(any);
 
+/** Exposition d'une source : luminance (cd/m²) qui sort blanche, ou null si la source est absente. */
+const exposure = number({ min: 1e-9 }), source = choice({ soleil: 'sun', corolle: 'corolla' });
+const outside = object({
+  soleil_eclairement: field('sunIlluminance', positive), ciel_luminance: field('skyLuminance', positive), part_chaleur: field('heatShare', share), arrivee_distance: field('arrivalDistance', positive),
+  pole_ecliptique: field('eclipticPole', pair), soleil_depart_longitude: field('sunLongitude', any),
+  etoiles: field('stars', object({ rayon: field('radius', number({ min: 0.5, max: 8 })), plafond: field('ceiling', positive), croissance: field('growth', share), croissance_max: field('largest', number({ min: 1, max: 40 })) })),
+  parti: field('scheme', text),
+  partis: field('schemes', table(object({
+    appoint: field('fill', share), soleil: optional('sun', exposure, null), ciel: optional('sky', exposure, null), corolle: optional('corolla', exposure, null), adapte: field('adapts', list(source)), separees: optional('apart', boolean, false),
+    etoile_pleine: optional('fullStar', any, null), fond: field('backdrop', share),
+  }))),
+});
 export const representationFiles = {
   details: ['details', object({ portee_par_taille: field('reachPerSize', number({ min: 1 })), fondu: field('fadeFrom', number({ min: 0, max: 0.95 })), marge: field('hysteresis', number({ min: 0, max: 0.5 })) })],
   finesse: ['tessellation', object({
@@ -163,7 +175,7 @@ export const representationFiles = {
     exterieur_direction: field('exteriorDirection', vector), exterieur_intensite: field('exteriorIntensity', positive), exterieur_ambiante: field('exteriorAmbient', positive),
     exposition: field('exposure', positive), halo_seuil: field('bloomThreshold', positive), halo_force: field('bloomStrength', positive),
     ombre_largeur: field('shadowWidth', positive), ombre_profondeur: field('shadowDepth', positive),
-    etoiles_nombre: field('starCount', count), etoiles_eclat: field('starBrightness', positive),
+    dehors: field('outside', outside),
   })],
   maquette: ['model', object({
     recul_corolle: field('corollaClearance', positive), avance_glace: field('iceClearance', positive),

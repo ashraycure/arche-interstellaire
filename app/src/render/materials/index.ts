@@ -10,6 +10,7 @@ import { SharedValues, type Fault } from './shared.ts';
 
 export { MARK, REACH, SURFACE, TINT } from './arche.ts';
 export { createStarMaterial } from './stars.ts';
+export { OutsideLight } from './exterior-light.ts';
 export { SharedValues, type Fault } from './shared.ts';
 
 export interface MaterialOptions {
