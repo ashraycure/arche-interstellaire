@@ -6,6 +6,7 @@ import type { Destination, Vec3 } from '../../src/app/contracts.ts';
 import { addScaled, DEG, dot, normalize, polarPoint, scale, sub, cross } from '../../src/model/index.ts';
 import { blackbodyLuminance, createSky, equatorial, parseCatalogue } from '../../src/model/sky.ts';
 import { pointIn } from '../../src/model/frames.ts';
+import { skyReflection, type Reflectance } from '../../src/model/exterior-light.ts';
 import { ark, dataset } from '../outils.ts';
 
 const catalogue = parseCatalogue(readFileSync(new URL('../../contenu/etoiles/etoiles.csv', import.meta.url), 'utf8'));
@@ -150,6 +151,30 @@ describe('la lumière du dehors', () => {
     expect(outside.sunShare(line(edge - 60), sun, 0)).toBe(0);
     expect(outside.sunShare(line(edge + 60), sun, 0)).toBe(1);
   });
+  it('n\'ombre un pétale que par les autres pétales, d\'un bord à l\'autre de sa face', () => {
+    const { petals } = outside, inCone = (q: Vec3): boolean => { const t = (petals.x - q[0]) / (petals.x - size.coneX); return t > 0 && t < 1 && Math.hypot(q[1], q[2]) < size.corollaRadius + (size.coneRadius - size.corollaRadius) * t; };
+    for (const voyage of VOYAGES) for (const date of [0, 3, 100]) {
+      const sun = sky.sunAt(date, voyage).direction;
+      let wrong = 0, count = 0;
+      for (let k = 0; k < size.petalCount; k++) {
+        const f = ark.flip.petalFrame(k, 0);
+        if (dot(f.Z, sun) <= 0.02) continue;
+        for (let y = 200; y < size.petalLength; y += 400) for (const share of [-0.97, -0.7, 0, 0.7, 0.97]) {
+          const p = pointIn(f, [share * (size.petalInner + (size.petalOuter - size.petalInner) * y / size.petalLength), y, 1]);
+          // Le cône du bouclier d'eau n'est pas dans ce calcul : on écarte les points qu'il cache.
+          if (Array.from({ length: 400 }, (_, i) => addScaled(p, sun, 50 * (i + 1))).some(inCone)) continue;
+          const shaded = Array.from({ length: size.petalCount }, (_, j) => j).some((j) => {
+            if (j === k) return false;
+            const g = ark.flip.petalFrame(j, 0), t = dot(sub(g.position, p), g.Z) / dot(sun, g.Z), hit = sub(addScaled(p, sun, t), g.position), along = dot(hit, g.Y);
+            return t > 1 && along > 0 && along < size.petalLength && Math.abs(dot(hit, g.X)) < size.petalInner + (size.petalOuter - size.petalInner) * along / size.petalLength;
+          });
+          count++; if (shaded !== (outside.sunShare(p, sun, 0) < 0.5)) wrong++;
+        }
+      }
+      expect(count).toBeGreaterThan(300);
+      expect(wrong / count, `${voyage}, an ${date}`).toBeLessThan(0.05);
+    }
+  });
   it('n\'a pas besoin des pétales pour ombrer le corps, ni au Départ ni ensuite', () => {
     for (const voyage of VOYAGES) for (const date of [0, 1, 2, 4, 8, 18, 100]) {
       const sun = sky.sunAt(date, voyage).direction;
@@ -216,10 +241,48 @@ describe('la lumière du dehors', () => {
     expect(lit.sky / dark.sky).toBeLessThan(1e-10); // quatorze ordres de grandeur entre la corolle et la coque : rien d'autre ne se voit
     expect(outside.update('soleil', { ...ark.stateAt(0), engines: 0 }).received[0]).toBeCloseTo(Math.PI, 6);
   });
+  const white: Reflectance = { base: [1, 1, 1], metalness: 0, roughness: 1 };
   it('additionne ses sources', () => {
     const v = outside.update('corolle', ark.stateAt(100)), frame = ark.flip.petalFrame(0, 0), n = normalize(cross(frame.X, frame.Y)), p = pointIn(frame, [0, 3000, 1]);
-    expect(outside.radiance(v, p, n)[1]).toBeCloseTo(v.glow[1] * glow.irradiance(p, n) + v.sky, 6);
-    expect(Math.max(...outside.radiance(v, p, scale(n, -1)))).toBeLessThan(1e-9);
+    expect(outside.surroundings(v, white, p, n, n)[1]).toBeCloseTo(v.glow[1] * glow.irradiance(p, n), 6);
+    expect(Math.max(...outside.surroundings(v, white, p, scale(n, -1), scale(n, -1)))).toBeLessThan(1e-9);
+  });
+  it('renvoie du ciel une part juste : jamais plus qu\'il n\'en vient, davantage de biais, et selon la rugosité', () => {
+    // Intégrale de référence d'une surface de microfacettes sous un ciel uniforme de radiance 1 (GGX, tirage par l'angle de la facette).
+    const exact = (roughness: number, facing: number, f0: number): number => {
+      const a2 = (roughness * roughness) ** 2, v: Vec3 = [Math.sqrt(1 - facing * facing), 0, facing], STEPS = 120;
+      let sum = 0;
+      for (let i = 0; i < STEPS; i++) for (let j = 0; j < STEPS; j++) {
+        const u = (i + 0.5) / STEPS, phi = 2 * Math.PI * (j + 0.5) / STEPS, c = Math.sqrt((1 - u) / (1 + (a2 - 1) * u)), s = Math.sqrt(1 - c * c), h: Vec3 = [s * Math.cos(phi), s * Math.sin(phi), c];
+        const vh = dot(v, h), nl = 2 * vh * h[2] - v[2];
+        if (nl <= 0 || vh <= 0) continue;
+        const side = (x: number): number => Math.sqrt(x * x * (1 - a2) + a2), visible = 2 * nl * facing / (nl * side(facing) + facing * side(nl));
+        sum += visible * vh / (h[2] * facing) * (f0 + (1 - f0) * (1 - vh) ** 5);
+      }
+      return sum / STEPS ** 2;
+    };
+    for (const roughness of [0.3, 0.6, 0.95]) for (const facing of [0.2, 0.5, 1]) for (const f0 of [0.04, 0.9]) {
+      const { scale: k, bias } = skyReflection(roughness, facing);
+      expect(Math.abs(f0 * k + bias - exact(roughness, facing, f0)), `${roughness}, ${facing}, ${f0}`).toBeLessThan(0.05);
+    }
+    const v = outside.update('longue_pose', { ...ark.stateAt(800) }), far: Vec3 = [0, 1e6, 0], up: Vec3 = [0, -1, 0];
+    for (const roughness of [0.05, 0.3, 0.6, 1]) for (const metalness of [0, 0.5, 1]) for (const view of [up, normalize([1, -0.15, 0])]) expect(outside.surroundings({ ...v, side: 0, fill: 0 }, { base: [1, 1, 1], roughness, metalness }, far, up, view)[0]).toBeLessThanOrEqual(v.sky * 1.02);
+    const hull: Reflectance = { base: [0.012, 0.012, 0.013], roughness: 0.95, metalness: 0 };
+    expect(outside.surroundings(v, hull, far, up, normalize([1, -0.2, 0]))[0]).toBeGreaterThan(outside.surroundings(v, hull, far, up, up)[0] * 1.2);
+  });
+  it('suit la clarté du ciel : presque rien pour l\'œil, rien quand l\'exposition est au soleil ou à la corolle', () => {
+    const hull: Reflectance = { base: [0.012, 0.012, 0.013], roughness: 0.95, metalness: 0 }, seen = (scheme: string, date: number, engines: number): number => { const v = outside.update(scheme, { ...ark.stateAt(date), engines }); return outside.surroundings({ ...v, side: 0, fill: 0 }, hull, [0, 1e6, 0], [0, -1, 0], normalize([1, -0.3, 0]))[1]; };
+    expect(seen('relais_relief', 800, 0)).toBeGreaterThan(0.005);
+    expect(seen('oeil_nu', 800, 0)).toBeLessThan(0.002);
+    expect(seen('oeil_nu', 0, 0)).toBeLessThan(1e-6);
+    expect(seen('soleil', 0, 0)).toBeLessThan(1e-6);
+    expect(seen('corolle', 800, 0)).toBeLessThan(1e-12);
+    expect(seen('appoint', 800, 0)).toBe(0);
+  });
+  it('fait des surfaces lisses des miroirs du ciel montré, et non de sa moyenne', () => {
+    const v = outside.update('relais_relief', ark.stateAt(800)), mirror: Reflectance = { base: [0.9, 0.9, 0.9], roughness: 0.15, metalness: 1 }, up: Vec3 = [0, -1, 0];
+    expect(outside.surroundings(v, mirror, [0, 1e6, 0], up, up)[0]).toBeLessThan(1e-9); // ciel noir entre les étoiles
+    expect(outside.surroundings(v, { ...mirror, roughness: 0.6 }, [0, 1e6, 0], up, up)[0]).toBeGreaterThan(v.sky * 0.5);
   });
 });
 

@@ -16,9 +16,9 @@ import type { Pattern, Vec3 } from '../../app/contracts.ts';
 import type { LightSettings } from '../../data/content.ts';
 import {
   abs, add, atan2, attribute, clamp, degrees, discardBelow, div, dot, exp, fwidth, length, max, min, mix, mul,
-  normalize, parameter, product, smoothstep, split, sqrt, step, sub, sum, system, transform, uniform, vec3, vec4, wrap, type Node,
+  normalize, parameter, product, smoothstep, split, sqrt, step, sub, system, transform, uniform, vec3, vec4, wrap, type Node,
 } from './graph.ts';
-import { exteriorEmission, exteriorLight } from './exterior-light.ts';
+import { exteriorEmission, exteriorLight, type ExteriorSurface } from './exterior-light.ts';
 import { blurred } from './filters.ts';
 import { createNodeMaterial } from './node-material.ts';
 import { patternOf } from './patterns/index.ts';
@@ -50,6 +50,8 @@ export interface Recipe {
   readonly interior: boolean;
   /** Tient au corps : la corolle ne l'éclaire jamais, et seuls le bord de la jupe et celui du corps lui cachent le Soleil. Programme plus court. */
   readonly sheltered: boolean;
+  /** Miroir du dehors : reflète les étoiles une à une. */
+  readonly mirror: boolean;
   readonly cut: boolean;
   readonly doubleSided: boolean;
   readonly blend: boolean;
@@ -172,7 +174,7 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
     albedo: mul(base, sub(1, metalness)), f0: mix(vec3(0.04, 0.04, 0.04), base, metalness), roughness: seen.roughness, specular: plain ? 0 : 1,
   };
 
-  let direction: Node, received: Node, ambient: () => Node, turn = (v: Node): Node => v;
+  let direction: Node, received: Node, ambient: (surface: ExteriorSurface) => Node, turn = (v: Node): Node => v;
   if (interior) {
     direction = normalize(sub(vec3(clamp(place.x, -sourceHalf, sourceHalf), 0, 0), point));
     turn = (v) => { const block = transform(body, v, true); block.target = NodeMaterialBlockTargets.Fragment; return block.xyz; };
@@ -186,11 +188,11 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
       level = mul(level, mix(1, block.shadow, uniform('archeShadow', 'Float', () => shared.shadowStrength)));
     }
     received = mul(constant3('archeLight', light.interiorColor, light.interiorIntensity), level);
-    ambient = () => constant3('archeAmbient', light.interiorAmbientColor, light.interiorAmbient / Math.PI);
-  } else ({ direction, received, ambient } = exteriorLight({ normal: n, view, ray, point }, light, shared, recipe.sheltered));
+    // Un métal nu n'a pas de diffus : sans reflet d'environnement, son ambiante vient de sa couleur propre.
+    ambient = () => mul(constant3('archeAmbient', light.interiorAmbientColor, light.interiorAmbient / Math.PI), base);
+  } else ({ direction, received, ambient } = exteriorLight({ normal: n, view, ray, point }, light, shared, recipe.sheltered, recipe.mirror));
   let result = add(interior ? seen.emission : exteriorEmission(seen.emission, recipe.followsEngines, shared), reflect(turn(n), turn(view), direction, received, reflection));
-  // Un métal nu n'a pas de diffus : sans reflet d'environnement, son ambiante vient de sa couleur propre.
-  if (!plain) result = sum(result, mul(ambient(), base));
+  if (!plain) result = add(result, ambient({ ...reflection, base, metalness }));
   if (interior) {
     const eye = uniform('archeEye', 'Vector3', () => shared.eye);
     const extinction = uniform('archeExtinction', 'Vector3', () => shared.airExtinction), radius = uniform('archeAirRadius', 'Float', () => shared.airRadius);

@@ -8,6 +8,8 @@ export const vues = ['profil-depart', 'ciel-proue-an-800'];
 
 /** Opacité de la vitre d'essai (src/render/dev/samples.ts). */
 const GLASS = 0.3;
+/** Matière des plaques. */
+const WHITE = { base: [1, 1, 1], metalness: 0, roughness: 1 };
 const outside = ark.outside(), { sky } = outside, { stars: { ceiling }, scheme: chosen, jet } = ark.light.settings.outside;
 const catalogue = parseCatalogue(readFileSync(new URL('../../../contenu/etoiles/etoiles.csv', import.meta.url), 'utf8')), LUMINANCE = [0.2126, 0.7152, 0.0722];
 /** Repères autour de l'axe : vers la proue `along`, en s'éloignant de l'axe `out`. */
@@ -45,6 +47,23 @@ async function checkStars({ call, mode, fault }) {
   report('étoiles, éclat et couleur', Math.max(...gaps), LIMIT);
 }
 
+/** Ciel, reflet du ciel et appoint sur de vraies matières, de face et de biais, loin de l'arche : tout ce que reçoit une surface à l'ombre du Soleil. */
+async function checkSky({ call, mode, fault }) {
+  const ids = ['essai', 'link-rail', 'bearing', 'bow-structure', 'link-cable'], state = { date: 800 }, normal = normalize([0.3, 0.8, 0.5]), aside = normalize([0.8, -0.3, 0]), gaps = [];
+  const places = ids.map((id, k) => [0, 2e5, 1e4 * k]);
+  for (const lighting of ['relais_relief', 'longue_pose']) {
+    await call('open', { mode, toneMapping: false, lighting, fault, width: 400, height: 300, state, plates: ids.map((id, k) => ({ ...plate(`m${k}`, places[k], normal, 4, id), frame: 'fixed' })) });
+    outside.setFaint(sky.faintLuminance(catalogue));
+    const values = outside.update(lighting, ark.resolveState(state));
+    for (const [k, id] of ids.entries()) for (const lean of [0, 0.9, 2.5]) {
+      const { colorLinear: base, metalness, roughness } = ark.materials[id] ?? { colorLinear: [1, 1, 1], metalness: 0, roughness: 1 }, view = normalize(addScaled(normal, aside, lean));
+      const [measured] = await call('read', { position: addScaled(places[k], view, 20), target: places[k], up: aside, fov: 2, frame: 'fixed' }, state);
+      gaps.push(gap(measured, linear(outside.surroundings(values, { base, metalness, roughness }, places[k], normal, view))));
+    }
+  }
+  report(`ciel et son reflet, ${ids.length} matières, trois angles, deux partis`, Math.max(...gaps), LIMIT);
+}
+
 /** Le ciel se voit à travers une surface transparente, et non devant elle : une étoile n'y garde que la part que la surface laisse passer. */
 async function checkOrder({ call, mode, fault }) {
   const state = { date: 800 }, values = outside.update(chosen, ark.resolveState(state)), stars = sky.starsFor(catalogue, 'epsilon_eridani').map((star) => ({ ...sky.appearance(star, 800, 'epsilon_eridani'), star }));
@@ -65,6 +84,9 @@ async function checkSun({ call, mode, fault }) {
     ...[-1500, -60, -6, -3, 0, 3, 6, 60, 1500].map((d) => [edge + d, clear, toward, 0, 1]), [0, clear, toward + 50, 0, 1], [0, clear, toward - 50, 0, 1], [4000, clear, toward + 80, 0, 1],
     [-10000, 2600, toward, -0.4, 1], [-9000, 3000, toward + 180, -0.4, 1], [-7000, 4300, toward + 10, -0.4, 1], [-7000, 4300, toward + 25, -0.4, 1], [6000, 2500, toward, -1, 0.2], [9000, 4800, toward, 0, 1],
   ]) points.push({ point: polarPoint(x, r, lon), normal: normalAt(lon, along, out) });
+  // D'un bord à l'autre de la face d'un pétale éclairé, près de son petit bord et plus loin : aucun de ces points n'est à l'ombre de son propre pétale ni de la jupe.
+  const lit = Array.from({ length: size.petalCount }, (_, k) => ark.flip.petalFrame(k, 0)).reduce((a, b) => (dot(b.Z, sun) > dot(a.Z, sun) ? b : a));
+  for (const [share, y] of [[-0.95, 3500], [-0.6, 3500], [0, 3500], [0.6, 3500], [0.95, 3500], [0.8, 900]]) points.push({ point: addScaled(addScaled(addScaled(lit.position, lit.X, share * (size.petalInner + (size.petalOuter - size.petalInner) * y / size.petalLength)), lit.Y, y), lit.Z, 20), normal: lit.Z });
   await call('open', { mode, plain: true, lighting: 'soleil', fault, width: 400, height: 300, state, plates: points.map(({ point, normal }, k) => ({ ...plate(`p${k}`, point, normal, 1.5, 'essai'), frame: Math.hypot(point[1], point[2]) > size.radius && Math.abs(point[0]) < size.halfLength ? 'body' : 'fixed' })) });
   const values = outside.update('soleil', ark.resolveState(state)), gaps = [];
   for (const { point, normal } of points) {
@@ -86,7 +108,7 @@ async function checkGlow({ call, mode, fault }) {
   const down = normalize([-run, ...polarPoint(0, -rise, across).slice(1)]), large = [-1400, -900, -300, 400, 1300].map((d) => addScaled(middle, down, d));
   const plates = [...points.map(({ point, normal }, k) => ({ ...plate(`p${k}`, point, normal, 1.5, 'essai'), frame: 'fixed' })), { ...plate('grand', middle, lean, 3000, 'essai'), frame: 'fixed' }];
   await call('open', { mode, toneMapping: false, lighting: 'corolle', fault, width: 400, height: 300, state, plates });
-  const values = outside.update('corolle', ark.resolveState(state)), read = async (point, normal) => gap((await call('read', poseAbove(point, normal, 12, 3, 'fixed'), state))[0], linear(outside.radiance(values, point, normal))), gaps = [], direct = [];
+  const values = outside.update('corolle', ark.resolveState(state)), read = async (point, normal) => gap((await call('read', poseAbove(point, normal, 12, 3, 'fixed'), state))[0], linear(outside.surroundings(values, WHITE, point, normal, normal))), gaps = [], direct = [];
   for (const { point, normal } of points) gaps.push(await read(point, normal));
   for (const point of large) direct.push(await read(point, lean));
   report(`lueur de la corolle, ${points.length} points`, Math.max(...gaps), LIMIT);
@@ -96,4 +118,4 @@ async function checkGlow({ call, mode, fault }) {
   report('programmes compilés en changeant de parti', await call('programs') - before, 0);
 }
 
-export async function controler(bench) { await checkStars(bench); await checkOrder(bench); await checkSun(bench); await checkGlow(bench); }
+export async function controler(bench) { await checkStars(bench); await checkOrder(bench); await checkSky(bench); await checkSun(bench); await checkGlow(bench); }

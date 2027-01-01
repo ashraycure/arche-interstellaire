@@ -7,6 +7,7 @@ import type { Parameters } from '../data/parameters.ts';
 import { CONSTANTS } from '../data/formula.ts';
 import { UNITS } from '../data/units.ts';
 import { clamp, DEG, dot, lerp, normalize, smoothstep } from './math.ts';
+import { radial } from './frames.ts';
 import { createCorollaGlow } from './corolla-glow.ts';
 import type { Flip } from './flip.ts';
 import type { Geometry } from './geometry.ts';
@@ -21,11 +22,50 @@ export const BRIGHTEST = 64;
 const RADIATION = 0.014387769, WAVELENGTHS = [610e-9, 550e-9, 465e-9] as const, LAST_GLOW = 0.05;
 /** Parti que demande la variable d'état `nakedEye`. */
 const NAKED_EYE = 'oeil_nu';
+/** Part de l'ambiante d'appoint que garde une surface vue de biais. */
+export const GRAZING_AMBIENT = 0.45;
 /** Radiance de l'étoile dite « pleine ». */
 const FULL_STAR = 0.9;
 const SUN_RADIUS = 6.957e8 / UNITS['al'];
 /** Flou le plus faible d'une ombre du Soleil, et distance sous laquelle une surface ne se fait pas d'ombre à elle-même, en mètres. */
 const SHARPEST = 1, SELF = 50;
+
+/** Ce qu'une surface renvoie, et de quelle façon. */
+export interface Reflectance { readonly base: Vec3; readonly metalness: number; readonly roughness: number }
+/** Rugosités entre lesquelles une surface cesse d'être un miroir : en deçà, elle montre ce qui est devant elle ; au-delà, la moyenne du ciel. */
+export const MIRROR = [0.2, 0.6] as const;
+/** Reflet d'un diélectrique vu de face. */
+export const DIELECTRIC = 0.04;
+/** Table du reflet d'un ciel uniforme : points selon l'angle du regard, puis selon la rugosité ; côté du tirage de chacun. */
+export const SKY_TABLE = { columns: 32, rows: 16 } as const;
+const DRAWS = 32, GRAZING = 0.02;
+let reflections: Float32Array | null = null;
+/**
+ * Ce que les reflets d'une surface de microfacettes (GGX, comme pour la lumière dirigée) renvoient d'un ciel uniforme : facteur du reflet vu de
+ * face, et constante. Quatre nombres par point, les deux derniers nuls. Ne dépend pas de l'arche.
+ */
+export function skyTable(): Float32Array {
+  if (reflections) return reflections;
+  const { columns, rows } = SKY_TABLE, table = reflections = new Float32Array(4 * columns * rows);
+  for (let j = 0; j < rows; j++) for (let i = 0; i < columns; i++) {
+    const facing = Math.max(GRAZING, i / (columns - 1)), a2 = Math.max(j, 0.5) ** 4 / (rows - 1) ** 4, across = Math.sqrt(1 - facing * facing), side = (x: number): number => Math.sqrt(x * x * (1 - a2) + a2);
+    let scale = 0, bias = 0;
+    for (let m = 0; m < DRAWS; m++) for (let k = 0; k < DRAWS; k++) {
+      const u = (m + 0.5) / DRAWS, c = Math.sqrt((1 - u) / (1 + (a2 - 1) * u)), vh = across * Math.sqrt(1 - c * c) * Math.cos(Math.PI * (k + 0.5) / DRAWS) + facing * c, nl = 2 * vh * c - facing;
+      if (nl <= 0 || vh <= 0) continue;
+      const kept = 2 * nl * vh / (c * (nl * side(facing) + facing * side(nl))), fresnel = (1 - vh) ** 5;
+      scale += kept * (1 - fresnel); bias += kept * fresnel;
+    }
+    table[4 * (j * columns + i)] = scale / DRAWS ** 2; table[4 * (j * columns + i) + 1] = bias / DRAWS ** 2;
+  }
+  return table;
+}
+/** Part d'un ciel uniforme renvoyée par reflet : `scale` fois le reflet vu de face, plus `bias`. `facing` : cosinus entre la normale et le regard. */
+export function skyReflection(roughness: number, facing: number): { scale: number; bias: number } {
+  const { columns, rows } = SKY_TABLE, table = skyTable(), u = clamp(facing, 0, 1) * (columns - 1), v = clamp(roughness, 0, 1) * (rows - 1), i = Math.min(columns - 2, Math.floor(u)), j = Math.min(rows - 2, Math.floor(v));
+  const at = (k: number): number => lerp(lerp(table[4 * (j * columns + i) + k], table[4 * (j * columns + i + 1) + k], u - i), lerp(table[4 * ((j + 1) * columns + i) + k], table[4 * ((j + 1) * columns + i + 1) + k], u - i), v - j);
+  return { scale: at(0), bias: at(1) };
+}
 
 /** Valeurs de la lumière du dehors à un moment. Un seul objet, récrit sur place : rien ne s'alloue pendant le voyage. */
 export interface ExteriorValues {
@@ -115,23 +155,29 @@ export function createOutside(p: Parameters, geometry: Geometry, flip: Flip, sta
   /** Disques pleins, d'arrière en avant : x et rayon. Corolle à la proue, il ne reste que le corps. */
   const discs = (side: number): readonly (readonly [number, number])[] => [side < 0 ? [size.skirtX, size.skirtRadius] : [-size.halfLength, size.radius], [size.halfLength, size.radius]];
   const petals = { x: attach.x, r: attach.r, slope, pitch, first, length: size.petalLength * Math.cos(size.petalAngle), inner: size.petalInner, outer: size.petalOuter };
+  const skirt = { x: attach.x, r: size.corollaRadius, slope: (size.skirtRadius - size.corollaRadius) / (attach.x - size.skirtX) };
   const edge = (inside: number, blur: number): number => clamp(inside / blur + 0.5, 0, 1);
 
   /** Part du Soleil qui atteint un point du référentiel fixe, de 0 à 1. `discsOnly` : sans les pétales, pour ce qui tient au corps, qu'ils n'ombrent jamais seuls. */
   function sunShare(point: Vec3, toward: Vec3, penumbra: number, side: 1 | -1 = -1, discsOnly = false): number {
     let share = 1;
     const at = (t: number): number => Math.hypot(point[1] + t * toward[1], point[2] + t * toward[2]), dx = Math.min(toward[0], -1e-4);
-    for (const [x, r] of discs(side)) { const t = (x - point[0]) / dx; if (t > 0) share *= 1 - edge(r - at(t), Math.max(SHARPEST, penumbra * t)); }
+    // Le bord de la jupe n'ombre que ce qui est devant elle : le cône et les pétales sont de l'autre côté.
+    const aft = side < 0 && Math.hypot(point[1], point[2]) < skirt.r + skirt.slope * (skirt.x - point[0]);
+    for (const [rank, [x, r]] of discs(side).entries()) { const t = (x - point[0]) / dx; if (t > 0 && !(aft && rank === 0)) share *= 1 - edge(r - at(t), Math.max(SHARPEST, penumbra * t)); }
     if (side > 0 || discsOnly) return share;
     const base = petals.r + slope * (petals.x - point[0]), k = slope * toward[0];
     let a = toward[1] ** 2 + toward[2] ** 2 - k * k;
     if (Math.abs(a) < 1e-5) a = 1e-5;
     const b = point[1] * toward[1] + point[2] * toward[2] + base * k, c = point[1] ** 2 + point[2] ** 2 - base * base, root = Math.sqrt(Math.max(0, b * b - a * c));
     if (b * b < a * c) return share;
-    for (const t of [(-b - root) / a, (-b + root) / a]) {
-      if (t < SELF) continue;
-      const back = petals.x - (point[0] + t * toward[0]), y = point[1] + t * toward[1], z = point[2] + t * toward[2], blur = Math.max(SHARPEST, penumbra * t);
-      const from = ((Math.atan2(z, -y) / DEG - first + pitch / 2) % pitch + pitch) % pitch - pitch / 2, across = Math.abs(Math.tan(from * DEG)) * Math.hypot(y, z);
+    for (const near of [(-b - root) / a, (-b + root) / a]) {
+      // Le cône dit quel pétale le rayon rencontre ; la suite se calcule sur ce pétale, qui est plat : ses côtés sont plus loin de l'axe que
+      // son milieu, et se feraient sinon de l'ombre à eux-mêmes.
+      const sector = Math.round((Math.atan2(point[2] + near * toward[2], -point[1] - near * toward[1]) / DEG - first) / pitch) * pitch + first, [, uy, uz] = radial(sector);
+      const closing = toward[1] * uy + toward[2] * uz + k, t = (base - point[1] * uy - point[2] * uz) / (Math.abs(closing) < 1e-5 ? 1e-5 : closing);
+      if (near < 0 || t < SELF) continue;
+      const back = petals.x - (point[0] + t * toward[0]), y = point[1] + t * toward[1], z = point[2] + t * toward[2], blur = Math.max(SHARPEST, penumbra * t), across = Math.abs(y * uz - z * uy);
       share *= 1 - edge(back, blur) * edge(petals.length - back, blur) * edge(lerp(petals.inner, petals.outer, clamp(back / petals.length, 0, 1)) - across, blur);
     }
     return share;
@@ -140,14 +186,21 @@ export function createOutside(p: Parameters, geometry: Geometry, flip: Flip, sta
   /** Part de l'éclat d'une étoile que laisse passer le jet, qui part vers l'arrière, ou vers l'avant quand la corolle est à la proue. */
   const jetVeil = (v: ExteriorValues, direction: Vec3): number => 1 - v.veil * smoothstep(Math.cos(settings.jet.edge * DEG), Math.cos(settings.jet.core * DEG), direction[0] * v.corolla);
 
-  /** Radiance d'un blanc mat au dehors, ambiante de biais de la maquette non comprise : la somme de ce que montre le parti. */
-  function radiance(v: ExteriorValues, point: Vec3, normal: Vec3): Vec3 {
-    const side = v.corolla < 0 ? -1 : 1, direct = Math.max(0, dot(normal, v.direction)) * (v.sunlit ? sunShare(point, v.direction, v.penumbra, side) : 1) / Math.PI, glowing = glow.irradiance(point, normal, side);
-    const rest = v.sky + v.side / Math.PI * Math.max(0, dot(normal, appoint));
-    return [0, 1, 2].map((k) => v.received[k] * direct + Math.min(BRIGHTEST, rest + v.glow[k] * glowing)) as unknown as Vec3;
+  /**
+   * Radiance renvoyée par une surface sous ce qui l'entoure, lumière dirigée non comprise : ciel, en diffus et en reflet, corolle, appoint.
+   * Un miroir renvoie le ciel tel qu'il est montré, noir entre les étoiles si le parti le montre noir, et non sa clarté moyenne ; les étoiles
+   * elles-mêmes n'y sont pas.
+   */
+  function surroundings(v: ExteriorValues, { base, metalness, roughness }: Reflectance, point: Vec3, normal: Vec3, view: Vec3): Vec3 {
+    const facing = Math.max(0, dot(normal, view)), { scale, bias } = skyReflection(roughness, facing), sharp = 1 - smoothstep(MIRROR[0], MIRROR[1], roughness), mirror = metalness * sharp;
+    const seen = lerp(v.sky, Math.min(v.backdrop, v.sky), sharp), glowing = glow.irradiance(point, normal, v.corolla < 0 ? -1 : 1), lamp = v.side / Math.PI * Math.max(0, dot(normal, appoint)) + v.fill * light.exteriorAmbient / Math.PI * lerp(GRAZING_AMBIENT, 1, facing);
+    return base.map((c, k) => {
+      const f0 = lerp(DIELECTRIC, c, metalness), diffuse = c * (1 - metalness) * (1 - DIELECTRIC * scale - bias);
+      return v.sky * diffuse + seen * (f0 * scale + bias) + c * (Math.min(BRIGHTEST, v.glow[k] * glowing) + lamp * (1 - mirror));
+    }) as unknown as Vec3;
   }
   return {
-    sky, glow, values, update, sunShare, jetVeil, radiance, temperature, coreLuminance, coreColor, appoint, petals, discs, schemes: Object.keys(settings.schemes), warmth, jet: settings.jet,
+    sky, glow, values, update, sunShare, jetVeil, surroundings, temperature, coreLuminance, coreColor, appoint, petals, discs, schemes: Object.keys(settings.schemes), warmth, skirt, jet: settings.jet,
     /** À appeler une fois le catalogue lu : ce qui y est dessiné ne compte plus dans la clarté du fond. */
     setFaint: (luminance: number): void => { faint = luminance; },
   };

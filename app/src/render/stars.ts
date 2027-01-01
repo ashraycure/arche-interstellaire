@@ -56,7 +56,9 @@ export class StarField {
   aim(destination: Destination): void {
     if (destination === this.destination) return;
     this.destination = destination;
-    this.light.model.sky.starsFor(this.catalogue, destination).forEach(({ position, flux, color }, i) => {
+    const stars = this.light.model.sky.starsFor(this.catalogue, destination);
+    this.light.mirrorStars(stars);
+    stars.forEach(({ position, flux, color }, i) => {
       for (let k = 0; k < 4; k++) for (let c = 0; c < 3; c++) { this.places[12 * i + 3 * k + c] = position[c]; this.colors[12 * i + 3 * k + c] = flux * color[c]; }
     });
     this.placed.update(this.places); this.tinted.update(this.colors);
