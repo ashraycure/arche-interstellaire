@@ -13,8 +13,8 @@ elements:
       en: "A two-metre telescope at the stern tip of the mast, which sends an invisible laser beam to Earth. Position and shape proposed by this project."
     parametres: [communications.puissance, communications.rayon_faisceau_emission, communications.debit_1al]
   - id: sas
-    nom: {fr: "Les sas du mât", en: "The mast airlocks"}
+    nom: {fr: "Les sas", en: "The airlocks"}
     resume:
-      fr: "Un par tube du mât : un œil à deux paupières, par où entrent les navettes de service. D'après un récit de l'auteur ; place et taille proposées par le projet."
-      en: "One for each tube of the mast: an eye with two lids, through which the service shuttles enter. After a story by the author; position and size proposed by this project."
+      fr: "Les passages entre l'air et le vide. Sur chaque tube du mât, un œil à deux paupières où entrent les navettes de service, d'après un récit de l'auteur ; sous la coque, des trappes vers les passerelles. Places et tailles proposées par le projet."
+      en: "The ways between air and vacuum. On each tube of the mast, an eye with two lids where the service shuttles enter, after a story by the author; beneath the hull, hatches to the walkways. Positions and sizes proposed by this project."
     parametres: [mat.diametre_interieur_poutre]

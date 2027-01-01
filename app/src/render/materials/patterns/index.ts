@@ -1,6 +1,7 @@
 // Registre des motifs : une ligne par fichier. Rien d'autre n'est à toucher pour en ajouter un.
 import type { AnyPattern } from './pattern.ts';
 import { grain } from './grain.ts';
+import { grating } from './grating.ts';
 import { hexagons } from './hexagons.ts';
 import { incandescent } from './incandescent.ts';
 import { net } from './net.ts';
@@ -10,6 +11,7 @@ import { strands } from './strands.ts';
 
 export const PATTERNS: readonly AnyPattern[] = [
   grain,
+  grating,
   hexagons,
   incandescent,
   net,

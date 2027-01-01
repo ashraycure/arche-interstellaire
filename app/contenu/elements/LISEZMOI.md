@@ -24,6 +24,9 @@ Ces termes valent pour toute l'application : parcours, points d'intérêt, fiche
 | `cavalier` | les cavaliers | the saddles | projet |
 | `col` | le col | the neck | projet |
 | `passerelle` | les passerelles | the walkways | projet |
+| `navette` | les navettes | the shuttles | projet |
+| `communications` | l'émetteur vers la Terre | the transmitter to Earth | projet |
+| `sas` | les sas | the airlocks | projet |
 | `moyeu` | le Moyeu | the hub | **auteur** : « hub » (p. 24) |
 | `chemise_eau` | la chemise d'eau | the water jacket | projet |
 | `cage_ecureuil` | la cage d'écureuil | the squirrel cage | projet, traduction littérale |

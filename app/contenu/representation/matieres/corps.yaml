@@ -1,7 +1,54 @@
 # Matières du corps vu du dehors : coque, fonds, col, passerelles. Format et règles : LISEZMOI.md de ce dossier.
 matieres:
-  # La coque est noire ; relevée jusqu'au gris sombre, pour qu'on la distingue du ciel et qu'on voie ses bourrelets.
-  - {id: hull, couleur: "#32343a", rugosite: 0.95, metal: 0, eclairage: exterieur, motif: {type: bourrelets, axe: v, periode: {taille: "{toron.diametre}", etendue: "{corps.longueur}"}, hauteur: 0.9, estompe: [150, 1200]}}
-  - {id: hull-cap, couleur: "#35373d", rugosite: 0.95, metal: 0, eclairage: exterieur, motif: {type: bourrelets, axe: u, periode: {taille: "{toron.diametre}", etendue: "2 * pi * {corps.rayon}"}, hauteur: 0.9, estompe: [150, 1200]}}
-  - {id: walkway, couleur: "#8a8f96", rugosite: 0.7, metal: 0.2, eclairage: exterieur}
-  - {id: neck, couleur: "#2b2c30", rugosite: 0.8, metal: 0, eclairage: exterieur}
+  # La peau est noire ; relevée jusqu'au gris sombre, pour qu'on la distingue du ciel et qu'on voie ses bourrelets. Noir réel : "#1c1c1e", relevé
+  # sur le rendu de l'auteur. Cette ligne règle toute la peau du corps.
+  - id: hull
+    couleur: &peau "#32343a"
+    rugosite: &mat 0.95
+    metal: 0
+    eclairage: exterieur
+    motif:
+      type: bourrelets
+      axe: v
+      periode: {taille: "{toron.diametre}", etendue: "{corps.longueur}"}
+      rayon: &rayon "{toron.diametre} / 2 + {epiderme.epaisseur}"
+      peigne_periode: &peignes {taille: "2 * pi * {corps.rayon} / {peigne.nombre_perimetrique}", etendue: "2 * pi * {corps.rayon}"}
+      peigne_largeur: &peigne "{peigne.epaisseur}"
+      peigne_epaulement: &epaulement 1
+      # Les segments sont remplacés un par un : leur peau n'a pas le même âge. Visible au-delà du vrai relief.
+      marqueterie: &ecart 0.11
+      marqueterie_des: &des ["250 * {toron.diametre}", "700 * {toron.diametre}"]
+      brillance_sillon: &brillance 0.25
+  - id: hull-cap
+    couleur: *peau
+    rugosite: *mat
+    metal: 0
+    eclairage: exterieur
+    motif: {type: bourrelets, axe: u, periode: {taille: "{toron.diametre}", etendue: "2 * pi * {corps.rayon}"}, rayon: *rayon, peigne_periode: *peignes, peigne_largeur: *peigne, peigne_epaulement: *epaulement, marqueterie: *ecart, marqueterie_des: *des, brillance_sillon: *brillance}
+  # Le vrai relief, près de la caméra : coque, fonds et col. `repetition` : torons au bout desquels le grain se répète ; le morceau avance d'autant.
+  - id: hull-near
+    couleur: *peau
+    rugosite: *mat
+    metal: 0
+    eclairage: exterieur
+    motif:
+      type: bourrelets
+      axe: v
+      periode: {taille: "{toron.diametre}", etendue: "{corps.longueur}"}
+      rayon: *rayon
+      peigne_largeur: *peigne
+      peigne_epaulement: *epaulement
+      brillance_sillon: *brillance
+      repetition: 32
+      grain: 0.015
+      craquelure: 0.02
+  # Aluminium traité pour rayonner : gris foncé et mat. Jours de 2 cm entre des lattes creuses où passe l'eau.
+  - id: walkway
+    couleur: &aluminium "#5c6066"
+    rugosite: 0.7
+    metal: 0.2
+    eclairage: exterieur
+    double_face: true
+    motif: {type: caillebotis, largeur: "{passerelle.largeur}", rive: 0.12, pas: {taille: 0.14, etendue: "{passerelle.largeur}"}, jour: 0.02, traverse_pas: 0.925, traverse: 0.05}
+  - {id: walkway-frame, couleur: *aluminium, rugosite: 0.6, metal: 0.2, eclairage: exterieur}
+  - {id: walkway-suit, couleur: "#d8d9d4", rugosite: 0.8, metal: 0, eclairage: exterieur}

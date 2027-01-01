@@ -23,7 +23,7 @@ describe('désignation à la souris', () => {
   it('touche la coque à son rayon, et rien dans le vide', () => {
     const origin = polarPoint(130, 12000, -60), hit = aim(start, origin, polarPoint(130, 0, 0));
     expect(hit?.part).toBe('hull');
-    expect(Math.abs(hit!.distance - (12000 - size.radius))).toBeLessThan(1); // facettes de la coque
+    expect(Math.abs(hit!.distance - (12000 - size.radius))).toBeLessThan(1.5); // fond des sillons, et facettes de la coque
     expect(aim(start, origin, polarPoint(130, 20000, -60))).toBeNull();
   });
   it('passe par le secteur ouvert, qui tourne avec le corps', () => {

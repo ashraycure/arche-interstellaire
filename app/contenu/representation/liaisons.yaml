@@ -14,6 +14,8 @@ liaisons:
   corolle.nombre_petales: "{arche.symetrie}"
   cables.haubans_corolle_nombre: "{corolle.nombre_petales}"
   petale.decalage_angulaire: "pi / {corolle.nombre_petales}"
+  # Le Moyeu garde son vide de 50 m dans le col, quand l'évidement où il est logé change
+  moyeu.rayon_exterieur: "{moyeu.diametre_evidement} / 2 - 50"
   # Ce qui dépasse aux deux bouts garde sa distance à la face du corps
   arche.position_pointe_poupe: "-({corps.longueur} / 2 + 7400)"
   arche.position_cone_arriere: "-({corps.longueur} / 2 + 7000)"

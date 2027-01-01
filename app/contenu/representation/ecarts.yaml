@@ -22,15 +22,15 @@ ecarts:
   - {valeurs: [bouclier_carburant.rayon_avant], controle: cone_ombre, sujets: [ice-shield, ice-stays], sort: admis, raison: "le rayon avant est lié à la droite du cône d'ombre (liaisons.yaml) : déplacé seul, il en sort par définition"}
   - {valeurs: [bouclier_carburant.rayon_avant], controle: silhouette, sujets: [ice-shield, ice-stays], sort: admis, raison: "de même, dans l'autre sens : l'arête rentre sous la droite"}
   - {valeurs: [bouclier_carburant.longueur_logee], controle: traversee, sujets: [corps + ice-shield], sort: etape, raison: "plus longue que le creux, la glace entre dans le col : borne à poser"}
-  - {valeurs: [bouclier_carburant.longueur_logee], controle: jeu, sujets: [ice-shield + neck], sort: etape, raison: "de même"}
   - {valeurs: [documentation], controle: traversee, sujets: [ice-stays + mast], sort: etape, raison: "les haubans de proue convergent vers la sphère et accrochent le bout du mât, 100 m avant elle"}
   - {valeurs: [documentation], controle: traversee, sujets: [mast + metal-sphere, bearing + metal-sphere, bearing-rings + metal-sphere], sort: etape, raison: "en passant à la poupe, la sphère de 70 m glisse sur l'axe à travers le palier et les bouts du mât, larges de 58 m"}
-  - {valeurs: [moyeu.diametre_evidement], controle: traversee, sujets: [neck + water-jacket], sort: etape, raison: "le rayon du Moyeu n'est pas relié à celui du col où il est logé : à 450 m, les deux surfaces se confondent"}
   # ─── Extérieur : navettes, quai, émetteur ───
   - {valeurs: [arche.rayon_hors_tout, bouclier_eau.inclinaison_jupe, corps.longueur], controle: ordre_axial, sujets: [lander-moorings + line-gantries, line-gantries + mast-landers], sort: admis, raison: "les portiques suivent la jupe, à 7000 m de l'axe, les vaisseaux le renflement du mât, à 200 m : leur ordre le long de l'axe ne veut rien dire"}
   - {valeurs: [corolle.angle_axe, petale.longueur], controle: ordre_axial, sujets: [lander-moorings + line-gantries], sort: admis, raison: "de même"}
   - {valeurs: [arche.symetrie], controle: symetrie, sujets: [emitter-arms, mast-airlocks], sort: etape, raison: "un par tube du mât : ils suivront dès que le nombre de tubes sera relié à l'ordre de symétrie"}
   - {valeurs: [documentation], controle: traversee, sujets: [corolla-stays + emitter-arms, emitter + stay-fittings, emitter-arms + stay-fittings], sort: etape, raison: "à la pointe arrière du mât, les chapes des haubans et l'émetteur occupent la même place : à régler avec le nœud du mât (lot P2)"}
+  - {valeurs: [arche.position_palier], controle: ordre_axial, sujets: [bearing + walkway-suit], sort: admis, raison: "la silhouette est sur la coque, à 5 km du palier : leur ordre le long de l'axe ne veut rien dire"}
+  - {valeurs: [paroi_radiale.longueur_developpee, peigne.espacement_radial, peigne.nombre_radial], controle: calcul, sujets: [caps-near-14], sort: admis, raison: "une pièce de relief par étage de peignes : un étage de moins, une pièce de moins"}
   # ─── Intérieur ───
   - {valeurs: [documentation], controle: traversee, sujets: [caps-outer + relief-0, caps-outer + relief-1, caps-outer + relief-2], sort: P4, raison: "le bout des reliefs dépasse la face du fond tournée vers l'espace"}
   - {valeurs: [documentation], controle: traversee, sujets: [cabin-lines + relief-1, cabin-lines + cold-tent], sort: P4, raison: "les lignes de cabines traversent la roche et la toile de la tente, sans passage dessiné"}
@@ -47,6 +47,7 @@ ecarts:
   - {valeurs: [reseau_fluvial.largeur], controle: sans_effet, sujets: [pieces], sort: P4, raison: "le lit et les lignes de cabines lisent la largeur dans la table (entry), qui ignore les valeurs changées"}
   # ─── Relations générales ───
   - {valeurs: [corps.longueur, corps.rayon, corps.longueur_col, bouclier_carburant.longueur_exterieure, bouclier_carburant.longueur_logee, bouclier_carburant.rayon_avant, arche.rayon_hors_tout, corolle.angle_axe, petale.longueur], controle: masse_volumique, sujets: [glace du bouclier], sort: P7, famille: deduite_ou_fichier, raison: "le modèle tire la masse volumique de la masse et de la forme, au lieu de la tenir"}
+  - {valeurs: [moyeu.diametre_evidement], controle: masse_volumique, sujets: [Moyeu], sort: P7, famille: valeur_donnee, raison: "le Moyeu suit le col où il est logé, et sa masse est un chiffre de l'auteur"}
   - {valeurs: [bouclier_carburant.masse, arche.masse_depart, arche.masse_finale], controle: masse_volumique, sujets: [glace du bouclier], sort: P7, famille: boucle, raison: "masses de départ, finale et de glace se définissent l'une par l'autre ; aucune ne change la forme de la glace"}
   - {valeurs: [corps.longueur, corps.rayon, paroi_perimetrique.epaisseur, paroi_radiale.epaisseur_totale, paroi_radiale.epaisseur_unitaire, paroi_radiale.nombre_epaisseurs, paroi_radiale.nombre_rangs, toron.diametre, arche.masse_corps, arche.masse_parois, arche.masse_eau_constitutive, arche.masse_eau_lumieres], controle: masse_volumique, sujets: [parois du corps], sort: P7, famille: valeur_donnee, raison: "les masses de la paroi sont des chiffres de l'auteur, sans relation avec son volume"}
   - {valeurs: [corps.longueur, corps.rayon, ocean.profondeur, arche.masse_eau_oceanique], controle: masse_volumique, sujets: [eau de l'océan], sort: P7, famille: valeur_donnee, raison: "de même pour l'océan"}
@@ -58,7 +59,6 @@ ecarts:
   - {valeurs: [arche.rayon_hors_tout], controle: calcul, sujets: [petale.intervalle_exterieur], sort: P7, famille: boucle, raison: "de même : le vide entre deux pétales est calculé au rayon hors tout"}
   # ─── Rien à corriger ───
   - {valeurs: ["corps.profil_fond#1", "corps.profil_fond#2"], controle: sans_effet, sujets: [pieces], sort: admis, raison: "le profil est ramené au rayon et à la profondeur du fond : seules ses proportions comptent"}
-  - {valeurs: ["paroi_perimetrique.coupe_dessin#2"], controle: sans_effet, sujets: [pieces], sort: admis, raison: "la table donne l'ordre des couches et le nombre de rangs ; la coupe recalcule leurs épaisseurs depuis le diamètre du toron et l'épaisseur de la paroi, qu'elles doivent remplir"}
   - {valeurs: [corps.vitesse_angulaire], controle: sans_effet, sujets: [pieces], sort: admis, raison: "règle la rotation affichée, pas une forme"}
   - {valeurs: [freinage.debut, proxima.debut_freinage, proxima.duree_a1, proxima.duree_a2, proxima.duree_a3, proxima.vitesse_fin_a1, proxima.vitesse_pointe], controle: sans_effet, sujets: [pieces], sort: admis, raison: "dates et vitesses : elles disent quand l'arche est dans un état, pas ce qu'elle y est"}
   - {valeurs: [corolle.temperature, moteur.largeur_alveole], controle: sans_effet, sujets: [pieces], sort: admis, raison: "lueur et maille du filet : motifs de la matière des pétales, qui les suivent"}

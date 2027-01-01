@@ -20,6 +20,9 @@ describe('règle des décalages', () => {
   });
 });
 
+// Le bord du corps n'a pas d'arête vive : la coque s'arrête où commence l'arrondi, et le fond part du pied de la marche.
+const rounding = ark.parameters.number('paroi_radiale.rayon_arrondi_externe'), layers = ark.parameters.list<readonly [string, number]>('paroi_perimetrique.coupe_dessin'), ledge = layers[0][1] + layers[1][1];
+
 /** Mesure de chaque ligne du premier tableau : « Pièce | Repère » → vérification des x et r attendus. */
 const landmarks: Record<string, (x: number[], r: number[]) => void> = {
   'Mât | pointe arrière': ([x], [r]) => { near(measure('mast', start).minX, x, 'x'); near(pole('pointe_poupe').x, x, 'point nommé'); near(pole('pointe_poupe').r, r, 'r'); },
@@ -53,17 +56,17 @@ const landmarks: Record<string, (x: number[], r: number[]) => void> = {
   },
   "Bouclier d'eau, jupe | bord libre": ([x], [r]) => { const m = measure('skirt', start); near(m.minX, x - back, 'x'); near(m.maxR, r, 'r'); },
   "Bouclier d'eau, jupe | attache": ([x], [r]) => { const m = measure('skirt', start); near(m.maxX, x - back, 'x'); near(m.minR, r, 'r'); },
-  'Corps | face arrière, bord': ([x], [r]) => { near(measure('hull', start).minX, x, 'coque'); near(measure('caps-outer', start).outerAt(x), r, 'fond'); near(measure('hull', start).maxR, r, 'r'); },
-  'Corps | bout arrière du col, face côté axe': ([x], [r]) => { near(measure('neck', start).minX, x, 'x'); near(measure('neck', start).minR, r, 'r'); near(measure('caps-outer', start).innerAt(x), r, 'fond'); },
+  'Corps | face arrière, bord': ([x], [r]) => { near(measure('caps-outer', start).minX, x, 'face', 2); near(measure('hull', start).minX, x + rounding, 'marche'); near(measure('caps-outer', start).maxR, r - ledge, 'pied de la marche, au fond des sillons', 2); near(measure('hull', start).maxR, r, 'r'); },
+  'Corps | bout arrière du col, face côté axe': ([x], [r]) => { near(measure('neck', start).minX, x, 'x', 10); near(measure('neck', start).minR, r, 'r', 1.5); near(measure('caps-outer', start).minR, r, 'fond', 1.5); },
   'Corps | col, face côté air': ([x0, x1], [r]) => {
     // La face côté air du fond est à 46 m de l'autre : le tube s'arrête un peu avant le bout du col.
     const m = measure('column-air', start);
     near(m.maxR, r, 'r'); near(m.minX, x0, 'bout arrière', 46); near(m.maxX, x1, 'bout avant', 46);
   },
   'Moyeu | les deux bouts': ([x0, x1], [r0, r1]) => { const m = measure('hub', start), jacket = measure('water-jacket', start); near(m.minX, x0, 'arrière'); near(m.maxX, x1, 'avant'); near(m.minR, r0, 'intérieur'); near(jacket.maxR, r1, 'extérieur'); near(jacket.maxX, x1, "chemise d'eau"); },
-  'Corps | bout avant du col, face côté axe': ([x], [r]) => { near(measure('neck', start).maxX, x, 'x'); near(measure('caps-outer', start).innerAt(x), r, 'fond'); },
+  'Corps | bout avant du col, face côté axe': ([x], [r]) => { near(measure('neck', start).maxX, x, 'x', 10); near(measure('caps-outer', start).minR, r, 'fond', 1.5); },
   'Bouclier carburant | bout intérieur, dans le creux': ([x], [r]) => { const m = measure('ice-shield', start); near(m.minX, x + ahead, 'x'); near(m.outerAt(x + ahead), r, 'r'); },
-  'Corps | face avant, bord': ([x], [r]) => { near(measure('hull', start).maxX, x, 'coque'); near(measure('caps-outer', start).outerAt(x), r, 'fond'); },
+  'Corps | face avant, bord': ([x], [r]) => { near(measure('caps-outer', start).maxX, x, 'face', 2); near(measure('hull', start).maxX, x - rounding, 'marche'); near(measure('hull', start).maxR, r, 'r'); },
   'Bouclier carburant | plus grand rayon': ([x], [r]) => { const m = measure('ice-shield', start); near(m.maxR, r, 'r'); near(m.outerAt(x + ahead), r, 'à cette position'); },
   'Bouclier carburant | face avant, plane': ([x], [r]) => { const m = measure('ice-shield', start); near(m.maxX, x + ahead, 'x'); near(m.outerAt(x + ahead), r, 'r'); },
   'Mât | pointe avant': ([x], [r]) => { near(measure('mast', start).maxX, x, 'x'); near(pole('pointe_proue').r, r, 'r'); },
