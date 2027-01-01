@@ -112,7 +112,7 @@ describe('sauts d\'un lieu à l\'autre', () => {
       if (run.kind === 'fade') fades++; else checkRun((t) => run.at(t), run.duration, 1 / 15, `${a.id} → ${b.id}`);
     }));
     expect(fades / count).toBeLessThan(0.05);
-  }, 60000);
+  });
   it('empruntent le col, entre le Moyeu et sa paroi, quand l\'étape le demande', () => {
     const state = ark.stateAt(670), crater = (x: number): Pose => ({ position: [x, 0, -1100], target: [0, 0, -400], up: [0, 1, 0], fov: 50, frame: 'fixed' });
     const run = transitions.create({ state, pose: crater(-3000) }, { view: crater(3000), state, holdsRotation: false }, { duration: 8, route: 'axe' });
@@ -250,7 +250,7 @@ describe('aucun aller-retour', () => {
       }
     }));
     expect(glances.length / count, glances.join(', ')).toBeLessThan(0.01);
-  }, 120000);
+  });
 
   // Étapes numérotées à partir de 1, comme à l'écran : aller de a vers b, puis demander c en chemin.
   const reported = [[1, 2, 5], [2, 3, 1], [4, 5, 8], [5, 6, 3], [9, 10, 13], [3, 4, 3]] as const;
@@ -272,7 +272,7 @@ describe('aucun aller-retour', () => {
       expect(distance(moves[0], moves[1]), what).toBeLessThan(0.25 * length(moves[0]) + 200);
       expect(distance(turns[0], turns[1]), what).toBeLessThan(0.25 * length(turns[0]) + 2);
     }
-  }, 60000);
+  });
   it('ne relance pas un trajet demandé deux fois : un double clic vaut un clic', () => {
     const once = playerAt(3), twice = playerAt(3);
     once.goToStep(4); twice.goToStep(4); twice.goToStep(4);
@@ -304,7 +304,7 @@ describe('caméra déplacée dans une vue', () => {
         before = shot;
       }
     }
-  }, 60000);
+  });
   /** Profils des pièces fixes, dans le demi-plan (x, r) : pétales, bouclier d'eau, face et flanc de la glace. */
   function fixedProfiles(state: ArkState): readonly (readonly [readonly [number, number], readonly [number, number]])[] {
     const at = (named: string): readonly [number, number] => { const q = toPolar(ark.resolvePoint({ named, offset: [0, 0, 0] }, 'fixed', state)); return [q.x, q.r]; };
@@ -345,7 +345,7 @@ describe('caméra déplacée dans une vue', () => {
       expect(distance(pose.position, stuck.position) / reach + distance(poseBasis(pose).forward, poseBasis(stuck).forward), `${id}, geste ${yaw} ${pitch} ${zoom} : sans effet`).toBeGreaterThan(0.01);
       expect(leeway(player), `${id}, geste ${yaw} ${pitch} ${zoom} : coincée`).toBeGreaterThan(0.01);
     }
-  }, 60000);
+  });
   it.each(views)('%s : un geste maintenu avance sans jamais revenir, freine, puis s\'arrête tout à fait', (id, go) => {
     const holds = [[0.03, 0, 0], [-0.03, 0, 0], [0, 0.03, 0], [0, -0.03, 0], [0, 0, 0.05], [0, 0, -0.05], [0.02, 0.02, 0.03], [-0.02, -0.02, 0.03], [0.02, -0.02, -0.02], [-0.004, 0.006, 0.01]] as const;
     for (const [yaw, pitch, zoom] of holds) {
@@ -373,7 +373,7 @@ describe('caméra déplacée dans une vue', () => {
         expect(distance(pose.position, position) + distance(poseBasis(pose).forward, forward), `${what} : geste inverse`).toBeGreaterThan(0);
       }
     }
-  }, 60000);
+  });
   it.each(views)('%s : après cent gestes au hasard, la caméra peut toujours bouger', (id, go) => {
     const random = createRandom(hashString(id)), player = arrive(go);
     for (let k = 0; k < 100; k++) {
@@ -382,7 +382,7 @@ describe('caméra déplacée dans une vue', () => {
       if (k % 10) continue;
       expect(leeway(player), `${id}, après ${k + 1} gestes`).toBeGreaterThan(0.01);
     }
-  }, 60000);
+  });
   it('ramène au point libre le plus proche une caméra que l\'état a mise du mauvais côté', () => {
     const wall = (base: Pose, zoom: number, state: ArkState): void => {
       const orbit = createOrbit(ark), open: ArkState = { ...state, opening: { longitude: 60, width: 110 } };
@@ -427,7 +427,7 @@ describe('caméra déplacée dans une vue', () => {
       expect(Math.acos(Math.min(1, dot(to, poseBasis(pose).forward) / length(to))) * 180 / Math.PI, `${id}, ${name}`).toBeLessThan(4);
       expect(distance(pose.position, position), id).toBeLessThan(1e-9);
     }
-  }, 60000);
+  });
   /** Comme le ferait une main, du seul bouton gauche : des glissers de quelques images, relâchés puis repris, vers une direction. Rend l'écart qui reste, en degrés. */
   function dragTowards(player: ReturnType<typeof createPlayer>, goal: () => Vec3, drags = 60): number {
     const height = 900, off = (): number => { const { forward } = poseBasis(player.frame().pose), to = goal(); return Math.acos(Math.min(1, dot(to, forward) / length(to))) * 180 / Math.PI; };
@@ -453,7 +453,7 @@ describe('caméra déplacée dans une vue', () => {
   it.each(inside)('%s : le seul bouton gauche amène le soleil intérieur, le sol d\'en face et les pieds au milieu de l\'image', (id, go) => {
     const player = arrive(go), { position } = player.frame().pose, q = toPolar(position);
     for (const [name, goal] of [['soleil', [0, 0, 0]], ['sol d\'en face', polarPoint(q.x, size.seaRadius, q.lon + 180)], ['pieds', polarPoint(q.x, size.seaRadius, q.lon)]] as const) expect(dragTowards(player, () => sub(goal, player.frame().pose.position)), `${id}, ${name}`).toBeLessThan(4);
-  }, 60000);
+  });
   it.each(views.filter(([id]) => !inside.some(([other]) => other === id)))('%s : dehors, le seul bouton gauche montre toutes les directions, et l\'arche sous tous ses côtés', (id, go) => {
     for (const way of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]] as const) {
       const player = arrive(go), far = length(player.frame().pose.position) > 25000 && length(player.frame().pose.target) < 12000;
@@ -462,7 +462,7 @@ describe('caméra déplacée dans une vue', () => {
       const { pose } = player.frame();
       if (far) expect(dot(scale(pose.position, -1 / length(pose.position)), way), `${id}, vers ${way}`).toBeGreaterThan(0.6);
     }
-  }, 60000);
+  });
   it('bute sur le sol sans à-coup : la rotation de l\'image garde son allure, puis revient par le même chemin', () => {
     const player = arrive((p) => p.jumpTo(steps.findIndex((s) => s.id === 'coque'))), turn: number[] = [];
     const go = (pitch: number, frames: number): void => { for (let i = 0; i < frames; i++) { const a = poseBasis(player.frame().pose).forward; player.orbit({ yaw: 0, pitch, zoom: 0 }); const b = poseBasis(player.update(FRAME).pose).forward; turn.push(distance(a, b)); } };
@@ -481,7 +481,7 @@ describe('caméra déplacée dans une vue', () => {
     const { pose, state } = player.frame(), high = toPolar(pose.position).r;
     expect(high < 3600 || createRoom(ark)(pose.position, pose.frame, state) < 4, `${id}, à ${high.toFixed(0)} m de l'axe`).toBe(true);
     expect(high, id).toBeLessThan(toPolar(start.position).r);
-  }, 60000);
+  });
   it.each(views)('%s : se déplace de côté comme la main, sans rien traverser', (id, go) => {
     for (const [x, y] of [[0.02, 0], [-0.02, 0], [0, 0.02], [0, -0.02]] as const) {
       const player = arrive(go), start = player.frame().pose, { right, up } = poseBasis(start);
@@ -491,7 +491,7 @@ describe('caméra déplacée dans une vue', () => {
       expect(distance(sub(first.pose.target, first.pose.position), sub(start.target, start.position)), id).toBeLessThan(1e-6);
       for (let i = 0; i < 200; i++) { player.orbit({ yaw: 0, pitch: 0, zoom: 0, panX: x, panY: y }); expect(fault(player.update(FRAME)), id).toBeNull(); }
     }
-  }, 60000);
+  });
   it('tourne autour du sujet, à la même distance, et s\'en approche', () => {
     const player = arrive((p) => p.jumpTo(0)), { pose } = player.frame(), away = distance(pose.position, pose.target);
     player.orbit({ yaw: 0.5, pitch: 0, zoom: 0 }); for (let i = 0; i < 90; i++) player.update(FRAME);
@@ -659,7 +659,7 @@ describe('vitesse des animations', () => {
       for (const shot of shots) expect(fault(shot), what).toBeNull();
       expect(backtracks(shots), what).toEqual({ camera: [], gaze: [] });
     }
-  }, 60000);
+  });
 });
 
 describe('trajet arrêté en chemin', () => {
@@ -682,7 +682,7 @@ describe('trajet arrêté en chemin', () => {
       expect(player.frame().pose, id).toEqual(ark.resolveView(steps[index].view, player.frame().state));
       expect(player.halted).toBe(false);
     }
-  }, 60000);
+  });
   it('n\'a pas d\'effet à l\'arrêt ; Suivant repart de là', () => {
     const player = playerAt(1);
     player.halt();

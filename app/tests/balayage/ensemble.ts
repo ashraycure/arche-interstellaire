@@ -22,8 +22,14 @@ export interface SweepResult extends Omit<Sweep, 'move' | 'documented'> {
 
 /** Nombre de fils : le gain s'épuise au-delà, et il en reste pour les autres contrôles. */
 const MOST_THREADS = 8;
-/** Une arche se refait en une seconde au plus. Passé ce délai (ms), on tient le calcul pour sans fin : c'est un défaut, et le balayage continue. */
-const ENDLESS = 10000;
+/**
+ * Une arche se refait en trois ou quatre secondes de processeur au plus. Au-delà de tant de secondes, on tient le calcul pour sans fin : c'est
+ * un défaut, et le balayage continue. On compte le temps de processeur du fil, jamais l'horloge : sur une machine chargée, un calcul attend
+ * son tour sans rien consommer, et la liste doit rester la même. Node ne le donne que depuis sa version 24.6 ; avant, l'horloge, bien plus large.
+ */
+const ENDLESS = 30, ENDLESS_BY_CLOCK = 240;
+/** Entre deux relevés (ms). */
+const GLANCE = 500;
 const SIGNS = [1, -1] as const;
 
 type Ready = Omit<Sweep, 'move'>;
@@ -42,13 +48,24 @@ class Hand {
       this.worker.on('message', answer); this.worker.on('error', fail);
     });
   }
+  /** Secondes de processeur que ce fil a consommées ; `null` si Node ne sait pas le dire. */
+  private async spent(): Promise<number | null> {
+    if (typeof this.worker.cpuUsage !== 'function') return null;
+    const { user, system } = await this.worker.cpuUsage();
+    return (user + system) / 1e6;
+  }
   /** `null` si le calcul ne finit pas : le fil est alors perdu. */
   async move(value: Movable, sign: 1 | -1): Promise<Trial | null> {
+    const before = await this.spent(), start = performance.now();
     let timer: NodeJS.Timeout | undefined;
-    const late = new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), ENDLESS); });
+    const late = new Promise<null>((resolve, reject) => {
+      timer = setInterval(() => {
+        this.spent().then((now) => { if (now === null || before === null ? performance.now() - start > 1000 * ENDLESS_BY_CLOCK : now - before > ENDLESS) resolve(null); }, reject);
+      }, GLANCE);
+    });
     this.worker.postMessage({ value, sign });
     const answer = await Promise.race([this.next<Trial>(), late]);
-    clearTimeout(timer);
+    clearInterval(timer);
     if (!answer) await this.stop();
     return answer;
   }

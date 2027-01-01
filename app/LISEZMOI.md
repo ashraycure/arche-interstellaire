@@ -196,7 +196,7 @@ Chaque groupe a aussi, à son nom : `contenu/representation/matieres/<groupe>.ya
 
 ## Balayer les valeurs
 
-Le visiteur pourra changer toute valeur de l'arche. Le balayage vérifie que les pièces suivent : chaque nombre que le modèle lit, et chaque nombre dont il dépend, est déplacé seul de 10 % vers le haut puis vers le bas (d'une unité pour un nombre de pièces), l'arche est refaite en mémoire, et des invariants généraux sont vérifiés. Les valeurs sont relevées à l'exécution : une valeur lue demain par une pièce nouvelle y entre d'elle-même. Une valeur que le projet a déduite d'autres, déplacée seule, contredit sa propre formule : ses défauts ne sont donnés que pour information (`--tout`), sauf si l'arche ne se calcule plus. Un calcul de plus de dix secondes est tenu pour sans fin.
+Le visiteur pourra changer toute valeur de l'arche. Le balayage vérifie que les pièces suivent : chaque nombre que le modèle lit, et chaque nombre dont il dépend, est déplacé seul de 10 % vers le haut puis vers le bas (d'une unité pour un nombre de pièces), l'arche est refaite en mémoire, et des invariants généraux sont vérifiés. Les valeurs sont relevées à l'exécution : une valeur lue demain par une pièce nouvelle y entre d'elle-même. Une valeur que le projet a déduite d'autres, déplacée seule, contredit sa propre formule : ses défauts ne sont donnés que pour information (`--tout`), sauf si l'arche ne se calcule plus. Un calcul qui consomme plus de trente secondes de processeur est tenu pour sans fin ; l'horloge ne compte pas, si bien que la liste est la même sur une machine chargée.
 
 **Pendant qu'on travaille sur une pièce** :
 

@@ -10,7 +10,7 @@ import { displaced } from './balayage/valeurs.ts';
 
 const { data, rules, gaps } = loadSweep();
 let result: SweepResult, verdict: Verdict;
-beforeAll(async () => { result = await sweepAll(); verdict = judge(result, gaps); }, 300000);
+beforeAll(async () => { result = await sweepAll(); verdict = judge(result, gaps); });
 
 describe('balayage des valeurs', () => {
   it('relève lui-même les valeurs à déplacer', () => {

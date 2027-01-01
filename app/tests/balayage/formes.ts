@@ -103,7 +103,7 @@ function flatReach(points: readonly number[]): readonly [number, number] {
   for (let k = 0, n = points.length; k < n; k += 2) {
     const y = points[k], z = points[k + 1], y1 = points[(k + 2) % n], z1 = points[(k + 3) % n], dy = y1 - y, dz = z1 - z, l = dy * dy + dz * dz;
     const t = l ? Math.min(1, Math.max(0, -(y * dy + z * dz) / l)) : 0, side = y * dz - z * dy;
-    low = Math.min(low, Math.hypot(y + t * dy, z + t * dz)); high = Math.max(high, Math.hypot(y, z));
+    low = Math.min(low, Math.sqrt((y + t * dy) ** 2 + (z + t * dz) ** 2)); high = Math.max(high, Math.sqrt(y * y + z * z));
     // Vue par la tranche, la face ne peut pas entourer l'axe.
     if (Math.abs(side) <= 0.01 * Math.sqrt(l)) { left = right = true; } else if (side > 0) left = true; else right = true;
   }
@@ -149,7 +149,7 @@ const hitAt = (depth: number, x: number, y: number, z: number): Hit => ({ depth,
 /** Arêtes du triangle `a` de `p` contre le triangle `b` de `q`. Ne compte que si l'arête dépasse de plus de `slack` des deux côtés du plan. */
 function pierce(p: Triangles, a: number, q: Triangles, b: number, slack: number): Hit | null {
   const ux = q[b + 3] - q[b], uy = q[b + 4] - q[b + 1], uz = q[b + 5] - q[b + 2], vx = q[b + 6] - q[b], vy = q[b + 7] - q[b + 1], vz = q[b + 8] - q[b + 2];
-  const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, l = Math.hypot(nx, ny, nz);
+  const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, l = Math.sqrt(nx * nx + ny * ny + nz * nz);
   if (l < 1e-9) return null;
   const side = (i: number): number => ((p[i] - q[b]) * nx + (p[i + 1] - q[b + 1]) * ny + (p[i + 2] - q[b + 2]) * nz) / l;
   const s0 = side(a), s1 = side(a + 3), s2 = side(a + 6);
@@ -303,17 +303,21 @@ export function touches(shape: Placed, x: number, y: number, z: number, reach: n
   }
   return false;
 }
-/** Distance d'un point à un triangle. */
+/** Distance d'un point à un triangle. Appelée des millions de fois : rien n'y est alloué. */
 function distanceTo(t: Triangles, k: number, x: number, y: number, z: number): number {
-  const u = [t[k + 3] - t[k], t[k + 4] - t[k + 1], t[k + 5] - t[k + 2]], v = [t[k + 6] - t[k], t[k + 7] - t[k + 1], t[k + 8] - t[k + 2]], w = [x - t[k], y - t[k + 1], z - t[k + 2]];
-  const dot = (a: number[], b: number[]): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], uu = dot(u, u), uv = dot(u, v), vv = dot(v, v), wu = dot(w, u), wv = dot(w, v), d = uu * vv - uv * uv;
-  if (d > 1e-12) { const m = (vv * wu - uv * wv) / d, n = (uu * wv - uv * wu) / d; if (m >= 0 && n >= 0 && m + n <= 1) return Math.hypot(w[0] - m * u[0] - n * v[0], w[1] - m * u[1] - n * v[1], w[2] - m * u[2] - n * v[2]); }
-  let best = Infinity;
-  for (const [a, b] of [[0, 3], [3, 6], [6, 0]]) {
-    const e = [t[k + b] - t[k + a], t[k + b + 1] - t[k + a + 1], t[k + b + 2] - t[k + a + 2]], o = [x - t[k + a], y - t[k + a + 1], z - t[k + a + 2]], s = Math.min(1, Math.max(0, dot(o, e) / (dot(e, e) || 1)));
-    best = Math.min(best, Math.hypot(o[0] - s * e[0], o[1] - s * e[1], o[2] - s * e[2]));
+  const ux = t[k + 3] - t[k], uy = t[k + 4] - t[k + 1], uz = t[k + 5] - t[k + 2], vx = t[k + 6] - t[k], vy = t[k + 7] - t[k + 1], vz = t[k + 8] - t[k + 2], wx = x - t[k], wy = y - t[k + 1], wz = z - t[k + 2];
+  const uu = ux * ux + uy * uy + uz * uz, uv = ux * vx + uy * vy + uz * vz, vv = vx * vx + vy * vy + vz * vz, wu = wx * ux + wy * uy + wz * uz, wv = wx * vx + wy * vy + wz * vz, d = uu * vv - uv * uv;
+  if (d > 1e-12) {
+    const m = (vv * wu - uv * wv) / d, n = (uu * wv - uv * wu) / d, gx = wx - m * ux - n * vx, gy = wy - m * uy - n * vy, gz = wz - m * uz - n * vz;
+    if (m >= 0 && n >= 0 && m + n <= 1) return Math.sqrt(gx * gx + gy * gy + gz * gz);
   }
-  return best;
+  let best = Infinity;
+  for (let edge = 0; edge < 3; edge++) {
+    const a = k + 3 * edge, b = k + 3 * ((edge + 1) % 3), ex = t[b] - t[a], ey = t[b + 1] - t[a + 1], ez = t[b + 2] - t[a + 2], ox = x - t[a], oy = y - t[a + 1], oz = z - t[a + 2];
+    const s = Math.min(1, Math.max(0, (ox * ex + oy * ey + oz * ez) / (ex * ex + ey * ey + ez * ez || 1))), gx = ox - s * ex, gy = oy - s * ey, gz = oz - s * ez;
+    best = Math.min(best, gx * gx + gy * gy + gz * gz);
+  }
+  return Math.sqrt(best);
 }
 
 /** Volume enfermé par un maillage fermé, compté positif si ses faces regardent vers le dehors. Les volumes de pièces qui se ferment l'une l'autre s'ajoutent. */

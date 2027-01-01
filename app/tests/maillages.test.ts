@@ -118,7 +118,7 @@ describe('passage de la corolle à la proue', () => {
       const nearest = radiusWithin(placedTriangles(partOf(id), state, 'bas', id.startsWith('petal')), halfLength + corollaClearance - 1);
       expect(nearest - radius, `${id}, bascule ${state.flip}`).toBeGreaterThan(corollaClearance);
     }
-  }, 60000);
+  });
   it.each(['haut', 'bas'] as const)('ne fait traverser ni la jupe ni le cône du bouclier d\'eau à aucun pétale, ni en route ni aux quatre configurations (%s)', (level) => {
     const moments = [...(['a1', 'a2', 'b', 'a3'] as const).map((name): [string, ArkState] => [name, ark.voyageState(name)]), ...Array.from({ length: 51 }, (_, k): [string, ArkState] => [`bascule ${k / 50}`, at(k / 50)])];
     for (const [name, state] of moments) {
@@ -126,7 +126,7 @@ describe('passage de la corolle à la proue', () => {
       const petal = [...placedTriangles(partOf('petal-slab'), state, level, true), ...placedTriangles(partOf('petal-cells'), state, level, true)];
       for (const shield of ['skirt', 'rear-cone']) expect(crossings(petal, placedTriangles(partOf(shield), state, level)), `${shield}, ${name}`).toBe(0);
     }
-  }, 60000);
+  });
   it('attache chaque hauban aux deux pétales voisins, sans bout libre, dès qu\'il y en a', () => {
     const { petalLength: length, petalInner: inner, petalOuter: outer } = ark.geometry.size;
     for (const state of [ark.stateAt(0), at(0.05), at(0.66), ark.voyageState('a3')]) {

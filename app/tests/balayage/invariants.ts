@@ -213,7 +213,7 @@ function shadowOf({ shapes, states, ark, only }: Survey): { shadow: Map<string, 
       const low = Math.min(...shape.distinct.map((p) => p.box[0])) + PIERCING, high = Math.max(...shape.distinct.map((p) => p.box[1])) - PIERCING;
       let worst = -Infinity, stern = -Infinity, bow = -Infinity;
       for (const { triangles: t } of shape.distinct) for (let v = 0; v < t.length; v += 3) {
-        const out = (side * t[v] - x0) * nx + (Math.hypot(t[v + 1], t[v + 2]) - r0) * nr;
+        const out = (side * t[v] - x0) * nx + (Math.sqrt(t[v + 1] * t[v + 1] + t[v + 2] * t[v + 2]) - r0) * nr;
         if (out > worst) worst = out;
         if (t[v] < low && out > stern) stern = out;
         if (t[v] > high && out > bow) bow = out;
