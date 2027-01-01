@@ -131,6 +131,8 @@ Trois sortes de changement, du moins cher au plus cher :
 - **matière** : un paramètre de matériau change (moteurs qui s'allument, secteur qui s'ouvre, calque) ; aucun maillage n'est touché ;
 - **forme** : le maillage est refait (la glace qui fond, le corps qui grandit) ; le modèle refait la seule pièce concernée, à une cadence bornée, et le rendu remplace ses tampons.
 
+**Détail selon la distance** (décision D103, section 13.1). Une pièce peut déclarer la taille de son plus petit détail : elle n'est alors dessinée qu'à portée, avec des niveaux de détail préparés au chargement. Une pièce peut aussi suivre l'œil : son placement reçoit la position de la caméra dans son propre référentiel, et replace près d'elle un morceau de vraie forme, le même maillage, le long d'une surface répétitive. C'est le rendu qui passe l'œil ; le modèle reste sans moteur.
+
 Le secteur ouvert est une affaire de matière : les fragments des pièces coupées sont écartés selon leur longitude, ce qui permet d'ouvrir et de refermer le corps en continu. Le modèle fournit les tranches qui ferment la coupe.
 
 Toute génération est déterministe (mêmes paramètres, même état, mêmes octets) et sans accès au document : elle peut passer dans un fil de calcul séparé dès qu'elle dépasse le budget d'une image.
@@ -160,6 +162,8 @@ Ombres, opaques, transparents (eau, voiles climatiques), halo, courbe de tons, a
 Un matériau de l'application est défini une fois, dans `src/render/materials/`, et paramétré par `representation/`. Les calculs propres au projet sont : la lumière du soleil intérieur (segment lumineux, profil par longitude, dans le repère du corps), le voile d'air, le secteur ouvert, les motifs de coque, puis, aux étapes de détail, l'océan, la végétation et les calques.
 
 **Voie d'écriture : matériaux par nœuds, construits par du code** (`NodeMaterial`, jamais l'éditeur en ligne ni un fichier sorti de cet éditeur). Chaque calcul est écrit une fois, pour les deux modes de rendu, dans un petit vocabulaire de fonctions (`mul`, `smoothstep`…) qui se lit comme un programme de rendu. Repli admis, calcul par calcul et par décision écrite : un programme complet en deux langages. L'essai et ses chiffres : section 12.
+
+Un motif (bourrelets, alvéoles, grain…) est un fichier de `src/render/materials/patterns/`, qui déclare ses réglages et ce qu'il change, branché par une ligne ; il reçoit le vocabulaire commun (opérations, bruit, filtrage à la taille du pixel) et n'importe pas le moteur. Une cote de motif s'écrit dans le contenu comme une formule sur les paramètres. Les matières sont dans `representation/matieres/`, un fichier par groupe de pièces. Ce qui ne varie que d'une pièce à l'autre passe par les exemplaires ; tout autre réglage compile un programme par valeur.
 
 Deux règles, quelle que soit la voie : rien ne dépend du texte interne d'un programme du moteur, et chaque calcul a son contrôle chiffré, rejoué sur les deux modes de rendu, avec une faute volontaire qui prouve que le contrôle détecte.
 
@@ -253,6 +257,8 @@ Règles de mesure tirées de la vérification du comparatif (décision D78) : la
 | Première image complète, serveur local, à froid | 3 s |
 | Site entier | 30 Mo |
 
+**Durée des mesures** (décision D104). Aucune mesure prévue pour durer plus de 20 minutes ne se lance sans l'accord explicite du responsable du projet, et une mesure se taille à la question posée : pour chercher une cause, un tronçon du parcours et un régime, quelques dizaines de secondes (`npm run mesurer -- --de 10 --a 14`). La règle des trois passages par régime ci-dessus, qui demande trois quarts d'heure pour les deux modes, est suspendue : la mesure du parcours se fait une fois, à la clôture de l'étape, dans une forme courte proposée au responsable du projet. Le banc relève la charge de la machine à chaque passage (`mesures/p3-fluidite.md`).
+
 Une étape de code qui dépasse un seuil ne se clôt pas : on corrige, ou on baisse ce que dessine le niveau `haut`, ou on révise le budget par une décision écrite.
 
 ### 10.3 Mesure sur une machine modeste
@@ -265,7 +271,8 @@ Aucune machine modeste n'a encore servi à mesurer. L'application porte donc son
 |---|---|---|
 | Compilation des données | formats, identifiants, deux langues, paramètres cités existants | `npm run compiler` |
 | Formules | toutes les formules des paramètres redonnent leur valeur ; accord avec l'outil de la documentation | `npm test` |
-| Cotes | les bornes de chaque pièce retombent sur les paramètres ; une cote modifiée déplace la pièce | `npm test` |
+| Cotes | les bornes de chaque pièce retombent sur les paramètres | `npm test` |
+| Balayage | chaque valeur que le modèle lit est déplacée seule, l'arche refaite, les invariants vérifiés ; la liste de ce qui ne suit pas est exacte (`representation/ecarts.yaml`) | `npm test`, `npm run balayage` |
 | Maillages | sens des faces, normales, indices, déterminisme | `npm test` |
 | Indépendance | aucun import du moteur dans `src/model/`, `src/tour/`, `src/data/` ; aucune cote en dur dans `src/model/` hors d'une liste d'exceptions justifiées | `npm test` |
 | Couverture | table élément → pièces | `npm test` |
@@ -314,6 +321,8 @@ Décision D88, cahier des charges 3.5 : le visiteur change une valeur, l'arche s
 
 **Ce que la mesure montre** (corps agrandi de 20 % en rayon et en longueur) : 112 valeurs suivent le rayon et 84 la longueur, surtout des cotes, des surfaces et des volumes. Les masses, le carburant, la population et le voyage ne suivent pas : l'auteur les donne comme des chiffres, sans formule qui les relie aux dimensions. Le recalcul partiel donne alors un résultat faux : le volume du bouclier de glace grandit, sa masse non, et sa masse volumique tombe de 927 à 670 kg/m³.
 
+**Avancé à l'étape P3** (décision D101, section 13.2) : le contrôle de cohérence du point 3 ci-dessous existe depuis l'étape P3 pour les pièces de l'arche, sous la forme d'un balayage de toutes les valeurs que le modèle lit. L'étape P7 l'étend aux calques et aux modèles du simulateur, et part de sa liste.
+
 **Ce qui est à faire, à l'étape P7 :**
 
 1. **Relier partout où une relation existe.** Domaine par domaine, chaque valeur sans formule est examinée : ou bien elle dépend d'autres valeurs et reçoit une liaison, ou bien elle est une donnée libre et reste une entrée. Les liaisons sont des choix du projet, jamais attribués à l'auteur : elles vivent dans `app/contenu/representation/liaisons.yaml`, redonnent la valeur de la documentation aux valeurs par défaut (la compilation le vérifie), et ne changent aucune valeur de `docs/arche/`.
@@ -322,4 +331,40 @@ Décision D88, cahier des charges 3.5 : le visiteur change une valeur, l'arche s
 4. **Un seul jeu de valeurs modifiées** pour la visite : l'arche affichée, les calques et les modèles du simulateur le lisent tous. Les modèles de l'étape P2, qui se suffisent, sont alors comparés au recalcul général : ils doivent donner les mêmes résultats. L'interface liste ce qui a changé par rapport à la documentation, ce qui répond au motif de D82 (rien ne se propage en silence).
 5. **La transition animée.** D'un jeu de valeurs à l'autre, le modèle calcule des arches intermédiaires et ne refait que les pièces dont la forme change, à cadence bornée (section 5, changement de forme). Le coût de cette reconstruction entre dans le budget.
 
-**Ce qui vaut dès maintenant, pour les étapes P3 à P6 :** toute pièce ajoutée ou détaillée reste calculée depuis les paramètres et se refait en mémoire quand une valeur change. Pas de maillage, de texture ni de réglage construit pour une seule taille de l'arche ; une cote liée à une autre par construction reçoit sa liaison au moment où la pièce est écrite ; le contrôle « une cote modifiée » s'étend à chaque pièce nouvelle.
+**Ce qui vaut dès maintenant, pour les étapes P3 à P6 :** toute pièce ajoutée ou détaillée reste calculée depuis les paramètres et se refait en mémoire quand une valeur change, quelle que soit cette valeur. Pas de maillage, de texture, de réglage ni de nombre de pièces construit pour une seule arche, pas de valeur recopiée en dur dans une formule ou dans le code ; une valeur liée à une autre par construction reçoit sa liaison au moment où la pièce est écrite ; chaque étape rejoue le balayage sur ce qu'elle construit et tient sa liste.
+
+## 13. Points arrêtés pendant l'étape P3
+
+### 13.1 Détail selon la distance
+
+Décision D103 ; mode d'emploi : `app/LISEZMOI.md`, « Détailler une pièce » ; règles du détail : `briefs/2.4-exterieur-detaille.md`, section 3.
+
+Le contrat des pièces (`src/app/contracts.ts`) gagne :
+
+| Champ | Sens |
+|---|---|
+| `reach` | portée en mètres : la pièce n'est dessinée que si la caméra est à moins de cette distance de la sphère qui entoure tous ses exemplaires. Elle vaut la taille du plus petit détail multipliée par le facteur de `representation/details.yaml` (1800 : un pixel et demi en 3840×2160 à 45° de champ) |
+| `fades` | la pièce devient transparente à l'approche de sa portée, point par point |
+| `follows` | le placement dépend de l'œil ; `step` : déplacement de l'œil, en mètres, au-delà duquel le rendu le rappelle (0 : à chaque image) |
+| `shape(état, qualité, reuse)` | rend plusieurs niveaux de détail (`MeshLevel`), tous préparés au chargement ; le rendu choisit par la distance, avec une marge contre le clignotement, sans rien créer ni envoyer |
+| `placement(état, reuse, œil)` | l'œil est donné dans le référentiel de la pièce ; sans œil, une pièce suiveuse n'a aucun exemplaire |
+
+Une pièce répandue sur toute l'arche est toujours à portée : son détail proche est une pièce suiveuse. Les matrices des exemplaires étant en simple précision, le nœud d'une pièce à portée ou suiveuse est posé près d'elle en double précision. Le compte des triangles dessinés que donne la compilation ne comprend ni les pièces à portée ni les suiveuses : elles se mesurent sur les vues de contrôle (`node outils/vues-rendu.mjs --detail`), aux quatre distances de référence (45 km, 5 km, 50 m, contact).
+
+Coût mesuré du mécanisme sur des pièces d'essai : aucun tampon ni programme créé en mouvement, environ 0,03 ms de travail de page par image, moins d'un kilo-octet alloué par image, dont la plus grande part dans le moteur.
+
+Limites connues : la portée ne dépend ni de la taille de l'écran ni du champ ; le fondu n'existe qu'en bout de portée, pas entre deux niveaux ; la silhouette de mise en avant ignore le déplacement des sommets ; un élément montré par une seule pièce suiveuse n'a pas d'étiquette.
+
+### 13.2 Balayage des valeurs
+
+Décision D101 ; mode d'emploi : `app/LISEZMOI.md`, « Balayer les valeurs ».
+
+- **Valeurs** : relevées à l'exécution, en enveloppant l'accès aux paramètres pendant que l'arche, ses pièces à huit états du voyage, ses points et ses obstacles se construisent ; s'y ajoutent les valeurs dont elles dépendent par formule ou par liaison. Une valeur lue par une pièce nouvelle entre d'elle-même dans le balayage. Les réglages de `representation/` ne sont pas déplacés : un réglage fait pour une seule arche se trahit par le défaut qu'il cause.
+- **Déplacement** : 10 % vers le haut puis vers le bas, une unité pour un nombre de pièces, nombre par nombre dans une liste. Une valeur que le projet a déduite d'autres, déplacée seule, contredit sa propre formule : ses défauts ne sont donnés que pour information.
+- **Invariants** : tout reste calculable ; aucune pièce n'en traverse une autre (une arête perce un triangle de plus d'un mètre, ou une pièce est enfermée dans une autre ; entre le corps qui tourne et une pièce fixe, même rayon au même point de l'axe) ; rien ne sort de son enveloppe (droite du cône d'ombre, silhouette, rayon hors tout, longueur tracée, jeux et ordre des pièces le long de l'axe, à 50 m près) ; les masses volumiques ne changent pas ; les parts font un ; les nombres de pièces suivent (ordre de symétrie, bouts de câble libres).
+- **Liste** : `app/contenu/representation/ecarts.yaml` ; règles : `representation/balayage.yaml`. Chaque ligne a sa raison et son sort : `etape`, `P4`, `P7` avec l'une des quatre familles de la feuille de route, ou `admis`.
+- **Ce qu'il ne voit pas** : un défaut de moins d'un mètre ; ce qui n'arrive qu'entre deux des huit états ; l'aggravation d'une paire déjà en défaut ; le secteur ouvert ; un réglage mal choisi qui ne casse aucun invariant.
+
+### 13.3 Fichiers par groupe de pièces
+
+Huit groupes (`corps`, `coupe`, `liaisons`, `propulsion`, `mat`, `boucliers`, `ciel`, `monde-interieur`) ont chacun leur fichier de pièces (`src/model/parts/`), de matières, de réglages de dessin (`representation/dessin/`), de vues de développement, de contrôles de rendu (`outils/rendu/controles/`) et de contrôles sous `node` (`tests/groupes/`). Le tableau de `app/LISEZMOI.md`, « Qui tient quels fichiers », fait foi.
