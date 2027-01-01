@@ -16,8 +16,8 @@ const catalogue = parseCatalogue(readFileSync(new URL('../../../contenu/etoiles/
 const normalAt = (lon, along, out) => { const d = polarPoint(0, 1, lon); return normalize([along, d[1] * out, d[2] * out]); };
 
 async function checkStars({ call, mode, fault }) {
-  // Côtés impairs : le milieu de l'image est le milieu d'un pixel, où l'étoile visée montre tout son éclat.
-  await call('open', { mode, toneMapping: false, fault, width: 801, height: 601 });
+  // Côtés impairs : le milieu de l'image est le milieu d'un pixel, où l'étoile visée montre tout son éclat. Fond uni : la Voie lactée s'ajouterait à l'étoile.
+  await call('open', { mode, toneMapping: false, fault, uniformSky: true, width: 801, height: 601 });
   outside.setFaint(sky.faintLuminance(catalogue));
   let missed = 0, count = 0;
   const gaps = [];
@@ -30,7 +30,7 @@ async function checkStars({ call, mode, fault }) {
       const level = illuminance * values.stars, side = direction[1] > 0 ? 1 : -1, eye = [0, side * 3e5, 0];
       if (seen.some((other) => other.star !== star && other.illuminance * values.stars > 0.01 && dot(other.direction, direction) > Math.cos(0.003))) continue;
       const [measured] = await call('read', { position: eye, target: addScaled(eye, direction, 1000), up: Math.abs(direction[0]) > 0.9 ? [0, 1, 0] : [1, 0, 0], fov: 20, frame: 'fixed' }, state);
-      const shown = star.color.map((c) => c * Math.min(level, ceiling)), off = gap(measured, linear(shown));
+      const shown = star.color.map((c) => c * Math.min(level, ceiling) + values.backdrop), off = gap(measured, linear(shown)); // l'étoile s'ajoute au fond uni du ciel
       count++; if (Math.max(...measured) < 5) missed++; else gaps.push(off);
     }
   }
@@ -40,7 +40,7 @@ async function checkStars({ call, mode, fault }) {
     const off = ({ direction }) => Math.acos(-direction[0]) * 180 / Math.PI, { direction, illuminance, star } = stars.filter((s) => off(s) > from && off(s) < to && s.illuminance * values.stars < ceiling
       && !stars.some((other) => other.star !== s.star && other.illuminance * values.stars > 0.002 && dot(other.direction, s.direction) > Math.cos(0.003))).sort((a, b) => b.illuminance - a.illuminance)[0];
     const eye = [0, 3e5, 0], [measured] = await call('read', { position: eye, target: addScaled(eye, direction, 1000), up: [0, 1, 0], fov: 20, frame: 'fixed' }, burning);
-    veiled.push(gap(measured, linear(star.color.map((c) => c * illuminance * values.stars * outside.jetVeil(values, direction)))));
+    veiled.push(gap(measured, linear(star.color.map((c) => c * illuminance * values.stars * outside.jetVeil(values, direction) + values.backdrop))));
   }
   report('étoiles dans l\'axe du jet', Math.max(...veiled), LIMIT);
   report(`étoiles absentes de leur place, sur ${count}`, missed, 0);

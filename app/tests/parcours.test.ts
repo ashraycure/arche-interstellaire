@@ -140,6 +140,29 @@ describe('enchaînement des étapes', () => {
     expect(flow, `${id}, défilement ; durée nécessaire : ${run.path?.needs.toFixed(1)} s`).toBeLessThan(1.1 * FLOW);
     expect(framed, `${id}, part du trajet`).toBeGreaterThan(0.75);
   });
+  /** Dehors, un trajet que rien ne gêne est une seule courbe : de combien la caméra change de direction, au plus, en TURN_SPAN secondes (degrés). */
+  const TURN_SPAN = 1.5, SHARPEST_TURN = 70;
+  /** Virages imposés : la sortie du tunnel du Moyeu, et le saut de 300 m qui passe sous la passerelle. */
+  const FORCED_TURNS = ['bouclier-d-eau', 'tete-en-bas'];
+  const isOutside = (k: number): boolean => { const state = ark.resolveState(steps[k].state); return state.opening.width === 0 && ark.region(convertPose(ark.resolveView(steps[k].view, state), 'body', state.rotation).position) === 'outside'; };
+  it('dehors, aucun trajet ne change brutalement de direction sans y être obligé', () => {
+    const free = moves.filter(([id, index]) => !FORCED_TURNS.includes(id) && isOutside(index - 1) && isOutside(index));
+    expect(free.length).toBeGreaterThanOrEqual(6);
+    for (const [id, index] of free) {
+      const { at, travel } = timeline.transition(index) as Transition, count = 120, frame = steps[index - 1].view.frame === steps[index].view.frame ? steps[index].view.frame : 'body';
+      const places = Array.from({ length: count + 1 }, (_, k) => { const shot = at(travel * k / count); return convertPose(shot.pose, frame, shot.state.rotation).position; });
+      const whole = places.slice(1).reduce((sum, p, k) => sum + distance(p, places[k]), 0), turned: number[] = [];
+      let total = 0, last: Vec3 | null = null;
+      for (let k = 1; k <= count; k++) {
+        const step = sub(places[k], places[k - 1]), far = length(step);
+        // Au départ et à l'arrivée, la caméra bouge à peine : sa direction n'y veut rien dire.
+        if (far > whole / count / 20) { const toward = scale(step, 1 / far); if (last) total += Math.acos(Math.min(1, Math.max(-1, dot(last, toward)))) * 180 / Math.PI; last = toward; }
+        turned.push(total);
+      }
+      const span = Math.round(TURN_SPAN / travel * count);
+      for (let k = span; k < turned.length; k++) expect(turned[k] - turned[k - span], `${id} vers ${((k - span / 2) * travel / count).toFixed(1)} s`).toBeLessThan(SHARPEST_TURN);
+    }
+  });
   it('de même vers les lieux, sur un échantillon', () => {
     const rides = points.flatMap((p, k) => [5 * k, 5 * k + 9].map((i) => {
       const step = steps[i % steps.length], state = ark.resolveState(step.state), run = transitions.create({ state, pose: ark.resolveView(step.view, state) }, { view: p.view, state: pointState(ark, p.state, state), holdsRotation: false }, { duration: 6, route: 'tour' });

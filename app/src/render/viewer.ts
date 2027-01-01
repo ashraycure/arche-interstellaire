@@ -59,6 +59,8 @@ export interface ViewerOptions {
   readonly extraParts?: readonly Part[];
   /** Tout en blanc mat, sans ambiante, sans halo ni courbe de tons : contrôles de rendu. */
   readonly plain?: boolean;
+  /** Fond du ciel uni, sans la carte de la Voie lactée : pour contrôler l'éclat d'une étoile seule. */
+  readonly uniformSky?: boolean;
   /** Courbe de tons et exposition ; par défaut, sauf si `plain`. */
   readonly toneMapping?: boolean;
   readonly fault?: Fault | null;
@@ -174,7 +176,7 @@ export class BabylonViewer implements Viewer {
     this.report('matieres', 0);
     await breathe();
     const outside = this.shared.outside = catalogue || lighting !== null ? new OutsideLight(scene, ark, lighting, fault) : null;
-    this.stars = catalogue && outside ? new StarField(scene, createStarMaterial(scene, this.shared, outside, loadMilkyWay(scene)), catalogue, outside) : null;
+    this.stars = catalogue && outside ? new StarField(scene, createStarMaterial(scene, this.shared, outside, this.options.uniformSky ? null : loadMilkyWay(scene)), catalogue, outside) : null;
     for (const object of this.objects) for (const [map, keys] of [[this.placedBy, object.part.dependsOn.placement], [this.shapedBy, object.part.dependsOn.shape]] as const) {
       for (const key of keys) map.set(key, [...(map.get(key) ?? []), object]);
     }
