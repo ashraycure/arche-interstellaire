@@ -119,7 +119,7 @@ Documents : [03]
 
 **Retenu :** Noir mat
 
-**Pourquoi :** Dernier rendu, d'accord avec tous les textes et avec le choix d'un corps noir. L'auteur dit noir en montrant le rendu olive, qui est donc une nuance d'éclairage ou de matière.
+**Pourquoi :** D'accord avec tous les textes et avec le choix d'un corps noir. Le rendu noir publié en 2016 réemploie celui de septembre 2007 (sp-989-01.jpg) : ce n'est pas le plus récent, le dernier rendu propre étant l'olive de 2015 (docs/projet/briefs/2.4-pieces/corps.md, question Q3 ; images comparées). L'auteur dit noir en montrant le rendu olive, qui est donc une nuance d'éclairage ou de matière ; et il reprend le noir en 2016.
 
 Documents : [02], [03]
 

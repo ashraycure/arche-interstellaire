@@ -84,7 +84,7 @@ Documents : [03]
 
 Le raccord entre les fonds et le cylindre n'est montré que par un dessin de 2007, non coté.
 
-**Proposition du projet :** Suivre ce dessin : les deux épaisseurs du fond s'arrondissent dans l'angle et se prolongent sous l'océan en deux bandes ; les torons périmétriques remplissent le coin et remontent un peu entre elles. Arrondi de 40 m pour l'épaisseur externe et de 35 m pour l'interne, d'après les proportions du dessin ; les quatre rangs extérieurs s'arrêtent où commence l'arrondi. Lèvre selon [corps.profil_fond].
+**Proposition du projet :** Suivre ce dessin : les deux épaisseurs du fond s'arrondissent dans l'angle et se prolongent sous l'océan en deux bandes ; les torons périmétriques remplissent le coin et remontent un peu entre elles. Arrondi de 40 m pour l'épaisseur externe et de 35 m pour l'interne, d'après les proportions du dessin ; les quatre rangs extérieurs s'arrêtent où commence l'arrondi. Lèvre selon [corps.profil_fond]. Ce tracé et celui de [corps.profil_fond] ne se rejoignent pas près du bord. Choix de l'étape P3 : l'arrondi l'emporte, avec une marche de 16,7 m à 40,5 m de la face, et il rejoint le profil des fonds à 200 m du bord (docs/projet/briefs/2.4-pieces/choix-c1.md).
 
 Sources : [sp-article-fr-312], [cs-17994-011], [sp-1316-047]<br>
 Documents : [03]
@@ -109,11 +109,11 @@ Documents : [03]
 
 ### <a id="paroi-l05"></a>paroi-l05 (mineur)
 
-Les torons de la paroi axiale n'ont ni épaisseur ni nombre de rangs.
+Les torons de la paroi axiale n'ont ni épaisseur ni nombre de rangs, et l'on ne sait pas si un vide sépare ses deux épaisseurs, comme dans les fonds, ou si des torons les joignent, comme dans la coque.
 
-**Proposition du projet :** Même composition que les parois radiales, dont elle prolonge les deux épaisseurs (coupe fs-3934122-02.png) : 46 m, de 500 à 546 m de l'axe.
+**Proposition du projet :** À défaut, même épaisseur que les parois radiales, dont elle prolonge les deux parois (coupe fs-3934122-02.png) : 46 m, de 500 à 546 m de l'axe. La composition reste ouverte, à demander à l'auteur : agrandie, la même coupe montre le long du col des torons vus en bout entre les deux parois, et d'autres côté atmosphère, sans le vide dessiné dans les fonds. Elle ressemble donc plutôt à la coque, et « 8 + 30 + 8 m » n'y est pas confirmé. Relevé du projet (docs/projet/briefs/2.4-pieces/corps.md, question Q2). L'application habille la face du col comme la coque, bourrelets autour de l'axe (choix-c1.md).
 
-Sources : [fs-4595042-042], [sp-292-054]<br>
+Sources : [fs-4595042-042], [sp-292-054], [fs-3934122-029]<br>
 Documents : [03]
 
 ### <a id="paroi-l06"></a>paroi-l06 (mineur)
@@ -301,7 +301,7 @@ Documents : [07]
 
 Le tracé des haubans de la corolle actuelle : nombre de brins, points d'attache, passage au travers du cône arrière du bouclier d'eau.
 
-**Proposition du projet :** Douze faisceaux de quatre brins, dans le plan des vides entre pétales, de la pointe du mât (x = -12 400 m) aux rayons 5000, 6000, 7000 et 8000 m. Chaque brin finit en patte d'oie sur les bords des deux pétales voisins. Seul le brin extérieur passe librement derrière le cône gris (petit bout à x = -12 000 m, r = 1000 m) ; les autres doivent le traverser par des fentes, à signaler comme extrapolées.
+**Proposition du projet :** Douze faisceaux de quatre brins, dans le plan des vides entre pétales, de la pointe du mât (x = -12 400 m) aux rayons 5000, 6000, 7000 et 8000 m. Chaque brin finit en patte d'oie sur les bords des deux pétales voisins. Seul le brin extérieur passe librement derrière le cône gris (petit bout à x = -12 000 m, r = 1000 m) ; les autres doivent le traverser par des fentes, à signaler comme extrapolées. Retenu à l'étape P3, choix du projet : chaque brin est fait de quatre câbles parallèles écartés de 5 m ; le premier brin longe le cône du bouclier d'eau par le dehors et se noue au deuxième juste avant la fente, car une ligne droite percerait le cône (docs/projet/briefs/2.4-pieces/choix-P1.md).
 
 Sources : [sp-290-005], [pdf-t43183187-01-179]<br>
 Documents : [09]
@@ -310,7 +310,7 @@ Documents : [09]
 
 L'intérieur d'une alvéole pulsée : barillet, laser, bobines, écran de glace, membranes réfléchissantes. L'auteur dit que la structure des moteurs est « un énorme point d'interrogation ».
 
-**Proposition du projet :** Un puits hexagonal ouvert, avec un anneau de bobines et une ouverture de 30 m, sans prétendre au fonctionnement réel. Pas de vue de détail présentée comme sourcée.
+**Proposition du projet :** Un puits hexagonal ouvert, avec un anneau de bobines et une ouverture de 30 m, sans prétendre au fonctionnement réel. Pas de vue de détail présentée comme sourcée. Retenu à l'étape P3, choix du projet : deux anneaux de bobines, une buse et quatre fenêtres de tir dans un puits parallèle à l'axe de l'arche (docs/projet/briefs/2.4-pieces/choix-P1.md).
 
 Sources : [t49841064-012], [t55913254-007], [t55913254-009]<br>
 Documents : [08], [09]
@@ -327,7 +327,7 @@ Sources : [fs-3934122-021], [t49830828-005]
 
 Le profil du mât entre ses bouts et son renflement, et la pièce qui réunit les douze tubes aux pointes et au palier.
 
-**Proposition du projet :** r(x) = 58 + 132 (1 - ((|x| - 6200) / 6200)²), en mètres, pour l'axe des tubes ; à chaque bout, un cône d'une centaine de mètres qui se referme vers la pointe ou vers les bagues du palier.
+**Proposition du projet :** r(x) = 58 + 132 (1 - ((|x| - 6200) / 6200)²), en mètres, pour l'axe des tubes ; à chaque bout, un cône d'une centaine de mètres qui se referme vers la pointe ou vers les bagues du palier. Retenu à l'étape P3, choix du projet : les tubes s'amincissent eux-mêmes, sans pièce conique, sur une centaine de mètres vers une boule de 30 m à chaque pointe, et depuis le premier rang de colliers (1033 m) vers un faisceau de 13 m de diamètre au palier, car un cône de 100 m y couperait les câbles en X (docs/projet/briefs/2.4-pieces/choix-p2.md).
 
 Sources : [t55774363-055], [sp-1173-027]<br>
 Documents : [09]
@@ -345,7 +345,7 @@ Documents : [08]
 
 Les étapes du passage de la corolle en proue, et la façon dont elle franchit un corps aussi large que son ouverture.
 
-**Proposition du projet :** Retournement en parapluie, décrit dans la note au rédacteur : le petit bord glisse le long du corps à 5200 m de rayon, le pétale pivote de 120° en passant par le plan perpendiculaire à l'axe.
+**Proposition du projet :** Retournement en parapluie, décrit dans la note au rédacteur : le petit bord glisse le long du corps à 5200 m de rayon, le pétale pivote de 120° en passant par le plan perpendiculaire à l'axe. Ordre des opérations : [propulsion-q14]. La sphère des métaux passe par le dehors du corps, dans un vide entre deux pétales, parce que le mât et le palier lui barrent l'axe ; choix du projet (docs/projet/briefs/2.4-pieces/choix-t.md).
 
 Sources : [t49830828-006], [t7640805-122]<br>
 Documents : [09]
@@ -363,7 +363,7 @@ Documents : [08]
 
 Les cotes de la cage d'écureuil, des anneaux et des brides depuis que le Moyeu fait 3000 m.
 
-**Proposition du projet :** Cage de 240 m de rayon et 3700 m de long, douze tiges, deux groupes de trois anneaux entre 1600 et 1800 m du centre, brides en V jusqu'à la paroi du tunnel.
+**Proposition du projet :** Cage de 240 m de rayon et 3700 m de long, douze tiges, deux groupes de trois anneaux entre 1600 et 1800 m du centre, brides en V jusqu'à la paroi du tunnel. Il ne reste que 370 m de paroi libre entre le Moyeu et le bout du tunnel : à l'étape P3, les brides sont inclinées à 45° quand la place le permet, et se redressent sinon (docs/projet/briefs/2.4-pieces/choix-p2.md).
 
 Sources : [fs-4595042-052], [fs-4595042-054]<br>
 Documents : [09]
@@ -408,7 +408,7 @@ Documents : [10]
 
 Aspect de surface du bouclier actuel : joints, blocs ou hexagones, couleur, éclairage, attaches des câbles.
 
-**Proposition du projet :** Pavage de grands hexagones de glace (idée de 2013), teinte bleue des schémas, faisceau de câbles entre le bord de la face avant et la sphère des métaux (schémas de 2015 à 2019), feux de position des récits.
+**Proposition du projet :** Pavage de grands hexagones de glace (idée de 2013), teinte bleue des schémas, faisceau de câbles entre le bord de la face avant et la sphère des métaux (schémas de 2015 à 2019), feux de position des récits. Retenu à l'étape P3, choix du projet : hexagones de la largeur de ceux des pétales (370 m), découpés en blocs de 53 m, face avant en gradins comme une carrière, glace claire à peine bleutée plutôt que le bleu des schémas ; galeries et feux non montrés (docs/projet/briefs/2.4-pieces/choix-boucliers.md). Attaches des câbles : [propulsion-q12].
 
 Sources : [fs-4595042-027], [t55774363-059], [t53432851-054]<br>
 Documents : [10]
@@ -511,7 +511,7 @@ Documents : [11]
 
 Structure du bouclier d'eau : enveloppe, épaisseur de la paroi solide, cloisonnement, attache au mât ou à la corolle, tuyauterie.
 
-**Proposition du projet :** Coque de graphite grise, lisse, de 1 m d'épaisseur, tendue par les câbles de la corolle, dont la collerette « est une partie » en 2008. Marquer « extrapolé ».
+**Proposition du projet :** Coque de graphite grise, lisse, de 1 m d'épaisseur, tendue par les câbles de la corolle, dont la collerette « est une partie » en 2008. Marquer « extrapolé ». Retenu à l'étape P3, choix du projet : miroir clair vers les moteurs et graphite de l'autre côté, douze secteurs divisés en caissons d'environ 100 m, fentes de 10 m de large pour les haubans, bourrelets aux bords (docs/projet/briefs/2.4-pieces/choix-boucliers.md).
 
 Sources : [cs-112268-020], [cs-112268-047], [cs-112268-070]<br>
 Documents : [12]
@@ -837,7 +837,7 @@ Documents : [17]
 
 Aucune image ni place de l'émetteur et des antennes de communication à bord.
 
-**Proposition du projet :** Télescope d'émission de 2 m sur un petit socle orientable, à la pointe arrière du mât. Trop petit pour être vu de loin : repère d'interface.
+**Proposition du projet :** Télescope d'émission de 2 m sur un petit socle orientable, à la pointe arrière du mât. Trop petit pour être vu de loin : repère d'interface. Place au freinage : voir [liaisons-q01].
 
 Documents : [18]
 
@@ -941,6 +941,7 @@ Documents : [18]
 [fs-3934122-015]: references-futura-2012.md#fs-3934122-015
 [fs-3934122-021]: references-futura-2012.md#fs-3934122-021
 [fs-3934122-028]: references-futura-2012.md#fs-3934122-028
+[fs-3934122-029]: references-futura-2012.md#fs-3934122-029
 [fs-3934122-042]: references-futura-2012.md#fs-3934122-042
 [fs-4536149-014]: references-futura-2013.md#fs-4536149-014
 [fs-4536149-015]: references-futura-2013.md#fs-4536149-015
@@ -972,8 +973,11 @@ Documents : [18]
 [fs-671026-013]: references-futura-2006.md#fs-671026-013
 [fs-671026-016]: references-futura-2006.md#fs-671026-016
 [fs-671154-001]: references-futura-2006.md#fs-671154-001
+[liaisons-q01]: questions.md#liaisons-q01
 [mat.masse]: parametres-propulsion.md#mat.masse
 [pdf-t43183187-01-179]: references-pdf.md#pdf-t43183187-01-179
+[propulsion-q12]: questions.md#propulsion-q12
+[propulsion-q14]: questions.md#propulsion-q14
 [sn-interieur-de-l-arche-065]: references-pages.md#sn-interieur-de-l-arche-065
 [sn-sol-de-l-arche-125]: references-pages.md#sn-sol-de-l-arche-125
 [sn-sol-de-l-arche-132]: references-pages.md#sn-sol-de-l-arche-132

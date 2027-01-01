@@ -15,7 +15,7 @@ Passages exacts de l'auteur sur lesquels s'appuie la documentation, un fichier p
 | [2009](references-futura-2009.md) | 12 | 43 |
 | [2010](references-futura-2010.md) | 15 | 73 |
 | [2011](references-futura-2011.md) | 23 | 154 |
-| [2012](references-futura-2012.md) | 29 | 205 |
+| [2012](references-futura-2012.md) | 29 | 206 |
 | [2013](references-futura-2013.md) | 17 | 331 |
 | [2014](references-futura-2014.md) | 4 | 16 |
 | [2015](references-futura-2015.md) | 4 | 20 |

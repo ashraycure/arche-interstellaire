@@ -1465,6 +1465,7 @@ parametres:
     date: "2019-02"
     sources: [t55774363-059, t49841072-056, fs-5731417-040, pdf-t43183187-01-185]
     visuel: true
+    note: "« Au bord » est une lecture du projet : les faits cités parlent de la face avant, et le plan de 2015 montre des attaches réparties sur toute la face. Voir propulsion-q12."
   - id: cables.haubans_proue_traction
     nom: "traction du bouclier carburant sur ses câbles"
     element: "cables"

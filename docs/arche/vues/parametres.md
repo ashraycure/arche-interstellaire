@@ -8,7 +8,7 @@ Tiré de `docs/arche/parametres/`, un tableau par domaine.
 
 | Domaine | Paramètres |
 |---|---|
-| [Géométrie, dimensions, rotation et gravité](parametres-geometrie.md) | 74 |
+| [Géométrie, dimensions, rotation et gravité](parametres-geometrie.md) | 75 |
 | [Paroi et structure](parametres-paroi.md) | 87 |
 | [Sol, océan, plates-formes et cours d'eau](parametres-sol.md) | 96 |
 | [Climat, écosystème et éclairage](parametres-climat.md) | 125 |

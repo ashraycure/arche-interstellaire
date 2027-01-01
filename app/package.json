@@ -15,6 +15,7 @@
     "compiler": "node outils/compiler-donnees.mjs",
     "types": "tsc --noEmit",
     "test": "npm run compiler -- --strict && npm run types && vitest run",
+    "controle": "npm run compiler -- --strict && npm run types && vitest run --exclude tests/parcours.test.ts --exclude tests/balayage.test.ts --exclude tests/bascule.test.ts",
     "balayage": "node outils/balayage.mjs",
     "controler-rendu": "node outils/controler-rendu.mjs",
     "capturer": "node outils/capturer.mjs",

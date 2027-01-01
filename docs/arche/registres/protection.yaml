@@ -116,10 +116,10 @@ questions:
   - id: protection-q02
     question: "Comment le bouclier d'eau est-il refroidi ?"
     elements: [bouclier_eau]
-    pourquoi: "Chaque capture par le bore 10 dégage 2,8 MeV. Si les 1,7e38 neutrons y sont arrêtés, cela fait 3,6 PW sur 670 ans, soit 14 MW/m², un tiers de la puissance de propulsion : 1 m d'eau bouillirait en moins d'une minute. L'auteur jugeait déjà ce refroidissement problématique en 2009 et compte en 2026 en tirer de l'électricité, sans radiateur. Sans réponse, le projet n'affiche ni température ni circuit."
+    pourquoi: "Chaque capture par le bore 10 dégage 2,8 MeV. Si les 1,7e38 neutrons y sont arrêtés, cela fait 3,6 PW sur 670 ans, soit 14 MW/m², un tiers de la puissance de propulsion : 1 m d'eau bouillirait en moins d'une minute. L'auteur jugeait déjà ce refroidissement problématique en 2009 et compte en 2026 en tirer de l'électricité, sans radiateur. Sans réponse, le projet n'affiche ni température ni circuit. S'y ajoute la lumière des moteurs sur le cône arrière. Calculs du projet, si les 10 PW étaient tous rayonnés : 20 MW/m² en moyenne par tirage de rayons, 37 au plus par facteur de forme, mais moins de 3 si les moteurs rayonnent vers l'arrière et non perpendiculairement au pétale (docs/projet/briefs/2.4-pieces/propulsion.md, section 13 ; boucliers-et-ciel.md, question 5). À 37 MW/m², une paroi noire s'équilibrerait vers 4300 K, plus que n'en supporte le graphite (environ 3900 K, physique générale). L'application montre donc un miroir clair du côté des moteurs, choix du projet (choix-boucliers.md) ; en 2008, l'auteur plaçait là un cône miroir."
     pour: auteur
-    options: ["les neutrons sont surtout arrêtés dans la boule de neige", "circuit caloporteur et radiateurs", "à revoir"]
-    sources: [cs-112268-065, sp-1301-005, t74653641-023, t74653641-030]
+    options: ["les neutrons sont surtout arrêtés dans la boule de neige", "circuit caloporteur et radiateurs", "à revoir", "pour la lumière des moteurs : une face miroir, comme en 2008"]
+    sources: [cs-112268-065, sp-1301-005, t74653641-023, t74653641-030, t14646181-006]
   - id: protection-q03
     question: "Reste-t-il un disque plein contre la face arrière du corps, en plus de la jupe et du cône ?"
     elements: [bouclier_eau]
@@ -137,10 +137,10 @@ questions:
   - id: protection-q05
     question: "Avec la poussée actuelle, l'évitement prend environ 6 h et non 1 à 2 h : faut-il des sondes plus lointaines, ou une poussée d'urgence plus forte ?"
     elements: [mat, moteur, sonde]
-    pourquoi: "Le préavis passe à 67 millions de km, le double de la portée du radar de proue pour un corps de 1 m². Diluer davantage le jet, comme en A1, ramène à 3,4 h pour une consommation de glace négligeable. Le débattement de 10° n'est pas acquis non plus : le Moyeu actuel n'en laisse pas 5, ce qui porterait la durée à 9 h (propulsion-q05). Fixe la longueur du cône de danger dans l'application ; à défaut, 6 h et 67 millions de km, marqués « déduit »."
+    pourquoi: "Le préavis passe à 67 millions de km, le double de la portée du radar de proue pour un corps de 1 m². Diluer davantage le jet, comme en A1, ramène à 3,4 h pour une consommation de glace négligeable. Le débattement de 10° n'est pas acquis non plus : le Moyeu actuel n'en laisse pas 5, ce qui porterait la durée à 9 h (propulsion-q05). Fixe la longueur du cône de danger dans l'application ; à défaut, 6 h et 67 millions de km, marqués « déduit ». Cette distance est aussi celle où se placeraient les sondes, contre 10 millions de km chez l'auteur en 2012 (sonde.eclaireuse_distance) : les 67 millions sont un calcul du projet, à confirmer. L'application ne dessine pas les sondes, trop lointaines pour être vues (docs/projet/briefs/2.4-pieces/choix-c3.md, section 4)."
     pour: auteur
     options: ["poussée d'urgence à jet dilué", "sondes plus loin en avant", "accepter 6 h"]
-    sources: [fs-4537064-022, t74653641-059, t17527282-083]
+    sources: [fs-4537064-022, t74653641-059, t17527282-083, fs-3929258-017]
   - id: protection-q06
     question: "Faut-il dessiner le canon électromagnétique ?"
     elements: [canon]
@@ -171,7 +171,7 @@ lacunes:
     manque: "Structure du bouclier d'eau : enveloppe, épaisseur de la paroi solide, cloisonnement, attache au mât ou à la corolle, tuyauterie."
     elements: [bouclier_eau]
     effet: genant
-    proposition: "Coque de graphite grise, lisse, de 1 m d'épaisseur, tendue par les câbles de la corolle, dont la collerette « est une partie » en 2008. Marquer « extrapolé »."
+    proposition: "Coque de graphite grise, lisse, de 1 m d'épaisseur, tendue par les câbles de la corolle, dont la collerette « est une partie » en 2008. Marquer « extrapolé ». Retenu à l'étape P3, choix du projet : miroir clair vers les moteurs et graphite de l'autre côté, douze secteurs divisés en caissons d'environ 100 m, fentes de 10 m de large pour les haubans, bourrelets aux bords (docs/projet/briefs/2.4-pieces/choix-boucliers.md)."
     sources: [cs-112268-020, cs-112268-047, cs-112268-070]
   - id: protection-l02
     manque: "Aucune mesure contre l'incendie n'est décrite hors des récits, où il n'existe que « des procédures approximatives »."

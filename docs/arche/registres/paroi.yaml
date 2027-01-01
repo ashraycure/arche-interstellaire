@@ -100,7 +100,7 @@ contradictions:
       - {enonce: "Vert olive très sombre sur les rendus", date: "2008-04 et 2015-09", sources: [t14640506-013, pdf-t43183187-01-207]}
       - {enonce: "Noir mat et grenu sur le rendu", date: "2016-11", sources: [fs-5744621-027]}
     retenu: Noir mat
-    raison: Dernier rendu, d'accord avec tous les textes et avec le choix d'un corps noir. L'auteur dit noir en montrant le rendu olive, qui est donc une nuance d'éclairage ou de matière.
+    raison: "D'accord avec tous les textes et avec le choix d'un corps noir. Le rendu noir publié en 2016 réemploie celui de septembre 2007 (sp-989-01.jpg) : ce n'est pas le plus récent, le dernier rendu propre étant l'olive de 2015 (docs/projet/briefs/2.4-pieces/corps.md, question Q3 ; images comparées). L'auteur dit noir en montrant le rendu olive, qui est donc une nuance d'éclairage ou de matière ; et il reprend le noir en 2016."
     certitude: tranche
   - id: paroi-c11
     sujet: Masse de paroi par mètre carré
@@ -222,7 +222,7 @@ questions:
   - id: paroi-q05
     question: Que devient le nombre de torons radiaux entre le col et le sol, où le tour est dix fois plus grand ?
     elements: [paroi_radiale, toron, peigne]
-    pourquoi: Des torons de diamètre constant ne peuvent couvrir les deux. L'auteur envisage en 2008 plus de couches au centre qu'au bord, mais ne donne que deux rangs. À défaut, deux rangs partout, et de nouveaux torons insérés à chaque étage de peignes.
+    pourquoi: "Des torons de diamètre constant ne peuvent couvrir les deux. L'auteur envisage en 2008 plus de couches au centre qu'au bord, mais ne donne que deux rangs. À défaut, deux rangs partout, et de nouveaux torons insérés à chaque étage de peignes. L'application suit ce choix : un compte de torons par étage, multiple de 12, pour une largeur de 4,5 m au milieu de l'étage (docs/projet/briefs/2.4-pieces/choix-c1.md)."
     pour: auteur
     options: ["plus de rangs près du col", "torons ajoutés à chaque peigne", "torons plus fins près du col"]
     sources: [cs-113926-002, cs-113926-004, cs-40031-020]
@@ -256,6 +256,13 @@ questions:
     options: ["4-2-4 avec deux bandes", "torons en bout seulement, comme en 2017"]
     reponse: "4-2-4 avec deux bandes d'un toron d'épaisseur, 50 m en tout."
     date_reponse: "2027-01-01"
+  - id: paroi-q10
+    question: "Y a-t-il des passerelles sur la face extérieure des fonds, et sous quelle forme, puisqu'elles ne peuvent pas y être suspendues ?"
+    elements: [passerelle, paroi_radiale]
+    pourquoi: "Le dessin de 2008 montre une passerelle suspendue à 3,5 m sous la paroi externe, et le document 03 la range parmi les couches des fonds. Sous le cylindre, elle pend vers le vide. Sur un fond rentrant, le vide est du côté de l'axe : la pesanteur plaque contre la paroi, et l'on se tient debout sur une pente (déduit de corps.profil_fond). Simplification du dessin, ou dessin valable pour le seul cylindre ? Sans réponse, l'application ne montre aucune passerelle sur les fonds (choix du projet, docs/projet/briefs/2.4-pieces/choix-c1.md ; raisonnement : corps.md, question Q1)."
+    pour: auteur
+    options: ["aucune passerelle sur les fonds", "un sentier posé sur la paroi", "une autre disposition"]
+    sources: [sp-1247-014, sp-1247-023, fs-4536149-006]
 lacunes:
   - id: paroi-l01
     manque: Rien ne dit ce qui sépare l'eau salée de l'océan de la première couche de torons. Les vieux schémas dessinent une fine couche grise sans légende, les coupes récentes rien.
@@ -267,7 +274,7 @@ lacunes:
     manque: Le raccord entre les fonds et le cylindre n'est montré que par un dessin de 2007, non coté.
     elements: [paroi_radiale, paroi_perimetrique]
     effet: genant
-    proposition: "Suivre ce dessin : les deux épaisseurs du fond s'arrondissent dans l'angle et se prolongent sous l'océan en deux bandes ; les torons périmétriques remplissent le coin et remontent un peu entre elles. Arrondi de 40 m pour l'épaisseur externe et de 35 m pour l'interne, d'après les proportions du dessin ; les quatre rangs extérieurs s'arrêtent où commence l'arrondi. Lèvre selon corps.profil_fond."
+    proposition: "Suivre ce dessin : les deux épaisseurs du fond s'arrondissent dans l'angle et se prolongent sous l'océan en deux bandes ; les torons périmétriques remplissent le coin et remontent un peu entre elles. Arrondi de 40 m pour l'épaisseur externe et de 35 m pour l'interne, d'après les proportions du dessin ; les quatre rangs extérieurs s'arrêtent où commence l'arrondi. Lèvre selon corps.profil_fond. Ce tracé et celui de corps.profil_fond ne se rejoignent pas près du bord. Choix de l'étape P3 : l'arrondi l'emporte, avec une marche de 16,7 m à 40,5 m de la face, et il rejoint le profil des fonds à 200 m du bord (docs/projet/briefs/2.4-pieces/choix-c1.md)."
     sources: [sp-article-fr-312, cs-17994-011, sp-1316-047]
   - id: paroi-l03
     manque: Rien ne dit ce qui tient les deux épaisseurs d'une paroi radiale à 30 m l'une de l'autre, ni si l'on voit des entretoises.
@@ -282,11 +289,11 @@ lacunes:
     proposition: Mur creux de carbone de toute l'épaisseur de la paroi, épais d'un toron (4,5 m), parcouru par une galerie de 2 m à chaque rang, garni de 27 cavaliers par toron.
     sources: [fs-4598135-039, t16920902-026, fs-4598135-072]
   - id: paroi-l05
-    manque: Les torons de la paroi axiale n'ont ni épaisseur ni nombre de rangs.
+    manque: "Les torons de la paroi axiale n'ont ni épaisseur ni nombre de rangs, et l'on ne sait pas si un vide sépare ses deux épaisseurs, comme dans les fonds, ou si des torons les joignent, comme dans la coque."
     elements: [paroi_axiale]
     effet: mineur
-    proposition: "Même composition que les parois radiales, dont elle prolonge les deux épaisseurs (coupe fs-3934122-02.png) : 46 m, de 500 à 546 m de l'axe."
-    sources: [fs-4595042-042, sp-292-054]
+    proposition: "À défaut, même épaisseur que les parois radiales, dont elle prolonge les deux parois (coupe fs-3934122-02.png) : 46 m, de 500 à 546 m de l'axe. La composition reste ouverte, à demander à l'auteur : agrandie, la même coupe montre le long du col des torons vus en bout entre les deux parois, et d'autres côté atmosphère, sans le vide dessiné dans les fonds. Elle ressemble donc plutôt à la coque, et « 8 + 30 + 8 m » n'y est pas confirmé. Relevé du projet (docs/projet/briefs/2.4-pieces/corps.md, question Q2). L'application habille la face du col comme la coque, bourrelets autour de l'axe (choix-c1.md)."
+    sources: [fs-4595042-042, sp-292-054, fs-3934122-029]
   - id: paroi-l06
     manque: L'aspect des parois radiales vues de l'intérieur n'est pas décrit, sinon par le voile opaque bleu qui les couvre.
     elements: [paroi_radiale]

@@ -66,6 +66,8 @@ interface Course {
 
 /** Temps d'amortissement de l'élan, en secondes, du plus doux au plus sec : le premier qui ne mène dans aucun obstacle est gardé. */
 const SETTLES = [0.5, 0.25, 0.1, 0.03];
+/** Temps de résorption de l'écart laissé par l'élan : tant de fois le temps d'amortissement, et au moins tant de secondes. */
+const RESORB = 8, RESORB_LEAST = 1.5;
 /** Allure de départ au plus sur la nouvelle trajectoire, en trajets entiers par durée de transition ; le reste de l'élan s'amortit. */
 const FASTEST_START = 3;
 /** Pas des dérivées au départ, en secondes. */
@@ -229,7 +231,9 @@ export function createTransitions(ark: Ark) {
       const wait = (width: number): number => DOOR_WAIT * clamp(1 - width / planner.doorWidth, 0, 1);
       const before = path.door && path.door[0] <= 0 ? wait(from.state.opening.width) : 0, after = path.door && path.door[1] >= 1 ? wait(arrival.opening.width) : 0, share = 1 - before - after;
       // À l'arrivée, l'élan est résorbé avant que le corps se referme autour de la caméra.
-      const settled = duration * (1 - after);
+      // L'écart laissé par l'élan est résorbé en RESORB fois le temps d'amortissement, et au plus tard à l'arrivée : un élan doux ne doit pas
+      // décaler tout le trajet, sans quoi une arrivée en lieu étroit (le tunnel) n'accepte plus que l'amortissement le plus sec, qui fait un à-coup.
+      const settled = Math.min(duration * (1 - after), Math.max(RESORB_LEAST, RESORB * settle));
       const stateAt = (time: number): ArkState => {
         const t = clamp(time / duration, 0, 1), base = evolve(time);
         if (!path.door) return { ...base, rotation: rotationAt(time) };

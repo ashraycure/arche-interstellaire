@@ -753,6 +753,17 @@ parametres:
       - {valeur: "diamètre 500 m", unite: "", date: "2006-05", sources: [t8531967-004]}
       - {valeur: "diamètre extérieur 350 m", unite: "", date: "2009-02", sources: [t17424164-013], note: "rapport diamètre sur longueur de 0,5 le même jour, t17421340-016"}
       - {valeur: "diamètre 700 m", unite: "", date: "2010-12", sources: [fs-3338405-016]}
+  - id: moyeu.jeu_col
+    nom: "jeu entre la face extérieure du Moyeu et la paroi du col où il est logé"
+    element: moyeu
+    valeur: 50
+    unite: "m"
+    precision: arrondie
+    confiance: extrapole
+    etat: actuel
+    calcul: "moyeu.diametre_evidement / 2 - moyeu.rayon_exterieur = 1000 / 2 - 450 = 50 m. Pas de champ « formule » : c'est le rayon du Moyeu qui se déduit du jeu quand le col change de taille."
+    visuel: true
+    note: "Choix du projet : l'auteur donne les deux rayons, pas le jeu, et la largeur réelle de ce vide lui est demandée (geometrie-q05). Dans l'application, le Moyeu garde ce jeu quand le visiteur change le diamètre du col. Le rayon du col est lui-même provisoire (corps.rayon_col, geometrie-c03)."
   - id: moyeu.rayon_interieur
     nom: "rayon intérieur du Moyeu"
     element: moyeu

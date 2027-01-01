@@ -69,11 +69,18 @@ export function createAnchors({ nomenclature }: Dataset, { size, parameters, cel
   const sliceRadius = (size.wallInnerRadius + R) / 2;
 
   /** Corps ouvert seulement : milieu d'une pièce du bloc de paroi, et points des deux tranches (x, r). */
+  let front: number | null = null;
+  const blockFront = (): number => front ??= Math.min(...parts.filter((p) => p.id.startsWith('block-')).map((p) => { const { positions, vertexCount } = p.shape(start, 'bas')[0].mesh; let least = Infinity; for (let i = 0; i < vertexCount; i++) least = Math.min(least, positions[3 * i]); return least; }));
   const block = (part: string): AnchorCandidate => {
     // Au milieu de la face perpendiculaire à l'axe, du côté de la poupe : celle où l'on voit les couches et le peigne. L'origine du bloc est un coin.
     const { positions: p, vertexCount } = byId.get(part)!.shape(start, 'bas')[0].mesh, low = [Infinity, Infinity, Infinity], high = [-Infinity, -Infinity, -Infinity];
     for (let i = 0; i < vertexCount; i++) for (let k = 0; k < 3; k++) { low[k] = Math.min(low[k], p[3 * i + k]); high[k] = Math.max(high[k], p[3 * i + k]); }
-    return { kind: 'instance', part, frame: 'body', share: 0, at: [low[0] - LIFT / 4, (low[1] + high[1]) / 2, (low[2] + high[2]) / 2] };
+    // Devant la face la plus avancée de tout le bloc, et non de cette seule pièce : les couches sont en retrait l'une sur l'autre, et une
+    // accroche posée au ras d'une couche du fond serait cachée par celles de devant.
+    // En travers, au cœur de la matière de la pièce (moyenne de ses sommets) et non au milieu de son encombrement : les couches s'enveloppent,
+    // leurs milieux se confondraient, et deux étiquettes ne se montrent pas au même endroit.
+    const mean = [1, 2].map((k) => { let sum = 0; for (let i = 0; i < vertexCount; i++) sum += p[3 * i + k]; return sum / vertexCount; });
+    return { kind: 'instance', part, frame: 'body', share: 0, at: [blockFront() - LIFT / 4, mean[0], mean[1]] };
   };
   /** Au-dessus de la personne en scaphandre, à cette hauteur (m) : sur la passerelle, ce qui est à la longitude de la caméra est hors champ. */
   const suit = (part: string, up: number): AnchorCandidate[] => {

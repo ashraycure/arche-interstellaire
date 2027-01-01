@@ -290,18 +290,42 @@ questions:
     sources: [t49830828-006, t7640805-121, t7640805-122, t74653641-078, t55774363-046]
     reponse: "Demi-tour de chaque pétale sur sa longueur, et bouclier d'eau vidé pendant le passage, comme dans la maquette."
     date_reponse: "2027-01-01"
+  - id: propulsion-q12
+    question: "Où attacher les haubans de proue sur la face avant de la glace, et combien en dessiner ?"
+    elements: [cables, bouclier_carburant]
+    pourquoi: "L'auteur ne donne ni leur nombre ni leurs attaches. La documentation les dit « au bord » de la face avant (cables.haubans_proue, documents 09 et 18). Or le plan de septembre 2015 (exposé, page 20) trace six pointillés par demi-coupe, qui arrivent à environ 4050, 3600, 3200, 2700, 2100 et 1400 m de l'axe (mesure du projet), ce que des câbles tous au bord ne donneraient pas. Les textes et légendes relevés parlent de la face avant, sans dire le bord. Mesure et calcul : docs/projet/briefs/2.4-pieces/boucliers-et-ciel.md, section 2."
+    pour: projet
+    options: ["six cercles de douze câbles, répartis sur la face", "douze câbles au bord"]
+    sources: [t55774363-059, t49841072-056, fs-5731417-040]
+    reponse: "Six cercles de douze câbles, à 1, 0,89, 0,79, 0,68, 0,52 et 0,34 du rayon de la face, à section totale inchangée : choix du projet (choix-boucliers.md), gardé à la clôture de l'étape P3 (D118)."
+    date_reponse: "2027-01-01"
+  - id: propulsion-q13
+    question: "Comment éviter que les pétales, plats, et la jupe du bouclier d'eau, conique, se traversent là où ils s'attachent au même cercle ?"
+    elements: [petale, corolle, bouclier_eau]
+    pourquoi: "Le petit bord d'un pétale est droit et long de 1790 m. Si son milieu est à 5000 m de l'axe, ses coins sont à 5079 m : ils dépassent de 79 m le cercle où part la jupe, et la percent. L'épaisseur aggrave, car l'angle entre les deux n'est que de 30° : 100 m d'épaisseur touchent la jupe sur les 173 premiers mètres. Les plans superposent les deux pièces sans dire comment elles s'évitent. Calcul du projet (docs/projet/briefs/2.4-pieces/propulsion.md, section 14). Le jeu de 20 m avec le corps (geometrie-q07) n'est pas en cause."
+    pour: projet
+    options: ["petit bord taillé en arc le long de la jupe, pétale aminci à cet endroit", "pétales reculés de 70 m derrière l'attache du bouclier d'eau, trapèze presque entier"]
+    reponse: "Petit bord taillé en arc, à 5 m au moins de la jupe, et pétale mince qui atteint 100 m d'épaisseur environ 230 m plus loin : choix du projet (choix-P1.md), gardé à la clôture de l'étape P3 (D118)."
+    date_reponse: "2027-01-01"
+  - id: propulsion-q14
+    question: "Faut-il réécrire l'étape 5 du passage de la corolle, dans le document 09, selon l'ordre que montre l'application ?"
+    elements: [corolle, bouclier_carburant, bouclier_eau, cables]
+    pourquoi: "Le document 09 fait changer de bout le bouclier d'eau, puis la glace, après les pétales. Dans cet ordre, la glace traverserait les haubans et le bouclier d'eau déjà en place. L'auteur écrit en 2013 que les masses de carburant passent à l'arrière « simultanément » au transfert des moteurs. L'application suit trois temps, moteurs éteints : tout se détend (bouclier d'eau vidé, haubans rentrés, télescopes et radars rangés) ; tout se croise (les pétales vont à la proue pendant que la glace et la sphère des métaux vont à la poupe) ; tout se retend (haubans ressortis, bouclier d'eau rempli à la proue). Ordre choisi par le projet (docs/projet/briefs/2.4-pieces/choix-t.md). Il touche aussi les étapes 2 à 4 du document, où les pétales partent par paires. Sans réponse, le document 09 reste tel quel et diffère de l'application."
+    pour: projet
+    options: ["réécrire les étapes selon les trois temps de l'application", "garder le texte actuel et signaler l'écart"]
+    sources: [fs-4477172-023, t49830828-006, t49830828-008]
 lacunes:
   - id: propulsion-l01
     manque: "Le tracé des haubans de la corolle actuelle : nombre de brins, points d'attache, passage au travers du cône arrière du bouclier d'eau."
     elements: [cables, corolle, bouclier_eau]
     effet: genant
-    proposition: "Douze faisceaux de quatre brins, dans le plan des vides entre pétales, de la pointe du mât (x = -12 400 m) aux rayons 5000, 6000, 7000 et 8000 m. Chaque brin finit en patte d'oie sur les bords des deux pétales voisins. Seul le brin extérieur passe librement derrière le cône gris (petit bout à x = -12 000 m, r = 1000 m) ; les autres doivent le traverser par des fentes, à signaler comme extrapolées."
+    proposition: "Douze faisceaux de quatre brins, dans le plan des vides entre pétales, de la pointe du mât (x = -12 400 m) aux rayons 5000, 6000, 7000 et 8000 m. Chaque brin finit en patte d'oie sur les bords des deux pétales voisins. Seul le brin extérieur passe librement derrière le cône gris (petit bout à x = -12 000 m, r = 1000 m) ; les autres doivent le traverser par des fentes, à signaler comme extrapolées. Retenu à l'étape P3, choix du projet : chaque brin est fait de quatre câbles parallèles écartés de 5 m ; le premier brin longe le cône du bouclier d'eau par le dehors et se noue au deuxième juste avant la fente, car une ligne droite percerait le cône (docs/projet/briefs/2.4-pieces/choix-P1.md)."
     sources: [sp-290-005, pdf-t43183187-01-179]
   - id: propulsion-l02
     manque: "L'intérieur d'une alvéole pulsée : barillet, laser, bobines, écran de glace, membranes réfléchissantes. L'auteur dit que la structure des moteurs est « un énorme point d'interrogation »."
     elements: [moteur, tuyere_magnetique]
     effet: genant
-    proposition: "Un puits hexagonal ouvert, avec un anneau de bobines et une ouverture de 30 m, sans prétendre au fonctionnement réel. Pas de vue de détail présentée comme sourcée."
+    proposition: "Un puits hexagonal ouvert, avec un anneau de bobines et une ouverture de 30 m, sans prétendre au fonctionnement réel. Pas de vue de détail présentée comme sourcée. Retenu à l'étape P3, choix du projet : deux anneaux de bobines, une buse et quatre fenêtres de tir dans un puits parallèle à l'axe de l'arche (docs/projet/briefs/2.4-pieces/choix-P1.md)."
     sources: [t49841064-012, t55913254-007, t55913254-009]
   - id: propulsion-l03
     manque: "L'épaisseur des pétales et l'aspect de leur face avant, celle qui regarde le corps."
@@ -313,7 +337,7 @@ lacunes:
     manque: "Le profil du mât entre ses bouts et son renflement, et la pièce qui réunit les douze tubes aux pointes et au palier."
     elements: [mat, palier]
     effet: genant
-    proposition: "r(x) = 58 + 132 (1 - ((|x| - 6200) / 6200)²), en mètres, pour l'axe des tubes ; à chaque bout, un cône d'une centaine de mètres qui se referme vers la pointe ou vers les bagues du palier."
+    proposition: "r(x) = 58 + 132 (1 - ((|x| - 6200) / 6200)²), en mètres, pour l'axe des tubes ; à chaque bout, un cône d'une centaine de mètres qui se referme vers la pointe ou vers les bagues du palier. Retenu à l'étape P3, choix du projet : les tubes s'amincissent eux-mêmes, sans pièce conique, sur une centaine de mètres vers une boule de 30 m à chaque pointe, et depuis le premier rang de colliers (1033 m) vers un faisceau de 13 m de diamètre au palier, car un cône de 100 m y couperait les câbles en X (docs/projet/briefs/2.4-pieces/choix-p2.md)."
     sources: [t55774363-055, sp-1173-027]
   - id: propulsion-l05
     manque: "L'aspect du jet : longueur visible, couleur, opacité, ouverture. La collimation n'a pas été étudiée."
@@ -325,7 +349,7 @@ lacunes:
     manque: "Les étapes du passage de la corolle en proue, et la façon dont elle franchit un corps aussi large que son ouverture."
     elements: [corolle, cables, bouclier_eau, bouclier_carburant]
     effet: genant
-    proposition: "Retournement en parapluie, décrit dans la note au rédacteur : le petit bord glisse le long du corps à 5200 m de rayon, le pétale pivote de 120° en passant par le plan perpendiculaire à l'axe."
+    proposition: "Retournement en parapluie, décrit dans la note au rédacteur : le petit bord glisse le long du corps à 5200 m de rayon, le pétale pivote de 120° en passant par le plan perpendiculaire à l'axe. Ordre des opérations : propulsion-q14. La sphère des métaux passe par le dehors du corps, dans un vide entre deux pétales, parce que le mât et le palier lui barrent l'axe ; choix du projet (docs/projet/briefs/2.4-pieces/choix-t.md)."
     sources: [t49830828-006, t7640805-122]
   - id: propulsion-l07
     manque: "Le chemin des glaçons de la proue à la poupe (27 t/s au départ) : le long du mât, dans les tubes, à travers le Moyeu ?"
@@ -337,7 +361,7 @@ lacunes:
     manque: "Les cotes de la cage d'écureuil, des anneaux et des brides depuis que le Moyeu fait 3000 m."
     elements: [cage_ecureuil, cables, moyeu]
     effet: genant
-    proposition: "Cage de 240 m de rayon et 3700 m de long, douze tiges, deux groupes de trois anneaux entre 1600 et 1800 m du centre, brides en V jusqu'à la paroi du tunnel."
+    proposition: "Cage de 240 m de rayon et 3700 m de long, douze tiges, deux groupes de trois anneaux entre 1600 et 1800 m du centre, brides en V jusqu'à la paroi du tunnel. Il ne reste que 370 m de paroi libre entre le Moyeu et le bout du tunnel : à l'étape P3, les brides sont inclinées à 45° quand la place le permet, et se redressent sinon (docs/projet/briefs/2.4-pieces/choix-p2.md)."
     sources: [fs-4595042-052, fs-4595042-054]
   - id: propulsion-l09
     manque: "La masse de la corolle et des moteurs. La seule valeur, 28 Gt en 2006, est celle d'une corolle faite de glace carburant."

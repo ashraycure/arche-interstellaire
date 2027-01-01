@@ -712,6 +712,7 @@ Passages exacts de l'auteur sur lesquels s'appuie la documentation. « image » 
 - <a id="sp-1247-010"></a>**sp-1247-010** : « L'interparoi des flancs (30 m environ) »<br>Cité par : [interparoi.largeur]
 - <a id="sp-1247-012"></a>**sp-1247-012** : « pression de vapeur saturante à 20°C »<br>Cité par : [interparoi.temperature]
 - <a id="sp-1247-013"></a>**sp-1247-013** : « à 20°C (20 mbar) »<br>Cité par : [interparoi.pression]
+- <a id="sp-1247-014"></a>**sp-1247-014** : « A l'extérieur, on imagine des passerelles de circulation et d'inspection »
 - <a id="sp-1247-015"></a>**sp-1247-015** : « environ une tous les 100 mètres »<br>Cité par : [passerelle.espacement], [passerelle.nombre]
 - <a id="sp-1247-016"></a>**sp-1247-016** (image `sources/strangepaths/medias/sp-1247-01.png`) : « La paroi latérale est double. Chaque paroi est un empilement de trois couches de torons cylindriques en quinconce »<br>Cité par : [03]
 - <a id="sp-1247-017"></a>**sp-1247-017** (image `sources/strangepaths/medias/sp-1247-01.png`) : « proportion : identique à la paroi interne ; aspect : disques orange cerclés de noir épais »<br>Cité par : [03]

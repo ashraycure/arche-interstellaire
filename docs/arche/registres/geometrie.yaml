@@ -157,7 +157,7 @@ questions:
   - id: geometrie-q05
     question: Quelle largeur a le vide entre le Moyeu et le corps, et par quoi le Moyeu est-il tenu et relié au corps ?
     elements: [moyeu, corps]
-    pourquoi: Raccord visible depuis l'intérieur comme depuis le mât, et passage des habitants entre le Moyeu et le sol. Sans réponse, vide de 50 m et liaisons à inventer.
+    pourquoi: "Raccord visible depuis l'intérieur comme depuis le mât, et passage des habitants entre le Moyeu et le sol. Sans réponse, vide de 50 m et liaisons à inventer. Ce vide est le paramètre moyeu.jeu_col, extrapolé."
     pour: auteur
     sources: [fs-5744626-046, fs-3934122-042, fs-3934122-043]
   - id: geometrie-q06

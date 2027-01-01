@@ -114,18 +114,18 @@ contradictions:
     certitude: provisoire
 questions:
   - id: liaisons-q01
-    question: "Où est l'émetteur laser sur l'arche, et le plasma des moteurs laisse-t-il passer le faisceau vers la Terre pendant l'accélération ?"
+    question: "Où est l'émetteur laser sur l'arche, et le plasma des moteurs laisse-t-il passer le faisceau vers la Terre pendant l'accélération ? Et où passe-t-il au freinage, quand la sphère des métaux prend sa place ?"
     elements: [communications]
-    pourquoi: "La Terre est exactement dans l'axe des jets pendant 670 ans. L'auteur pose la question en 2008 sans y répondre. Sans réponse, émetteur à la pointe arrière du mât, au centre de la couronne de jets."
+    pourquoi: "La Terre est exactement dans l'axe des jets pendant 670 ans. L'auteur pose la question en 2008 sans y répondre. Sans réponse, émetteur à la pointe arrière du mât, au centre de la couronne de jets. Au freinage, la sphère des métaux et le fût qui la porte viennent à cette même pointe arrière et cacheraient la Terre : l'application replie alors l'émetteur et ne le montre plus, sans dire où il est (choix du projet, docs/projet/briefs/2.4-pieces/choix-c3.md, sections 3 et 5)."
     pour: auteur
-    options: ["à la pointe arrière du mât", "au bord de la corolle", "sur un satellite ou une navette à distance"]
+    options: ["à la pointe arrière du mât", "au bord de la corolle", "sur un satellite ou une navette à distance", "au freinage : derrière la sphère des métaux, au bout du fût qui la porte", "au freinage : ailleurs"]
     sources: [cs-108134-003, cs-108134-005]
   - id: liaisons-q02
     question: "Télescopes de proue : douze grandes paraboles, ou un miroir géant de 7 km ? Et que deviennent-ils à mesure que la glace est consommée, puis quand la corolle passe devant ?"
-    elements: [proue]
-    pourquoi: "Objet le plus visible de la face avant, sur aucun plan. Sans réponse, douze paraboles de 1000 m sur la glace, ramenées avec elle, absentes au freinage."
+    elements: [proue, radar]
+    pourquoi: "Objet le plus visible de la face avant, sur aucun plan. Sans réponse, douze paraboles de 1000 m sur la glace, ramenées avec elle, absentes au freinage. Même question pour les radars de proue. L'application les range avec les télescopes au début du passage de la corolle, parce que la glace qui les porte s'en va, et ne les remonte pas à la poupe (choix du projet, docs/projet/briefs/2.4-pieces/choix-t.md). L'arche freine alors sans télescope ni radar de proue dessinés (voir protection-q04)."
     pour: auteur
-    options: ["douze paraboles", "un miroir de 7 km", "les deux, au choix de l'affichage"]
+    options: ["douze paraboles", "un miroir de 7 km", "les deux, au choix de l'affichage", "au freinage : remontés à la poupe avec la glace", "au freinage : démontés"]
     sources: [t17424164-026, t56839105-010, t40103369-005]
   - id: liaisons-q03
     question: "Où sont aujourd'hui les quais des navettes de service, et le trajet du récit de 2012 vaut-il encore avec le bouclier d'eau de 2019 ?"
@@ -162,7 +162,7 @@ lacunes:
     manque: "Aucune image ni place de l'émetteur et des antennes de communication à bord."
     elements: [communications]
     effet: genant
-    proposition: "Télescope d'émission de 2 m sur un petit socle orientable, à la pointe arrière du mât. Trop petit pour être vu de loin : repère d'interface."
+    proposition: "Télescope d'émission de 2 m sur un petit socle orientable, à la pointe arrière du mât. Trop petit pour être vu de loin : repère d'interface. Place au freinage : voir liaisons-q01."
   - id: liaisons-l02
     manque: "Navette de service : ni cote, ni image, ni épaisseur d'eau, ni nombre d'appareils. Les récits en numérotent au moins huit."
     elements: [navette]

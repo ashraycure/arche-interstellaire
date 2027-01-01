@@ -111,7 +111,7 @@ questions:
   - id: arrivee-q01
     question: "Où l'arche s'arrête-t-elle : autour de l'étoile, autour d'une planète, ou près du petit corps qu'elle exploite ?"
     elements: [arrivee]
-    pourquoi: "Fixe le décor de toute la scène d'arrivée et la durée des navettes. Sans réponse, le projet la montre près du petit corps glacé, dont dépend le seul programme impératif, avec la planète au loin."
+    pourquoi: "Fixe le décor de toute la scène d'arrivée et la durée des navettes. Sans réponse, le projet la montre près du petit corps glacé, dont dépend le seul programme impératif, avec la planète au loin. Pour la seule lumière du ciel, l'application place l'arche à 1 unité astronomique de l'étoile visée (choix du projet, docs/projet/briefs/2.4-pieces/choix-ciel.md)."
     pour: auteur
     options: [orbite autour de l'étoile, orbite autour d'une planète, voisinage d'un petit corps glacé]
     sources: [t75542539-010, sp-ce166-006, sp-1329-016, t19927177-015]

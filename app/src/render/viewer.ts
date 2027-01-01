@@ -230,12 +230,22 @@ export class BabylonViewer implements Viewer {
     const touched = picked && this.objects.find(({ part }) => part.id === picked.part);
     // Un détail qui n'existe que près de la caméra (les montants d'une passerelle) ne s'entoure pas : on montre la pièce qu'il habille.
     const detail = touched && element !== null && touched.part.follows && touched.part.fades && this.whole(element).size > 0;
-    const chosen = element === null ? null : touched && !detail ? this.exemplar(touched, picked.instance) : this.whole(element);
+    const chosen = element === null ? null : touched && !detail ? this.exemplar(touched, picked.instance) : this.outlined(element);
     this.section = null;
     if (chosen && picked && touched && (detail || touched.part.thin || touched.part.band !== undefined)) this.section = { frame: picked.frame, point: picked.point };
     else if (chosen && !picked && this.isRepeated(element!)) this.section = this.tracker.bestOf(element!) ?? { frame: 'fixed', point: [NaN, NaN, NaN] };
     for (const object of this.objects) object.mark(chosen?.get(object) ?? null);
     this.marked = chosen ? [...chosen.keys()] : [];
+  }
+  /**
+   * Ce que l'on entoure d'un élément désigné en entier. Pour un élément fait surtout de pièces pleines (les navettes : quai, station, vaisseaux),
+   * ses fils et ses pièces en grand nombre (câbles, rails, portiques, feux) feraient un fouillis de traits : on ne garde que les pièces pleines.
+   */
+  private outlined(element: string): ReadonlyMap<PartObject, Marked> {
+    const whole = this.whole(element);
+    if (this.isRepeated(element)) return whole;
+    const solid = new Map([...whole].filter(([{ part, instances }]) => part.thin === null && part.band === undefined && instances.count <= MANY));
+    return solid.size ? solid : whole;
   }
   /** Un élément filiforme ou répété : voir `MANY`. */
   private isRepeated(element: string): boolean {

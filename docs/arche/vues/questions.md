@@ -34,7 +34,7 @@ Documents : [02]
 
 **Quelle largeur a le vide entre le Moyeu et le corps, et par quoi le Moyeu est-il tenu et relié au corps ?**
 
-Raccord visible depuis l'intérieur comme depuis le mât, et passage des habitants entre le Moyeu et le sol. Sans réponse, vide de 50 m et liaisons à inventer.
+Raccord visible depuis l'intérieur comme depuis le mât, et passage des habitants entre le Moyeu et le sol. Sans réponse, vide de 50 m et liaisons à inventer. Ce vide est le paramètre [moyeu.jeu_col], extrapolé.
 
 Sources : [fs-5744626-046], [fs-3934122-042], [fs-3934122-043]<br>
 Documents : [02]
@@ -97,7 +97,7 @@ Documents : [03]
 
 **Que devient le nombre de torons radiaux entre le col et le sol, où le tour est dix fois plus grand ?**
 
-Des torons de diamètre constant ne peuvent couvrir les deux. L'auteur envisage en 2008 plus de couches au centre qu'au bord, mais ne donne que deux rangs. À défaut, deux rangs partout, et de nouveaux torons insérés à chaque étage de peignes.
+Des torons de diamètre constant ne peuvent couvrir les deux. L'auteur envisage en 2008 plus de couches au centre qu'au bord, mais ne donne que deux rangs. À défaut, deux rangs partout, et de nouveaux torons insérés à chaque étage de peignes. L'application suit ce choix : un compte de torons par étage, multiple de 12, pour une largeur de 4,5 m au milieu de l'étage (docs/projet/briefs/2.4-pieces/choix-c1.md).
 
 - plus de rangs près du col
 - torons ajoutés à chaque peigne
@@ -125,6 +125,18 @@ Sans effet sur le dessin, mais décide de la réponse aux maladies. À défaut, 
 - un seul clone, comme écrit en 2014
 
 Sources : [t10503624-024], [t40103934-011]
+
+### <a id="paroi-q10"></a>paroi-q10 (pour l'auteur)
+
+**Y a-t-il des passerelles sur la face extérieure des fonds, et sous quelle forme, puisqu'elles ne peuvent pas y être suspendues ?**
+
+Le dessin de 2008 montre une passerelle suspendue à 3,5 m sous la paroi externe, et le document 03 la range parmi les couches des fonds. Sous le cylindre, elle pend vers le vide. Sur un fond rentrant, le vide est du côté de l'axe : la pesanteur plaque contre la paroi, et l'on se tient debout sur une pente (déduit de [corps.profil_fond]). Simplification du dessin, ou dessin valable pour le seul cylindre ? Sans réponse, l'application ne montre aucune passerelle sur les fonds (choix du projet, docs/projet/briefs/2.4-pieces/choix-c1.md ; raisonnement : corps.md, question Q1).
+
+- aucune passerelle sur les fonds
+- un sentier posé sur la paroi
+- une autre disposition
+
+Sources : [sp-1247-014], [sp-1247-023], [fs-4536149-006]
 
 ## Sol, océan, plates-formes et cours d'eau
 
@@ -317,6 +329,17 @@ Perpendiculaires au pétale, les jets partiraient à 60° de l'axe et la moitié
 Sources : [t42071033-063], [sp-686-022]<br>
 Documents : [08], [09]
 
+### <a id="propulsion-q14"></a>propulsion-q14 (pour le projet)
+
+**Faut-il réécrire l'étape 5 du passage de la corolle, dans le document 09, selon l'ordre que montre l'application ?**
+
+Le document 09 fait changer de bout le bouclier d'eau, puis la glace, après les pétales. Dans cet ordre, la glace traverserait les haubans et le bouclier d'eau déjà en place. L'auteur écrit en 2013 que les masses de carburant passent à l'arrière « simultanément » au transfert des moteurs. L'application suit trois temps, moteurs éteints : tout se détend (bouclier d'eau vidé, haubans rentrés, télescopes et radars rangés) ; tout se croise (les pétales vont à la proue pendant que la glace et la sphère des métaux vont à la poupe) ; tout se retend (haubans ressortis, bouclier d'eau rempli à la proue). Ordre choisi par le projet (docs/projet/briefs/2.4-pieces/choix-t.md). Il touche aussi les étapes 2 à 4 du document, où les pétales partent par paires. Sans réponse, le document 09 reste tel quel et diffère de l'application.
+
+- réécrire les étapes selon les trois temps de l'application
+- garder le texte actuel et signaler l'écart
+
+Sources : [fs-4477172-023], [t49830828-006], [t49830828-008]
+
 ## Carburant, fusion et bilan de masse
 
 ### <a id="carburant-q01"></a>carburant-q01 (pour l'auteur)
@@ -386,6 +409,18 @@ C'est la lecture du projet. Avec un canal de 1,5 m et 860 000 km de torons, long
 
 Sources : [t31320566-052], [t34629892-002]<br>
 Documents : [10]
+
+### <a id="carburant-q08"></a>carburant-q08 (pour l'auteur)
+
+**À quelle température la glace est-elle vraiment tenue, puisqu'à -60 °C, dans le vide, elle se sublimerait vite ?**
+
+-60 °C est un maximum donné par l'auteur ; la température réelle ne l'est pas. Calcul du projet (formule de Hertz-Knudsen, pression de vapeur de 1,1 Pa, physique générale, hors sources) : à 213 K, une face nue perdrait environ 46 m par an. Pour perdre moins d'un mètre par siècle, il faudrait rester sous 160 K environ, soit -113 °C. De plus, un fond de corps tiède enverrait jusqu'à 390 W/m² à la glace qui lui fait face ; un écran réfléchissant semble nécessaire, aucune source n'en parle, et la température des fonds est inconnue ([energie-l07]). Sans réponse, le projet garde -60 °C comme maximum et ne montre ni vapeur ni écran (docs/projet/briefs/2.4-pieces/choix-boucliers.md ; calculs : boucliers-et-ciel.md, questions 6 et 7).
+
+- bien plus froide que -60 °C
+- protégée par un film ou un écran
+- perte acceptée et comptée
+
+Sources : [t56979229-008], [t42071033-015], [t31320566-037]
 
 ## Énergie de bord et évacuation de la chaleur
 
@@ -459,13 +494,14 @@ Documents : [12]
 
 **Comment le bouclier d'eau est-il refroidi ?**
 
-Chaque capture par le bore 10 dégage 2,8 MeV. Si les 1,7e38 neutrons y sont arrêtés, cela fait 3,6 PW sur 670 ans, soit 14 MW/m², un tiers de la puissance de propulsion : 1 m d'eau bouillirait en moins d'une minute. L'auteur jugeait déjà ce refroidissement problématique en 2009 et compte en 2026 en tirer de l'électricité, sans radiateur. Sans réponse, le projet n'affiche ni température ni circuit.
+Chaque capture par le bore 10 dégage 2,8 MeV. Si les 1,7e38 neutrons y sont arrêtés, cela fait 3,6 PW sur 670 ans, soit 14 MW/m², un tiers de la puissance de propulsion : 1 m d'eau bouillirait en moins d'une minute. L'auteur jugeait déjà ce refroidissement problématique en 2009 et compte en 2026 en tirer de l'électricité, sans radiateur. Sans réponse, le projet n'affiche ni température ni circuit. S'y ajoute la lumière des moteurs sur le cône arrière. Calculs du projet, si les 10 PW étaient tous rayonnés : 20 MW/m² en moyenne par tirage de rayons, 37 au plus par facteur de forme, mais moins de 3 si les moteurs rayonnent vers l'arrière et non perpendiculairement au pétale (docs/projet/briefs/2.4-pieces/propulsion.md, section 13 ; boucliers-et-ciel.md, question 5). À 37 MW/m², une paroi noire s'équilibrerait vers 4300 K, plus que n'en supporte le graphite (environ 3900 K, physique générale). L'application montre donc un miroir clair du côté des moteurs, choix du projet (choix-boucliers.md) ; en 2008, l'auteur plaçait là un cône miroir.
 
 - les neutrons sont surtout arrêtés dans la boule de neige
 - circuit caloporteur et radiateurs
 - à revoir
+- pour la lumière des moteurs : une face miroir, comme en 2008
 
-Sources : [cs-112268-065], [sp-1301-005], [t74653641-023], [t74653641-030]<br>
+Sources : [cs-112268-065], [sp-1301-005], [t74653641-023], [t74653641-030], [t14646181-006]<br>
 Documents : [11], [12]
 
 ### <a id="protection-q03"></a>protection-q03 (pour l'auteur)
@@ -497,13 +533,13 @@ Documents : [12]
 
 **Avec la poussée actuelle, l'évitement prend environ 6 h et non 1 à 2 h : faut-il des sondes plus lointaines, ou une poussée d'urgence plus forte ?**
 
-Le préavis passe à 67 millions de km, le double de la portée du radar de proue pour un corps de 1 m². Diluer davantage le jet, comme en A1, ramène à 3,4 h pour une consommation de glace négligeable. Le débattement de 10° n'est pas acquis non plus : le Moyeu actuel n'en laisse pas 5, ce qui porterait la durée à 9 h ([propulsion-q05]). Fixe la longueur du cône de danger dans l'application ; à défaut, 6 h et 67 millions de km, marqués « déduit ».
+Le préavis passe à 67 millions de km, le double de la portée du radar de proue pour un corps de 1 m². Diluer davantage le jet, comme en A1, ramène à 3,4 h pour une consommation de glace négligeable. Le débattement de 10° n'est pas acquis non plus : le Moyeu actuel n'en laisse pas 5, ce qui porterait la durée à 9 h ([propulsion-q05]). Fixe la longueur du cône de danger dans l'application ; à défaut, 6 h et 67 millions de km, marqués « déduit ». Cette distance est aussi celle où se placeraient les sondes, contre 10 millions de km chez l'auteur en 2012 ([sonde.eclaireuse_distance]) : les 67 millions sont un calcul du projet, à confirmer. L'application ne dessine pas les sondes, trop lointaines pour être vues (docs/projet/briefs/2.4-pieces/choix-c3.md, section 4).
 
 - poussée d'urgence à jet dilué
 - sondes plus loin en avant
 - accepter 6 h
 
-Sources : [fs-4537064-022], [t74653641-059], [t17527282-083]<br>
+Sources : [fs-4537064-022], [t74653641-059], [t17527282-083], [fs-3929258-017]<br>
 Documents : [12]
 
 ### <a id="protection-q08"></a>protection-q08 (pour l'auteur)
@@ -628,7 +664,7 @@ Documents : [09], [14]
 
 **Où l'arche s'arrête-t-elle : autour de l'étoile, autour d'une planète, ou près du petit corps qu'elle exploite ?**
 
-Fixe le décor de toute la scène d'arrivée et la durée des navettes. Sans réponse, le projet la montre près du petit corps glacé, dont dépend le seul programme impératif, avec la planète au loin.
+Fixe le décor de toute la scène d'arrivée et la durée des navettes. Sans réponse, le projet la montre près du petit corps glacé, dont dépend le seul programme impératif, avec la planète au loin. Pour la seule lumière du ciel, l'application place l'arche à 1 unité astronomique de l'étoile visée (choix du projet, docs/projet/briefs/2.4-pieces/choix-ciel.md).
 
 - orbite autour de l'étoile
 - orbite autour d'une planète
@@ -731,13 +767,15 @@ Documents : [17]
 
 ### <a id="liaisons-q01"></a>liaisons-q01 (pour l'auteur)
 
-**Où est l'émetteur laser sur l'arche, et le plasma des moteurs laisse-t-il passer le faisceau vers la Terre pendant l'accélération ?**
+**Où est l'émetteur laser sur l'arche, et le plasma des moteurs laisse-t-il passer le faisceau vers la Terre pendant l'accélération ? Et où passe-t-il au freinage, quand la sphère des métaux prend sa place ?**
 
-La Terre est exactement dans l'axe des jets pendant 670 ans. L'auteur pose la question en 2008 sans y répondre. Sans réponse, émetteur à la pointe arrière du mât, au centre de la couronne de jets.
+La Terre est exactement dans l'axe des jets pendant 670 ans. L'auteur pose la question en 2008 sans y répondre. Sans réponse, émetteur à la pointe arrière du mât, au centre de la couronne de jets. Au freinage, la sphère des métaux et le fût qui la porte viennent à cette même pointe arrière et cacheraient la Terre : l'application replie alors l'émetteur et ne le montre plus, sans dire où il est (choix du projet, docs/projet/briefs/2.4-pieces/choix-c3.md, sections 3 et 5).
 
 - à la pointe arrière du mât
 - au bord de la corolle
 - sur un satellite ou une navette à distance
+- au freinage : derrière la sphère des métaux, au bout du fût qui la porte
+- au freinage : ailleurs
 
 Sources : [cs-108134-003], [cs-108134-005]<br>
 Documents : [18]
@@ -746,11 +784,13 @@ Documents : [18]
 
 **Télescopes de proue : douze grandes paraboles, ou un miroir géant de 7 km ? Et que deviennent-ils à mesure que la glace est consommée, puis quand la corolle passe devant ?**
 
-Objet le plus visible de la face avant, sur aucun plan. Sans réponse, douze paraboles de 1000 m sur la glace, ramenées avec elle, absentes au freinage.
+Objet le plus visible de la face avant, sur aucun plan. Sans réponse, douze paraboles de 1000 m sur la glace, ramenées avec elle, absentes au freinage. Même question pour les radars de proue. L'application les range avec les télescopes au début du passage de la corolle, parce que la glace qui les porte s'en va, et ne les remonte pas à la poupe (choix du projet, docs/projet/briefs/2.4-pieces/choix-t.md). L'arche freine alors sans télescope ni radar de proue dessinés (voir [protection-q04]).
 
 - douze paraboles
 - un miroir de 7 km
 - les deux, au choix de l'affichage
+- au freinage : remontés à la poupe avec la glace
+- au freinage : démontés
 
 Sources : [t17424164-026], [t56839105-010], [t40103369-005]<br>
 Documents : [18]
@@ -799,6 +839,8 @@ Choix de représentation du projet, faute d'indication de l'auteur. Ils ne l'eng
 | <a id="propulsion-q09"></a>propulsion-q09 — Où dessiner le palier ? | Au centre du corps, comme dessiné ; l'objection de 2013 est expliquée dans la fiche. | 2027-01-01 | [09] |
 | <a id="propulsion-q10"></a>propulsion-q10 — Comment animer le passage de la corolle à la proue ? | Comme un parapluie qui se retourne : les pétales glissent le long du corps en pivotant. | 2027-01-01 | [09] |
 | <a id="propulsion-q11"></a>propulsion-q11 — Pendant le passage de la corolle à la proue, comment les moteurs se retrouvent-ils tournés vers l'avant, et comment les pétales franchissent-ils la jupe du bouclier d'eau ? | Demi-tour de chaque pétale sur sa longueur, et bouclier d'eau vidé pendant le passage, comme dans la maquette. | 2027-01-01 | [09] |
+| <a id="propulsion-q12"></a>propulsion-q12 — Où attacher les haubans de proue sur la face avant de la glace, et combien en dessiner ? | Six cercles de douze câbles, à 1, 0,89, 0,79, 0,68, 0,52 et 0,34 du rayon de la face, à section totale inchangée : choix du projet (choix-boucliers.md), gardé à la clôture de l'étape P3 (D118). | 2027-01-01 |  |
+| <a id="propulsion-q13"></a>propulsion-q13 — Comment éviter que les pétales, plats, et la jupe du bouclier d'eau, conique, se traversent là où ils s'attachent au même cercle ? | Petit bord taillé en arc, à 5 m au moins de la jupe, et pétale mince qui atteint 100 m d'épaisseur environ 230 m plus loin : choix du projet (choix-P1.md), gardé à la clôture de l'étape P3 (D118). | 2027-01-01 |  |
 | <a id="carburant-q05"></a>carburant-q05 — Pendant l'accélération, la glace est-elle prélevée d'abord dans le creux du corps ou sur la face avant ? | La face avant recule d'abord, le creux se vide ensuite. | 2027-01-01 | [10] |
 | <a id="energie-q06"></a>energie-q06 — Faut-il proposer une vue infrarouge de l'arche, en fausses couleurs ? | Oui, une vue infrarouge parmi les calques de données. | 2027-01-01 | [11] |
 | <a id="energie-q07"></a>energie-q07 — Quelle température de surface montrer dans la vue infrarouge et le simulateur ? | 15 °C, valeur de l'auteur, avec l'écart affiché : 78 GW manquent si seul le cylindre rayonne. Les 52 °C, d'abord retenus, sont abandonnés le même jour. | 2027-01-01 | [11] |
@@ -817,6 +859,7 @@ Choix de représentation du projet, faute d'indication de l'auteur. Ils ne l'eng
 | <a id="liaisons-q05"></a>liaisons-q05 — Montrer une arche seule, ou un essaim ? | Une seule arche ; l'essaim est expliqué dans les textes. | 2027-01-01 | [18] |
 
 [carburant-c15]: contradictions-carburant.md#carburant-c15
+[corps.profil_fond]: parametres-geometrie.md#corps.profil_fond
 [cs-108134-003]: references-astronautique.md#cs-108134-003
 [cs-108134-005]: references-astronautique.md#cs-108134-005
 [cs-111968-044]: references-astronautique.md#cs-111968-044
@@ -825,6 +868,7 @@ Choix de représentation du projet, faute d'indication de l'auteur. Ils ne l'eng
 [cs-113926-004]: references-astronautique.md#cs-113926-004
 [cs-40031-020]: references-astronautique.md#cs-40031-020
 [cs-90077-005]: references-astronautique.md#cs-90077-005
+[energie-l07]: lacunes.md#energie-l07
 [fs-1010703-016]: references-futura-2007.md#fs-1010703-016
 [fs-1797770-008]: references-futura-2008.md#fs-1797770-008
 [fs-1797770-009]: references-futura-2008.md#fs-1797770-009
@@ -835,9 +879,12 @@ Choix de représentation du projet, faute d'indication de l'auteur. Ils ne l'eng
 [fs-3596452-004]: references-futura-2011.md#fs-3596452-004
 [fs-3737252-099]: references-futura-2011.md#fs-3737252-099
 [fs-3737252-116]: references-futura-2011.md#fs-3737252-116
+[fs-3929258-017]: references-futura-2012.md#fs-3929258-017
 [fs-3934122-042]: references-futura-2012.md#fs-3934122-042
 [fs-3934122-043]: references-futura-2012.md#fs-3934122-043
 [fs-4092739-002]: references-futura-2012.md#fs-4092739-002
+[fs-4477172-023]: references-futura-2013.md#fs-4477172-023
+[fs-4536149-006]: references-futura-2013.md#fs-4536149-006
 [fs-4537064-022]: references-futura-2013.md#fs-4537064-022
 [fs-4556507-018]: references-futura-2013.md#fs-4556507-018
 [fs-4556507-035]: references-futura-2013.md#fs-4556507-035
@@ -852,7 +899,9 @@ Choix de représentation du projet, faute d'indication de l'auteur. Ils ne l'eng
 [fs-5744623-012]: references-futura-2016.md#fs-5744623-012
 [fs-5744626-046]: references-futura-2016.md#fs-5744626-046
 [mission-q01]: questions.md#mission-q01
+[moyeu.jeu_col]: parametres-geometrie.md#moyeu.jeu_col
 [propulsion-q05]: questions.md#propulsion-q05
+[protection-q04]: questions.md#protection-q04
 [relief.passages_fleuve]: parametres-sol.md#relief.passages_fleuve
 [repli.lieu]: parametres-protection.md#repli.lieu
 [sn-anneau-solaire-009]: references-pages.md#sn-anneau-solaire-009
@@ -860,6 +909,9 @@ Choix de représentation du projet, faute d'indication de l'auteur. Ils ne l'eng
 [sn-sol-de-l-arche-025]: references-pages.md#sn-sol-de-l-arche-025
 [sol-q02]: questions.md#sol-q02
 [sol-q03]: questions.md#sol-q03
+[sonde.eclaireuse_distance]: parametres-liaisons.md#sonde.eclaireuse_distance
+[sp-1247-014]: references-strangepaths.md#sp-1247-014
+[sp-1247-023]: references-strangepaths.md#sp-1247-023
 [sp-1301-005]: references-strangepaths.md#sp-1301-005
 [sp-1316-002]: references-strangepaths.md#sp-1316-002
 [sp-1316-048]: references-strangepaths.md#sp-1316-048
@@ -872,6 +924,7 @@ Choix de représentation du projet, faute d'indication de l'auteur. Ils ne l'eng
 [sp-ce166-006]: references-strangepaths.md#sp-ce166-006
 [t10503624-024]: references-hfr-2007.md#t10503624-024
 [t14471860-004]: references-hfr-2008.md#t14471860-004
+[t14646181-006]: references-hfr-2008.md#t14646181-006
 [t17424164-026]: references-hfr-2009.md#t17424164-026
 [t17527282-028]: references-hfr-2009.md#t17527282-028
 [t17527282-083]: references-hfr-2009.md#t17527282-083
@@ -886,6 +939,7 @@ Choix de représentation du projet, faute d'indication de l'auteur. Ils ne l'eng
 [t30748051-029]: references-hfr-2012.md#t30748051-029
 [t30748051-045]: references-hfr-2012.md#t30748051-045
 [t30749718-015]: references-hfr-2012.md#t30749718-015
+[t31320566-037]: references-hfr-2012.md#t31320566-037
 [t31320566-052]: references-hfr-2012.md#t31320566-052
 [t32528633-005]: references-hfr-2012.md#t32528633-005
 [t34629892-002]: references-hfr-2013.md#t34629892-002
@@ -898,6 +952,7 @@ Choix de représentation du projet, faute d'indication de l'auteur. Ils ne l'eng
 [t42070447-017]: references-hfr-2015.md#t42070447-017
 [t42070447-020]: references-hfr-2015.md#t42070447-020
 [t42071033-008]: references-hfr-2015.md#t42071033-008
+[t42071033-015]: references-hfr-2015.md#t42071033-015
 [t42071033-063]: references-hfr-2015.md#t42071033-063
 [t42071033-071]: references-hfr-2015.md#t42071033-071
 [t43293132-019]: references-hfr-2015.md#t43293132-019
@@ -905,6 +960,7 @@ Choix de représentation du projet, faute d'indication de l'auteur. Ils ne l'eng
 [t47933709-011]: references-hfr-2016.md#t47933709-011
 [t47933709-012]: references-hfr-2016.md#t47933709-012
 [t49830828-006]: references-hfr-2017.md#t49830828-006
+[t49830828-008]: references-hfr-2017.md#t49830828-008
 [t49830828-012]: references-hfr-2017.md#t49830828-012
 [t49830828-013]: references-hfr-2017.md#t49830828-013
 [t50363041-014]: references-hfr-2017.md#t50363041-014
@@ -922,6 +978,7 @@ Choix de représentation du projet, faute d'indication de l'auteur. Ils ne l'eng
 [t56725817-018]: references-hfr-2019.md#t56725817-018
 [t56839105-010]: references-hfr-2019.md#t56839105-010
 [t56979229-005]: references-hfr-2019.md#t56979229-005
+[t56979229-008]: references-hfr-2019.md#t56979229-008
 [t56998013-012]: references-hfr-2019.md#t56998013-012
 [t56999334-009]: references-hfr-2019.md#t56999334-009
 [t57003057-004]: references-hfr-2019.md#t57003057-004

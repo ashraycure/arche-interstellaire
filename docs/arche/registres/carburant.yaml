@@ -206,6 +206,13 @@ questions:
     pour: auteur
     options: ["le canal central seul", "tous les canaux du toron", "une autre eau"]
     sources: [t31320566-052, t34629892-002]
+  - id: carburant-q08
+    question: "À quelle température la glace est-elle vraiment tenue, puisqu'à -60 °C, dans le vide, elle se sublimerait vite ?"
+    elements: [bouclier_carburant]
+    pourquoi: "-60 °C est un maximum donné par l'auteur ; la température réelle ne l'est pas. Calcul du projet (formule de Hertz-Knudsen, pression de vapeur de 1,1 Pa, physique générale, hors sources) : à 213 K, une face nue perdrait environ 46 m par an. Pour perdre moins d'un mètre par siècle, il faudrait rester sous 160 K environ, soit -113 °C. De plus, un fond de corps tiède enverrait jusqu'à 390 W/m² à la glace qui lui fait face ; un écran réfléchissant semble nécessaire, aucune source n'en parle, et la température des fonds est inconnue (energie-l07). Sans réponse, le projet garde -60 °C comme maximum et ne montre ni vapeur ni écran (docs/projet/briefs/2.4-pieces/choix-boucliers.md ; calculs : boucliers-et-ciel.md, questions 6 et 7)."
+    pour: auteur
+    options: ["bien plus froide que -60 °C", "protégée par un film ou un écran", "perte acceptée et comptée"]
+    sources: [t56979229-008, t42071033-015, t31320566-037]
 lacunes:
   - id: carburant-l01
     manque: "L'auteur ne dessine que le début et la fin de la fonte du bouclier pendant A1, et ne dit pas comment on retire la glace engagée dans le creux du corps."
@@ -228,7 +235,7 @@ lacunes:
     manque: "Aspect de surface du bouclier actuel : joints, blocs ou hexagones, couleur, éclairage, attaches des câbles."
     elements: [bouclier_carburant, cables]
     effet: genant
-    proposition: "Pavage de grands hexagones de glace (idée de 2013), teinte bleue des schémas, faisceau de câbles entre le bord de la face avant et la sphère des métaux (schémas de 2015 à 2019), feux de position des récits."
+    proposition: "Pavage de grands hexagones de glace (idée de 2013), teinte bleue des schémas, faisceau de câbles entre le bord de la face avant et la sphère des métaux (schémas de 2015 à 2019), feux de position des récits. Retenu à l'étape P3, choix du projet : hexagones de la largeur de ceux des pétales (370 m), découpés en blocs de 53 m, face avant en gradins comme une carrière, glace claire à peine bleutée plutôt que le bleu des schémas ; galeries et feux non montrés (docs/projet/briefs/2.4-pieces/choix-boucliers.md). Attaches des câbles : propulsion-q12."
     sources: [fs-4595042-027, t55774363-059, t53432851-054]
   - id: carburant-l05
     manque: "Tracé des galeries qui parcourent la glace, et leur existence dans le bouclier de 380 Gt."
