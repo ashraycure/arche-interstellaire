@@ -17,7 +17,7 @@ navette_fermetures: 8            # fermetures de la porte, d'après le récit
 navettes_en_route: 1             # navettes montrées sur la ligne, en plus de celle qui est à quai
 
 # La ligne, du quai à la station
-ligne_longitude: 90              # degrés ; ramenée au tube du mât le plus proche
+ligne_longitude: 90              # degrés ; ramenée au joint le plus proche entre deux secteurs de la jupe, au droit d'un tube du mât
 ligne_cercle: 0.375              # rayon du cercle des câbles, en part de la longueur d'une navette : 3 m pour 8
 cable_rayon: 0.05                # câble de 10 cm
 portique_pas: 300                # entre deux portiques ; ramené à un multiple de l'écart entre navettes
@@ -34,12 +34,11 @@ station_col: 1.5                 # longueur d'un sas, hors du tambour
 station_repli: 400               # pendant le passage de la corolle : longueur de ligne sous laquelle tout se replie
 
 # Émetteur et sas du mât
-emetteur_bras_rayon: 0.3
 sas_mat_largeur: 10              # registre des liaisons, fiche du sas en œil
 
 # Clarté des surfaces, de 0 à 1 : elle multiplie le blanc cassé de la matière « link-structure »
-clair: 0.8
-moyen: 0.42
+clair: 0.5                       # tout est à l'ombre du bouclier d'eau : plus clair, on le croirait au soleil
+moyen: 0.32
 sombre: 0.16
 ventre: 0.13                     # bouclier thermique
 miroir: 1

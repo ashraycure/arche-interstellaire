@@ -100,12 +100,14 @@ function landerSkin(L: number, x: number, v: number): Vec3 {
   const a = 2 * Math.PI * v, c = Math.cos(a), s = Math.sin(a), round = (q: number): number => Math.sign(q) * Math.abs(q) ** 0.8;
   return [x * L, (c > 0 ? top : bottom) * round(c) * close * L, w * round(s) * close * L];
 }
+/** Place d'une rangée de mailles du fuselage, u de 0 (queue) à 1 (nez) : plus serrées vers le nez. */
+const landerRow = (u: number): number => lerp(LANDER.hull[0][0], LANDER.hull[LANDER.hull.length - 1][0], 1 - (1 - u) ** 1.5);
 export interface LanderShades { readonly back: number; readonly belly: number; readonly dark: number }
 export function lander(b: Builder, L: number, span: number, g: Grid, { back, belly, dark }: LanderShades, fine: boolean): void {
-  const { hull, wing, wingDrop } = LANDER, tail = hull[0][0], nose = hull[hull.length - 1][0];
+  const { hull, wing, wingDrop } = LANDER, tail = hull[0][0];
   // Le ventre et les bords d'attaque portent le bouclier thermique, sombre.
   const skin: Shade = (n) => (n[1] < -0.15 || n[0] > 0.8 ? belly : back), wide = span / L, section = (x: number, v: number): Vec3 => landerSkin(L, x, v);
-  const place = (u: number): number => lerp(tail, nose, 1 - (1 - u) ** 1.5);
+  const place = landerRow;
   patch(b, g.along, g.round, (u, v) => section(place(u), v), (u) => [place(u) * L, 0, 0], skin);
   face(b, Array.from({ length: g.round }, (_, k) => section(tail, k / g.round)), [-1, 0, 0], dark);
   for (const side of [1, -1]) {
@@ -140,23 +142,31 @@ export function lander(b: Builder, L: number, span: number, g: Grid, { back, bel
 }
 /** Joints entre panneaux de la peau, et petites tuyères d'orientation : ce qui reste à voir quand on touche le vaisseau. `width` : largeur d'un joint. */
 export function landerSeams(b: Builder, L: number, width: number, g: Grid, panel: number, dark: number): void {
-  const from = LANDER.hull[0][0] + 0.01, to = 0.46, rings = Math.round((to - from) * L / panel), lines = 2 * Math.round(Math.PI * LANDER.hull[2][1] * L / panel), axis = (p: Vec3): Vec3 => normalize([0, p[1], p[2]]);
+  // Sur les arêtes mêmes de la peau, à tout niveau de qualité : entre deux, un joint passerait sous ses facettes.
+  const nearNose = 0.47, every = (size: number, count: number): number => Math.max(1, Math.round(panel / (size * L / count))), axis = (p: Vec3): Vec3 => normalize([0, p[1], p[2]]);
   const raised = (x: number, v: number): Vec3 => { const p = landerSkin(L, x, v); return addScaled(p, axis(p), width / 3); };
-  for (let k = 0; k <= rings; k++) { const x = lerp(from, to, k / rings); patch(b, 1, g.round, (u, v) => raised(x + (u - 0.5) * width / L, v), () => [x * L, 0, 0], dark); }
-  for (let k = 0; k < lines; k++) {
-    const v0 = (k + 0.5) / lines;
-    patch(b, g.along, 1, (u, v) => { const p = raised(lerp(from, to, u), v0), o = axis(p); return addScaled(p, [0, -o[2], o[1]], (v - 0.5) * width); }, (u) => [lerp(from, to, u) * L, 0, 0], dark);
+  let last = 0;
+  for (let k = every(1, g.along); k < g.along; k += every(1, g.along)) {
+    const x = landerRow(k / g.along);
+    if (x > nearNose) break;
+    last = k;
+    patch(b, 1, g.round, (u, v) => { const p = raised(x, v); return [p[0] + (u - 0.5) * width, p[1], p[2]]; }, () => [x * L, 0, 0], dark);
+  }
+  const around = every(2 * Math.PI * LANDER.hull[2][1], g.round);
+  for (let k = around; k < g.round; k += around) {
+    patch(b, last - 1, 1, (u, v) => { const p = raised(landerRow((1 + u * (last - 1)) / g.along), k / g.round), o = axis(p); return addScaled(p, [0, -o[2], o[1]], (v - 0.5) * width); }, (u) => [landerRow((1 + u * (last - 1)) / g.along) * L, 0, 0], dark);
   }
   for (const [x, v] of [[0.43, 0.12], [0.43, 0.88], [0.43, 0.25], [0.43, 0.75], [-0.4, 0.12], [-0.4, 0.88]] as const) for (const s of [-1, 1]) {
     const p = landerSkin(L, x + s * 0.004, v), o = axis(p);
-    rod(b, addScaled(p, o, -width), addScaled(p, o, width * 2), width * 4, width * 5, 12, dark, { depth: 0.9, shade: dark / 2 });
+    rod(b, addScaled(p, o, -width), addScaled(p, o, width * 2), width * 4, width * 5, Math.max(6, g.round / 2), dark, { depth: 0.9, shade: dark / 2 });
   }
 }
 /** Ce qui tient le vaisseau à son tube : un tunnel d'accès, trois bras, leurs plaques. `gap` : du dos au tube ; `tube` : rayon de celui-ci. */
 export function mooring(b: Builder, L: number, gap: number, tube: number, arm: number, tunnel: number, g: Grid, shade: number, dark: number): void {
   const top = LANDER.backTop * L, far = top + gap, bite = arm * 2, onTube = (z: number): number => far + tube - Math.sqrt(tube * tube - z * z);
   rod(b, [0.02 * L, top - bite, 0], [0.02 * L, far + bite / 2, 0], tunnel, tunnel, g.round, shade);
-  for (let k = 1; k <= 5; k++) torus90(b, [0.02 * L, top + gap * k / 6, 0], tunnel, arm / 3, g, dark);
+  const ribs = Math.min(5, g.round - 4);
+  for (let k = 1; k <= ribs; k++) torus90(b, [0.02 * L, top + gap * k / (ribs + 1), 0], tunnel, arm / 3, g, dark);
   for (const y of [top, far]) torus90(b, [0.02 * L, y, 0], tunnel * 1.25, arm * 0.7, g, dark);
   for (const [x, z, foot] of [[0.2, 0.05, 0.4], [0.2, -0.05, -0.4], [-0.24, 0, 0]] as const) {
     const a: Vec3 = [x * L, top * 0.8, z * L], knee: Vec3 = [(x + 0.05) * L, top + gap * 0.45, lerp(z * L, foot * tube, 0.5) + foot * arm * 2], c: Vec3 = [x * L, onTube(foot * tube) + bite / 2, foot * tube];
@@ -169,7 +179,7 @@ export function mooring(b: Builder, L: number, gap: number, tube: number, arm: n
 /** Anneau autour de Y. */
 const torus90 = (b: Builder, center: Vec3, radius: number, section: number, g: Grid, shade: number): void => {
   const middle = (u: number): Vec3 => { const a = 2 * Math.PI * u; return add(center, [radius * Math.cos(a), 0, radius * Math.sin(a)]); };
-  patch(b, g.round, 6, (u, v) => { const a = 2 * Math.PI * u, c = 2 * Math.PI * v, r = section * Math.cos(c); return add(middle(u), [r * Math.cos(a), section * Math.sin(c), r * Math.sin(a)]); }, middle, shade);
+  patch(b, g.round, Math.min(6, g.round - 2), (u, v) => { const a = 2 * Math.PI * u, c = 2 * Math.PI * v, r = section * Math.cos(c); return add(middle(u), [r * Math.cos(a), section * Math.sin(c), r * Math.sin(a)]); }, middle, shade);
 };
 
 // ─── Navette de service ─────────────────────────────────────────────────────────────────────────────────────────────
@@ -188,7 +198,7 @@ export function shuttleShell(b: Builder, { length, width, water }: ShuttleSize, 
 }
 /** Cadres de carbone, porte arrière et ses fermetures, bras et poings, tuyères. */
 export function shuttleFrame(b: Builder, { length, width, line, cables }: ShuttleSize, latches: number, g: Grid, shade: number, dark: number, light: number): void {
-  const a = length / 2, r = width / 2, rib = width / 60, door = Math.acos(-DOOR) / Math.PI, place = (u: number): number => -Math.cos(Math.PI * u);
+  const a = length / 2, r = width / 2, rib = width / 60, few = Math.max(4, Math.round(g.round / 4)), door = Math.acos(-DOOR) / Math.PI, place = (u: number): number => -Math.cos(Math.PI * u);
   const skin = (x: number, t: number, out = 0): Vec3 => add([x * a, 0, 0], scale(turn(t), egg(x) * r + out));
   // La porte : le gros bout de l'œuf, plein, d'un seul bloc.
   patch(b, Math.max(4, g.along / 2), g.round, (u, v) => skin(place(door * u), v), (u) => [place(door * u) * a, 0, 0], light);
@@ -196,22 +206,22 @@ export function shuttleFrame(b: Builder, { length, width, line, cables }: Shuttl
   torus(b, [DOOR * a, 0, 0], egg(DOOR) * r, rib * 2, { along: g.round, round: 8 }, dark);
   for (let k = 0; k < latches; k++) {
     const t = (k + 0.5) / latches;
-    rod(b, skin(DOOR - 0.06, t, rib), skin(DOOR + 0.06, t, rib), rib * 1.6, rib * 1.6, 6, dark);
+    rod(b, skin(DOOR - 0.06, t, rib), skin(DOOR + 0.06, t, rib), rib * 1.6, rib * 1.6, few, dark);
   }
   // Méridiens et ceintures ; les bras partent d'une ceinture, à l'aplomb des câbles.
   const meridians = 2 * cables, belts = [-0.2, 0.3, 0.72];
   for (let k = 0; k < meridians; k++) {
     const t = k / meridians, middle = (u: number): Vec3 => skin(lerp(DOOR, belts[2], u), t);
-    patch(b, g.along, 6, (u, v) => { const c = 2 * Math.PI * v, o = turn(t); return add(add(middle(u), scale(o, rib * Math.cos(c))), scale(cross([1, 0, 0], o), rib * Math.sin(c))); }, middle, shade);
+    patch(b, g.along / 2, few, (u, v) => { const c = 2 * Math.PI * v, o = turn(t); return add(add(middle(u), scale(o, rib * Math.cos(c))), scale(cross([1, 0, 0], o), rib * Math.sin(c))); }, middle, shade);
   }
-  for (const x of belts) torus(b, [x * a, 0, 0], egg(x) * r, rib, { along: g.round, round: 6 }, shade);
+  for (const x of belts) torus(b, [x * a, 0, 0], egg(x) * r, rib, { along: g.round, round: few }, shade);
   for (let k = 0; k < cables; k++) for (const x of [belts[0], belts[1]]) {
     const t = k / cables, root = skin(x, t), fist = add([x * a, 0, 0], scale(turn(t), line));
-    rod(b, root, fist, rib * 3, rib * 2, 8, shade);
-    ball(b, root, [rib * 5, rib * 4, rib * 4], { along: 6, round: 8 }, dark);
+    rod(b, root, fist, rib * 3, rib * 2, few + 2, shade);
+    ball(b, root, [rib * 5, rib * 4, rib * 4], { along: few, round: few + 2 }, dark);
     // Le poing, refermé sur le câble.
-    rod(b, add(fist, [-width / 10, 0, 0]), add(fist, [width / 10, 0, 0]), rib * 4, rib * 4, 8, dark);
-    for (const s of [-1, 1]) torus(b, add(fist, [s * width / 10, 0, 0]), rib * 4, rib, { along: 8, round: 6 }, light);
+    rod(b, add(fist, [-width / 10, 0, 0]), add(fist, [width / 10, 0, 0]), rib * 4, rib * 4, few + 2, dark);
+    for (const s of [-1, 1]) torus(b, add(fist, [s * width / 10, 0, 0]), rib * 4, rib, { along: few + 2, round: 4 }, light);
   }
   for (let k = 0; k < 4; k++) { const t = (k + 0.5) / 4, x = -0.86, p = skin(x, t); rod(b, p, addScaled(p, normalize(add(scale(turn(t), 0.8), [-1, 0, 0])), width / 9), rib * 2, rib * 4, 8, dark, { depth: 0.8, shade: dark / 2 }); }
 }
@@ -221,14 +231,14 @@ export function shuttleCabin(b: Builder, { length, width, water }: ShuttleSize, 
   block(b, [0, -0.8 * r, 0], [1.1 * a, r / 12, r], dark);
   rod(b, [0.52 * a, -0.35 * r, -0.45 * r], [0.52 * a, -0.35 * r, 0.45 * r], r / 7, r / 7, 8, dark);
   const person = (x: number, z: number, heading: Vec3): void => {
-    const size = r / 1.25, at = (forward: number, up: number): Vec3 => add([x, seat + up * size, z], scale(heading, forward * size)), lean: Vec3 = [0.14 * size, 0.3 * size, 0.2 * size], body: Grid = { along: Math.max(6, g.along / 2), round: Math.max(8, g.round / 2) };
+    const size = r / 1.25, at = (forward: number, up: number): Vec3 => add([x, seat + up * size, z], scale(heading, forward * size)), lean: Vec3 = [0.14 * size, 0.3 * size, 0.2 * size], body: Grid = { along: Math.max(4, g.along / 2), round: Math.max(6, g.round / 2) };
     ball(b, at(0, 0.38), lean[0] && heading[0] ? lean : [lean[2], lean[1], lean[0]], body, suit);
     ball(b, at(0, 0.8), [0.15 * size, 0.16 * size, 0.15 * size], body, suit);
     ball(b, at(0.07, 0.81), [0.11 * size, 0.09 * size, 0.11 * size], body, dark / 2);
     const across = cross(heading, [0, 1, 0]);
     for (const s of [-1, 1]) {
       const hip = addScaled(at(0, 0.14), across, s * 0.1 * size), knee = addScaled(at(0.4, 0.28), across, s * 0.12 * size), foot = addScaled(at(0.42, -0.14), across, s * 0.12 * size), shoulder = addScaled(at(0, 0.56), across, s * 0.19 * size), hand = addScaled(at(0.3, 0.32), across, s * 0.14 * size);
-      for (const [p, q, t] of [[hip, knee, 0.085], [knee, foot, 0.07], [shoulder, hand, 0.06]] as const) rod(b, p, q, t * size, t * size, 8, suit);
+      for (const [p, q, t] of [[hip, knee, 0.085], [knee, foot, 0.07], [shoulder, hand, 0.06]] as const) rod(b, p, q, t * size, t * size, Math.max(4, g.round / 3), suit);
     }
   };
   for (let k = 0; k < pilots; k++) person(0.3 * a, (k - (pilots - 1) / 2) * 0.8 * r, [1, 0, 0]);
@@ -242,18 +252,19 @@ export function shuttleCabin(b: Builder, { length, width, water }: ShuttleSize, 
 export interface LineSize {
   /** Hauteur de la ligne au-dessus de la jupe, cercle des câbles et leur nombre, section des montants. */
   readonly height: number; readonly line: number; readonly cables: number; readonly strut: number;
+  /** Profondeur des pieds sous la face de la jupe : ils s'ancrent dans son épaisseur, sans la traverser. */
+  readonly sink: number;
   readonly shuttle: ShuttleSize;
 }
 /** Angle de chaque câble autour de la ligne, en tours depuis Y. */
 export const cableTurn = (k: number, cables: number): number => k / cables;
-const FOOT = 0.6;
 /** Cerceau par où passe la navette : il porte les câbles par le dehors, et ses deux jambes tiennent à la jupe. */
-export function gantry(b: Builder, x: number, { height, line, cables, strut, shuttle }: LineSize, g: Grid, shade: number, dark: number): void {
+export function gantry(b: Builder, x: number, { height, line, cables, strut, shuttle, sink }: LineSize, g: Grid, shade: number, dark: number): void {
   const hoop = line + shuttle.width / 5;
   torus(b, [x, height, 0], hoop, strut, { along: g.round, round: 6 }, shade);
   for (let k = 0; k < cables; k++) { const o = turn(cableTurn(k, cables)); rod(b, add([x, height, 0], scale(o, line - strut / 2)), add([x, height, 0], scale(o, hoop)), strut / 2, strut, 6, dark); }
   for (const s of [-1, 1]) {
-    const hip: Vec3 = [x, height - hoop * 0.5, s * hoop * 0.866], foot: Vec3 = [x, -FOOT, s * hoop * 1.4];
+    const hip: Vec3 = [x, height - hoop * 0.5, s * hoop * 0.866], foot: Vec3 = [x, -sink, s * hoop * 1.4];
     rod(b, hip, foot, strut, strut, 6, shade);
     rod(b, [x, height * 0.3, s * hoop * 1.25], [x, height - hoop, 0], strut / 2, strut / 2, 6, shade);
     block(b, [foot[0], strut / 2, foot[2]], [strut * 6, strut, strut * 6], dark);
@@ -272,13 +283,13 @@ function airlock(b: Builder, x0: number, x1: number, y: number, z: number, radiu
   torus(b, [x1, y, z], radius, radius / 8, { along: g.round, round: 8 }, dark);
 }
 export function quay(b: Builder, size: QuaySize, lineSize: LineSize, g: Grid, shade: number, dark: number, light: number): void {
-  const { width, depth, cabin, airlock: radius, berths } = size, { height, line, strut } = lineSize, deck = deckOf(size, lineSize), back = cabin * 1.15;
+  const { width, depth, cabin, airlock: radius, berths } = size, { height, line, strut, sink } = lineSize, deck = deckOf(size, lineSize), back = cabin * 1.15;
   // Plateforme à claire-voie : des lisses, et des lattes espacées de leur largeur.
   for (const x of [0, depth]) block(b, [x, deck, 0], [strut * 1.5, strut * 2, width], shade);
   const slats = Math.round(width / (strut * 4));
   for (let k = 0; k <= slats; k++) block(b, [depth / 2, deck, lerp(-width / 2, width / 2, k / slats)], [depth, strut / 2, strut * 1.6], dark);
   for (let k = 0; k < 4; k++) for (const x of [0, depth]) {
-    const z = (k / 3 - 0.5) * width * 0.9, foot: Vec3 = [x, -FOOT, z];
+    const z = (k / 3 - 0.5) * width * 0.9, foot: Vec3 = [x, -sink, z];
     rod(b, [x, deck, z], foot, strut, strut, 6, shade);
     rod(b, [x, deck, z], [depth - x, strut, z], strut / 2, strut / 2, 6, shade);
     block(b, [x, strut / 2, z], [strut * 6, strut, strut * 6], dark);
@@ -316,7 +327,7 @@ export function quayRails(quaySize: QuaySize, line: LineSize, rail: number): (re
 export const stationReach = (hub: number, neck: number, shuttle: ShuttleSize): number => hub + neck + shuttle.length;
 /** Station : un tambour qui pivote dans le plan qui contient l'axe de l'arche, un sas de chaque côté, sur une fourche tenue à la jupe. */
 export function station(b: Builder, hub: number, neck: number, airlockRadius: number, lineSize: LineSize, g: Grid, shade: number, dark: number, light: number): void {
-  const { height, strut, shuttle } = lineSize, half = hub * 1.1;
+  const { height, strut, shuttle, sink } = lineSize, half = hub * 1.1;
   rod(b, [0, height, -half], [0, height, half], hub, hub, g.round, light);
   for (const z of [-half, 0, half]) hoop90(b, [0, height, z], hub, strut / 2, g, shade);
   for (const s of [-1, 1]) {
@@ -324,7 +335,7 @@ export function station(b: Builder, hub: number, neck: number, airlockRadius: nu
     rod(b, [0, height, s * half], [0, height, s * (half + strut * 4)], hub / 3, hub / 3, g.round, dark);
     // Fourche : deux jambes par côté, croisillonnées. Maigre : l'auteur la dit d'aspect fragile.
     for (const x of [-1, 1]) {
-      const foot: Vec3 = [x * hub, -FOOT, s * (half + strut * 8)];
+      const foot: Vec3 = [x * hub, -sink, s * (half + strut * 8)];
       rod(b, [0, height, s * (half + strut * 3)], foot, strut, strut, 6, shade);
       rod(b, [x * hub * 0.5, height / 2, s * (half + strut * 5.5)], [-x * hub, 0, s * (half + strut * 8)], strut / 2, strut / 2, 6, shade);
       block(b, [foot[0], strut / 2, foot[2]], [strut * 6, strut, strut * 6], dark);
@@ -349,13 +360,12 @@ export const stationLights = (hub: number, { height, strut }: LineSize): (readon
 export const gantryLight = ({ height, line, strut, shuttle }: LineSize): readonly [Vec3, Vec3] => [[0, height + line + shuttle.width / 5 + strut, 0], [strut * 2, strut, strut * 2]];
 
 // ─── Émetteur ───────────────────────────────────────────────────────────────────────────────────────────────────────
-// X vers la poupe, donc vers la Terre ; origine au bout du mât, sur l'axe. Tout est en parts de l'ouverture.
-/** Distance du bout du mât au moyeu où se tiennent les bras. */
-export const EMITTER_HUB = 1.2;
+// X vers la poupe, donc vers la Terre ; origine à la surface de la boule qui finit le mât, sur l'axe. Tout est en parts de l'ouverture.
 export function emitter(b: Builder, aperture: number, g: Grid, shade: number, dark: number, mirror: number): void {
   const A = aperture, axis = 3.4 * A, half = 0.62 * A;
-  rod(b, [-0.5 * A, 0, 0], [1.9 * A, 0, 0], 0.55 * A, 0.45 * A, g.round, shade);
-  torus(b, [EMITTER_HUB * A, 0, 0], 0.52 * A, 0.16 * A, { along: g.round, round: 8 }, dark);
+  rod(b, [-0.2 * A, 0, 0], [1.9 * A, 0, 0], 0.55 * A, 0.45 * A, g.round, shade);
+  rod(b, [-0.2 * A, 0, 0], [0.12 * A, 0, 0], 1.1 * A, 1.1 * A, g.round, dark);
+  torus(b, [1.2 * A, 0, 0], 0.5 * A, 0.08 * A, { along: g.round, round: 8 }, dark);
   // Premier axe : un plateau tournant. Second : une fourche, et le tube entre ses bras.
   rod(b, [1.9 * A, 0, 0], [2.15 * A, 0, 0], 0.7 * A, 0.7 * A, g.round, dark);
   for (const s of [-1, 1]) {

@@ -29,8 +29,12 @@ describe.each([['documentation', ark], ['corps agrandi', wider], ['mât et jupe 
     expect(minR).toBeLessThan(tube); expect(minR).toBeGreaterThan(tube - 4); expect(maxR).toBeGreaterThan(measure('mast-landers', state, from).minR);
   });
   it('pose le quai et la station sur la jupe, à l\'ombre, à distance du corps qui tourne', () => {
-    const attach = size.halfLength + size.corollaClearance, skirtAt = (r: number): number => -(attach + (r - size.corollaRadius) / (size.skirtRadius - size.corollaRadius) * (Math.abs(size.skirtX) - size.halfLength));
-    for (const id of ['shuttle-quay', 'shuttle-station', 'line-gantries']) for (const { x, r } of anchorsOf(id, state, from)) near(x, skirtAt(r), id, 0.01);
+    const attach = size.halfLength + size.corollaClearance, skirtAt = (r: number): number => -(attach + (r - size.corollaRadius) / (size.skirtRadius - size.corollaRadius) * (Math.abs(size.skirtX) - size.halfLength)), water = number('bouclier_eau.epaisseur', from);
+    // Une distance mesurée le long de l'axe, ramenée à la normale de la jupe.
+    const lean = (size.skirtRadius - size.corollaRadius) / Math.hypot(size.skirtRadius - size.corollaRadius, Math.abs(size.skirtX) - size.halfLength);
+    for (const id of ['shuttle-quay', 'shuttle-station', 'line-gantries']) for (const { x, r } of anchorsOf(id, state, from)) near(x, skirtAt(r) + water / lean, id, 0.01);
+    // Les pieds s'ancrent dans l'eau sans ressortir du côté des moteurs.
+    for (const id of ['shuttle-quay', 'shuttle-station', 'line-gantries']) { const deepest = Math.min(...measure(id, state, from).points.map((p) => (p.x - skirtAt(p.r)) * lean)); expect(deepest, id).toBeGreaterThan(0); expect(deepest, id).toBeLessThan(water); }
     // Droite d'ombre : du bord de la jupe au bord avant du corps.
     const edge = { x: -(Math.abs(size.skirtX) + size.corollaClearance), r: size.skirtRadius }, slope = (size.radius - edge.r) / (size.halfLength - edge.x);
     for (const id of LINE) for (const { x, r } of measure(id, state, from).points) {
@@ -48,7 +52,7 @@ describe.each([['documentation', ark], ['corps agrandi', wider], ['mât et jupe 
     near(max[0], number('navette.service_longueur') / 2, 'longueur', 0.05); expect(max[1] - min[1]).toBeLessThan(number('mat.diametre_interieur_poutre'));
   });
   it('met l\'émetteur à la pointe du mât, et un sas par tube', () => {
-    near(measure('emitter', state, from).maxX, size.sternTip, 'socle', 2);
+    const ball = measure('mast-nodes', state, from); near(measure('emitter', state, from).maxX, ball.minX, 'socle sur la boule', 1);
     expect(partOf('emitter', from).shape(state, 'haut')[0].mesh.bounds.radius).toBeLessThan(6 * number('communications.rayon_faisceau_emission'));
     const eyes = anchorsOf('mast-airlocks', state, from);
     expect(eyes.length).toBe(number('mat.nombre_poutres'));

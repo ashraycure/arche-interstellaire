@@ -43,9 +43,8 @@ constructions:
   - {piece: ice-stays, avec: [ice-stays, metal-sphere, ice-shield], raison: "haubans noués dans la sphère et au bord de la face avant de la glace"}
   - {piece: lander-moorings, avec: [mast, mast-landers], raison: "tunnel et bras, du tube du mât au dos du vaisseau"}
   - {piece: mast-airlocks, avec: [mast], raison: "bourrelet posé sur le tube"}
-  - {piece: emitter, avec: [corolla-stays, emitter-arms], raison: "socle pris dans le nœud des haubans, et tenu par ses bras"}
-  - {piece: emitter-arms, avec: [mast], raison: "chaque bras finit dans le bout d'un tube"}
-  - {piece: skirt, avec: [shuttle-quay, shuttle-station, line-gantries], raison: "pieds pris dans la jupe"}
+  - {piece: emitter, avec: [mast-nodes], raison: "socle posé sur la boule de la pointe"}
+  - {piece: skirt-back, avec: [shuttle-quay, shuttle-station, line-gantries], raison: "pieds ancrés dans l'épaisseur de la jupe, par la face qui regarde le corps"}
   - {piece: line-cables, avec: [line-gantries, shuttle-quay, shuttle-station, service-shuttle-frames], raison: "câbles portés par les portiques, ancrés aux deux bouts, et tenus par les poings des navettes"}
   - {piece: shuttle-quay, avec: [quay-rails, service-lights, service-shuttle-frames], raison: "garde-corps et feux du quai ; navette branchée au sas"}
   - {piece: quay-rails, avec: [quay-rails], raison: "lisses et montants"}
