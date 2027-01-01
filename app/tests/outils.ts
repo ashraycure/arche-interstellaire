@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import type { ArkState, Part, QualityLevel, Vec3 } from '../src/app/contracts.ts';
 import type { Dataset } from '../src/data/content.ts';
+import { expect } from 'vitest';
 import { createArk, instanceMatrix, type Ark } from '../src/model/index.ts';
 import { cross, dot, sub } from '../src/model/math.ts';
 
@@ -10,12 +11,17 @@ export const dataset = {
   parameters: read('parametres'), cells: read('carte'), river: read('fleuve'), biomes: read('milieux'), nomenclature: read('nomenclature'), content: read('contenu'),
 } as Dataset;
 export const ark = createArk(dataset);
+/** Une arche plus large et plus longue : toute pièce doit la suivre (décision D88). */
+export const wider = ark.withParameters({ 'corps.rayon': 5400, 'corps.longueur': 11000 });
+/** Valeur à un mètre près, sauf mention. */
+export const near = (value: number, expected: number, what: string, tolerance = 1): void =>
+  expect(Math.abs(value - expected), `${what} : ${value} au lieu de ${expected}`).toBeLessThanOrEqual(tolerance);
 
 /** Sommet placé : position sur l'axe et distance à l'axe. */
 export interface Placed { readonly x: number; readonly r: number; readonly instance: string }
-/** Tous les sommets des exemplaires d'une pièce, dans son référentiel. */
-export function placedVertices(part: Part, state: ArkState, level: QualityLevel = 'haut'): Placed[] {
-  const { mesh } = part.shape(state, level)[0], instances = part.placement(state), m = new Float64Array(16), p = mesh.positions, out: Placed[] = [];
+/** Tous les sommets des exemplaires d'une pièce, dans son référentiel. `eye` : la caméra, pour une pièce suiveuse, qui n'a sans elle aucun exemplaire. */
+export function placedVertices(part: Part, state: ArkState, level: QualityLevel = 'haut', eye?: Vec3): Placed[] {
+  const { mesh } = part.shape(state, level)[0], instances = part.placement(state, undefined, eye), m = new Float64Array(16), p = mesh.positions, out: Placed[] = [];
   const used = new Set(mesh.indices);
   for (let i = 0; i < instances.count; i++) {
     instanceMatrix(instances, i, [0, 0, 0], m);
@@ -37,11 +43,11 @@ const highest = (values: readonly number[]): number => values.reduce((a, b) => M
 /** Mesures d'une pièce : bornes, et rayons extrêmes à une position. */
 export function measure(id: string, state: ArkState, from: Ark = ark) {
   const points = placedVertices(partOf(id, from), state);
-  const near = (x: number, slack = 0.5): number[] => points.filter((p) => Math.abs(p.x - x) < slack).map((p) => p.r);
+  const around = (x: number, slack = 0.5): number[] => points.filter((p) => Math.abs(p.x - x) < slack).map((p) => p.r);
   return {
     empty: points.length === 0, points,
     minX: lowest(points.map((p) => p.x)), maxX: highest(points.map((p) => p.x)), minR: lowest(points.map((p) => p.r)), maxR: highest(points.map((p) => p.r)),
-    innerAt: (x: number): number => lowest(near(x)), outerAt: (x: number): number => highest(near(x)),
+    innerAt: (x: number): number => lowest(around(x)), outerAt: (x: number): number => highest(around(x)),
   };
 }
 

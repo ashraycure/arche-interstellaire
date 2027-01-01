@@ -22,9 +22,11 @@ Node 22.18 ou plus récent. Dans ce dossier :
 | `npm run build` | construit le site dans `dist/` |
 | `npm run compiler` | valide la documentation et le contenu, et écrit `genere/` |
 | `npm test` | compile, vérifie les types, puis passe tous les contrôles, sans navigateur |
+| `npm run balayage` | déplace une à une les valeurs que le modèle lit et dit ce qui ne suit pas ; compris dans `npm test` (voir « Balayer les valeurs ») |
 | `npm run capturer` | une image par étape du parcours, dans `captures/` (après `npm run build` ; options en tête de `outils/capturer.mjs`) |
 | `npm run mesurer` | rejoue le parcours et compare la fluidité au budget, sans fenêtre (après `npm run build`, machine au repos) |
 | `npm run controler-rendu` | compare l'image aux formules de référence, dans les deux modes de rendu, sans fenêtre (voir « Contrôler le rendu ») |
+| `node outils/vues-rendu.mjs --dossier <dossier> --detail` | chaque pièce du dehors à 45 km, 5 km, 50 m et au contact, avec ses comptes (voir « Détailler une pièce ») |
 | `npx vitest run tests/cotes.test.ts` | un seul fichier de contrôles, sur les données déjà compilées |
 
 La compilation dit ce qui ne va pas, fichier et champ, et n'écrit rien tant qu'il reste une erreur. Après un changement de cote, elle avertit de ce qui redit l'ancienne valeur (contrôles des calques et du simulateur, `liaisons.yaml`) sans s'arrêter ; `npm test` exige que tout soit remis d'accord.
@@ -41,12 +43,16 @@ La compilation dit ce qui ne va pas, fichier et champ, et n'écrit rien tant qu'
 | le rythme de la lecture automatique, les vitesses d'animation | `contenu/lecture.yaml` |
 | un texte de l'interface | `contenu/interface/fr.yaml` et `en.yaml`, mêmes clés |
 | un calque, un modèle du simulateur | `contenu/calques/`, `contenu/simulateur/` : voir leur `LISEZMOI.md` |
-| une couleur, une matière | `contenu/representation/matieres.yaml` |
+| une couleur, une matière | `contenu/representation/matieres/`, un fichier par groupe de pièces ; format dans son `LISEZMOI.md` |
+| un motif de matière (bourrelets, alvéoles…) | `src/render/materials/patterns/`, un fichier par motif |
+| la distance où les détails apparaissent | `contenu/representation/details.yaml` |
+| un nombre de dessin propre à un groupe de pièces | `contenu/representation/dessin/` ; format dans son `LISEZMOI.md` |
 | la finesse des formes, les niveaux de qualité | `contenu/representation/finesse.yaml`, `qualite.yaml` |
 | la lumière du dedans et du dehors, l'exposition, le voile d'air, le fond d'étoiles | `contenu/representation/lumiere.yaml` |
 | un choix de dessin (jeu entre pièces, silhouette, ville) | `contenu/representation/maquette.yaml` |
 | le rythme du passage de la corolle à la proue | `contenu/representation/bascule.yaml` |
 | ce qui suit quand le corps change de taille | `contenu/representation/liaisons.yaml` |
+| ce qui ne suit pas quand une valeur change, et pourquoi | `contenu/representation/ecarts.yaml` ; règles du contrôle : `balayage.yaml` |
 | pourquoi un élément n'est pas montré | `contenu/representation/couverture.yaml` |
 
 Rien de ce qui est dans `contenu/representation/` n'est une donnée de l'auteur de l'arche.
@@ -129,11 +135,105 @@ Dans l'adresse de la page :
 
 ## Contrôler le rendu
 
-`npm run controler-rendu` ouvre un navigateur sans fenêtre et lit l'écran : éclairement (corps arrêté et tourné), ombre, voile d'air, secteur ouvert, bourrelets, moteurs, haubans, toile des voiles, blanc de référence, courbe de tons, égalité des deux modes, console sans erreur. Il sort en erreur si un écart dépasse sa limite. `-- --panne corps` (ou `profil`, `air`, `bourrelets`, `secteur`, `moteurs`, `cables`, `voiles`, `tons`, `cadrage`, `decoupe`, `couture`, `avant`) introduit une faute volontaire : le contrôle concerné doit alors échouer.
+`npm run controler-rendu` ouvre un navigateur sans fenêtre et lit l'écran : éclairement (corps arrêté et tourné), ombre, voile d'air, secteur ouvert, bourrelets, moteurs, haubans, toile des voiles, blanc de référence, courbe de tons, égalité des deux modes, console sans erreur. Il sort en erreur si un écart dépasse sa limite. `-- --panne corps` (ou `profil`, `air`, `bourrelets`, `secteur`, `moteurs`, `cables`, `voiles`, `tons`, `cadrage`, `decoupe`, `couture`, `avant`, `portee`, `fondu`, `suiveuse`, `grain`) introduit une faute volontaire : le contrôle concerné doit alors échouer. Les contrôles sont dans `outils/rendu/controles/`, un fichier par groupe ; `-- --groupes corps,mat` n'en passe que certains, et `--rendu webgl2` qu'un mode.
 
-Pour regarder le rendu sans parcours ni interface : `npm run dev`, puis `/dev-rendu.html?vue=corolle` (vues dans `src/render/dev/views.ts`). `node outils/vues-rendu.mjs --dossier <dossier>` les capture toutes, avec leurs comptes.
+Pour regarder le rendu sans parcours ni interface : `npm run dev`, puis `/dev-rendu.html?vue=corolle` ou `/dev-rendu.html?piece=moteurs&distance=50m` (vues dans `src/render/dev/views/`, un fichier par groupe). `node outils/vues-rendu.mjs --dossier <dossier>` capture toutes les vues, avec leurs comptes.
 
-Règles des matériaux (`src/render/materials/`) : tout calcul s'écrit une fois, en nœuds, avec les fonctions de `graph.ts` ; ce qui ne varie que d'une pièce à l'autre (couleur, rugosité, métal, émission) passe par les exemplaires et n'ajoute pas de matériau ; un calcul nouveau a son contrôle chiffré.
+Règles des matériaux (`src/render/materials/`) : tout calcul s'écrit une fois, en nœuds, avec les fonctions de `graph.ts` ; ce qui ne varie que d'une pièce à l'autre (couleur, rugosité, métal, émission, opacité, portée d'un fondu) passe par les exemplaires et n'ajoute pas de matériau, et c'est le seul chemin : tout autre réglage, celui d'un motif compris, est une constante du programme, et chaque valeur différente en compile un ; un calcul nouveau a son contrôle chiffré.
+
+## Détailler une pièce
+
+Une pièce se regarde de 45 km comme au contact, sans que rien n'apparaisse d'un coup et sans rien coûter de loin. Trois moyens, du moins cher au plus cher.
+
+**Un motif de matière.** Un fichier dans `src/render/materials/patterns/`, une ligne dans son `index.ts`. Il déclare ses réglages, que la compilation vérifie, et rend ce qu'il change parmi la normale, la couleur, l'émission, la rugosité et l'opacité ; il peut aussi déplacer les sommets. Le vocabulaire lui est passé (`vocabulary.ts` : opérations, `blurred`, `covered`, `tilt`, `valueNoise`, `fractalNoise`, `cellHash`) : il n'importe pas le moteur. Modèle à suivre : `grain.ts`. Un motif répété doit se fondre en sa moyenne avant de passer sous le pixel.
+
+**Une pièce à portée.** Elle donne la taille de son plus petit détail, tirée des paramètres :
+
+```ts
+make({
+  id: 'walkway-rails', element: 'passerelle', frame: 'body', material: 'walkway', cut: true,
+  smallest: railDiameter, fades: true,       // dessinée à moins de 1800 fois cette taille, et fondue avant la fin
+  shape: { fill: fineRails, coarser: [{ loses: railDiameter * 2, fill: coarseRails }] },   // niveaux de détail, facultatifs
+  placement: { list: … },
+})
+```
+
+La distance se compte depuis la sphère qui entoure **tous** les exemplaires : une pièce répandue sur toute l'arche est donc toujours à portée. Dans ce cas, c'est une pièce suiveuse qu'il faut. `fades` rend la pièce transparente à l'approche de sa limite ; sans lui, choisir une taille honnête suffit.
+
+**Une pièce suiveuse.** Un morceau de vraie forme, le même maillage, que l'on replace près de la caméra :
+
+```ts
+placement: { follow: { step: pitch / 8, most: 3, place(out, eye) {
+  if (eyeRadius(eye) > radius + reach) return;                       // trop loin : aucun exemplaire
+  const x = snapToPeriod(eye[0], pitch, firstRidge, -L, L);          // saute d'une période entière : cela ne se voit pas
+  out.addAround(x, radius, snapToPeriod(eyeLongitude(eye), turn));
+} } }
+```
+
+`eye` est dans le référentiel de la pièce. `place` tourne à chaque image : ni tableau, ni objet, ni fonction créés dedans. Le maillage se dessine autour de son propre point d'attache, pas depuis l'axe de l'arche, pour rester exact au millimètre. Aides : `src/model/follow.ts` (`snapToPeriod`, `reliefShare`, `nearestInLattice`). Exemples complets et contrôlés : `src/render/dev/samples.ts`.
+
+Après tout changement : `node outils/vues-rendu.mjs --dossier <dossier> --pieces <groupe>`, et regarder les images.
+
+### Qui tient quels fichiers
+
+| Groupe | Modèle, `src/model/parts/` | Vues, `src/render/dev/views/` | Autres fichiers du groupe |
+|---|---|---|---|
+| `corps` : coque, fonds, col, paroi axiale, passerelles | `hull.ts` | `body.ts` | |
+| `coupe` : paroi en coupe | `cutaway.ts` | `cutaway.ts` | |
+| `liaisons` : quais, navettes, station, émetteur | `links.ts` | `links.ts` | |
+| `propulsion` : corolle, moteurs, haubans | `propulsion.ts` | `propulsion.ts` | `src/model/petal-paving.ts`, `patterns/hexagons.ts` |
+| `mat` : mât, palier, sphère des métaux | `mast.ts` | `mast.ts` | |
+| `boucliers` : glace et ses câbles, bouclier d'eau, télescopes, radars | `shields.ts` | `shields.ts` | `src/model/ice.ts` |
+| `ciel` : étoiles, lumière du dehors | | `sky.ts` | `src/render/stars.ts`, `materials/stars.ts`, `materials/exterior-light.ts`, `contenu/representation/lumiere.yaml` |
+| `monde-interieur`, région de l'axe comprise | `world.ts`, `axis.ts` | `interior.ts` | |
+
+Chaque groupe a aussi, à son nom : `contenu/representation/matieres/<groupe>.yaml` (sauf `ciel`), `contenu/representation/dessin/<groupe>.yaml` au besoin, `outils/rendu/controles/<groupe>.mjs`, `tests/groupes/<groupe>.test.ts`.
+
+**Communs, à ne toucher que pour ajouter une ligne** : `materials/patterns/index.ts` ; `contenu/representation/couverture.yaml` et `maquette.yaml` ; `tests/independance.test.ts` (nombres admis dans un fichier du modèle) ; `contenu/elements/`, où un groupe peut aussi créer son fichier.
+
+**Communs, à ne pas toucher sans le dire** : `src/app/contracts.ts`, `src/model/parts/part.ts`, `mesh.ts`, `follow.ts`, `index.ts`, `anchors.ts` ; `src/render/viewer.ts`, `part-object.ts`, `levels.ts`, `materials/` hors des fichiers ci-dessus ; `outils/compilation/` ; les fichiers `index` des vues et des contrôles, où chaque groupe est déjà inscrit ; `contenu/representation/details.yaml`, `finesse.yaml`, `qualite.yaml`.
+
+## Balayer les valeurs
+
+Le visiteur pourra changer toute valeur de l'arche. Le balayage vérifie que les pièces suivent : chaque nombre que le modèle lit, et chaque nombre dont il dépend, est déplacé seul de 10 % vers le haut puis vers le bas (d'une unité pour un nombre de pièces), l'arche est refaite en mémoire, et des invariants généraux sont vérifiés. Les valeurs sont relevées à l'exécution : une valeur lue demain par une pièce nouvelle y entre d'elle-même. Une valeur que le projet a déduite d'autres, déplacée seule, contredit sa propre formule : ses défauts ne sont donnés que pour information (`--tout`), sauf si l'arche ne se calcule plus. Un calcul de plus de dix secondes est tenu pour sans fin.
+
+**Pendant qu'on travaille sur une pièce** :
+
+```
+npm run compiler                                          après un changement dans contenu/
+npm run balayage -- --pieces skirt,rear-cone              ces pièces et ce qu'elles touchent
+npm run balayage -- --pieces skirt --valeurs "^corps\."   et seulement ces valeurs
+npm run balayage -- --pieces skirt --tout                 montre aussi ce qui est déjà inscrit
+```
+
+Avant de rendre, `npm run balayage` sans option : les masses volumiques, les parts et l'encombrement ne se jugent que sur l'arche entière. `--complet` ajoute un déplacement de 30 %, pour information, hors de la liste ; `--bilan` donne les valeurs lues, leurs effets et les nombres en dur des formules.
+
+Durées mesurées, sur huit fils d'un processeur à vingt-quatre :
+
+| Mode | Durée |
+|---|---|
+| `--pieces skirt,rear-cone --valeurs "^(corps\|arche\|corolle)"` | 3 s |
+| `npm run balayage`, toute l'arche | 35 s, dont une quinzaine à attendre les calculs sans fin du pavage des pétales |
+| `npm run balayage -- --complet` | 1 min |
+| `npm test`, balayage compris | 1 min |
+
+**Lire un défaut** : `valeur | contrôle | sujet : ↑ mesure ; ↓ mesure` (↑ vers le haut, ↓ vers le bas). La valeur `documentation` désigne un défaut présent sans rien déplacer. `corps.profil_fond#2` est la deuxième colonne de la table, `relief.longitudes#2` le deuxième nombre de la liste.
+
+| Contrôle | En défaut quand |
+|---|---|
+| `calcul` | une erreur, un nombre non fini, un maillage malsain, une pièce disparue, une grandeur qui change de signe |
+| `traversee` | deux pièces se percent de plus d'un mètre, ou l'une est enfermée dans l'autre ou dans le corps |
+| `contact` | deux pièces qui se tiennent par construction (`balayage.yaml`) ne se touchent plus |
+| `jeu` | l'écart fixé par le document 02 entre une pièce fixe et le corps n'est plus tenu |
+| `cable_libre` | plus de bouts de câbles qu'avant ne touchent rien |
+| `cone_ombre`, `silhouette` | une pièce sort du cône d'ombre ; une pièce qui en touchait le bord ne le touche plus |
+| `encombrement`, `ordre_axial` | le rayon ou la longueur hors tout ne suit pas ; deux pièces ont changé d'ordre le long de l'axe |
+| `masse_volumique`, `parts`, `symetrie` | une matière change de densité ; des parts ne font plus un ; un nombre de pièces ne suit pas l'ordre de symétrie |
+| `sans_effet` | le modèle lit la valeur, et aucune pièce n'en dépend |
+
+**Corriger, sinon inscrire.** D'abord la pièce, ou une liaison dans `liaisons.yaml` ; une liaison ne remplace pas une formule de la documentation, qui se corrige là-bas. Ce qui reste s'écrit dans `contenu/representation/ecarts.yaml`, d'après les lignes que la commande propose. `sort` dit qui s'en charge : `etape` (l'extérieur, dans l'étape en cours), `P4` (l'intérieur), `P7` (relation générale ; `famille` est alors obligatoire), `admis` (rien à corriger, la raison dit pourquoi). Le contrôle échoue aussi quand une ligne n'a plus de défaut : la retirer fait partie de la correction. Deux pièces qui se percent par construction se déclarent dans `balayage.yaml`, `constructions`.
+
+Ce que le balayage ne voit pas : une paire déclarée par construction qui se percerait davantage ; un défaut de moins d'un mètre ; ce qui n'arrive qu'entre les états examinés (`sweepStates`) ; un réglage de `representation/` mal choisi tant qu'il ne casse aucun invariant.
 
 ## Arborescence
 
@@ -150,7 +250,7 @@ src/render/   Babylon.js : moteur, passes, matériaux, pièces, désignation, qu
 src/ui/       interface visiteur : textes, frise, fiches, lieux, style. Entrée : index.ts
 src/app/      aussi : experience.ts (relie tout à un afficheur), view-controls.ts (gestes dans une vue), hooks.ts (crochets window.__arche), bench.ts (?banc=1), dev/ (page de développement)
 src/main.ts   assemblage
-tests/        contrôles sous node
+tests/        contrôles sous node ; balayage/ : valeurs, formes, invariants, liste
 ```
 
 `src/data/`, `src/model/` et `src/tour/` n'importent jamais le moteur de rendu : un contrôle le vérifie.

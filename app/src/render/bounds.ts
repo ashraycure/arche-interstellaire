@@ -2,8 +2,8 @@
 import type { Instances, Mesh, Part } from '../app/contracts.ts';
 
 /** Quatre nombres par exemplaire : centre dans le référentiel de la pièce, rayon. Récrit `reuse` s'il est assez grand. */
-export function instanceSpheres({ count, anchors, quaternions: q, scales: s }: Instances, { bounds }: Mesh, reuse: Float64Array): Float64Array {
-  const spheres = reuse.length < 4 * count ? new Float64Array(4 * count) : reuse, [cx, cy, cz] = bounds.center, { radius } = bounds;
+export function instanceSpheres({ count, anchors, quaternions: q, scales: s }: Instances, { bounds }: Pick<Mesh, 'bounds'>, reuse: Float64Array): Float64Array {
+  const spheres = reuse.length < 4 * count ? new Float64Array(4 * count) : reuse, { center, radius } = bounds, cx = center[0], cy = center[1], cz = center[2];
   for (let i = 0; i < count; i++) {
     const vx = cx * s[3 * i], vy = cy * s[3 * i + 1], vz = cz * s[3 * i + 2], a = q[4 * i], b = q[4 * i + 1], c = q[4 * i + 2], w = q[4 * i + 3];
     const tx = 2 * (b * vz - c * vy), ty = 2 * (c * vx - a * vz), tz = 2 * (a * vy - b * vx);

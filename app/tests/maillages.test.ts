@@ -4,6 +4,8 @@ import type { ArkState, Mesh, Part, StateVariable } from '../src/app/contracts.t
 import { createArk, partChanges } from '../src/model/index.ts';
 import { ark, crossings, dataset, measure, partOf, placedTriangles, radiusWithin } from './outils.ts';
 
+/** Œil donné aux pièces suiveuses : au ras de la coque. */
+const EYE = [10, -ark.geometry.size.radius - 10, 0] as const;
 const open = { longitude: -60, width: 60 };
 const states: [string, ArkState][] = [
   ['départ', ark.stateAt(0)], ['ouvert', { ...ark.stateAt(0), opening: open }], ['début de A2', ark.voyageState('a2')], ['creux en partie vidé', ark.stateAt(330)],
@@ -33,9 +35,9 @@ describe.each(states)('%s', (_, state) => {
     const faults: string[] = [];
     for (const part of ark.parts) {
       for (const level of ['bas', 'moyen', 'haut'] as const) for (const { mesh } of part.shape(state, level)) faults.push(...meshFaults(mesh).map((f) => `${part.id}, ${level} : ${f}`));
-      const i = part.placement(state);
-      if (i.ids.length !== i.count || new Set(i.ids).size !== i.count) faults.push(`${part.id} : noms d'exemplaires`);
-      if (i.anchors.length !== 3 * i.count || i.quaternions.length !== 4 * i.count || i.scales.length !== 3 * i.count) faults.push(`${part.id} : tailles`);
+      const i = part.placement(state, undefined, EYE), room = part.follows ? i.ids.length : i.count;
+      if (i.ids.length !== room || i.count > room || new Set(i.ids).size !== room) faults.push(`${part.id} : noms d'exemplaires`);
+      if (i.anchors.length !== 3 * room || i.quaternions.length !== 4 * room || i.scales.length !== 3 * room) faults.push(`${part.id} : tailles`);
       if (![i.anchors, i.quaternions, i.scales].every((a) => a.every(Number.isFinite))) faults.push(`${part.id} : exemplaires non finis`);
       for (let k = 0; k < i.count; k++) if (Math.abs(Math.hypot(...i.quaternions.subarray(4 * k, 4 * k + 4)) - 1) > 1e-9) faults.push(`${part.id} : quaternion ${k}`);
     }
@@ -44,8 +46,8 @@ describe.each(states)('%s', (_, state) => {
 });
 
 const snapshot = (part: Part, state: ArkState): string => {
-  const { mesh } = part.shape(state, 'bas')[0], i = part.placement(state);
-  return JSON.stringify([mesh.positions, mesh.normals, mesh.indices, i.anchors, i.quaternions, i.scales].map((a) => Buffer.from(a.buffer, a.byteOffset, a.byteLength).toString('base64')));
+  const i = part.placement(state, undefined, EYE);
+  return JSON.stringify([...part.shape(state, 'bas').flatMap(({ mesh }) => [mesh.positions, mesh.normals, mesh.indices]), i.anchors, i.quaternions, i.scales].map((a) => Buffer.from(a.buffer, a.byteOffset, a.byteLength).toString('base64')));
 };
 
 it('est déterministe : deux arches, mêmes octets', () => {

@@ -196,6 +196,42 @@ export function createInstances(list: readonly InstanceSpec[]): Instances {
   return { count, ids: list.map((i) => i.id), anchors, quaternions, scales, colors };
 }
 
+/**
+ * Exemplaires d'une pièce suiveuse : une place réservée une fois pour toutes, récrite à chaque appel. Rien ne s'y alloue.
+ * Le nom d'un exemplaire est celui de sa place dans la liste, pas de l'objet qu'il montre.
+ */
+export class InstanceWriter implements Instances {
+  count = 0;
+  readonly ids: readonly string[];
+  readonly anchors: Float64Array;
+  readonly quaternions: Float64Array;
+  readonly scales: Float32Array;
+  readonly colors = null;
+
+  constructor(most: number, name: string) {
+    this.ids = Array.from({ length: most }, (_, k) => `${name}-${k}`);
+    this.anchors = new Float64Array(3 * most); this.quaternions = new Float64Array(4 * most); this.scales = new Float32Array(3 * most);
+  }
+  get full(): boolean { return this.count >= this.ids.length; }
+
+  /** Ajoute un exemplaire ; sans effet s'il n'y a plus de place. Quaternion : x, y, z, w. */
+  add(x: number, y: number, z: number, qx = 0, qy = 0, qz = 0, qw = 1, sx = 1, sy = sx, sz = sx): void {
+    if (this.full) return;
+    const { anchors, quaternions, scales } = this, k = this.count++;
+    anchors[3 * k] = x; anchors[3 * k + 1] = y; anchors[3 * k + 2] = z;
+    quaternions[4 * k] = qx; quaternions[4 * k + 1] = qy; quaternions[4 * k + 2] = qz; quaternions[4 * k + 3] = qw;
+    scales[3 * k] = sx; scales[3 * k + 1] = sy; scales[3 * k + 2] = sz;
+  }
+  /**
+   * Ajoute un exemplaire posé à (x, r, longitude). Son maillage est dessiné comme à la longitude 0, mais depuis ce point : X vers la proue,
+   * -Y en s'éloignant de l'axe, Z vers l'est. Partir de ce point, et non de l'axe, garde au maillage toute sa précision.
+   */
+  addAround(x: number, r: number, lon: number, size = 1): void {
+    const half = lon * DEG / 2, c = Math.cos(half), s = Math.sin(half), cos = c * c - s * s, sin = 2 * s * c;
+    this.add(x, -r * cos, r * sin, -s, 0, 0, c, size);
+  }
+}
+
 /** Une disposition répétée autour de l'axe : noms de tous les exemplaires, et tours à faire depuis celle de référence. */
 export interface Ring { readonly ids: readonly string[]; readonly turns: Float64Array }
 /** `count` tours égaux ; un nom par tour et par exemplaire de référence, dans cet ordre. */

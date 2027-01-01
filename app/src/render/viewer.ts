@@ -70,6 +70,8 @@ export class BabylonViewer implements Viewer {
   private readonly sun: DirectionalLight;
   private readonly counting;
   private readonly objects: readonly PartObject[];
+  /** Celles dont la place dépend de la caméra. */
+  private readonly followers: readonly PartObject[];
   /** Fond d'étoiles ; absent des contrôles, qui veulent un fond noir. */
   private readonly stars;
   /** Pour chaque variable d'état : les pièces dont elle change la place, et celles dont elle change la forme. */
@@ -105,6 +107,8 @@ export class BabylonViewer implements Viewer {
   private settled = true;
   private seam: Seam = { edge: 0, under: 0 };
   private readonly spot = new Float64Array(3);
+  /** L'œil dans chacun des deux référentiels, récrit à chaque image : pour les pièces suiveuses. */
+  private readonly eyes = { fixed: new Float64Array(3), body: new Float64Array(3) };
   private renderScale: number;
   private disposed = false;
 
@@ -135,7 +139,8 @@ export class BabylonViewer implements Viewer {
     sun.shadowFrustumSize = shadowWidth; sun.shadowMinZ = 0; sun.shadowMaxZ = shadowDepth;
 
     this.objects = [...ark.parts, ...(options.extraParts ?? [])].map((part) =>
-      new PartObject(part, ark.materials[part.material], scene, part.frame === 'body' ? this.body : null, this.applied, this.level, plain, ark.parts.includes(part)));
+      new PartObject(part, ark.materials[part.material], scene, part.frame === 'body' ? this.body : null, this.applied, this.level, plain, ark.parts.includes(part), ark.data.content.representation.details.hysteresis));
+    this.followers = this.objects.filter((object) => object.part.follows);
     this.tracker = new AnchorTracker(ark, this.screen, this.objects);
     const { starCount, starBrightness } = ark.light.settings;
     this.stars = plain ? null : createStars(scene, createStarMaterial(scene, this.shared), starCount, starBrightness);
@@ -352,13 +357,16 @@ export class BabylonViewer implements Viewer {
     // Corps fermé : du dehors on ne voit rien du monde intérieur, et du dedans rien du dehors. La paroi elle-même laisse voir les deux.
     const place = state.opening.width > 0 ? 'wall' : this.ark.region(bodyEye), hidden = place === 'habitat' ? 'exterior' : place === 'wall' ? null : 'interior';
     this.tracker.hidden = hidden;
+    if (this.followers.length) this.leadFollowers(eye, bodyEye);
+    const stretch = this.options.fault === 'portee' ? 1.1 : 1;
     drawn.begin(); casters.begin();
     for (const object of this.objects) {
       const { center: c, radius, node } = object, turning = object.part.frame === 'body';
       if (all) { drawn.add(node); if (this.casts(object)) casters.add(node); continue; }
-      if (object.empty) continue;
+      if (object.vacant) continue;
       // Centre de la pièce depuis la caméra, dans le référentiel fixe : rotation de -angle autour de x, comme bodyQuaternion.
       const x = c[0] - eye[0], y = (turning ? c[1] * cos + c[2] * sin : c[1]) - eye[1], z = (turning ? c[2] * cos - c[1] * sin : c[2]) - eye[2];
+      if (object.graded && !object.approach((Math.hypot(x, y, z) - radius) * stretch)) continue;
       const f = x * forward[0] + y * forward[1] + z * forward[2], r = x * right[0] + y * right[1] + z * right[2], u = x * up[0] + y * up[1] + z * up[2];
       if (!(object.enclosed && object.material.lighting === hidden) && f > -radius && r - f * east < radius * normEast && f * west - r < radius * normWest && u - f * north < radius * normNorth && f * south - u < radius * normSouth) drawn.add(node);
       if (shadowCenter && this.casts(object) && Math.hypot(c[0] - shadowCenter[0], c[1] - shadowCenter[1], c[2] - shadowCenter[2]) < reach + radius) casters.add(node);
@@ -369,6 +377,13 @@ export class BabylonViewer implements Viewer {
     drawn.end(); casters.end();
     this.pipeline.setShadowsActive(all || shadowCenter !== null);
     this.placeMarks(all, cos, sin);
+  }
+
+  /** Donne l'œil aux pièces suiveuses. Seules celles qui ont à bouger sont replacées ; rien ne s'alloue. */
+  private leadFollowers(eye: Vec3, bodyEye: Vec3): void {
+    const { eyes, followers, applied } = this, late = this.options.fault === 'suiveuse' ? 3 : 0;
+    for (let k = 0; k < 3; k++) { eyes.fixed[k] = eye[k] + late; eyes.body[k] = bodyEye[k] + late; }
+    for (let k = 0; k < followers.length; k++) followers[k].follow(eyes[followers[k].part.frame], applied); // `for…of` allouerait un itérateur
   }
 
   /** Silhouettes à dessiner, et cercle autour d'un élément minuscule. Rien à faire quand aucun élément n'est mis en avant. */
@@ -464,6 +479,8 @@ export class BabylonViewer implements Viewer {
 
   /** Programmes de matériaux en service : diagnostic. */
   get materialCount(): number { return this.materials.count; }
+  /** Programmes de matériaux employés par la dernière image, fond d'étoiles compris : diagnostic. */
+  get drawnMaterialCount(): number { return new Set(this.drawn.meshes.map((mesh) => mesh.material)).size; }
 
   dispose(): void {
     if (this.disposed) return;

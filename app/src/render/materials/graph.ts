@@ -56,6 +56,7 @@ const unary = (name: keyof typeof TrigonometryBlockOperations) => (a: Source): N
 
 export const add = binary(AddBlock, 'add'), sub = binary(SubtractBlock, 'sub'), mul = binary(MultiplyBlock, 'mul'), div = binary(DivideBlock, 'div');
 export const max = binary(MaxBlock, 'max'), min = binary(MinBlock, 'min'), dot = binary(DotBlock, 'dot'), cross = binary(CrossBlock, 'cross');
+export const floor = unary('Floor');
 export const abs = unary('Abs'), exp = unary('Exp'), sqrt = unary('Sqrt'), fract = unary('Fract'), sign = unary('Sign'), degrees = unary('Degrees');
 export const length = (a: Node): Node => connect(new LengthBlock('length'), [a]).output;
 export const normalize = (a: Node): Node => connect(new NormalizeBlock('normalize'), [a]).output;
@@ -90,6 +91,8 @@ export function split(vector: Node): VectorSplitterBlock {
   vector.connectTo(type === Types.Vector2 ? block.xyIn : type === Types.Vector4 || type === Types.Color4 ? block.xyzw : block.xyzIn);
   return block;
 }
+/** Les coordonnées d'un point du plan (deux) ou de l'espace (trois). */
+export const coordinates = (p: Node): readonly Node[] => { const { x, y, z, xyIn } = split(p); return xyIn.isConnected ? [x, y] : [x, y, z]; };
 /** Dérivées à l'écran : `dx` et `dy`. */
 export const derivatives = (value: Node): DerivativeBlock => connect(new DerivativeBlock('derivative'), [value]);
 /** Étendue d'une valeur sur un pixel : |dx| + |dy|. */
@@ -105,7 +108,7 @@ export function transform(matrix: Node, vector: Node, direction = false): Transf
 }
 
 /** Écarte le fragment quand value < cutoff. À déclarer comme nœud de sortie du matériau. */
-export const discardBelow = (value: Node, cutoff: Node): DiscardBlock => connect(new DiscardBlock('discard'), [value, cutoff]);
+export const discardBelow = (value: Node, cutoff: Source): DiscardBlock => connect(new DiscardBlock('discard'), [value, cutoff]);
 
 /** Attribut de sommet ou d'exemplaire. Le type n'est à donner que pour les attributs propres au projet. */
 export function attribute(name: string, type?: ValueType): Node {

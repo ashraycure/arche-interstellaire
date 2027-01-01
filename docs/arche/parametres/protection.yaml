@@ -88,7 +88,7 @@ parametres:
     etat: actuel
     date: "2019-02"
     sources: [t55774363-046, t55774363-048]
-    formule: "{bouclier_eau.inclinaison_jupe} - pi/6"
+    formule: "{bouclier_eau.inclinaison_jupe} - {corolle.angle_axe}"
     visuel: true
     note: "Pétales à 30° de l'axe, jupe à 60°, tous deux vers l'arrière."
     historique:

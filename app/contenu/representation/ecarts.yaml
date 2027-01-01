@@ -1,0 +1,60 @@
+# Ce qui ne suit pas quand une valeur de l'arche change, et pourquoi. Trouvé par le balayage (npm run balayage) ; npm test échoue si un défaut
+# manque ici, ou si une ligne n'a plus de défaut. Mode d'emploi : LISEZMOI.md, « Balayer les valeurs ».
+#
+# valeurs : ce qui est déplacé ; « documentation » pour un défaut présent sans rien déplacer. sujets : pièces, ou paires « a + b ».
+# Chaque valeur de la ligne est en défaut pour chaque sujet.
+# sort : etape (l'extérieur, à corriger dans l'étape en cours) | P4 (l'intérieur) | P7 (relation générale, avec sa famille) | admis (rien à corriger)
+# famille : valeur_donnee | boucle | modele | deduite_ou_fichier, les quatre de l'étape P7 (docs/projet/05-sessions.md)
+ecarts:
+  # ─── Extérieur : corolle et haubans ───
+  - {valeurs: [documentation], controle: traversee, sujets: [corolla-stays + rear-cone], sort: etape, raison: "les haubans traversent le cône du bouclier d'eau, sans ouverture dessinée"}
+  - {valeurs: [documentation], controle: traversee, sujets: [corolla-stays + ice-shield, corolla-stays + ice-stays, ice-shield + rear-cone], sort: etape, raison: "pendant le passage, la corolle se remonte à la proue avant que la glace en soit partie : ordre de bascule.yaml"}
+  - {valeurs: [documentation], controle: cone_ombre, sujets: [petal-slab, petal-cells, corolla-stays], sort: admis, raison: "la droite passe au milieu du grand bord, à 8000 m de l'axe ; un pétale est plat, ses coins sont plus loin (8234 m), et son dos aussi"}
+  - {valeurs: [documentation], controle: encombrement, sujets: [rayon hors tout, rayon pendant le passage de la corolle], sort: admis, raison: "de même : la documentation mesure au milieu du grand bord"}
+  - {valeurs: [petale.longueur, petale.surface, petale.nombre_hexagones, petale.largeur_hexagone, petale.grand_cote], controle: calcul, sujets: [modele], sort: etape, raison: "le pavage d'un pétale cherche un compte exact d'hexagones ; s'il ne le trouve pas, il rétrécit la maille sans fin"}
+  - {valeurs: [petale.grand_cote], controle: calcul, sujets: [petale.intervalle_exterieur], sort: etape, raison: "au-delà de 4290 m environ, douze pétales ne tiennent plus côte à côte : borne à poser, ou nombre à relier"}
+  - {valeurs: [petale.grand_cote], controle: traversee, sujets: [petal-slab + petal-slab], sort: etape, raison: "de même : deux pétales voisins se touchent"}
+  - {valeurs: [petale.grand_cote], controle: cone_ombre, sujets: [petal-cells], sort: admis, raison: "les coins s'écartent avec la largeur du pétale, la droite se mesure au milieu"}
+  - {valeurs: [petale.grand_cote], controle: encombrement, sujets: [rayon pendant le passage de la corolle], sort: admis, raison: "de même"}
+  - {valeurs: [corolle.nombre_petales, cables.haubans_corolle_nombre, petale.decalage_angulaire], controle: traversee, sujets: [corolla-stays + petal-cells], sort: etape, raison: "les haubans sont placés dans les vides de douze pétales décalés d'un demi-pas ; ni leur nombre ni leur place ne suivent"}
+  - {valeurs: [corolle.nombre_petales, cables.haubans_corolle_nombre, petale.decalage_angulaire], controle: cable_libre, sujets: [corolla-stays], sort: etape, raison: "de même : les pattes d'oie ne trouvent plus les pétales"}
+  - {valeurs: [arche.symetrie], controle: symetrie, sujets: [mast, bearing-rings, petal-slab, petal-cells, corolla-stays, telescopes, radars], sort: etape, raison: "les nombres de poutres, de pétales, de haubans, de télescopes et de radars ne sont pas reliés à l'ordre de symétrie ; les bagues ont 72 segments fixes"}
+  # ─── Extérieur : glace, sphère, mât ───
+  - {valeurs: [bouclier_carburant.rayon_avant], controle: cone_ombre, sujets: [ice-shield, ice-stays], sort: admis, raison: "le rayon avant est lié à la droite du cône d'ombre (liaisons.yaml) : déplacé seul, il en sort par définition"}
+  - {valeurs: [bouclier_carburant.rayon_avant], controle: silhouette, sujets: [ice-shield, ice-stays], sort: admis, raison: "de même, dans l'autre sens : l'arête rentre sous la droite"}
+  - {valeurs: [bouclier_carburant.longueur_logee], controle: traversee, sujets: [corps + ice-shield], sort: etape, raison: "plus longue que le creux, la glace entre dans le col : borne à poser"}
+  - {valeurs: [bouclier_carburant.longueur_logee], controle: jeu, sujets: [ice-shield + neck], sort: etape, raison: "de même"}
+  - {valeurs: [documentation], controle: traversee, sujets: [ice-stays + mast], sort: etape, raison: "les haubans de proue convergent vers la sphère et accrochent le bout du mât, 100 m avant elle"}
+  - {valeurs: [documentation], controle: traversee, sujets: [mast + metal-sphere, bearing + metal-sphere, bearing-rings + metal-sphere], sort: etape, raison: "en passant à la poupe, la sphère de 70 m glisse sur l'axe à travers le palier et les bouts du mât, larges de 58 m"}
+  - {valeurs: [moyeu.diametre_evidement], controle: traversee, sujets: [neck + water-jacket], sort: etape, raison: "le rayon du Moyeu n'est pas relié à celui du col où il est logé : à 450 m, les deux surfaces se confondent"}
+  # ─── Intérieur ───
+  - {valeurs: [documentation], controle: traversee, sujets: [caps-outer + relief-0, caps-outer + relief-1, caps-outer + relief-2], sort: P4, raison: "le bout des reliefs dépasse la face du fond tournée vers l'espace"}
+  - {valeurs: [documentation], controle: traversee, sujets: [cabin-lines + relief-1, cabin-lines + cold-tent], sort: P4, raison: "les lignes de cabines traversent la roche et la toile de la tente, sans passage dessiné"}
+  - {valeurs: ["relief.longitudes#1", "relief.longitudes#2", "relief.longitudes#3"], controle: calcul, sujets: [modele], sort: P4, raison: "les cases de flanc viennent de la carte : un relief déplacé n'en trouve plus"}
+  - {valeurs: ["voile_climatique.longitudes#1"], controle: contact, sujets: [climate-veils + relief-0], sort: P4, raison: "les voiles et les reliefs ont chacun leur liste de longitudes, sans relation entre elles"}
+  - {valeurs: ["voile_climatique.longitudes#2"], controle: contact, sujets: [climate-veils + relief-1], sort: P4, raison: "de même"}
+  - {valeurs: ["voile_climatique.longitudes#3"], controle: contact, sujets: [climate-veils + relief-2], sort: P4, raison: "de même"}
+  - {valeurs: [plateforme.colonnes], controle: traversee, sujets: [lakes + lakes, tiles + tiles, relief-0 + tiles, relief-1 + tiles, relief-2 + tiles], sort: P4, raison: "la place des cases vient de la carte, faite pour 42 colonnes"}
+  - {valeurs: [plateforme.colonnes], controle: contact, sujets: [lakes + relief-0, lakes + relief-2], sort: P4, raison: "de même"}
+  - {valeurs: [plateforme.rangees], controle: traversee, sujets: [borders + tiles, caps-outer + tiles, sky-veil + tiles, relief-0 + tile-IL-01, relief-0 + tiles, relief-1 + tiles, relief-2 + tiles], sort: P4, raison: "de même, pour 11 rangées"}
+  - {valeurs: [tente_froide.longueur], controle: traversee, sujets: [caps-outer + cold-tent], sort: P4, raison: "la toile n'est pas arrêtée au fond du corps quand elle est plus longue que lui"}
+  - {valeurs: [tente_froide.longueur], controle: contact, sujets: [borders + cold-tent, cold-tent + sky-veil], sort: P4, raison: "plus courte que le corps, la toile n'atteint plus les fonds"}
+  - {valeurs: [paroi_radiale.epaisseur_totale], controle: calcul, sujets: [inner-sun], sort: P4, raison: "la colonne dépasse 550 m, rayon des bouts du soleil intérieur, qui ne la suit pas"}
+  - {valeurs: [reseau_fluvial.largeur], controle: sans_effet, sujets: [pieces], sort: P4, raison: "le lit et les lignes de cabines lisent la largeur dans la table (entry), qui ignore les valeurs changées"}
+  # ─── Relations générales ───
+  - {valeurs: [corps.longueur, corps.rayon, corps.longueur_col, bouclier_carburant.longueur_exterieure, bouclier_carburant.longueur_logee, bouclier_carburant.rayon_avant, arche.rayon_hors_tout, corolle.angle_axe], controle: masse_volumique, sujets: [glace du bouclier], sort: P7, famille: deduite_ou_fichier, raison: "le modèle tire la masse volumique de la masse et de la forme, au lieu de la tenir"}
+  - {valeurs: [bouclier_carburant.masse, arche.masse_depart, arche.masse_finale], controle: masse_volumique, sujets: [glace du bouclier], sort: P7, famille: boucle, raison: "masses de départ, finale et de glace se définissent l'une par l'autre ; aucune ne change la forme de la glace"}
+  - {valeurs: [corps.longueur, corps.rayon, corps.longueur_col, interparoi.largeur, paroi_perimetrique.epaisseur, paroi_radiale.epaisseur_totale, paroi_radiale.epaisseur_unitaire, paroi_radiale.nombre_epaisseurs, paroi_radiale.nombre_rangs, toron.diametre, arche.masse_corps, arche.masse_parois, arche.masse_eau_constitutive, arche.masse_eau_lumieres], controle: masse_volumique, sujets: [parois du corps], sort: P7, famille: valeur_donnee, raison: "les masses de la paroi sont des chiffres de l'auteur, sans relation avec son volume"}
+  - {valeurs: [corps.longueur, corps.rayon, ocean.profondeur, arche.masse_eau_oceanique], controle: masse_volumique, sujets: [eau de l'océan], sort: P7, famille: valeur_donnee, raison: "de même pour l'océan"}
+  - {valeurs: [moyeu.longueur, moyeu.rayon_exterieur, moyeu.rayon_interieur, arche.masse_moyeu], controle: masse_volumique, sujets: [Moyeu], sort: P7, famille: valeur_donnee, raison: "de même pour le Moyeu"}
+  - {valeurs: [proue.sphere_rayon], controle: masse_volumique, sujets: [sphère des métaux], sort: P7, famille: valeur_donnee, raison: "masse de l'auteur, rayon mesuré sur un symbole du plan : rien ne les relie"}
+  - {valeurs: [arche.masse_corps], controle: parts, sujets: [masses du corps], sort: P7, famille: boucle, raison: "somme de masses dont plusieurs sont elles-mêmes une part du corps"}
+  - {valeurs: [arche.rayon_hors_tout], controle: encombrement, sujets: [rayon hors tout], sort: P7, famille: boucle, raison: "le rayon hors tout, la longueur des pétales et leur angle se définissent l'un par l'autre : déplacé seul, le rayon hors tout n'entraîne pas les pétales ; grandeur tenue fixe à choisir"}
+  - {valeurs: [arche.rayon_hors_tout], controle: cone_ombre, sujets: [petal-slab, petal-cells, corolla-stays], sort: P7, famille: boucle, raison: "de même : la droite de l'ombre bouge, les pétales non"}
+  - {valeurs: [arche.rayon_hors_tout], controle: calcul, sujets: [petale.intervalle_exterieur], sort: P7, famille: boucle, raison: "de même : le vide entre deux pétales est calculé au rayon hors tout"}
+  # ─── Rien à corriger ───
+  - {valeurs: ["corps.profil_fond#1", "corps.profil_fond#2"], controle: sans_effet, sujets: [pieces], sort: admis, raison: "le profil est ramené au rayon et à la profondeur du fond : seules ses proportions comptent"}
+  - {valeurs: [corps.vitesse_angulaire], controle: sans_effet, sujets: [pieces], sort: admis, raison: "règle la rotation affichée, pas une forme"}
+  - {valeurs: [freinage.debut, proxima.debut_freinage, proxima.duree_a1, proxima.duree_a2, proxima.duree_a3, proxima.vitesse_fin_a1, proxima.vitesse_pointe], controle: sans_effet, sujets: [pieces], sort: admis, raison: "dates et vitesses : elles disent quand l'arche est dans un état, pas ce qu'elle y est"}
+  - {valeurs: [moteur.largeur_alveole, moteur.ouverture], controle: sans_effet, sujets: [pieces], sort: admis, raison: "motif de la matière des pétales, qui les suit"}
+  - {valeurs: ["source_lumineuse.profil_eclairement#1", "source_lumineuse.profil_eclairement#2", source_lumineuse.rendu_plancher], controle: sans_effet, sujets: [pieces], sort: admis, raison: "lumière de référence, qui les suit"}

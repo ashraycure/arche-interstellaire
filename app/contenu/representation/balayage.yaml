@@ -1,0 +1,46 @@
+# Règles du balayage des valeurs (tests/balayage/, mode d'emploi dans LISEZMOI.md). Ce qui ne suit pas est dans ecarts.yaml.
+# Rien ici ne se voit dans l'application.
+
+# Une masse de la documentation, et les pièces dont le maillage donne le volume : leur rapport est une masse volumique, qui ne doit pas
+# changer quand l'arche change. volume : « ferme » (les pièces enferment ensemble ce volume), « tranche » (coupe plane, tournée autour de
+# l'axe), « surface » (nappe, multipliée par le paramètre « epaisseur »).
+matieres:
+  - {nom: glace du bouclier, masse: bouclier_carburant.masse, volume: ferme, pieces: [ice-shield]}
+  - {nom: sphère des métaux, masse: arche.masse_sphere_metaux, volume: ferme, pieces: [metal-sphere]}
+  - {nom: eau borée, masse: bouclier_eau.masse_eau, volume: surface, pieces: [skirt, rear-cone], epaisseur: bouclier_eau.epaisseur}
+  - {nom: parois du corps, masse: arche.masse_parois, volume: tranche, pieces: [hull-slices]}
+  - {nom: Moyeu, masse: arche.masse_moyeu, volume: ferme, pieces: [hub, water-jacket]}
+  - {nom: eau de l'océan, masse: arche.masse_eau_oceanique, volume: tranche, pieces: [ocean-slices]}
+# Masses que le modèle lit, et qu'aucune pièce ne mesure. Une masse lue demain sans être ici ni au-dessus fait échouer le contrôle.
+masses_sans_piece:
+  - {masse: arche.masse_corps, raison: "somme des parois, de l'océan, de l'air et du Moyeu, suivis un par un"}
+  - {masse: arche.masse_finale, raison: "l'arche sans glace : mêmes masses que le corps"}
+  - {masse: bouclier_carburant.masse_fin_a1, raison: "glace restante ; la forme s'en déduit à la masse volumique du départ"}
+  - {masse: bouclier_carburant.masse_vol_libre, raison: "de même"}
+
+# Parts dont la somme vaut un, à l'arrondi près. Mêmes expressions que les formules des paramètres.
+parts:
+  - {nom: terres et océan, termes: ["{sol.part_terres}", "{ocean.part_surface}"]}
+  - {nom: carburant des trois phases, termes: ["{bouclier_carburant.part_consommee_a1}", "{bouclier_carburant.part_consommee_a2}", "{bouclier_carburant.part_consommee_a3}"]}
+  - {nom: énergie des trois phases, termes: ["{acceleration.part_energie_a1}", "{acceleration.part_energie_a2}", "{freinage.part_energie}"]}
+  - {nom: durées du voyage, termes: ["{acceleration.duree_a1} / {trajet.duree}", "{acceleration.duree_a2} / {trajet.duree}", "{vol_libre.duree} / {trajet.duree}", "{freinage.duree} / {trajet.duree}"]}
+  - {nom: masses du corps, termes: ["{arche.masse_parois} / {arche.masse_corps}", "{arche.masse_ocean} / {arche.masse_corps}", "{arche.masse_atmosphere} / {arche.masse_corps}", "{arche.masse_moyeu} / {arche.masse_corps}"]}
+  - {nom: corps et glace au départ, termes: ["{arche.masse_corps} / {arche.masse_depart}", "{bouclier_carburant.masse} / {arche.masse_depart}"]}
+
+# Pièces qui se percent par construction, à tout état : on ne cherche plus entre elles. À n'écrire que si c'est voulu ; un défaut connu va
+# dans ecarts.yaml.
+constructions:
+  # Dehors
+  - {piece: walkways, avec: [hull], raison: "collées à la coque"}
+  - {piece: cage-rings, avec: [cage-rods], raison: "les anneaux tiennent les tiges"}
+  - {piece: corolla-stays, avec: [corolla-stays, mast, petal-slab], raison: "haubans noués entre eux, à la pointe du mât et au bord des pétales"}
+  - {piece: ice-stays, avec: [ice-stays, metal-sphere, ice-shield], raison: "haubans noués dans la sphère et au bord de la face avant de la glace"}
+  - {piece: telescopes, avec: [ice-shield], raison: "miroirs posés sur la glace"}
+  # Dedans
+  - {piece: inner-sun, avec: [column-air], raison: "le soleil entoure la colonne"}
+  - {piece: sky-veil, avec: [ocean, borders, relief-0, relief-1, relief-2, climate-veils, cold-tent], raison: "chacun entre un peu dans la face du fond, pour ne pas laisser de jour"}
+  - {piece: ocean, avec: [tiles, tile-IL-01, tile-IL-02, lakes, borders, relief-0, relief-1, relief-2], raison: "ce qui flotte ou émerge"}
+  - {piece: lakes, avec: [tiles, tile-IL-01, tile-IL-02, relief-0, relief-2], raison: "la nappe touche ses rives"}
+  - {piece: city, avec: [tiles], raison: "blocs enfoncés d'un demi-étage"}
+  - {piece: cold-tent, avec: [tiles, borders], raison: "le pied de la toile est au sol"}
+  - {piece: climate-veils, avec: [relief-0, relief-1, relief-2], raison: "le pied de la toile est dans la crête"}
