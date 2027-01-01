@@ -5,10 +5,19 @@ import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
 import { VertexBuffer } from '@babylonjs/core/Buffers/buffer.js';
 import type { Material } from '@babylonjs/core/Materials/material.js';
 import type { Scene } from '@babylonjs/core/scene.js';
+import { Texture } from '@babylonjs/core/Materials/Textures/texture.js';
 import type { Destination } from '../app/contracts.ts';
 import { parseCatalogue, type CatalogueStar } from '../model/index.ts';
 import type { OutsideLight } from './materials/index.ts';
 import catalogueFile from '../../contenu/etoiles/etoiles.csv?url';
+import milkyWayFile from '../../contenu/etoiles/voie-lactee.jpg?url';
+
+/** La Voie lactée, derrière les étoiles : carte de tout le ciel, lue sans niveaux réduits, qui se referme sur elle-même en ascension droite. */
+export function loadMilkyWay(scene: Scene): Texture {
+  const map = new Texture(milkyWayFile, scene, true, true, Texture.BILINEAR_SAMPLINGMODE);
+  map.wrapU = Texture.WRAP_ADDRESSMODE; map.wrapV = Texture.CLAMP_ADDRESSMODE;
+  return map;
+}
 
 export async function loadCatalogue(): Promise<CatalogueStar[]> {
   const response = await fetch(catalogueFile);
@@ -56,7 +65,8 @@ export class StarField {
   aim(destination: Destination): void {
     if (destination === this.destination) return;
     this.destination = destination;
-    const stars = this.light.model.sky.starsFor(this.catalogue, destination);
+    const { sky } = this.light.model, stars = sky.starsFor(this.catalogue, destination), [X, Y, Z] = sky.routes[destination].axes;
+    this.light.equatorial.forEach((row, k) => row.set(X[k], Y[k], Z[k]));
     this.light.mirrorStars(stars);
     stars.forEach(({ position, flux, color }, i) => {
       for (let k = 0; k < 4; k++) for (let c = 0; c < 3; c++) { this.places[12 * i + 3 * k + c] = position[c]; this.colors[12 * i + 3 * k + c] = flux * color[c]; }

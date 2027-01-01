@@ -56,6 +56,8 @@ export class OutsideLight {
   readonly glow = new Vector3();
   /** Place de l'arche depuis le Soleil (al), et vitesse (part de celle de la lumière) : pour les étoiles. */
   readonly ark = new Vector3();
+  /** Pour lire une carte du ciel : les trois lignes de la matrice qui ramène une direction des axes de l'arche aux axes équatoriaux. */
+  readonly equatorial = [new Vector3(1, 0, 0), new Vector3(0, 1, 0), new Vector3(0, 0, 1)] as const;
   speed = 0;
   readonly settings: LightSettings['outside']['stars'];
   /** Table de la lueur de la corolle ; null si aucun programme ne la lit. */

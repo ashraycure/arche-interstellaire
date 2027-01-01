@@ -86,8 +86,8 @@ export function createSky(p: Parameters, { voyages }: Pick<States, 'voyages'>, s
     // X vers l'étoile visée. Le roulis met le Soleil du Départ, qui n'est pas tout à fait derrière, à la longitude demandée.
     const Y = rotateAround(aside, X, settings.sunLongitude * DEG - Math.PI), Z = cross(X, Y);
     const toArk = (v: Vec3): Vec3 => [dot(v, X), dot(v, Y), dot(v, Z)], site = toArk(fromSun);
-    return [destination, { name, absolute, toArk, site, distance: p.number(distanceId) / LIGHT_YEAR, leg: legs(destination) }];
-  })) as Readonly<Record<Destination, { name: string; absolute: number; toArk: (v: Vec3) => Vec3; site: Vec3; distance: number; leg: ReturnType<typeof legs> }>>;
+    return [destination, { name, absolute, toArk, axes: [X, Y, Z] as const, site, distance: p.number(distanceId) / LIGHT_YEAR, leg: legs(destination) }];
+  })) as Readonly<Record<Destination, { name: string; absolute: number; toArk: (v: Vec3) => Vec3; axes: readonly [Vec3, Vec3, Vec3]; site: Vec3; distance: number; leg: ReturnType<typeof legs> }>>;
 
   // ─── Mouvement ────────────────────────────────────────────────────────────────────────────────────────────────
   /**

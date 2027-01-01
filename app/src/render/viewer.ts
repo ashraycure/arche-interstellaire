@@ -20,7 +20,7 @@ import { ALL, PartObject, type Marked } from './part-object.ts';
 import { GRIP, pick, type PickHit } from './picking.ts';
 import { createPipeline, type Pipeline } from './pipeline.ts';
 import { Screen } from './screen.ts';
-import { loadCatalogue, StarField } from './stars.ts';
+import { loadCatalogue, loadMilkyWay, StarField } from './stars.ts';
 
 /** Matières qui portent une ombre : ce qui se dresse sur le sol. Les fonds, l'océan et l'air n'en portent pas. */
 const CASTING_MATERIALS: ReadonlySet<string> = new Set(['ground', 'border', 'building', 'person']);
@@ -174,7 +174,7 @@ export class BabylonViewer implements Viewer {
     this.report('matieres', 0);
     await breathe();
     const outside = this.shared.outside = catalogue || lighting !== null ? new OutsideLight(scene, ark, lighting, fault) : null;
-    this.stars = catalogue && outside ? new StarField(scene, createStarMaterial(scene, this.shared, outside), catalogue, outside) : null;
+    this.stars = catalogue && outside ? new StarField(scene, createStarMaterial(scene, this.shared, outside, loadMilkyWay(scene)), catalogue, outside) : null;
     for (const object of this.objects) for (const [map, keys] of [[this.placedBy, object.part.dependsOn.placement], [this.shapedBy, object.part.dependsOn.shape]] as const) {
       for (const key of keys) map.set(key, [...(map.get(key) ?? []), object]);
     }

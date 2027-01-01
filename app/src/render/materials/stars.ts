@@ -7,8 +7,9 @@ import { PowBlock } from '@babylonjs/core/Materials/Node/Blocks/powBlock.js';
 import { Constants } from '@babylonjs/core/Engines/constants.js';
 import { Material } from '@babylonjs/core/Materials/material.js';
 import type { Scene } from '@babylonjs/core/scene.js';
+import type { BaseTexture } from '@babylonjs/core/Materials/Textures/baseTexture.js';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
-import { abs, add, attribute, clamp, cross, div, dot, max, min, mix, mul, normalize, parameter, smoothstep, split, step, sub, system, transform, uniform, vec3, vec4, type Node } from './graph.ts';
+import { abs, add, atan2, attribute, clamp, cross, div, dot, lookup, max, min, mix, mul, normalize, parameter, smoothstep, split, sqrt, step, sub, system, transform, uniform, vec2, vec3, vec4, type Node } from './graph.ts';
 import { DEG } from '../../model/index.ts';
 import type { OutsideLight } from './exterior-light.ts';
 import { createNodeMaterial } from './node-material.ts';
@@ -18,12 +19,15 @@ import type { SharedValues } from './shared.ts';
 const DISTANCE = 5e5;
 /** Part de l'éclat du centre que le disque montre en moyenne : intégrale de (1 - r²)² sur le disque. */
 const DISC_SHARE = 1 / 3;
+/** Clarté moyenne de la carte de la Voie lactée, telle qu'enregistrée : outils/ciel/deriver_voie_lactee.py, à la racine du dépôt. */
+const MILKY_WAY_MEAN = 1 / 32;
 /** Radiance sous laquelle une étoile n'est pas dessinée. */
 const INVISIBLE = 0.002;
 
 const power = (base: Node, exponent: number): Node => { const block = new PowBlock('pow'); base.connectTo(block.value); parameter('archeExponent', 'Float', exponent).connectTo(block.power); return block.output; };
 
-export function createStarMaterial(scene: Scene, shared: SharedValues, light: OutsideLight): NodeMaterial {
+/** `milkyWay` : carte de tout le ciel, qui répartit la clarté du fond ; sans elle, le fond est uni. */
+export function createStarMaterial(scene: Scene, shared: SharedValues, light: OutsideLight, milkyWay: BaseTexture | null = null): NodeMaterial {
   const material = createNodeMaterial('arche-etoiles', scene), { values } = light, { radius, ceiling, growth, largest } = light.settings;
   const corner = split(attribute('uv')), position = attribute('position'), isStar = step(0.5, abs(corner.x));
   // Place de l'arche : elle avance le long de x ; les deux autres composantes sont celles du chantier.
@@ -50,7 +54,16 @@ export function createStarMaterial(scene: Scene, shared: SharedValues, light: Ou
   transform(system('viewProjection', 'ViewProjection'), vec4(placed, 1)).output.connectTo(output.vector);
   material.addOutputNode(output);
 
-  const color = mix(mul(tint, uniform('archeBackdrop', 'Float', () => values.backdrop)), mul(div(tint, max(flux, 1e-30)), shown), isStar);
+  // Le fond : la clarté des étoiles trop faibles pour être dessinées, répartie comme la Voie lactée. La direction, dans les axes de l'arche,
+  // est ramenée aux axes équatoriaux ; la carte a 0 h au centre, l'ascension droite vers la gauche, le nord en haut.
+  let backdrop: Node = mul(tint, uniform('archeBackdrop', 'Float', () => values.backdrop));
+  if (milkyWay) {
+    const toward = normalize(attribute('position')), [ex, ey, ez] = light.equatorial.map((row, k) => dot(toward, uniform(`archeEquatorial${k}`, 'Vector3', () => row)));
+    const across = sub(0.5, div(atan2(ey, ex), 2 * Math.PI)), up = add(0.5, div(atan2(ez, sqrt(add(mul(ex, ex), mul(ey, ey)))), Math.PI));
+    const stored = split(lookup('archeMilkyWay', milkyWay, vec2(across, up))).xyzOut;
+    backdrop = clamp(mul(mul(mul(stored, stored), 1 / MILKY_WAY_MEAN), backdrop), 0, 1);
+  }
+  const color = mix(backdrop, mul(div(tint, max(flux, 1e-30)), shown), isStar);
   const uv = attribute('uv'), fade = max(sub(1, dot(uv, uv)), 0), fragment = new FragmentOutputBlock('fragment');
   mul(color, mul(fade, fade)).connectTo(fragment.rgb);
   material.addOutputNode(fragment);

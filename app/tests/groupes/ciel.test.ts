@@ -281,7 +281,9 @@ describe('la lumière du dehors', () => {
   });
   it('fait des surfaces lisses des miroirs du ciel montré, et non de sa moyenne', () => {
     const v = outside.update('relais_relief', ark.stateAt(800)), mirror: Reflectance = { base: [0.9, 0.9, 0.9], roughness: 0.15, metalness: 1 }, up: Vec3 = [0, -1, 0];
-    expect(outside.surroundings(v, mirror, [0, 1e6, 0], up, up)[0]).toBeLessThan(1e-9); // ciel noir entre les étoiles
+    // Entre les étoiles, le ciel montré n'a que la clarté du fond (la Voie lactée), très en dessous de la moyenne de tout le ciel.
+    expect(v.backdrop).toBeLessThan(v.sky * 0.05);
+    expect(outside.surroundings(v, mirror, [0, 1e6, 0], up, up)[0]).toBeLessThanOrEqual(v.backdrop);
     expect(outside.surroundings(v, { ...mirror, roughness: 0.6 }, [0, 1e6, 0], up, up)[0]).toBeGreaterThan(v.sky * 0.5);
   });
 });
