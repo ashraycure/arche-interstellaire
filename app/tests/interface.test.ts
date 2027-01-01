@@ -155,6 +155,19 @@ describe('disposition', () => {
     stack(tags);
     expect(tags.map((t) => t.rise)).toEqual([0, 1, 2, 0]);
   });
+  it('ne pose jamais deux étiquettes au même endroit, au-dessus de leur point comme dessous, et en montre moins quand la place manque', () => {
+    const overlap = (a: { x: number; y: number; width: number; rise: number; under: boolean }, b: typeof a): boolean => {
+      const rises = [22, 56, 90, 124], top = (t: typeof a): number => (t.under ? t.y + rises[t.rise] : t.y - rises[t.rise] - 27);
+      return a.x < b.x + b.width && b.x < a.x + a.width && Math.abs(top(a) - top(b)) < 27;
+    };
+    // Sept étiquettes au même point, dont deux sous leur point et une mise en avant : quatre crans au-dessus, quatre dessous.
+    const tags = Array.from({ length: 7 }, (_, k) => ({ x: 500 + k, y: 300, width: 120, left: false, under: k % 3 === 2, first: k === 5, shown: true, rise: 0, fits: true }));
+    stack(tags);
+    const kept = tags.filter((t) => t.fits);
+    for (const a of kept) for (const b of kept) if (a !== b) expect(overlap(a, b), `${a.x} sur ${b.x}`).toBe(false);
+    expect(tags[5].fits).toBe(true); expect(tags[5].rise).toBe(0); // celle qui est mise en avant garde sa place, au plus près de son point
+    expect(kept.length).toBeLessThan(tags.length); expect(kept.length).toBeGreaterThanOrEqual(5);
+  });
 });
 
 describe('ce qui est invisible', () => {

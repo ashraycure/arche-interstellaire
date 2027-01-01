@@ -242,8 +242,8 @@ button:disabled { opacity: .38; cursor: default; }
 .name, .pointer { padding: 2px 9px; border: 1px solid var(--steel); border-radius: 3px; background: var(--base); color: var(--title); font-size: 14px; line-height: 1.5; white-space: nowrap; }
 .name { position: absolute; left: 0; bottom: var(--rise); }
 .labels.every .name { pointer-events: auto; }
-.tag.under .name { bottom: auto; top: 18px; }
-.tag.under::after { bottom: auto; top: 0; height: 18px; }
+.tag.under .name { bottom: auto; top: var(--rise); }
+.tag.under::after { bottom: auto; top: 0; height: var(--rise); }
 /* Pièce cachée par une autre : trait et cadre en pointillé. */
 .tag.behind .name { border-style: dashed; border-color: var(--link); background: rgb(15 27 42 / .92); }
 .tag.behind::after { width: 0; background: none; border-left: 1px dashed var(--link); }
