@@ -2,7 +2,7 @@
 
 L'arche en 3D dans le navigateur, calculée depuis `docs/arche/`. Conception d'ensemble : `docs/projet/architecture.md`.
 
-État : maquette jouable. Toute l'arche à ses cotes, en formes simples ; un parcours guidé de treize étapes, vingt et un lieux, le vol libre, les fiches ; les quatre configurations du voyage. Le rendu se fait en WebGPU, en WebGL 2 si le navigateur ne l'a pas.
+État : maquette jouable. Toute l'arche à ses cotes, en formes simples ; un parcours guidé de vingt et une étapes, 32 lieux, le vol libre, les fiches ; les quatre configurations du voyage. Le rendu se fait en WebGPU, en WebGL 2 si le navigateur ne l'a pas.
 
 ## Lancer
 
@@ -75,6 +75,7 @@ Points nommés et sens du `decalage` :
 | Points | a, b, c |
 |---|---|
 | `centre_corps`, `palier`, `pointe_poupe`, `pointe_proue`, `sphere_metaux`, `centre_masse`, `bord_jupe`, `bord_cone`, `face_glace`, `bord_glace` (fixes) ; `coque`, `bord_avant`, `bord_arriere`, `fond_avant`, `fond_arriere`, `col_avant`, `col_arriere`, `moyeu`, `soleil_interieur` (du corps) | vers la proue ; en s'éloignant de l'axe ; autour de l'axe. Pris à la longitude 90° est |
+| pris sur une pièce : `bloc_coupe`, `passerelle` (la personne en scaphandre), `bride` (du corps) ; `quai`, `station`, `emetteur`, `vaisseau_mat`, `telescope`, `parabole` (fixes) | de même, à la longitude de la pièce. « Autour » va vers les longitudes décroissantes |
 | `attache_petale`, `milieu_petale`, `bord_petale` | en travers du pétale ; vers son grand bord ; du côté des moteurs |
 | `silhouette`, `ville`, `tente_froide`, `relief_1` à `relief_3` | est ; haut ; sud |
 

@@ -1,5 +1,5 @@
 // Points nommés et vues : des repères qui suivent les paramètres et l'état, et la pose de caméra qu'une vue demande.
-import type { ArkState, Frame, PointSpec, Pose, UpMode, Vec3, ViewSpec } from '../app/contracts.ts';
+import type { ArkState, Frame, Part, PointSpec, Pose, UpMode, Vec3, ViewSpec } from '../app/contracts.ts';
 import { cross, length, normalize, scale, sub } from './math.ts';
 import { axialAxes, convertFrame, pointIn, polarPoint, radial, toPolar, type LocalFrame } from './frames.ts';
 import type { Flip } from './flip.ts';
@@ -14,7 +14,7 @@ interface NamedPoint { readonly frame: Frame; at(state: ArkState): LocalFrame }
 const SAMPLE_PETAL = 5;
 const SAMPLE_LONGITUDE = 90;
 
-export function createPoints(geometry: Geometry, ice: Ice, flip: Flip, parameters: Parameters) {
+export function createPoints(geometry: Geometry, ice: Ice, flip: Flip, parameters: Parameters, parts: readonly Part[]) {
   const { size, cell, cells, cellPoint, surfaceFrame, capOuterAt, sourceRadius, settings } = geometry;
 
   // Axes locaux. Sur l'axe et autour : X vers la proue, Y vers l'extérieur. Au sol : X est, Y haut, Z sud. Sur un pétale : X en travers,
@@ -42,6 +42,25 @@ export function createPoints(geometry: Geometry, ice: Ice, flip: Flip, parameter
   const [tentWest, tentEast] = parameters.list<number>('tente_froide.longitudes'), tent = (tentWest + tentEast) / 2;
   const capRadius = (size.neckRadius + size.radius) / 2;
 
+  /**
+   * Un exemplaire d'une pièce, désigné par son rang (part de leur nombre) : le point la suit où qu'elle aille. X vers la proue, Y en s'éloignant
+   * de l'axe, Z autour. `otherwise` : où regarder quand cet état ne montre pas la pièce.
+   */
+  const onPart = (id: string, share: number, otherwise: (state: ArkState) => LocalFrame): NamedPoint => {
+    const part = parts.find((p) => p.id === id);
+    if (!part) throw new Error(`pièce absente : ${id}`);
+    return { frame: part.frame, at: (state) => {
+      const { anchors, count } = part.placement(state);
+      if (!count) return otherwise(state);
+      const k = 3 * Math.floor(share * count), position: Vec3 = [anchors[k], anchors[k + 1], anchors[k + 2]];
+      const { r, lon } = toPolar(position);
+      return { position, ...axialAxes(r > 1 ? lon : SAMPLE_LONGITUDE) };
+    } };
+  };
+  const skirtEdge = shieldEnd(size.skirtX, size.skirtRadius), iceMiddle = axial('fixed', iceFace, (state) => (ice.bore + ice.frontRadius(iceSide(state).shape.thickness)) / 2), hullMiddle = fixedAxis('body', 0, size.radius);
+  /** Rang, parmi douze pièces régulières, de celle qui est du côté des vues du dehors. */
+  const FACING = SAMPLE_LONGITUDE / 360;
+
   /** Points nommés, sous le nom qu'emploie le contenu. */
   const named: Readonly<Record<string, NamedPoint>> = {
     centre_corps: fixedAxis('fixed', 0),
@@ -62,6 +81,14 @@ export function createPoints(geometry: Geometry, ice: Ice, flip: Flip, parameter
     soleil_interieur: fixedAxis('body', 0, sourceRadius(0)),
     silhouette: ground(silhouette.lon, silhouette.x, size.groundAltitude),
     ...(town ? { ville: ground(town.lon, town.x, size.groundAltitude) } : {}),
+    // Pris sur les pièces elles-mêmes. Le bloc de paroi en coupe n'existe que corps ouvert, le quai et la station que ligne déployée.
+    bloc_coupe: onPart('block-sections', 0, (state) => { const lon = state.opening.longitude - state.opening.width / 2; return { position: polarPoint(0, size.radius, lon), ...axialAxes(lon) }; }),
+    passerelle: onPart('walkway-suit', 0, hullMiddle.at),
+    bride: onPart('wall-bridles', 3 / 4, hullMiddle.at),
+    quai: onPart('shuttle-quay', 0, skirtEdge.at), station: onPart('shuttle-station', 0, skirtEdge.at),
+    emetteur: onPart('emitter', 0, () => ({ position: [size.sternTip, 0, 0], ...axialAxes(SAMPLE_LONGITUDE) })),
+    vaisseau_mat: onPart('mast-landers', FACING, skirtEdge.at),
+    telescope: onPart('telescopes', FACING, iceMiddle.at), parabole: onPart('radars', FACING, iceMiddle.at),
     tente_froide: ground(tent, 0, size.groundAltitude + parameters.number('tente_froide.hauteur')),
     ...Object.fromEntries(geometry.reliefLongitudes.map((lon, k) => [`relief_${k + 1}`, ground(lon, 0, size.reliefHeight)])),
   };

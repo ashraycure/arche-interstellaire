@@ -1,5 +1,5 @@
 // Confronte le contenu au modèle : vues résolues, présentation de chaque élément représenté, couverture de la nomenclature.
-import { buildCoverage, createArk } from '../../src/model/index.ts';
+import { buildCoverage, convertFrame, createArk, toPolar } from '../../src/model/index.ts';
 
 export async function buildInventory(dataset, errors) {
   let ark;
@@ -11,7 +11,8 @@ export async function buildInventory(dataset, errors) {
       const state = ark.resolveState(spec), pose = ark.resolveView(view, state);
       if (![...pose.position, ...pose.target, ...pose.up].every(Number.isFinite)) errors.push(`${where} : vue non finie`);
       else if (Math.hypot(...pose.position.map((v, k) => v - pose.target[k])) < 1e-3) errors.push(`${where} : position et cible confondues`);
-      else if (ark.region(pose.position) === 'wall') errors.push(`${where} : la caméra est dans l'épaisseur de la paroi`);
+      // Corps ouvert, on peut regarder la paroi depuis la place du secteur retiré.
+      else if (ark.region(pose.position) === 'wall' && !ark.inOpening(toPolar(convertFrame(pose.position, pose.frame, 'body', state.rotation)).lon, state)) errors.push(`${where} : la caméra est dans l'épaisseur de la paroi`);
       return state;
     } catch (problem) { errors.push(`${where} : ${problem.message}`); return null; }
   };
