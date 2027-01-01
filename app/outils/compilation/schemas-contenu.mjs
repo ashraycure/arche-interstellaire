@@ -187,6 +187,22 @@ export const representationFiles = {
     bouclier_remplissage: field('shieldFill', span), glace: field('ice', span), sphere: field('sphere', span), duree_ans: field('years', positive),
   })],
   liaisons: ['links', object({ liaisons: field('links', table(text)) })],
+  // Règles du balayage des valeurs, et liste de ce qui ne suit pas : tests/balayage/. L'application ne les charge pas.
+  balayage: ['sweep', object({
+    matieres: field('matters', list(object({
+      nom: field('name', text), masse: field('mass', text), volume: field('volume', choice({ ferme: 'closed', tranche: 'revolved', surface: 'surface' })),
+      pieces: field('parts', list(text, { min: 1 })), epaisseur: optional('thickness', text, null),
+    }))),
+    masses_sans_piece: field('massesWithoutPart', list(object({ masse: field('mass', text), raison: field('reason', text) }))),
+    parts: field('shares', list(object({ nom: field('name', text), termes: field('terms', list(text, { min: 1 })) }))),
+    constructions: field('joined', list(object({ piece: field('part', text), avec: field('with', list(text, { min: 1 })), raison: field('reason', text) }))),
+  })],
+  ecarts: ['gaps', object({
+    ecarts: field('gaps', list(object({
+      valeurs: field('values', list(text, { min: 1 })), controle: field('control', identifier), sujets: field('subjects', list(text, { min: 1 })), raison: field('reason', text),
+      sort: field('fate', choice(['etape', 'P4', 'P7', 'admis'])), famille: optional('family', choice(['valeur_donnee', 'boucle', 'modele', 'deduite_ou_fichier']), null),
+    }))),
+  })],
   couverture: ['absent', object({
     absents: field('absent', list(object({
       element: field('element', identifier),

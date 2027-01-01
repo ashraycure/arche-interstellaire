@@ -114,5 +114,13 @@ function compileRepresentation(folders, { table, elements, cellIds, errors, mism
   }
   const absent = out.absent?.absent ?? [];
   for (const { element } of absent) if (elements.get(element)?.status !== 'actuel') errors.push(`couverture.yaml : « ${element} » n'est pas un élément actuel de la nomenclature`);
-  return { ...out, materials, drawing, links, absent };
+  // Le balayage : les valeurs citées existent, et ce qui est renvoyé à l'étape P7 dit de quelle famille il relève.
+  const { sweep = {}, gaps = {}, ...shown } = out, known = (id, where) => { if (!table[id]) errors.push(`${where} : paramètre inconnu « ${id} »`); };
+  for (const { mass, thickness } of sweep.matters ?? []) { known(mass, 'balayage.yaml, matieres'); if (thickness) known(thickness, 'balayage.yaml, matieres'); }
+  for (const { mass } of sweep.massesWithoutPart ?? []) known(mass, 'balayage.yaml, masses_sans_piece');
+  for (const { values, control, fate, family } of gaps.gaps ?? []) {
+    for (const value of values) if (value !== 'documentation') known(value.split('#')[0], `ecarts.yaml, ${control}`);
+    if ((fate === 'P7') !== (family !== null)) errors.push(`ecarts.yaml, ${control}, ${values.join(', ')} : une famille pour ce qui est renvoyé à P7, et pour rien d'autre`);
+  }
+  return { ...shown, materials, drawing, links, absent, sweep: { ...sweep, gaps: gaps.gaps ?? [] } };
 }

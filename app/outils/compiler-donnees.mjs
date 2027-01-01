@@ -65,6 +65,9 @@ const river = buildRiver(readFileSync(join(DOCS, 'carte', 'fleuve.csv'), 'utf8')
 const folders = Object.fromEntries(['parcours', 'points', 'elements', 'interface', 'representation', 'representation/matieres', 'representation/dessin', 'calques', 'simulateur']
   .map((name) => [name, readFolder(join(CONTENT, name), `contenu/${name}`)]));
 const content = compileContent(folders, { table, nomenclature, cells, errors, mismatches });
+// Ce qui sert au balayage des valeurs (tests/balayage/) ne part pas avec l'application.
+const { sweep, ...representation } = content.representation;
+content.representation = representation;
 const playback = playbackFile(readYaml(join(CONTENT, 'lecture.yaml'), 'contenu/lecture.yaml'), 'contenu/lecture.yaml', errors);
 const catalogues = checkCatalogues(folders, { table, biomes, docs: DOCS, errors, warnings, mismatches });
 (strict ? errors : warnings).push(...mismatches);
@@ -89,7 +92,7 @@ const write = (name, data) => {
   if (!existsSync(path) || readFileSync(path, 'utf8') !== body) writeFileSync(path, body);
   return path;
 };
-const outputs = { parametres: table, carte: cells, fleuve: river, milieux: biomes, nomenclature, contenu: content, lecture: playback, calques: catalogues.layers, simulateur: catalogues.models, couverture: inventory.coverage, sources: citations };
+const outputs = { parametres: table, carte: cells, fleuve: river, milieux: biomes, nomenclature, contenu: content, lecture: playback, calques: catalogues.layers, simulateur: catalogues.models, couverture: inventory.coverage, sources: citations, balayage: sweep };
 for (const [name, data] of Object.entries(outputs)) write(name, data);
 for (const [domain, entries] of Object.entries(details)) write(`details/${domain}`, entries);
 for (const [folder, kept] of [[OUTPUT, Object.keys(outputs)], [join(OUTPUT, 'details'), Object.keys(details)]]) {
