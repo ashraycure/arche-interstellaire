@@ -1,13 +1,15 @@
 // Le parcours en direct : où l'on est, où l'on va, et le temps qui passe. Logique pure : l'interface lui parle, le rendu reçoit ce qu'il rend.
 import type { ArkState, PointOfInterest, Pose, Step, StateSpec } from '../app/contracts.ts';
-import type { Ark } from '../model/index.ts';
+import { convertPose, type Ark } from '../model/index.ts';
+import { createOrbit, type OrbitInput } from './orbit.ts';
 import { destinationOf } from './timeline.ts';
-import { createTransitions, shotVelocity, type Destination, type Shot, type Transition, type Transitions } from './transition.ts';
+import { createTransitions, type Destination, type Shot, type Transition, type Transitions } from './transition.ts';
 
 /** Un saut qui n'est pas vers l'étape suivante est plus court : de tant, entre ces bornes (s). */
 const JUMP = { share: 0.7, min: 3, max: 7 };
 const STILL = 0.7;
-/** Trajet vers un point d'intérêt, en secondes. */
+/** Retour au cadrage de la vue, et trajet vers un point d'intérêt, en secondes. */
+const BACK = 1.2;
 const TO_POINT = 6;
 
 export type Place = { readonly kind: 'step'; readonly index: number } | { readonly kind: 'point'; readonly id: string };
@@ -15,6 +17,8 @@ export interface PlayerFrame extends Shot {
   readonly place: Place;
   /** 1 une fois arrivé. */
   readonly progress: number;
+  /** Le visiteur a déplacé la caméra : elle n'est plus au cadrage de la vue. */
+  readonly adjusted: boolean;
   /** Opacité du fondu à dessiner par-dessus la scène, de 0 à 1. */
   readonly veil: number;
 }
@@ -29,24 +33,60 @@ export function pointState(ark: Ark, spec: StateSpec, current: ArkState): ArkSta
 export function createPlayer(ark: Ark, steps: readonly Step[], points: readonly PointOfInterest[], transitions: Transitions = createTransitions(ark)) {
   const opening = destinationOf(ark, steps[0]);
   let shot: Shot = { state: opening.state, pose: transitions.poseFor(opening.view, opening.state) }, before: Shot = shot, lastStep = 1 / 60;
-  let place: Place = { kind: 'step', index: 0 }, target: Destination = opening, run: Transition | null = null, elapsed = 0, still = false;
+  let place: Place = { kind: 'step', index: 0 }, target: Destination = opening, run: Transition | null = null, elapsed = 0, still = false, pace = 1;
+  /** Posé par le vol libre : on n'est à aucune vue, même si `place` dit d'où l'on vient. */
+  let adrift = false;
+  /** Trajet arrêté en chemin par le visiteur : où il menait, et ce qu'il en restait, en secondes à vitesse normale. */
+  let halted: { readonly to: Destination; readonly place: Place; readonly left: number } | null = null, usual = 0;
+  const orbit = createOrbit(ark), underWay = (): boolean => run !== null && elapsed < run.duration;
 
   function travel(to: Destination, next: Place, duration: number, route: Step['transition']['route'], through: Step['transition']['through'] = []): void {
-    const moving = run !== null && elapsed < run.duration;
-    run = transitions.create(shot, to, { duration: still ? STILL : duration, route, through, still, ...(moving && { velocity: shotVelocity(before, shot, lastStep) }) });
-    elapsed = 0; target = to; place = next;
+    const moving = underWay() ? run?.kind === 'path' : orbit.moving;
+    run = transitions.create(shot, to, { duration: still ? STILL : duration / pace, route, through, still, ...(moving && { momentum: { before, seconds: lastStep } }) });
+    elapsed = 0; usual = duration; target = to; place = next; adrift = false; halted = null; orbit.clear();
+  }
+  /** La caméra reste où elle est, hors de toute vue. */
+  function settle(pose: Pose, state: ArkState): void { shot = { pose, state }; before = shot; run = null; target = { view: pose, state, holdsRotation: false }; adrift = true; orbit.clear(); }
+  /** Reprend un trajet arrêté, dans le temps qu'il en restait. */
+  function resume(): void { if (halted) travel(halted.to, halted.place, Math.max(JUMP.min, halted.left), 'tour'); }
+
+  /** Revient au cadrage de la vue où l'on est. */
+  function recenter(): void {
+    if (underWay() || !orbit.moved) return;
+    travel(target, place, BACK, 'direct');
+  }
+  /** Déjà à cette vue, ou en route vers elle : une demande répétée (double clic) ne relance pas le trajet, elle ramène au plus au cadrage. */
+  function settledAt(next: Place): boolean {
+    if ((adrift && !halted) || place.kind !== next.kind || (place.kind === 'step' ? place.index !== (next as typeof place).index : place.id !== (next as typeof place).id)) return false;
+    if (halted) resume(); else recenter();
+    return true;
   }
 
   const frame = (): PlayerFrame => {
     const progress = run ? Math.min(1, elapsed / run.duration) : 1;
-    return { ...shot, place, progress, veil: run?.kind === 'fade' && progress < 1 ? 1 - Math.abs(2 * progress - 1) : 0 };
+    return { ...shot, place, progress, adjusted: progress === 1 && orbit.moved, veil: run?.kind === 'fade' && progress < 1 ? 1 - Math.abs(2 * progress - 1) : 0 };
   };
 
   return {
     get place() { return place; },
-    get moving() { return run !== null && elapsed < run.duration; },
+    get moving() { return underWay(); },
+    /** Le visiteur déplace la caméra, ou elle revient au cadrage. */
+    get adjusting() { return orbit.moving; },
     /** Animations réduites : des fondus au lieu de trajets. */
     set still(value: boolean) { still = value; },
+    /** Vitesse des trajets et des mouvements du modèle, à partir du prochain trajet ; le corps garde la sienne. */
+    set pace(value: number) { pace = value; },
+    /** Un trajet est arrêté en chemin. */
+    get halted() { return halted !== null; },
+    /** Arrête tout de suite le trajet en cours ; le corps continue de tourner. Un fondu, lui, va à son terme. */
+    halt(): void {
+      if (!underWay() || run?.kind !== 'path') return;
+      const rest = { to: target, place, left: usual * (1 - elapsed / run.duration) }, { pose, state } = shot, near = convertPose(pose, 'body', state.rotation);
+      // Dans le corps ou dans l'épaisseur ouverte, la caméra tourne avec lui : la paroi viendrait sinon à sa rencontre.
+      settle(ark.region(near.position) === 'outside' ? pose : near, state);
+      halted = rest;
+    },
+    resume,
     frame,
     /** Avance de `seconds` secondes. */
     update(seconds: number): PlayerFrame {
@@ -56,11 +96,16 @@ export function createPlayer(ark: Ark, steps: readonly Step[], points: readonly 
         const state = target.holdsRotation ? shot.state : ark.advanceRotation(shot.state, seconds);
         shot = { state, pose: transitions.poseFor(target.view, state) };
       }
+      if (orbit.moved && !underWay()) shot = { state: shot.state, pose: orbit.update(seconds, shot.pose, shot.state) };
       return frame();
     },
+    /** Tourne autour du sujet de la vue, s'en approche ou s'en éloigne. Sans effet pendant un trajet. */
+    orbit(input: OrbitInput): void { if (!underWay()) orbit.add(input); },
+    recenter,
     /** Va à une étape. Vers la suivante, la transition prévue ; sinon un saut plus court. */
     goToStep(index: number): void {
       const i = Math.min(Math.max(index, 0), steps.length - 1), { duration, route, through } = steps[i].transition;
+      if (settledAt({ kind: 'step', index: i })) return;
       const next = place.kind === 'step' && i === place.index + 1;
       const shorter = Math.min(JUMP.max, Math.max(JUMP.min, duration * JUMP.share));
       travel(destinationOf(ark, steps[i]), { kind: 'step', index: i }, next ? duration : shorter, next ? route : 'tour', next ? through : []);
@@ -68,17 +113,18 @@ export function createPlayer(ark: Ark, steps: readonly Step[], points: readonly 
     goToPoint(id: string): void {
       const point = points.find((p) => p.id === id);
       if (!point) throw new Error(`point d'intérêt inconnu : ${id}`);
+      if (settledAt({ kind: 'point', id })) return;
       travel({ view: point.view, state: pointState(ark, point.state, shot.state), holdsRotation: point.state.rotation !== undefined }, { kind: 'point', id }, TO_POINT, 'tour');
     },
     /** Se place à une étape sans transition : premier affichage, lien vers un passage. */
     jumpTo(index: number): void {
       const i = Math.min(Math.max(index, 0), steps.length - 1);
-      target = destinationOf(ark, steps[i]); place = { kind: 'step', index: i }; run = null;
+      target = destinationOf(ark, steps[i]); place = { kind: 'step', index: i }; run = null; adrift = false; halted = null; orbit.clear();
       const state = target.holdsRotation ? target.state : { ...target.state, rotation: shot.state.rotation };
       shot = { state, pose: transitions.poseFor(target.view, state) }; before = shot;
     },
     /** Reprend la main après le vol libre : la prochaine transition part d'ici. */
-    takeOver(pose: Pose, state: ArkState): void { shot = { pose, state }; before = shot; run = null; target = { view: pose, state, holdsRotation: false }; },
+    takeOver(pose: Pose, state: ArkState): void { settle(pose, state); halted = null; },
   };
 }
 export type Player = ReturnType<typeof createPlayer>;

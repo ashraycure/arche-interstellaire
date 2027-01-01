@@ -74,12 +74,25 @@ describe('se déplacer', () => {
 });
 
 describe('lumière de référence', () => {
-  it('retrouve les valeurs du banc de l\'étape P1', () => {
-    for (const [lon, x, gain, expected] of [[0, 0, 1, 1], [75, 0, 0.6477, 0.6477], [149, 0, 0.3, 0.3], [-174, 0, 0.3, 0.3], [-62, 0, 0.706, 0.706], [0, 3000, 1, 0.9511], [90, -4500, 0.5772, 0.4885]]) {
+  it('suit le profil de la documentation, relevé au plancher, et l\'inclinaison loin du milieu', () => {
+    // À l'est de 0°, le profil descend en ligne droite de 1 à 0, bord du creux de la tente froide. Inclinaisons calculées à part.
+    const [[dark], [dawn]] = ark.parameters.list<readonly number[]>('source_lumineuse.profil_eclairement').filter(([, share]) => share === 0), east = (lon: number): number => 0.3 + 0.7 * (1 - lon / dark);
+    for (const [lon, x, gain, expected] of [[0, 0, 1, 1], [75, 0, east(75), east(75)], [149, 0, east(149), east(149)], [(dark + dawn) / 2, 0, 0.3, 0.3], [-62, 0, 0.706, 0.706], [0, 3000, 1, 0.9511], [90, -4500, east(90), east(90) * 0.84632]]) {
       const p = ark.geometry.surfacePoint(lon, x, 0);
       expect(ark.light.gain(lon)).toBeCloseTo(gain, 4); expect(ark.light.irradiance(p, scale(radial(lon), -1))).toBeCloseTo(expected, 4);
     }
-    expect([1e3, 5e3, 1e4, 25e3].map((d) => Number(ark.light.transmittance(d).toFixed(4)))).toEqual([0.9608, 0.8187, 0.6703, 0.3679]);
+  });
+  it('voile les lointains comme un air pur : peu, et surtout dans le bleu', () => {
+    // Diffusion de Rayleigh, formule de Strutt, air à 1013 hPa et 15 °C : longueur d'onde (nm) et indice de réfraction des trois couleurs.
+    const rayleigh = ([nanometers, index]: readonly [number, number]): number => {
+      const square = index ** 2, molecules = 2.547e25, depolarization = 1.05;
+      return 24 * Math.PI ** 3 * (square - 1) ** 2 * depolarization / ((nanometers * 1e-9) ** 4 * molecules * (square + 2) ** 2);
+    };
+    ([[650, 1.0002763], [550, 1.0002778], [450, 1.0002805]] as const).forEach((color, i) => expect(ark.light.settings.airExtinction[i] / rayleigh(color)).toBeCloseTo(1, 1));
+    expect(ark.light.transmittance(1e4).map((t) => Number(t.toFixed(3)))).toEqual([0.944, 0.891, 0.771]);
+    // Du noir vu à 10 km devient un bleu sombre.
+    const [red, green, blue] = ark.light.applyAir([0, 0, 0], 1e4);
+    expect(red).toBeLessThan(0.03); expect(green).toBeGreaterThan(red); expect(blue).toBeGreaterThan(1.9 * green);
   });
 });
 

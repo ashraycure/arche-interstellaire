@@ -56,9 +56,14 @@ Un PDF destiné à tous présente l'arche, ses parties, sa construction et son v
 **Parcours guidé, mode par défaut (décision D72).** À l'ouverture, l'application raconte l'arche d'un bout à l'autre : elle commence à sa construction et finit à son arrivée et à son arrêt. Se suivent les états de la construction, des vues d'ensemble, des détails de l'arche, puis les étapes du voyage.
 
 - Chaque étape montre une vue et un texte court sur ce qu'on voit. Un lien « en savoir plus » ouvre le détail : données, sources, niveau de confiance.
+- **Lecture automatique, par défaut** : le parcours enchaîne seul les étapes. Le temps passé sur chacune dépend du temps de lecture de son texte. Le visiteur peut mettre en pause et reprendre à tout moment.
 - Boutons Suivant et Précédent. Un menu ou une frise permet de retrouver directement un passage.
+- **Vitesse des animations réglable** par le visiteur.
 - On ne passe jamais brusquement d'une étape à l'autre : la caméra se déplace, les pièces se construisent, apparaissent ou disparaissent, le modèle s'anime.
 - À chaque étape, la caméra se place au meilleur angle pour ce que l'étape veut montrer.
+- Dans une vue, le visiteur reste libre de regarder : glisser fait tourner la caméra autour du sujet, la molette rapproche et éloigne, et un geste ramène au cadrage de l'étape. Le vol libre sert à partir ailleurs.
+- Un changement d'étape demandé en plein mouvement s'enchaîne sans retour en arrière.
+- Le parcours montre aussi l'arche en coupe, au moment où il présente la pièce : la paroi et ses couches, un hexagone du sol avec la mer dessous et la paroi, la façon dont les hexagones s'assemblent.
 - Les étapes sont du contenu (4.1) : leur ordre, leur vue, l'état de l'arche et leurs textes vivent dans des fichiers texte.
 
 **Vol libre, en option.** Le visiteur peut quitter le parcours pour se promener lui-même :
@@ -73,12 +78,14 @@ Un PDF destiné à tous présente l'arche, ses parties, sa construction et son v
 - À l'approche d'un élément : son nom, son rôle, ses dimensions, sa masse et les autres données connues.
 - Priorité à l'essentiel : un affichage rapide, fiable et pertinent de ce qu'est l'élément. Le détail n'apparaît que s'il est utile, et à la demande.
 - La source et le niveau de confiance restent accessibles pour chaque fiche, mais discrets : masqués par défaut, ou en petit en bas. Aucune marque du type `[S …]` dans un texte destiné au visiteur. Ce que le projet a choisi lui-même est signalé, sans peser sur la lecture.
+- Une source ne s'affiche jamais sous la forme d'un identifiant technique (« t66225992-002 ») : c'est un lien vers le message ou le média, avec un court texte qui dit ce que c'est.
+- Dans le texte d'une étape, les mots qui désignent un élément visible à l'écran sont mis en avant ; les survoler met l'élément en avant sur l'arche.
 - L'auteur de l'arche est crédité de façon visible dès l'écran d'accueil, avec un lien vers son fil.
 - Interface en français et en anglais.
 
 ### 3.4 Phases de la vie de l'arche
 
-Les différentes phases sont représentées (croissance, départ, accélération, vol libre, bascule de la corolle, décélération, arrivée — liste à établir d'après la documentation). Le passage d'une phase à l'autre est animé : la caméra se place à l'endroit adéquat, le modèle s'anime, un texte explique ce qui se passe. Les phases sont des étapes du parcours guidé (3.2).
+Les différentes phases sont représentées (croissance, départ, accélération, vol libre, bascule de la corolle, décélération, arrivée — liste à établir d'après la documentation). Le passage d'une phase à l'autre est animé : la caméra se place à l'endroit adéquat, le modèle s'anime, un texte explique ce qui se passe. Les phases sont des étapes du parcours guidé (3.2). Le décor de chaque phase est représenté en 3D : l'astéroïde du chantier, Jupiter et le Soleil ; le ciel du voyage ; à l'arrivée, l'étoile et les corps glacés du système atteint. Ce que l'auteur ne décrit pas est imaginé par le projet et signalé comme tel.
 
 ### 3.5 Fonctions complémentaires retenues
 

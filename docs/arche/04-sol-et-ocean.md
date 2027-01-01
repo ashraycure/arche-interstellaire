@@ -43,6 +43,7 @@ L'espace, lui, est à une centaine de mètres sous les pieds [S t17762258-005]. 
 |---|---|---|
 | Profondeur au repos | 25 m | [S ocean.profondeur] |
 | Eau libre, à ciel ouvert | 30 % du sol | [S ocean.part_surface] |
+| Eau libre sur la carte du projet | environ 26 % du sol | [E ocean.part_surface_representee] |
 | Hauteur d'eau laissée sous les plates-formes | 5 m | [S ocean.hauteur_sous_plateforme] |
 | Salinité | 35 g de sel par litre | [S ocean.salinite] |
 | Masse avec ce qui flotte | 8 Gt | [S arche.masse_ocean] |
@@ -88,7 +89,9 @@ On se baigne et on plonge dans l'océan, et ses fonds font partie des lieux de p
 
 Les hexagones sont réguliers, rigides et creux [S sn-sol-de-l-arche-004]. Ils ont deux côtés plats au nord et au sud et deux sommets à l'est et à l'ouest [D plateforme.orientation]. Accolés bord à bord, ils forment des terres plus vastes, les « continents » [S t18855478-006, t18855478-002].
 
-Le nombre a varié : 314 en 2008, 340 en 2011, dans une page qui écrit encore 314 plus bas. Seul 340 s'accorde avec les 70 % de terres que l'auteur donne ensuite [D sol-c02]. Le relevé de la carte de 2020 en compte 320 émergés, plus 22 cases de lac dont le fond est fait d'hexagones noyés [D plateforme.nombre_carte]. Un message de 2011 parle de 5 000 hexagones, ce qui ferait dix fois la surface du sol [S t25503846-002].
+Le nombre a varié : 314 en 2008, 340 en 2011, dans une page qui écrit encore 314 plus bas. Seul 340 s'accorde avec les 70 % de terres que l'auteur donne ensuite [D sol-c02]. Le relevé de la carte de 2020 en compte 320 émergés, plus 22 cases de lac dont le fond est fait d'hexagones noyés [D plateforme.nombre_carte]. La carte du projet en a 324, plus les mêmes 22 cases de lac [E plateforme.nombre_represente]. Un message de 2011 parle de 5 000 hexagones, ce qui ferait dix fois la surface du sol [S t25503846-002].
+
+Les valeurs du tableau sont celles de l'auteur. Rangés comme il les dessine, ces hexagones ne font pas un tour exact du cylindre. Le projet les représente donc un peu étirés d'est en ouest : 997 m de large au lieu de 960, pour 62,2 ha au lieu de 60 [E plateforme.largeur_representee, plateforme.surface_representee]. La largeur du nord au sud ne change pas [E plateforme.pas_nord_sud_represente]. Le détail est dans [Carte du monde intérieur](05-carte-interieure.md#le-pavage).
 
 ### Flotter
 
@@ -176,10 +179,15 @@ Trois reliefs seulement s'élèvent dans l'arche, chacun au pied d'un [voile cli
 | Hauteur | 600 m au plus | [S relief.hauteur] |
 | Longitudes | 0°, 120° est, 120° ouest | [D relief.longitudes] |
 | Longueur de la crête | 7 900 m | [D relief.longueur_crete] |
-| Largeur à la base | 1 650 m | [D relief.largeur_base] |
-| Pente moyenne | 36° | [D relief.pente] |
+| Largeur à la base, sur la carte de l'auteur | 1 650 m | [D relief.largeur_base] |
+| Pente moyenne pour cette base | 36° | [D relief.pente] |
+| Largeur représentée, entre les pointes des deux flancs | 1 745 m | [E relief.largeur_pointes] |
+| Largeur représentée, sur une ligne est-ouest | 1 496 m | [E relief.largeur_section] |
+| Pente représentée | 39° en moyenne, de 35° à 44° | [E relief.pente_representee] |
 
 À chaque extrémité, une face triangulaire de 1 050 m, en biseau, redescend de la crête vers la paroi radiale [D relief.longueur_crete]. La largeur est mesurée sur la carte déroulée ; la section dessinée dans le même message en donne 720 m seulement, avec des flancs bien plus raides. Le projet retient la carte, qui est à l'échelle ; l'auteur reste seul à pouvoir trancher [E sol-q05].
+
+Les flancs n'ont pas un pied droit. Sur la carte, chacun est une colonne de dents triangulaires [S t58487733-079]. Le projet les représente ainsi : chaque flanc occupe une colonne d'hexagones, la crête suit la jonction des deux colonnes, et le pied suit le bord des hexagones, à 873 m de la crête aux pointes et à 623 m aux creux [E relief.largeur_pointes]. La pente varie donc le long du relief. Les trois reliefs sont identiques [E plateforme.colonnes].
 
 ### Comment les faire tenir
 

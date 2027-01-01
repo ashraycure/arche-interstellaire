@@ -9,7 +9,11 @@ export const BLOOM_SCALE = 0.25;
 /** Radiance la plus forte retenue par le halo : au-delà, il sature et son bord se voit. */
 const BLOOM_LIMIT = 3;
 
-export const EXTRACT_UNIFORMS = ['archeTexel', 'archeThreshold'], FINAL_UNIFORMS = ['archeTone'], FINAL_SAMPLERS = ['archeHalo'];
+export const EXTRACT_UNIFORMS = ['archeTexel', 'archeThreshold'], FINAL_UNIFORMS = ['archeTone', 'archeCut', 'archeMark', 'archeScreen'], FINAL_SAMPLERS = ['archeMasks'];
+
+/** Mise en avant : #ff8a3d à l'écran, part donnée à la silhouette, demi-largeur du contour et du repère en pixels, points lus autour de chaque pixel. */
+const MARK_SCREEN = [1, 0.5412, 0.2392] as const, MARK_FILL = 0.3, CONTOUR = 2.5, RING = 1.5, TAPS = 12;
+const AROUND = Array.from({ length: TAPS }, (_, k) => [Math.cos(2 * Math.PI * k / TAPS), Math.sin(2 * Math.PI * k / TAPS)].map((v) => (CONTOUR * v).toFixed(4)));
 
 const decimal = (x: number): string => (Number.isInteger(x) ? `${x}.0` : String(x));
 /** Les langages rangent les matrices par colonnes. */
@@ -36,45 +40,63 @@ fn main(input: FragmentInputs) -> FragmentOutputs {
 }`,
 };
 
-/** archeTone : exposition, force du halo, courbe de tons (1) ou simple passage en sRGB (0). */
+/** archeTone : exposition, force du halo, courbe de tons (1) ou simple passage en sRGB (0). archeCut : à gauche de cette part de la largeur, pas de halo. */
 const FINAL = {
   glsl: `precision highp float;
-varying vec2 vUV; uniform sampler2D textureSampler; uniform vec3 archeTone;
+varying vec2 vUV; uniform sampler2D textureSampler; uniform vec3 archeTone; uniform float archeCut;
 #ifdef ARCHE_HALO
 uniform sampler2D archeHalo;
 #endif
+uniform sampler2D archeMasks; uniform vec4 archeMark; uniform vec2 archeScreen;
 const mat3 acesIn = mat3(${columns(ACES_INPUT)});
 const mat3 acesOut = mat3(${columns(ACES_OUTPUT)});
 void main(void) {
   vec3 c = texture2D(textureSampler, vUV).rgb;
 #ifdef ARCHE_HALO
-  c += texture2D(archeHalo, vUV).rgb * archeTone.y;
+  c += texture2D(archeHalo, vUV).rgb * archeTone.y * step(archeCut, vUV.x);
 #endif
   if (archeTone.z > 0.5) {
     vec3 v = acesIn * (c * archeTone.x * ${decimal(EXPOSURE_GAIN)});
     c = acesOut * ((v * (v + 0.0245786) - 0.000090537) / (v * (0.983729 * v + 0.4329510) + 0.238081));
   }
   c = clamp(c, 0.0, 1.0);
-  gl_FragColor = vec4(mix(c * 12.92, 1.055 * pow(max(c, vec3(1e-5)), vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), c)), 1.0);
+  c = mix(c * 12.92, 1.055 * pow(max(c, vec3(1e-5)), vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), c));
+  if (archeMark.x > 0.0) {
+    float own = texture2D(archeMasks, vUV).r, near = (${AROUND.map(([x, y]) => `texture2D(archeMasks, vUV + vec2(${x}, ${y}) / archeScreen).r`).join(' + ')}) / ${decimal(TAPS)};
+    float ring = archeMark.w > 0.0 ? 1.0 - smoothstep(${decimal(RING - 0.5)}, ${decimal(RING + 0.5)}, abs(distance(vUV * archeScreen, archeMark.yz * archeScreen) - archeMark.w)) : 0.0;
+    float edge = max(smoothstep(0.02, 0.25, near) * (1.0 - own) * step(archeCut, vUV.x), ring);
+    c = mix(c, vec3(${MARK_SCREEN.join(', ')}), max(edge, own * ${MARK_FILL}) * archeMark.x);
+  }
+  gl_FragColor = vec4(c, 1.0);
 }`,
-  wgsl: `varying vUV: vec2f; var textureSamplerSampler: sampler; var textureSampler: texture_2d<f32>; uniform archeTone: vec3f;
+  wgsl: `varying vUV: vec2f; var textureSamplerSampler: sampler; var textureSampler: texture_2d<f32>; uniform archeTone: vec3f; uniform archeCut: f32;
 #ifdef ARCHE_HALO
 var archeHaloSampler: sampler; var archeHalo: texture_2d<f32>;
 #endif
+var archeMasksSampler: sampler; var archeMasks: texture_2d<f32>; uniform archeMark: vec4f; uniform archeScreen: vec2f;
 const acesIn = mat3x3f(${columns(ACES_INPUT)});
 const acesOut = mat3x3f(${columns(ACES_OUTPUT)});
 @fragment
 fn main(input: FragmentInputs) -> FragmentOutputs {
   var c = textureSample(textureSampler, textureSamplerSampler, fragmentInputs.vUV).rgb;
 #ifdef ARCHE_HALO
-  c += textureSample(archeHalo, archeHaloSampler, fragmentInputs.vUV).rgb * uniforms.archeTone.y;
+  c += textureSample(archeHalo, archeHaloSampler, fragmentInputs.vUV).rgb * uniforms.archeTone.y * step(uniforms.archeCut, fragmentInputs.vUV.x);
 #endif
   if (uniforms.archeTone.z > 0.5) {
     let v = acesIn * (c * uniforms.archeTone.x * ${decimal(EXPOSURE_GAIN)});
     c = acesOut * ((v * (v + 0.0245786) - 0.000090537) / (v * (0.983729 * v + 0.4329510) + 0.238081));
   }
   c = clamp(c, vec3f(0.0), vec3f(1.0));
-  fragmentOutputs.color = vec4f(mix(c * 12.92, 1.055 * pow(max(c, vec3f(1e-5)), vec3f(1.0 / 2.4)) - 0.055, step(vec3f(0.0031308), c)), 1.0);
+  c = mix(c * 12.92, 1.055 * pow(max(c, vec3f(1e-5)), vec3f(1.0 / 2.4)) - 0.055, step(vec3f(0.0031308), c));
+  let mark = uniforms.archeMark; let uv = fragmentInputs.vUV; let size = uniforms.archeScreen;
+  if (mark.x > 0.0) {
+    let own = textureSampleLevel(archeMasks, archeMasksSampler, uv, 0.0).r;
+    let near = (${AROUND.map(([x, y]) => `textureSampleLevel(archeMasks, archeMasksSampler, uv + vec2f(${x}, ${y}) / size, 0.0).r`).join(' + ')}) / ${decimal(TAPS)};
+    let ring = select(0.0, 1.0 - smoothstep(${decimal(RING - 0.5)}, ${decimal(RING + 0.5)}, abs(distance(uv * size, mark.yz * size) - mark.w)), mark.w > 0.0);
+    let edge = max(smoothstep(0.02, 0.25, near) * (1.0 - own) * step(uniforms.archeCut, uv.x), ring);
+    c = mix(c, vec3f(${MARK_SCREEN.join(', ')}), max(edge, own * ${MARK_FILL}) * mark.x);
+  }
+  fragmentOutputs.color = vec4f(c, 1.0);
 }`,
 };
 

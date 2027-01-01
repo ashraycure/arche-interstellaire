@@ -42,11 +42,12 @@ export function createLight({ parameters, size, surfacePoint, toSurface, terrain
     } else if (Math.abs(camera[0]) > size.halfLength) return 0;
     return Math.max(0, t1 - t0) * total;
   }
-  const transmittance = (meters: number): number => Math.exp(-meters * settings.airExtinction);
-  /** Couleur vue à travers l'air : couleur × T + voile × (1 - T). En linéaire, avant la courbe de tons. */
+  /** Ce qui reste d'une couleur après ce trajet dans l'air : rouge, vert, bleu. */
+  const transmittance = (meters: number): Vec3 => { const [r, g, b] = settings.airExtinction; return [Math.exp(-meters * r), Math.exp(-meters * g), Math.exp(-meters * b)]; };
+  /** Couleur vue à travers l'air : couleur × T + voile × (1 - T), couleur par couleur. En linéaire, avant la courbe de tons. */
   const applyAir = (color: Vec3, meters: number): Vec3 => {
     const t = transmittance(meters), v = settings.airColor;
-    return [lerp(v[0], color[0], t), lerp(v[1], color[1], t), lerp(v[2], color[2], t)];
+    return [lerp(v[0], color[0], t[0]), lerp(v[1], color[1], t[1]), lerp(v[2], color[2], t[2])];
   };
 
   /** Cadre de la carte d'ombres pour une caméra dans le corps : centre au sol sous elle, direction VERS la lumière. */

@@ -16,8 +16,8 @@ const mastAxis = (x: number): number => { const m = measure('mast', start); retu
 const pole = (name: string) => { const p = ark.namedPoint(name, start).position; return { x: p[0], r: Math.hypot(p[1], p[2]) }; };
 
 describe('règle des décalages', () => {
-  it('vaut 200 m pour la corolle et 150 m pour la glace, comme l\'écrit le document 02', () => {
-    expect(back).toBe(200);
+  it('vaut 20 m pour la corolle et 150 m pour la glace, comme l\'écrit le document 02', () => {
+    expect(back).toBe(20);
     expect(ahead).toBe(150);
   });
 });
@@ -147,8 +147,8 @@ describe('le monde intérieur', () => {
   });
   it('compte ses plates-formes, ses lacs et ses voiles', () => {
     const count = (id: string): number => partOf(id).placement(start).count, tiles = ark.parts.filter((p) => p.element === 'plateforme').reduce((n, p) => n + p.placement(start).count, 0);
-    // 320 émergées sur la carte, 10 îlots ajoutés par le projet, moins les 63 flancs de relief, qui ont leur propre maillage.
-    expect(tiles).toBe(ark.parameters.number('plateforme.nombre_carte') + 10 - 63);
+    // Cases émergées de la carte du projet, moins les 63 flancs de relief, qui ont leur propre maillage.
+    expect(tiles).toBe(ark.parameters.number('plateforme.nombre_represente') - 63);
     expect([count('lakes'), count('climate-veils'), count('walkways'), count('mast'), count('petal-slab')]).toEqual([22, 3, 100, 24, 12]);
     expect(partOf('petal-cells').shape(start, 'haut')[0].mesh.triangleCount).toBeGreaterThan(144 * 3);
   });

@@ -2,7 +2,7 @@
 # donne une cote, le modèle la lit dans les paramètres ; ne restent ici que les traits dont elle ne dit pas l'épaisseur.
 
 # Jeu entre les pièces fixes et le corps qui tourne : « Règle pour le modèle », docs/arche/02-geometrie-et-rotation.md.
-recul_corolle: 200        # corolle et bouclier d'eau, vers la poupe (vers la proue une fois la corolle passée devant)
+recul_corolle: 20         # corolle et bouclier d'eau, vers la poupe (vers la proue une fois la corolle passée devant)
 avance_glace: 150         # glace, vers la proue (vers la poupe une fois la glace passée derrière)
 
 ouverture: {longitude: 60, largeur: 60}   # secteur ouvert par défaut, en degrés
@@ -12,13 +12,25 @@ silhouette_taille: 1.75
 rayon_tige_cage: 2        # tiges de la cage d'écureuil
 rayon_anneau_cage: 4      # anneaux de la cage
 rayon_bague_palier: 2     # bagues de part et d'autre du palier
+anneau_segments: 72       # segments droits d'un anneau de la cage ou du palier : l'angle entre deux ne se voit pas
 rayon_ligne_cabines: 0.15 # un seul trait par voie, au lieu de trois câbles
 
 cellule_bordure: 10       # bord d'un grand hexagone de pétale
 cellule_enfoncement: 30   # enfoncement des cellules dans le pétale
 petale_fond: 40           # fond sombre du pétale, sous les cellules
 
-relief_terrasses: 9       # terrasses par versant
+# Reliefs. De l'auteur : une crête de section triangulaire, des flancs étagés en terrasses, un aspect de pierre, des prairies séparées par des
+# abrupts, des sommets nus ; au voile chaud (0°), un versant ouest abrupt sur le désert. Le nombre et la taille des terrasses sont des choix
+# du projet, comme le contrefort par demi-case, d'après les rectangles de sa carte, et le décalage d'une demi-marche entre voisins.
+relief:
+  terrasses: {nombre: 4, replat: 0.66}      # marches par versant, et part plate de chacune
+  abrupt: {nombre: 3, replat: 0.4}
+  versants_abrupts: [{longitude: 0, versant: ouest}]
+  irregularite: 0.6                          # des bords et des niveaux, de 0 à 1
+  cols: 90                                   # creux de la crête entre deux sommets, m ; le plus haut sommet fait la hauteur du relief
+  facettes: 4                                # par contrefort, le long de la crête
+  ravin: 50                                  # largeur du raccord entre deux contreforts, m
+  voute: {largeur: 60, hauteur: 40, cadre: 1.3}   # passage du fleuve (registre sol-q07) ; cadre : façade, en part de la voûte
 miroir_creux: 0.08        # creux des miroirs et des paraboles, en part du diamètre
 
 ville: {trame: 46, cotes: [18, 36], etage: 3, rayon: 370, couleurs: ["#d9d2c4", "#c8bfae", "#b9c2c9", "#e2ddd2"]}

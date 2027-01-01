@@ -7,7 +7,7 @@ import type { Ark } from '../../model/index.ts';
 import { createArcheMaterial, type Recipe } from './arche.ts';
 import { SharedValues, type Fault } from './shared.ts';
 
-export { SURFACE, TINT } from './arche.ts';
+export { MARK, SURFACE, TINT } from './arche.ts';
 export { createStarMaterial } from './stars.ts';
 export { SharedValues, type Fault } from './shared.ts';
 
@@ -22,6 +22,8 @@ export interface MaterialOptions {
 export interface MaterialLibrary {
   /** Matériau d'une pièce, créé au premier usage. */
   forPart(part: Part, mesh: Mesh): EngineMaterial;
+  /** Matériau de sa silhouette : quatre en tout, coupés ou non par le secteur, câbles ou non. */
+  silhouetteFor(part: Part): EngineMaterial;
   /** La pièce reçoit-elle la carte d'ombres ? */
   receivesShadows(part: Part): boolean;
   /** Figés, les matériaux ne sont plus revérifiés à chaque image ; leurs valeurs continuent d'être transmises. */
@@ -41,12 +43,18 @@ export function createMaterialLibrary(scene: Scene, ark: Ark, shared: SharedValu
       let { pattern } = m;
       if (fault === 'bourrelets' && pattern?.type === 'ridges') pattern = { ...pattern, height: pattern.height * 0.8 };
       const recipe: Recipe = {
-        interior: m.lighting === 'interior', cut: part.cut, doubleSided: m.doubleSided, blend: m.opacity < 1 || part.band !== undefined, band: part.band ?? null, thin: part.thin !== null,
+        interior: m.lighting === 'interior', cut: part.cut, doubleSided: m.doubleSided, blend: m.opacity < 1 || part.band !== undefined || part.thin !== null, band: part.band ?? null, thin: part.thin !== null,
         vertexColors: mesh.colors !== null && !plain, shadows: receives(part), followsEngines: m.followsEngines, pattern, plain,
       };
       const key = JSON.stringify(recipe);
       let material = created.get(key);
       if (!material) created.set(key, material = createArcheMaterial(`arche-${created.size}`, scene, recipe, shared, ark.light.settings, ark.light.sourceHalf));
+      return material;
+    },
+    silhouetteFor(part) {
+      const recipe: Recipe = { interior: false, cut: part.cut, doubleSided: true, blend: false, band: null, thin: part.thin !== null, vertexColors: false, shadows: false, followsEngines: false, pattern: null, plain: true, mask: true }, key = JSON.stringify(recipe);
+      let material = created.get(key);
+      if (!material) created.set(key, material = createArcheMaterial(`silhouette-${created.size}`, scene, recipe, shared, ark.light.settings, ark.light.sourceHalf));
       return material;
     },
     setFrozen(frozen) {

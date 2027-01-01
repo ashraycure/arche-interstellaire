@@ -1,20 +1,21 @@
 // Le monde intérieur : océan, plates-formes, lacs, bordures, reliefs, ville, lignes de cabines, voiles climatiques, tente froide, silhouette.
 import type { Part, Vec3 } from '../../app/contracts.ts';
 import type { Cell } from '../../data/content.ts';
-import { clamp, createRandom, DEG, hashString, hexToLinear, lerp, normalize, wrapDegrees } from '../math.ts';
+import { clamp, createRandom, cross, DEG, dot, hashString, hexToLinear, lerp, normalize, scale as scaled, smoothstep, sub, wrapDegrees } from '../math.ts';
 import { longitudeQuaternion, polarPoint } from '../frames.ts';
 import { frameQuaternion } from '../geometry.ts';
+import type { Flank, Relief } from '../relief.ts';
 import { straight, type Builder, type InstanceSpec } from '../mesh.ts';
 import { cableBetween, unitCable, type PartMaker, type Workshop } from './part.ts';
 
 type Pair = readonly [number, number];
 /** Un peu au-delà de la face d'un fond, pour que la surface y entre sans laisser de jour. */
 const OVERLAP = 2;
-/** Passe du rayon inscrit au rayon circonscrit d'un hexagone. */
-const CORNER = 2 / Math.sqrt(3);
+/** Clarté des deux teintes qui alternent d'un contrefort de relief au suivant. */
+const SHADES = [0.88, 1.08] as const;
 
 export function worldParts({ geometry, biomeColor }: Workshop, make: PartMaker): Part[] {
-  const { size, parameters, settings, cells, capAirAt, arcsBetweenReliefs, reliefAltitude, mapShift, surfaceFrame, surfacePoint } = geometry;
+  const { size, parameters, settings, cells, capAirAt, arcsBetweenReliefs, river, surfaceFrame, surfacePoint } = geometry;
   const n = (id: string): number => parameters.number(id), R = size.seaRadius;
   const seaEnd = capAirAt(R).x + OVERLAP;
 
@@ -23,17 +24,25 @@ export function worldParts({ geometry, biomeColor }: Workshop, make: PartMaker):
   /** Point du sol courbe, repère X est, Y haut, Z sud, origine au niveau de l'océan. Écarts en mètres de la carte. */
   const bent = (e: number, north: number, altitude: number): Vec3 => { const f = e / size.degree * DEG, r = R - altitude; return [r * Math.sin(f), R - r * Math.cos(f), -north]; };
   const upAt = (e: number): Vec3 => { const f = e / size.degree * DEG; return [-Math.sin(f), Math.cos(f), 0]; };
-  const onHexagon = (radius: number, side: number, t: number): Pair => {
-    const a = side * 60 * DEG, c = (side + 1) * 60 * DEG;
-    return [lerp(Math.cos(a), Math.cos(c), t) * radius, lerp(Math.sin(a), Math.sin(c), t) * radius];
+  /** Six sommets d'une case de cette taille, rentrée de `inset` mètres, dans le sens direct depuis l'est. Les cases sont un peu étirées : leurs côtés ne se valent pas. */
+  const slant = Math.hypot(size.tileHalf, size.tileRadius / 2), sideNormal: Pair = [size.tileHalf / slant, size.tileRadius / 2 / slant];
+  function outline(factor: number, inset: number): Pair[] {
+    const half = size.tileHalf * factor - inset, reach = size.tileRadius * factor * sideNormal[0] - inset, tip = reach / sideNormal[0], top = (reach - sideNormal[1] * half) / sideNormal[0];
+    return [[tip, 0], [top, half], [-top, half], [-tip, 0], [-top, -half], [top, -half]];
+  }
+  const onSide = (corners: readonly Pair[], side: number, t: number, share = 1): Pair => {
+    const p = corners[side], q = corners[(side + 1) % 6];
+    return [lerp(p[0], q[0], t) * share, lerp(p[1], q[1], t) * share];
   };
+  /** Normale d'un côté, vers le dehors : [est, nord]. */
+  const outwardOf = (side: number): Pair => (side % 3 === 1 ? [0, side === 1 ? 1 : -1] : [side === 0 || side === 5 ? sideNormal[0] : -sideNormal[0], side < 3 ? sideNormal[1] : -sideNormal[1]]);
   /** Hexagone plein, en anneaux concentriques, à une altitude. */
-  function hexagonTop(b: Builder, radius: number, altitude: number, rings: number): void {
+  function hexagonTop(b: Builder, corners: readonly Pair[], altitude: number, rings: number): void {
     const index: number[][] = [];
     for (let k = 0; k <= rings; k++) {
       const ring: number[] = [];
       if (k === 0) ring.push(b.vertex(bent(0, 0, altitude), upAt(0), [0, 0]));
-      else for (let s = 0; s < 6; s++) for (let j = 0; j < k; j++) { const [e, north] = onHexagon(radius * k / rings, s, j / k); ring.push(b.vertex(bent(e, north, altitude), upAt(e), [e, north])); }
+      else for (let s = 0; s < 6; s++) for (let j = 0; j < k; j++) { const [e, north] = onSide(corners, s, j / k, k / rings); ring.push(b.vertex(bent(e, north, altitude), upAt(e), [e, north])); }
       index.push(ring);
     }
     for (let k = 1; k <= rings; k++) for (let s = 0; s < 6; s++) for (let j = 0; j < k; j++) {
@@ -43,25 +52,25 @@ export function worldParts({ geometry, biomeColor }: Workshop, make: PartMaker):
       if (j < k - 1) b.triangle(i(j), o(j + 1), i(j + 1));
     }
   }
-  /** Flanc d'un hexagone : bande entre deux contours [retrait depuis le bord, altitude]. */
-  function hexagonFlank(b: Builder, corner: number, [d0, a0]: Pair, [d1, a1]: Pair, divisions: number): void {
+  /** Flanc d'un hexagone : bande entre deux contours [retrait depuis le bord de la case, altitude]. */
+  function hexagonFlank(b: Builder, factor: number, [d0, a0]: Pair, [d1, a1]: Pair, divisions: number): void {
     const l = Math.hypot(d1 - d0, a1 - a0), outward = (a0 - a1) / l, upward = (d0 - d1) / l;
     for (let s = 0; s < 6; s++) {
-      const m = (s * 60 + 30) * DEG, start = b.count;
-      for (const [d, a] of [[d0, a0], [d1, a1]] as const) for (let j = 0; j <= divisions; j++) {
-        const [e, north] = onHexagon(corner - d * CORNER, s, j / divisions), u = upAt(e), o = outward * Math.cos(m);
+      const [eastward, northward] = outwardOf(s), start = b.count;
+      for (const [d, a] of [[d0, a0], [d1, a1]] as const) for (let j = 0, corners = outline(factor, d); j <= divisions; j++) {
+        const [e, north] = onSide(corners, s, j / divisions), u = upAt(e), o = outward * eastward;
         // Base locale au point : est (u[1], -u[0]), haut u, nord.
-        b.vertex(bent(e, north, a), normalize([o * u[1] + upward * u[0], -o * u[0] + upward * u[1], -outward * Math.sin(m)]), [e, north]);
+        b.vertex(bent(e, north, a), normalize([o * u[1] + upward * u[0], -o * u[0] + upward * u[1], -outward * northward]), [e, north]);
       }
       b.grid(start, 1, divisions);
     }
   }
   function tile(b: Builder, rings: number, factor: number): void {
-    const corner = size.tileRadius * factor - gap / Math.sqrt(3), ground = size.groundAltitude, deep = -size.draught;
-    hexagonTop(b, corner - rimWidth * CORNER, ground, rings);
+    const edge = gap / 2, ground = size.groundAltitude, deep = -size.draught;
+    hexagonTop(b, outline(factor, edge + rimWidth), ground, rings);
     // Boudin : talus, crête, pointe tournée vers le chenal à mi-hauteur, flanc rentrant.
-    const section: Pair[] = [[rimWidth, ground], [rimWidth * 0.55, crest], [rimWidth * 0.3, crest - (crest - ground) / 4], [0, (crest + deep) / 2], [rimWidth * 0.35, deep]];
-    for (let q = 0; q + 1 < section.length; q++) hexagonFlank(b, corner, section[q], section[q + 1], rings);
+    const section = ([[rimWidth, ground], [rimWidth * 0.55, crest], [rimWidth * 0.3, crest - (crest - ground) / 4], [0, (crest + deep) / 2], [rimWidth * 0.35, deep]] as const).map(([d, a]): Pair => [edge + d, a]);
+    for (let q = 0; q + 1 < section.length; q++) hexagonFlank(b, factor, section[q], section[q + 1], rings);
   }
   const cellColor = (c: Cell): string => biomeColor(c.biome) ?? settings.natureColors[c.nature as 'ilot' | 'ville' | 'eau_douce'];
   const onCell = (c: Cell, tinted: boolean): InstanceSpec => {
@@ -75,30 +84,63 @@ export function worldParts({ geometry, biomeColor }: Workshop, make: PartMaker):
   const lakes = cells.filter((c) => c.nature === 'eau_douce'), lakeLevel = n('reseau_fluvial.niveau');
 
   // ─── Reliefs ──────────────────────────────────────────────────────────────────────────────────────────────────
-  const flanks = cells.filter((c) => c.nature === 'relief').map((c) => ({ lon: c.lon, x: c.x, rgb: hexToLinear(cellColor(c)) })), rock = hexToLinear(settings.rockColor);
-  function relief(b: Builder, center: number, rows: number, columns: number): void {
-    /** Teinte de la case de flanc la plus proche, du même côté de la crête. */
-    const tint = (s: number, x: number): Vec3 => {
-      let best: Vec3 = rock, nearest = Infinity;
-      for (const c of flanks) {
-        const e = wrapDegrees(c.lon - center) * size.degree;
-        if (Math.abs(e) > size.reliefHalf || (e >= 0) !== (s >= 0)) continue;
-        const d = Math.abs(c.x - x);
-        if (d < nearest) { nearest = d; best = c.rgb; }
+  const rock = hexToLinear(settings.rockColor), water = hexToLinear(settings.natureColors.eau_douce), vault = settings.relief.vault;
+  const blend = (a: Vec3, c: Vec3, t: number): Vec3 => [lerp(a[0], c[0], t), lerp(a[1], c[1], t), lerp(a[2], c[2], t)];
+  /** Quatre points dans l'ordre, une seule normale : les facettes restent franches. */
+  function facet(b: Builder, points: readonly Vec3[], color: Vec3, toward: Vec3): void {
+    let normal = cross(sub(points[2], points[0]), sub(points[3], points[1]));
+    if (dot(normal, toward) < 0) normal = scaled(normal, -1);
+    normal = normalize(normal);
+    const at = points.map((p) => b.vertex(p, normal, [p[0], -p[2]], color));
+    // Diagonale du deuxième au quatrième point : celle que lit `flankAltitude`.
+    b.triangle(at[0], at[1], at[3]); b.triangle(at[1], at[2], at[3]);
+  }
+  function flank(b: Builder, center: number, { side, bands, x, s, h, strip, steep, portal }: Flank): void {
+    const width = bands.length + 1, own = cells.filter((c) => c.nature === 'relief' && side * wrapDegrees(c.lon - center) > 0 && Math.abs(wrapDegrees(c.lon - center)) * size.degree < size.reliefTip);
+    const tint = (at: number): Vec3 => hexToLinear(cellColor(own.reduce((a, c) => (Math.abs(c.x - at) < Math.abs(a.x - at) ? c : a))));
+    for (let i = 0; i + 1 < x.length; i++) {
+      const random = createRandom(hashString(`relief-${center}-${side}-${i}`)), middle = (x[i] + x[i + 1]) / 2, land = tint(middle);
+      // Deux teintes alternées, comme les rectangles de la carte de l'auteur.
+      const shade = strip[i] % 2 ? SHADES[0] : SHADES[1], a = i * width, c = a + width;
+      for (let k = 0; k < bands.length; k++) {
+        if (portal && bands[k] !== 'apron' && Math.abs(middle - portal.x) < portal.half && s[a + k] === portal.s && s[a + k + 1] === portal.s) continue;
+        const point = (m: number, at: number): Vec3 => bent(side * s[m + k + at], x[m === a ? i : i + 1], h[m + k + at]);
+        // La roche affleure dès que la pente ne retient plus la terre : à partir de 35°, tout à fait vers 55°.
+        const corners = [point(a, 0), point(a, 1), point(c, 1), point(c, 0)], across = normalize(cross(sub(corners[2], corners[0]), sub(corners[3], corners[1])));
+        const bare = smoothstep(0.82, 0.57, Math.abs(across[1])), stone = bands[k] === 'crest' ? 0.9 : Math.max(bare * (steep ? 0.9 : 0.5), steep && bands[k] === 'terrace' ? 0.3 : 0);
+        facet(b, corners, scaled(blend(land, rock, stone), shade * lerp(0.92, 1.08, random())), [0, 1, 0]);
       }
-      return best;
-    };
-    for (let i = 0; i <= rows; i++) {
-      const x = lerp(-size.halfLength, size.halfLength, i / rows);
-      for (let j = -1; j <= columns + 1; j++) {
-        const s = lerp(-size.reliefHalf, size.reliefHalf, clamp(j, 0, columns) / columns), altitude = j < 0 || j > columns ? -size.draught : reliefAltitude(s, x);
-        const e = size.reliefHalf / columns / 2, slope = Math.hypot(reliefAltitude(s + e, x) - reliefAltitude(s - e, x), reliefAltitude(s, x + e) - reliefAltitude(s, x - e)) / (2 * e);
-        const bare = clamp((slope - 0.9) * 1.1, 0, 0.85), base = tint(s, x);
-        b.vertex(bent(s, x, altitude), [0, 1, 0], [s, x], [lerp(base[0], rock[0], bare), lerp(base[1], rock[1], bare), lerp(base[2], rock[2], bare)]);
-      }
+      const last = bands.length, foot = (m: number, n: number, deep: boolean): Vec3 => bent(side * s[m + last], x[n], deep ? -size.draught : h[m + last]);
+      facet(b, [foot(a, i, false), foot(a, i, true), foot(c, i + 1, true), foot(c, i + 1, false)], scaled(rock, SHADES[0]), [side, 0, 0]);
     }
-    b.grid(0, rows, columns + 2);
-    b.smoothNormals(() => [0, 1, 0]);
+  }
+  /** Le passage du fleuve : deux façades, un berceau en plein cintre surbaissé entre elles, le lit et ses rives. */
+  function tunnel(b: Builder, { west, east }: Relief, arch: number): void {
+    if (!west.portal || !east.portal) return;
+    const ground = size.groundAltitude, { x } = west.portal, half = vault.width / 2, spring = vault.height / 2, length = west.portal.s + east.portal.s;
+    /** Contour de la voûte, de la rive sud à la rive nord : [écart à l'axe, hauteur]. */
+    const outline: Pair[] = [[-half, 0], ...Array.from({ length: arch + 1 }, (_, k): Pair => { const a = Math.PI * k / arch; return [-half * Math.cos(a), spring + (vault.height - spring) * Math.sin(a)]; }), [half, 0]];
+    for (const { side, portal } of [west, east]) if (portal) {
+      const at = ([w, v]: Pair): Vec3 => bent(side * portal.s, x + w, ground + v), top = portal.top - ground;
+      const frame: Pair[] = outline.map(([w], k) => (k === 0 || k === outline.length - 1 ? [Math.sign(w) * portal.half, 0] : [w / half * portal.half, top]));
+      for (let k = 0; k + 1 < outline.length; k++) facet(b, [at(outline[k]), at(outline[k + 1]), at(frame[k + 1]), at(frame[k])], scaled(rock, SHADES[1]), [side, 0, 0]);
+    }
+    const pieces = Math.ceil(length / vault.width / 2), bed = (parameters.entry('reseau_fluvial.largeur').value as number) / 2;
+    for (let i = 0; i < pieces; i++) {
+      const place = (t: number): number => lerp(-west.portal!.s, east.portal!.s, t / pieces), [from, to] = [place(i), place(i + 1)];
+      // Aucune ombre n'est calculée là-dedans : la pénombre est peinte, plus dense au milieu.
+      const dim = lerp(0.35, 0.08, Math.sin(Math.PI * (i + 0.5) / pieces));
+      for (let k = 0; k + 1 < outline.length; k++) {
+        const [p, q] = [outline[k], outline[k + 1]];
+        facet(b, [bent(from, x + p[0], ground + p[1]), bent(from, x + q[0], ground + q[1]), bent(to, x + q[0], ground + q[1]), bent(to, x + p[0], ground + p[1])], scaled(rock, dim), sub(bent((from + to) / 2, x, ground + spring), bent((from + to) / 2, x + (p[0] + q[0]) / 2, ground + (p[1] + q[1]) / 2)));
+      }
+      for (const [w0, w1, color] of [[-half, -bed, rock], [-bed, bed, water], [bed, half, rock]] as const) facet(b, [bent(from, x + w0, ground), bent(from, x + w1, ground), bent(to, x + w1, ground), bent(to, x + w0, ground)], scaled(color, dim), [0, 1, 0]);
+    }
+    // Le lit, à ciel ouvert, du pied du relief à la façade.
+    for (const { side, portal, x: lines, s, bands } of [west, east]) if (portal) {
+      const line = lines.indexOf(x), end = s[line * (bands.length + 1) + bands.length] - bed, lift = ground + 0.5;
+      facet(b, [bent(side * portal.s, x - bed, lift), bent(side * portal.s, x + bed, lift), bent(side * end, x + bed, lift), bent(side * end, x - bed, lift)], water, [0, 1, 0]);
+    }
   }
 
   // ─── Ville ────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -108,7 +150,7 @@ export function worldParts({ geometry, biomeColor }: Workshop, make: PartMaker):
     const rule = settings.city, random = createRandom(hashString(town.id)), list: InstanceSpec[] = [], colors = rule.colors.map(hexToLinear);
     const radius = rule.radius * town.scale, steps = Math.ceil(radius / rule.pitch), sink = rule.storey / 2;
     for (let i = -steps; i <= steps; i++) for (let j = -steps; j <= steps; j++) {
-      const e = i * rule.pitch, north = j * rule.pitch, d = Math.max(Math.abs(north) * CORNER, Math.abs(e) + Math.abs(north) / Math.sqrt(3));
+      const e = i * rule.pitch, north = j * rule.pitch, d = Math.max(Math.abs(north) * 2 / Math.sqrt(3), Math.abs(e) + Math.abs(north) / Math.sqrt(3));
       const width = lerp(...rule.size, random()), depth = lerp(...rule.size, random()), color = colors[Math.floor(random() * colors.length)];
       // Le centre reste libre : c'est la place du grand amphithéâtre.
       if (d > radius || d < rule.pitch) continue;
@@ -141,14 +183,15 @@ export function worldParts({ geometry, biomeColor }: Workshop, make: PartMaker):
         }
       }
     };
-    // Tracé du fleuve, d'amont en aval, longitudes déroulées vers l'est ; les voûtes sous les reliefs y prennent leur rang.
-    const unroll = (lon: number): number => (lon < 0 ? lon + 360 : lon);
-    const river = [
-      ...parameters.list<Pair>('reseau_fluvial.trace').map(([lon, x]): Pair => [unroll(lon) + mapShift(lon), x]),
-      ...parameters.list<Pair>('relief.passages_fleuve').map(([lon, x]): Pair => [unroll(lon), x]),
-    ].sort((a, b) => a[0] - b[0]);
+    // Le long du fleuve, d'amont en aval, voûtes sous les reliefs comprises : chaque voie reste à la même distance du lit, coudes compris.
     const bank = parameters.entry('reseau_fluvial.largeur').max ?? n('reseau_fluvial.largeur');
-    for (const [side, name] of [[1, 'river-north'], [-1, 'river-south']] as const) follow(name, river.map(([lon, x]): Pair => [lon, x + side * bank]));
+    /** Normale vers la rive gauche, le nord quand l'eau va vers l'est, du segment qui part du point k. */
+    const normals = river.slice(1).map(([lon, x], k): Pair => { const e = (lon - river[k][0]) * size.degree, north = x - river[k][1], l = Math.hypot(e, north); return [-north / l, e / l]; });
+    const beside = (side: number): Pair[] => river.map(([lon, x], k) => {
+      const a = normals[Math.max(0, k - 1)], c = normals[Math.min(k, normals.length - 1)], stretch = side * bank / (1 + a[0] * c[0] + a[1] * c[1]);
+      return [lon + (a[0] + c[0]) * stretch / size.degree, x + (a[1] + c[1]) * stretch];
+    });
+    for (const [side, name] of [[1, 'river-north'], [-1, 'river-south']] as const) follow(name, beside(side));
     const along = size.halfLength - size.borderWidth / 2;
     for (const [side, name] of [[1, 'north'], [-1, 'south']] as const) arcsBetweenReliefs.forEach((arc, k) => follow(`${name}-${k}`, [[arc.from, side * along], [arc.to, side * along]]));
     return list;
@@ -157,7 +200,8 @@ export function worldParts({ geometry, biomeColor }: Workshop, make: PartMaker):
   // ─── Voiles climatiques et tente froide ───────────────────────────────────────────────────────────────────────
   /** Un voile, à la longitude 0 : de la crête du relief au soleil intérieur, où il arrive tangent, décalé vers l'ouest. */
   function climateVeil(b: Builder, rows: number, columns: number): void {
-    const foot = polarPoint(0, R - size.reliefHeight, 0), topLongitude = -n('voile_climatique.decalage_sommet') / DEG;
+    // Le pied est au niveau du plus bas des cols : sous les sommets, il est dans la roche.
+    const foot = polarPoint(0, R - size.reliefHeight + settings.relief.saddle, 0), topLongitude = -n('voile_climatique.decalage_sommet') / DEG;
     const top = polarPoint(0, size.sourceMiddle, topLongitude), reach = Math.hypot(foot[1] - top[1], foot[2] - top[2]) / 2;
     // Point de contrôle sur la tangente au soleil, vers l'est : la courbe y arrive sans angle.
     const control: Pair = [top[1] + Math.sin(topLongitude * DEG) * reach, top[2] + Math.cos(topLongitude * DEG) * reach];
@@ -171,7 +215,7 @@ export function worldParts({ geometry, biomeColor }: Workshop, make: PartMaker):
     b.grid(0, rows, columns);
   }
   function coldTent(b: Builder, rows: number, columns: number): void {
-    const [from, to] = parameters.list<number>('tente_froide.longitudes'), center = (from + to) / 2, lon0 = center + mapShift(center);
+    const [from, to] = parameters.list<number>('tente_froide.longitudes'), lon0 = (from + to) / 2;
     const half = (to - from) / 2 * size.degree, L = Math.min(n('tente_froide.longueur') / 2, seaEnd), ridge = n('tente_froide.faitage') / 2, full = n('tente_froide.longueur') / 2;
     const even = 2 * Math.ceil(columns / 2);
     for (let i = 0; i <= rows; i++) for (let j = 0; j <= even; j++) {
@@ -208,14 +252,14 @@ export function worldParts({ geometry, biomeColor }: Workshop, make: PartMaker):
       id: 'tiles', element: 'plateforme', includes: tileIncludes, frame: 'body', material: 'ground', cut: true,
       shape: { fill: (b, d) => tile(b, d.count('tile'), 1) }, placement: { list: () => whole.map((c) => onCell(c, true)) },
     }),
-    // Objets hors pavage, réduits pour ne pas mordre sur leurs voisins : un maillage chacun, pour que le bord garde sa largeur.
+    // Îles du lac, réduites pour ne pas mordre sur la rive : un maillage chacun, pour que le bord garde sa largeur.
     ...reduced.map((c) => make({
       id: `tile-${c.id}`, element: 'plateforme', includes: tileIncludes, frame: 'body', material: 'ground', cut: true,
       shape: { fill: (b, d) => tile(b, d.count('tile'), c.scale) }, placement: { list: () => [onCell(c, true)] },
     })),
     make({
       id: 'lakes', element: 'reseau_fluvial', frame: 'body', material: 'fresh-water', cut: true,
-      shape: { fill: (b, d) => { const rings = d.count('tile'); hexagonTop(b, size.tileRadius, lakeLevel, rings); hexagonFlank(b, size.tileRadius, [0, lakeLevel], [0, -size.draught], rings); } },
+      shape: { fill: (b, d) => { const rings = d.count('tile'); hexagonTop(b, outline(1, 0), lakeLevel, rings); hexagonFlank(b, 1, [0, lakeLevel], [0, -size.draught], rings); } },
       placement: { list: () => lakes.map((c) => onCell(c, false)) },
     }),
     make({
@@ -230,11 +274,11 @@ export function worldParts({ geometry, biomeColor }: Workshop, make: PartMaker):
         },
       },
     }),
-    ...geometry.reliefLongitudes.map((lon, k) => make({
+    ...geometry.reliefs.map((shape, k) => { const lon = shape.longitude; return make({
       id: `relief-${k}`, element: 'relief', frame: 'body', material: 'ground', cut: true,
-      shape: { fill: (b, d) => relief(b, lon, d.count('reliefAlong'), 2 * Math.ceil(d.count('reliefAcross') / 2)) },
+      shape: { fill: (b, d) => { flank(b, lon, shape.west); flank(b, lon, shape.east); tunnel(b, shape, d.count('vaultArch')); } },
       placement: { list: () => { const f = surfaceFrame(lon, 0); return [{ id: `relief-${k}`, anchor: f.position, quaternion: frameQuaternion(f) }]; } },
-    })),
+    }); }),
     make({ id: 'city', element: 'ville', frame: 'body', material: 'building', cut: true, shape: { fill: box }, placement: { list: city } }),
     make({ id: 'cabin-lines', element: 'transports_internes', frame: 'body', material: 'cabin-line', cut: true, thin: { radius: lineRadius }, shape: { fill: unitCable }, placement: { list: cabinLines } }),
     make({

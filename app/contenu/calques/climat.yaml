@@ -152,12 +152,12 @@ calques:
     condition: "jour, si le schéma climatique se lit en valeurs"
     echelle: {min: 0, max: 1000, forme: sequentielle}
     controle: {ou: {longitude: 0}, valeur: 920, tolerance: 0.02, parametre: source_lumineuse.eclairement_velum_chaud}
-    confiance: deduit
+    confiance: extrapole
     etat: pret
     manque: ""
     priorite: 1
     documents: ["06-soleil-interieur.md#douest-en-est"]
-    note: "Ajouter 360° aux longitudes inférieures à -62°. Le schéma de l'auteur est montré tel quel ; il laisserait la forêt tempérée presque dans le noir, et le rendu du paysage est donc adouci."
+    note: "Ajouter 360° aux longitudes inférieures à -62°. Les hauteurs sont celles du schéma de l'auteur, sans adoucissement ; le projet y a déplacé la zone sans lumière de 149-186° à 157-194°, pour qu'elle reste au droit de la tente froide, comme chez lui. Pris à la lettre, ce profil laisserait la forêt tempérée presque dans le noir, et le rendu du paysage est donc adouci."
 
   - id: eclairement_en_montant
     nom: {fr: "Lumière en montant vers le soleil", en: "Light as you rise towards the sun"}

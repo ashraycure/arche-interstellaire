@@ -846,7 +846,7 @@ parametres:
     sources: [sn-sol-de-l-arche-171]
     formule: "{plateforme.largeur} / 2"
     visuel: true
-    note: "Choix du projet : un pylône à chaque sommet d'hexagone, donc un côté d'hexagone entre deux. L'auteur dit seulement « d'un hexagone à l'autre ». Avec une flèche de 1/40, les pylônes montent à une quarantaine de mètres."
+    note: "Choix du projet : un pylône à chaque sommet d'hexagone, donc un côté d'hexagone entre deux. L'auteur dit seulement « d'un hexagone à l'autre ». Avec une flèche de 1/40, les pylônes montent à une quarantaine de mètres. Sur le pavage représenté, un peu étiré, les côtés mesurent 499 et 485 m."
   - id: transports_internes.liaison_moyeu
     nom: "liaison entre le sol et le Moyeu"
     element: transports_internes

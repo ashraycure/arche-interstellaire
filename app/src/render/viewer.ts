@@ -6,16 +6,18 @@ import { Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import { DirectionalLight } from '@babylonjs/core/Lights/directionalLight.js';
 import type { AbstractEngine } from '@babylonjs/core/Engines/abstractEngine.js';
-import type { ArkState, Part, PickResult, Pose, QualityLevel, RenderMode, StateVariable, Vec3, Viewer } from '../app/contracts.ts';
+import type { ArkState, ChromeInsets, LabelPlacement, Part, PickResult, Pose, QualityLevel, RenderMode, StateVariable, Vec3, Viewer } from '../app/contracts.ts';
 import { add, addScaled, bodyQuaternion, bodyToFixed, convertPose, cross, DEG, dot, fixedToBody, normalize, poseBasis, scale, smoothstep, type Ark } from '../model/index.ts';
+import { AnchorTracker } from './anchors.ts';
 import { PoseCamera } from './camera.ts';
 import { countDraws } from './counters.ts';
 import { createEngine, describeEngine } from './engine.ts';
 import { FrameList } from './frame-list.ts';
 import { createMaterialLibrary, createStarMaterial, SharedValues, type Fault, type MaterialLibrary } from './materials/index.ts';
 import { PartObject } from './part-object.ts';
-import { pick } from './picking.ts';
+import { GRIP, pick, type PickHit } from './picking.ts';
 import { createPipeline, type Pipeline } from './pipeline.ts';
+import { Screen } from './screen.ts';
 import { createStars } from './stars.ts';
 
 /** Matières qui portent une ombre : ce qui se dresse sur le sol. Les fonds, l'océan et l'air n'en portent pas. */
@@ -24,6 +26,12 @@ const CASTING_MATERIALS: ReadonlySet<string> = new Set(['ground', 'border', 'bui
 const SHADOW_FADE = [400, 1200] as const;
 /** Temps laissé aux formes à refaire dans une image (ms) : au-delà, la suivante attend l'image d'après ; et intervalle entre deux réfections d'une même pièce (ms). */
 const SHAPE_BUDGET = 1, SHAPE_INTERVAL = 33;
+/** Distances (m) au corps entre lesquelles la découpe sous le panneau s'ouvre ou se referme : on entre dans l'arche sans que l'image saute. */
+const CUT_RANGE = [4, 30] as const;
+/** Un déplacement de la caméra plus grand que cette part de sa distance au centre de l'arche, ou un tel écart de regard, n'a pas de suite avec l'image d'avant. */
+const JUMP = 0.5;
+/** Une pièce mise en avant plus petite que cela à l'écran (rayon, en pixels CSS) est entourée d'un cercle, de ce rayon-ci. */
+const TINY = 12, CIRCLE = 16;
 const READY_TIMEOUT = 60000;
 /** Répétition avant la première image : avancements de la bascule montrés, et nombre de tours. */
 const REHEARSED_FLIPS = [0.1, 0.3, 0.5, 0.7, 0.9], REHEARSALS = 4;
@@ -70,6 +78,11 @@ export class BabylonViewer implements Viewer {
   private readonly nextShape = new WeakMap<PartObject, number>();
   private readonly drawn = new FrameList();
   private readonly casters = new FrameList();
+  private readonly masked = new FrameList();
+  /** Pièces de l'élément mis en avant. */
+  private marked: readonly PartObject[] = [];
+  /** Dernier élément désigné : voir `GRIP`. */
+  private held: string | null = null;
   private materials!: MaterialLibrary;
   private pipeline!: Pipeline;
   private building: Promise<void> | null = null;
@@ -81,8 +94,14 @@ export class BabylonViewer implements Viewer {
   private applied: ArkState;
   private level: QualityLevel;
   private appliedLevel: QualityLevel;
-  private width = 1;
-  private height = 1;
+  /** Cadrage de l'image, marges de l'habillage comprises. */
+  private readonly screen = new Screen();
+  private readonly tracker: AnchorTracker;
+  /** Regard de l'image précédente : voir `JUMP`. */
+  private lastEye: Vec3 = [0, 0, 0];
+  private lastForward: Vec3 = [0, 0, 0];
+  private settled = true;
+  private readonly spot = new Float64Array(3);
   private renderScale: number;
   private disposed = false;
 
@@ -114,6 +133,7 @@ export class BabylonViewer implements Viewer {
 
     this.objects = [...ark.parts, ...(options.extraParts ?? [])].map((part) =>
       new PartObject(part, ark.materials[part.material], scene, part.frame === 'body' ? this.body : null, this.applied, this.level, plain, ark.parts.includes(part)));
+    this.tracker = new AnchorTracker(ark, this.screen, this.objects);
     const { starCount, starBrightness } = ark.light.settings;
     this.stars = plain ? null : createStars(scene, createStarMaterial(scene, this.shared), starCount, starBrightness);
     for (const object of this.objects) for (const [map, keys] of [[this.placedBy, object.part.dependsOn.placement], [this.shapedBy, object.part.dependsOn.shape]] as const) {
@@ -143,7 +163,7 @@ export class BabylonViewer implements Viewer {
 
   resize(width: number, height: number, pixelRatio: number): void {
     const w = Math.max(1, Math.round(width * pixelRatio)), h = Math.max(1, Math.round(height * pixelRatio));
-    this.width = Math.max(1, width); this.height = Math.max(1, height);
+    this.screen.width = Math.max(1, width); this.screen.height = Math.max(1, height); this.screen.layout();
     if (w === this.engine.getRenderWidth() && h === this.engine.getRenderHeight()) return;
     this.engine.setSize(w, h, true);
     this.rebuild();
@@ -154,6 +174,14 @@ export class BabylonViewer implements Viewer {
     if (value === this.renderScale) return;
     this.renderScale = value;
     if (this.level === this.appliedLevel) this.rebuild(); // sinon, refait avec le changement de niveau
+  }
+
+  setInsets(insets: ChromeInsets): void { this.screen.insets = insets; this.screen.layout(); }
+  anchors(elements: readonly string[], out: LabelPlacement[]): void { this.tracker.place(elements, out); }
+  highlight(element: string | null): void {
+    const parts = element === null ? null : this.ark.anchorsOf(element).parts;
+    for (const object of this.objects) object.mark(parts !== null && parts.has(object.part.id));
+    this.marked = parts === null ? [] : this.objects.filter((object) => parts.has(object.part.id));
   }
 
   // ─── Construction ─────────────────────────────────────────────────────────────────────────────────────────────
@@ -175,7 +203,8 @@ export class BabylonViewer implements Viewer {
   private createPipeline(): void {
     const { samples, shadowMap, bloom } = this.settings, { plain = false, toneMapping = !plain, fault = null } = this.options, light = this.ark.light.settings;
     this.pipeline = createPipeline(this.scene, this.camera, this.sun, fault === 'tons' ? { ...light, exposure: light.exposure * 1.15 } : light, {
-      drawn: this.drawn.meshes, casters: this.casters.meshes, samples, shadowMap, bloom: bloom && !plain, toneMapping,
+      drawn: this.drawn.meshes, casters: this.casters.meshes, samples, shadowMap, bloom: bloom && !plain, toneMapping, backdrop: this.stars,
+      marked: this.masked.meshes, silhouettes: this.objects.map((object) => [object.node, this.materials.silhouetteFor(object.part)] as const),
     });
     this.thaw(); // la carte d'ombres est neuve
     this.rebuild();
@@ -238,6 +267,7 @@ export class BabylonViewer implements Viewer {
     await this.ready;
     this.applyState();
     this.reshapeAll();
+    this.settled = true;
     await this.untilReady(false);
   }
 
@@ -297,18 +327,25 @@ export class BabylonViewer implements Viewer {
 
   /** Pose le corps, la caméra et la lumière, et choisit ce qui est dans le champ. */
   private place(all = false): void {
-    const { applied: state, camera, body, shared, drawn, casters } = this, angle = state.rotation;
+    const { applied: state, camera, body, shared, drawn, casters, screen } = this, angle = state.rotation;
     const pose = convertPose(this.currentPose, 'fixed', angle), { right, up, forward } = poseBasis(pose), eye = pose.position;
     body.rotationQuaternion!.set(...bodyQuaternion(angle));
+    screen.aim(eye, right, up, forward, pose.fov);
+    const skewed = this.options.fault === 'cadrage' ? 0.01 : 0;
+    camera.frame(screen.zoom, screen.shiftX + skewed, screen.shiftY);
     camera.place(eye, forward, up, pose.fov);
     shared.place(camera.position, body.computeWorldMatrix(true));
-    const slope = Math.tan(pose.fov * DEG / 2), wide = slope * this.width / this.height;
-    shared.pixelAngle = 2 * slope / (this.engine.getRenderHeight() * this.renderScale);
+    shared.pixelAngle = 2 * screen.slope / screen.zoom / (this.engine.getRenderHeight() * this.renderScale);
 
     const bodyEye = fixedToBody(eye, angle), shadowCenter = this.placeShadow(bodyEye, angle), reach = this.ark.light.settings.shadowWidth / Math.SQRT2;
-    const cos = Math.cos(angle * DEG), sin = Math.sin(angle * DEG), normWide = Math.hypot(1, wide), normSlope = Math.hypot(1, slope);
+    const cos = Math.cos(angle * DEG), sin = Math.sin(angle * DEG), cut = this.cutFor(bodyEye);
+    this.pipeline.cut = cut / screen.width * (this.options.fault === 'decoupe' ? 0.95 : 1);
+    // Bords du champ, en tangentes : à gauche, ce que la découpe laisse voir.
+    const west = screen.across(cut), east = screen.across(screen.width), south = screen.along(screen.height), north = screen.along(0);
+    const normWest = Math.hypot(1, west), normEast = Math.hypot(1, east), normSouth = Math.hypot(1, south), normNorth = Math.hypot(1, north);
     // Corps fermé : du dehors on ne voit rien du monde intérieur, et du dedans rien du dehors. La paroi elle-même laisse voir les deux.
     const place = state.opening.width > 0 ? 'wall' : this.ark.region(bodyEye), hidden = place === 'habitat' ? 'exterior' : place === 'wall' ? null : 'interior';
+    this.tracker.hidden = hidden;
     drawn.begin(); casters.begin();
     for (const object of this.objects) {
       const { center: c, radius, node } = object, turning = object.part.frame === 'body';
@@ -316,8 +353,8 @@ export class BabylonViewer implements Viewer {
       if (object.empty) continue;
       // Centre de la pièce depuis la caméra, dans le référentiel fixe : rotation de -angle autour de x, comme bodyQuaternion.
       const x = c[0] - eye[0], y = (turning ? c[1] * cos + c[2] * sin : c[1]) - eye[1], z = (turning ? c[2] * cos - c[1] * sin : c[2]) - eye[2];
-      const f = x * forward[0] + y * forward[1] + z * forward[2], r = Math.abs(x * right[0] + y * right[1] + z * right[2]), u = Math.abs(x * up[0] + y * up[1] + z * up[2]);
-      if (!(object.enclosed && object.material.lighting === hidden) && f > -radius && r - f * wide < radius * normWide && u - f * slope < radius * normSlope) drawn.add(node);
+      const f = x * forward[0] + y * forward[1] + z * forward[2], r = x * right[0] + y * right[1] + z * right[2], u = x * up[0] + y * up[1] + z * up[2];
+      if (!(object.enclosed && object.material.lighting === hidden) && f > -radius && r - f * east < radius * normEast && f * west - r < radius * normWest && u - f * north < radius * normNorth && f * south - u < radius * normSouth) drawn.add(node);
       if (shadowCenter && this.casts(object) && Math.hypot(c[0] - shadowCenter[0], c[1] - shadowCenter[1], c[2] - shadowCenter[2]) < reach + radius) casters.add(node);
     }
     if (this.stars) drawn.add(this.stars);
@@ -325,6 +362,37 @@ export class BabylonViewer implements Viewer {
     if (!casters.count) for (const object of this.objects) if (this.casts(object)) { casters.add(object.node); break; }
     drawn.end(); casters.end();
     this.pipeline.setShadowsActive(all || shadowCenter !== null);
+    this.placeMarks(all, cos, sin);
+  }
+
+  /** Silhouettes à dessiner, et cercle autour d'un élément minuscule. Rien à faire quand aucun élément n'est mis en avant. */
+  private placeMarks(all: boolean, cos: number, sin: number): void {
+    const { masked, marked, screen, pipeline: { mark }, spot } = this;
+    masked.begin();
+    if (all) for (const object of this.objects) masked.add(object.node); else for (const object of marked) if (!object.empty) masked.add(object.node);
+    masked.end();
+    this.pipeline.setMarksActive(masked.count > 0);
+    mark[0] = masked.count && !all ? this.shared.markStrength : 0; mark[3] = 0;
+    let largest = 0;
+    for (const { empty, center: c, radius, part } of marked) {
+      if (empty) continue;
+      const turning = part.frame === 'body';
+      screen.project(c[0], turning ? c[1] * cos + c[2] * sin : c[1], turning ? c[2] * cos - c[1] * sin : c[2], spot);
+      const size = spot[2] > radius ? radius / spot[2] / screen.pixelAngle : Infinity;
+      if (size <= largest) continue;
+      largest = size;
+      mark[1] = spot[0] / screen.width; mark[2] = 1 - spot[1] / screen.height; mark[3] = size < TINY ? CIRCLE * this.engine.getRenderHeight() / screen.height : 0;
+    }
+  }
+
+  /** Largeur de la marge gauche où seules les étoiles se dessinent, en pixels CSS : toute la marge dehors, rien dedans. `eye` : dans le repère du corps. */
+  private cutFor(eye: Vec3): number {
+    const { ark, screen: { insets } } = this, { size, capOuterAt } = ark.geometry;
+    if (insets.left <= 0 || ark.region(eye) !== 'outside') return 0;
+    // Distance à ce qui ferme le corps : la coque, un fond, ou l'entrée du tunnel quand on est dans un creux.
+    const along = Math.abs(eye[0]), r = Math.hypot(eye[1], eye[2]);
+    const away = r >= size.radius ? Math.hypot(Math.max(0, along - size.halfLength), r - size.radius) : along - (r < size.neckRadius ? size.neckHalf : capOuterAt(r).x);
+    return insets.left * smoothstep(...CUT_RANGE, away);
   }
 
   private casts(object: PartObject): boolean { return CASTING_MATERIALS.has(object.part.material); }
@@ -350,6 +418,9 @@ export class BabylonViewer implements Viewer {
     this.scene.render();
     this.counting.end();
     this.engine.endFrame();
+    const { eye, forward } = this.screen, { lastEye, lastForward } = this, moved = Math.hypot(eye[0] - lastEye[0], eye[1] - lastEye[1], eye[2] - lastEye[2]);
+    this.tracker.follow(this.applied, this.settled || Math.hypot(forward[0] - lastForward[0], forward[1] - lastForward[1], forward[2] - lastForward[2]) > JUMP || moved > JUMP * Math.hypot(eye[0], eye[1], eye[2]));
+    this.lastEye = eye; this.lastForward = forward; this.settled = false;
   }
 
   render(_time: number): void {
@@ -365,12 +436,21 @@ export class BabylonViewer implements Viewer {
   // ─── Désignation ──────────────────────────────────────────────────────────────────────────────────────────────
 
   pick(x: number, y: number): Promise<PickResult | null> {
-    const { rotation, opening } = this.applied, pose = convertPose(this.currentPose, 'fixed', rotation), { right, up, forward } = poseBasis(pose);
-    const slope = Math.tan(pose.fov * DEG / 2), u = (2 * x / this.width - 1) * slope * this.width / this.height, v = (1 - 2 * y / this.height) * slope;
-    const direction = normalize(addScaled(addScaled(forward, right, u), up, v)), targets = this.objects.filter((o) => !o.empty).map(({ part, source, instances, material }) => ({ part, source, instances, opacity: material.opacity }));
-    const hit = pick(targets, {
-      fixed: { origin: pose.position, direction }, body: { origin: fixedToBody(pose.position, rotation), direction: fixedToBody(direction, rotation) },
-    }, opening, 2 * slope / this.height);
+    const { rotation, opening } = this.applied, pose = convertPose(this.currentPose, 'fixed', rotation), { right, up, forward } = poseBasis(pose), { hidden } = this.tracker;
+    this.screen.aim(pose.position, right, up, forward, pose.fov);
+    const targets = this.objects.filter((o) => !o.empty && o.material.lighting !== hidden).map(({ part, source, instances, material }) => ({ part, source, instances, opacity: material.opacity, doubleSided: material.doubleSided }));
+    const at = (px: number, py: number): PickHit | null => {
+      const direction = normalize(addScaled(addScaled(forward, right, this.screen.across(px)), up, this.screen.along(py)));
+      return pick(targets, { fixed: { origin: pose.position, direction }, body: { origin: fixedToBody(pose.position, rotation), direction: fixedToBody(direction, rotation) } }, opening, this.screen.pixelAngle);
+    };
+    let hit = at(x, y);
+    // Le pointeur est au bord de ce qu'il désignait, ou dans un de ses creux : la désignation ne change pas.
+    const { held } = this;
+    if (held !== null && hit?.target.part.element !== held && !hit?.target.part.thin) for (const [dx, dy] of [[GRIP, 0], [-GRIP, 0], [0, GRIP], [0, -GRIP]] as const) {
+      const near = at(x + dx, y + dy);
+      if (near?.target.part.element === held) { hit = near; break; }
+    }
+    this.held = hit?.target.part.element ?? null;
     if (!hit) return Promise.resolve(null);
     const { part, instances } = hit.target;
     return Promise.resolve({ part: part.id, element: part.element, instance: instances.count > 1 ? instances.ids[hit.index] : null, point: hit.point, frame: part.frame });

@@ -2,7 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import type { ArkState, Pose } from '../src/app/contracts.ts';
 import { createFlight, REST, type FlightInput } from '../src/flight/index.ts';
-import { convertPose, distance, dot, length, polarPoint, poseBasis, radial, sub, toPolar } from '../src/model/index.ts';
+import { convertPose, createRandom, distance, dot, hashString, length, polarPoint, poseBasis, radial, sub, toPolar } from '../src/model/index.ts';
+import { createRoom } from '../src/tour/index.ts';
 import { ark } from './outils.ts';
 
 const FRAME = 1 / 60, { size, terrainAltitude, settings } = ark.geometry, { longitude } = settings.defaultOpening;
@@ -67,5 +68,51 @@ describe('vol libre', () => {
       before = now;
     });
     expect(fastest).toBeGreaterThan(200);
+  });
+});
+
+describe('se déplacer', () => {
+  const roomAt = createRoom(ark);
+  /** Joue des gestes ; `each` reçoit la pose, l'état et l'image. */
+  function stroll(pose: Pose, state: ArkState, gesture: (i: number) => Partial<FlightInput>, frames: number, each?: (pose: Pose, state: ArkState, i: number) => void) {
+    const flight = createFlight(ark, pose, state, 'stroll');
+    let now = state, last = pose;
+    for (let i = 0; i < frames; i++) { now = ark.advanceRotation(now, FRAME); last = flight.update(FRAME, { ...REST, ...gesture(i) }, now); each?.(last, now, i); }
+    return { pose: last, state: now, flight };
+  }
+  const open: ArkState = { ...ark.stateAt(0), opening: settings.defaultOpening };
+  const scenes: readonly (readonly [string, Pose, ArkState])[] = [
+    ['le sol', aimed([0, 4300, 50], [800, 4900, 52]), ark.stateAt(0)], ['le soleil intérieur', aimed([0, 3000, 50], [0, 100, 50]), ark.stateAt(0)], ['un fond, du dedans', aimed([2000, 3000, 50], [9000, 3000, 50]), ark.stateAt(0)],
+    ['la coque', aimed([0, 9000, 60], [0, 0, 0], 'fixed'), ark.stateAt(0)], ['la glace', aimed([20000, 2500, 60], [0, 2500, 60], 'fixed'), ark.stateAt(0)], ['les pétales', aimed([-22000, 6000, 60], [0, 6000, 60], 'fixed'), ark.stateAt(0)],
+    ['le mât', aimed([-16000, 3000, 60], [-11500, 0, 60], 'fixed'), ark.stateAt(0)], ['le soleil, par le corps ouvert', aimed([0, 9000, longitude], [0, 0, 0]), open],
+  ];
+  it.each(scenes)('vers %s : avance sans jamais reculer, freine, s\'arrête tout à fait, et repart en arrière', (_, pose, state) => {
+    let at = pose.position, way = [0, 0, 0] as readonly number[], stopped = false, fastest = 0;
+    const { pose: last, state: end, flight } = stroll(pose, state, () => ({ advance: 0.5 }), 900, (now, s, i) => {
+      const before = convertPose({ ...now, position: at }, now.frame, 0).position, move = sub(now.position, before), step = length(move);
+      expect(roomAt(now.position, now.frame, s), `image ${i}`).toBeGreaterThan(0.5);
+      if (stopped) expect(step, `image ${i} : repartie`).toBeLessThan(1e-6);
+      expect(move[0] * way[0] + move[1] * way[1] + move[2] * way[2], `image ${i} : recul`).toBeGreaterThan(-1e-9);
+      if (i > 5 && step < 1e-9) { if (!stopped) expect(length(way as [number, number, number]), 'arrêt brutal').toBeLessThan(0.1 * fastest + 1); stopped = true; } else if (!stopped) way = move;
+      fastest = Math.max(fastest, step); at = now.position;
+    });
+    expect(stopped).toBe(true);
+    const back = flight.update(FRAME, { ...REST, advance: -1 }, end);
+    expect(distance(back.position, last.position)).toBeGreaterThan(0);
+  });
+  it('ne se coince pas et ne traverse rien, quels que soient les gestes', () => {
+    for (const [name, pose, state] of scenes) {
+      const random = createRandom(hashString(name)); let gesture: Partial<FlightInput> = {};
+      const { pose: last, state: end, flight } = stroll(pose, state, (i) => { if (i % 15 === 0) gesture = { look: [60 * (random() - 0.5), 60 * (random() - 0.5)], advance: random() - 0.35, forward: Math.round(2 * random() - 1) }; return gesture; }, 2400, (now, s) => expect(roomAt(now.position, now.frame, s), name).toBeGreaterThan(0));
+      const ways = [1, -1].map((advance) => { let at = last; for (let i = 0; i < 20; i++) at = flight.update(FRAME, { ...REST, advance }, end); return distance(at.position, last.position); });
+      expect(Math.max(...ways), name).toBeGreaterThan(0.2);
+    }
+  });
+  it('tourne au clavier, reste immobile sans geste, et garde le pilotage d\'un vaisseau tel qu\'il était', () => {
+    const start = aimed([0, 4000, 50], [1000, 4000, 60]), still = stroll(start, ark.stateAt(0), () => ({}), 120).pose;
+    expect(distance(still.position, start.position)).toBeLessThan(1e-3);
+    const turned = stroll(start, ark.stateAt(0), () => ({ yaw: 1 }), 60).pose;
+    expect(dot(poseBasis(turned).forward, poseBasis(still).forward)).toBeLessThan(0.6);
+    expect(fly(start, ark.stateAt(0), { advance: 5 }, 1).pose).toEqual(fly(start, ark.stateAt(0), {}, 1).pose);
   });
 });

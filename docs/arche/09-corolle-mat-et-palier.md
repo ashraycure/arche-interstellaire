@@ -52,7 +52,7 @@ L'arche est donc poussée par l'arrière mais tirée de l'intérieur : la pouss�
 | Étendue le long de l'axe | 5200 m [D corolle.longueur_axiale] |
 | Épaisseur | 100 m [E petale.epaisseur] |
 
-En configuration de départ, le petit bord des pétales se trouve à la hauteur de la face arrière du corps, à x = –5000 m. Le grand bord est à x = –10 200 m [D arche.position_bord_corolle]. Ces positions négligent le jeu avec le corps, qui tourne : dans le modèle, la corolle et le bouclier d'eau reculent ensemble de 200 m (voir [Géométrie et rotation](02-geometrie-et-rotation.md#tracer-larche)) [E geometrie-l03].
+En configuration de départ, le petit bord des pétales se trouve à la hauteur de la face arrière du corps, à x = –5000 m. Le grand bord est à x = –10 200 m [D arche.position_bord_corolle]. Ces positions négligent le jeu avec le corps, qui tourne : dans le modèle, la corolle et le bouclier d'eau reculent ensemble de 20 m (voir [Géométrie et rotation](02-geometrie-et-rotation.md#tracer-larche)) [E geometrie-l03].
 
 **Orientation des pétales.** Sur les vues de face et de profil, aucun pétale n'est à la verticale. Le premier est centré à 15°, le suivant à 45°, et ainsi de suite tous les 30° [D petale.decalage_angulaire]. Un vide tombe donc en haut, en bas, à droite et à gauche.
 
@@ -176,7 +176,7 @@ L'auteur oppose le mât au corps de l'arche. Le corps est rond, plein, clos et l
 
 Un nœud, à la pointe arrière du mât, retient toute la corolle [S fs-5744621-045]. Douze faisceaux en partent [S cables.haubans_corolle_nombre], un par vide entre deux pétales [S sp-290-001]. À l'abri du souffle, ils gagnent la corolle comme les écoutes d'une voile.
 
-Chaque faisceau s'attache en de nombreux points, du petit bord au grand bord [S sp-290-005, sn-arche-interstellaire-article-213]. Avec une seule attache, la poussée ferait basculer la corolle autour d'elle [S sp-290-006]. Le projet dessine quatre attaches par faisceau, à 5000, 6000, 7000 et 8000 m de l'axe [E cables.haubans_corolle_attaches, propulsion-l01].
+Chaque faisceau s'attache en de nombreux points, du petit bord au grand bord [S sp-290-005, sn-arche-interstellaire-article-213]. Avec une seule attache, la poussée ferait basculer la corolle autour d'elle [S sp-290-006]. Le projet dessine quatre attaches par faisceau, à 5000, 6000, 7000 et 8000 m de l'axe [E cables.haubans_corolle_attaches, propulsion-l01]. Chaque brin reste au milieu du vide et finit en patte d'oie : deux câbles courts le relient aux bords des deux pétales voisins [E propulsion-l01].
 
 Les efforts, calculés par le projet pour la poussée du départ, sont les suivants :
 

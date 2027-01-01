@@ -3,6 +3,7 @@ import type { ArkState, Frame, Instances, Mesh, MeshLevel, Part, QualityLevel, S
 import type { Representation, Tessellation } from '../../data/content.ts';
 import { cross, distance, normalize, quaternionFromBasis, sub } from '../math.ts';
 import { Builder, createInstances, spreadAround, type InstanceSpec, type Ring } from '../mesh.ts';
+import { polarPoint } from '../frames.ts';
 import type { Flip } from '../flip.ts';
 import type { Geometry } from '../geometry.ts';
 import type { Ice } from '../ice.ts';
@@ -96,12 +97,8 @@ export function cableBetween(id: string, from: Vec3, to: Vec3, radius: number): 
 /** Maillage commun à tous les câbles et toutes les tiges. */
 export const unitCable = (builder: Builder, detail: Detail): void => builder.tube([0, 0, 0], [1, 0, 0], 1, 1, Math.max(3, detail.count('cableSides')));
 
-/** Anneau de section carrée autour de l'axe, centré à la position x : rayon moyen r, demi-côté h. */
-export function squareRing(builder: Builder, x: number, r: number, h: number, around: number): void {
-  const corners = [[x - h, r - h], [x + h, r - h], [x + h, r + h], [x - h, r + h]] as const;
-  const normals = [[0, -1], [1, 0], [0, 1], [-1, 0]] as const;
-  corners.forEach(([x0, r0], k) => {
-    const [x1, r1] = corners[(k + 1) % 4], [nx, nr] = normals[k];
-    builder.lathe([{ x: x0, r: r0, nx, nr }, { x: x1, r: r1, nx, nr }], around, { uvRadius: r });
-  });
+/** Anneau autour de l'axe, à la position x : un câble refermé, en `segments` droits. Il garde ainsi, comme eux, une épaisseur minimale à l'écran. */
+export function cableRing(id: string, x: number, r: number, radius: number, segments: number): InstanceSpec[] {
+  const at = (k: number): Vec3 => polarPoint(x, r, 360 * (k % segments) / segments);
+  return Array.from({ length: segments }, (_, k) => cableBetween(`${id}-${k}`, at(k), at(k + 1), radius));
 }

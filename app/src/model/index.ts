@@ -2,6 +2,7 @@
 import type { ArkState, Materials, Part } from '../app/contracts.ts';
 import type { Dataset } from '../data/content.ts';
 import { createParameters, type Parameters } from '../data/parameters.ts';
+import { createAnchors } from './anchors.ts';
 import { createFlip } from './flip.ts';
 import { createGeometry } from './geometry.ts';
 import { createIce } from './ice.ts';
@@ -23,6 +24,7 @@ export { convertPose, poseBasis, type Points } from './points.ts';
 export type { Light } from './light.ts';
 export type { Obstacles, Region } from './obstacles.ts';
 export type { Geometry, Size } from './geometry.ts';
+export { placeRing, type AnchorCandidate, type ElementAnchors } from './anchors.ts';
 export { buildCoverage, type CoverageRow } from './coverage.ts';
 
 /**
@@ -42,7 +44,10 @@ export function createArk(data: Dataset, parameters: Parameters = createParamete
   const parts: readonly Part[] = [...bodyParts(workshop, make), ...fixedParts(workshop, make), ...worldParts(workshop, make)];
   const materials: Materials = createMaterials(representation.materials, geometry);
   const states = createStates(parameters, ice, representation.flip, representation.model.defaultOpening);
+  const anchorsOf = createAnchors(data, geometry, ice, flip, parts, states.stateAt(0));
   return {
+    /** Points où accrocher l'étiquette d'un élément, et pièces qui le montrent. */
+    anchorsOf,
     data, parameters, geometry, ice, flip, parts, materials, light: createLight(geometry, representation.light),
     ...states, ...createPoints(geometry, ice, flip, parameters), ...createObstacles(geometry, ice, flip),
     /** Une arche neuve, avec d'autres valeurs (SI) pour certains paramètres et tout ce qui en dépend : simulateur, essais. */

@@ -129,7 +129,7 @@ Fixe de quel côté du vaisseau se trouve le nord de la carte. La rotation vers 
 
 **Comment l'Euphrate, l'océan et les hexagones mobiles franchissent-ils les reliefs et les voiles de 120° est et 120° ouest ?**
 
-La carte arrête le fleuve au pied des reliefs et le reprend derrière ; la ville est dite capable d'aller d'un bout à l'autre de l'arche. Sans réponse, le projet retient une voûte sous chaque relief pour le fleuve et les cabines (relief.passages_fleuve) ; l'océan communique par-dessous, dans les 5 m d'eau laissés sous les plates-formes ; la ville et les îlots restent dans leur compartiment.
+La carte arrête le fleuve au pied des reliefs et le reprend derrière ; la ville est dite capable d'aller d'un bout à l'autre de l'arche. Sans réponse, le projet retient une voûte droite de 1 496 m sous chaque relief pour le fleuve et les cabines (relief.passages_fleuve) ; l'océan communique par-dessous, dans les 5 m d'eau laissés sous les plates-formes ; la ville et les îlots restent dans leur compartiment.
 
 - passage voûté sous le relief
 - écluse ou porte dans le relief
@@ -141,7 +141,29 @@ Sources : t58487733-084, fs-4556507-018, fs-1010703-016
 
 **Quelle est la largeur des reliefs à la base, 1 650 m ou 720 m ?**
 
-Change la silhouette des trois crêtes, seuls reliefs de l'arche, et les pentes habitables. Sans réponse : 1 650 m.
+Change la silhouette des trois crêtes, seuls reliefs de l'arche, et les pentes habitables. Sans réponse, le projet suit la carte : 1 650 m contre les parois, et deux colonnes de flanc entre elles, soit 1 496 m sur toute ligne est-ouest et 1 745 m de pointe à pointe.
+
+### sol-q09 (pour l'auteur)
+
+**Combien de colonnes d'hexagones, et combien de lacs, le compartiment chaud et sec compte-t-il d'ouest en est ?**
+
+La carte d'ensemble est coupée à 60° ouest et montre quatre lacs dans la bande méditerranéenne, lac exutoire compris. La carte de détail du même message en montre cinq, avec une colonne de plus à l'endroit de la coupure. Sans réponse, le projet suit la carte d'ensemble : douze colonnes de paysage et quatre lacs, comme il faut aussi pour que le pavage se referme (sol-q03).
+
+- quatre lacs, comme sur la carte d'ensemble
+- cinq lacs, comme sur la carte de détail
+
+Sources : t58487733-137, t58487733-082
+
+### sol-q10 (pour l'auteur)
+
+**Sous la tente froide, l'Euphrate longe-t-il vraiment l'océan, ou passe-t-il entre deux hexagones ?**
+
+Sur la carte de 2020, il passe au sud de deux hexagones de taïga, au bord de l'océan. Or son lit est une jupe tendue entre les boudins de deux plates-formes voisines : il lui faut une terre de chaque côté. Sans réponse, le projet le fait passer au nord de ces deux hexagones, entre deux terres.
+
+- entre deux hexagones
+- le long de l'océan, retenu par un bord particulier
+
+Sources : t58487733-121, sn-sol-de-l-arche-025
 
 ## Climat, écosystème et éclairage
 
@@ -685,15 +707,15 @@ Choix de représentation du projet, faute d'indication de l'auteur. Ils ne l'eng
 |---|---|---|
 | geometrie-q03 — Le rayon de 5000 m est-il celui de la face extérieure de la paroi ou celui du sol ? | 5000 m à la face extérieure de la paroi, comme sur les plans. | 2027-01-01 |
 | geometrie-q04 — Faut-il dessiner les fonds bombés des plans, qui donnent 510 km³, ou des fonds coniques, qui donnent les 610 km³ écrits ? | Fonds bombés, comme dessinés ; les 610 km³ restent affichés comme valeur de l'auteur, avec l'écart signalé. | 2027-01-01 |
-| geometrie-q07 — Quelles pièces reculer pour laisser un jeu entre le corps, qui tourne, et ses voisines fixes ? | Les pièces fixes : corolle et bouclier d'eau reculés de 200 m, glace avancée de 150 m ; le corps garde ses 10 000 m. | 2027-01-01 |
+| geometrie-q07 — Quelles pièces reculer pour laisser un jeu entre le corps, qui tourne, et ses voisines fixes ? | Les pièces fixes : corolle et bouclier d'eau reculés de 20 m, glace avancée de 150 m ; le corps garde ses 10 000 m. | 2027-01-01 |
 | geometrie-q08 — Le trait des fonds, sur le plan de l'auteur, est-il la face côté espace ou la face côté habitants de leur paroi de 46 m ? | Face côté espace : la paroi s'épaissit vers les habitants. | 2027-01-01 |
 | geometrie-q09 — Quelle longueur hors tout dessiner ? | 25 000 m, comme dessiné ; les 18 000 m restent affichés comme valeur de l'auteur, avec l'écart. | 2027-01-01 |
 | paroi-q07 — Faut-il montrer dans l'application les bourrelets de la coque, larges de 4,5 m, ou un simple cylindre noir ? | Matière striée de loin, vrais bourrelets de près. | 2027-01-01 |
 | paroi-q09 — Quel empilement montrer dans la vue éclatée de la paroi sous l'océan ? | 4-2-4 avec deux bandes d'un toron d'épaisseur, 50 m en tout. | 2027-01-01 |
-| sol-q03 — Comment fermer le pavage sur le tour, qui ferait 43,6 colonnes d'hexagones ? | Un pavage propre à chaque compartiment, calé sur la carte de 2020, raccords cachés par les reliefs. | 2027-01-01 |
+| sol-q03 — Comment fermer le pavage sur le tour, qui ferait 43,6 colonnes d'hexagones ? | Un pavage unique de 42 colonnes de 748 m (12 de paysage et 2 de flanc par compartiment) et 11 rangées de 831 m. Hexagones de 997 m sur 831, soit 62,2 ha, au lieu de 960 m et 60 ha chez l'auteur. Le relevé de sa carte est conservé à part. | 2027-01-01 |
 | sol-q04 — Faut-il dessiner 21 îlots mobiles, comme dans le texte, ou les 11 de la carte de 2020 ? | 21 îlots, comme dans le texte ; positions manquantes complétées par la carte de 2008. | 2027-01-01 |
-| sol-q06 — Le relief de l'est se place-t-il à 116°, comme sur la carte de 2020, ou à 120°, comme dans le texte ? | À 120° : trois compartiments égaux, carte décalée de 2° vers l'est dans le compartiment humide et le tempéré. | 2027-01-01 |
-| sol-q07 — Comment le fleuve, les cabines et l'océan franchissent-ils les reliefs ? | Voûtes de 60 m sur 40 pour le fleuve et les cabines ; l'océan communique sous les plates-formes ; la ville et les îlots restent dans leur compartiment. | 2027-01-01 |
+| sol-q06 — Le relief de l'est se place-t-il à 116°, comme sur la carte de 2020, ou à 120°, comme dans le texte ? | À 120° : trois compartiments égaux, de 14 colonnes chacun. Le pavage unique place le relief de lui-même, sans décalage (sol-q03). | 2027-01-01 |
+| sol-q07 — Comment le fleuve, les cabines et l'océan franchissent-ils les reliefs ? | Voûtes droites de 60 m de large et 40 m de haut, longues de 1 496 m, pour le fleuve et les cabines : à 2 078 m au nord de l'équateur sous la crête de 120° est, à 1 246 m au sud sous celle de 120° ouest ; l'océan communique sous les plates-formes ; la ville et les îlots restent dans leur compartiment. | 2027-01-01 |
 | sol-q08 — En attendant l'auteur, de quel côté du vaisseau placer le sud de la carte ? | Côté corolle. | 2027-01-01 |
 | climat-q05 — Faut-il appliquer à la lettre le profil d'éclairement du schéma, qui tombe à zéro à la tente froide ? | Profil exact dans le calque de données, adouci dans le rendu. | 2027-01-01 |
 | climat-q06 — Comment montrer l'aube et le soir, avec un soleil qui ne bouge pas ? | Variation d'intensité et de couleur, lumière plus rouge le matin et le soir. | 2027-01-01 |

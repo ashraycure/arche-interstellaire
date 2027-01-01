@@ -6,7 +6,8 @@ import type { Scene } from '@babylonjs/core/scene.js';
 import type { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import type { ArkState, Instances, Material, Mesh, Part, QualityLevel } from '../app/contracts.ts';
 import { instanceMatrix } from '../model/index.ts';
-import { SURFACE, TINT } from './materials/index.ts';
+import { instanceSpheres } from './bounds.ts';
+import { MARK, SURFACE, TINT } from './materials/index.ts';
 
 /** Un triangle nul : un maillage vide garde ainsi son programme compilé, prêt pour le jour où il se remplit. */
 const NOTHING: Pick<Mesh, 'positions' | 'normals' | 'uvs' | 'indices' | 'vertexCount'> = {
@@ -32,6 +33,10 @@ export class PartObject {
   /** Sphère qui entoure tous les exemplaires, dans le référentiel de la pièce. */
   readonly center: [number, number, number] = [0, 0, 0];
   radius = 0;
+  /** Sphère de chaque exemplaire : centre et rayon. */
+  spheres: Float64Array = new Float64Array(0);
+  /** Élément mis en avant : voir `mark`. */
+  private marked = false;
   private readonly plain: boolean;
   private matrices = new Float32Array(0);
   private tints = new Float32Array(0);
@@ -39,7 +44,6 @@ export class PartObject {
   private indices: ArrayLike<number> | null = null;
   private vertexCount = -1;
   private instanceCount = -1;
-  private spheres = new Float64Array(0);
 
   constructor(part: Part, material: Material, scene: Scene, parent: TransformNode | null, state: ArkState, level: QualityLevel, plain: boolean, enclosed: boolean) {
     this.enclosed = enclosed;
@@ -94,7 +98,7 @@ export class PartObject {
       this.fill();
       node.thinInstanceSetBuffer('matrix', this.matrices, 16, !dynamic);
       node.thinInstanceSetBuffer(TINT, this.tints, 4, !dynamic);
-      node.thinInstanceSetBuffer(SURFACE, this.surfaces, 4, !dynamic);
+      node.thinInstanceSetBuffer(SURFACE, this.surfaces, 4, false); // récrit quand l'élément est mis en avant
       node.thinInstanceCount = room;
     } else if (moved) {
       for (let i = 0; i < count; i++) instanceMatrix(instances, i, undefined, this.matrices, 16 * i);
@@ -107,6 +111,14 @@ export class PartObject {
     this.updateBounds();
   }
 
+  /** Met la pièce en avant, ou non. Un nombre change dans un tampon : aucun programme à recompiler, rien à faire aux images suivantes. */
+  mark(on: boolean): void {
+    if (on === this.marked) return;
+    this.marked = on;
+    for (let i = 1; i < 4 * this.instanceCount; i += 4) this.surfaces[i] += on ? MARK : -MARK;
+    this.node.thinInstanceBufferUpdated(SURFACE);
+  }
+
   private fill(): void {
     const { instances, material, plain, part, tints, surfaces } = this, { count, colors } = instances, c = material.colorLinear;
     const lit = plain && material.emissive === 0;
@@ -115,7 +127,7 @@ export class PartObject {
       for (let a = 0; a < 3; a++) tints[4 * i + a] = lit ? 1 : c[a] * (colors ? colors[3 * i + a] : 1);
       tints[4 * i + 3] = material.opacity;
       surfaces[4 * i] = material.roughness;
-      surfaces[4 * i + 1] = lit ? 0 : material.metalness;
+      surfaces[4 * i + 1] = (lit ? 0 : material.metalness) + (this.marked ? MARK : 0);
       surfaces[4 * i + 2] = material.emissive;
       surfaces[4 * i + 3] = part.thin?.radius ?? 0;
     }
@@ -123,16 +135,10 @@ export class PartObject {
 
   /** Rappelée à chaque image quand des exemplaires bougent : pas de tableau par exemplaire. */
   private updateBounds(): void {
-    const { instances, source, center } = this, [cx, cy, cz] = source.bounds.center, { radius } = source.bounds, { count, anchors, quaternions: q, scales: s } = instances;
-    if (this.spheres.length < 4 * count) this.spheres = new Float64Array(4 * count);
-    const { spheres } = this;
+    const { instances, source, center } = this, { count } = instances, spheres = this.spheres = instanceSpheres(instances, source, this.spheres);
     let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
-    for (let i = 0; i < count; i++) {
-      const vx = cx * s[3 * i], vy = cy * s[3 * i + 1], vz = cz * s[3 * i + 2], a = q[4 * i], b = q[4 * i + 1], c = q[4 * i + 2], w = q[4 * i + 3];
-      const tx = 2 * (b * vz - c * vy), ty = 2 * (c * vx - a * vz), tz = 2 * (a * vy - b * vx);
-      const x = anchors[3 * i] + vx + w * tx + b * tz - c * ty, y = anchors[3 * i + 1] + vy + w * ty + c * tx - a * tz, z = anchors[3 * i + 2] + vz + w * tz + a * ty - b * tx;
-      const r = radius * Math.max(s[3 * i], s[3 * i + 1], s[3 * i + 2]);
-      spheres[4 * i] = x; spheres[4 * i + 1] = y; spheres[4 * i + 2] = z; spheres[4 * i + 3] = r;
+    for (let i = 0; i < 4 * count; i += 4) {
+      const x = spheres[i], y = spheres[i + 1], z = spheres[i + 2], r = spheres[i + 3];
       x0 = Math.min(x0, x - r); y0 = Math.min(y0, y - r); z0 = Math.min(z0, z - r); x1 = Math.max(x1, x + r); y1 = Math.max(y1, y + r); z1 = Math.max(z1, z + r);
     }
     center[0] = count ? (x0 + x1) / 2 : 0; center[1] = count ? (y0 + y1) / 2 : 0; center[2] = count ? (z0 + z1) / 2 : 0;

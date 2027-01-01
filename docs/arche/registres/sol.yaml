@@ -18,7 +18,7 @@ contradictions:
       - {enonce: environ 5000, date: "2011-02", sources: [t25503846-002]}
       - {enonce: "environ 340 en tête de page, 314 plus bas dans la même page", date: "2011-09", sources: [sn-sol-de-l-arche-005, sn-sol-de-l-arche-089]}
     retenu: environ 340
-    raison: "340 hexagones de 60 ha et deux bordures de 250 m couvrent 219,6 km², soit 70 % du sol, le chiffre donné de 2009 à 2018 ; 314 en couvrent 65 %, le chiffre de 2008. La page de 2011 a donc été corrigée en un seul endroit. 5000 hexagones de 60 ha feraient 3 000 km², dix fois le sol. Le relevé de la carte de 2020 compte 320 hexagones émergés et 22 cases de lac, soit 342."
+    raison: "340 hexagones de 60 ha et deux bordures de 250 m couvrent 219,6 km², soit 70 % du sol, le chiffre donné de 2009 à 2018 ; 314 en couvrent 65 %, le chiffre de 2008. La page de 2011 a donc été corrigée en un seul endroit. 5000 hexagones de 60 ha feraient 3 000 km², dix fois le sol. Le relevé de la carte de 2020 compte 320 hexagones émergés et 22 cases de lac, soit 342. La carte du projet en a 324 et 22, avec dix îlots de plus et une colonne de six terres en moins (sol-q03)."
     certitude: tranche
   - id: sol-c03
     sujet: Part des terres
@@ -37,7 +37,7 @@ contradictions:
       - {enonce: 21 hexagones mobiles hors la ville, date: "2008-10 à 2011-09", sources: [t16547748-050, sn-sol-de-l-arche-176]}
       - {enonce: 11 hexagones gris dessinés, plus deux champs de glace longtemps pris pour des îlots, date: "2020-01", sources: [t58487733-085, t58487733-102, t58487733-123, t58487733-138]}
     retenu: 21
-    raison: "La carte de 2008 en montre bien 21. L'ajout des trois reliefs en 2011 en a fait disparaître du dessin sans que le texte change. Choix du responsable du projet (sol-q04) : 21, dont onze à leur place de 2020, deux à leur place de 2008 et huit déplacés vers l'eau libre voisine."
+    raison: "La carte de 2008 en montre bien 21. L'ajout des trois reliefs en 2011 en a fait disparaître du dessin sans que le texte change. Choix du responsable du projet (sol-q04) : 21, dont onze de la carte de 2020, deux de celle de 2008 et huit déplacés vers l'eau libre voisine. Leurs places sont ajustées au pavage unique de janvier 2027 (plateforme.ilots_mobiles_positions_representees)."
     certitude: tranche
   - id: sol-c05
     sujet: Emplacement de la ville
@@ -103,8 +103,8 @@ contradictions:
     versions:
       - {enonce: "environ 1 650 m sur la carte déroulée, pente de 36°", date: "2020-01", sources: [t58487733-079, t58487733-077]}
       - {enonce: "environ 720 m sur la section radiale, pente de près de 60°", date: "2020-01", sources: [t58487733-041, t58487733-042]}
-    retenu: 1 650 m
-    raison: "La carte est à l'échelle, vérifiée sur les bordures et les hexagones ; la section est un schéma de principe. Une base large convient mieux à des terrasses et à une charge limitée à 20 t/m²."
+    retenu: "1 650 m pour la carte de l'auteur ; le projet représente deux colonnes de flanc, 1 745 m de pointe à pointe et 1 496 m sur toute ligne est-ouest"
+    raison: "La carte est à l'échelle, vérifiée sur les bordures et les hexagones ; la section est un schéma de principe. Une base large convient mieux à des terrasses et à une charge limitée à 20 t/m². Les 1 650 m sont mesurés aux deux bouts, contre les parois ; entre eux, l'auteur dessine une double colonne de dents, que le projet reprend sur son pavage. La pente y va de 35° à 44°, 39° en moyenne."
     certitude: provisoire
   - id: sol-c12
     sujet: Longitude du relief et du voile de l'est
@@ -113,7 +113,7 @@ contradictions:
       - {enonce: "trois parties symétriques, reliefs espacés de 120°", date: "2020-01", sources: [t58495015-007, t58487733-041]}
       - {enonce: "crête tracée à 116° est sur les cartes, les deux autres à 0° et 120° ouest", date: "2011-08 à 2020-01", sources: [t27432118-020, t58487733-070]}
     retenu: 120° est
-    raison: "Le tracé suit le pavage dessiné, dont les colonnes ne tombent pas juste. L'écart est de 370 m. L'auteur tient à la symétrie, qui évite le balourd."
+    raison: "Le tracé suit le pavage dessiné, dont les colonnes ne tombent pas juste. L'écart est de 370 m. L'auteur tient à la symétrie, qui évite le balourd. Le pavage du projet, de 14 colonnes par compartiment, place les trois reliefs à 120° l'un de l'autre sans décalage (sol-q03, sol-q06)."
     certitude: tranche
   - id: sol-c13
     sujet: Noms des deux lacs en anglais
@@ -162,17 +162,17 @@ questions:
   - id: sol-q02
     question: "Comment l'Euphrate, l'océan et les hexagones mobiles franchissent-ils les reliefs et les voiles de 120° est et 120° ouest ?"
     elements: [reseau_fluvial, ocean, ville, voile_climatique, relief]
-    pourquoi: "La carte arrête le fleuve au pied des reliefs et le reprend derrière ; la ville est dite capable d'aller d'un bout à l'autre de l'arche. Sans réponse, le projet retient une voûte sous chaque relief pour le fleuve et les cabines (relief.passages_fleuve) ; l'océan communique par-dessous, dans les 5 m d'eau laissés sous les plates-formes ; la ville et les îlots restent dans leur compartiment."
+    pourquoi: "La carte arrête le fleuve au pied des reliefs et le reprend derrière ; la ville est dite capable d'aller d'un bout à l'autre de l'arche. Sans réponse, le projet retient une voûte droite de 1 496 m sous chaque relief pour le fleuve et les cabines (relief.passages_fleuve) ; l'océan communique par-dessous, dans les 5 m d'eau laissés sous les plates-formes ; la ville et les îlots restent dans leur compartiment."
     pour: auteur
     options: ["passage voûté sous le relief", "écluse ou porte dans le relief", "déplacement limité à chaque compartiment"]
     sources: [t58487733-084, fs-4556507-018, fs-1010703-016]
   - id: sol-q03
     question: "Comment fermer le pavage sur le tour, qui ferait 43,6 colonnes d'hexagones ?"
     elements: [plateforme]
-    pourquoi: "Un pavage continu demande un nombre pair de colonnes. Les trois reliefs peuvent absorber l'écart."
+    pourquoi: "Un pavage continu demande un nombre pair de colonnes ; pour que les trois reliefs tombent de la même façon sur les hexagones, il le faut aussi divisible par trois. Première réponse, remplacée le même mois : un pavage propre à chaque compartiment, calé sur la carte de 2020, raccords cachés par les reliefs. Elle est abandonnée parce que chaque relief y tombait différemment sur les cases. Ce que coûte la nouvelle : une colonne de forêt de feuillus, le chenal de 60° ouest, le contact du premier lac méditerranéen avec le relief."
     pour: projet
-    options: ["pavage propre à chaque compartiment, calé sur la carte de 2020, raccords cachés par les reliefs", "44 colonnes et hexagones de 952 m"]
-    reponse: "Un pavage propre à chaque compartiment, calé sur la carte de 2020, raccords cachés par les reliefs."
+    options: ["pavage unique de 42 colonnes, hexagones étirés de 3,9 % d'est en ouest", "pavage propre à chaque compartiment, calé sur la carte de 2020, raccords cachés par les reliefs", "44 colonnes et hexagones de 952 m"]
+    reponse: "Un pavage unique de 42 colonnes de 748 m (12 de paysage et 2 de flanc par compartiment) et 11 rangées de 831 m. Hexagones de 997 m sur 831, soit 62,2 ha, au lieu de 960 m et 60 ha chez l'auteur. Le relevé de sa carte est conservé à part."
     date_reponse: "2027-01-01"
   - id: sol-q04
     question: "Faut-il dessiner 21 îlots mobiles, comme dans le texte, ou les 11 de la carte de 2020 ?"
@@ -185,23 +185,23 @@ questions:
   - id: sol-q05
     question: "Quelle est la largeur des reliefs à la base, 1 650 m ou 720 m ?"
     elements: [relief]
-    pourquoi: "Change la silhouette des trois crêtes, seuls reliefs de l'arche, et les pentes habitables. Sans réponse : 1 650 m."
+    pourquoi: "Change la silhouette des trois crêtes, seuls reliefs de l'arche, et les pentes habitables. Sans réponse, le projet suit la carte : 1 650 m contre les parois, et deux colonnes de flanc entre elles, soit 1 496 m sur toute ligne est-ouest et 1 745 m de pointe à pointe."
     pour: auteur
   - id: sol-q06
     question: "Le relief de l'est se place-t-il à 116°, comme sur la carte de 2020, ou à 120°, comme dans le texte ?"
     elements: [relief, plateforme]
-    pourquoi: "Trois compartiments égaux demandent 120° ; la carte doit alors être décalée de 2° dans deux compartiments."
+    pourquoi: "Trois compartiments égaux demandent 120°. Première réponse, remplacée le même mois : à 120° aussi, mais avec la carte décalée de 2° vers l'est dans le compartiment humide et le tempéré."
     pour: projet
     options: ["120°, comme le texte", "116°, comme la carte"]
-    reponse: "À 120° : trois compartiments égaux, carte décalée de 2° vers l'est dans le compartiment humide et le tempéré."
+    reponse: "À 120° : trois compartiments égaux, de 14 colonnes chacun. Le pavage unique place le relief de lui-même, sans décalage (sol-q03)."
     date_reponse: "2027-01-01"
   - id: sol-q07
     question: "Comment le fleuve, les cabines et l'océan franchissent-ils les reliefs ?"
     elements: [relief, reseau_fluvial, ocean]
-    pourquoi: "L'auteur ne dessine rien à ces endroits (sol-q02)."
+    pourquoi: "L'auteur ne dessine rien à ces endroits (sol-q02). Le premier pavage du projet mettait les voûtes à 1 850 m au nord et 1 300 m au sud ; elles suivent maintenant le fleuve, de sommet de case à sommet de case."
     pour: projet
     options: ["voûtes, et océan sous les plates-formes", "gorges ouvertes jusqu'en haut", "rien de visible"]
-    reponse: "Voûtes de 60 m sur 40 pour le fleuve et les cabines ; l'océan communique sous les plates-formes ; la ville et les îlots restent dans leur compartiment."
+    reponse: "Voûtes droites de 60 m de large et 40 m de haut, longues de 1 496 m, pour le fleuve et les cabines : à 2 078 m au nord de l'équateur sous la crête de 120° est, à 1 246 m au sud sous celle de 120° ouest ; l'océan communique sous les plates-formes ; la ville et les îlots restent dans leur compartiment."
     date_reponse: "2027-01-01"
   - id: sol-q08
     question: "En attendant l'auteur, de quel côté du vaisseau placer le sud de la carte ?"
@@ -211,12 +211,26 @@ questions:
     options: ["côté corolle", "côté proue"]
     reponse: "Côté corolle."
     date_reponse: "2027-01-01"
+  - id: sol-q09
+    question: "Combien de colonnes d'hexagones, et combien de lacs, le compartiment chaud et sec compte-t-il d'ouest en est ?"
+    elements: [plateforme, reseau_fluvial]
+    pourquoi: "La carte d'ensemble est coupée à 60° ouest et montre quatre lacs dans la bande méditerranéenne, lac exutoire compris. La carte de détail du même message en montre cinq, avec une colonne de plus à l'endroit de la coupure. Sans réponse, le projet suit la carte d'ensemble : douze colonnes de paysage et quatre lacs, comme il faut aussi pour que le pavage se referme (sol-q03)."
+    pour: auteur
+    options: ["quatre lacs, comme sur la carte d'ensemble", "cinq lacs, comme sur la carte de détail"]
+    sources: [t58487733-137, t58487733-082]
+  - id: sol-q10
+    question: "Sous la tente froide, l'Euphrate longe-t-il vraiment l'océan, ou passe-t-il entre deux hexagones ?"
+    elements: [reseau_fluvial, tente_froide, bordure_plateforme]
+    pourquoi: "Sur la carte de 2020, il passe au sud de deux hexagones de taïga, au bord de l'océan. Or son lit est une jupe tendue entre les boudins de deux plates-formes voisines : il lui faut une terre de chaque côté. Sans réponse, le projet le fait passer au nord de ces deux hexagones, entre deux terres."
+    pour: auteur
+    options: ["entre deux hexagones", "le long de l'océan, retenu par un bord particulier"]
+    sources: [t58487733-121, sn-sol-de-l-arche-025]
 lacunes:
   - id: sol-l01
-    manque: "Le relevé des hexagones est fait (docs/arche/carte/hexagones.csv). Restent inconnus la colonne coupée par le bord de la carte, à 60° ouest, et le nom exact de trois milieux que les cartes de 2020 ne légendent plus."
+    manque: "Le relevé des hexagones est fait (docs/arche/carte/releve-2020.csv). Restent inconnus la colonne coupée par le bord de la carte, à 60° ouest, que la carte de détail montre avec un cinquième lac (sol-q09), et le nom exact de trois milieux que les cartes de 2020 ne légendent plus."
     elements: [plateforme, ecosysteme]
     effet: mineur
-    proposition: "Laisser le chenal de 60° ouest tel que la carte d'ensemble le montre ; garder les noms de 2011 pour la savane inondée, la forêt tropicale sèche et les conifères tempérés."
+    proposition: "Suivre la carte d'ensemble, sans la colonne manquante ; le pavage du projet se referme à 60° ouest, et le chenal que la coupure y laissait disparaît. Garder les noms de 2011 pour la savane inondée, la forêt tropicale sèche et les conifères tempérés."
   - id: sol-l02
     manque: "Le rivage d'un hexagone littoral n'est pas décrit : la coupe de 2020 dessine l'océan contre le flanc extérieur du second boudin, sans dire si c'est un rivage voulu ou un raccourci de dessin ; les textes parlent de littoraux balayés par les vagues."
     elements: [bordure_plateforme, ocean]

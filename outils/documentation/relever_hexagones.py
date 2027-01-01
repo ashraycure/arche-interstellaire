@@ -1,9 +1,10 @@
 """Relève les hexagones de la carte du sol de 2020 et contrôle le relevé en redessinant la carte.
 
 Entrée : sources/hfr/medias/t58487733-07.png (carte déroulée sans légende),
-docs/arche/parametres/sol.yaml (îlots ajoutés par le projet, position de la ville, bordures).
-Sortie : docs/arche/carte/hexagones.csv, une ligne par hexagone, et docs/arche/carte/controle.png,
-l'original au-dessus de la carte redessinée à partir du seul fichier CSV.
+docs/arche/parametres/sol.yaml (îlots absents de la carte de 2020, position de la ville, bordures).
+Sortie : docs/arche/carte/releve-2020.csv, une ligne par hexagone, et docs/arche/carte/releve-2020.png,
+l'original au-dessus de la carte redessinée à partir du seul fichier CSV. La carte du projet s'en déduit :
+refaire_carte.py.
 
 Le pavage est régulier dans chaque compartiment ; il est décrit par la table BLOCKS, relevée sur
 l'image. Chaque case reçoit la couleur dominante de ses pixels, ramenée à un milieu par la table
@@ -31,8 +32,8 @@ from commun_doc import DOCS, ROOT, load_yaml
 MEDIA = ROOT / "sources" / "hfr" / "medias"
 SOURCE = MEDIA / "t58487733-07.png"
 FOLDER = DOCS / "carte"
-TABLE = FOLDER / "hexagones.csv"
-CONTROL = FOLDER / "controle.png"
+TABLE = FOLDER / "releve-2020.csv"
+CONTROL = FOLDER / "releve-2020.png"
 
 # Échelle de l'image : 1 857 pixels pour 360°, 590 pixels pour 10 km ; l'équateur est à y = 298.
 MAP_WIDTH, MAP_WEST, EQUATOR, PIXELS_PER_KM = 1857, -60.0, 298.0, 59.0
@@ -388,8 +389,10 @@ def report(classes, rows, parameters, climate):
     print("par nature :", dict(sorted(collections.Counter(row["nature"] for row in rows).items())))
     biomes = collections.Counter(row["biome"] for row in rows if row["nature"] == "terre")
     for name, count in sorted(biomes.items()):
-        expected = climate.get("ecosysteme.biome_" + name, {}).get("valeur", "?")
-        print(f"  {name:<28} {count:3d} hexagones, {count * HEX_AREA_KM2:5.1f} km² ; climat.yaml : {expected}")
+        # Le paramètre porte la carte du projet ; la mesure en pixels sur la carte de l'auteur est dans son historique.
+        item = climate.get("ecosysteme.biome_" + name, {})
+        expected = (item.get("historique") or [item])[-1].get("valeur", "?")
+        print(f"  {name:<28} {count:3d} hexagones, {count * HEX_AREA_KM2:5.1f} km² ; mesurés en pixels : {expected}")
     flanks = collections.Counter(row["biome"] for row in rows if row["nature"] == "relief")
     print("flancs :", dict(sorted(flanks.items())))
     emerged = sum(row["nature"] in ("terre", "relief", "ilot", "ville") for row in rows)

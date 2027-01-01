@@ -271,20 +271,22 @@ parametres:
     formule: "{source_lumineuse.eclairement_jour} / 0.433"
     condition: "si le schéma climatique se lit en valeurs"
     visuel: true
-    note: "0,433 est la moyenne du profil du schéma climatique sur un tour. Juste sous la pleine insolation : les deux données se recoupent."
+    note: "0,433 est la moyenne du profil du schéma climatique de l'auteur sur un tour ; 0,438 avec la tente à la place que lui donne le projet, ce qui ferait 913 W/m². Juste sous la pleine insolation : les deux données se recoupent."
   - id: source_lumineuse.profil_eclairement
     nom: éclairement relatif selon la longitude
     element: source_lumineuse
-    valeur: [[-62, 0.58], [0, 1], [149, 0], [186, 0], [298, 0.58], [360, 1]]
+    valeur: [[-62, 0.58], [0, 1], [157.2, 0], [194.2, 0], [298, 0.58], [360, 1]]
     unite: ""
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
-    sources: [t58487733-055, t58487733-053]
-    calcul: "Schéma climatique : hauteur de la bande orange, 92 pixels au voile de 0°, 54 au bord gauche, 53 au bord droit, nulle de 520 à 605. Section 2020 : l'anneau orange suit à peu près (1 + cos longitude) / 2."
+    date: "2027-01"
+    sources: [t58487733-055, t58487733-053, fs-2542856-011]
+    calcul: "Schéma climatique de l'auteur : hauteur de la bande orange, 92 pixels au voile de 0°, 54 au bord gauche, 53 au bord droit, nulle de 520 à 605, soit de 149° à 186° ; la tente froide y est dessinée de 520 à 608, à la même place. Le projet garde ces hauteurs et met la zone nulle aux bords de sa tente (tente_froide.longitudes)."
     visuel: true
-    note: "Couples longitude en degrés, éclairement rapporté au maximum. Relier par des droites. « Gradient » de principe : pris à la lettre, la forêt tempérée manquerait de lumière. À employer tel quel dans le calque de données ; le rendu suit source_lumineuse.rendu_plancher."
+    note: "Couples longitude en degrés, éclairement rapporté au maximum. Relier par des droites. « Gradient » de principe : pris à la lettre, la forêt tempérée manquerait de lumière. À employer tel quel dans le calque de données ; le rendu suit source_lumineuse.rendu_plancher. Chez l'auteur, la zone nulle tombe « au droit de la tente froide » : elle suit donc la tente quand le projet la déplace avec son pavage (climat-c04). Le maximum, à 0°, et la valeur au bord du schéma ne changent pas."
+    historique:
+      - {valeur: [[-62, 0.58], [0, 1], [149, 0], [186, 0], [298, 0.58], [360, 1]], unite: "", date: "2020-01", sources: [t58487733-055, t58487733-053], note: "mesuré sur le schéma climatique de l'auteur"}
   - id: source_lumineuse.puissance_surfacique
     nom: puissance lumineuse émise par unité de surface
     element: source_lumineuse
@@ -492,7 +494,7 @@ parametres:
     date: "2027-01"
     sources: [t58487733-055]
     visuel: true
-    note: "Choix du projet (climat-q05). Éclairement affiché = 0,3 + 0,7 fois le profil du schéma, le tout divisé par 0,603, sa moyenne sur un tour, pour conserver 400 W/m². La forêt tempérée de 135° est reçoit ainsi 240 W/m² de jour au lieu de 87, soit 120 en moyenne sur vingt-quatre heures, comme sous un climat tempéré terrestre. Ne s'applique qu'à l'image, jamais au calque de données."
+    note: "Choix du projet (climat-q05). Éclairement affiché = 0,3 + 0,7 fois le profil du schéma, le tout divisé par 0,607, sa moyenne sur un tour, pour conserver 400 W/m². La forêt tempérée de 135° est reçoit ainsi 260 W/m² de jour au lieu de 130, soit 130 en moyenne sur vingt-quatre heures, comme sous un climat tempéré terrestre. Ne s'applique qu'à l'image, jamais au calque de données."
   - id: source_lumineuse.rendu_velum_chaud
     nom: éclairement affiché de jour au pied du voile de 0°
     element: source_lumineuse
@@ -503,7 +505,7 @@ parametres:
     etat: actuel
     date: "2027-01"
     sources: [sn-anneau-solaire-004]
-    formule: "{source_lumineuse.eclairement_jour} / ({source_lumineuse.rendu_plancher} + (1 - {source_lumineuse.rendu_plancher}) * 0.433)"
+    formule: "{source_lumineuse.eclairement_jour} / ({source_lumineuse.rendu_plancher} + (1 - {source_lumineuse.rendu_plancher}) * 0.438)"
     visuel: true
     note: "Maximum de la loi adoucie, moyenne de la journée ; 920 W/m² avec le profil exact."
   - id: source_lumineuse.rendu_tente_froide
@@ -931,16 +933,18 @@ parametres:
   - id: tente_froide.longitudes
     nom: longitudes des bords de la tente froide
     element: tente_froide
-    valeur: [152, 189]
+    valeur: [157.2, 194.2]
     unite: "°"
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-087, t58487733-112, fs-5744623-039]
-    calcul: "Carte 2020 : bords à 1 094 et 1 285 pixels sur 1 857."
+    calcul: "Ouverture de 37°, mesurée sur la carte de 2020, centrée sur la colonne TF-06 de la carte du projet."
     visuel: true
-    note: "Soit de 152° est à 171° ouest, centre à 171° est. « Autour de 180° » dans les textes (climat-c11)."
+    note: "Soit de 157,2° est à 165,8° ouest, centre à 175,7° est. « Autour de 180° » dans les textes (climat-c11)."
+    historique:
+      - {valeur: [152, 189], unite: "°", date: "2020-01", sources: [t58487733-087, t58487733-112, fs-5744623-039], note: "mesuré sur la carte de l'auteur de 2020"}
   - id: tente_froide.largeur
     nom: largeur de la tente froide d'ouest en est
     element: tente_froide
@@ -1084,215 +1088,262 @@ parametres:
     sources: [t33711338-032, t17452161-002]
     visuel: true
 
-  # --- Biomes : surfaces relevées sur la carte 2020, hors flancs des reliefs ---
+  # --- Biomes : surfaces sur la carte du projet, hors flancs des reliefs ; mesures sur celle de l'auteur dans l'historique ---
   - id: ecosysteme.biome_foret_tropicale_humide
     nom: surface des forêts tropicales humides de feuillus
     element: ecosysteme
-    valeur: 21
+    valeur: 23.6
     unite: km²
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-093, t58487733-094]
-    calcul: "Carte 2020, pixels de couleur (0, 81, 0). Toutes les surfaces de biomes sont des minimums, à 5 % près : les traits entre hexagones ne sont pas comptés."
-    condition: "de 10 à 66° est, sur toute la longueur"
+    formule: "38 * {plateforme.surface_representee}"
+    calcul: "38 cases de docs/arche/carte/hexagones.csv."
+    condition: "de 7 à 70° est, sur toute la longueur"
     visuel: true
-    note: "Autour du lac émissaire et sur ses cinq îles. Zone principale de pluie."
+    note: "Autour du lac émissaire et sur ses cinq îles. Zone principale de pluie. Surface sur la carte du projet, qui reprend les milieux de celle de l'auteur case par case."
+    historique:
+      - {valeur: 21, unite: km², date: "2020-01", sources: [t58487733-093, t58487733-094], note: "mesuré sur la carte de l'auteur de 2020. Emprise : de 10 à 66° est, sur toute la longueur. Carte 2020, pixels de couleur (0, 81, 0). Toutes les surfaces de biomes sont des minimums, à 5 % près : les traits entre hexagones ne sont pas comptés."}
   - id: ecosysteme.biome_mangrove
     nom: surface de la mangrove
     element: ecosysteme
-    valeur: 11
+    valeur: 12.4
     unite: km²
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-097, t58487733-098]
-    calcul: "Carte 2020, couleurs (9, 115, 9), 8,4 km², et (0, 128, 0), 2,4 km²."
-    condition: "de 24 à 107° est, de -2 500 à +1 600 m"
+    formule: "20 * {plateforme.surface_representee}"
+    calcul: "20 cases de docs/arche/carte/hexagones.csv."
+    condition: "de 24 à 113° est, de -2 500 à +1 650 m"
     visuel: true
-    note: "Ceinture d'un à deux hexagones autour de l'océan du compartiment, eau salée. Le vert plus vif de la rive sud du fleuve n'a pas de légende propre."
+    note: "Ceinture d'un à deux hexagones autour de l'océan du compartiment, eau salée. Le vert plus vif de la rive sud du fleuve n'a pas de légende propre. Surface sur la carte du projet, qui reprend les milieux de celle de l'auteur case par case."
+    historique:
+      - {valeur: 11, unite: km², date: "2020-01", sources: [t58487733-097, t58487733-098], note: "mesuré sur la carte de l'auteur de 2020. Emprise : de 24 à 107° est, de -2 500 à +1 600 m. Carte 2020, couleurs (9, 115, 9), 8,4 km², et (0, 128, 0), 2,4 km²."}
   - id: ecosysteme.biome_savane_tropicale
     nom: surface des prairies et savanes tropicales
     element: ecosysteme
-    valeur: 10
+    valeur: 11.2
     unite: km²
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-095, t58487733-096]
-    calcul: "Carte 2020, couleur (164, 158, 19)."
-    condition: "de 48 à 107° est, de +1 700 à +4 600 m"
+    formule: "18 * {plateforme.surface_representee}"
+    calcul: "18 cases de docs/arche/carte/hexagones.csv."
+    condition: "de 50 à 113° est, de +1 650 à +4 550 m"
     visuel: true
-    note: "Semi-aride."
+    note: "Semi-aride. Surface sur la carte du projet, qui reprend les milieux de celle de l'auteur case par case."
+    historique:
+      - {valeur: 10, unite: km², date: "2020-01", sources: [t58487733-095, t58487733-096], note: "mesuré sur la carte de l'auteur de 2020. Emprise : de 48 à 107° est, de +1 700 à +4 600 m. Carte 2020, couleur (164, 158, 19)."}
   - id: ecosysteme.biome_savane_inondee
     nom: surface des prairies et savanes inondées
     element: ecosysteme
-    valeur: 3
+    valeur: 3.7
     unite: km²
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t27805536-029, t33454126-098]
-    calcul: "Carte 2020, couleur (100, 139, 100). Nommées sur les cartes de 2008 et 2011, dessinées sans légende depuis 2015."
-    condition: "de 57 à 107° est, de +1 250 à +2 500 m"
+    formule: "6 * {plateforme.surface_representee}"
+    calcul: "6 cases de docs/arche/carte/hexagones.csv."
+    condition: "de 59 à 113° est, de +1 250 à +2 500 m"
     visuel: true
-    note: "Une rangée d'hexagones sur la rive nord de l'Euphrate."
+    note: "Une rangée d'hexagones sur la rive nord de l'Euphrate. Surface sur la carte du projet, qui reprend les milieux de celle de l'auteur case par case."
+    historique:
+      - {valeur: 3, unite: km², date: "2020-01", sources: [t27805536-029, t33454126-098], note: "mesuré sur la carte de l'auteur de 2020. Emprise : de 57 à 107° est, de +1 250 à +2 500 m. Carte 2020, couleur (100, 139, 100). Nommées sur les cartes de 2008 et 2011, dessinées sans légende depuis 2015."}
   - id: ecosysteme.biome_coniferes_tropicaux
     nom: surface des forêts tropicales de conifères
     element: ecosysteme
-    valeur: 4
+    valeur: 4.4
     unite: km²
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-099, t58487733-100]
-    calcul: "Carte 2020, couleur (107, 132, 43)."
-    condition: "de 66 à 91° est, de -4 600 à -2 100 m"
+    formule: "7 * {plateforme.surface_representee}"
+    calcul: "7 cases de docs/arche/carte/hexagones.csv."
+    condition: "de 67 à 96° est, de -4 550 à -2 100 m"
     visuel: true
-    note: "Semi-humide."
+    note: "Semi-humide. Surface sur la carte du projet, qui reprend les milieux de celle de l'auteur case par case."
+    historique:
+      - {valeur: 4, unite: km², date: "2020-01", sources: [t58487733-099, t58487733-100], note: "mesuré sur la carte de l'auteur de 2020. Emprise : de 66 à 91° est, de -4 600 à -2 100 m. Carte 2020, couleur (107, 132, 43)."}
   - id: ecosysteme.biome_foret_tropicale_seche
     nom: surface des forêts tropicales sèches
     element: ecosysteme
-    valeur: 2.8
+    valeur: 3.1
     unite: km²
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t27805536-020]
-    calcul: "Carte 2020, couleur (128, 128, 0)."
-    condition: "de 90 à 107° est, de -4 600 à -2 100 m"
+    formule: "5 * {plateforme.surface_representee}"
+    calcul: "5 cases de docs/arche/carte/hexagones.csv."
+    condition: "de 93 à 113° est, de -4 550 à -2 100 m"
     visuel: true
-    note: "Nommées en 2011, dessinées sans légende depuis (climat-c12)."
+    note: "Nommées en 2011, dessinées sans légende depuis (climat-c12). Surface sur la carte du projet, qui reprend les milieux de celle de l'auteur case par case."
+    historique:
+      - {valeur: 2.8, unite: km², date: "2020-01", sources: [t27805536-020], note: "mesuré sur la carte de l'auteur de 2020. Emprise : de 90 à 107° est, de -4 600 à -2 100 m. Carte 2020, couleur (128, 128, 0)."}
   - id: ecosysteme.biome_foret_temperee_feuillue
     nom: surface des forêts tempérées de feuillus et mixtes
     element: ecosysteme
-    valeur: 19
+    valeur: 18.6
     unite: km²
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-109, t58487733-110]
-    calcul: "Carte 2020, couleur (155, 220, 82)."
-    condition: "de 124 à 141° est, puis de 159 à 128° ouest"
+    formule: "30 * {plateforme.surface_representee}"
+    calcul: "30 cases de docs/arche/carte/hexagones.csv."
+    condition: "de 127 à 147° est, puis de 156 à 127° ouest"
     visuel: true
+    note: "Surface sur la carte du projet, qui reprend les milieux de celle de l'auteur case par case."
+    historique:
+      - {valeur: 19, unite: km², date: "2020-01", sources: [t58487733-109, t58487733-110], note: "mesuré sur la carte de l'auteur de 2020. Emprise : de 124 à 141° est, puis de 159 à 128° ouest. Carte 2020, couleur (155, 220, 82)."}
   - id: ecosysteme.biome_foret_temperee_coniferes
     nom: surface des forêts tempérées de conifères
     element: ecosysteme
-    valeur: 8
+    valeur: 8.7
     unite: km²
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [sn-interieur-de-l-arche-126, t16547748-067]
-    calcul: "Carte 2020, couleur (51, 153, 51)."
-    condition: "de 139 à 151° est, puis de 170 à 159° ouest"
+    formule: "14 * {plateforme.surface_representee}"
+    calcul: "14 cases de docs/arche/carte/hexagones.csv."
+    condition: "de 144 à 156° est, puis de 164 à 153° ouest"
     visuel: true
-    note: "Une colonne d'hexagones de chaque côté de la tente froide, froid et humide. Légende de 2011, absente en 2020."
+    note: "Une colonne d'hexagones de chaque côté de la tente froide, froid et humide. Légende de 2011, absente en 2020. Surface sur la carte du projet, qui reprend les milieux de celle de l'auteur case par case."
+    historique:
+      - {valeur: 8, unite: km², date: "2020-01", sources: [sn-interieur-de-l-arche-126, t16547748-067], note: "mesuré sur la carte de l'auteur de 2020. Emprise : de 139 à 151° est, puis de 170 à 159° ouest. Carte 2020, couleur (51, 153, 51)."}
   - id: ecosysteme.biome_toundra
     nom: surface de la toundra
     element: ecosysteme
-    valeur: 9.4
+    valeur: 10.6
     unite: km²
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-115, t58487733-116]
-    calcul: "Carte 2020, couleur (150, 209, 195), claire ou vue sous la tente."
-    condition: "sous la tente froide, de -1 200 à +4 600 m"
+    formule: "17 * {plateforme.surface_representee}"
+    calcul: "17 cases de docs/arche/carte/hexagones.csv."
+    condition: "sous la tente froide, de -1 250 à +4 550 m"
     visuel: true
-    note: "Sèche ; en fer à cheval autour d'une eau libre."
+    note: "Sèche ; en fer à cheval autour d'une eau libre. Surface sur la carte du projet, qui reprend les milieux de celle de l'auteur case par case."
+    historique:
+      - {valeur: 9.4, unite: km², date: "2020-01", sources: [t58487733-115, t58487733-116], note: "mesuré sur la carte de l'auteur de 2020. Emprise : sous la tente froide, de -1 200 à +4 600 m. Carte 2020, couleur (150, 209, 195), claire ou vue sous la tente."}
   - id: ecosysteme.biome_glace
     nom: surface des champs de glace
     element: ecosysteme
-    valeur: 1.1
+    valeur: 1.2
     unite: km²
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-117, t58487733-118]
-    calcul: "Carte 2020 : deux hexagones de couleur (163, 185, 187), centrés vers 170° est, +2 600 m, et 173° est, +300 m."
+    formule: "2 * {plateforme.surface_representee}"
+    calcul: "Objets GL-01 et GL-02, centrés à 174,7° est, + 2 650 m, et 178,6° est, + 360 m. 2 cases de docs/arche/carte/hexagones.csv."
     condition: "sous la tente froide"
     visuel: true
-    note: "« Banquise » en français, « icefield » en anglais. Bleu très pâle sous la teinte de la tente : à ne pas prendre pour des îlots mobiles gris."
+    note: "« Banquise » en français, « icefield » en anglais. Bleu très pâle sous la teinte de la tente : à ne pas prendre pour des îlots mobiles gris. Surface sur la carte du projet, qui reprend les milieux de celle de l'auteur case par case."
+    historique:
+      - {valeur: 1.1, unite: km², date: "2020-01", sources: [t58487733-117, t58487733-118], note: "mesuré sur la carte de l'auteur de 2020. Emprise : sous la tente froide. Carte 2020 : deux hexagones de couleur (163, 185, 187), centrés vers 170° est, +2 600 m, et 173° est, +300 m."}
   - id: ecosysteme.biome_taiga
     nom: surface de la forêt boréale
     element: ecosysteme
-    valeur: 7
+    valeur: 8.1
     unite: km²
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-119, t58487733-120]
-    calcul: "Carte 2020, couleur (0, 98, 89), claire ou vue sous la tente."
-    condition: "sous la tente froide, de -2 600 à -850 m et de -4 600 à -3 300 m"
+    formule: "13 * {plateforme.surface_representee}"
+    calcul: "13 cases de docs/arche/carte/hexagones.csv."
+    condition: "sous la tente froide, de -2 500 à -850 m et de -4 550 à -3 300 m"
     visuel: true
-    note: "Subarctique humide. L'Euphrate la traverse."
+    note: "Subarctique humide. L'Euphrate la traverse. Surface sur la carte du projet, qui reprend les milieux de celle de l'auteur case par case."
+    historique:
+      - {valeur: 7, unite: km², date: "2020-01", sources: [t58487733-119, t58487733-120], note: "mesuré sur la carte de l'auteur de 2020. Emprise : sous la tente froide, de -2 600 à -850 m et de -4 600 à -3 300 m. Carte 2020, couleur (0, 98, 89), claire ou vue sous la tente."}
   - id: ecosysteme.biome_prairie_temperee
     nom: surface des prairies et savanes tempérées
     element: ecosysteme
-    valeur: 12
+    valeur: 13.1
     unite: km²
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-128, t58487733-129]
-    calcul: "Carte 2020, couleur (246, 234, 100)."
-    condition: "de 112 à 61° ouest, de +1 250 à +4 550 m"
+    formule: "21 * {plateforme.surface_representee}"
+    calcul: "21 cases de docs/arche/carte/hexagones.csv."
+    condition: "de 113 à 59° ouest, de +1 250 à +4 550 m"
     visuel: true
-    note: "Semi-aride."
+    note: "Semi-aride. Surface sur la carte du projet, qui reprend les milieux de celle de l'auteur case par case."
+    historique:
+      - {valeur: 12, unite: km², date: "2020-01", sources: [t58487733-128, t58487733-129], note: "mesuré sur la carte de l'auteur de 2020. Emprise : de 112 à 61° ouest, de +1 250 à +4 550 m. Carte 2020, couleur (246, 234, 100)."}
   - id: ecosysteme.biome_mediterraneen
     nom: surface des forêts et broussailles méditerranéennes
     element: ecosysteme
-    valeur: 10
+    valeur: 11.2
     unite: km²
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-130, t58487733-131]
-    calcul: "Carte 2020, couleur (134, 107, 144)."
-    condition: "de 112 à 32° ouest, de -2 550 à 0 m"
+    formule: "18 * {plateforme.surface_representee}"
+    calcul: "18 cases de docs/arche/carte/hexagones.csv."
+    condition: "de 113 à 33° ouest, de -2 500 à 0 m"
     visuel: true
-    note: "Pluies d'hiver. Borde le chapelet de lacs jusqu'au lac exutoire."
+    note: "Pluies d'hiver. Borde le chapelet de lacs jusqu'au lac exutoire. Surface sur la carte du projet, qui reprend les milieux de celle de l'auteur case par case."
+    historique:
+      - {valeur: 10, unite: km², date: "2020-01", sources: [t58487733-130, t58487733-131], note: "mesuré sur la carte de l'auteur de 2020. Emprise : de 112 à 32° ouest, de -2 550 à 0 m. Carte 2020, couleur (134, 107, 144)."}
   - id: ecosysteme.biome_desert
     nom: surface des déserts et broussailles arides
     element: ecosysteme
-    valeur: 16
+    valeur: 18.6
     unite: km²
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-132, t58487733-133]
-    calcul: "Carte 2020, couleurs (178, 106, 72) et, sous le voile, (193, 95, 58)."
-    condition: "de 27 à 9° ouest sur presque toute la longueur, et en chapelet le long des bords nord et sud"
+    formule: "30 * {plateforme.surface_representee}"
+    calcul: "30 cases de docs/arche/carte/hexagones.csv."
+    condition: "de 27 à 7° ouest sur presque toute la longueur, et en chapelet le long des bords nord et sud"
     visuel: true
+    note: "Surface sur la carte du projet, qui reprend les milieux de celle de l'auteur case par case."
+    historique:
+      - {valeur: 16, unite: km², date: "2020-01", sources: [t58487733-132, t58487733-133], note: "mesuré sur la carte de l'auteur de 2020. Emprise : de 27 à 9° ouest sur presque toute la longueur, et en chapelet le long des bords nord et sud. Carte 2020, couleurs (178, 106, 72) et, sous le voile, (193, 95, 58)."}
   - id: ecosysteme.biome_prairie_montagne
     nom: surface des prairies et broussailles de montagne
     element: ecosysteme
-    valeur: 5
+    valeur: 6.8
     unite: km²
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-126, t58487733-127]
-    calcul: "Carte 2020 : lamelles vert pâle, couleurs (197, 245, 153), (199, 216, 122), (167, 175, 122) et (158, 194, 153), sur le flanc ouest du relief de 120° ouest."
-    condition: "de 129 à 120° ouest, flanc ouest du relief"
+    formule: "11 * {plateforme.surface_representee}"
+    calcul: "Cases de flanc. 11 cases de docs/arche/carte/hexagones.csv."
+    condition: "de 130 à 120° ouest, flanc ouest du relief"
     visuel: true
-    note: "Climat alpin ou montagnard. Seul biome qui n'occupe aucun hexagone (climat-c13)."
+    note: "Climat alpin ou montagnard. Seul biome qui n'occupe que des cases de flanc (climat-c13). Surface sur la carte du projet, qui reprend les milieux de celle de l'auteur case par case."
+    historique:
+      - {valeur: 5, unite: km², date: "2020-01", sources: [t58487733-126, t58487733-127], note: "mesuré sur la carte de l'auteur de 2020. Emprise : de 129 à 120° ouest, flanc ouest du relief. Carte 2020 : lamelles vert pâle, couleurs (197, 245, 153), (199, 216, 122), (167, 175, 122) et (158, 194, 153), sur le flanc ouest du relief de 120° ouest."}
   - id: ecosysteme.flancs_reliefs
     nom: milieux portés par les flancs des trois reliefs
     element: ecosysteme
@@ -1304,7 +1355,7 @@ parametres:
     sources: [t58487733-127, t58487733-144, fs-4536149-021]
     calcul: "Couleurs des lamelles de chaque flanc sur la carte 2020, comparées à celles des biomes."
     visuel: true
-    note: "Flancs en terrasses. Les prairies de montagne (5 km²) n'existent que là, côté tempéré (climat-c13)."
+    note: "Flancs en terrasses. Les prairies de montagne (onze cases de flanc) n'existent que là, côté tempéré (climat-c13)."
 
   # --- Temps qu'il fait dans chaque milieu ; plantes et animaux : docs/arche/milieux/milieux.yaml ---
   - id: ecosysteme.temperatures
@@ -1342,7 +1393,7 @@ parametres:
     date: "2027-01"
     sources: [t58487733-056, t58487733-130, t58487733-132]
     visuel: true
-    note: "Colonnes : milieu, hauteur par an, saison. Choix du projet (climat-l08). Le qualificatif de la carte l'emporte sur le profil du schéma climatique, qui arroserait la savane semi-aride autant qu'une forêt. Moyenne des terres : 1 300 mm. Les 4 000 mm de la forêt humide ne donnent que 2,7 m³/s : l'essentiel des 20 m³/s de l'Euphrate doit venir de l'eau condensée sur les voiles ou remise en circuit (climat-c14)."
+    note: "Colonnes : milieu, hauteur par an, saison. Choix du projet (climat-l08). Le qualificatif de la carte l'emporte sur le profil du schéma climatique, qui arroserait la savane semi-aride autant qu'une forêt. Moyenne des terres : 1 300 mm. Les 4 000 mm de la forêt humide ne donnent que 3,0 m³/s sur les 23,6 km² de la carte du projet, et 2,7 sur les 21 km² mesurés sur celle de l'auteur : l'essentiel des 20 m³/s de l'Euphrate doit venir de l'eau condensée sur les voiles ou remise en circuit (climat-c14)."
   - id: ecosysteme.vent
     nom: vitesse du vent au sol, par milieu
     element: ecosysteme

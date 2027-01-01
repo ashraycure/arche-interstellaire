@@ -17,11 +17,12 @@ from functools import partial
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from commun import BUILD_DIR, P, cell_color, map_cells, mast_radius, smooth_profile
+import sol
+from commun import BIOMES, BUILD_DIR, P, cell_color, mast_radius, smooth_profile
 
 BODY_R = P("corps.rayon") / 1000
 BODY_H = P("corps.longueur") / 2000
-GAP_AFT, GAP_FORE = 0.2, 0.15            # jeu entre les pièces fixes et le corps qui tourne
+GAP_AFT, GAP_FORE = 0.02, 0.15           # jeu entre les pièces fixes et le corps qui tourne (docs/arche/02, « Règle pour le modèle »)
 CELL = 0.0125                            # pas de la grille de distances
 X0, X1, R1 = -14.0, 14.0, 9.0
 WORKERS = 6
@@ -76,7 +77,7 @@ def build_grids(wall):
 
     Le calcul est gardé dans _rendu/ ; il est refait dès que ce fichier ou les cotes changent.
     """
-    stamp = hashlib.sha256((inspect.getsource(build_grids) + repr((smooth_profile(3), CELL, MATERIALS))).encode()).hexdigest()[:10]
+    stamp = hashlib.sha256((inspect.getsource(build_grids) + repr((smooth_profile(3), CELL, MATERIALS, GAP_AFT, GAP_FORE))).encode()).hexdigest()[:10]
     cache = BUILD_DIR / f"grille-{round(wall * 1000)}-{stamp}.npz"
     if cache.exists():
         saved = np.load(cache)
@@ -214,7 +215,9 @@ class Camera:
 
 def ground_texture(width=8192):
     """Carte du sol déroulée : longitude 0 à 360° en abscisse, sud en bas. Gardée dans _rendu/."""
-    stamp = hashlib.sha256((inspect.getsource(ground_texture) + repr([(c, cell_color(*c[:2])) for c in map_cells()])).encode()).hexdigest()[:10]
+    flanks = [(lon, BIOMES[biome][1], list(sol.flank_strips(side))) for lon, side, biome in sol.flanks()]
+    tiles = [(cell, cell_color(cell.nature, cell.biome), sol.tile(cell.scale)) for cell in sol.cells() if cell.nature not in ("ocean", "relief")]
+    stamp = hashlib.sha256((inspect.getsource(ground_texture) + repr((tiles, flanks, sol.BORDER))).encode()).hexdigest()[:10]
     cache = BUILD_DIR / f"sol-{width}-{stamp}.npz"
     if cache.exists():
         saved = np.load(cache)
@@ -223,19 +226,21 @@ def ground_texture(width=8192):
     image = Image.new("RGB", (width, height), cell_color("ocean", ""))
     draw = ImageDraw.Draw(image)
     per_deg, per_m = width / 360, height / 10000
-    border = int(250 * per_m)
+    border = int(sol.BORDER * per_m)
     for top in (0, height - border):
         draw.rectangle([0, top, width, top + border], fill="#7E9A55")
-    order = {"ocean": 0, "eau_douce": 1, "terre": 2, "relief": 3, "ilot": 4, "ville": 4}
-    for nature, biome, lon, dist in sorted(map_cells(), key=lambda c: order[c[0]]):
-        if nature == "ocean":
-            continue
+
+    def shape(lon, dist, offsets, color):
+        """Contour en mètres autour d'un point, répété de part et d'autre du raccord de la carte."""
         for turn in (-360, 0, 360):
             cx, cy = (lon % 360 + turn) * per_deg, (5000 - dist) * per_m
-            if -200 < cx < width + 200:
-                size = 488 if nature != "ilot" else 470
-                draw.polygon([(cx + size * math.cos(k * math.pi / 3) * per_m, cy + size * math.sin(k * math.pi / 3) * per_m)
-                              for k in range(6)], fill="#7FA06A" if nature in ("ilot", "ville") else cell_color(nature, biome))
+            draw.polygon([(cx + east * per_deg / sol.DEGREE, cy - north * per_m) for east, north in offsets], fill=color)
+
+    for cell, color, outline in tiles:
+        shape(cell.lon, cell.dist, outline, "#7FA06A" if cell.nature in ("ilot", "ville") else color)
+    for lon, color, strips in flanks:
+        for strip in strips:
+            shape(lon, 0, strip, color)
     rng = np.random.default_rng(12)
     data = (np.asarray(image, np.float32) / 255) ** 2.2
     water = data[..., 2] > data[..., 1] * 1.15
@@ -450,7 +455,7 @@ def plume(camera, depth, factor=6):
         t = (a + b) / 2
         p = camera.eye.astype(np.float32) + rays * t
         x, r = p[:, 0], np.hypot(p[:, 1], p[:, 2])
-        back = -x - 5.4
+        back = -x - 5.2 - GAP_AFT
         surface = 5 + np.clip(back, 0, 5.2) * 3 / 5.2
         beyond = back - np.clip((r - 5) * 5.2 / 3, 0, 5.2)
         width = 8 + np.clip(back - 5.2, 0, None) * .1
@@ -581,24 +586,26 @@ def interior(camera):
     origin = camera.eye.astype(np.float32)
     texture, water = ground_texture()
     profile = np.array([(r / 1000, d / 1000) for r, d in smooth_profile()])[::-1]
-    crest = [math.radians(a) for a in (0, 120, 240)]
+    crest = [math.radians(a) for a in P("relief.longitudes")]
     total = len(rays)
+    top = P("relief.hauteur") / 1000
 
     def height_field(lon, x):
-        """Hauteur du sol : trois crêtes de 600 m aux flancs en terrasses."""
+        """Hauteur du sol : trois crêtes aux flancs en terrasses, dont le pied suit le bord des cases, et aux bouts en biseau."""
         h = np.zeros(len(lon), np.float32)
         for c in crest:
-            across = np.abs((lon - c + math.pi) % (2 * math.pi) - math.pi) * BODY_R
-            ridge = np.clip(1 - across / .825, 0, 1) * np.clip((5 - np.abs(x)) / 1.05, 0, 1)
+            across = ((lon - c + math.pi) % (2 * math.pi) - math.pi) * BODY_R
+            foot = sol.relief_foot(np.sign(across), np.clip(x, -BODY_H, BODY_H) * 1000) / 1000
+            ridge = np.clip(np.minimum(1 - np.abs(across) / foot, (BODY_H - np.abs(x)) / (BODY_H - sol.CREST_HALF / 1000)), 0, 1)
             steps = ridge * 9
-            h = np.maximum(h, .6 * (np.floor(steps) + np.clip((steps % 1) * 2.2, 0, 1)) / 9)
+            h = np.maximum(h, top * (np.floor(steps) + np.clip((steps % 1) * 2.2, 0, 1)) / 9)
         return h
 
     def distance(p):
         x = p[:, 0]
         r = np.hypot(p[:, 1], p[:, 2])
         lon = longitude(p[:, 1], p[:, 2])
-        ground = (sea - height_field(lon, x) - r) * .62
+        ground = (sea - height_field(lon, x) - r) * .46
         wall = (BODY_H - np.interp(r, profile[:, 0], profile[:, 1]) - .046 - np.abs(x)) * .5
         col = r - .546
         sun = np.maximum(r - (.55 + .12 * np.clip(1 - (x / 1.4) ** 2, 0, 1)), np.abs(x) - 1.4)
@@ -607,7 +614,7 @@ def interior(camera):
     t = np.full(total, .02, np.float32)
     alive = np.arange(total)
     code = np.zeros(total, np.int8)
-    for _ in range(230):
+    for _ in range(300):
         if not len(alive):
             break
         fields = np.stack(distance(origin + rays[alive] * t[alive, None]))

@@ -27,6 +27,6 @@ Un même milieu mêle des espèces de plusieurs continents : l'arche conserve de
 | `plantes[].densite` | pieds par hectare, ou mode de couverture en toutes lettres |
 | `plantes[].couleur` | feuillage en saison verte, sauf note |
 
-Température, humidité, pluie et vent sont dans `../parametres/climat.yaml` : `ecosysteme.temperatures`, `ecosysteme.humidite`, `ecosysteme.pluie`, `ecosysteme.vent`. La place de chaque hexagone est relevée à part, dans la carte.
+Température, humidité, pluie et vent sont dans `../parametres/climat.yaml` : `ecosysteme.temperatures`, `ecosysteme.humidite`, `ecosysteme.pluie`, `ecosysteme.vent`. La place de chaque hexagone est à part, dans [la carte du projet](../carte/LISEZMOI.md).
 
 Règle à respecter en modifiant : un animal ne passe dans `animaux_cites` qu'avec l'identifiant du passage où l'auteur le nomme.

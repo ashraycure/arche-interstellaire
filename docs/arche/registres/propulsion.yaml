@@ -295,7 +295,7 @@ lacunes:
     manque: "Le tracé des haubans de la corolle actuelle : nombre de brins, points d'attache, passage au travers du cône arrière du bouclier d'eau."
     elements: [cables, corolle, bouclier_eau]
     effet: genant
-    proposition: "Douze faisceaux de quatre brins, dans le plan des vides entre pétales, de la pointe du mât (x = -12 400 m) aux rayons 5000, 6000, 7000 et 8000 m. Seul le brin extérieur passe librement derrière le cône gris (petit bout à x = -12 000 m, r = 1000 m) ; les autres doivent le traverser par des fentes, à signaler comme extrapolées."
+    proposition: "Douze faisceaux de quatre brins, dans le plan des vides entre pétales, de la pointe du mât (x = -12 400 m) aux rayons 5000, 6000, 7000 et 8000 m. Chaque brin finit en patte d'oie sur les bords des deux pétales voisins. Seul le brin extérieur passe librement derrière le cône gris (petit bout à x = -12 000 m, r = 1000 m) ; les autres doivent le traverser par des fentes, à signaler comme extrapolées."
     sources: [sp-290-005, pdf-t43183187-01-179]
   - id: propulsion-l02
     manque: "L'intérieur d'une alvéole pulsée : barillet, laser, bobines, écran de glace, membranes réfléchissantes. L'auteur dit que la structure des moteurs est « un énorme point d'interrogation »."

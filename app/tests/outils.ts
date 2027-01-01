@@ -7,7 +7,7 @@ import { cross, dot, sub } from '../src/model/math.ts';
 
 const read = (name: string): unknown => JSON.parse(readFileSync(new URL(`../genere/${name}.json`, import.meta.url), 'utf8'));
 export const dataset = {
-  parameters: read('parametres'), cells: read('carte'), biomes: read('milieux'), nomenclature: read('nomenclature'), content: read('contenu'),
+  parameters: read('parametres'), cells: read('carte'), river: read('fleuve'), biomes: read('milieux'), nomenclature: read('nomenclature'), content: read('contenu'),
 } as Dataset;
 export const ark = createArk(dataset);
 
@@ -71,6 +71,28 @@ export function crossings(first: readonly Triangle[], second: readonly Triangle[
   let count = 0;
   for (const t of first) { const b = box(t); for (const o of others) if (b.every(([low, high], k) => low <= o.b[k][1] && high >= o.b[k][0]) && (cuts(t, o.t) || cuts(o.t, t))) count++; }
   return count;
+}
+
+/** Distance à l'axe de la partie des triangles comprise entre les plans x = -halfLength et x = halfLength : exacte, `Infinity` s'il n'y en a pas. */
+export function radiusWithin(triangles: readonly Triangle[], halfLength: number): number {
+  let best = Infinity;
+  for (const triangle of triangles) {
+    let polygon: Vec3[] = [...triangle];
+    for (const sign of [1, -1]) polygon = polygon.flatMap((p, k) => {
+      const q = polygon[(k + 1) % polygon.length], u = halfLength - sign * p[0], v = halfLength - sign * q[0], t = u / (u - v);
+      return [...(u >= 0 ? [p] : []), ...(u * v < 0 ? [[0, 1, 2].map((i) => p[i] + (q[i] - p[i]) * t) as unknown as Vec3] : [])];
+    });
+    // Vu le long de l'axe : distance de l'origine au polygone.
+    let left = 0, right = 0;
+    polygon.forEach(([, y, z], k) => {
+      const [, y1, z1] = polygon[(k + 1) % polygon.length], dy = y1 - y, dz = z1 - z, t = Math.min(1, Math.max(0, -(y * dy + z * dz) / (dy * dy + dz * dz || 1))), side = y * dz - z * dy;
+      best = Math.min(best, Math.hypot(y + t * dy, z + t * dz));
+      // Sous un centimètre, le polygone est vu par la tranche, ou l'arête est nulle : il ne peut pas entourer l'axe.
+      if (Math.abs(side) < 0.01 * Math.hypot(dy, dz)) { left++; right++; } else if (side > 0) left++; else if (side < 0) right++;
+    });
+    if (polygon.length && !(left && right)) best = 0;
+  }
+  return best;
 }
 
 /** Lignes d'un tableau du document 02, sous un titre donné, cellules débarrassées des marques de source. */

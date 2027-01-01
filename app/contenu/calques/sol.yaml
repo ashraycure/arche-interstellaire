@@ -9,11 +9,11 @@ calques:
     support: sol
     variables:
       - {id: d, nom: "distance à la crête de relief la plus proche", unite: m, de: 0, a: 5240}
-    expression: "max({plateforme.altitude_sol}, {relief.hauteur} * (1 - d / ({relief.largeur_base} / 2)))"
+    expression: "max({plateforme.altitude_sol}, {relief.hauteur} * (1 - d / ({relief.largeur_section} / 2)))"
     parametres:
       - plateforme.altitude_sol
       - relief.hauteur
-      - relief.largeur_base
+      - relief.largeur_section
       - relief.longitudes
       - relief.longueur_crete
     condition: ""
@@ -26,7 +26,7 @@ calques:
     manque: "Le modelé du terrain dans chaque hexagone et le profil des terrasses."
     priorite: 2
     documents: ["04-sol-et-ocean.md#les-reliefs", "04-sol-et-ocean.md#niveaux-de-référence"]
-    note: "Flanc compté comme une pente droite, sur la longueur de la crête. Les cases d'océan valent zéro."
+    note: "Flanc compté comme une pente droite, de largeur moyenne : en réalité le pied suit le bord des hexagones, de 623 à 873 m de la crête. Les cases d'océan valent zéro."
 
   - id: cases_mobiles
     nom: {fr: "Ce qui se déplace", en: "What moves around"}
@@ -80,14 +80,13 @@ calques:
     grandeur: "élément du circuit"
     unite: ""
     support: sol
-    donnee: "positions des paramètres cités, couples [longitude, distance à l'équateur]"
+    donnee: "lacs : cases de docs/arche/carte/hexagones.csv ; fleuve : docs/arche/carte/fleuve.csv, ou les couples [longitude, distance à l'équateur] de reseau_fluvial.trace"
     categories:
       - {id: lac_emissaire, nom: {fr: "Lac des pluies, la source", en: "Rain-fed lake, the source"}, parametre: reseau_fluvial.lac_emissaire_cases}
       - {id: fleuve, nom: {fr: "Euphrate", en: "Euphrates"}, parametre: reseau_fluvial.trace}
       - {id: lacs_traverses, nom: {fr: "Lacs traversés", en: "Lakes along the way"}, parametre: reseau_fluvial.lacs_traverses}
       - {id: lac_exutoire, nom: {fr: "Lac final, filtré puis recyclé", en: "Final lake, filtered then recycled"}, parametre: reseau_fluvial.lac_exutoire}
     parametres:
-      - plateforme.pavage_decalage
       - reseau_fluvial.lac_emissaire_cases
       - reseau_fluvial.lac_exutoire
       - reseau_fluvial.lacs_traverses
@@ -100,23 +99,23 @@ calques:
     manque: ""
     priorite: 1
     documents: ["05-carte-interieure.md#le-circuit-de-leau-douce"]
-    note: "Entre deux points du tracé, le lit suit les bords des hexagones. Positions à décaler avec plateforme.pavage_decalage."
+    note: "Entre deux points du tracé, le lit suit un bord d'hexagone, traverse un lac ou passe sous un relief."
 
   - id: confiance_de_la_carte
     nom: {fr: "Lu sur la carte, ou ajouté", en: "Read from the map, or added"}
-    resume: {fr: "Les hexagones relevés sur la carte de l'auteur et ceux que le projet a placés.", en: "Hexagons read from the author's map, and those placed by this project."}
+    resume: {fr: "Les hexagones repris de la carte de l'auteur et ceux que le projet a ajoutés ou déplacés.", en: "Hexagons taken from the author's map, and those this project added or moved."}
     grandeur: "niveau de confiance de la case"
     unite: ""
     support: hexagones
     donnee: "docs/arche/carte/hexagones.csv, colonne confiance"
     categories:
       - {id: deduit, nom: {fr: "Lu sur la carte de l'auteur", en: "Read from the author's map"}}
-      - {id: extrapole, nom: {fr: "Placé par le projet", en: "Placed by this project"}}
+      - {id: extrapole, nom: {fr: "Ajouté ou déplacé par le projet", en: "Added or moved by this project"}}
     parametres:
-      - plateforme.ilots_mobiles_positions_ajoutees
+      - plateforme.ilots_mobiles_positions_representees
     condition: ""
     echelle: {forme: categories}
-    controle: {comptes: {deduit: 473, extrapole: 8}}
+    controle: {comptes: {deduit: 399, extrapole: 71}}
     confiance: extrapole
     etat: pret
     manque: ""
@@ -223,14 +222,14 @@ calques:
       - reseau_fluvial.trace
       - reseau_fluvial.vitesse
     condition: ""
-    echelle: {min: 0, max: 14, forme: sequentielle}
-    controle: {ou: {s: 29}, valeur: 13.4, tolerance: 0.02}
+    echelle: {min: 0, max: 15, forme: sequentielle}
+    controle: {ou: {s: 31}, valeur: 14.4, tolerance: 0.02}
     confiance: deduit
     etat: pret
     manque: ""
     priorite: 2
     documents: ["05-carte-interieure.md#le-lit-du-fleuve"]
-    note: "La distance se compte le long de reseau_fluvial.trace. Durée minimale : le lit réel est plus long, et l'eau s'attarde dans les lacs."
+    note: "La distance se compte le long de reseau_fluvial.trace. Durée minimale : l'eau s'attarde dans les lacs."
 
   - id: hauteur_eau_salee
     nom: {fr: "Hauteur d'eau de mer", en: "Depth of sea water"}
@@ -291,16 +290,16 @@ calques:
       - {id: ilot, nom: {fr: "Îlot mobile", en: "Mobile island"}}
       - {id: ville, nom: {fr: "Ville", en: "Town"}}
     parametres:
-      - plateforme.nombre_carte
+      - plateforme.nombre_represente
     condition: ""
     echelle: {forme: categories}
-    controle: {comptes: {terre: 245, relief: 63, eau_douce: 22, ocean: 129, ilot: 21, ville: 1}}
+    controle: {comptes: {terre: 239, relief: 63, eau_douce: 22, ocean: 124, ilot: 21, ville: 1}}
     confiance: extrapole
     etat: pret
     manque: ""
     priorite: 1
     documents: ["05-carte-interieure.md#le-relevé-case-par-case"]
-    note: "Huit îlots sur vingt et un sont placés par le projet ; tout le reste est lu sur la carte de l'auteur."
+    note: "Natures lues sur la carte de l'auteur, reportées sur un pavage qui se referme ; huit îlots sur vingt et un sont placés par le projet."
 
   - id: pression_dans_l_ocean
     nom: {fr: "Pression en plongeant", en: "Pressure when diving"}

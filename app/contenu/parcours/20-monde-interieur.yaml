@@ -5,7 +5,24 @@ etapes:
     texte:
       fr: "On retire ici un secteur de la coque, pour voir : la vraie arche n'a pas d'ouverture. Le corps est un cylindre de dix kilomètres de long et autant de large, creusé à ses deux bouts jusqu'à un tunnel central. Un soleil artificiel entoure ce tunnel, et le sol tapisse la paroi. Le tunnel cache le Moyeu, où l'on travaille presque sans poids."
       en: "A slice of the hull is removed here so that we can look in: the real Ark has no such opening. The body is a cylinder ten kilometres long and just as wide, hollowed at both ends down to a central tunnel. An artificial sun surrounds the tunnel, and the ground lines the wall. Hidden in the tunnel is the hub, where people work almost weightless."
+    detail:
+      fr: |-
+        Le corps fait un tour en deux minutes et vingt-deux secondes. Cette rotation plaque tout contre la paroi et remplace la pesanteur : on vit sur la face intérieure du cylindre, la tête vers l'axe. Plus on monte, moins on pèse.
+
+        Au centre, le Moyeu est un tube de trois kilomètres où l'on travaille, avec les centrales, l'industrie et l'essentiel des cultures : le sol reste ainsi libre pour la nature. C'est la première pièce construite, et le corps pousse ensuite autour de lui. Les deux bouts du corps, creusés vers l'intérieur, forment un toit au-dessus d'une partie du pays ; un voile bleu les couvre, pour rappeler le ciel.
+      en: |-
+        The body makes one turn in two minutes and twenty-two seconds. This spin presses everything against the wall and stands in for gravity: people live on the inner face of the cylinder, heads towards the axis. The higher you climb, the less you weigh.
+
+        At the centre, the hub is a tube three kilometres long where people work, with the power plants, the industry and most of the crops: this leaves the ground free for nature. It is the first part to be built, and the body then grows around it. The two ends of the body, hollowed inwards, form a roof over part of the land; a blue veil covers them, as a reminder of the sky.
     element: corps
+    liens:
+      - {element: paroi, fr: "un secteur de la coque", en: "A slice of the hull"}
+      - {element: source_lumineuse, fr: "Un soleil artificiel", en: "An artificial sun"}
+      - {element: moyeu, fr: "le Moyeu", en: "the hub"}
+    chiffres:
+      - {parametre: corps.longueur, unite: km, nom: {fr: "de long", en: "long"}}
+      - {parametre: corps.rayon, facteur: 2, unite: km, nom: {fr: "de large", en: "wide"}}
+      - {parametre: source_lumineuse.longueur, unite: km, nom: {fr: "de soleil", en: "of sun"}}
     vue:
       position: {polaire: [0, 40000, 60]}
       cible: {polaire: [-4000, 0, 0]}
@@ -20,7 +37,25 @@ etapes:
     texte:
       fr: "Le sol fait le tour complet : trente et un kilomètres, sur dix de long. C'est d'abord un océan de vingt-cinq mètres de fond, où flottent environ 340 plates-formes hexagonales qui portent la terre et les forêts. De trois crêtes, dont deux se voient ici, montent de grands voiles, si transparents qu'on les devine à peine : ils séparent un climat humide, un climat tempéré et un climat sec."
       en: "The ground goes all the way round: thirty-one kilometres, by ten long. It is first of all an ocean twenty-five metres deep, on which some 340 hexagonal platforms float, carrying soil and forests. From three ridges, two of them in view here, rise great veils, so transparent that they barely show: they keep a wet, a temperate and a dry climate apart."
+    detail:
+      fr: |-
+        Rien de rigide ne relie le sol à la coque : tout flotte. L'eau répartit le poids, amortit les craquements de la paroi et rétablit l'équilibre du cylindre quand les charges bougent. Sans elle, le moindre mouvement de la coque serait un séisme.
+
+        Les trois crêtes montent à 600 mètres au plus. Elles sont creuses, car une montagne de roche serait bien trop lourde. Chacune porte un voile d'un millimètre d'épaisseur au moins, qui retient l'air de son côté. Dans la zone chaude et humide naît un fleuve, l'Euphrate, qui coule vers l'est. L'auteur reconnaît que la hauteur des crêtes est sans doute généreuse, et que la pluie et le vent restent à calculer.
+      en: |-
+        Nothing rigid links the ground to the hull: everything floats. The water spreads the weight, damps the creaking of the wall and restores the balance of the cylinder when loads shift. Without it, the slightest movement of the hull would be an earthquake.
+
+        The three ridges rise to 600 metres at most. They are hollow, as a mountain of rock would be far too heavy. Each carries a veil at least a millimetre thick, which keeps the air on its own side. In the warm, wet zone a river rises, the Euphrates, which flows east. The author admits that the height of the ridges is probably generous, and that rain and wind have yet to be calculated.
     element: sol
+    liens:
+      - {element: ocean, fr: "un océan de vingt-cinq mètres de fond", en: "an ocean twenty-five metres deep"}
+      - {element: plateforme, fr: "340 plates-formes hexagonales", en: "340 hexagonal platforms"}
+      - {element: relief, fr: "trois crêtes", en: "three ridges"}
+      - {element: voile_climatique, fr: "de grands voiles", en: "great veils"}
+    chiffres:
+      - {parametre: corps.circonference, unite: km, precision: 2, nom: {fr: "de tour", en: "around"}}
+      - {parametre: corps.longueur, unite: km, nom: {fr: "de long", en: "long"}}
+      - {parametre: voile_climatique.nombre, nom: {fr: "climats", en: "climates"}}
     vue:
       position: {polaire: [-2400, 3700, 60]}
       cible: {polaire: [3000, 1300, 60]}
@@ -35,7 +70,22 @@ etapes:
     texte:
       fr: "Cette silhouette mesure un mètre soixante-quinze. Elle pèse ici son poids terrestre : le corps fait un tour en deux minutes et vingt-deux secondes, et la force centrifuge remplace la pesanteur. Il n'y a pas d'horizon. Le sol remonte devant et derrière, et passe au-dessus de la tête, à dix kilomètres."
       en: "This figure is one metre seventy-five tall. It weighs what it would on Earth: the body makes one turn in two minutes and twenty-two seconds, and centrifugal force stands in for gravity. There is no horizon. The ground rises ahead and behind, and passes overhead, ten kilometres up."
+    detail:
+      fr: |-
+        Devant soi, le sol s'élève au lieu de plonger derrière l'horizon. Au-dessus de la tête, on distingue les forêts et les lacs de l'autre côté, comme depuis un avion. L'espace est à moins de cent mètres sous les pieds : il y a d'abord la plate-forme, l'océan, puis la paroi.
+
+        Environ 50 000 personnes vivent à bord, sans route ni voiture : on circule en cabines suspendues à des câbles. La poussée des moteurs est si faible qu'on ne la sent pas ; elle fait seulement pencher un peu l'océan. La rotation a un autre effet curieux : un courant d'air qui monte est dévié sur le côté.
+      en: |-
+        Ahead, the ground rises instead of dropping behind a horizon. Overhead, you can make out the forests and lakes on the other side, as if from an aeroplane. Space is less than a hundred metres beneath your feet: first comes the platform, then the ocean, then the wall.
+
+        About 50,000 people live on board, with no roads and no cars: they travel in cabins hung from cables. The thrust of the engines is too weak to be felt; it only tilts the ocean a little. The spin has another curious effect: a rising current of air is pushed sideways.
     element: population
+    liens:
+      - {element: population, fr: "Cette silhouette", en: "This figure"}
+    chiffres:
+      - {parametre: corps.periode_rotation, nom: {fr: "par tour", en: "per turn"}}
+      - {parametre: corps.pesanteur_sol, unite: g0, precision: 2, nom: {fr: "au sol", en: "on the ground"}}
+      - {parametre: corps.distance_antipode, unite: km, nom: {fr: "au-dessus de la tête", en: "overhead"}}
     vue:
       position: {point: silhouette, decalage: [-5.5, 1.5, 2.2]}
       cible: {point: silhouette, decalage: [0, 1.6, 0.4]}
@@ -50,7 +100,22 @@ etapes:
     texte:
       fr: "Autour du tunnel central, un grand cylindre couvert de diodes éclaire tout le pays. Il reste au zénith : ni lever, ni coucher. La nuit vient partout à la fois, quand il s'éteint ; sa puissance passe alors dans les parois, pour nourrir le bois vivant de la coque."
       en: "Around the central tunnel, a great cylinder covered with light-emitting diodes lights the whole land. It stays overhead: no sunrise, no sunset. Night falls everywhere at once, when it goes out; its power then goes into the walls, to feed the living wood of the hull."
+    detail:
+      fr: |-
+        La surface est un pavage de millions de petits hexagones de diodes, réglables un par un : on peut ainsi donner plus de lumière à un endroit qu'à un autre. Le mélange des couleurs imite celui du Soleil, avec moins d'infrarouge, pour ne pas trop chauffer l'intérieur.
+
+        Le jour dure douze heures en moyenne, et sa durée varie avec les saisons. La nuit doit tomber partout à la fois : si une moitié restait éclairée, sa lumière se refléterait sur l'autre, et il ne ferait jamais vraiment noir. Cet éclairage doit fonctionner pendant des siècles sans interruption, car toute la vie à bord en dépend. À côté de la propulsion, il consomme très peu : le voyage demande cent mille fois plus d'énergie que tout l'entretien de la vie à bord.
+      en: |-
+        The surface is a mosaic of millions of small hexagons of light-emitting diodes, each of them adjustable: one place can be given more light than another. The mix of colours imitates that of the Sun, with less infrared, so as not to overheat the interior.
+
+        The day lasts twelve hours on average, and its length changes with the seasons. Night has to fall everywhere at once: if one half stayed lit, its light would bounce onto the other, and it would never be truly dark. This lighting has to run for centuries without a break, as all life on board depends on it. Next to propulsion, it uses very little: the voyage takes a hundred thousand times more energy than keeping all life on board going.
     element: source_lumineuse
+    liens:
+      - {element: source_lumineuse, fr: "un grand cylindre couvert de diodes", en: "a great cylinder covered with light-emitting diodes"}
+    chiffres:
+      - {parametre: source_lumineuse.longueur, unite: km, nom: {fr: "de long", en: "long"}}
+      - {parametre: source_lumineuse.puissance, unite: GW, nom: {fr: "de lumière", en: "of light"}}
+      - {parametre: source_lumineuse.duree_jour, unite: h, nom: {fr: "de jour", en: "of daylight"}}
     vue:
       position: {polaire: [-2350, 2500, 40]}
       cible: {polaire: [0, 560, 62]}

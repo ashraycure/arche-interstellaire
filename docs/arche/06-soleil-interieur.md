@@ -61,7 +61,7 @@ La puissance s'obtient en multipliant 400 W/m² par les 314 km² de sol [S sn-an
 
 Ses textes hésitent sur le sens de ces nombres : 125 GW désigne tantôt la puissance de jour, tantôt la moyenne [S t9942429-007, sp-277-005]. Ils s'accordent si la production est constante, vers le sol le jour et vers les parois la nuit. Son calcul de 2025 le confirme : 200 W/m² au sol, et une dépense de 4 × 10²¹ J en mille ans pour la vie « en son sein et dans ses parois » [S t73867083-009]. Or 125 GW pendant mille ans, soit 3,16 × 10¹⁰ secondes, font bien 4 × 10²¹ J [D climat-c03].
 
-L'auteur appelle parfois « énergie solaire » cette lumière intérieure [S t53525291-048]. Elle nourrit les écosystèmes et entretient la « machine thermodynamique » qui règle les climats [S t53525291-049]. C'est presque toute l'énergie dont l'arche a besoin pour vivre : mille fois celle que demandent l'industrie et les ménages [S sp-843-034, t53525291-047]. Elle reste minime devant la propulsion : 1 % du carburant suffit au soleil intérieur [S sn-arche-interstellaire-article-441].
+L'auteur appelle parfois « énergie solaire » cette lumière intérieure [S t53525291-048]. Elle nourrit les écosystèmes et entretient la « machine thermodynamique » qui règle les climats [S t53525291-049]. C'est presque toute l'énergie dont l'arche a besoin pour vivre : mille fois celle que demandent l'industrie et les ménages [S sp-843-034, t53525291-047]. Elle reste minime devant la propulsion, qui demande cent mille fois plus d'énergie que tout l'entretien de la vie à bord [S centrale_fusion.rapport_propulsion]. En 2012, l'auteur écrivait que le soleil intérieur prenait 1 % du carburant [S sn-arche-interstellaire-article-441] ; ses propres puissances donnent bien moins [D energie-c07].
 
 ### Couleur
 
@@ -73,19 +73,21 @@ Une partie des infrarouges est volontairement supprimée [S source_lumineuse.spe
 
 ### D'ouest en est
 
-Le schéma climatique publié en 2009 et repris en 2020 donne un « gradient d'éclairement » le long du tour [S t58487733-055]. Le projet l'a mesuré sur l'image. Relier les points par des droites :
+Le schéma climatique publié en 2009 et repris en 2020 donne un « gradient d'éclairement » le long du tour [S t58487733-055]. Le projet l'a mesuré sur l'image.
 
-| Longitude | Éclairement, 1 au maximum | Source |
-|---|---|---|
-| 0°, au voile chaud | 1 | [D source_lumineuse.profil_eclairement] |
-| 149° est | 0 | [D source_lumineuse.profil_eclairement] |
-| 186°, soit 174° ouest | 0 | [D source_lumineuse.profil_eclairement, climat-c04] |
-| 298°, au bord du schéma | 0,58 | [D source_lumineuse.profil_eclairement] |
-| 360°, retour au voile chaud | 1 | [D source_lumineuse.profil_eclairement] |
+La lumière y est nulle « au droit de la tente froide » : le schéma dessine la tente exactement sous ce creux [S t58487733-055] [D climat-c04]. L'auteur écrit d'ailleurs qu'elle sert à augmenter l'écart d'éclairement [S fs-2542856-011]. Sur la carte du projet, la tente est un peu plus à l'est (voir [Carte du monde intérieur](05-carte-interieure.md#tableau-des-repères)). Le creux la suit donc, et le reste du profil ne change pas [E source_lumineuse.profil_eclairement]. Relier les points par des droites :
 
-La descente vers l'est occupe 149° et la remontée 174° [D climat-c04]. En moyenne de jour, le pied du voile de 0° recevrait 920 W/m² [D source_lumineuse.eclairement_velum_chaud].
+| Point du profil | Schéma de l'auteur | Carte du projet | Éclairement, 1 au maximum | Source |
+|---|---|---|---|---|
+| Voile chaud | 0° | 0° | 1 | [E source_lumineuse.profil_eclairement] |
+| Bord ouest de la tente | 149° est | 157,2° est | 0 | [D climat-c04] [E source_lumineuse.profil_eclairement] |
+| Bord est de la tente | 186°, soit 174° ouest | 194,2°, soit 165,8° ouest | 0 | [D climat-c04] [E source_lumineuse.profil_eclairement, tente_froide.longitudes] |
+| Bord du schéma | 298° | 298° | 0,58 | [E source_lumineuse.profil_eclairement] |
+| Retour au voile chaud | 360° | 360° | 1 | [E source_lumineuse.profil_eclairement] |
 
-Pris à la lettre, ce schéma laisserait la forêt tempérée presque dans le noir. L'application l'affiche donc exactement dans son calque de données et l'adoucit dans l'image [E climat-q05]. L'image garde partout une part de lumière de 0,3 [E source_lumineuse.rendu_plancher]. L'éclairement affiché de jour va alors de 660 W/m² au voile de 0° à 200 W/m² à la tente froide [E source_lumineuse.rendu_velum_chaud, source_lumineuse.rendu_tente_froide].
+Sur le schéma, la descente vers l'est occupe 149° et la remontée 174° [D climat-c04]. En moyenne de jour, le pied du voile de 0° recevrait 920 W/m² [D source_lumineuse.eclairement_velum_chaud].
+
+Pris à la lettre, ce schéma laisserait la forêt tempérée presque dans le noir. L'application affiche donc le profil sans l'adoucir dans son calque de données et l'adoucit dans l'image [E climat-q05]. L'image garde partout une part de lumière de 0,3 [E source_lumineuse.rendu_plancher]. L'éclairement affiché de jour va alors de 660 W/m² au voile de 0° à 200 W/m² à la tente froide [E source_lumineuse.rendu_velum_chaud, source_lumineuse.rendu_tente_froide].
 
 ### Du nord au sud
 

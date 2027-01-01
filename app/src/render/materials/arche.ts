@@ -21,8 +21,15 @@ import type { Gain, SharedValues } from './shared.ts';
 
 /** Attributs d'exemplaire propres au projet : [r, g, b, opacité] et [rugosité, métal, émission, rayon réel d'un câble]. */
 export const TINT = 'archeTint', SURFACE = 'archeSurface';
-/** Largeur minimale d'un câble à l'écran, en pixels : l'anticrénelage fait le reste. */
-const MIN_CABLE_PIXELS = 1.2;
+/** Ajouté au métal (de 0 à 1) d'un exemplaire pour le mettre en avant. */
+export const MARK = 2;
+/** #ff8a3d, en linéaire ; part de la couleur remplacée ; clarté de l'orange, de l'ombre à la pleine lumière ; opacité au moins donnée à une toile. */
+const MARK_COLOR = [1, 0.2542, 0.0467] as const, MARK_SHARE = 0.85, MARK_DARK = 0.45, MARK_LIT = 0.55, MARK_OPACITY = 0.4;
+/** Un câble garde au moins ce rayon à l'écran, en pixels. Il est dessiné d'un demi-pixel plus large, et son bord s'y fond : ni trait haché, ni scintillement. */
+const MIN_CABLE_RADIUS = 0.75;
+const CABLE_EDGE = 0.5;
+/** Opacité du câble le plus fin. Entre les deux, elle suit la largeur réelle : le trait pâlit de loin, au lieu de grossir. */
+const FAINTEST_CABLE = 0.5;
 /** Part de lumière que renvoie encore l'ouverture d'un moteur éteint. */
 const OPENING_ALBEDO = 0.06;
 
@@ -46,6 +53,8 @@ export interface Recipe {
   readonly pattern: Pattern | null;
   /** Mat parfait, sans ambiante : contrôles de rendu. */
   readonly plain: boolean;
+  /** Silhouette seule : blanc uni, pour la mise en avant. */
+  readonly mask?: boolean;
 }
 
 const pow5 = (x: Node): Node => { const x2 = mul(x, x); return product(x2, x2, x); };
@@ -108,10 +117,21 @@ function hexagons(uv: Node, { width, opening }: Extract<Pattern, { type: 'hexago
   return mix(coverage, (opening / width) ** 2, smoothstep(0.25 * width, width, soft));
 }
 
+/** Opacité d'un câble en ce point : bord fondu sur un pixel, et trait d'autant plus pâle que le câble réel est plus fin que son trait. `radius` : rayon réel, en pixels. */
+function cableCoverage(n: Node, view: Node, axis: Node, radius: Node): Node {
+  const sideways = sub(view, mul(axis, dot(view, axis))), facing = div(abs(dot(n, sideways)), max(length(sideways), 1e-4));
+  // Les deux bouts, plats, n'ont pas de bord à fondre.
+  const c = clamp(max(facing, step(0.7, abs(dot(n, axis)))), 0, 1), fromEdge = sub(1, sqrt(sub(1, mul(c, c))));
+  const edge = clamp(mul(fromEdge, add(max(radius, MIN_CABLE_RADIUS), CABLE_EDGE)), 0, 1);
+  return mul(edge, mix(FAINTEST_CABLE, 1, clamp(div(radius, MIN_CABLE_RADIUS), 0, 1)));
+}
+
 export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, shared: SharedValues, light: LightSettings, sourceHalf: number): NodeMaterial {
   NodeMaterial.UseNativeShaderLanguageOfEngine = true; // sinon : GLSL traduit en WebGPU, par une bibliothèque téléchargée
   const material = new NodeMaterial(name, scene), { interior, plain } = recipe;
   const constant3 = (id: string, values: Vec3, k = 1): Node => parameter(id, 'Vector3', new Vector3(values[0] * k, values[1] * k, values[2] * k));
+
+  const cablePixel = (): Node => uniform('archePixel', 'Float', () => shared.cablePixel);
 
   // ─── Sommets. Toute position est relative à la caméra : le moteur a déjà retiré celle-ci, en double précision. ───
   const placed = new InstancesBlock('instances').output, surface = split(attribute(SURFACE, 'Vector4')), tint = split(attribute(TINT, 'Vector4'));
@@ -119,10 +139,12 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
   const normal4 = transform(placed, attribute('normal'), true).output;
   let ray4 = transform(placed, attribute('position')).output;
   if (recipe.thin) {
-    const ray = split(ray4).xyzOut, outward = normalize(split(normal4).xyzOut), half = uniform('archePixel', 'Float', () => shared.pixelAngle * MIN_CABLE_PIXELS / 2);
-    const thickened = add(ray, mul(outward, max(sub(mul(length(ray), half), surface.w), 0)));
+    const ray = split(ray4).xyzOut, outward = normalize(split(normal4).xyzOut), pixel = mul(length(ray), cablePixel());
+    const thickened = add(ray, mul(outward, sub(add(max(surface.w, mul(pixel, MIN_CABLE_RADIUS)), mul(pixel, CABLE_EDGE)), surface.w)));
     ray4 = vec4(thickened, 1);
   }
+  // Le maillage d'un câble est le long de son axe X.
+  const cableAxis = recipe.thin ? normalize(transform(placed, vec3(1, 0, 0), true).xyz) : null;
   const output = new VertexOutputBlock('sommet');
   transform(system('viewProjection', 'ViewProjection'), ray4).output.connectTo(output.vector);
   material.addOutputNode(output);
@@ -132,6 +154,15 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
   if (recipe.cut) {
     const from = uniform('archeSectorFrom', 'Float', () => shared.sectorFrom), width = uniform('archeSectorWidth', 'Float', () => shared.sectorWidth);
     material.addOutputNode(discardBelow(longitude(place.y, place.z, from), width));
+  }
+  if (recipe.mask) {
+    const fragment = new FragmentOutputBlock('fragment');
+    vec3(1, 1, 1).connectTo(fragment.rgb);
+    material.addOutputNode(fragment);
+    material.sideOrientation = EngineMaterial.CounterClockWiseSideOrientation;
+    material.backFaceCulling = false;
+    material.build();
+    return material;
   }
   const view = mul(normalize(ray), -1);
   let n = normalize(split(normal4).xyzOut);
@@ -148,7 +179,8 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
       base = mul(base, mix(1, OPENING_ALBEDO, coverage));
     }
   }
-  const metalness = surface.y, reflection: Surface = {
+  // Seuil à mi-chemin : la valeur, interpolée d'un sommet à l'autre, n'est pas toujours exacte.
+  const marked = step((1 + MARK) / 2, surface.y), metalness = sub(surface.y, mul(marked, MARK)), reflection: Surface = {
     albedo: mul(base, sub(1, metalness)), f0: mix(vec3(0.04, 0.04, 0.04), base, metalness), roughness: surface.x, specular: plain ? 0 : 1,
   };
 
@@ -181,16 +213,24 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
   }
   if (interior) {
     const eye = uniform('archeEye', 'Vector3', () => shared.eye);
-    const extinction = uniform('archeExtinction', 'Float', () => shared.airExtinction), radius = uniform('archeAirRadius', 'Float', () => shared.airRadius);
+    const extinction = uniform('archeExtinction', 'Vector3', () => shared.airExtinction), radius = uniform('archeAirRadius', 'Float', () => shared.airRadius);
+    // Une extinction par couleur : le bleu s'éteint et s'ajoute plus vite que le rouge.
     const travelled = airLength(eye, sub(point, eye), radius, uniform('archeAirHalf', 'Float', () => shared.airHalfLength));
-    result = mix(constant3('archeAirColor', light.airColor), result, exp(mul(travelled, mul(extinction, -1))));
+    result = mix(constant3('archeAirColor', light.airColor), result, exp(mul(extinction, mul(travelled, -1))));
   }
+  // Élément mis en avant : orange, plus ou moins clair selon la lumière reçue, pour garder son relief. Après l'air : il ressort aussi de loin.
+  const mark = mul(marked, uniform('archeMark', 'Float', () => shared.markStrength)), luminance = clamp(dot(result, vec3(0.2126, 0.7152, 0.0722)), 0, 1);
+  result = mix(result, mul(constant3('archeMarkColor', MARK_COLOR), add(mul(luminance, MARK_LIT), MARK_DARK)), mul(mark, MARK_SHARE));
   const fragment = new FragmentOutputBlock('fragment');
   result.connectTo(fragment.rgb);
   if (recipe.blend) {
     // Étendue d'un pixel le long de la bande : de face comme de biais, le détail s'efface avant de passer entre les pixels.
     const resolved = recipe.band === null ? 1 : sub(1, smoothstep(BAND_FADE[0] * recipe.band, BAND_FADE[1] * recipe.band, fwidth(split(attribute('uv')).y)));
-    mul(tint.w, resolved).connectTo(fragment.a);
+    let alpha = mul(tint.w, resolved);
+    // Une toile tendue, vue de biais, oppose au regard plus d'épaisseur : a / (a + (1 - a) |cos|), soit a de face et presque 1 en rasant.
+    if (recipe.doubleSided) { const facing = mul(abs(dot(n, view)), uniform('archeFilm', 'Float', () => shared.filmTilt)); alpha = div(alpha, add(alpha, mul(sub(1, alpha), max(facing, 1e-3)))); }
+    alpha = max(alpha, mul(mark, MARK_OPACITY));
+    (cableAxis ? mul(alpha, cableCoverage(n, view, normalize(cableAxis), div(surface.w, mul(length(ray), cablePixel())))) : alpha).connectTo(fragment.a);
   }
   material.addOutputNode(fragment);
 

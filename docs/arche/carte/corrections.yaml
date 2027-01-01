@@ -1,0 +1,52 @@
+# Comment la carte du projet se déduit du relevé de la carte de l'auteur. Lu par outils/documentation/refaire_carte.py.
+#
+# Tout ce qui est ici est un choix du projet : le dessin de l'auteur ne se referme pas sur le tour, et il faut lui ôter ou lui
+# ajouter des colonnes. Une case s'écrit compartiment-colonne-rangée ; les colonnes 0 et 13 sont les flancs des reliefs.
+# Sommets d'une case : O, NO, NE, E, SE, SO.
+
+# Colonnes de la carte du projet, d'ouest en est : numéro de la colonne du relevé dont chacune prend la nature et le milieu.
+colonnes:
+  chaud_humide: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+  tempere:      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14]   # l'ancienne 13, des feuillus, disparaît
+  chaud_sec:    [0, 2, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13]   # l'ancienne 6 disparaît
+
+# Ce que la table ci-dessus a changé, à dire dans la colonne « remarque ». Ces cases sont marquées « extrapole ».
+remarques:
+  - {compartiment: chaud_sec, colonnes: [1], texte: "colonne ajoutée au pied du relief, recopiée de la deuxième du relevé"}
+  - {compartiment: chaud_sec, colonnes: [2, 3, 4, 5, 6], texte: "avancée d'une colonne vers l'est, pour garder la rangée des lacs"}
+
+# Objets hors pavage. Une île du lac et un champ de glace gardent leur place dans leur case ; la ville et les îlots partent de la place qu'ils
+# avaient et vont à l'eau libre la plus proche où une plate-forme entière tient. Ceux-ci choisissent leur place avant les autres.
+places_en_premier: [VI-01, IM-15]
+
+# La tente froide garde l'ouverture mesurée sur la carte de l'auteur, centrée sur cette colonne.
+tente_froide: {compartiment: tempere, colonne: 6, ouverture: 37}
+
+# L'Euphrate, d'amont en aval, sommet de case par sommet de case.
+# Il suit la carte de l'auteur, sauf sous la tente froide : là, l'auteur lui fait longer deux fois l'océan (TF-05 et TF-07), et le
+# projet le garde entre deux hexagones, puisque c'est leur double rive qui le contient.
+# nature : « lit », le long des côtés des cases ; « lac », d'un bord à l'autre ; « voute », sous un relief.
+fleuve:
+  - {troncon: tropiques, nature: lit, sommets: [CH-04-04 E, CH-05-04 SE, CH-06-03 SO, CH-06-03 SE, CH-07-04 SO, CH-07-04 SE, CH-08-03 SO, CH-08-03 SE, CH-09-04 SO, CH-09-04 SE, CH-10-03 SO, CH-10-03 SE, CH-11-04 SO, CH-11-04 SE, CH-12-03 SO, CH-12-03 SE, CH-12-03 E]}
+  - {troncon: voute_120_est, nature: voute, sommets: [CH-12-03 E, TF-01-03 SO]}
+  - {troncon: foret_temperee, nature: lit, sommets: [TF-01-03 SO, TF-01-03 SE, TF-02-03 SO, TF-02-03 SE, TF-02-03 E]}
+  - {troncon: lac_foret_temperee, nature: lac, case: TF-03-03, sommets: [TF-03-03 SO, TF-03-03 SE]}
+  - {troncon: zone_froide, nature: lit, sommets: [TF-03-03 SE, TF-03-04 E, TF-03-04 SE, TF-03-05 E, TF-03-05 SE, TF-03-06 E, TF-03-06 SE, TF-03-07 E, TF-03-07 SE, TF-03-08 E, TF-04-07 SE, TF-05-08 NO, TF-05-08 NE, TF-06-07 SO, TF-06-07 SE, TF-07-08 NO, TF-07-08 NE, TF-08-07 SO, TF-08-07 SE, TF-09-07 SO, TF-09-07 SE, TF-10-07 SO, TF-10-07 SE, TF-11-07 SO, TF-11-07 SE]}
+  - {troncon: lac_zone_froide, nature: lac, case: TF-12-07, sommets: [TF-12-07 O, TF-12-07 E]}
+  - {troncon: voute_120_ouest, nature: voute, sommets: [TF-12-07 E, CS-01-07 SO]}
+  - {troncon: mediterranee_1, nature: lit, sommets: [CS-01-07 SO, CS-01-07 SE]}
+  - {troncon: lac_mediterranee_1, nature: lac, case: CS-02-07, sommets: [CS-02-07 O, CS-02-07 E]}
+  - {troncon: mediterranee_2, nature: lit, sommets: [CS-03-07 SO, CS-03-07 SE]}
+  - {troncon: lac_mediterranee_2, nature: lac, case: CS-04-07, sommets: [CS-04-07 O, CS-04-07 E]}
+  - {troncon: mediterranee_3, nature: lit, sommets: [CS-05-07 SO, CS-05-07 SE]}
+  - {troncon: lac_mediterranee_3, nature: lac, case: CS-06-07, sommets: [CS-06-07 O, CS-06-07 E]}
+  - {troncon: mediterranee_4, nature: lit, sommets: [CS-07-07 SO, CS-07-07 SE]}
+
+# Étendues d'océan dont le script donne l'emprise (paramètre ocean.bassins) : cases d'océan de ces colonnes et rangées.
+bassins:
+  - {nom: "chaud et humide", compartiment: chaud_humide, colonnes: [3, 12], rangees: [3, 9]}
+  - {nom: "tempéré, ouest de la tente", compartiment: tempere, colonnes: [1, 3], rangees: [4, 10]}
+  - {nom: "sous la tente froide", compartiment: tempere, colonnes: [4, 8], rangees: [1, 7]}
+  - {nom: "tempéré, est de la tente", compartiment: tempere, colonnes: [8, 12], rangees: [3, 7]}
+  - {nom: "chenal sud du compartiment tempéré", compartiment: tempere, colonnes: [4, 12], rangees: [8, 10]}
+  - {nom: "chaud et sec", compartiment: chaud_sec, colonnes: [1, 12], rangees: [1, 11]}

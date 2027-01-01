@@ -29,6 +29,9 @@ export function createFakeViewer(ark: Ark): FakeViewer {
     },
     settle: () => Promise.resolve(),
     pick: () => Promise.resolve(null),
+    setInsets() {},
+    anchors(elements, out) { elements.forEach((element, i) => { const at = out[i] ??= { element, x: 0, y: 0, visible: false, occluded: false }; at.element = element; at.visible = false; at.occluded = false; }); out.length = elements.length; },
+    highlight() {},
     counters: () => counted,
     dispose() {},
   };

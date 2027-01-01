@@ -71,7 +71,7 @@ function homePage() {
   ul { margin: .25rem 0; padding-left: 1.25rem; } summary { cursor: pointer; }
 </style></head><body>
 <h1>Arche : comparatif des moteurs 3D</h1>
-<p>Arche conçue par Gilgamesh d'Uruk (alias Gilga). Prototypes jetables : les mêmes scènes, construites avec trois moteurs, sur deux modes de rendu.</p>
+<p>Arche conçue par Gilgamesh d'Uruk. Prototypes jetables : les mêmes scènes, construites avec trois moteurs, sur deux modes de rendu.</p>
 <p>Vol libre : ZQSD (ou WASD) pour avancer et se décaler, espace et C pour monter et descendre, glisser la souris pour regarder, molette pour régler la vitesse, Maj pour accélérer. Trajet : vol rejoué à l'identique, celui des mesures. Le retour du navigateur ramène ici.</p>
 ${CANDIDATES.map(section).join('\n')}
 </body></html>`;

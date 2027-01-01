@@ -6,7 +6,7 @@ Règles d'écriture : dire d'abord ce que la chose est ; aucune marque de source
 
 ## Glossaire
 
-Ces termes valent pour toute l'application : parcours, points d'intérêt, fiches, calques, simulateur. Les termes anglais marqués **auteur** sont ceux de Gilgamesh d'Uruk (alias Gilga) dans son exposé de septembre 2015 (`sources/analyses/pdf/lectures/t43183187-01.md`, page indiquée), à la correction près d'une coquille. Les autres sont des choix de ce projet.
+Ces termes valent pour toute l'application : parcours, points d'intérêt, fiches, calques, simulateur. Les termes anglais marqués **auteur** sont ceux de Gilgamesh d'Uruk dans son exposé de septembre 2015 (`sources/analyses/pdf/lectures/t43183187-01.md`, page indiquée), à la correction près d'une coquille. Les autres sont des choix de ce projet.
 
 | Élément | Français | Anglais | Origine du terme anglais |
 |---|---|---|---|

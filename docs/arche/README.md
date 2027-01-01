@@ -1,6 +1,6 @@
 # Documentation technique de l'arche
 
-L'arche interstellaire décrite ici est l'œuvre de **Gilgamesh d'Uruk (alias Gilga)**, qui la développe depuis 2005 sur plusieurs forums, surtout dans [son fil du forum HardWare.fr](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_1.htm). Cette documentation rassemble ce qu'il en a dit, dans son dernier état connu, avec l'histoire de chaque choix. Elle n'a pas été relue par lui.
+L'arche interstellaire décrite ici est l'œuvre de **Gilgamesh d'Uruk**, qui la développe depuis 2005 sur plusieurs forums, surtout dans [son fil du forum HardWare.fr](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_1.htm). Cette documentation rassemble ce qu'il en a dit, dans son dernier état connu, avec l'histoire de chaque choix. Elle n'a pas été relue par lui.
 
 Pour commencer : [Vue d'ensemble](01-vue-d-ensemble.md).
 
@@ -57,7 +57,7 @@ Trois règles expliquent le reste :
 | `parametres/*.yaml` | les valeurs, par domaine : c'est ce que lit l'application |
 | `registres/*.yaml` | contradictions, questions, lacunes, par domaine |
 | [`milieux/`](milieux/LISEZMOI.md) | les milieux naturels : aspect, plantes, animaux |
-| [`carte/`](carte/LISEZMOI.md) | les hexagones du sol, un par ligne, avec leur place et leur milieu naturel |
+| [`carte/`](carte/LISEZMOI.md) | les hexagones du sol, un par ligne, avec leur place et leur milieu naturel : le relevé de la carte de l'auteur, et la carte du projet, qui se referme sur le tour |
 | `vues/` | tableaux générés ; ne pas les modifier à la main |
 
 Format et règles : [`docs/projet/briefs/1.7-arbitrage.md`](../projet/briefs/1.7-arbitrage.md) et [`docs/projet/briefs/1.8-redaction.md`](../projet/briefs/1.8-redaction.md). Outils : [`outils/documentation/LISEZMOI.md`](../../outils/documentation/LISEZMOI.md).

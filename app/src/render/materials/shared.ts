@@ -1,10 +1,10 @@
 // Valeurs communes à tous les matériaux, tenues à jour une fois par image. Aucun programme de rendu ici.
 import { Matrix, Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import type { Ark } from '../../model/index.ts';
-import type { Opening } from '../../app/contracts.ts';
+import type { Opening, Vec3 } from '../../app/contracts.ts';
 
 /** Fautes volontaires, pour prouver que les contrôles de rendu savent échouer (outils/controler-rendu.mjs --panne). */
-export type Fault = 'corps' | 'profil' | 'air' | 'bourrelets' | 'secteur' | 'moteurs' | 'tons';
+export type Fault = 'corps' | 'profil' | 'air' | 'bourrelets' | 'secteur' | 'moteurs' | 'cables' | 'voiles' | 'cadrage' | 'decoupe' | 'avant' | 'tons';
 
 /** g(longitude) : somme de rampes, à partir de la valeur à la longitude 0. */
 export interface Gain { readonly start: number; readonly ramps: readonly { readonly from: number; readonly slope: number; readonly rise: number }[] }
@@ -32,7 +32,13 @@ export class SharedValues {
   shadowStrength = 0;
   /** Angle vu par un pixel, en radians : épaisseur minimale des câbles. */
   pixelAngle = 0.001;
-  airExtinction: number;
+  /** Force de la mise en avant : 1, sauf faute volontaire. */
+  get markStrength(): number { return this.fault === 'avant' ? 0.7 : 1; }
+  /** Correction de l'obliquité d'une toile : 1, sauf faute volontaire. */
+  get filmTilt(): number { return this.fault === 'voiles' ? 0.7 : 1; }
+  get cablePixel(): number { return this.fault === 'cables' ? this.pixelAngle * 1.3 : this.pixelAngle; }
+  /** Extinction de l'air, par mètre : rouge, vert, bleu. */
+  readonly airExtinction = new Vector3();
   airRadius: number;
   airHalfLength: number;
   readonly gain: Gain;
@@ -43,14 +49,14 @@ export class SharedValues {
   constructor(ark: Ark, fault: Fault | null = null) {
     const { size } = ark.geometry, table = ark.light.gainTable;
     this.fault = fault;
-    this.airExtinction = ark.light.settings.airExtinction;
+    this.airExtinction.set(...ark.light.settings.airExtinction);
     this.airRadius = size.seaRadius;
     this.airHalfLength = size.halfLength;
     this.gain = gainRamps(fault === 'profil' ? table.map(([lon, g]) => [lon, g * 0.97]) : table);
   }
 
-  setAir(extinction: number, radius: number, halfLength: number): void {
-    this.airExtinction = extinction * (this.fault === 'air' ? 1.1 : 1);
+  setAir([red, green, blue]: Vec3, radius: number, halfLength: number): void {
+    this.airExtinction.set(red, green, blue).scaleInPlace(this.fault === 'air' ? 1.1 : 1);
     this.airRadius = radius; this.airHalfLength = halfLength;
   }
 

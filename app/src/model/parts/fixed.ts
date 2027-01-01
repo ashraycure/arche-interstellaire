@@ -1,11 +1,11 @@
 // Les pièces fixes : mât, palier, corolle, haubans, bouclier d'eau, bouclier de glace, télescopes, radars, sphère des métaux.
 import type { ArkState, Part, Vec3 } from '../../app/contracts.ts';
-import { add, cross, DEG, lerp, normalize, scale, sub } from '../math.ts';
-import { polarPoint, radial, type LocalFrame } from '../frames.ts';
+import { add, cross, DEG, distance, lerp, normalize, scale, sub } from '../math.ts';
+import { pointIn, polarPoint, radial, type LocalFrame } from '../frames.ts';
 import { frameQuaternion } from '../geometry.ts';
 import { ring, straight, type Builder, type InstanceSpec } from '../mesh.ts';
 import { clipToPetal, petalPaving, type Point2 } from '../petal-paving.ts';
-import { cableBetween, squareRing, unitCable, type Detail, type PartMaker, type Workshop } from './part.ts';
+import { cableBetween, cableRing, unitCable, type Detail, type PartMaker, type Workshop } from './part.ts';
 
 /** Glace trop mince pour qu'un maillage ait un sens, en mètres. */
 const NEGLIGIBLE = 1e-3;
@@ -14,6 +14,8 @@ const SHIELD_GAP = 5, SHIELD_GAP_SLOPE = 1 / 4;
 /** Segments du petit bord d'un pétale, taillé en arc le long du bouclier d'eau. */
 const ROOT_SEGMENTS = 8;
 const DICHOTOMY_STEPS = 30;
+/** Au bout d'un hauban, une patte d'oie tient les deux pétales voisins : longueur, en demi-largeurs du vide à franchir. */
+const BRIDLE = 1.5;
 
 export function fixedParts(workshop: Workshop, make: PartMaker): Part[] {
   const { geometry, ice, flip } = workshop, { size, parameters, settings, mastRadius } = geometry;
@@ -123,14 +125,21 @@ export function fixedParts(workshop: Workshop, make: PartMaker): Part[] {
   const stayCount = n('cables.haubans_corolle_nombre'), attachments = n('cables.haubans_corolle_attaches');
   // Le diamètre des deux voyages est celui de Proxima, le plus fort (document 09, « Les haubans de la corolle »).
   const stayRadius = n('cables.haubans_corolle_diametre_proxima') / 2;
-  /** Le premier faisceau ; un par vide entre deux pétales. Ses attaches s'échelonnent du petit bord au grand, au milieu du vide. */
+  /**
+   * Le premier faisceau ; un par vide entre deux pétales. Ses attaches s'échelonnent du petit bord au grand. Chaque brin reste au milieu du
+   * vide, hors du souffle, et finit en patte d'oie sur les bords des deux pétales voisins : trois câbles par attache.
+   */
   function stays(state: ArkState): InstanceSpec[] {
     const { side, extent } = flip.stays(state.flip), { x, r, angle } = flip.corolla(state.flip), list: InstanceSpec[] = [];
     if (extent <= 0) return list;
-    const tip: Vec3 = [-side * size.sternTip, 0, 0];
+    const tip: Vec3 = [-side * size.sternTip, 0, 0], petal = flip.petalFrame(0, state.flip), firstAlong = rootFace[ROOT_SEGMENTS][1];
     for (let a = 0; a < attachments; a++) {
-      const along = H * a / (attachments - 1), end = polarPoint(x - along * Math.cos(angle), r + along * Math.sin(angle), 0);
-      list.push(cableBetween('stay', end, add(end, scale(sub(tip, end), extent)), stayRadius));
+      const along = lerp(firstAlong, H, a / (attachments - 1)), middle = polarPoint(x - along * Math.cos(angle), r + along * Math.sin(angle), 0);
+      // Le premier pétale borde le vide d'un côté ; son voisin est son image dans un miroir, de l'autre.
+      const across = lerp(inner, outer, along / H), [left, right] = [pointIn(petal, [-across, along, 0]), pointIn(petal, [across, along, 0])];
+      const east = Math.abs(left[2]) < Math.abs(right[2]) ? left : right, west: Vec3 = [east[0], east[1], -east[2]];
+      const reach = distance(tip, middle), node = add(middle, scale(sub(tip, middle), Math.min(BRIDLE * Math.abs(east[2]) / reach, extent / 2)));
+      list.push(cableBetween('stay', node, add(middle, scale(sub(tip, middle), extent)), stayRadius), cableBetween('stay-east', node, east, stayRadius), cableBetween('stay-west', node, west, stayRadius));
     }
     return list;
   }
@@ -191,16 +200,19 @@ export function fixedParts(workshop: Workshop, make: PartMaker): Part[] {
         fill: (b, d) => {
           const around = Math.max(12, d.count('sphereAround'));
           b.ellipsoid([bearingX, 0, 0], [bearingRadius, bearingRadius, bearingRadius], around, Math.ceil(around / 2));
-          for (const s of [1, -1]) squareRing(b, bearingX + s * ringGap / 2, ringRadius, settings.bearingRingRadius, around);
         },
       },
+    }),
+    make({
+      id: 'bearing-rings', element: 'palier', frame: 'fixed', material: 'bearing', thin: { radius: settings.bearingRingRadius }, shape: { fill: unitCable },
+      placement: { list: () => [1, -1].flatMap((s) => cableRing(`ring-${s > 0 ? 'bow' : 'stern'}`, bearingX + s * ringGap / 2, ringRadius, settings.bearingRingRadius, settings.ringSegments)) },
     }),
     make({ id: 'petal-slab', element: 'petale', frame: 'fixed', material: 'petal', shape: { fill: petalSlab }, placement: petalInstances }),
     make({
       id: 'petal-cells', element: 'moteur', frame: 'fixed', material: 'petal-cell', placement: petalInstances,
       shape: { fill: (b) => { for (const { center, shrunk } of cells) b.polygon(shrunk.map((p): Vec3 => [...p, -cellDepth]), [0, 0, 1], shrunk.map((p): Point2 => [p[0] - center[0], p[1] - center[1]])); } },
     }),
-    make({ id: 'corolla-stays', element: 'cables', frame: 'fixed', material: 'cable', thin: { radius: stayRadius }, shape: { fill: unitCable }, placement: { on: ['flip'], list: stays, around: ring(stayCount, Array.from({ length: attachments }, (_, a) => (k: number) => `stay-${k}-${a}`)) } }),
+    make({ id: 'corolla-stays', element: 'cables', frame: 'fixed', material: 'cable', thin: { radius: stayRadius }, shape: { fill: unitCable }, placement: { on: ['flip'], list: stays, around: ring(stayCount, Array.from({ length: attachments }, (_, a) => ['', '-east', '-west'].map((leg) => (k: number) => `stay-${k}-${a}${leg}`)).flat()) } }),
     make({
       id: 'ice-stays', element: 'cables', frame: 'fixed', material: 'cable', thin: { radius: bowStayRadius }, shape: { fill: unitCable },
       placement: {

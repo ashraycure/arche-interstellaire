@@ -37,8 +37,8 @@ contradictions:
     versions:
       - {enonce: "fiche de l'image : descente deux fois plus longue que la montée", date: "2009-03 à 2013-02", sources: [t17937843-010, fs-2539699-014, sn-sol-de-l-arche-077, t33454126-057, sp-1288-003]}
       - {enonce: "image : maximum à 0°, descente droite jusqu'à 149° est, rien jusqu'à 186°, remontée jusqu'à 360°", date: "2020-01", sources: [t58487733-055]}
-    retenu: "Descente sur 149°, montée sur 174° : la montée est un peu plus longue que la descente"
-    raison: "Mesuré à l'image. Le voile de 0° est à 149 pixels du bord gauche pour 862 pixels de large, soit 62° : le schéma va de 60° ouest à 60° ouest, comme les cartes. La bande orange a la même hauteur aux deux bords, 54 et 53 pixels : le motif fait le tour. La fiche ne comptait que la montée du bord gauche. La section de 2020 donne un profil symétrique autour de 0°."
+    retenu: "Chez l'auteur, descente sur 149°, montée sur 174° : la montée est un peu plus longue que la descente. Le projet garde les hauteurs et met la zone nulle sous sa tente froide, de 157° est à 166° ouest"
+    raison: "Mesuré à l'image. Le voile de 0° est à 149 pixels du bord gauche pour 862 pixels de large, soit 62° : le schéma va de 60° ouest à 60° ouest, comme les cartes. La bande orange a la même hauteur aux deux bords, 54 et 53 pixels : le motif fait le tour. La fiche ne comptait que la montée du bord gauche. La section de 2020 donne un profil symétrique autour de 0°. Sur le schéma, la tente froide est dessinée exactement sous la zone nulle, et l'auteur écrit qu'elle sert à augmenter l'écart d'éclairement (fs-2542856-011) : les deux vont ensemble, et la zone nulle suit la tente quand le pavage du projet la déplace (climat-c11)."
     certitude: tranche
   - id: climat-c05
     sujet: Étendue apparente du fuseau rapportée au Soleil
@@ -103,8 +103,8 @@ contradictions:
       - {enonce: "de 152° est à 171° ouest, centre à 171° est, 3 200 m de large, sur les 10 km", date: "2008-10 à 2020-01", sources: [t58487733-087, t58487733-112, fs-5744623-039]}
       - {enonce: "environ 2 200 m de large, au point opposé au voile de 0°", date: "2011-09 à 2020-01", sources: [t58487733-048, fs-5744623-020]}
       - {enonce: "un dixième du tour et deux tiers de la longueur", date: "2009-03 à 2020-01", sources: [t58487733-066, t17937843-018]}
-    retenu: "de 152° est à 171° ouest, sur toute la longueur"
-    raison: "Les cartes sont à l'échelle et concordent depuis 2008, sur fond d'hexagones. La section et le schéma climatique sont des schémas de principe."
+    retenu: "de 152° est à 171° ouest, sur toute la longueur ; même ouverture de 37° sur la carte du projet, de 157° est à 166° ouest"
+    raison: "Les cartes sont à l'échelle et concordent depuis 2008, sur fond d'hexagones. La section et le schéma climatique sont des schémas de principe. Depuis janvier 2027, le projet centre la tente sur une colonne de son pavage (sol-q03)."
     certitude: tranche
   - id: climat-c12
     sujet: Forêts tropicales sèches et de conifères
@@ -113,7 +113,7 @@ contradictions:
       - {enonce: "sèches en vert olive clair, conifères en olive sombre", date: "2008-10", sources: [t16547748-066]}
       - {enonce: "conifères en olive clair, sèches en olive sombre", date: "2011-08", sources: [t27805536-020]}
       - {enonce: "conifères seules nommées, à l'olive clair", date: "2015-09 à 2020-01", sources: [t58487733-099, pdf-t43183187-01-238]}
-    retenu: "conifères de 66 à 91° est, forêt sèche de 90 à 107° est"
+    retenu: "conifères de 66 à 91° est, forêt sèche de 90 à 107° est sur la carte de l'auteur ; de 67 à 96° et de 93 à 113° est sur celle du projet"
     raison: "Étiquettes échangées entre 2008 et 2011 ; la flèche de 2020 désigne l'olive clair. L'olive sombre, sans légende depuis 2015, garde celle de 2011."
     certitude: provisoire
   - id: climat-c13
@@ -194,7 +194,7 @@ questions:
   - id: climat-q05
     question: "Faut-il appliquer à la lettre le profil d'éclairement du schéma, qui tombe à zéro à la tente froide ?"
     elements: [source_lumineuse]
-    pourquoi: "À la lettre, la forêt tempérée de 135° est recevrait un dixième de la lumière du désert, trop peu pour des arbres. Une atténuation donnerait une image plus crédible, mais ce serait un choix du projet."
+    pourquoi: "À la lettre, la forêt tempérée de 135° est recevrait un dixième de la lumière du désert, trop peu pour des arbres. Une atténuation donnerait une image plus crédible, mais ce serait un choix du projet. Le profil employé est celui du schéma, sa zone nulle ramenée sous la tente de la carte du projet (climat-c04) ; la forêt de 135° est y reçoit un septième du maximum."
     pour: projet
     options: ["profil tel quel", "profil adouci : 30 % partout hors de la tente, plus 70 % du profil", "profil tel quel dans le calque de données, adouci dans le rendu"]
     reponse: "Profil exact dans le calque de données, adouci dans le rendu."

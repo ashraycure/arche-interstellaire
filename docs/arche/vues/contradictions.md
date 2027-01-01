@@ -340,7 +340,7 @@ Affirmations de l'auteur qui ne s'accordent pas, et ce que la documentation reti
 
 **Retenu :** environ 340
 
-**Pourquoi :** 340 hexagones de 60 ha et deux bordures de 250 m couvrent 219,6 km², soit 70 % du sol, le chiffre donné de 2009 à 2018 ; 314 en couvrent 65 %, le chiffre de 2008. La page de 2011 a donc été corrigée en un seul endroit. 5000 hexagones de 60 ha feraient 3 000 km², dix fois le sol. Le relevé de la carte de 2020 compte 320 hexagones émergés et 22 cases de lac, soit 342.
+**Pourquoi :** 340 hexagones de 60 ha et deux bordures de 250 m couvrent 219,6 km², soit 70 % du sol, le chiffre donné de 2009 à 2018 ; 314 en couvrent 65 %, le chiffre de 2008. La page de 2011 a donc été corrigée en un seul endroit. 5000 hexagones de 60 ha feraient 3 000 km², dix fois le sol. Le relevé de la carte de 2020 compte 320 hexagones émergés et 22 cases de lac, soit 342. La carte du projet en a 324 et 22, avec dix îlots de plus et une colonne de six terres en moins (sol-q03).
 
 ### sol-c03 — Part des terres
 
@@ -359,7 +359,7 @@ Affirmations de l'auteur qui ne s'accordent pas, et ce que la documentation reti
 
 **Retenu :** 21
 
-**Pourquoi :** La carte de 2008 en montre bien 21. L'ajout des trois reliefs en 2011 en a fait disparaître du dessin sans que le texte change. Choix du responsable du projet (sol-q04) : 21, dont onze à leur place de 2020, deux à leur place de 2008 et huit déplacés vers l'eau libre voisine.
+**Pourquoi :** La carte de 2008 en montre bien 21. L'ajout des trois reliefs en 2011 en a fait disparaître du dessin sans que le texte change. Choix du responsable du projet (sol-q04) : 21, dont onze de la carte de 2020, deux de celle de 2008 et huit déplacés vers l'eau libre voisine. Leurs places sont ajustées au pavage unique de janvier 2027 (plateforme.ilots_mobiles_positions_representees).
 
 ### sol-c05 — Emplacement de la ville
 
@@ -424,9 +424,9 @@ Affirmations de l'auteur qui ne s'accordent pas, et ce que la documentation reti
 - environ 1 650 m sur la carte déroulée, pente de 36° — 2020-01 [t58487733-079, t58487733-077]
 - environ 720 m sur la section radiale, pente de près de 60° — 2020-01 [t58487733-041, t58487733-042]
 
-**Retenu (provisoire) :** 1 650 m
+**Retenu (provisoire) :** 1 650 m pour la carte de l'auteur ; le projet représente deux colonnes de flanc, 1 745 m de pointe à pointe et 1 496 m sur toute ligne est-ouest
 
-**Pourquoi :** La carte est à l'échelle, vérifiée sur les bordures et les hexagones ; la section est un schéma de principe. Une base large convient mieux à des terrasses et à une charge limitée à 20 t/m².
+**Pourquoi :** La carte est à l'échelle, vérifiée sur les bordures et les hexagones ; la section est un schéma de principe. Une base large convient mieux à des terrasses et à une charge limitée à 20 t/m². Les 1 650 m sont mesurés aux deux bouts, contre les parois ; entre eux, l'auteur dessine une double colonne de dents, que le projet reprend sur son pavage. La pente y va de 35° à 44°, 39° en moyenne.
 
 ### sol-c12 — Longitude du relief et du voile de l'est
 
@@ -435,7 +435,7 @@ Affirmations de l'auteur qui ne s'accordent pas, et ce que la documentation reti
 
 **Retenu :** 120° est
 
-**Pourquoi :** Le tracé suit le pavage dessiné, dont les colonnes ne tombent pas juste. L'écart est de 370 m. L'auteur tient à la symétrie, qui évite le balourd.
+**Pourquoi :** Le tracé suit le pavage dessiné, dont les colonnes ne tombent pas juste. L'écart est de 370 m. L'auteur tient à la symétrie, qui évite le balourd. Le pavage du projet, de 14 colonnes par compartiment, place les trois reliefs à 120° l'un de l'autre sans décalage (sol-q03, sol-q06).
 
 ### sol-c13 — Noms des deux lacs en anglais
 
@@ -511,9 +511,9 @@ Affirmations de l'auteur qui ne s'accordent pas, et ce que la documentation reti
 - fiche de l'image : descente deux fois plus longue que la montée — 2009-03 à 2013-02 [t17937843-010, fs-2539699-014, sn-sol-de-l-arche-077, t33454126-057, sp-1288-003]
 - image : maximum à 0°, descente droite jusqu'à 149° est, rien jusqu'à 186°, remontée jusqu'à 360° — 2020-01 [t58487733-055]
 
-**Retenu :** Descente sur 149°, montée sur 174° : la montée est un peu plus longue que la descente
+**Retenu :** Chez l'auteur, descente sur 149°, montée sur 174° : la montée est un peu plus longue que la descente. Le projet garde les hauteurs et met la zone nulle sous sa tente froide, de 157° est à 166° ouest
 
-**Pourquoi :** Mesuré à l'image. Le voile de 0° est à 149 pixels du bord gauche pour 862 pixels de large, soit 62° : le schéma va de 60° ouest à 60° ouest, comme les cartes. La bande orange a la même hauteur aux deux bords, 54 et 53 pixels : le motif fait le tour. La fiche ne comptait que la montée du bord gauche. La section de 2020 donne un profil symétrique autour de 0°.
+**Pourquoi :** Mesuré à l'image. Le voile de 0° est à 149 pixels du bord gauche pour 862 pixels de large, soit 62° : le schéma va de 60° ouest à 60° ouest, comme les cartes. La bande orange a la même hauteur aux deux bords, 54 et 53 pixels : le motif fait le tour. La fiche ne comptait que la montée du bord gauche. La section de 2020 donne un profil symétrique autour de 0°. Sur le schéma, la tente froide est dessinée exactement sous la zone nulle, et l'auteur écrit qu'elle sert à augmenter l'écart d'éclairement (fs-2542856-011) : les deux vont ensemble, et la zone nulle suit la tente quand le pavage du projet la déplace (climat-c11).
 
 ### climat-c05 — Étendue apparente du fuseau rapportée au Soleil
 
@@ -577,9 +577,9 @@ Affirmations de l'auteur qui ne s'accordent pas, et ce que la documentation reti
 - environ 2 200 m de large, au point opposé au voile de 0° — 2011-09 à 2020-01 [t58487733-048, fs-5744623-020]
 - un dixième du tour et deux tiers de la longueur — 2009-03 à 2020-01 [t58487733-066, t17937843-018]
 
-**Retenu :** de 152° est à 171° ouest, sur toute la longueur
+**Retenu :** de 152° est à 171° ouest, sur toute la longueur ; même ouverture de 37° sur la carte du projet, de 157° est à 166° ouest
 
-**Pourquoi :** Les cartes sont à l'échelle et concordent depuis 2008, sur fond d'hexagones. La section et le schéma climatique sont des schémas de principe.
+**Pourquoi :** Les cartes sont à l'échelle et concordent depuis 2008, sur fond d'hexagones. La section et le schéma climatique sont des schémas de principe. Depuis janvier 2027, le projet centre la tente sur une colonne de son pavage (sol-q03).
 
 ### climat-c12 — Forêts tropicales sèches et de conifères
 
@@ -587,7 +587,7 @@ Affirmations de l'auteur qui ne s'accordent pas, et ce que la documentation reti
 - conifères en olive clair, sèches en olive sombre — 2011-08 [t27805536-020]
 - conifères seules nommées, à l'olive clair — 2015-09 à 2020-01 [t58487733-099, pdf-t43183187-01-238]
 
-**Retenu (provisoire) :** conifères de 66 à 91° est, forêt sèche de 90 à 107° est
+**Retenu (provisoire) :** conifères de 66 à 91° est, forêt sèche de 90 à 107° est sur la carte de l'auteur ; de 67 à 96° et de 93 à 113° est sur celle du projet
 
 **Pourquoi :** Étiquettes échangées entre 2008 et 2011 ; la flèche de 2020 désigne l'olive clair. L'olive sombre, sans légende depuis 2015, garde celle de 2011.
 

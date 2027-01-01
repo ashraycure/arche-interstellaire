@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ArkState, Mesh, Part, StateVariable } from '../src/app/contracts.ts';
 import { createArk, partChanges } from '../src/model/index.ts';
-import { ark, crossings, dataset, measure, partOf, placedTriangles } from './outils.ts';
+import { ark, crossings, dataset, measure, partOf, placedTriangles, radiusWithin } from './outils.ts';
 
 const open = { longitude: -60, width: 60 };
 const states: [string, ArkState][] = [
@@ -107,6 +107,14 @@ describe('passage de la corolle à la proue', () => {
       expect(inside.length, `bascule ${flip.toFixed(2)}`).toBe(0);
     }
   });
+  it('garde les pièces fixes de la corolle à distance du corps qui tourne, faces comprises, ni en route ni aux quatre configurations', () => {
+    const { radius, halfLength, corollaClearance } = ark.geometry.size, moments = [...(['a1', 'a2', 'b', 'a3'] as const).map((name) => ark.voyageState(name)), ...Array.from({ length: 201 }, (_, k) => at(k / 200))];
+    for (const state of moments) for (const id of ['petal-slab', 'petal-cells', 'skirt', 'rear-cone', 'corolla-stays']) {
+      // Le corps, grossi du jeu aux deux bouts : ce qui y entre doit passer plus loin de l'axe que la coque.
+      const nearest = radiusWithin(placedTriangles(partOf(id), state, 'bas', id.startsWith('petal')), halfLength + corollaClearance - 1);
+      expect(nearest - radius, `${id}, bascule ${state.flip}`).toBeGreaterThan(corollaClearance);
+    }
+  });
   it.each(['haut', 'bas'] as const)('ne fait traverser ni la jupe ni le cône du bouclier d\'eau à aucun pétale, ni en route ni aux quatre configurations (%s)', (level) => {
     const moments = [...(['a1', 'a2', 'b', 'a3'] as const).map((name): [string, ArkState] => [name, ark.voyageState(name)]), ...Array.from({ length: 51 }, (_, k): [string, ArkState] => [`bascule ${k / 50}`, at(k / 50)])];
     for (const [name, state] of moments) {
@@ -115,6 +123,25 @@ describe('passage de la corolle à la proue', () => {
       for (const shield of ['skirt', 'rear-cone']) expect(crossings(petal, placedTriangles(partOf(shield), state, level)), `${shield}, ${name}`).toBe(0);
     }
   }, 60000);
+  it('attache chaque hauban aux deux pétales voisins, sans bout libre, dès qu\'il y en a', () => {
+    const { petalLength: length, petalInner: inner, petalOuter: outer } = ark.geometry.size;
+    for (const state of [ark.stateAt(0), at(0.05), at(0.66), ark.voyageState('a3')]) {
+      const { ids, anchors: a, quaternions: q, scales: s, count } = partOf('corolla-stays').placement(state);
+      expect(count).toBe(12 * 4 * 3);
+      for (let i = 0; i < count; i++) {
+        const axis = [1 - 2 * (q[4 * i + 1] ** 2 + q[4 * i + 2] ** 2), 2 * (q[4 * i] * q[4 * i + 1] + q[4 * i + 2] * q[4 * i + 3]), 2 * (q[4 * i] * q[4 * i + 2] - q[4 * i + 1] * q[4 * i + 3])];
+        const main = i - i % 3;
+        // Les trois câbles d'une attache partent du même nœud.
+        for (const k of [0, 1, 2]) expect(a[3 * i + k], ids[i]).toBeCloseTo(a[3 * main + k], 6);
+        if (i === main) continue;
+        const end = axis.map((x, k) => a[3 * i + k] + x * s[3 * i]), gaps = Array.from({ length: 12 }, (_, petal) => {
+          const f = ark.flip.petalFrame(petal, state.flip), d = end.map((x, k) => x - f.position[k]), local = [f.X, f.Y, f.Z].map((v) => v.reduce((t, x, k) => t + x * d[k], 0));
+          return Math.hypot(Math.abs(local[0]) - (inner + (outer - inner) * local[1] / length), local[2]);
+        });
+        expect(Math.min(...gaps), ids[i]).toBeLessThan(0.01);
+      }
+    }
+  });
   it('arrive à l\'image dans un miroir du départ', () => {
     const before = measure('petal-slab', at(0)), after = measure('petal-slab', at(1));
     expect(after.maxX).toBeCloseTo(-before.minX, 2); expect(after.minX).toBeCloseTo(-before.maxX, 2); expect(after.maxR).toBeCloseTo(before.maxR, 2);

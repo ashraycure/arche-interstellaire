@@ -295,6 +295,37 @@ def vitesse():
     return fig
 
 
+def acceleration_a1():
+    """Gain de vitesse par an pendant A1 : la courbe que donnent la poussée et les masses, face aux deux valeurs à comparer."""
+    fig = Figure(900, 790, "Gain de vitesse par an pendant la phase A1 : valeur écrite et valeur refaite")
+    x0, y0, w, h = 70, 80, 640, 600
+    start, m0, m1, years = 1.82, 400, 81.4, 380       # km/s par an au départ, masses en Gt, durée en ans
+    gain = lambda t: start * m0 / (m0 - (m0 - m1) * t / years)
+    fx, fy = lambda t: x0 + t / years * w, lambda a: y0 + h - a / 10 * h
+    fig.text(0, 28, "Gain de vitesse par an, en km/s", size=25, bold=True)
+    for a in range(0, 11, 2):
+        fig.line(x0, fy(a), x0 + w, fy(a), stroke=RULE, width=1.5)
+        fig.text(x0 - 14, fy(a) + 8, str(a), size=22, anchor="end", color=GREY)
+    for t in (0, 100, 200, 300, 380):
+        fig.line(fx(t), fy(0), fx(t), fy(0) + 10, stroke=GREY, width=2)
+        fig.text(fx(t), fy(0) + 36, f"an {t}", size=21, anchor="middle", color=GREY)
+    fig.text(fx(0), fy(0) + 70, "400 Gt", size=21, anchor="middle", color=GREY)
+    fig.text(fx(380), fy(0) + 70, "81 Gt", size=21, anchor="middle", color=GREY)
+    fig.text(fx(190), fy(0) + 70, "la masse baisse, la poussée reste la même", size=21, anchor="middle", color=GREY)
+    mean = 1380 / years
+    fig.line(fx(0), fy(mean), fx(380), fy(mean), stroke=INK, width=2.5, dash="10 8", cap="butt")
+    fig.text(fx(6), fy(mean) - 44, "3,6 : moyenne qu'il faut pour gagner\n1 380 km/s en 380 ans", size=22, halo="#fff")
+    fig.line(fx(0), fy(2.3), fx(380), fy(2.3), stroke=C["mat"], width=2.5, dash="10 8", cap="butt")
+    fig.text(fx(374), fy(2.3) + 34, "2,3 : fin de phase, sur le schéma", size=22, anchor="end", color=C["mat"], halo="#fff")
+    points = [(fx(t), fy(gain(t))) for t in range(0, years + 1, 5)]
+    fig.poly(points, closed=False, stroke=PHASES["A1"], width=7)
+    for t, label, dx, dy, anchor in ((0, "1,8", 12, 42, "start"), (380, "8,9", 20, 8, "start")):
+        fig.circle(fx(t), fy(gain(t)), 10, fill=PHASES["A1"], stroke="#fff", width=4)
+        fig.text(fx(t) + dx, fy(gain(t)) + dy, label, size=26, anchor=anchor, bold=True, halo="#fff")
+    fig.text(fx(380) + 20, fy(gain(380)) + 40, "valeur\nrefaite", size=21, color=GREY)
+    return fig
+
+
 def trajet():
     """Où se trouve l'arche à chaque étape, sur la droite qui joint les deux étoiles."""
     fig = Figure(W, 214, "Distances parcourues dans chaque phase")
@@ -456,5 +487,5 @@ def essaimage():
     return fig
 
 
-FIGURES = {f.__name__: f for f in (frise, flux_energie, bilan_chaleur, circuit_eau, chantier, extraction, croissance, courbe_croissance, vitesse, trajet,
+FIGURES = {f.__name__: f for f in (frise, flux_energie, bilan_chaleur, circuit_eau, chantier, extraction, croissance, courbe_croissance, vitesse, acceleration_a1, trajet,
                                    configurations, bascule, arrivee, essaimage)}

@@ -1,7 +1,8 @@
 """Figures du monde intérieur : climats, jour et nuit, carte du sol, plates-formes, vie à bord."""
 import math
 
-from commun import BIOMES, COLORS as C, FRESH_WATER, OCEAN, P, cell_color, map_cells
+import sol
+from commun import BIOMES, COLORS as C, FRESH_WATER, OCEAN, P, cell_color
 from svg import GREY, INK, RULE, Figure, arc, hexagon, person, tree
 
 W = 1740
@@ -36,18 +37,17 @@ def climats():
         fig.poly(ground + [at(b, 4400 * k)] + veils[b % 360][1:] + inner[1:-1] + veils[a][::-1], fill=color)
     fig.circle(cx, cy, r + 5, stroke=C["corps"], width=11)
     fig.circle(cx, cy, r - 5, stroke=C["ocean"], width=6)
-    bands = [(10, 26, "foret_tropicale_humide"), (26, 50, "mangrove"), (50, 78, "savane_tropicale"), (78, 104, "foret_tropicale_seche"), (124, 140, "foret_temperee_feuillue"),
-             (140, 151, "foret_temperee_coniferes"), (153, 188, "toundra"), (190, 201, "foret_temperee_coniferes"), (201, 231, "foret_temperee_feuillue"),
-             (249, 299, "prairie_temperee"), (299, 326, "mediterraneen"), (333, 351, "desert")]
-    for a, b, biome in bands:
+    for a, b, biome in sol.column_biomes():
         fig.poly(arc(cx, cy, r - 12, screen(a), screen(b), 20), closed=False, stroke=BIOMES[biome][1], width=10, cap="butt")
     for lon in (0, 120, 240):
-        half = math.degrees(825 / 5000)
+        half = P("relief.largeur_section") / 2 / sol.DEGREE
         fig.poly([at(lon - half, 4920 * k), at(lon, 4320 * k), at(lon + half, 4920 * k)], fill="#7B8B5A", stroke="#fff", width=1.5)
         fig.poly(veils[lon], closed=False, stroke="#fff", width=10)
         fig.poly(veils[lon], closed=False, stroke="#4F8FC6", width=5)
     # tente froide
-    a, ridge, b = at(152, 4900 * k), at(170.5, 4270 * k), at(189, 4900 * k)
+    west, east = P("tente_froide.longitudes")
+    middle, top = (west + east) / 2, P("ocean.rayon_surface") - P("tente_froide.hauteur")
+    a, ridge, b = at(west, 4900 * k), at(middle, top * k), at(east, 4900 * k)
     fig.poly([a, ridge, b], closed=False, stroke="#4F8FC6", width=5)
     # nuage et pluie
     for lon, rr, size in ((14, 2700, 34), (22, 3000, 42), (30, 2800, 36), (37, 2600, 26)):
@@ -60,7 +60,7 @@ def climats():
     fig.circle(cx, cy, 250 * k, fill="#fff")
     fig.circle(cx, cy, 8, fill=C["mat"])
     # lumière et pluie, anneaux extérieurs
-    light = [(0, 1), (149, 0), (186, 0), (298, .58), (360, 1)]
+    light, shower = P("source_lumineuse.profil_eclairement"), P("compartiment_climatique.profil_precipitations")
 
     def level(table, lon):
         for (l0, v0), (l1, v1) in zip(table, table[1:]):
@@ -71,7 +71,7 @@ def climats():
     for lon in range(0, 360, 3):
         value = level(light, lon + 1.5)
         fig.poly(arc(cx, cy, r + 30, screen(lon), screen(lon + 3.2), 3), closed=False, stroke=blend(C["soleil"], value), width=20, cap="butt")
-        rain = level([(0, 1), (298, 0), (360, 0)], lon + 1.5)
+        rain = level(shower, lon + 1.5)
         if rain > .02:
             fig.poly(arc(cx, cy, r + 54, screen(lon), screen(lon + 3.2), 3), closed=False, stroke=blend(C["ocean"], rain), width=20, cap="butt")
     for radius in (19, 43, 65):
@@ -82,7 +82,7 @@ def climats():
     fig.text(*at(74, 3250 * k), "Chaud\net humide", size=30, bold=True, anchor="middle")
     fig.text(at(180, 2850 * k)[0], at(180, 2500 * k)[1], "Tempéré et froid", size=30, bold=True, anchor="middle")
     fig.text(at(285, 2650 * k)[0], at(285, 2400 * k)[1], "Chaud\net sec", size=30, bold=True, anchor="middle")
-    fig.callout(*at(163, 4480 * k), 395, 742, "tente froide", size=24, anchor="middle", gap=0)
+    fig.callout(*at((west + middle) / 2, (top + 4900) / 2 * k), 395, 742, "tente froide", size=24, anchor="middle", gap=0)
     fig.callout(*veils[240][14], at(250, 3900 * k)[0] - 30, at(250, 3900 * k)[1] + 42, "voile", size=24, anchor="middle", gap=0)
     return fig
 
@@ -112,54 +112,64 @@ def jour_nuit():
 
 
 def carte():
-    """Carte déroulée du sol, tracée à partir du relevé des cases."""
+    """Carte déroulée du sol : la carte du projet, ses reliefs et le tracé du fleuve."""
     height = 760
     fig = Figure(W, height, "Carte du sol de l'arche, déroulée")
-    per_m = W / 31416
+    per_m = W / sol.AROUND
     top = 58
     fx = lambda lon: ((lon + 60) % 360) / 360 * W
-    fy = lambda dist: top + (5000 - dist) * per_m
-    bottom = fy(-5000)
+    fy = lambda dist: top + (sol.HALF_LENGTH - dist) * per_m
+    bottom, border = fy(-sol.HALF_LENGTH), sol.BORDER * per_m
+
+    def shape(lon, dist, offsets, **style):
+        """Contour donné en mètres autour d'un point, répété de part et d'autre du raccord de la carte."""
+        x, y = fx(lon), fy(dist)
+        reach = max(abs(east) for east, _ in offsets) * per_m
+        for turn in (-W, 0, W):
+            if -reach < x + turn < W + reach:
+                fig.poly([(x + turn + east * per_m, y - north * per_m) for east, north in offsets], **style)
+
     fig.clip("sol", [(0, top), (W, top), (W, bottom), (0, bottom)])
     fig.rect(0, top, W, bottom - top, fill=OCEAN)
     fig.group(clip_path="url(#sol)")
-    fig.rect(0, top, W, 250 * per_m, fill="#8FA865")
-    fig.rect(0, bottom - 250 * per_m, W, 250 * per_m, fill="#8FA865")
-    order = {"ocean": 0, "eau_douce": 1, "terre": 2, "relief": 3, "ilot": 4, "ville": 5}
-    half = 480 * per_m
-    for nature, biome, lon, dist in sorted(map_cells(), key=lambda c: order[c[0]]):
-        if nature == "ocean":
-            continue
-        for turn in (-W, 0, W):
-            x = fx(lon) + turn
-            if -half < x < W + half:
-                fig.poly(hexagon(x, fy(dist), half * (1.0 if nature not in ("ilot", "ville") else .97)), fill=cell_color(nature, biome), stroke="#fff", width=.9)
-    # fleuve
-    river = [[(43, 1200), (54, 1600), (62, 1200), (70, 1600), (78, 1200), (87, 1600), (96, 1200), (101, 1600), (112, 1750)],
-             [(122, 1950), (126, 2100), (136, 1600), (145, 2500), (150, 1900), (151, -1850), (170.5, -2100), (189, -1700), (190, -1300), (221, -1300), (232, -1300)],
-             [(246, -1300), (253, -1300), (269, -1300), (286, -1300), (299.5, -1300)], [(300.5, -1300), (314, -1300)]]
-    for part in river:
-        points = [(fx(lon), fy(dist)) for lon, dist in part]
-        fig.poly(points, closed=False, stroke="#fff", width=7)
-        fig.poly(points, closed=False, stroke="#3E9BE6", width=4.5)
-    # reliefs et tente
-    for lon in (0, 120, 240):
-        x = fx(lon)
-        fig.line(x, fy(3950), x, fy(-3950), stroke="#fff", width=8)
-        fig.line(x, fy(3950), x, fy(-3950), stroke=INK, width=3.5)
+    fig.rect(0, top, W, border, fill="#8FA865")
+    fig.rect(0, bottom - border, W, border, fill="#8FA865")
+    grounds = [cell for cell in sol.cells() if cell.nature not in ("ocean", "relief")]
+    for cell in grounds:
+        shape(cell.lon, cell.dist, sol.tile(cell.scale), fill=cell_color(cell.nature, cell.biome), stroke="#fff", width=.9)
+    # reliefs : deux flancs en gradins, une crête droite, deux bouts en biseau
+    for lon, side, biome in sol.flanks():
+        for i, strip in enumerate(sol.flank_strips(side)):
+            shape(lon, 0, strip, fill=blend(BIOMES[biome][1], 1 if i % 2 else .84))
+    for lon in P("relief.longitudes"):
         for sign in (1, -1):
-            for side in (1, -1):
-                fig.line(x, fy(sign * 3950), x + side * 825 * per_m, fy(sign * 5000), stroke=INK, width=2)
-    x1, x2, xm = fx(152), fx(189), fx(170.5)
+            end = [(0, sign * sol.CREST_HALF), (-sol.RELIEF_TIP, sign * sol.HALF_LENGTH), (sol.RELIEF_TIP, sign * sol.HALF_LENGTH)]
+            shape(lon, 0, end, fill="#EDEFEA", stroke=INK, width=2)
+        x = fx(lon)
+        fig.line(x, fy(sol.CREST_HALF), x, fy(-sol.CREST_HALF), stroke="#fff", width=8)
+        fig.line(x, fy(sol.CREST_HALF), x, fy(-sol.CREST_HALF), stroke=INK, width=3.5)
+    # fleuve : plein le long des cases, en tirets sous les reliefs ; dans un lac, l'eau se voit déjà
+    for nature, course in sol.river():
+        points = [(fx(lon), fy(dist)) for lon, dist in course]
+        if nature == "lit":
+            fig.poly(points, closed=False, stroke="#fff", width=7)
+            fig.poly(points, closed=False, stroke="#3E9BE6", width=4.5)
+        elif nature == "voute":
+            fig.poly(points, closed=False, stroke="#fff", width=7, cap="butt")
+            fig.poly(points, closed=False, stroke="#3E9BE6", width=4.5, dash="9 6", cap="butt")
+    # tente froide
+    west, east = P("tente_froide.longitudes")
+    middle, ridge = (west + east) / 2, P("tente_froide.faitage") / 2
+    x1, x2, xm = fx(west), fx(east), fx(middle)
     fig.rect(x1, top, x2 - x1, bottom - top, fill="#DDF0F8", opacity=.28)
     fig.rect(x1, top + 1, x2 - x1, bottom - top - 2, stroke="#fff", width=3, dash="10 7")
-    fig.line(xm, fy(3550), xm, fy(-3550), stroke="#fff", width=3, dash="10 7")
+    fig.line(xm, fy(ridge), xm, fy(-ridge), stroke="#fff", width=3, dash="10 7")
     for x in (x1, x2):
-        fig.line(x, top, xm, fy(3550), stroke="#fff", width=2.5, dash="10 7")
-        fig.line(x, bottom, xm, fy(-3550), stroke="#fff", width=2.5, dash="10 7")
-    town = (fx(-71), fy(570))
-    fig.poly(hexagon(*town, half * .97), fill="#fff", stroke=C["corolle"], width=5)
-    fig.circle(*town, 9, fill=C["corolle"])
+        fig.line(x, top, xm, fy(ridge), stroke="#fff", width=2.5, dash="10 7")
+        fig.line(x, bottom, xm, fy(-ridge), stroke="#fff", width=2.5, dash="10 7")
+    city = next(cell for cell in grounds if cell.nature == "ville")
+    shape(city.lon, city.dist, sol.tile(city.scale), fill="#fff", stroke=C["corolle"], width=5)
+    fig.circle(fx(city.lon), fy(city.dist), 9, fill=C["corolle"])
     fig.end()
     fig.rect(0, top, W, bottom - top, stroke=INK, width=3)
     for lon in range(-60, 301, 30):
@@ -167,19 +177,16 @@ def carte():
         shown = lon if lon <= 180 else lon - 360
         label = "0°" if shown == 0 else "180°" if abs(shown) == 180 else f"{abs(shown)}° {'E' if shown > 0 else 'O'}"
         fig.line(x, bottom, x, bottom + 10, stroke=INK, width=2)
-        fig.text(min(max(x, 26), W - 26), bottom + 36, label, size=21, anchor="middle", color=GREY)
+        fig.text(min(max(x, 33), W - 33), bottom + 36, label, size=21, anchor="middle", color=GREY)
     for a, b, label in ((0, 120, "Chaud et humide"), (120, 240, "Tempéré et froid")):
         fig.text((fx(a) + fx(b)) / 2, 36, label, size=27, bold=True, anchor="middle")
     fig.text(fx(-32), 36, "Chaud et sec", size=27, bold=True, anchor="middle")
     fig.text(fx(-91), 36, "Chaud et sec", size=27, bold=True, anchor="middle")
-    marks = [(1, 28, -700), (2, 74, 1400), (3, -71, 570), (4, -45, -1280), (5, 170.5, 3000), (6, 0, 0), (6, 120, 0), (6, -120, 0)]
-    for number, lon, dist in marks:
-        x, y = fx(lon), fy(dist)
-        if number == 3:
-            y -= 42
-        if number == 2:
-            y -= 4
-        fig.badge(x, y, number, r=18)
+    spring, outlet = (sol.cell(P(f"reseau_fluvial.{name}")[index]) for name, index in (("lac_emissaire_cases", 9), ("lac_exutoire", 0)))
+    bend = sol.river()[0][1][8]
+    marks = [(1, spring.lon, spring.dist), (2, *bend), (3, city.lon, city.dist), (4, outlet.lon, outlet.dist), (5, middle, ridge)]
+    for number, lon, dist in marks + [(6, lon, 0) for lon in P("relief.longitudes")]:
+        fig.badge(fx(lon), fy(dist) - (42 if number == 3 else 0), number, r=18)
     fig.text(0, bottom + 78, "nord en haut, côté proue", size=22, color=GREY)
     fig.dim(W - 10000 * per_m, bottom + 72, W, bottom + 72, "10 km", size=22)
     fig.height = bottom + 92
@@ -261,6 +268,7 @@ def plateforme():
 
 
 def vue_hexagones():
+    """Plates-formes aux cotes de l'auteur ; la carte du projet les élargit un peu (voir la note de la page)."""
     fig = Figure(560, 400, "Les plates-formes vues du dessus")
     half = 104
     colors = ["#4B8F4E", "#8CC063", "#4B8F4E", "#8CC063", "#E9D566"]
@@ -270,8 +278,8 @@ def vue_hexagones():
         fig.poly(hexagon(x, y, half - 3), fill=color, stroke=FRESH_WATER, width=6)
     fig.arrow(437, 226, 437, 300, color="#fff", width=6, head=22)
     fig.text(437, 340, "elle se déplace", size=23, anchor="middle", color="#fff")
-    fig.dim(125 - half, 290, 125 + half, 290, "960 m", size=24, color="#fff", offset=-12, halo=None)
-    fig.text(281, 208, "60 ha", size=26, anchor="middle", bold=True)
+    fig.dim(125 - half, 290, 125 + half, 290, f"{P('plateforme.largeur')} m", size=24, color="#fff", offset=-12, halo=None)
+    fig.text(281, 208, f"{P('plateforme.surface')} ha", size=26, anchor="middle", bold=True)
     return fig
 
 
@@ -331,14 +339,14 @@ def deplacements():
     fig.dim(1120, ground, 1120, y(15.2), "passerelles : 15 m", size=24)
     fig.text(hx + 75, ground + 42, "maison avec jardin", size=23, anchor="middle", color="#fff")
     fig.text(1330, ground + 42, "savane : on passe au-dessus des lions", size=23, anchor="middle", color="#fff")
-    fig.text(px + 20, y(36.4), "pylône tous les 480 m", size=23)
+    fig.text(px + 20, y(36.4), f"pylône tous les {P('transports_internes.portee_cables')} m", size=23)
     return fig
 
 
 def kaluga():
     """La ville flottante ; hauteurs multipliées par six."""
     fig = Figure(W, 330, "Coupe de Kaluga, la ville flottante : une ville sous la surface")
-    kx, kz = 1560 / 960, 10
+    kx, kz = 1560 / P("plateforme.largeur"), 10
     x0, sea = 90, 86
     fig.rect(0, sea, W, 25 * kz, fill=C["ocean_clair"])
     fig.rect(x0, sea - 42, 1560, 42, fill="#E9EEF2", stroke="#5B6773", width=3)
@@ -365,7 +373,7 @@ def kaluga():
             fig.line(cx + s * w, yy, cx + s * (w - 26), yy, stroke="#5B6773", width=5, cap="butt")
     fig.text(cx, sea + 60, "amphithéâtre", size=25, anchor="middle", bold=True)
     fig.text(cx, sea + 92, "toute la population\npeut s'y asseoir", size=22, anchor="middle", color=GREY)
-    fig.dim(x0, 24, x0 + 1560, 24, "960 m", size=24, offset=8)
+    fig.dim(x0, 24, x0 + 1560, 24, f"{P('plateforme.largeur')} m", size=24, offset=8)
     fig.dim(40, sea, 40, sea + 20 * kz, "", size=22)
     fig.text(50, sea + 226, "20 m", size=23)
     fig.text(W - 16, sea + 232, "océan", size=25, anchor="end")
@@ -374,9 +382,9 @@ def kaluga():
 
 def surfaces():
     """Surface de chaque milieu terrestre, aux couleurs de la carte."""
-    areas = [("foret_tropicale_humide", 21), ("mangrove", 11), ("savane_tropicale", 10), ("coniferes_tropicaux", 4), ("savane_inondee", 3), ("foret_tropicale_seche", 2.8),
-             ("foret_temperee_feuillue", 19), ("toundra", 9.4), ("foret_temperee_coniferes", 8), ("taiga", 7), ("glace", 1.1),
-             ("desert", 16), ("prairie_temperee", 12), ("mediterraneen", 10)]
+    names = ["foret_tropicale_humide", "mangrove", "savane_tropicale", "coniferes_tropicaux", "savane_inondee", "foret_tropicale_seche",
+             "foret_temperee_feuillue", "toundra", "foret_temperee_coniferes", "taiga", "glace", "desert", "prairie_temperee", "mediterraneen"]
+    areas = [(name, P(f"ecosysteme.biome_{name}")) for name in names]
     groups = [("chaud et humide", 6), ("tempéré et froid", 5), ("chaud et sec", 3)]
     fig = Figure(W, 132, "Surface de chaque milieu naturel, en kilomètres carrés")
     per = (W - 28) / sum(v for _, v in areas)

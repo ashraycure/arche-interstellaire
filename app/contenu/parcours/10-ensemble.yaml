@@ -8,9 +8,27 @@ etapes:
   - id: arche-entiere
     titre: {fr: "Vingt-cinq kilomètres", en: "Twenty-five kilometres"}
     texte:
-      fr: "Voici l'arche, d'une pointe à l'autre de son mât. Au milieu, le grand cylindre noir tourne et abrite un monde vivant ; à l'arrière, douze pétales portent les moteurs ; à l'avant, une montagne de glace sert de carburant et de bouclier."
-      en: "This is the Ark, from one tip of its mast to the other. In the middle, the great black cylinder spins and shelters a living world; at the stern, twelve petals carry the engines; at the bow, a mountain of ice serves as fuel and shield."
+      fr: "Voici l'arche, d'une pointe à l'autre de son mât. Au milieu, le grand cylindre noir tourne et abrite un monde vivant ; à l'arrière, douze pétales portent les moteurs ; à l'avant, une montagne de glace nourrit les moteurs et sert de bouclier."
+      en: "This is the Ark, from one tip of its mast to the other. In the middle, the great black cylinder spins and shelters a living world; at the stern, twelve petals carry the engines; at the bow, a mountain of ice feeds the engines and serves as a shield."
+    detail:
+      fr: |-
+        L'arche emporte vers une autre étoile un morceau de nature terrestre et les quelque 50 000 personnes qui y vivent. Son auteur part d'une idée : entre les étoiles, c'est l'énergie qui manque, pas le temps. Le voyage dure donc des siècles, et l'on doit pouvoir y vivre bien, sans se sentir enfermé.
+
+        C'est le regard qui fixe la taille : il doit porter à une dizaine de kilomètres, comme sur Terre. Seul le corps, au milieu, tourne sur lui-même ; les pétales, le mât et la glace sont fixes. Quand les moteurs marchent, on ne voit de loin que la corolle : le corps, noir et sans hublot, se fond dans le ciel.
+      en: |-
+        The Ark carries a piece of Earth's nature to another star, along with the 50,000 or so people who live in it. Its author starts from one idea: between the stars, energy is scarce, not time. So the voyage takes centuries, and people must be able to live well on board without feeling shut in.
+
+        The size is set by the eye: it should see some ten kilometres, as on Earth. Only the body, in the middle, spins; the petals, the mast and the ice do not. When the engines are running, the corolla is all that shows from afar: the black, windowless body melts into the sky.
     element: arche
+    liens:
+      - {element: mat, fr: "son mât", en: "its mast"}
+      - {element: paroi_perimetrique, fr: "le grand cylindre noir", en: "the great black cylinder"}
+      - {element: petale, fr: "douze pétales", en: "twelve petals"}
+      - {element: bouclier_carburant, fr: "une montagne de glace", en: "a mountain of ice"}
+    chiffres:
+      - {parametre: arche.longueur_tracee, unite: km, nom: {fr: "de long", en: "long"}}
+      - {parametre: corps.rayon, facteur: 2, unite: km, nom: {fr: "de diamètre", en: "across"}}
+      - {parametre: corolle.nombre_petales, nom: {fr: "pétales", en: "petals"}}
     vue:
       position: {polaire: [-4500, 52000, 66]}
       cible: {polaire: [-2800, 0, 0]}
@@ -25,7 +43,24 @@ etapes:
     texte:
       fr: "Douze pétales plats de six kilomètres, évasés comme une fleur. Chacun est un filet de câbles où sont arrimés des milliers de moteurs. En marche, ils brillent d'un blanc proche de celui du Soleil. La corolle ne tourne pas : elle tire sur des haubans, comme une voile."
       en: "Twelve flat petals, six kilometres long, flaring like a flower. Each is a net of cables with thousands of engines lashed to it. When running, they glow almost as white as the Sun. The corolla does not spin: it pulls on its stays, as a sail does."
+    detail:
+      fr: |-
+        Un pétale n'est pas une plaque, mais un filet de câbles tendus, avec un moteur à chaque nœud. Beaucoup de petits moteurs, plutôt qu'un seul, donnent aussi l'immense surface qu'il faut pour évacuer leur chaleur. Allumée, la corolle est à environ 6000 degrés au plus, comme la surface du Soleil.
+
+        La corolle ne pousse pas le corps. Douze faisceaux de haubans la retiennent à la pointe arrière du mât, et la force passe par le mât jusqu'au centre de l'arche : une pièce tendue peut être bien plus légère qu'une pièce comprimée. Entre la corolle et le corps, un cône et une jupe remplis d'eau arrêtent les neutrons des moteurs.
+      en: |-
+        A petal is not a plate but a net of taut cables, with an engine at every knot. Having many small engines instead of a single one also gives the vast surface needed to shed their heat. When lit, the corolla is at about 6,000 degrees at most, like the surface of the Sun.
+
+        The corolla does not push the body. Twelve bundles of stays hold it to the stern tip of the mast, and the force runs along the mast to the centre of the Ark: a part under tension can be far lighter than one under compression. Between the corolla and the body, a cone and a skirt filled with water stop the neutrons from the engines.
     element: corolle
+    liens:
+      - {element: petale, fr: "Douze pétales plats", en: "Twelve flat petals"}
+      - {element: moteur, fr: "des milliers de moteurs", en: "thousands of engines"}
+      - {element: cables, fr: "des haubans", en: "its stays"}
+    chiffres:
+      - {parametre: petale.longueur, unite: km, nom: {fr: "par pétale", en: "per petal"}}
+      - {parametre: corolle.nombre_petales, nom: {fr: "pétales", en: "petals"}}
+      - {parametre: corolle.surface, unite: km², nom: {fr: "de surface", en: "of surface"}}
     vue:
       position: {polaire: [-25500, 9500, 52]}
       cible: {polaire: [-19000, 4300, 52]}
@@ -40,7 +75,24 @@ etapes:
     texte:
       fr: "À l'avant, 380 milliards de tonnes de glace, logées en partie dans le creux du corps, dépassent de cinq kilomètres. Les moteurs la rejetteront peu à peu pour faire avancer l'arche ; en attendant, elle encaisse les chocs. Au bout du mât, la petite sphère est une réserve de métaux."
       en: "At the bow, 380 billion tonnes of ice, partly lodged in the hollow of the body, jut out by five kilometres. The engines will throw it backwards, little by little, to drive the Ark forwards; until then, it takes the impacts. At the tip of the mast, the small sphere is a store of metals."
+    detail:
+      fr: |-
+        La glace n'est pas le combustible : c'est la matière que l'arche jette derrière elle pour avancer. Le combustible, le deutérium, y est contenu en petite quantité. Au départ, l'arche pèse vingt fois ce qu'elle pèsera à l'arrivée.
+
+        Cette montagne sert aussi de bouclier contre les chocs et le rayonnement, et de réserve d'eau. Elle doit rester à 60 degrés sous zéro au plus, sinon elle s'évapore dans le vide. C'est pourquoi elle est à l'autre bout des moteurs, dans l'ombre du corps. Elle s'enfonce de trois kilomètres dans le creux avant, et elle tient au mât, pas au corps : elle ne tourne pas avec lui.
+      en: |-
+        The ice is not the fuel: it is the matter the Ark throws behind it to move forwards. The fuel, deuterium, is contained in it in small amounts. At departure, the Ark weighs twenty times what it will weigh on arrival.
+
+        This mountain is also a shield against impacts and radiation, and a reserve of water. It must stay at 60 degrees below zero or colder, or it would evaporate into space. That is why it sits at the far end from the engines, in the shadow of the body. It reaches three kilometres into the forward hollow, and it is held by the mast, not the body: it does not spin with it.
     element: bouclier_carburant
+    liens:
+      - {element: bouclier_carburant, fr: "380 milliards de tonnes de glace", en: "380 billion tonnes of ice"}
+      - {element: mat, fr: "du mât", en: "the mast"}
+      - {element: sphere_metaux, fr: "la petite sphère", en: "the small sphere"}
+    chiffres:
+      - {parametre: bouclier_carburant.masse, unite: Gt, nom: {fr: "de glace", en: "of ice"}}
+      - {parametre: bouclier_carburant.longueur_exterieure, unite: km, nom: {fr: "en saillie", en: "jutting out"}}
+      - {parametre: bouclier_carburant.rayon_base, facteur: 2, unite: km, nom: {fr: "de large", en: "wide"}}
     vue:
       position: {polaire: [24500, 11500, 74]}
       cible: {polaire: [-9000, 3300, -106]}
@@ -55,7 +107,23 @@ etapes:
     texte:
       fr: "De près, la coque est noire et grenue, sans un seul hublot. Ses bourrelets sont des cordes de bois creuses, larges de quatre mètres et demi, où circule de l'eau : la paroi est une plante, qu'on a fait pousser. Elle file ici à 800 km/h, et la vue tourne avec elle. Des passerelles en font le tour, tous les cent mètres."
       en: "Up close, the hull is black and grainy, without a single window. Its ridges are hollow ropes of wood, four and a half metres wide, with water running through them: the wall is a plant, and it was grown. It is racing along at 800 km/h here, and the view turns with it. Walkways circle it every hundred metres."
+    detail:
+      fr: |-
+        La paroi est faite de gros cordages de bois vivant, les torons, serrés les uns contre les autres sur cinquante mètres d'épaisseur. Chacun est parcouru par un canal d'eau d'un mètre et demi, et des fibres optiques y amènent la lumière dont la plante a besoin. L'arche n'est donc pas assemblée : on la fait pousser. Cette plante n'existe pas encore.
+
+        Une peau végétale noire recouvre le tout. Ce noir est voulu : c'est par la coque que l'arche se débarrasse de sa chaleur. Sur les passerelles, la pesanteur est à l'envers : on marche la tête vers la coque, au-dessus du vide.
+      en: |-
+        The wall is made of thick ropes of living wood, packed together fifty metres deep. A water channel a metre and a half wide runs through each of them, and optical fibres bring in the light the plant needs. So the Ark is not assembled: it is grown. This plant does not exist yet.
+
+        A black skin, also of plant origin, covers it all. The black is deliberate: the hull is how the Ark gets rid of its heat. On the walkways, gravity is upside down: you walk with your head towards the hull, above the void.
     element: paroi_perimetrique
+    liens:
+      - {element: paroi_perimetrique, fr: "la coque", en: "the hull"}
+      - {element: passerelle, fr: "Des passerelles", en: "Walkways"}
+    chiffres:
+      - {parametre: paroi_perimetrique.epaisseur, nom: {fr: "d'épaisseur", en: "thick"}}
+      - {parametre: corps.vitesse_tangentielle, unite: km/h, precision: 1, nom: {fr: "au bord", en: "at the rim"}}
+      - {parametre: passerelle.espacement, nom: {fr: "entre passerelles", en: "between walkways"}}
     vue:
       position: {polaire: [1420, 5042, 59.3]}
       cible: {polaire: [1180, 5000, 60.9]}

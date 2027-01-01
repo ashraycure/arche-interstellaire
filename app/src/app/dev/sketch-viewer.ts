@@ -1,6 +1,6 @@
 // Esquisse : un afficheur minimal, en WebGL 2 nu, pour juger les cadrages du parcours sans le vrai rendu.
 // Couleurs à plat et une lumière sommaire ; ni ombres, ni halo, ni voile d'air. Ne sert qu'à la page de développement.
-import type { ArkState, Counters, Mesh, Part, PickResult, Pose, QualityLevel, Viewer } from '../contracts.ts';
+import type { ArkState, Counters, Mesh, Part, ChromeInsets, PickResult, Pose, QualityLevel, Viewer } from '../contracts.ts';
 import { type Ark, bodyToFixed, convertPose, instanceMatrix, partChanges, poseBasis } from '../../model/index.ts';
 
 const VERTEX = `#version 300 es
@@ -44,6 +44,7 @@ export function createSketchViewer(ark: Ark, canvas: HTMLCanvasElement): Viewer 
 
   const drawn: Drawn[] = ark.parts.map((part) => ({ part, vao: null, count: 0, wide: false }));
   let state: ArkState = ark.stateAt(0), applied: ArkState | null = null, quality: QualityLevel = 'bas', counted: Counters = { drawCalls: 0, triangles: 0, instances: 0 };
+  let insets: ChromeInsets = { left: 0, top: 0, right: 0, bottom: 0 }, ratio = 1;
   let pose: Pose = { position: [-40000, 0, 0], target: [0, 0, 0], up: [0, 1, 0], fov: 45, frame: 'fixed' };
 
   function upload(item: Drawn, mesh: Mesh): void {
@@ -67,6 +68,7 @@ export function createSketchViewer(ark: Ark, canvas: HTMLCanvasElement): Viewer 
     const view = convertPose(pose, 'fixed', state.rotation), { right, up, forward } = poseBasis(view), eyeBody = convertPose(pose, 'body', state.rotation).position;
     const inhabited = ark.region(eyeBody) === 'habitat', matrix = new Float64Array(16), half = Math.tan(pose.fov * Math.PI / 360);
     gl.viewport(0, 0, canvas.width, canvas.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.viewport((insets.left - insets.right) / 2 * ratio, (insets.bottom - insets.top) / 2 * ratio, canvas.width, canvas.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     // Repère de la pièce, origine à la caméra, puis repère de la caméra.
     const X = [bodyToFixed([1, 0, 0], state.rotation), bodyToFixed([0, 1, 0], state.rotation), bodyToFixed([0, 0, 1], state.rotation)];
     const axes = (frame: string) => (frame === 'body' ? X : [[1, 0, 0], [0, 1, 0], [0, 0, 1]]), dot = (a: readonly number[], b: readonly number[]): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -99,11 +101,26 @@ export function createSketchViewer(ark: Ark, canvas: HTMLCanvasElement): Viewer 
     counted = { drawCalls: calls, triangles, instances };
   }
 
+  /** Un sommet de la première pièce qui représente l'élément, sans savoir s'il est caché : de quoi placer une étiquette à l'essai. */
+  function anchor(element: string): readonly [number, number] | null {
+    const part = ark.parts.find((p) => p.element === element), placed = part?.placement(state);
+    if (!part || !placed?.count) return null;
+    const { positions } = part.shape(state, 'bas')[0].mesh, view = convertPose(pose, part.frame, state.rotation), { right, up, forward } = poseBasis(view), m = instanceMatrix(placed, 0, view.position, new Float64Array(16));
+    const k = 3 * Math.floor(positions.length / 6), p = [0, 1, 2].map((i) => m[i] * positions[k] + m[4 + i] * positions[k + 1] + m[8 + i] * positions[k + 2] + m[12 + i]);
+    const along = (v: readonly number[]): number => p[0] * v[0] + p[1] * v[1] + p[2] * v[2], depth = along(forward), width = canvas.width / ratio, height = canvas.height / ratio, scale = height / 2 / Math.tan(pose.fov * Math.PI / 360) / depth;
+    return depth > 0 ? [width / 2 + (insets.left - insets.right) / 2 + along(right) * scale, height / 2 - (insets.bottom - insets.top) / 2 - along(up) * scale] : null;
+  }
+
   return {
     ready: Promise.resolve(), info: { engine: 'esquisse', version: '0', mode: 'webgl2', adapter: null },
     get pose() { return pose; }, get state() { return state; }, get quality() { return quality; },
     setPose(next) { pose = next; }, setState(next) { state = next; }, setQuality(level) { quality = level; applied = null; },
-    resize(width, height, ratio) { canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio); },
+    setInsets(next) { insets = next; }, highlight() {},
+    anchors(elements, out) {
+      elements.forEach((element, i) => { const at = out[i] ??= { element, x: 0, y: 0, visible: false, occluded: false }, found = anchor(element); at.element = element; at.visible = found !== null; if (found) [at.x, at.y] = found; });
+      out.length = elements.length;
+    },
+    resize(width, height, pixelRatio) { ratio = pixelRatio; canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio); },
     render, settle: () => Promise.resolve(),
     pick: (): Promise<PickResult | null> => Promise.resolve(null), counters: () => counted, dispose() {},
   };

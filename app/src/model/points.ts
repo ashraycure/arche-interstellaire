@@ -62,7 +62,7 @@ export function createPoints(geometry: Geometry, ice: Ice, flip: Flip, parameter
     soleil_interieur: fixedAxis('body', 0, sourceRadius(0)),
     silhouette: ground(silhouette.lon, silhouette.x, size.groundAltitude),
     ...(town ? { ville: ground(town.lon, town.x, size.groundAltitude) } : {}),
-    tente_froide: ground(tent + geometry.mapShift(tent), 0, size.groundAltitude + parameters.number('tente_froide.hauteur')),
+    tente_froide: ground(tent, 0, size.groundAltitude + parameters.number('tente_froide.hauteur')),
     ...Object.fromEntries(geometry.reliefLongitudes.map((lon, k) => [`relief_${k + 1}`, ground(lon, 0, size.reliefHeight)])),
   };
 

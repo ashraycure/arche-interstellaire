@@ -15,7 +15,7 @@ Il avance en deux temps :
 
 ## Où en est-on
 
-Pour découvrir l'arche, le plus simple est le [descriptif technique illustré](docs/descriptif/arche-descriptif-technique.pdf) (PDF, 24 pages).
+Pour découvrir l'arche, le plus simple est le [descriptif technique illustré](docs/descriptif/arche-descriptif-technique.pdf) (PDF, 27 pages).
 
 La documentation technique complète est écrite : commencer par la [vue d'ensemble](docs/arche/01-vue-d-ensemble.md). Elle est validée. L'application 3D en est à sa maquette : toute l'arche à ses cotes, en formes simples, avec un premier parcours guidé (pour la lancer sous Windows : double-clic sur `lancer.cmd` ; [détail](app/LISEZMOI.md)) ; le détail de l'extérieur, puis de l'intérieur, vient ensuite. L'état courant est tenu dans [`docs/projet/ETAT.md`](docs/projet/ETAT.md).
 

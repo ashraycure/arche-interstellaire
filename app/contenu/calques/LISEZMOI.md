@@ -16,7 +16,7 @@ Un fichier par domaine de paramètres, calques rangés par `id`. Le format de d�
 |---|---|---|---|---|---|---|---|---|---|
 | Calques | 15 | 16 | 13 | 9 | 7 | 31 | 3 | 21 | 15 |
 
-Par priorité : 42 de priorité 1 (parlants pour tous), 57 de priorité 2, 31 de priorité 3 (spécialistes). Par confiance : 20 `source`, 81 `deduit`, 29 `extrapole`.
+Par priorité : 42 de priorité 1 (parlants pour tous), 57 de priorité 2, 31 de priorité 3 (spécialistes). Par confiance : 20 `source`, 80 `deduit`, 30 `extrapole`.
 
 ## Lire un calque
 
@@ -87,7 +87,7 @@ Repère : x sur l'axe, positif vers la proue, qui est au nord du sol ; longitude
 | `couvert_des_arbres` | Ombre des arbres | hexagones | pret | 3 | extrapole |
 | `densite_de_l_air` | Densité de l'air | volume_interieur | pret | 3 | deduit |
 | `eau_sur_les_voiles` | Eau qui traverse les voiles | piece | a_modeliser | 3 | source |
-| `eclairement_du_sol` | Lumière reçue par le sol | sol | pret | 1 | deduit |
+| `eclairement_du_sol` | Lumière reçue par le sol | sol | pret | 1 | extrapole |
 | `eclairement_en_montant` | Lumière en montant vers le soleil | volume_interieur | pret | 3 | extrapole |
 | `eclairement_nord_sud` | Lumière, du centre aux bords | sol | partiel | 3 | extrapole |
 | `grands_animaux` | Grands animaux | hexagones | pret | 2 | extrapole |

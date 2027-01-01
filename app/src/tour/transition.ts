@@ -1,10 +1,10 @@
 // Transition d'une vue à une autre : la caméra suit un trajet libre d'obstacle, l'état s'interpole, le corps continue de tourner.
 // Fonction pure du temps : au même instant, toujours la même pose et le même état.
-import type { ArkState, PointSpec, Pose, Quat, Route, Vec3, ViewSpec } from '../app/contracts.ts';
+import type { ArkState, Frame, PointSpec, Pose, Quat, Route, Vec3, ViewSpec } from '../app/contracts.ts';
 import type { Ark } from '../model/index.ts';
 import {
-  add, addScaled, clamp, convertFrame, convertPose, distance, dot, easeTravel, east, interpolateState, lerp, poseBasis, quaternionFromBasis,
-  radial, rotateByQuaternion, scale, smoothstep, sub, toPolar, wrapDegrees,
+  add, addScaled, clamp, convertFrame, convertPose, cross, DEG, distance, dot, easeTravel, east, interpolateState, length, lerp, poseBasis, quaternionFromBasis,
+  radial, rotateAround, rotateByQuaternion, scale, smoothstep, sub, toPolar, wrapDegrees,
 } from '../model/index.ts';
 import { blendPosition, createPlanner, type Anchor, type Path, type Planner } from './path.ts';
 
@@ -23,8 +23,8 @@ export interface TransitionOptions {
   readonly duration: number;
   readonly route: Route;
   readonly through?: readonly PointSpec[];
-  /** Vitesse de la caméra au départ, dans son référentiel, à amortir (m/s) : transition lancée en plein mouvement. */
-  readonly velocity?: Vec3;
+  /** Ce que l'on montrait `seconds` secondes avant le départ : transition lancée en plein mouvement, dont elle prolonge l'élan. */
+  readonly momentum?: { readonly before: Shot; readonly seconds: number };
   /** Pas de déplacement : un fondu (animations réduites). */
   readonly still?: boolean;
 }
@@ -38,22 +38,48 @@ export interface Transition {
   at(time: number): Shot;
 }
 
+/** Où est la caméra, dans le repère fixe, et à quelle longitude rapporter son regard. */
+interface Place { readonly position: Vec3; readonly lon: number }
+/** Un trajet minuté, sans le regard. */
+interface Course {
+  readonly duration: number;
+  readonly path: Path;
+  readonly settle: number;
+  stateAt(time: number): ArkState;
+  placeAt(time: number, rotation: number): Place;
+}
+
 const RAMP = 0.3;
-/** Amortissement de la vitesse de départ, en secondes. */
-const SETTLE = 0.6;
+/** Temps d'amortissement de l'élan, en secondes, du plus doux au plus sec : le premier qui ne mène dans aucun obstacle est gardé. */
+const SETTLES = [0.5, 0.25, 0.1, 0.03];
+/** Allure de départ au plus sur la nouvelle trajectoire, en trajets entiers par durée de transition ; le reste de l'élan s'amortit. */
+const FASTEST_START = 3;
+/** Pas des dérivées au départ, en secondes. */
+const INSTANT = 1e-3;
+/** Part de la durée où la caméra attend, posée à l'endroit qui s'ouvre, que le corps s'ouvre avant de partir ou se referme après l'arrivée. */
+const DOOR_WAIT = 0.18;
 /**
  * Une cible à plus de cette distance (m) reste visée pendant tout le trajet. Plus proche, on risquerait de passer à son ras et de faire
  * pivoter le regard d'un coup : la caméra garde alors la direction de sa vue, rapportée à l'axe de l'arche.
  */
 const AIMED_FROM = 2500;
-/** Part de cette direction gardée même en visant : si l'on frôle une cible lointaine, le regard ne bascule pas. */
-const KEPT = 0.5;
+/**
+ * Part de cette direction gardée même en visant : si l'on frôle une cible lointaine, le regard ne bascule pas. Essayées dans l'ordre : la
+ * première où le regard tourne sans revenir en arrière ni fouetter est gardée. `Infinity` ne vise plus la cible. Pour le départ, puis l'arrivée.
+ */
+const KEPT = [[0.5, 0.5], [2, 2], [Infinity, Infinity], [Infinity, 0.5], [0.5, Infinity], [Infinity, 2], [2, Infinity]] as const;
+/** Part de la durée où le regard passe de l'un à l'autre : tout le trajet, sinon au début, ou à la fin. */
+const GAZE_SPANS = [[0, 1], [0, 0.6], [0.4, 1]] as const;
+/** Regard qui fouette (degrés par seconde) ; rotation trop lente pour qu'un changement de sens se voie ; écart de temps où on le cherche (s). */
+const WHIP = 75, SLOW_TURN = 1, TURN_WINDOW = 0.25;
 /** Nombre d'instants vérifiés en volume, et distance tolérée au plus près (m) hors des bouts. */
 const CHECKS = 160;
 /** Au moins autant par seconde : sinon une crête de relief peut passer entre deux instants. */
 const CHECKS_PER_SECOND = 60;
 /** Instants où l'on suit le regard de départ et celui d'arrivée, pour tourner toujours du même côté de l'un à l'autre. */
-const TURNS = 48;
+const TURNS = 96;
+/** Instants où l'on juge le regard, pour voir jusqu'aux mouvements brefs. */
+const GAZE_CHECKS = 288;
 const MIN_CLEARANCE = 4;
 
 export const isPose = (view: ViewSpec | Pose): view is Pose => Array.isArray(view.position);
@@ -72,6 +98,31 @@ function slerp(a: Quat, b: Quat, t: number): Quat {
   const q = [0, 1, 2, 3].map((k) => a[k] * ka + b[k] * kb), l = Math.hypot(...q) || 1;
   return [q[0] / l, q[1] / l, q[2] / l, q[3] / l];
 }
+
+/** `easeTravel` lancé : part du trajet faite à `u`, avec une allure de départ `speed`. */
+function easeFrom(u: number, speed: number): number {
+  if (speed === 0) return easeTravel(u, RAMP);
+  const t = clamp(u, 0, 1), top = (1 - speed * RAMP / 2) / (1 - RAMP);
+  if (t < RAMP) return speed * t + (top - speed) * t * t / (2 * RAMP);
+  if (t > 1 - RAMP) return 1 - top * (1 - t) ** 2 / (2 * RAMP);
+  return (speed + top) * RAMP / 2 + top * (t - RAMP);
+}
+/** Écart laissé par un élan amorti en `settle` secondes, par unité de vitesse : il part à la vitesse 1, se fige, puis se résorbe peu à peu jusqu'à l'arrivée. */
+const glide = (time: number, settle: number, duration: number): number => settle * (1 - Math.exp(-time / settle)) * (1 - smoothstep(0, duration, time));
+/** Valeur qui va de `from` à `to` en partant à la vitesse `rate` (par seconde) : sans retour si elle va déjà du bon côté, avec un seul sinon. */
+function coast(from: number, to: number, rate: number, time: number, duration: number): number {
+  if (rate === 0) return lerp(from, to, easeTravel(time / duration, RAMP));
+  const pace = to === from ? 0 : rate / (to - from);
+  if (pace <= 0) return lerp(from, to, easeTravel(time / duration, RAMP)) + rate * glide(time, SETTLES[1], duration);
+  if (pace * duration <= FASTEST_START) return lerp(from, to, easeFrom(time / duration, pace * duration));
+  return lerp(to, from, Math.exp(-pace * time) * (1 - smoothstep(0, duration, time)));
+}
+/** Rotation qui amène une base de caméra à une autre, en degrés le long de son axe ; exacte aux petits angles. */
+function turnBetween(a: Pose, b: Pose): Vec3 {
+  const from = poseBasis(a), to = poseBasis(b), sum = add(add(cross(from.right, to.right), cross(from.up, to.up)), cross(from.forward, to.forward));
+  return scale(sum, 0.5 / DEG);
+}
+const turned = (v: Vec3, turn: Vec3): Vec3 => { const angle = length(turn); return angle < 1e-9 ? v : rotateAround(v, scale(turn, 1 / angle), angle * DEG); };
 
 /** Un bout de la transition : caméra dans son référentiel, et son « haut » exprimé autour de l'axe, pour le transporter avec elle. */
 function endOf(pose: Pose) {
@@ -124,52 +175,122 @@ export function createTransitions(ark: Ark) {
       : from.state.ice !== arrival.ice ? [from.state, arrival] : [arrival];
     const openLon = planner.openingLongitude([from.state, arrival]);
 
-    const follow = (path: Path): Transition => {
+    // Élan : vitesse de la caméra, de son regard, de son champ et de l'état à l'instant du départ, dans le référentiel de la caméra.
+    const { momentum } = options, live = momentum && momentum.seconds > 0 ? momentum : null, frame = a.pose.frame;
+    const rate = (f: (shot: Shot) => number): number => (live ? (f(from) - f(live.before)) / live.seconds : 0);
+    const held = live && convertPose(live.before.pose, frame, live.before.state.rotation);
+    const speed: Vec3 = held && live ? scale(sub(from.pose.position, held.position), 1 / live.seconds) : [0, 0, 0];
+    const spin: Vec3 = held && live ? scale(turnBetween(held, from.pose), 1 / live.seconds) : [0, 0, 0];
+    const opened = (pose: Pose): number => Math.tan(pose.fov * DEG / 2), widening = rate((s) => opened(s.pose));
+    const rates = { date: rate((s) => s.state.date), ice: rate((s) => s.state.ice), flip: rate((s) => s.state.flip), engines: rate((s) => s.state.engines) };
+
+    /** Place de la caméra et état le long d'un trajet, l'élan s'amortissant en `settle` secondes. */
+    const follow = (path: Path, settle: number): Course => {
       const longitudes = unwrapped(path.anchors), openFrom = from.state.opening.width > 0 ? from.state.opening.longitude : openLon;
+      // Un bout pris dans le secteur à ouvrir : la caméra y attend que le passage soit libre.
+      const wait = (width: number): number => DOOR_WAIT * clamp(1 - width / planner.doorWidth, 0, 1);
+      const before = path.door && path.door[0] <= 0 ? wait(from.state.opening.width) : 0, after = path.door && path.door[1] >= 1 ? wait(arrival.opening.width) : 0, share = 1 - before - after;
+      // À l'arrivée, l'élan est résorbé avant que le corps se referme autour de la caméra.
+      const settled = duration * (1 - after);
       const stateAt = (time: number): ArkState => {
-        const t = clamp(time / duration, 0, 1), base = interpolateState({ ...from.state, rotation: 0 }, { ...arrival, rotation: 0 }, easeTravel(t, RAMP));
+        const t = clamp(time / duration, 0, 1), eased = interpolateState({ ...from.state, rotation: 0 }, { ...arrival, rotation: 0 }, easeTravel(t, RAMP));
+        const go = (key: 'ice' | 'flip' | 'engines'): number => clamp(coast(from.state[key], arrival[key], rates[key], time, duration), 0, 1);
+        const base = live && time < duration ? { ...eased, date: coast(from.state.date, arrival.date, rates.date, time, duration), ice: go('ice'), flip: go('flip'), engines: go('engines') } : eased;
         if (!path.door) return { ...base, rotation: rotationAt(time) };
         // Le corps s'ouvre le temps de passer, et se referme derrière.
-        const opens = smoothstep(0, Math.max(inverseEase(path.door[0]) * 0.9, 1e-6), t), closes = smoothstep(Math.min(lerp(inverseEase(path.door[1]), 1, 0.1), 1 - 1e-6), 1, t);
+        const ready = before > 0 ? before * 1.2 : Math.max(inverseEase(path.door[0]) * 0.9, 1e-6), passed = after > 0 ? 1 - after * 1.2 : Math.min(lerp(before + share * inverseEase(path.door[1]), 1, 0.1), 1 - 1e-6);
+        const opens = smoothstep(0, ready, t), closes = smoothstep(passed, 1, t);
         const width = lerp(lerp(from.state.opening.width, planner.doorWidth, opens), arrival.opening.width, closes);
         return { ...base, opening: { longitude: wrapDegrees(openFrom + wrapDegrees(openLon - openFrom) * opens), width }, rotation: rotationAt(time) };
       };
-      const drift = options.velocity;
-      const positionAt = (time: number, rotation: number): { position: Vec3; lon: number } => {
-        const spot = blendPosition(path, path.blend(easeTravel(time / duration, RAMP)), longitudes(rotation));
-        if (!drift || time >= SETTLE) return spot;
-        const carried = convertFrame(scale(drift, time * (1 - time / SETTLE) ** 2), a.pose.frame, 'fixed', rotation);
-        return { position: add(spot.position, carried), lon: spot.lon };
+      const spotAt = (time: number, start: number) => blendPosition(path, path.blend(easeFrom((time / duration - before) / share, start)), longitudes(rotationAt(time)));
+      /** Vitesse de départ de la trajectoire, dans le référentiel de la caméra. */
+      const departure = (start: number): Vec3 => scale(sub(convertFrame(spotAt(INSTANT, start).position, 'fixed', frame, rotationAt(INSTANT)), convertFrame(spotAt(0, start).position, 'fixed', frame, rotationAt(0))), 1 / INSTANT);
+      // La part de l'élan qui va dans le sens du trajet lance la caméra dessus ; le reste s'amortit à côté.
+      let start = 0, drift: Vec3 | null = null;
+      if (live && length(speed) > 0) {
+        if (before === 0) {
+          const still = departure(0), way = sub(departure(1), still), square = dot(way, way);
+          if (square > 0) start = clamp(dot(sub(speed, still), way) / square, 0, FASTEST_START);
+        }
+        drift = sub(speed, departure(start));
+      }
+      return {
+        duration, path, settle, stateAt,
+        placeAt(time, rotation) {
+          const spot = spotAt(time, start);
+          return drift ? { position: add(spot.position, convertFrame(scale(drift, glide(time, settle, settled)), frame, 'fixed', rotation)), lon: spot.lon } : spot;
+        },
       };
+    };
+
+    /** Regard le long d'un trajet ; `kept` : voir KEPT. */
+    const look = ({ placeAt, settle }: Course, [keptStart, keptEnd]: readonly [number, number], [gazeFrom, gazeTo]: readonly [number, number]): (time: number, rotation: number, place: Place) => Pose => {
       /** Regards de départ et d'arrivée à un instant, rapportés à la position du moment. */
-      const looksAt = (rotation: number, position: Vec3, lon: number): readonly [Quat, Quat] => {
+      const looksAt = (rotation: number, { position, lon }: Place): readonly [Quat, Quat] => {
         const out = radial(lon), along = east(lon), carry = (v: Vec3): Vec3 => [v[0], out[1] * v[1] + along[1] * v[2], out[2] * v[1] + along[2] * v[2]];
-        const look = (e: typeof a): Quat => {
-          const own = carry(e.look), aim = e.reach > AIMED_FROM ? sub(convertFrame(e.pose.target, e.pose.frame, 'fixed', rotation), position) : own;
-          return orientation(position, add(position, addScaled(aim, own, KEPT)), carry(e.up));
+        const facingOf = (e: typeof a, kept: number): Quat => {
+          const own = carry(e.look), aimed = e.reach > AIMED_FROM && kept < Infinity, aim = aimed ? sub(convertFrame(e.pose.target, e.pose.frame, 'fixed', rotation), position) : own;
+          return orientation(position, add(position, aimed ? addScaled(aim, own, kept) : own), carry(e.up));
         };
-        return [look(a), look(b)];
+        return [facingOf(a, keptStart), facingOf(b, keptEnd)];
       };
       // Deux quaternions opposés sont la même orientation : on les suit d'un instant à l'autre, et l'on choisit le plus court chemin à mi-parcours.
       const tracks: (readonly [Quat, Quat])[] = [];
       for (let i = 0; i <= TURNS; i++) {
-        const time = duration * i / TURNS, rotation = rotationAt(time), { position, lon } = positionAt(time, rotation), now = looksAt(rotation, position, lon), last = tracks[i - 1];
+        const time = duration * i / TURNS, rotation = rotationAt(time), now = looksAt(rotation, placeAt(time, rotation)), last = tracks[i - 1];
         tracks.push(last ? [facing(now[0], last[0]), facing(now[1], last[1])] : now);
       }
       const side = agree(...tracks[TURNS / 2]) < 0 ? -1 : 1;
+      const plain = (time: number, rotation: number, place: Place): Pose => {
+        const t = time / duration, w = smoothstep(0, 1, t), gaze = smoothstep(gazeFrom, gazeTo, t), { position } = place;
+        const [startLook, endLook] = looksAt(rotation, place), known = tracks[Math.round(t * TURNS)], toward = facing(endLook, known[1]);
+        const q = slerp(facing(startLook, known[0]), side < 0 ? [-toward[0], -toward[1], -toward[2], -toward[3]] : toward, gaze), reach = a.reach * (b.reach / a.reach) ** w;
+        return {
+          position, target: addScaled(position, rotateByQuaternion([0, 0, -1], q), reach), up: rotateByQuaternion([0, 1, 0], q),
+          fov: 2 * Math.atan(lerp(Math.tan(from.pose.fov * Math.PI / 360), Math.tan(end.fov * Math.PI / 360), w)) * 180 / Math.PI, frame: 'fixed',
+        };
+      };
+      if (!live) return plain;
+      const poseAt = (time: number): Pose => { const rotation = rotationAt(time); return convertPose(plain(time, rotation, placeAt(time, rotation)), frame, rotation); };
+      const sway = sub(spin, scale(turnBetween(poseAt(0), poseAt(INSTANT)), 1 / INSTANT));
+      return (time, rotation, place) => {
+        const pose = plain(time, rotation, place), { position } = pose, left = glide(time, settle, duration), turn = convertFrame(scale(sway, left), frame, 'fixed', rotation);
+        return { ...pose, target: add(position, turned(sub(pose.target, position), turn)), up: turned(pose.up, turn), fov: 2 * Math.atan(Math.max(0.01, opened(pose) + widening * left)) / DEG };
+      };
+    };
+    type Look = ReturnType<typeof look>;
+    /** Défaut d'un regard : ses changements de sens d'abord, son plus vif mouvement ensuite. Nul s'il n'y a rien à redire. */
+    const flaw = ({ placeAt }: Course, view: Look): number => {
+      const span = Math.max(1, Math.round(TURN_WINDOW / duration * GAZE_CHECKS)), turns: Vec3[] = [];
+      let previous: Pose | null = null, worst = 0, reversals = 0;
+      for (let i = 0; i <= GAZE_CHECKS; i++) {
+        const time = duration * i / GAZE_CHECKS, rotation = rotationAt(time), pose = view(time, rotation, placeAt(time, rotation));
+        if (previous) { const turn = scale(turnBetween(previous, pose), GAZE_CHECKS / duration); turns.push(turn); worst = Math.max(worst, length(turn)); }
+        previous = pose;
+      }
+      for (let i = span; i < turns.length; i++) {
+        const one = length(turns[i - span]), two = length(turns[i]);
+        if (one > SLOW_TURN && two > SLOW_TURN && dot(turns[i - span], turns[i]) < -0.5 * one * two) reversals++;
+      }
+      return reversals * 1000 + Math.max(0, worst - WHIP);
+    };
+
+    const travelAlong = (course: Course): Transition => {
+      let best: Look | null = null, least = Infinity;
+      search: for (const span of GAZE_SPANS) for (const kept of KEPT) {
+        const candidate = look(course, kept, span), defect = flaw(course, candidate);
+        if (defect < least) { best = candidate; least = defect; }
+        if (defect === 0) break search;
+      }
+      const view = best ?? look(course, KEPT[2], GAZE_SPANS[0]), { path, stateAt, placeAt } = course;
       return {
         duration, kind: 'path', path,
         at(time) {
           if (time >= duration) return after(time);
           if (time <= 0) return { pose: from.pose, state: from.state };
-          const state = stateAt(time), rotation = state.rotation, { position, lon } = positionAt(time, rotation), t = time / duration, w = smoothstep(0, 1, t);
-          const [startLook, endLook] = looksAt(rotation, position, lon), known = tracks[Math.round(t * TURNS)], toward = facing(endLook, known[1]);
-          const q = slerp(facing(startLook, known[0]), side < 0 ? [-toward[0], -toward[1], -toward[2], -toward[3]] : toward, w), reach = a.reach * (b.reach / a.reach) ** w;
-          const fixed: Pose = {
-            position, target: addScaled(position, rotateByQuaternion([0, 0, -1], q), reach), up: rotateByQuaternion([0, 1, 0], q),
-            fov: 2 * Math.atan(lerp(Math.tan(from.pose.fov * Math.PI / 360), Math.tan(end.fov * Math.PI / 360), w)) * 180 / Math.PI, frame: 'fixed',
-          };
-          return { state, pose: convertPose(fixed, end.frame, rotation) };
+          const state = stateAt(time), { rotation } = state;
+          return { state, pose: convertPose(view(time, rotation, placeAt(time, rotation)), end.frame, rotation) };
         },
       };
     };
@@ -177,31 +298,44 @@ export function createTransitions(ark: Ark) {
     // D'abord un trajet libre dans tous les états traversés ; à défaut, dans le seul état d'arrivée, si la place se fait à temps (la glace qui fond).
     for (const crossed of states.length > 1 ? [states, [arrival]] : [states]) {
       for (const path of planner.plans(stops, (anchors) => unwrapped(anchors)(middle).map((lon) => lon - middle), crossed, openLon, options.route)) {
-        const candidate = follow(path);
-        if (isSafe(candidate)) return candidate;
+        for (const settle of live ? SETTLES : SETTLES.slice(0, 1)) {
+          const course = follow(path, settle);
+          if (isSafe(course, from, after(duration))) return travelAlong(course);
+        }
       }
     }
     return fade;
   }
 
   /** Vérification en volume, avec le relief, l'ouverture et les états réels : ni paroi traversée, ni sol, ni axe. */
-  function isSafe(transition: Transition): boolean {
-    let previous: Shot | null = null;
-    const first = transition.at(0), last = transition.at(transition.duration);
+  function isSafe({ stateAt, placeAt, duration }: Course, first: Shot, last: Shot): boolean {
+    let previous: Vec3 | null = null;
     const nearest = Math.min(MIN_CLEARANCE, 0.5 * clearance(first), 0.5 * clearance(last));
-    const checks = Math.max(CHECKS, Math.ceil(transition.duration * CHECKS_PER_SECOND));
+    const checks = Math.max(CHECKS, Math.ceil(duration * CHECKS_PER_SECOND));
     for (let i = 0; i <= checks; i++) {
-      const shot = transition.at(transition.duration * i / checks), pose = convertPose(shot.pose, 'body', shot.state.rotation), here = { pose, state: shot.state };
-      if (below(here) || (i > 0 && i < checks && clearance(here) < nearest)) return false;
-      if (previous && ark.crossesShell(previous.pose.position, pose.position, 'body', shot.state)) return false;
+      const state = i === 0 ? first.state : i === checks ? last.state : stateAt(duration * i / checks), { rotation } = state;
+      const here = i === 0 || i === checks ? convertPose((i ? last : first).pose, 'body', rotation).position : convertFrame(placeAt(duration * i / checks, rotation).position, 'fixed', 'body', rotation);
+      if (below(here, state) || (i > 0 && i < checks && room(here, 'body', state) < nearest)) return false;
+      if (previous && ark.crossesShell(previous, here, 'body', state)) return false;
       previous = here;
     }
     return true;
   }
-  const clearance = ({ pose, state }: Shot): number => ark.obstacleDistance(pose.position, pose.frame, state);
+  /**
+   * Place libre autour d'un point. Face au secteur ouvert, le modèle mesure la distance à ses bords même là où il n'y a pas de paroi : loin du
+   * sol, celle aux parois refermées est plus juste, et jamais trop grande puisque ouvrir ne fait qu'ôter de la matière.
+   */
+  function room(point: Vec3, at: Frame, state: ArkState): number {
+    const found = ark.obstacleDistance(point, at, state);
+    if (state.opening.width <= 0) return found;
+    const body = convertFrame(point, at, 'body', state.rotation);
+    if (!ark.inOpening(toPolar(body).lon, state) || ark.region(body) === 'wall') return found;
+    return Math.max(found, ark.obstacleDistance(body, 'body', { ...state, opening: { ...state.opening, width: 0 } }));
+  }
+  const clearance = ({ pose, state }: Shot): number => room(pose.position, pose.frame, state);
   /** Sous le sol, ou dans le soleil intérieur. */
-  function below({ pose, state }: Shot): boolean {
-    const p = convertPose(pose, 'body', state.rotation).position, q = toPolar(p), { size, terrainAltitude, sourceRadius } = ark.geometry;
+  function below(p: Vec3, state: ArkState): boolean {
+    const q = toPolar(p), { size, terrainAltitude, sourceRadius } = ark.geometry;
     if (ark.region(p) !== 'habitat') return false;
     return (!ark.inOpening(q.lon, state) && size.seaRadius - q.r < terrainAltitude(q.lon, q.x)) || (Math.abs(q.x) < size.sourceHalf && q.r < sourceRadius(q.x));
   }
@@ -215,11 +349,4 @@ function inverseEase(v: number): number {
   let lo = 0, hi = 1;
   for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (easeTravel(mid, RAMP) < v) lo = mid; else hi = mid; }
   return (lo + hi) / 2;
-}
-
-/** Vitesse de la caméra dans son référentiel, par différence, pour enchaîner sans à-coup. */
-export function shotVelocity(before: Shot, after: Shot, seconds: number): Vec3 {
-  if (seconds <= 0) return [0, 0, 0];
-  const old = convertPose(before.pose, after.pose.frame, before.state.rotation);
-  return scale(sub(after.pose.position, old.position), 1 / seconds);
 }

@@ -12,11 +12,26 @@ export class PoseCamera extends Camera {
   private readonly lookUp = new Vector3(0, 1, 0);
   private readonly poseMatrix = Matrix.Identity();
 
+  /** Cadrage dans la zone libre : agrandissement, et décalage en coordonnées normalisées. */
+  private zoom = 1;
+  private shiftX = 0;
+  private shiftY = 0;
+
   constructor(name: string, scene: Scene) {
     super(name, Vector3.Zero(), scene);
     this.minZ = NEAR;
     this.maxZ = FAR;
+    // Le moteur recalcule la projection quand il le juge bon : le cadrage s'y remet à chaque fois.
+    this.onProjectionMatrixChangedObservable.add(() => {
+      const { zoom, shiftX, shiftY } = this, m = this._projectionMatrix;
+      if (zoom === 1 && shiftX === 0 && shiftY === 0) return;
+      m.multiplyAtIndex(0, zoom); m.multiplyAtIndex(5, zoom);
+      // En main droite, la profondeur d'un point est l'opposé de son z : le décalage aussi.
+      m.addAtIndex(8, -shiftX); m.addAtIndex(9, -shiftY);
+    });
   }
+  /** À suivre de `place`. */
+  frame(zoom: number, shiftX: number, shiftY: number): void { this.zoom = zoom; this.shiftX = shiftX; this.shiftY = shiftY; }
 
   place(position: Vec3, forward: Vec3, up: Vec3, fov: number): void {
     this.position.set(position[0], position[1], position[2]);

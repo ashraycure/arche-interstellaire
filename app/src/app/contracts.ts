@@ -235,6 +235,13 @@ export interface TransitionSpec {
   readonly through: readonly PointSpec[];
 }
 
+/** Expression du texte d'une étape, et l'élément qu'elle désigne. */
+export interface TextLink { readonly element: string; readonly fr: string; readonly en: string }
+/** Chiffre clé : un paramètre de la documentation, multiplié au besoin et écrit dans une unité ; ou un texte, faute de paramètre. */
+export type KeyFigure =
+  | { readonly name: LocalizedText; readonly parameter: string; readonly factor: number; readonly unit: string | null; readonly digits: number; /** Le nom dit l'unité. */ readonly bare: boolean }
+  | { readonly name: LocalizedText; readonly value: LocalizedText };
+
 /** Étape du parcours guidé. La transition est celle qui mène à l'étape depuis la précédente. */
 export interface Step {
   readonly id: string;
@@ -242,8 +249,14 @@ export interface Step {
   readonly chapter: string;
   readonly title: LocalizedText;
   readonly text: LocalizedText;
-  /** Fiche ouverte par « en savoir plus ». */
+  /** Ce que montre « En savoir plus » : trois à six phrases ou un peu plus, en paragraphes séparés par une ligne vide. */
+  readonly detail: LocalizedText;
+  /** Élément principal de l'étape. */
   readonly element: string | null;
+  /** Mots du texte qui désignent un élément : chacun s'y trouve une fois, dans chaque langue. */
+  readonly links: readonly TextLink[];
+  /** Chiffres clés, trois au plus. */
+  readonly figures: readonly KeyFigure[];
   readonly view: ViewSpec;
   readonly state: StateSpec;
   readonly transition: TransitionSpec;
@@ -315,6 +328,14 @@ export interface PickResult {
   readonly frame: Frame;
 }
 
+/** Marges de l'écran occupées par l'habillage, en pixels CSS. */
+export interface ChromeInsets { readonly left: number; readonly top: number; readonly right: number; readonly bottom: number }
+/**
+ * Point d'ancrage d'un élément à l'écran, en pixels CSS. `visible` : dans le champ et dans la zone que l'habillage laisse libre, même si une
+ * autre pièce le cache ; `occluded` : une autre pièce le cache. Les deux faux : rien à montrer pour ce cas-là.
+ */
+export interface LabelPlacement { element: string; x: number; y: number; visible: boolean; occluded: boolean }
+
 /**
  * Ce que le rendu réalise et que le reste emploie. Il reçoit une pose et un état complets, et ne décide de rien :
  * ni animation, ni horloge. `setPose` et `setState` notent ; `render` applique et dessine.
@@ -340,6 +361,15 @@ export interface Viewer {
   settle(): Promise<void>;
   /** Pièce sous un point de l'écran, en pixels CSS depuis le coin haut gauche ; `null` dans le vide. */
   pick(x: number, y: number): Promise<PickResult | null>;
+  /**
+   * Le sujet se cadre dans la zone que les marges laissent libre. Dehors, rien d'autre que le fond d'étoiles ne se dessine sous la marge
+   * gauche ; dedans, l'image passe dessous. Appliqué tel quel : qui l'appelle anime le passage d'une valeur à l'autre.
+   */
+  setInsets(insets: ChromeInsets): void;
+  /** Ancrage de chaque élément demandé pour la dernière image dessinée ; `visible` faux s'il est caché ou hors champ. Remplit `out`, sans rien allouer. */
+  anchors(elements: readonly string[], out: LabelPlacement[]): void;
+  /** Met un élément en avant dans l'image ; `null` pour aucun. */
+  highlight(element: string | null): void;
   /** Comptes de la dernière image dessinée. */
   counters(): Counters;
   dispose(): void;

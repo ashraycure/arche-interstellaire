@@ -3,6 +3,7 @@ import type { ArkState, Frame, Pose, Vec3 } from '../app/contracts.ts';
 import {
   add, addScaled, type Ark, bodyToFixed, clamp, convertFrame, convertPose, cross, dot, length, normalize, polarPoint, poseBasis, radial, rotateAround, scale, toPolar,
 } from '../model/index.ts';
+import { allowedShare, createRoom, MARGIN } from '../tour/room.ts';
 
 /** Réglages du pilotage. Vitesses en m/s, angles en radians. */
 const RULE = {
@@ -13,13 +14,23 @@ const RULE = {
   eye: 1.7, wall: 2,
   /** Temps que met la caméra à prendre ou quitter la rotation du corps, en secondes ; distance à la coque où un corps ouvert l'entraîne. */
   grip: 1.2, near: 1500,
+  /** « Se déplacer » : un élan parcourt une part de la place libre, entre deux bornes en mètres ; part parcourue par seconde au clavier ; retard sur le geste. */
+  stride: 0.3, strides: [0.6, 6000], keyStride: 1.1, strideLag: 0.14,
+  /** Largeur d'un déplacement de côté d'une hauteur d'image, en parts de la place libre, et bornes en mètres. */
+  sidestep: 2, sidesteps: [4, 20000] as const,
 };
 /** Commandes, chacune de -1 à 1 ; `look` : déplacement de la souris en pixels depuis le dernier appel. */
 export interface FlightInput {
   readonly forward: number; readonly right: number; readonly rise: number; readonly yaw: number; readonly pitch: number;
   readonly look: readonly [number, number]; readonly boost: boolean; readonly factor: number;
+  /** « Se déplacer » : élans donnés par la molette depuis le dernier appel, positifs vers l'avant. */
+  readonly advance: number;
+  /** « Se déplacer » : déplacement de côté, en hauteurs d'image (vers la droite, vers le bas : l'image suit la main). */
+  readonly pan: readonly [number, number];
 }
-export const REST: FlightInput = { forward: 0, right: 0, rise: 0, yaw: 0, pitch: 0, look: [0, 0], boost: false, factor: 1 };
+/** `ship` : piloter, avec une allure. `stroll` : se déplacer, par élans ; la caméra freine et s'arrête devant un obstacle, sans glisser. */
+export type FlightMode = 'ship' | 'stroll';
+export const REST: FlightInput = { forward: 0, right: 0, rise: 0, yaw: 0, pitch: 0, look: [0, 0], boost: false, factor: 1, advance: 0, pan: [0, 0] };
 
 export interface Flight {
   /** Avance de `seconds` secondes. `state` : l'état du moment, rotation comprise. */
@@ -30,11 +41,31 @@ export interface Flight {
   readonly frame: Frame;
 }
 
-export function createFlight(ark: Ark, pose: Pose, state: ArkState): Flight {
+export function createFlight(ark: Ark, pose: Pose, state: ArkState, mode: FlightMode = 'ship'): Flight {
   const { size, sourceRadius, capAirAt, terrainAltitude } = ark.geometry;
   // La caméra est tenue dans le repère fixe et entraînée par le corps d'une part `grip` : entrer dans l'arche ou en sortir ne donne aucun à-coup.
   const start = convertPose(pose, 'fixed', state.rotation), basis = poseBasis(start);
   let position = start.position, forward = basis.forward, up = basis.up, velocity: Vec3 = [0, 0, 0], rotation = state.rotation, grip = pose.frame === 'body' ? 1 : 0;
+
+  const roomAt = createRoom(ark), margin = Math.min(MARGIN, Math.max(roomAt(pose.position, pose.frame, state), 0.2) / 2);
+  /** « Se déplacer » : ce qu'il reste à parcourir, en mètres, et arrêt contre un obstacle. */
+  let pending: Vec3 = [0, 0, 0], resting = false;
+
+  /** Avance par élans, tout droit, en freinant devant un obstacle. */
+  function stride(seconds: number, { advance, forward: held, pan }: FlightInput, s: ArkState): void {
+    const free = roomAt(position, 'fixed', s), reach = clamp(free, RULE.strides[0] / RULE.stride, RULE.strides[1] / RULE.stride), side = clamp(free * RULE.sidestep, ...RULE.sidesteps);
+    const ahead = reach * (advance * RULE.stride + held * RULE.keyStride * seconds);
+    velocity = [0, 0, 0];
+    if (ahead !== 0 || pan[0] !== 0 || pan[1] !== 0) { const right = normalize(cross(forward, up)); pending = add(pending, add(scale(forward, ahead), add(scale(right, -pan[0] * side), scale(up, pan[1] * side)))); }
+    const left = length(pending);
+    if (left === 0) return;
+    const move = scale(pending, left < 1e-3 ? 1 : 1 - Math.exp(-seconds / RULE.strideLag)), start = position;
+    const part = allowedShare((t) => roomAt(addScaled(start, move, t), 'fixed', s), length(move), margin, resting);
+    resting = part === 0;
+    position = addScaled(start, move, part);
+    velocity = scale(move, seconds > 0 ? part / seconds : 0);
+    pending = scale(addScaled(pending, move, -part), part === 1 ? 1 : part);
+  }
 
   const bodyPoint = (p: Vec3, s: ArkState): Vec3 => convertFrame(p, 'fixed', 'body', s.rotation);
   const inHabitat = (s: ArkState): boolean => ark.region(bodyPoint(position, s)) === 'habitat';
@@ -54,6 +85,8 @@ export function createFlight(ark: Ark, pose: Pose, state: ArkState): Flight {
     return r === q.r && x === q.x ? p : bodyToFixed(polarPoint(x, r, q.lon), s.rotation);
   }
 
+  const carriedPose = (s: ArkState): Pose => convertPose({ position, target: add(position, forward), up, fov: pose.fov, frame: 'fixed' }, grip > 0.5 ? 'body' : 'fixed', s.rotation);
+
   return {
     get speed() { return length(velocity); },
     get frame() { return grip > 0.5 ? 'body' : 'fixed'; },
@@ -63,7 +96,7 @@ export function createFlight(ark: Ark, pose: Pose, state: ArkState): Flight {
       grip += ((carried(s) ? 1 : 0) - grip) * (1 - Math.exp(-step / RULE.grip));
       if (inHabitat(s) && grip > 0.999) grip = 1;
       const drag = (v: Vec3): Vec3 => bodyToFixed(v, turned * grip);
-      position = drag(position); forward = drag(forward); up = drag(up); velocity = drag(velocity);
+      position = drag(position); forward = drag(forward); up = drag(up); velocity = drag(velocity); pending = drag(pending);
 
       // Regard. Dedans, la verticale du lieu va vers l'axe ; dehors, le haut est celui de la caméra, l'horizon étant l'axe de l'arche.
       const inside = inHabitat(s), vertical: Vec3 | null = inside ? scale(radial(toPolar(position).lon), -1) : null;
@@ -80,6 +113,7 @@ export function createFlight(ark: Ark, pose: Pose, state: ArkState): Flight {
       if (level) up = normalize(addScaled(up, level, 1 - Math.exp(-RULE.roll * step)));
       right = normalize(cross(forward, up)); up = cross(right, forward); forward = normalize(forward);
 
+      if (mode === 'stroll') { stride(step, input, s); return carriedPose(s); }
       const clearance = ark.obstacleDistance(position, 'fixed', s), slowest = RULE.slowest[inside ? 'body' : 'fixed'];
       const pace = clamp(clearance * RULE.perMetre, slowest, RULE.fastest) * input.factor * (input.boost ? RULE.boost : 1);
       let wish = add(add(scale(forward, input.forward), scale(right, input.right)), scale(vertical ?? up, input.rise));
@@ -99,8 +133,7 @@ export function createFlight(ark: Ark, pose: Pose, state: ArkState): Flight {
         position = next; velocity = v;
         break;
       }
-      const fixed: Pose = { position, target: add(position, forward), up, fov: pose.fov, frame: 'fixed' };
-      return convertPose(fixed, grip > 0.5 ? 'body' : 'fixed', s.rotation);
+      return carriedPose(s);
     },
   };
 }

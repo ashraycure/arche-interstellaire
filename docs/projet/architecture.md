@@ -72,7 +72,7 @@ Source unique : `docs/arche/parametres/*.yaml` (format : `briefs/1.7-arbitrage.m
 
 - `genere/parametres.json` : pour chaque identifiant, la valeur **en SI** (ou telle quelle si elle n'est pas un nombre : liste, table, texte), l'unité d'affichage, la confiance, la condition, la formule. C'est ce que le modèle et le simulateur chargent au démarrage.
 - `genere/details/<domaine>.json` : nom, note, sources, historique ; chargé à la demande, quand une fiche s'ouvre.
-- `genere/carte.json`, `milieux.json`, `nomenclature.json` : cases du sol recalées sur le pavage, milieux naturels, éléments.
+- `genere/carte.json`, `fleuve.json`, `milieux.json`, `nomenclature.json` : cases de la carte du projet (pavage fermé, décision D91), tracé du fleuve, milieux naturels, éléments.
 
 Le modèle lit une cote par `param('corps.rayon')` ; un identifiant inconnu est une erreur à la compilation, jamais une valeur par défaut.
 
@@ -209,7 +209,7 @@ En option, depuis n'importe quelle étape. Un seul pilote en mode arcade, dont l
 
 ## 8. Interface
 
-HTML et CSS par-dessus le canevas ; aucun texte n'est dessiné dans la scène 3D. Au démarrage : le titre, le crédit « une arche imaginée par Gilgamesh d'Uruk (alias Gilga) » avec le lien vers son fil, visible dès le premier écran et rappelé dans le panneau d'information ; le texte de l'étape ; Suivant et Précédent ; la frise des chapitres ; le choix de la langue ; l'entrée en vol libre ; la liste des points d'intérêt. Un élément désigné à la souris montre son nom ; « en savoir plus » ouvre sa fiche.
+HTML et CSS par-dessus le canevas ; aucun texte n'est dessiné dans la scène 3D. Au démarrage : le titre, le crédit « une arche imaginée par Gilgamesh d'Uruk » avec le lien vers son fil, visible dès le premier écran et rappelé dans le panneau d'information ; le texte de l'étape ; Suivant et Précédent ; la frise des chapitres ; le choix de la langue ; l'entrée en vol libre ; la liste des points d'intérêt. Un élément désigné à la souris montre son nom ; « en savoir plus » ouvre sa fiche.
 
 Tout se fait au clavier ; les contrastes et les tailles de texte suivent les recommandations d'accessibilité usuelles. Langue : celle du navigateur si c'est le français, l'anglais sinon ; le choix du visiteur est gardé.
 
@@ -227,7 +227,7 @@ Les catalogues sont établis à l'étape P2 ; l'affichage vient à l'étape des 
 |---|---|
 | Ordinateur de bureau avec une carte graphique dédiée de milieu de gamme de cinq ans d'âge, 1920×1080 | 60 images par seconde en qualité `haut`, sans à-coup |
 | Ordinateur portable à carte graphique intégrée de cinq ans d'âge, 1920×1080 | 30 images par seconde au moins en qualité `bas`, parcours guidé entier |
-| Téléphone | souhaité ; abandonné s'il impose de dégrader la version ordinateur |
+| Téléphone | hors périmètre (décision D95) : aucune disposition ni mesure dédiée |
 
 ### 10.2 Seuils mesurés à chaque étape
 

@@ -4,12 +4,13 @@ import type {
 } from '../app/contracts.ts';
 import type { ParameterTable } from './parameters.ts';
 
-/** Case du sol, recalée sur le pavage du projet. */
-export interface Cell {
+/** Case du sol, telle qu'elle est compilée : sa place sur le pavage du projet, sans cote en mètres. */
+export interface MapCell {
   /** `CH-03-07` : compartiment, colonne, rangée. Voir docs/arche/carte/LISEZMOI.md. */
   readonly id: string;
   readonly lon: number;
-  readonly x: number;
+  /** Rangées depuis l'équateur, positif vers le nord. */
+  readonly rank: number;
   readonly nature: 'terre' | 'eau_douce' | 'ocean' | 'relief' | 'ilot' | 'ville';
   /** Identifiant d'un milieu naturel, ou chaîne vide. */
   readonly biome: string;
@@ -17,9 +18,14 @@ export interface Cell {
   readonly tile: boolean;
   /** Posée sur le pavage, ou flottante. */
   readonly onGrid: boolean;
-  /** Taille par rapport à une plate-forme entière : un objet hors pavage est réduit s'il mordrait sur une voisine. */
+  /** Taille par rapport à une plate-forme entière : une île du lac est réduite s'il le faut, pour ne pas mordre sur la rive. */
   readonly scale: number;
 }
+/** La même, placée par le modèle : `x` en mètres, positif vers le nord. */
+export interface Cell extends MapCell { readonly x: number }
+
+/** Point du fleuve, d'amont en aval : lit le long des côtés des cases, traversée d'un lac, ou voûte sous un relief. */
+export interface RiverPoint { readonly reach: string; readonly kind: 'bed' | 'lake' | 'vault'; readonly lon: number; readonly rank: number }
 
 export interface Biome {
   readonly id: string;
@@ -46,7 +52,7 @@ export interface Tessellation {
   readonly aroundStep: number;
   readonly hullAlong: number; readonly capRings: number; readonly columnAlong: number; readonly sourceAlong: number;
   readonly iceAlong: number; readonly sphereAround: number; readonly mastSides: number; readonly mastAlong: number;
-  readonly cableSides: number; readonly tile: number; readonly reliefAlong: number; readonly reliefAcross: number;
+  readonly cableSides: number; readonly tile: number; readonly vaultArch: number;
   readonly oceanAlong: number; readonly veilAlong: number; readonly veilAcross: number; readonly tentAcross: number; readonly tentAlong: number;
   readonly dishRings: number; readonly dishSides: number;
 }
@@ -64,8 +70,8 @@ export interface QualitySettings {
 }
 
 export interface LightSettings {
-  /** Extinction du voile d'air, par mètre, et sa couleur linéaire. */
-  readonly airExtinction: number; readonly airColor: Vec3;
+  /** Extinction du voile d'air, par mètre, une valeur par couleur, et radiance de l'air sous une épaisseur infinie. Linéaires. */
+  readonly airExtinction: Vec3; readonly airColor: Vec3;
   /** Éclairement de référence E0 : à π, un blanc diffus en pleine lumière renvoie une radiance de 1. */
   readonly interiorIntensity: number; readonly interiorColor: Vec3;
   readonly interiorAmbient: number; readonly interiorAmbientColor: Vec3;
@@ -78,6 +84,18 @@ export interface LightSettings {
   readonly starCount: number; readonly starBrightness: number;
 }
 
+/** Dessin des reliefs. Parts sans dimension, longueurs en mètres. */
+export interface ReliefSettings {
+  /** Terrasses par versant, et part de leur largeur qui est plate ; versant en terrasses ou versant abrupt. */
+  readonly gentle: FlankSettings; readonly steep: FlankSettings;
+  readonly steepFlanks: readonly (readonly [longitude: number, flank: 'west' | 'east'])[];
+  /** Irrégularité des bords et des niveaux, de 0 à 1 ; creux des cols sous les sommets ; facettes par contrefort ; largeur du ravin entre deux contreforts. */
+  readonly ragged: number; readonly saddle: number; readonly facets: number; readonly ravine: number;
+  /** Voûte du fleuve ; `frame` : taille de sa façade, en part de la sienne. */
+  readonly vault: { readonly width: number; readonly height: number; readonly frame: number };
+}
+export interface FlankSettings { readonly terraces: number; readonly tread: number }
+
 /** Choix de dessin de la maquette, en mètres sauf mention. */
 export interface ModelSettings {
   /** Recul de la corolle et du bouclier d'eau, avance de la glace : règle pour le modèle du document 02. */
@@ -86,8 +104,10 @@ export interface ModelSettings {
   readonly silhouetteCell: string; readonly silhouetteHeight: number;
   /** Rayons des traits dont la documentation ne donne pas l'épaisseur. */
   readonly cageRodRadius: number; readonly cageRingRadius: number; readonly bearingRingRadius: number; readonly cabinLineRadius: number;
+  /** Segments droits d'un anneau de la cage ou du palier. */
+  readonly ringSegments: number;
   readonly cellRim: number; readonly cellDepth: number; readonly slabFloorDepth: number;
-  readonly reliefTerraces: number;
+  readonly relief: ReliefSettings;
   /** Creux d'un miroir, en part de son diamètre. */
   readonly dishDepth: number;
   readonly city: { readonly pitch: number; readonly size: readonly [number, number]; readonly storey: number; readonly radius: number; readonly colors: readonly string[] };
@@ -143,7 +163,8 @@ export interface Content {
 /** Tout ce que le modèle lit. */
 export interface Dataset {
   readonly parameters: ParameterTable;
-  readonly cells: readonly Cell[];
+  readonly cells: readonly MapCell[];
+  readonly river: readonly RiverPoint[];
   readonly biomes: readonly Biome[];
   readonly nomenclature: readonly NomenclatureElement[];
   readonly content: Content;

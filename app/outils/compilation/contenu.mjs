@@ -1,5 +1,6 @@
 // Contenu écrit à la main : validation, traduction des champs, références croisées.
 import { parseFormula, evaluateFormula } from '../../src/data/formula.ts';
+import { isKnownUnit } from '../../src/data/units.ts';
 import { nominalValue, parameterScope } from './parametres.mjs';
 import { elementsFile, interfaceFile, pointsFile, representationFiles, tourFile } from './schemas-contenu.mjs';
 
@@ -27,6 +28,22 @@ export function compileContent(folders, { table, nomenclature, cells, errors, mi
       const where = `${label}, ${step.id}`;
       newStep(step.id, where); needElement(step.element, where); checkView(step.view, where);
       for (const point of step.transition?.through ?? []) if (point.cell && !cellIds.has(point.cell)) errors.push(`${where} : case inconnue « ${point.cell} »`);
+      // Mots liés : chaque expression se trouve une fois, telle quelle, dans le texte de sa langue, sans en chevaucher une autre.
+      for (const language of ['fr', 'en']) {
+        const taken = [];
+        for (const link of step.links ?? []) {
+          const phrase = link[language], body = step.text?.[language] ?? '', at = body.indexOf(phrase);
+          if (at < 0 || body.indexOf(phrase, at + 1) >= 0) errors.push(`${where}, liens : « ${phrase} » doit se trouver une fois, et une seule, dans le texte ${language}`);
+          else if (taken.some(([from, to]) => at < to && at + phrase.length > from)) errors.push(`${where}, liens : « ${phrase} » en chevauche un autre`);
+          else taken.push([at, at + phrase.length]);
+        }
+      }
+      for (const link of step.links ?? []) needElement(link.element, `${where}, liens`);
+      if ((step.figures ?? []).length > 3) errors.push(`${where} : trois chiffres au plus`);
+      for (const { parameter, unit } of step.figures ?? []) if (parameter !== undefined) {
+        if (typeof table[parameter]?.value !== 'number') errors.push(`${where}, chiffres : paramètre inconnu ou sans nombre « ${parameter} »`);
+        else if (unit && !isKnownUnit(unit)) errors.push(`${where}, chiffres : unité inconnue « ${unit} »`);
+      }
       steps.push({ ...step, chapter: chapter.id });
     }
   }

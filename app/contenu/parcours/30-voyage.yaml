@@ -6,7 +6,20 @@ etapes:
     texte:
       fr: "L'arche a grandi près d'un astéroïde, à la distance de Jupiter. Elle part vers une autre étoile, ici Epsilon Eridani, à dix années-lumière et demie : 1720 ans de route. La poussée est si faible que personne à bord ne la sent. Au bout d'un siècle, l'arche n'ira encore qu'à 200 km/s."
       en: "The Ark has grown beside an asteroid, as far out as Jupiter. It is leaving for another star, here Epsilon Eridani, ten and a half light-years away: a journey of 1,720 years. The thrust is so gentle that nobody on board can feel it. After a century, the Ark will still be doing only 200 km/s."
+    detail:
+      fr: |-
+        L'arche part de l'endroit où elle a grandi, au-dessus d'un petit corps glacé qui suit l'orbite de Jupiter. Partir de la Terre est exclu : il faudrait d'abord s'arracher à sa pesanteur. Des siècles de chantier ont précédé ce jour, et ce sont les descendants des bâtisseurs qui décident du départ.
+
+        Les moteurs avancent par détonations. On entoure une petite charge de deutérium d'un gros glaçon ; la fusion le vaporise, et des champs magnétiques rejettent cette vapeur vers l'arrière. L'auteur tient lui-même ce moteur pour le grand point d'interrogation de son projet. Il n'y a pas de réglage de puissance : l'arche est à l'arrêt, ou à fond.
+      en: |-
+        The Ark leaves from the place where it grew, above a small icy body that shares Jupiter's orbit. Leaving from Earth is ruled out: it would first have to break free of its gravity. Centuries of building have gone before this day, and it is the builders' descendants who decide to go.
+
+        The engines work by detonations. A small charge of deuterium is wrapped in a large block of ice; fusion vaporises it, and magnetic fields throw the vapour backwards. The author himself regards this engine as the great question mark of his project. There is no throttle: the Ark is either stopped or at full power.
     element: arche
+    chiffres:
+      - {parametre: trajet.distance, unite: al, sans_unite: true, nom: {fr: "années-lumière", en: "light-years"}}
+      - {parametre: trajet.duree, unite: an, sans_unite: true, nom: {fr: "ans de voyage", en: "years under way"}}
+      - {parametre: arche.masse_depart, unite: Gt, nom: {fr: "au départ", en: "at departure"}}
     vue:
       position: {polaire: [-31000, 25000, 58]}
       cible: {polaire: [-8200, 2500, 58]}
@@ -21,7 +34,23 @@ etapes:
     texte:
       fr: "Trois cent quatre-vingts ans ont passé. Les moteurs ont rejeté plus des quatre cinquièmes de la glace, et il n'en reste qu'un disque devant le corps. L'arche va à 1380 km/s. Désormais, la vitesse du jet augmente avec la sienne : vue du point de départ, la matière rejetée reste sur place, et toute l'énergie va au vaisseau."
       en: "Three hundred and eighty years have gone by. The engines have thrown out more than four fifths of the ice, and only a disc is left in front of the body. The Ark is travelling at 1,380 km/s. From now on, the speed of the jet rises with its own: seen from the starting point, the expelled matter stands still, and all the energy goes to the ship."
+    detail:
+      fr: |-
+        Pendant cette première phase, les moteurs ont rejeté 27 tonnes par seconde. La poussée n'a pas changé, mais l'arche est devenue cinq fois plus légère : elle accélère donc cinq fois plus qu'au départ.
+
+        La suite repose sur une règle simple : faire partir le jet exactement à la vitesse de l'arche. Vue du point de départ, la matière rejetée est alors immobile, elle n'emporte aucune énergie, et tout va au vaisseau. Ce réglage était impossible au début : à l'arrêt, il aurait fallu rejeter une quantité infinie de matière. Cette deuxième phase dure 290 ans.
+      en: |-
+        During this first phase, the engines threw out 27 tonnes a second. The thrust has not changed, but the Ark has become five times lighter: so it accelerates five times harder than at departure.
+
+        What comes next rests on a simple rule: making the jet leave at exactly the speed of the Ark. Seen from the starting point, the expelled matter then stands still, carries no energy away, and everything goes to the ship. This setting was impossible at the beginning: from a standstill, an infinite amount of matter would have been needed. This second phase lasts 290 years.
     element: bouclier_carburant
+    liens:
+      - {element: moteur, fr: "Les moteurs", en: "The engines"}
+      - {element: bouclier_carburant, fr: "un disque", en: "a disc"}
+    chiffres:
+      - {parametre: acceleration.vitesse_fin_a1, unite: km/s, nom: {fr: "atteints", en: "reached"}}
+      - {parametre: bouclier_carburant.part_consommee_a1, unite: "%", nom: {fr: "de glace rejetée", en: "of the ice used"}}
+      - {parametre: bouclier_carburant.epaisseur_a2, unite: m, nom: {fr: "de glace restante", en: "of ice left"}}
     vue:
       position: {polaire: [19500, 18500, 84]}
       cible: {polaire: [-8500, 1500, -96]}
@@ -36,7 +65,24 @@ etapes:
     texte:
       fr: "An 670 : l'arche atteint 3000 km/s, un centième de la vitesse de la lumière. Les moteurs s'arrêtent, et elle file sur son élan pendant 420 ans. La corolle refroidit. De la montagne de glace, il reste un disque mince, gardé pour freiner."
       en: "Year 670: the Ark reaches 3,000 km/s, one hundredth of the speed of light. The engines stop, and it coasts for 420 years. The corolla cools down. All that is left of the ice mountain is a thin disc, kept for braking."
+    detail:
+      fr: |-
+        C'est ici que l'arche couvre le plus de chemin : 4,2 années-lumière sur les 10,5 du voyage. Les moteurs ne servent plus qu'à de petites corrections, mais ils doivent pouvoir redémarrer à tout moment pour éviter un obstacle.
+
+        Aller plus vite coûterait trop cher, car il faut aussi s'arrêter : avant de freiner, on doit déjà avoir accéléré toute la matière qui servira à freiner. À ce stade, l'arche ne pèse plus que 37 milliards de tonnes, contre 400 au départ.
+      en: |-
+        This is where the Ark covers the most ground: 4.2 light-years out of the 10.5 of the voyage. The engines are only used for small corrections, but they must be ready to restart at any moment to avoid an obstacle.
+
+        Going faster would cost too much, because the Ark also has to stop: before braking, it must already have accelerated all the matter it will brake with. By now it weighs only 37 billion tonnes, against 400 at departure.
     element: corolle
+    liens:
+      - {element: moteur, fr: "Les moteurs", en: "The engines"}
+      - {element: corolle, fr: "La corolle", en: "The corolla"}
+      - {element: bouclier_carburant, fr: "un disque mince", en: "a thin disc"}
+    chiffres:
+      - {parametre: trajet.vitesse_pointe, unite: km/s, nom: {fr: "de pointe", en: "top speed"}}
+      - {parametre: vol_libre.duree, unite: an, sans_unite: true, nom: {fr: "ans sur son élan", en: "years of coasting"}}
+      - {parametre: bouclier_carburant.epaisseur_vol_libre, unite: m, nom: {fr: "de glace restante", en: "of ice left"}}
     vue:
       position: {polaire: [-21000, 27000, 72]}
       cible: {polaire: [-6900, 2500, 72]}

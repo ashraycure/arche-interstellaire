@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "L'arche interstellaire de Gilgamesh d'Uruk (alias Gilga), en 3D dans le navigateur",
+  "description": "L'arche interstellaire de Gilgamesh d'Uruk, en 3D dans le navigateur",
   "engines": {
     "node": ">=22.18"
   },

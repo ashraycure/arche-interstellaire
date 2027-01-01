@@ -1,482 +1,471 @@
-identifiant,compartiment,rangee,colonne,longitude,distance_equateur,nature,biome,confiance,remarque
-CH-00-01,chaud_humide,1,0,4.0,3730,relief,foret_tropicale_humide,deduit,flanc est du relief de 0°
-CH-00-02,chaud_humide,2,0,4.0,2900,relief,foret_tropicale_humide,deduit,flanc est du relief de 0°
-CH-00-03,chaud_humide,3,0,4.0,2060,relief,foret_tropicale_humide,deduit,flanc est du relief de 0°
-CH-00-04,chaud_humide,4,0,4.0,1230,relief,foret_tropicale_humide,deduit,flanc est du relief de 0°
-CH-00-05,chaud_humide,5,0,4.0,390,relief,foret_tropicale_humide,deduit,flanc est du relief de 0°
-CH-00-06,chaud_humide,6,0,4.0,-440,relief,foret_tropicale_humide,deduit,flanc est du relief de 0°
-CH-00-07,chaud_humide,7,0,4.0,-1280,relief,foret_tropicale_humide,deduit,flanc est du relief de 0°
-CH-00-08,chaud_humide,8,0,4.0,-2110,relief,foret_tropicale_humide,deduit,flanc est du relief de 0°
-CH-00-09,chaud_humide,9,0,4.0,-2950,relief,foret_tropicale_humide,deduit,flanc est du relief de 0°
-CH-00-10,chaud_humide,10,0,4.0,-3790,relief,foret_tropicale_humide,deduit,flanc est du relief de 0°
-CH-01-01,chaud_humide,1,1,12.3,4150,terre,foret_tropicale_humide,deduit,
-CH-01-02,chaud_humide,2,1,12.3,3320,terre,foret_tropicale_humide,deduit,"dessiné décalé de +70 m vers l'est, +0 m vers le nord"
-CH-01-03,chaud_humide,3,1,12.3,2480,terre,foret_tropicale_humide,deduit,"dessiné décalé de +70 m vers l'est, +0 m vers le nord"
-CH-01-04,chaud_humide,4,1,12.3,1650,terre,foret_tropicale_humide,deduit,
-CH-01-05,chaud_humide,5,1,12.3,810,terre,foret_tropicale_humide,deduit,
-CH-01-06,chaud_humide,6,1,12.3,-30,eau_douce,,deduit,"case du lac, occupée par une île"
-CH-01-07,chaud_humide,7,1,12.3,-860,eau_douce,,deduit,"case du lac, occupée par une île"
-CH-01-08,chaud_humide,8,1,12.3,-1700,terre,foret_tropicale_humide,deduit,
-CH-01-09,chaud_humide,9,1,12.3,-2530,terre,foret_tropicale_humide,deduit,"dessiné décalé de +100 m vers l'est, -80 m vers le nord"
-CH-01-10,chaud_humide,10,1,12.3,-3370,terre,foret_tropicale_humide,deduit,"dessiné décalé de +80 m vers l'est, +20 m vers le nord"
-CH-01-11,chaud_humide,11,1,12.3,-4200,terre,foret_tropicale_humide,deduit,
-CH-02-01,chaud_humide,1,2,20.6,3730,terre,foret_tropicale_humide,deduit,
-CH-02-02,chaud_humide,2,2,20.6,2900,terre,foret_tropicale_humide,deduit,
-CH-02-03,chaud_humide,3,2,20.6,2060,terre,foret_tropicale_humide,deduit,
-CH-02-04,chaud_humide,4,2,20.6,1230,eau_douce,,deduit,"case du lac, occupée par une île"
-CH-02-05,chaud_humide,5,2,20.6,390,eau_douce,,deduit,
-CH-02-06,chaud_humide,6,2,20.6,-440,eau_douce,,deduit,
-CH-02-07,chaud_humide,7,2,20.6,-1280,eau_douce,,deduit,
-CH-02-08,chaud_humide,8,2,20.6,-2110,eau_douce,,deduit,"case du lac, occupée par une île"
-CH-02-09,chaud_humide,9,2,20.6,-2950,terre,foret_tropicale_humide,deduit,
-CH-02-10,chaud_humide,10,2,20.6,-3790,terre,foret_tropicale_humide,deduit,
-CH-03-01,chaud_humide,1,3,28.9,4150,terre,foret_tropicale_humide,deduit,
-CH-03-02,chaud_humide,2,3,28.9,3320,terre,foret_tropicale_humide,deduit,
-CH-03-03,chaud_humide,3,3,28.9,2480,terre,foret_tropicale_humide,deduit,
-CH-03-04,chaud_humide,4,3,28.9,1650,eau_douce,,deduit,"case du lac, occupée par une île"
-CH-03-05,chaud_humide,5,3,28.9,810,eau_douce,,deduit,
-CH-03-06,chaud_humide,6,3,28.9,-30,terre,mangrove,deduit,
-CH-03-07,chaud_humide,7,3,28.9,-860,terre,mangrove,deduit,
-CH-03-08,chaud_humide,8,3,28.9,-1700,eau_douce,,deduit,
-CH-03-09,chaud_humide,9,3,28.9,-2530,eau_douce,,deduit,
-CH-03-10,chaud_humide,10,3,28.9,-3370,eau_douce,,deduit,
-CH-03-11,chaud_humide,11,3,28.9,-4200,terre,foret_tropicale_humide,deduit,
-CH-04-01,chaud_humide,1,4,37.2,3730,terre,foret_tropicale_humide,deduit,
-CH-04-02,chaud_humide,2,4,37.2,2900,eau_douce,,deduit,
-CH-04-03,chaud_humide,3,4,37.2,2060,eau_douce,,deduit,
-CH-04-04,chaud_humide,4,4,37.2,1230,eau_douce,,deduit,
-CH-04-05,chaud_humide,5,4,37.2,390,terre,mangrove,deduit,
-CH-04-06,chaud_humide,6,4,37.2,-440,ocean,,deduit,
-CH-04-07,chaud_humide,7,4,37.2,-1280,terre,mangrove,deduit,
-CH-04-08,chaud_humide,8,4,37.2,-2110,terre,foret_tropicale_humide,deduit,
-CH-04-09,chaud_humide,9,4,37.2,-2950,eau_douce,,deduit,
-CH-04-10,chaud_humide,10,4,37.2,-3790,terre,foret_tropicale_humide,deduit,
-CH-05-01,chaud_humide,1,5,45.5,4150,terre,foret_tropicale_humide,deduit,
-CH-05-02,chaud_humide,2,5,45.5,3320,terre,foret_tropicale_humide,deduit,
-CH-05-03,chaud_humide,3,5,45.5,2480,terre,foret_tropicale_humide,deduit,
-CH-05-04,chaud_humide,4,5,45.5,1650,terre,foret_tropicale_humide,deduit,
-CH-05-05,chaud_humide,5,5,45.5,810,terre,mangrove,deduit,
-CH-05-06,chaud_humide,6,5,45.5,-30,ocean,,deduit,un objet flottant en couvre une partie
-CH-05-07,chaud_humide,7,5,45.5,-860,ocean,,deduit,
-CH-05-08,chaud_humide,8,5,45.5,-1700,terre,mangrove,deduit,
-CH-05-09,chaud_humide,9,5,45.5,-2530,terre,foret_tropicale_humide,deduit,
-CH-05-10,chaud_humide,10,5,45.5,-3370,terre,foret_tropicale_humide,deduit,
-CH-05-11,chaud_humide,11,5,45.5,-4200,terre,foret_tropicale_humide,deduit,
-CH-06-01,chaud_humide,1,6,53.8,3730,terre,savane_tropicale,deduit,
-CH-06-02,chaud_humide,2,6,53.8,2900,terre,savane_tropicale,deduit,
-CH-06-03,chaud_humide,3,6,53.8,2060,terre,savane_tropicale,deduit,
-CH-06-04,chaud_humide,4,6,53.8,1230,terre,mangrove,deduit,
-CH-06-05,chaud_humide,5,6,53.8,390,ocean,,deduit,
-CH-06-06,chaud_humide,6,6,53.8,-440,ocean,,deduit,un objet flottant en couvre une partie
-CH-06-07,chaud_humide,7,6,53.8,-1280,ocean,,deduit,un objet flottant en couvre une partie
-CH-06-08,chaud_humide,8,6,53.8,-2110,terre,mangrove,deduit,
-CH-06-09,chaud_humide,9,6,53.8,-2950,terre,foret_tropicale_humide,deduit,
-CH-06-10,chaud_humide,10,6,53.8,-3790,terre,foret_tropicale_humide,deduit,
-CH-07-01,chaud_humide,1,7,62.1,4150,terre,savane_tropicale,deduit,
-CH-07-02,chaud_humide,2,7,62.1,3320,terre,savane_tropicale,deduit,
-CH-07-03,chaud_humide,3,7,62.1,2480,terre,savane_tropicale,deduit,
-CH-07-04,chaud_humide,4,7,62.1,1650,terre,savane_inondee,deduit,
-CH-07-05,chaud_humide,5,7,62.1,810,terre,mangrove,deduit,
-CH-07-06,chaud_humide,6,7,62.1,-30,ocean,,deduit,
-CH-07-07,chaud_humide,7,7,62.1,-860,ocean,,deduit,un objet flottant en couvre une partie
-CH-07-08,chaud_humide,8,7,62.1,-1700,terre,mangrove,deduit,
-CH-07-09,chaud_humide,9,7,62.1,-2530,terre,foret_tropicale_humide,deduit,
-CH-07-10,chaud_humide,10,7,62.1,-3370,terre,foret_tropicale_humide,deduit,
-CH-07-11,chaud_humide,11,7,62.1,-4200,terre,foret_tropicale_humide,deduit,
-CH-08-01,chaud_humide,1,8,70.3,3730,terre,savane_tropicale,deduit,
-CH-08-02,chaud_humide,2,8,70.3,2900,terre,savane_tropicale,deduit,
-CH-08-03,chaud_humide,3,8,70.3,2060,terre,savane_inondee,deduit,
-CH-08-04,chaud_humide,4,8,70.3,1230,terre,mangrove,deduit,
-CH-08-05,chaud_humide,5,8,70.3,390,ocean,,deduit,
-CH-08-06,chaud_humide,6,8,70.3,-440,ocean,,deduit,
-CH-08-07,chaud_humide,7,8,70.3,-1280,ocean,,deduit,
-CH-08-08,chaud_humide,8,8,70.3,-2110,terre,mangrove,deduit,
-CH-08-09,chaud_humide,9,8,70.3,-2950,terre,coniferes_tropicaux,deduit,
-CH-08-10,chaud_humide,10,8,70.3,-3790,terre,coniferes_tropicaux,deduit,
-CH-09-01,chaud_humide,1,9,78.6,4150,terre,savane_tropicale,deduit,
-CH-09-02,chaud_humide,2,9,78.6,3320,terre,savane_tropicale,deduit,
-CH-09-03,chaud_humide,3,9,78.6,2480,terre,savane_tropicale,deduit,
-CH-09-04,chaud_humide,4,9,78.6,1650,terre,savane_inondee,deduit,
-CH-09-05,chaud_humide,5,9,78.6,810,terre,mangrove,deduit,
-CH-09-06,chaud_humide,6,9,78.6,-30,ocean,,deduit,
-CH-09-07,chaud_humide,7,9,78.6,-860,ocean,,deduit,
-CH-09-08,chaud_humide,8,9,78.6,-1700,terre,mangrove,deduit,
-CH-09-09,chaud_humide,9,9,78.6,-2530,terre,coniferes_tropicaux,deduit,
-CH-09-10,chaud_humide,10,9,78.6,-3370,terre,coniferes_tropicaux,deduit,
-CH-09-11,chaud_humide,11,9,78.6,-4200,terre,coniferes_tropicaux,deduit,
-CH-10-01,chaud_humide,1,10,86.9,3730,terre,savane_tropicale,deduit,
-CH-10-02,chaud_humide,2,10,86.9,2900,terre,savane_tropicale,deduit,
-CH-10-03,chaud_humide,3,10,86.9,2060,terre,savane_inondee,deduit,
-CH-10-04,chaud_humide,4,10,86.9,1230,terre,mangrove,deduit,
-CH-10-05,chaud_humide,5,10,86.9,390,ocean,,deduit,
-CH-10-06,chaud_humide,6,10,86.9,-440,ocean,,deduit,
-CH-10-07,chaud_humide,7,10,86.9,-1280,ocean,,deduit,
-CH-10-08,chaud_humide,8,10,86.9,-2110,terre,mangrove,deduit,
-CH-10-09,chaud_humide,9,10,86.9,-2950,terre,coniferes_tropicaux,deduit,
-CH-10-10,chaud_humide,10,10,86.9,-3790,terre,coniferes_tropicaux,deduit,
-CH-11-01,chaud_humide,1,11,95.2,4150,terre,savane_tropicale,deduit,
-CH-11-02,chaud_humide,2,11,95.2,3320,terre,savane_tropicale,deduit,
-CH-11-03,chaud_humide,3,11,95.2,2480,terre,savane_tropicale,deduit,
-CH-11-04,chaud_humide,4,11,95.2,1650,terre,savane_inondee,deduit,
-CH-11-05,chaud_humide,5,11,95.2,810,terre,mangrove,deduit,
-CH-11-06,chaud_humide,6,11,95.2,-30,ocean,,deduit,
-CH-11-07,chaud_humide,7,11,95.2,-860,ocean,,deduit,
-CH-11-08,chaud_humide,8,11,95.2,-1700,terre,mangrove,deduit,
-CH-11-09,chaud_humide,9,11,95.2,-2530,terre,foret_tropicale_seche,deduit,
-CH-11-10,chaud_humide,10,11,95.2,-3370,terre,foret_tropicale_seche,deduit,
-CH-11-11,chaud_humide,11,11,95.2,-4200,terre,foret_tropicale_seche,deduit,
-CH-12-01,chaud_humide,1,12,103.5,3730,terre,savane_tropicale,deduit,
-CH-12-02,chaud_humide,2,12,103.5,2900,terre,savane_tropicale,deduit,"dessiné décalé de -70 m vers l'est, +100 m vers le nord"
-CH-12-03,chaud_humide,3,12,103.5,2060,terre,savane_inondee,deduit,
-CH-12-04,chaud_humide,4,12,103.5,1230,terre,mangrove,deduit,"dessiné décalé de -20 m vers l'est, -30 m vers le nord"
-CH-12-05,chaud_humide,5,12,103.5,390,ocean,,deduit,
-CH-12-06,chaud_humide,6,12,103.5,-440,ocean,,deduit,
-CH-12-07,chaud_humide,7,12,103.5,-1280,ocean,,deduit,
-CH-12-08,chaud_humide,8,12,103.5,-2110,terre,mangrove,deduit,
-CH-12-09,chaud_humide,9,12,103.5,-2950,terre,foret_tropicale_seche,deduit,"dessiné décalé de -50 m vers l'est, -50 m vers le nord"
-CH-12-10,chaud_humide,10,12,103.5,-3790,terre,foret_tropicale_seche,deduit,
-CH-13-01,chaud_humide,1,13,111.8,4150,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est
-CH-13-02,chaud_humide,2,13,111.8,3320,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est
-CH-13-03,chaud_humide,3,13,111.8,2480,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est
-CH-13-04,chaud_humide,4,13,111.8,1650,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est
-CH-13-05,chaud_humide,5,13,111.8,810,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est
-CH-13-06,chaud_humide,6,13,111.8,-30,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est
-CH-13-07,chaud_humide,7,13,111.8,-860,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est
-CH-13-08,chaud_humide,8,13,111.8,-1700,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est
-CH-13-09,chaud_humide,9,13,111.8,-2530,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est
-CH-13-10,chaud_humide,10,13,111.8,-3370,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est
-CH-13-11,chaud_humide,11,13,111.8,-4200,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est
-TF-00-01,tempere,1,0,120.1,3730,relief,foret_temperee_feuillue,deduit,flanc est du relief de 120° est
-TF-00-02,tempere,2,0,120.1,2900,relief,foret_temperee_feuillue,deduit,flanc est du relief de 120° est
-TF-00-03,tempere,3,0,120.1,2060,relief,foret_temperee_feuillue,deduit,flanc est du relief de 120° est
-TF-00-04,tempere,4,0,120.1,1230,relief,foret_temperee_feuillue,deduit,flanc est du relief de 120° est
-TF-00-05,tempere,5,0,120.1,390,relief,foret_temperee_feuillue,deduit,flanc est du relief de 120° est
-TF-00-06,tempere,6,0,120.1,-440,relief,foret_temperee_feuillue,deduit,flanc est du relief de 120° est
-TF-00-07,tempere,7,0,120.1,-1280,relief,foret_temperee_feuillue,deduit,flanc est du relief de 120° est
-TF-00-08,tempere,8,0,120.1,-2110,relief,foret_temperee_feuillue,deduit,flanc est du relief de 120° est
-TF-00-09,tempere,9,0,120.1,-2950,relief,foret_temperee_feuillue,deduit,flanc est du relief de 120° est
-TF-00-10,tempere,10,0,120.1,-3790,relief,foret_temperee_feuillue,deduit,flanc est du relief de 120° est
-TF-01-01,tempere,1,1,128.4,4150,terre,foret_temperee_feuillue,deduit,
-TF-01-02,tempere,2,1,128.4,3320,terre,foret_temperee_feuillue,deduit,
-TF-01-03,tempere,3,1,128.4,2480,terre,foret_temperee_feuillue,deduit,
-TF-01-04,tempere,4,1,128.4,1650,terre,foret_temperee_feuillue,deduit,"dessiné décalé de +20 m vers l'est, -30 m vers le nord"
-TF-01-05,tempere,5,1,128.4,810,ocean,,deduit,un objet flottant en couvre une partie
-TF-01-06,tempere,6,1,128.4,-30,ocean,,deduit,
-TF-01-07,tempere,7,1,128.4,-860,ocean,,deduit,
-TF-01-08,tempere,8,1,128.4,-1700,ocean,,deduit,
-TF-01-09,tempere,9,1,128.4,-2530,terre,foret_temperee_feuillue,deduit,
-TF-01-10,tempere,10,1,128.4,-3370,terre,foret_temperee_feuillue,deduit,
-TF-01-11,tempere,11,1,128.4,-4200,terre,foret_temperee_feuillue,deduit,
-TF-02-01,tempere,1,2,136.7,3730,terre,foret_temperee_feuillue,deduit,
-TF-02-02,tempere,2,2,136.7,2900,terre,foret_temperee_feuillue,deduit,
-TF-02-03,tempere,3,2,136.7,2060,terre,foret_temperee_feuillue,deduit,
-TF-02-04,tempere,4,2,136.7,1230,terre,foret_temperee_feuillue,deduit,"dessiné décalé de +0 m vers l'est, -50 m vers le nord"
-TF-02-05,tempere,5,2,136.7,390,ocean,,deduit,
-TF-02-06,tempere,6,2,136.7,-440,ocean,,deduit,
-TF-02-07,tempere,7,2,136.7,-1280,ocean,,deduit,
-TF-02-08,tempere,8,2,136.7,-2110,ocean,,deduit,
-TF-02-09,tempere,9,2,136.7,-2950,ocean,,deduit,
-TF-02-10,tempere,10,2,136.7,-3790,terre,foret_temperee_feuillue,deduit,
-TF-03-01,tempere,1,3,145.0,4150,terre,foret_temperee_coniferes,deduit,
-TF-03-02,tempere,2,3,145.0,3320,terre,foret_temperee_coniferes,deduit,
-TF-03-03,tempere,3,3,145.0,2480,eau_douce,,deduit,
-TF-03-04,tempere,4,3,145.0,1650,terre,foret_temperee_coniferes,deduit,"dessiné décalé de -20 m vers l'est, -50 m vers le nord"
-TF-03-05,tempere,5,3,145.0,810,terre,foret_temperee_coniferes,deduit,"dessiné décalé de +50 m vers l'est, -20 m vers le nord"
-TF-03-06,tempere,6,3,145.0,-30,terre,foret_temperee_coniferes,deduit,"dessiné décalé de +50 m vers l'est, -20 m vers le nord"
-TF-03-07,tempere,7,3,145.0,-860,terre,foret_temperee_coniferes,deduit,"dessiné décalé de +50 m vers l'est, -20 m vers le nord"
-TF-03-08,tempere,8,3,145.0,-1700,terre,foret_temperee_coniferes,deduit,"dessiné décalé de +70 m vers l'est, +0 m vers le nord"
-TF-03-09,tempere,9,3,145.0,-2530,ocean,,deduit,un objet flottant en couvre une partie
-TF-03-10,tempere,10,3,145.0,-3370,ocean,,deduit,un objet flottant en couvre une partie
-TF-03-11,tempere,11,3,145.0,-4200,terre,foret_temperee_coniferes,deduit,
-TF-04-01,tempere,1,4,153.3,3730,terre,toundra,deduit,"dessiné décalé de +50 m vers l'est, +0 m vers le nord"
-TF-04-02,tempere,2,4,153.3,2900,terre,toundra,deduit,"dessiné décalé de +50 m vers l'est, +0 m vers le nord"
-TF-04-03,tempere,3,4,153.3,2060,terre,toundra,deduit,"dessiné décalé de +50 m vers l'est, +20 m vers le nord"
-TF-04-04,tempere,4,4,153.3,1230,terre,toundra,deduit,"dessiné décalé de +100 m vers l'est, +0 m vers le nord"
-TF-04-05,tempere,5,4,153.3,390,terre,toundra,deduit,"dessiné décalé de +100 m vers l'est, +0 m vers le nord"
-TF-04-06,tempere,6,4,153.3,-440,terre,toundra,deduit,"dessiné décalé de +100 m vers l'est, +0 m vers le nord"
-TF-04-07,tempere,7,4,153.3,-1280,terre,taiga,deduit,"dessiné décalé de +100 m vers l'est, +0 m vers le nord"
-TF-04-08,tempere,8,4,153.3,-2110,terre,taiga,deduit,"dessiné décalé de +100 m vers l'est, -30 m vers le nord"
-TF-04-09,tempere,9,4,153.3,-2950,ocean,,deduit,
-TF-04-10,tempere,10,4,153.3,-3790,terre,taiga,deduit,
-TF-05-01,tempere,1,5,161.6,4150,terre,toundra,deduit,
-TF-05-02,tempere,2,5,161.6,3320,ocean,,deduit,
-TF-05-03,tempere,3,5,161.6,2480,ocean,,deduit,
-TF-05-04,tempere,4,5,161.6,1650,ocean,,deduit,
-TF-05-05,tempere,5,5,161.6,810,ocean,,deduit,
-TF-05-06,tempere,6,5,161.6,-30,ocean,,deduit,
-TF-05-07,tempere,7,5,161.6,-860,terre,toundra,deduit,"dessiné décalé de +100 m vers l'est, +20 m vers le nord"
-TF-05-08,tempere,8,5,161.6,-1700,terre,taiga,deduit,"dessiné décalé de +100 m vers l'est, +20 m vers le nord"
-TF-05-09,tempere,9,5,161.6,-2530,ocean,,deduit,
-TF-05-10,tempere,10,5,161.6,-3370,ocean,,deduit,
-TF-05-11,tempere,11,5,161.6,-4200,terre,taiga,deduit,"dessiné décalé de +70 m vers l'est, +20 m vers le nord"
-TF-06-01,tempere,1,6,169.9,3730,terre,toundra,deduit,
-TF-06-02,tempere,2,6,169.9,2900,ocean,,deduit,un objet flottant en couvre une partie
-TF-06-03,tempere,3,6,169.9,2060,ocean,,deduit,un objet flottant en couvre une partie
-TF-06-04,tempere,4,6,169.9,1230,ocean,,deduit,
-TF-06-05,tempere,5,6,169.9,390,ocean,,deduit,un objet flottant en couvre une partie
-TF-06-06,tempere,6,6,169.9,-440,ocean,,deduit,
-TF-06-07,tempere,7,6,169.9,-1280,terre,taiga,deduit,"dessiné décalé de +100 m vers l'est, +0 m vers le nord"
-TF-06-08,tempere,8,6,169.9,-2110,terre,taiga,deduit,"dessiné décalé de +100 m vers l'est, -30 m vers le nord"
-TF-06-09,tempere,9,6,169.9,-2950,ocean,,deduit,
-TF-06-10,tempere,10,6,169.9,-3790,terre,taiga,deduit,"dessiné décalé de +20 m vers l'est, -50 m vers le nord"
-TF-07-01,tempere,1,7,178.2,4150,terre,toundra,deduit,
-TF-07-02,tempere,2,7,178.2,3320,ocean,,deduit,
-TF-07-03,tempere,3,7,178.2,2480,ocean,,deduit,
-TF-07-04,tempere,4,7,178.2,1650,ocean,,deduit,
-TF-07-05,tempere,5,7,178.2,810,ocean,,deduit,un objet flottant en couvre une partie
-TF-07-06,tempere,6,7,178.2,-30,ocean,,deduit,un objet flottant en couvre une partie
-TF-07-07,tempere,7,7,178.2,-860,terre,toundra,deduit,"dessiné décalé de +100 m vers l'est, -20 m vers le nord"
-TF-07-08,tempere,8,7,178.2,-1700,terre,taiga,deduit,"dessiné décalé de +100 m vers l'est, +20 m vers le nord"
-TF-07-09,tempere,9,7,178.2,-2530,ocean,,deduit,
-TF-07-10,tempere,10,7,178.2,-3370,ocean,,deduit,
-TF-07-11,tempere,11,7,178.2,-4200,terre,taiga,deduit,"dessiné décalé de +50 m vers l'est, -20 m vers le nord"
-TF-08-01,tempere,1,8,-173.5,3730,terre,toundra,deduit,
-TF-08-02,tempere,2,8,-173.5,2900,terre,toundra,deduit,
-TF-08-03,tempere,3,8,-173.5,2060,terre,toundra,deduit,
-TF-08-04,tempere,4,8,-173.5,1230,terre,toundra,deduit,"dessiné décalé de +100 m vers l'est, +0 m vers le nord"
-TF-08-05,tempere,5,8,-173.5,390,terre,toundra,deduit,"dessiné décalé de +100 m vers l'est, +0 m vers le nord"
-TF-08-06,tempere,6,8,-173.5,-440,terre,toundra,deduit,"dessiné décalé de +100 m vers l'est, +0 m vers le nord"
-TF-08-07,tempere,7,8,-173.5,-1280,terre,taiga,deduit,"dessiné décalé de +100 m vers l'est, +0 m vers le nord"
-TF-08-08,tempere,8,8,-173.5,-2110,terre,taiga,deduit,"dessiné décalé de +100 m vers l'est, -30 m vers le nord"
-TF-08-09,tempere,9,8,-173.5,-2950,ocean,,deduit,
-TF-08-10,tempere,10,8,-173.5,-3790,terre,taiga,deduit,
-TF-09-01,tempere,1,9,-165.2,4150,terre,foret_temperee_coniferes,deduit,
-TF-09-02,tempere,2,9,-165.2,3320,terre,foret_temperee_coniferes,deduit,
-TF-09-03,tempere,3,9,-165.2,2480,terre,foret_temperee_coniferes,deduit,
-TF-09-04,tempere,4,9,-165.2,1650,ocean,,deduit,
-TF-09-05,tempere,5,9,-165.2,810,ocean,,deduit,
-TF-09-06,tempere,6,9,-165.2,-30,ocean,,deduit,
-TF-09-07,tempere,7,9,-165.2,-860,terre,foret_temperee_coniferes,deduit,"dessiné décalé de +100 m vers l'est, +0 m vers le nord"
-TF-09-08,tempere,8,9,-165.2,-1700,terre,foret_temperee_coniferes,deduit,"dessiné décalé de +100 m vers l'est, -30 m vers le nord"
-TF-09-09,tempere,9,9,-165.2,-2530,ocean,,deduit,
-TF-09-10,tempere,10,9,-165.2,-3370,ocean,,deduit,
-TF-09-11,tempere,11,9,-165.2,-4200,terre,foret_temperee_coniferes,deduit,"dessiné décalé de +50 m vers l'est, -20 m vers le nord"
-TF-10-01,tempere,1,10,-156.9,3730,terre,foret_temperee_feuillue,deduit,
-TF-10-02,tempere,2,10,-156.9,2900,terre,foret_temperee_feuillue,deduit,
-TF-10-03,tempere,3,10,-156.9,2060,terre,foret_temperee_feuillue,deduit,
-TF-10-04,tempere,4,10,-156.9,1230,ocean,,deduit,un objet flottant en couvre une partie
-TF-10-05,tempere,5,10,-156.9,390,ocean,,deduit,un objet flottant en couvre une partie
-TF-10-06,tempere,6,10,-156.9,-440,ocean,,deduit,
-TF-10-07,tempere,7,10,-156.9,-1280,terre,foret_temperee_feuillue,deduit,"dessiné décalé de +100 m vers l'est, +0 m vers le nord"
-TF-10-08,tempere,8,10,-156.9,-2110,terre,foret_temperee_feuillue,deduit,"dessiné décalé de +100 m vers l'est, -30 m vers le nord"
-TF-10-09,tempere,9,10,-156.9,-2950,ocean,,deduit,
-TF-10-10,tempere,10,10,-156.9,-3790,terre,foret_temperee_feuillue,deduit,
-TF-11-01,tempere,1,11,-148.7,4150,terre,foret_temperee_feuillue,deduit,
-TF-11-02,tempere,2,11,-148.7,3320,terre,foret_temperee_feuillue,deduit,
-TF-11-03,tempere,3,11,-148.7,2480,terre,foret_temperee_feuillue,deduit,
-TF-11-04,tempere,4,11,-148.7,1650,ocean,,deduit,
-TF-11-05,tempere,5,11,-148.7,810,ocean,,deduit,un objet flottant en couvre une partie
-TF-11-06,tempere,6,11,-148.7,-30,ocean,,deduit,
-TF-11-07,tempere,7,11,-148.7,-860,terre,foret_temperee_feuillue,deduit,"dessiné décalé de +100 m vers l'est, +0 m vers le nord"
-TF-11-08,tempere,8,11,-148.7,-1700,terre,foret_temperee_feuillue,deduit,"dessiné décalé de +100 m vers l'est, -30 m vers le nord"
-TF-11-09,tempere,9,11,-148.7,-2530,ocean,,deduit,un objet flottant en couvre une partie
-TF-11-10,tempere,10,11,-148.7,-3370,ocean,,deduit,un objet flottant en couvre une partie
-TF-11-11,tempere,11,11,-148.7,-4200,terre,foret_temperee_feuillue,deduit,"dessiné décalé de +50 m vers l'est, -20 m vers le nord"
-TF-12-01,tempere,1,12,-140.4,3730,terre,foret_temperee_feuillue,deduit,
-TF-12-02,tempere,2,12,-140.4,2900,terre,foret_temperee_feuillue,deduit,
-TF-12-03,tempere,3,12,-140.4,2060,terre,foret_temperee_feuillue,deduit,
-TF-12-04,tempere,4,12,-140.4,1230,ocean,,deduit,
-TF-12-05,tempere,5,12,-140.4,390,ocean,,deduit,
-TF-12-06,tempere,6,12,-140.4,-440,terre,foret_temperee_feuillue,deduit,"dessiné décalé de +100 m vers l'est, +0 m vers le nord"
-TF-12-07,tempere,7,12,-140.4,-1280,eau_douce,,deduit,
-TF-12-08,tempere,8,12,-140.4,-2110,terre,foret_temperee_feuillue,deduit,"dessiné décalé de +100 m vers l'est, -30 m vers le nord"
-TF-12-09,tempere,9,12,-140.4,-2950,ocean,,deduit,
-TF-12-10,tempere,10,12,-140.4,-3790,terre,foret_temperee_feuillue,deduit,"dessiné décalé de +50 m vers l'est, +0 m vers le nord"
-TF-13-01,tempere,1,13,-132.1,4150,terre,foret_temperee_feuillue,deduit,
-TF-13-02,tempere,2,13,-132.1,3320,terre,foret_temperee_feuillue,deduit,
-TF-13-03,tempere,3,13,-132.1,2480,terre,foret_temperee_feuillue,deduit,"dessiné décalé de -30 m vers l'est, +0 m vers le nord"
-TF-13-04,tempere,4,13,-132.1,1650,ocean,,deduit,
-TF-13-05,tempere,5,13,-132.1,810,ocean,,deduit,
-TF-13-06,tempere,6,13,-132.1,-30,ocean,,deduit,
-TF-13-07,tempere,7,13,-132.1,-860,terre,foret_temperee_feuillue,deduit,
-TF-13-08,tempere,8,13,-132.1,-1700,terre,foret_temperee_feuillue,deduit,
-TF-13-09,tempere,9,13,-132.1,-2530,ocean,,deduit,
-TF-13-10,tempere,10,13,-132.1,-3370,ocean,,deduit,
-TF-13-11,tempere,11,13,-132.1,-4200,terre,foret_temperee_feuillue,deduit,
-TF-14-01,tempere,1,14,-123.8,3730,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest
-TF-14-02,tempere,2,14,-123.8,2900,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest
-TF-14-03,tempere,3,14,-123.8,2060,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest
-TF-14-04,tempere,4,14,-123.8,1230,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest
-TF-14-05,tempere,5,14,-123.8,390,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest
-TF-14-06,tempere,6,14,-123.8,-440,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest
-TF-14-07,tempere,7,14,-123.8,-1280,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest
-TF-14-08,tempere,8,14,-123.8,-2110,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest
-TF-14-09,tempere,9,14,-123.8,-2950,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest
-TF-14-10,tempere,10,14,-123.8,-3790,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest
-CS-00-01,chaud_sec,1,0,-115.7,4150,relief,mediterraneen,deduit,flanc est du relief de 120° ouest
-CS-00-02,chaud_sec,2,0,-115.7,3320,relief,mediterraneen,deduit,flanc est du relief de 120° ouest
-CS-00-03,chaud_sec,3,0,-115.7,2480,relief,mediterraneen,deduit,flanc est du relief de 120° ouest
-CS-00-04,chaud_sec,4,0,-115.7,1650,relief,mediterraneen,deduit,flanc est du relief de 120° ouest
-CS-00-05,chaud_sec,5,0,-115.7,810,relief,mediterraneen,deduit,flanc est du relief de 120° ouest
-CS-00-06,chaud_sec,6,0,-115.7,-30,relief,mediterraneen,deduit,flanc est du relief de 120° ouest
-CS-00-07,chaud_sec,7,0,-115.7,-860,relief,mediterraneen,deduit,flanc est du relief de 120° ouest
-CS-00-08,chaud_sec,8,0,-115.7,-1700,relief,mediterraneen,deduit,flanc est du relief de 120° ouest
-CS-00-09,chaud_sec,9,0,-115.7,-2530,relief,mediterraneen,deduit,flanc est du relief de 120° ouest
-CS-00-10,chaud_sec,10,0,-115.7,-3370,relief,mediterraneen,deduit,flanc est du relief de 120° ouest
-CS-00-11,chaud_sec,11,0,-115.7,-4200,relief,mediterraneen,deduit,flanc est du relief de 120° ouest
-CS-01-01,chaud_sec,1,1,-107.4,3730,terre,prairie_temperee,deduit,
-CS-01-02,chaud_sec,2,1,-107.4,2900,terre,prairie_temperee,deduit,
-CS-01-03,chaud_sec,3,1,-107.4,2060,terre,prairie_temperee,deduit,
-CS-01-04,chaud_sec,4,1,-107.4,1230,ocean,,deduit,
-CS-01-05,chaud_sec,5,1,-107.4,390,ocean,,deduit,
-CS-01-06,chaud_sec,6,1,-107.4,-440,terre,mediterraneen,deduit,
-CS-01-07,chaud_sec,7,1,-107.4,-1280,eau_douce,,deduit,
-CS-01-08,chaud_sec,8,1,-107.4,-2110,terre,mediterraneen,deduit,"dessiné décalé de +20 m vers l'est, -50 m vers le nord"
-CS-01-09,chaud_sec,9,1,-107.4,-2950,ocean,,deduit,
-CS-01-10,chaud_sec,10,1,-107.4,-3790,terre,desert,deduit,"dessiné décalé de +70 m vers l'est, +0 m vers le nord"
-CS-02-01,chaud_sec,1,2,-99.2,4150,terre,prairie_temperee,deduit,
-CS-02-02,chaud_sec,2,2,-99.2,3320,terre,prairie_temperee,deduit,
-CS-02-03,chaud_sec,3,2,-99.2,2480,terre,prairie_temperee,deduit,
-CS-02-04,chaud_sec,4,2,-99.2,1650,terre,prairie_temperee,deduit,
-CS-02-05,chaud_sec,5,2,-99.2,810,ocean,,deduit,un objet flottant en couvre une partie
-CS-02-06,chaud_sec,6,2,-99.2,-30,ocean,,deduit,un objet flottant en couvre une partie
-CS-02-07,chaud_sec,7,2,-99.2,-860,terre,mediterraneen,deduit,
-CS-02-08,chaud_sec,8,2,-99.2,-1700,terre,mediterraneen,deduit,
-CS-02-09,chaud_sec,9,2,-99.2,-2530,ocean,,deduit,
-CS-02-10,chaud_sec,10,2,-99.2,-3370,ocean,,deduit,
-CS-02-11,chaud_sec,11,2,-99.2,-4200,terre,desert,deduit,
-CS-03-01,chaud_sec,1,3,-90.9,3730,terre,prairie_temperee,deduit,
-CS-03-02,chaud_sec,2,3,-90.9,2900,terre,prairie_temperee,deduit,
-CS-03-03,chaud_sec,3,3,-90.9,2060,terre,prairie_temperee,deduit,
-CS-03-04,chaud_sec,4,3,-90.9,1230,ocean,,deduit,
-CS-03-05,chaud_sec,5,3,-90.9,390,ocean,,deduit,un objet flottant en couvre une partie
-CS-03-06,chaud_sec,6,3,-90.9,-440,terre,mediterraneen,deduit,
-CS-03-07,chaud_sec,7,3,-90.9,-1280,eau_douce,,deduit,
-CS-03-08,chaud_sec,8,3,-90.9,-2110,terre,mediterraneen,deduit,
-CS-03-09,chaud_sec,9,3,-90.9,-2950,ocean,,deduit,
-CS-03-10,chaud_sec,10,3,-90.9,-3790,terre,desert,deduit,"dessiné décalé de +50 m vers l'est, +0 m vers le nord"
-CS-04-01,chaud_sec,1,4,-82.6,4150,terre,prairie_temperee,deduit,
-CS-04-02,chaud_sec,2,4,-82.6,3320,terre,prairie_temperee,deduit,
-CS-04-03,chaud_sec,3,4,-82.6,2480,terre,prairie_temperee,deduit,
-CS-04-04,chaud_sec,4,4,-82.6,1650,terre,prairie_temperee,deduit,
-CS-04-05,chaud_sec,5,4,-82.6,810,ocean,,deduit,
-CS-04-06,chaud_sec,6,4,-82.6,-30,ocean,,deduit,
-CS-04-07,chaud_sec,7,4,-82.6,-860,terre,mediterraneen,deduit,
-CS-04-08,chaud_sec,8,4,-82.6,-1700,terre,mediterraneen,deduit,
-CS-04-09,chaud_sec,9,4,-82.6,-2530,ocean,,deduit,un objet flottant en couvre une partie
-CS-04-10,chaud_sec,10,4,-82.6,-3370,ocean,,deduit,un objet flottant en couvre une partie
-CS-04-11,chaud_sec,11,4,-82.6,-4200,terre,desert,deduit,"dessiné décalé de +50 m vers l'est, -20 m vers le nord"
-CS-05-01,chaud_sec,1,5,-74.3,3730,terre,prairie_temperee,deduit,
-CS-05-02,chaud_sec,2,5,-74.3,2900,terre,prairie_temperee,deduit,
-CS-05-03,chaud_sec,3,5,-74.3,2060,terre,prairie_temperee,deduit,
-CS-05-04,chaud_sec,4,5,-74.3,1230,ocean,,deduit,
-CS-05-05,chaud_sec,5,5,-74.3,390,ocean,,deduit,un objet flottant en couvre une partie
-CS-05-06,chaud_sec,6,5,-74.3,-440,terre,mediterraneen,deduit,
-CS-05-07,chaud_sec,7,5,-74.3,-1280,eau_douce,,deduit,
-CS-05-08,chaud_sec,8,5,-74.3,-2110,terre,mediterraneen,deduit,"dessiné décalé de +20 m vers l'est, -30 m vers le nord"
-CS-05-09,chaud_sec,9,5,-74.3,-2950,ocean,,deduit,un objet flottant en couvre une partie
-CS-05-10,chaud_sec,10,5,-74.3,-3790,terre,desert,deduit,"dessiné décalé de +50 m vers l'est, +0 m vers le nord"
-CS-06-01,chaud_sec,1,6,-66.0,4150,terre,prairie_temperee,deduit,
-CS-06-02,chaud_sec,2,6,-66.0,3320,terre,prairie_temperee,deduit,
-CS-06-03,chaud_sec,3,6,-66.0,2480,terre,prairie_temperee,deduit,
-CS-06-04,chaud_sec,4,6,-66.0,1650,terre,prairie_temperee,deduit,
-CS-06-05,chaud_sec,5,6,-66.0,810,ocean,,deduit,un objet flottant en couvre une partie
-CS-06-06,chaud_sec,6,6,-66.0,-30,ocean,,deduit,
-CS-06-07,chaud_sec,7,6,-66.0,-860,terre,mediterraneen,deduit,
-CS-06-08,chaud_sec,8,6,-66.0,-1700,terre,mediterraneen,deduit,
-CS-06-09,chaud_sec,9,6,-66.0,-2530,ocean,,deduit,
-CS-06-10,chaud_sec,10,6,-66.0,-3370,ocean,,deduit,
-CS-06-11,chaud_sec,11,6,-66.0,-4200,terre,desert,deduit,
-CS-07-01,chaud_sec,1,7,-53.7,4150,terre,desert,deduit,
-CS-07-02,chaud_sec,2,7,-53.7,3320,ocean,,deduit,
-CS-07-03,chaud_sec,3,7,-53.7,2480,ocean,,deduit,case presque entièrement cachée par un objet flottant
-CS-07-04,chaud_sec,4,7,-53.7,1650,ocean,,deduit,
-CS-07-05,chaud_sec,5,7,-53.7,810,ocean,,deduit,
-CS-07-06,chaud_sec,6,7,-53.7,-30,ocean,,deduit,
-CS-07-07,chaud_sec,7,7,-53.7,-860,terre,mediterraneen,deduit,"dessiné décalé de -30 m vers l'est, +20 m vers le nord"
-CS-07-08,chaud_sec,8,7,-53.7,-1700,terre,mediterraneen,deduit,"dessiné décalé de -30 m vers l'est, -20 m vers le nord"
-CS-07-09,chaud_sec,9,7,-53.7,-2530,ocean,,deduit,un objet flottant en couvre une partie
-CS-07-10,chaud_sec,10,7,-53.7,-3370,ocean,,deduit,un objet flottant en couvre une partie
-CS-07-11,chaud_sec,11,7,-53.7,-4200,terre,desert,deduit,
-CS-08-01,chaud_sec,1,8,-45.4,3730,terre,desert,deduit,
-CS-08-02,chaud_sec,2,8,-45.4,2900,ocean,,deduit,un objet flottant en couvre une partie
-CS-08-03,chaud_sec,3,8,-45.4,2060,ocean,,deduit,
-CS-08-04,chaud_sec,4,8,-45.4,1230,ocean,,deduit,
-CS-08-05,chaud_sec,5,8,-45.4,390,ocean,,deduit,
-CS-08-06,chaud_sec,6,8,-45.4,-440,terre,mediterraneen,deduit,
-CS-08-07,chaud_sec,7,8,-45.4,-1280,eau_douce,,deduit,
-CS-08-08,chaud_sec,8,8,-45.4,-2110,terre,mediterraneen,deduit,"dessiné décalé de -50 m vers l'est, -30 m vers le nord"
-CS-08-09,chaud_sec,9,8,-45.4,-2950,ocean,,deduit,
-CS-08-10,chaud_sec,10,8,-45.4,-3790,terre,desert,deduit,
-CS-09-01,chaud_sec,1,9,-37.1,4150,terre,desert,deduit,
-CS-09-02,chaud_sec,2,9,-37.1,3320,ocean,,deduit,
-CS-09-03,chaud_sec,3,9,-37.1,2480,ocean,,deduit,un objet flottant en couvre une partie
-CS-09-04,chaud_sec,4,9,-37.1,1650,ocean,,deduit,
-CS-09-05,chaud_sec,5,9,-37.1,810,ocean,,deduit,
-CS-09-06,chaud_sec,6,9,-37.1,-30,ocean,,deduit,
-CS-09-07,chaud_sec,7,9,-37.1,-860,terre,mediterraneen,deduit,"dessiné décalé de -30 m vers l'est, +0 m vers le nord"
-CS-09-08,chaud_sec,8,9,-37.1,-1700,terre,mediterraneen,deduit,"dessiné décalé de -50 m vers l'est, +0 m vers le nord"
-CS-09-09,chaud_sec,9,9,-37.1,-2530,ocean,,deduit,
-CS-09-10,chaud_sec,10,9,-37.1,-3370,ocean,,deduit,
-CS-09-11,chaud_sec,11,9,-37.1,-4200,terre,desert,deduit,
-CS-10-01,chaud_sec,1,10,-28.8,3730,terre,desert,deduit,
-CS-10-02,chaud_sec,2,10,-28.8,2900,ocean,,deduit,
-CS-10-03,chaud_sec,3,10,-28.8,2060,ocean,,deduit,
-CS-10-04,chaud_sec,4,10,-28.8,1230,ocean,,deduit,
-CS-10-05,chaud_sec,5,10,-28.8,390,ocean,,deduit,
-CS-10-06,chaud_sec,6,10,-28.8,-440,ocean,,deduit,
-CS-10-07,chaud_sec,7,10,-28.8,-1280,ocean,,deduit,
-CS-10-08,chaud_sec,8,10,-28.8,-2110,ocean,,deduit,
-CS-10-09,chaud_sec,9,10,-28.8,-2950,ocean,,deduit,
-CS-10-10,chaud_sec,10,10,-28.8,-3790,terre,desert,deduit,
-CS-11-01,chaud_sec,1,11,-20.5,4150,terre,desert,deduit,
-CS-11-02,chaud_sec,2,11,-20.5,3320,terre,desert,deduit,
-CS-11-03,chaud_sec,3,11,-20.5,2480,terre,desert,deduit,
-CS-11-04,chaud_sec,4,11,-20.5,1650,terre,desert,deduit,
-CS-11-05,chaud_sec,5,11,-20.5,810,terre,desert,deduit,
-CS-11-06,chaud_sec,6,11,-20.5,-30,ocean,,deduit,
-CS-11-07,chaud_sec,7,11,-20.5,-860,ocean,,deduit,
-CS-11-08,chaud_sec,8,11,-20.5,-1700,ocean,,deduit,
-CS-11-09,chaud_sec,9,11,-20.5,-2530,ocean,,deduit,
-CS-11-10,chaud_sec,10,11,-20.5,-3370,ocean,,deduit,
-CS-11-11,chaud_sec,11,11,-20.5,-4200,terre,desert,deduit,
-CS-12-01,chaud_sec,1,12,-12.2,3730,terre,desert,deduit,
-CS-12-02,chaud_sec,2,12,-12.2,2900,terre,desert,deduit,"dessiné décalé de -80 m vers l'est, +70 m vers le nord"
-CS-12-03,chaud_sec,3,12,-12.2,2060,terre,desert,deduit,
-CS-12-04,chaud_sec,4,12,-12.2,1230,terre,desert,deduit,
-CS-12-05,chaud_sec,5,12,-12.2,390,terre,desert,deduit,
-CS-12-06,chaud_sec,6,12,-12.2,-440,terre,desert,deduit,
-CS-12-07,chaud_sec,7,12,-12.2,-1280,terre,desert,deduit,
-CS-12-08,chaud_sec,8,12,-12.2,-2110,terre,desert,deduit,
-CS-12-09,chaud_sec,9,12,-12.2,-2950,terre,desert,deduit,
-CS-12-10,chaud_sec,10,12,-12.2,-3790,terre,desert,deduit,
-CS-13-01,chaud_sec,1,13,-4.0,4150,relief,desert,deduit,flanc ouest du relief de 0°
-CS-13-02,chaud_sec,2,13,-4.0,3320,relief,desert,deduit,flanc ouest du relief de 0°
-CS-13-03,chaud_sec,3,13,-4.0,2480,relief,desert,deduit,flanc ouest du relief de 0°
-CS-13-04,chaud_sec,4,13,-4.0,1650,relief,desert,deduit,flanc ouest du relief de 0°
-CS-13-05,chaud_sec,5,13,-4.0,810,relief,desert,deduit,flanc ouest du relief de 0°
-CS-13-06,chaud_sec,6,13,-4.0,-30,relief,desert,deduit,flanc ouest du relief de 0°
-CS-13-07,chaud_sec,7,13,-4.0,-860,relief,desert,deduit,flanc ouest du relief de 0°
-CS-13-08,chaud_sec,8,13,-4.0,-1700,relief,desert,deduit,flanc ouest du relief de 0°
-CS-13-09,chaud_sec,9,13,-4.0,-2530,relief,desert,deduit,flanc ouest du relief de 0°
-CS-13-10,chaud_sec,10,13,-4.0,-3370,relief,desert,deduit,flanc ouest du relief de 0°
-CS-13-11,chaud_sec,11,13,-4.0,-4200,relief,desert,deduit,flanc ouest du relief de 0°
-IM-01,tempere,,,-153.2,790,ilot,,deduit,"îlot mobile, carte de 2020"
-IM-02,tempere,,,-147.5,-3010,ilot,,deduit,"îlot mobile, carte de 2020"
-IM-03,chaud_sec,,,-96.7,420,ilot,,deduit,"îlot mobile, carte de 2020"
-IM-04,chaud_sec,,,-80.6,-2860,ilot,,deduit,"îlot mobile, carte de 2020"
-VI-01,chaud_sec,,,-71.0,570,ville,,deduit,Kaluga ; mobile
-IM-05,chaud_sec,,,-53.7,-3030,ilot,,deduit,"îlot mobile, carte de 2020"
-IM-06,chaud_sec,,,-52.9,2360,ilot,,deduit,"îlot mobile, carte de 2020"
-IM-07,chaud_sec,,,-42.6,2740,ilot,,deduit,"îlot mobile, carte de 2020"
-IM-08,chaud_humide,,,46.0,-210,ilot,,deduit,"îlot mobile, carte de 2020"
-IM-09,chaud_humide,,,56.4,-700,ilot,,deduit,"îlot mobile, carte de 2020"
-IM-10,tempere,,,127.9,550,ilot,,deduit,"îlot mobile, carte de 2020"
-IM-11,tempere,,,144.6,-2920,ilot,,deduit,"îlot mobile, carte de 2020"
-GL-01,tempere,,,168.9,2640,terre,glace,deduit,"champ de glace, sous la tente froide"
-GL-02,tempere,,,172.8,330,terre,glace,deduit,"champ de glace, sous la tente froide"
-IM-12,chaud_humide,,,72.7,-520,ilot,,deduit,"îlot mobile, carte de 2008"
-IM-13,tempere,,,-141.9,370,ilot,,deduit,"îlot mobile, carte de 2008"
-IM-14,tempere,,,135.6,-2030,ilot,,extrapole,îlot mobile placé par le projet
-IM-15,tempere,,,-135.2,-3010,ilot,,extrapole,îlot mobile placé par le projet
-IM-16,chaud_sec,,,-85.9,790,ilot,,extrapole,îlot mobile placé par le projet
-IM-17,tempere,,,-154.0,-230,ilot,,extrapole,îlot mobile placé par le projet
-IM-18,chaud_sec,,,-20.8,-10,ilot,,extrapole,îlot mobile placé par le projet
-IM-19,chaud_humide,,,96.6,-150,ilot,,extrapole,îlot mobile placé par le projet
-IM-20,tempere,,,135.1,-560,ilot,,extrapole,îlot mobile placé par le projet
-IM-21,chaud_humide,,,89.2,-990,ilot,,extrapole,îlot mobile placé par le projet
-IL-01,chaud_humide,,,13.5,10,terre,foret_tropicale_humide,deduit,"île du lac émissaire, hors pavage"
-IL-02,chaud_humide,,,16.4,-880,terre,foret_tropicale_humide,deduit,"île du lac émissaire, hors pavage"
-IL-03,chaud_humide,,,22.3,1090,terre,foret_tropicale_humide,deduit,"île du lac émissaire, hors pavage"
-IL-04,chaud_humide,,,22.5,-2010,terre,foret_tropicale_humide,deduit,"île du lac émissaire, hors pavage"
-IL-05,chaud_humide,,,31.4,1510,terre,foret_tropicale_humide,deduit,"île du lac émissaire, hors pavage"
+identifiant,compartiment,rangee,colonne,longitude,distance_equateur,nature,biome,confiance,remarque,case_du_releve
+CH-00-01,chaud_humide,1,0,4.29,3740,relief,foret_tropicale_humide,deduit,flanc est du relief de 0° ; en partie sur la face en biseau du bout,CH-00-01
+CH-00-02,chaud_humide,2,0,4.29,2908,relief,foret_tropicale_humide,deduit,flanc est du relief de 0°,CH-00-02
+CH-00-03,chaud_humide,3,0,4.29,2078,relief,foret_tropicale_humide,deduit,flanc est du relief de 0°,CH-00-03
+CH-00-04,chaud_humide,4,0,4.29,1246,relief,foret_tropicale_humide,deduit,flanc est du relief de 0°,CH-00-04
+CH-00-05,chaud_humide,5,0,4.29,416,relief,foret_tropicale_humide,deduit,flanc est du relief de 0°,CH-00-05
+CH-00-06,chaud_humide,6,0,4.29,-416,relief,foret_tropicale_humide,deduit,flanc est du relief de 0°,CH-00-06
+CH-00-07,chaud_humide,7,0,4.29,-1246,relief,foret_tropicale_humide,deduit,flanc est du relief de 0°,CH-00-07
+CH-00-08,chaud_humide,8,0,4.29,-2078,relief,foret_tropicale_humide,deduit,flanc est du relief de 0°,CH-00-08
+CH-00-09,chaud_humide,9,0,4.29,-2908,relief,foret_tropicale_humide,deduit,flanc est du relief de 0°,CH-00-09
+CH-00-10,chaud_humide,10,0,4.29,-3740,relief,foret_tropicale_humide,deduit,flanc est du relief de 0° ; en partie sur la face en biseau du bout,CH-00-10
+CH-01-01,chaud_humide,1,1,12.86,4155,terre,foret_tropicale_humide,deduit,,CH-01-01
+CH-01-02,chaud_humide,2,1,12.86,3324,terre,foret_tropicale_humide,deduit,,CH-01-02
+CH-01-03,chaud_humide,3,1,12.86,2493,terre,foret_tropicale_humide,deduit,,CH-01-03
+CH-01-04,chaud_humide,4,1,12.86,1662,terre,foret_tropicale_humide,deduit,,CH-01-04
+CH-01-05,chaud_humide,5,1,12.86,831,terre,foret_tropicale_humide,deduit,,CH-01-05
+CH-01-06,chaud_humide,6,1,12.86,0,eau_douce,,deduit,"case du lac, occupée par une île",CH-01-06
+CH-01-07,chaud_humide,7,1,12.86,-831,eau_douce,,deduit,"case du lac, occupée par une île",CH-01-07
+CH-01-08,chaud_humide,8,1,12.86,-1662,terre,foret_tropicale_humide,deduit,,CH-01-08
+CH-01-09,chaud_humide,9,1,12.86,-2493,terre,foret_tropicale_humide,deduit,,CH-01-09
+CH-01-10,chaud_humide,10,1,12.86,-3324,terre,foret_tropicale_humide,deduit,,CH-01-10
+CH-01-11,chaud_humide,11,1,12.86,-4155,terre,foret_tropicale_humide,deduit,,CH-01-11
+CH-02-01,chaud_humide,1,2,21.43,3740,terre,foret_tropicale_humide,deduit,,CH-02-01
+CH-02-02,chaud_humide,2,2,21.43,2908,terre,foret_tropicale_humide,deduit,,CH-02-02
+CH-02-03,chaud_humide,3,2,21.43,2078,terre,foret_tropicale_humide,deduit,,CH-02-03
+CH-02-04,chaud_humide,4,2,21.43,1246,eau_douce,,deduit,"case du lac, occupée par une île",CH-02-04
+CH-02-05,chaud_humide,5,2,21.43,416,eau_douce,,deduit,,CH-02-05
+CH-02-06,chaud_humide,6,2,21.43,-416,eau_douce,,deduit,,CH-02-06
+CH-02-07,chaud_humide,7,2,21.43,-1246,eau_douce,,deduit,,CH-02-07
+CH-02-08,chaud_humide,8,2,21.43,-2078,eau_douce,,deduit,"case du lac, occupée par une île",CH-02-08
+CH-02-09,chaud_humide,9,2,21.43,-2908,terre,foret_tropicale_humide,deduit,,CH-02-09
+CH-02-10,chaud_humide,10,2,21.43,-3740,terre,foret_tropicale_humide,deduit,,CH-02-10
+CH-03-01,chaud_humide,1,3,30.0,4155,terre,foret_tropicale_humide,deduit,,CH-03-01
+CH-03-02,chaud_humide,2,3,30.0,3324,terre,foret_tropicale_humide,deduit,,CH-03-02
+CH-03-03,chaud_humide,3,3,30.0,2493,terre,foret_tropicale_humide,deduit,,CH-03-03
+CH-03-04,chaud_humide,4,3,30.0,1662,eau_douce,,deduit,"case du lac, occupée par une île",CH-03-04
+CH-03-05,chaud_humide,5,3,30.0,831,eau_douce,,deduit,,CH-03-05
+CH-03-06,chaud_humide,6,3,30.0,0,terre,mangrove,deduit,,CH-03-06
+CH-03-07,chaud_humide,7,3,30.0,-831,terre,mangrove,deduit,,CH-03-07
+CH-03-08,chaud_humide,8,3,30.0,-1662,eau_douce,,deduit,,CH-03-08
+CH-03-09,chaud_humide,9,3,30.0,-2493,eau_douce,,deduit,,CH-03-09
+CH-03-10,chaud_humide,10,3,30.0,-3324,eau_douce,,deduit,,CH-03-10
+CH-03-11,chaud_humide,11,3,30.0,-4155,terre,foret_tropicale_humide,deduit,,CH-03-11
+CH-04-01,chaud_humide,1,4,38.57,3740,terre,foret_tropicale_humide,deduit,,CH-04-01
+CH-04-02,chaud_humide,2,4,38.57,2908,eau_douce,,deduit,,CH-04-02
+CH-04-03,chaud_humide,3,4,38.57,2078,eau_douce,,deduit,,CH-04-03
+CH-04-04,chaud_humide,4,4,38.57,1246,eau_douce,,deduit,,CH-04-04
+CH-04-05,chaud_humide,5,4,38.57,416,terre,mangrove,deduit,,CH-04-05
+CH-04-06,chaud_humide,6,4,38.57,-416,ocean,,deduit,,CH-04-06
+CH-04-07,chaud_humide,7,4,38.57,-1246,terre,mangrove,deduit,,CH-04-07
+CH-04-08,chaud_humide,8,4,38.57,-2078,terre,foret_tropicale_humide,deduit,,CH-04-08
+CH-04-09,chaud_humide,9,4,38.57,-2908,eau_douce,,deduit,,CH-04-09
+CH-04-10,chaud_humide,10,4,38.57,-3740,terre,foret_tropicale_humide,deduit,,CH-04-10
+CH-05-01,chaud_humide,1,5,47.14,4155,terre,foret_tropicale_humide,deduit,,CH-05-01
+CH-05-02,chaud_humide,2,5,47.14,3324,terre,foret_tropicale_humide,deduit,,CH-05-02
+CH-05-03,chaud_humide,3,5,47.14,2493,terre,foret_tropicale_humide,deduit,,CH-05-03
+CH-05-04,chaud_humide,4,5,47.14,1662,terre,foret_tropicale_humide,deduit,,CH-05-04
+CH-05-05,chaud_humide,5,5,47.14,831,terre,mangrove,deduit,,CH-05-05
+CH-05-06,chaud_humide,6,5,47.14,0,ocean,,deduit,,CH-05-06
+CH-05-07,chaud_humide,7,5,47.14,-831,ocean,,deduit,,CH-05-07
+CH-05-08,chaud_humide,8,5,47.14,-1662,terre,mangrove,deduit,,CH-05-08
+CH-05-09,chaud_humide,9,5,47.14,-2493,terre,foret_tropicale_humide,deduit,,CH-05-09
+CH-05-10,chaud_humide,10,5,47.14,-3324,terre,foret_tropicale_humide,deduit,,CH-05-10
+CH-05-11,chaud_humide,11,5,47.14,-4155,terre,foret_tropicale_humide,deduit,,CH-05-11
+CH-06-01,chaud_humide,1,6,55.71,3740,terre,savane_tropicale,deduit,,CH-06-01
+CH-06-02,chaud_humide,2,6,55.71,2908,terre,savane_tropicale,deduit,,CH-06-02
+CH-06-03,chaud_humide,3,6,55.71,2078,terre,savane_tropicale,deduit,,CH-06-03
+CH-06-04,chaud_humide,4,6,55.71,1246,terre,mangrove,deduit,,CH-06-04
+CH-06-05,chaud_humide,5,6,55.71,416,ocean,,deduit,,CH-06-05
+CH-06-06,chaud_humide,6,6,55.71,-416,ocean,,deduit,,CH-06-06
+CH-06-07,chaud_humide,7,6,55.71,-1246,ocean,,deduit,,CH-06-07
+CH-06-08,chaud_humide,8,6,55.71,-2078,terre,mangrove,deduit,,CH-06-08
+CH-06-09,chaud_humide,9,6,55.71,-2908,terre,foret_tropicale_humide,deduit,,CH-06-09
+CH-06-10,chaud_humide,10,6,55.71,-3740,terre,foret_tropicale_humide,deduit,,CH-06-10
+CH-07-01,chaud_humide,1,7,64.29,4155,terre,savane_tropicale,deduit,,CH-07-01
+CH-07-02,chaud_humide,2,7,64.29,3324,terre,savane_tropicale,deduit,,CH-07-02
+CH-07-03,chaud_humide,3,7,64.29,2493,terre,savane_tropicale,deduit,,CH-07-03
+CH-07-04,chaud_humide,4,7,64.29,1662,terre,savane_inondee,deduit,,CH-07-04
+CH-07-05,chaud_humide,5,7,64.29,831,terre,mangrove,deduit,,CH-07-05
+CH-07-06,chaud_humide,6,7,64.29,0,ocean,,deduit,,CH-07-06
+CH-07-07,chaud_humide,7,7,64.29,-831,ocean,,deduit,,CH-07-07
+CH-07-08,chaud_humide,8,7,64.29,-1662,terre,mangrove,deduit,,CH-07-08
+CH-07-09,chaud_humide,9,7,64.29,-2493,terre,foret_tropicale_humide,deduit,,CH-07-09
+CH-07-10,chaud_humide,10,7,64.29,-3324,terre,foret_tropicale_humide,deduit,,CH-07-10
+CH-07-11,chaud_humide,11,7,64.29,-4155,terre,foret_tropicale_humide,deduit,,CH-07-11
+CH-08-01,chaud_humide,1,8,72.86,3740,terre,savane_tropicale,deduit,,CH-08-01
+CH-08-02,chaud_humide,2,8,72.86,2908,terre,savane_tropicale,deduit,,CH-08-02
+CH-08-03,chaud_humide,3,8,72.86,2078,terre,savane_inondee,deduit,,CH-08-03
+CH-08-04,chaud_humide,4,8,72.86,1246,terre,mangrove,deduit,,CH-08-04
+CH-08-05,chaud_humide,5,8,72.86,416,ocean,,deduit,,CH-08-05
+CH-08-06,chaud_humide,6,8,72.86,-416,ocean,,deduit,,CH-08-06
+CH-08-07,chaud_humide,7,8,72.86,-1246,ocean,,deduit,,CH-08-07
+CH-08-08,chaud_humide,8,8,72.86,-2078,terre,mangrove,deduit,,CH-08-08
+CH-08-09,chaud_humide,9,8,72.86,-2908,terre,coniferes_tropicaux,deduit,,CH-08-09
+CH-08-10,chaud_humide,10,8,72.86,-3740,terre,coniferes_tropicaux,deduit,,CH-08-10
+CH-09-01,chaud_humide,1,9,81.43,4155,terre,savane_tropicale,deduit,,CH-09-01
+CH-09-02,chaud_humide,2,9,81.43,3324,terre,savane_tropicale,deduit,,CH-09-02
+CH-09-03,chaud_humide,3,9,81.43,2493,terre,savane_tropicale,deduit,,CH-09-03
+CH-09-04,chaud_humide,4,9,81.43,1662,terre,savane_inondee,deduit,,CH-09-04
+CH-09-05,chaud_humide,5,9,81.43,831,terre,mangrove,deduit,,CH-09-05
+CH-09-06,chaud_humide,6,9,81.43,0,ocean,,deduit,,CH-09-06
+CH-09-07,chaud_humide,7,9,81.43,-831,ocean,,deduit,,CH-09-07
+CH-09-08,chaud_humide,8,9,81.43,-1662,terre,mangrove,deduit,,CH-09-08
+CH-09-09,chaud_humide,9,9,81.43,-2493,terre,coniferes_tropicaux,deduit,,CH-09-09
+CH-09-10,chaud_humide,10,9,81.43,-3324,terre,coniferes_tropicaux,deduit,,CH-09-10
+CH-09-11,chaud_humide,11,9,81.43,-4155,terre,coniferes_tropicaux,deduit,,CH-09-11
+CH-10-01,chaud_humide,1,10,90.0,3740,terre,savane_tropicale,deduit,,CH-10-01
+CH-10-02,chaud_humide,2,10,90.0,2908,terre,savane_tropicale,deduit,,CH-10-02
+CH-10-03,chaud_humide,3,10,90.0,2078,terre,savane_inondee,deduit,,CH-10-03
+CH-10-04,chaud_humide,4,10,90.0,1246,terre,mangrove,deduit,,CH-10-04
+CH-10-05,chaud_humide,5,10,90.0,416,ocean,,deduit,,CH-10-05
+CH-10-06,chaud_humide,6,10,90.0,-416,ocean,,deduit,,CH-10-06
+CH-10-07,chaud_humide,7,10,90.0,-1246,ocean,,deduit,,CH-10-07
+CH-10-08,chaud_humide,8,10,90.0,-2078,terre,mangrove,deduit,,CH-10-08
+CH-10-09,chaud_humide,9,10,90.0,-2908,terre,coniferes_tropicaux,deduit,,CH-10-09
+CH-10-10,chaud_humide,10,10,90.0,-3740,terre,coniferes_tropicaux,deduit,,CH-10-10
+CH-11-01,chaud_humide,1,11,98.57,4155,terre,savane_tropicale,deduit,,CH-11-01
+CH-11-02,chaud_humide,2,11,98.57,3324,terre,savane_tropicale,deduit,,CH-11-02
+CH-11-03,chaud_humide,3,11,98.57,2493,terre,savane_tropicale,deduit,,CH-11-03
+CH-11-04,chaud_humide,4,11,98.57,1662,terre,savane_inondee,deduit,,CH-11-04
+CH-11-05,chaud_humide,5,11,98.57,831,terre,mangrove,deduit,,CH-11-05
+CH-11-06,chaud_humide,6,11,98.57,0,ocean,,deduit,,CH-11-06
+CH-11-07,chaud_humide,7,11,98.57,-831,ocean,,deduit,,CH-11-07
+CH-11-08,chaud_humide,8,11,98.57,-1662,terre,mangrove,deduit,,CH-11-08
+CH-11-09,chaud_humide,9,11,98.57,-2493,terre,foret_tropicale_seche,deduit,,CH-11-09
+CH-11-10,chaud_humide,10,11,98.57,-3324,terre,foret_tropicale_seche,deduit,,CH-11-10
+CH-11-11,chaud_humide,11,11,98.57,-4155,terre,foret_tropicale_seche,deduit,,CH-11-11
+CH-12-01,chaud_humide,1,12,107.14,3740,terre,savane_tropicale,deduit,,CH-12-01
+CH-12-02,chaud_humide,2,12,107.14,2908,terre,savane_tropicale,deduit,,CH-12-02
+CH-12-03,chaud_humide,3,12,107.14,2078,terre,savane_inondee,deduit,,CH-12-03
+CH-12-04,chaud_humide,4,12,107.14,1246,terre,mangrove,deduit,,CH-12-04
+CH-12-05,chaud_humide,5,12,107.14,416,ocean,,deduit,,CH-12-05
+CH-12-06,chaud_humide,6,12,107.14,-416,ocean,,deduit,,CH-12-06
+CH-12-07,chaud_humide,7,12,107.14,-1246,ocean,,deduit,,CH-12-07
+CH-12-08,chaud_humide,8,12,107.14,-2078,terre,mangrove,deduit,,CH-12-08
+CH-12-09,chaud_humide,9,12,107.14,-2908,terre,foret_tropicale_seche,deduit,,CH-12-09
+CH-12-10,chaud_humide,10,12,107.14,-3740,terre,foret_tropicale_seche,deduit,,CH-12-10
+CH-13-01,chaud_humide,1,13,115.71,4155,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est ; en partie sur la face en biseau du bout,CH-13-01
+CH-13-02,chaud_humide,2,13,115.71,3324,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est,CH-13-02
+CH-13-03,chaud_humide,3,13,115.71,2493,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est,CH-13-03
+CH-13-04,chaud_humide,4,13,115.71,1662,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est,CH-13-04
+CH-13-05,chaud_humide,5,13,115.71,831,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est,CH-13-05
+CH-13-06,chaud_humide,6,13,115.71,0,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est,CH-13-06
+CH-13-07,chaud_humide,7,13,115.71,-831,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est,CH-13-07
+CH-13-08,chaud_humide,8,13,115.71,-1662,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est,CH-13-08
+CH-13-09,chaud_humide,9,13,115.71,-2493,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est,CH-13-09
+CH-13-10,chaud_humide,10,13,115.71,-3324,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est,CH-13-10
+CH-13-11,chaud_humide,11,13,115.71,-4155,relief,foret_tropicale_humide,deduit,flanc ouest du relief de 120° est ; en partie sur la face en biseau du bout,CH-13-11
+TF-00-01,tempere,1,0,124.29,3740,relief,foret_temperee_feuillue,deduit,flanc est du relief de 120° est ; en partie sur la face en biseau du bout,TF-00-01
+TF-00-02,tempere,2,0,124.29,2908,relief,foret_temperee_feuillue,deduit,flanc est du relief de 120° est,TF-00-02
+TF-00-03,tempere,3,0,124.29,2078,relief,foret_temperee_feuillue,deduit,flanc est du relief de 120° est,TF-00-03
+TF-00-04,tempere,4,0,124.29,1246,relief,foret_temperee_feuillue,deduit,flanc est du relief de 120° est,TF-00-04
+TF-00-05,tempere,5,0,124.29,416,relief,foret_temperee_feuillue,deduit,flanc est du relief de 120° est,TF-00-05
+TF-00-06,tempere,6,0,124.29,-416,relief,foret_temperee_feuillue,deduit,flanc est du relief de 120° est,TF-00-06
+TF-00-07,tempere,7,0,124.29,-1246,relief,foret_temperee_feuillue,deduit,flanc est du relief de 120° est,TF-00-07
+TF-00-08,tempere,8,0,124.29,-2078,relief,foret_temperee_feuillue,deduit,flanc est du relief de 120° est,TF-00-08
+TF-00-09,tempere,9,0,124.29,-2908,relief,foret_temperee_feuillue,deduit,flanc est du relief de 120° est,TF-00-09
+TF-00-10,tempere,10,0,124.29,-3740,relief,foret_temperee_feuillue,deduit,flanc est du relief de 120° est ; en partie sur la face en biseau du bout,TF-00-10
+TF-01-01,tempere,1,1,132.86,4155,terre,foret_temperee_feuillue,deduit,,TF-01-01
+TF-01-02,tempere,2,1,132.86,3324,terre,foret_temperee_feuillue,deduit,,TF-01-02
+TF-01-03,tempere,3,1,132.86,2493,terre,foret_temperee_feuillue,deduit,,TF-01-03
+TF-01-04,tempere,4,1,132.86,1662,terre,foret_temperee_feuillue,deduit,,TF-01-04
+TF-01-05,tempere,5,1,132.86,831,ocean,,deduit,,TF-01-05
+TF-01-06,tempere,6,1,132.86,0,ocean,,deduit,,TF-01-06
+TF-01-07,tempere,7,1,132.86,-831,ocean,,deduit,,TF-01-07
+TF-01-08,tempere,8,1,132.86,-1662,ocean,,deduit,,TF-01-08
+TF-01-09,tempere,9,1,132.86,-2493,terre,foret_temperee_feuillue,deduit,,TF-01-09
+TF-01-10,tempere,10,1,132.86,-3324,terre,foret_temperee_feuillue,deduit,,TF-01-10
+TF-01-11,tempere,11,1,132.86,-4155,terre,foret_temperee_feuillue,deduit,,TF-01-11
+TF-02-01,tempere,1,2,141.43,3740,terre,foret_temperee_feuillue,deduit,,TF-02-01
+TF-02-02,tempere,2,2,141.43,2908,terre,foret_temperee_feuillue,deduit,,TF-02-02
+TF-02-03,tempere,3,2,141.43,2078,terre,foret_temperee_feuillue,deduit,,TF-02-03
+TF-02-04,tempere,4,2,141.43,1246,terre,foret_temperee_feuillue,deduit,,TF-02-04
+TF-02-05,tempere,5,2,141.43,416,ocean,,deduit,,TF-02-05
+TF-02-06,tempere,6,2,141.43,-416,ocean,,deduit,,TF-02-06
+TF-02-07,tempere,7,2,141.43,-1246,ocean,,deduit,,TF-02-07
+TF-02-08,tempere,8,2,141.43,-2078,ocean,,deduit,,TF-02-08
+TF-02-09,tempere,9,2,141.43,-2908,ocean,,deduit,,TF-02-09
+TF-02-10,tempere,10,2,141.43,-3740,terre,foret_temperee_feuillue,deduit,,TF-02-10
+TF-03-01,tempere,1,3,150.0,4155,terre,foret_temperee_coniferes,deduit,,TF-03-01
+TF-03-02,tempere,2,3,150.0,3324,terre,foret_temperee_coniferes,deduit,,TF-03-02
+TF-03-03,tempere,3,3,150.0,2493,eau_douce,,deduit,,TF-03-03
+TF-03-04,tempere,4,3,150.0,1662,terre,foret_temperee_coniferes,deduit,,TF-03-04
+TF-03-05,tempere,5,3,150.0,831,terre,foret_temperee_coniferes,deduit,,TF-03-05
+TF-03-06,tempere,6,3,150.0,0,terre,foret_temperee_coniferes,deduit,,TF-03-06
+TF-03-07,tempere,7,3,150.0,-831,terre,foret_temperee_coniferes,deduit,,TF-03-07
+TF-03-08,tempere,8,3,150.0,-1662,terre,foret_temperee_coniferes,deduit,,TF-03-08
+TF-03-09,tempere,9,3,150.0,-2493,ocean,,deduit,,TF-03-09
+TF-03-10,tempere,10,3,150.0,-3324,ocean,,deduit,,TF-03-10
+TF-03-11,tempere,11,3,150.0,-4155,terre,foret_temperee_coniferes,deduit,,TF-03-11
+TF-04-01,tempere,1,4,158.57,3740,terre,toundra,deduit,,TF-04-01
+TF-04-02,tempere,2,4,158.57,2908,terre,toundra,deduit,,TF-04-02
+TF-04-03,tempere,3,4,158.57,2078,terre,toundra,deduit,,TF-04-03
+TF-04-04,tempere,4,4,158.57,1246,terre,toundra,deduit,,TF-04-04
+TF-04-05,tempere,5,4,158.57,416,terre,toundra,deduit,,TF-04-05
+TF-04-06,tempere,6,4,158.57,-416,terre,toundra,deduit,,TF-04-06
+TF-04-07,tempere,7,4,158.57,-1246,terre,taiga,deduit,,TF-04-07
+TF-04-08,tempere,8,4,158.57,-2078,terre,taiga,deduit,,TF-04-08
+TF-04-09,tempere,9,4,158.57,-2908,ocean,,deduit,,TF-04-09
+TF-04-10,tempere,10,4,158.57,-3740,terre,taiga,deduit,,TF-04-10
+TF-05-01,tempere,1,5,167.14,4155,terre,toundra,deduit,,TF-05-01
+TF-05-02,tempere,2,5,167.14,3324,ocean,,deduit,,TF-05-02
+TF-05-03,tempere,3,5,167.14,2493,ocean,,deduit,,TF-05-03
+TF-05-04,tempere,4,5,167.14,1662,ocean,,deduit,,TF-05-04
+TF-05-05,tempere,5,5,167.14,831,ocean,,deduit,,TF-05-05
+TF-05-06,tempere,6,5,167.14,0,ocean,,deduit,,TF-05-06
+TF-05-07,tempere,7,5,167.14,-831,terre,toundra,deduit,,TF-05-07
+TF-05-08,tempere,8,5,167.14,-1662,terre,taiga,deduit,,TF-05-08
+TF-05-09,tempere,9,5,167.14,-2493,ocean,,deduit,,TF-05-09
+TF-05-10,tempere,10,5,167.14,-3324,ocean,,deduit,,TF-05-10
+TF-05-11,tempere,11,5,167.14,-4155,terre,taiga,deduit,,TF-05-11
+TF-06-01,tempere,1,6,175.71,3740,terre,toundra,deduit,,TF-06-01
+TF-06-02,tempere,2,6,175.71,2908,ocean,,deduit,,TF-06-02
+TF-06-03,tempere,3,6,175.71,2078,ocean,,deduit,,TF-06-03
+TF-06-04,tempere,4,6,175.71,1246,ocean,,deduit,,TF-06-04
+TF-06-05,tempere,5,6,175.71,416,ocean,,deduit,,TF-06-05
+TF-06-06,tempere,6,6,175.71,-416,ocean,,deduit,,TF-06-06
+TF-06-07,tempere,7,6,175.71,-1246,terre,taiga,deduit,,TF-06-07
+TF-06-08,tempere,8,6,175.71,-2078,terre,taiga,deduit,,TF-06-08
+TF-06-09,tempere,9,6,175.71,-2908,ocean,,deduit,,TF-06-09
+TF-06-10,tempere,10,6,175.71,-3740,terre,taiga,deduit,,TF-06-10
+TF-07-01,tempere,1,7,-175.71,4155,terre,toundra,deduit,,TF-07-01
+TF-07-02,tempere,2,7,-175.71,3324,ocean,,deduit,,TF-07-02
+TF-07-03,tempere,3,7,-175.71,2493,ocean,,deduit,,TF-07-03
+TF-07-04,tempere,4,7,-175.71,1662,ocean,,deduit,,TF-07-04
+TF-07-05,tempere,5,7,-175.71,831,ocean,,deduit,,TF-07-05
+TF-07-06,tempere,6,7,-175.71,0,ocean,,deduit,,TF-07-06
+TF-07-07,tempere,7,7,-175.71,-831,terre,toundra,deduit,,TF-07-07
+TF-07-08,tempere,8,7,-175.71,-1662,terre,taiga,deduit,,TF-07-08
+TF-07-09,tempere,9,7,-175.71,-2493,ocean,,deduit,,TF-07-09
+TF-07-10,tempere,10,7,-175.71,-3324,ocean,,deduit,,TF-07-10
+TF-07-11,tempere,11,7,-175.71,-4155,terre,taiga,deduit,,TF-07-11
+TF-08-01,tempere,1,8,-167.14,3740,terre,toundra,deduit,,TF-08-01
+TF-08-02,tempere,2,8,-167.14,2908,terre,toundra,deduit,,TF-08-02
+TF-08-03,tempere,3,8,-167.14,2078,terre,toundra,deduit,,TF-08-03
+TF-08-04,tempere,4,8,-167.14,1246,terre,toundra,deduit,,TF-08-04
+TF-08-05,tempere,5,8,-167.14,416,terre,toundra,deduit,,TF-08-05
+TF-08-06,tempere,6,8,-167.14,-416,terre,toundra,deduit,,TF-08-06
+TF-08-07,tempere,7,8,-167.14,-1246,terre,taiga,deduit,,TF-08-07
+TF-08-08,tempere,8,8,-167.14,-2078,terre,taiga,deduit,,TF-08-08
+TF-08-09,tempere,9,8,-167.14,-2908,ocean,,deduit,,TF-08-09
+TF-08-10,tempere,10,8,-167.14,-3740,terre,taiga,deduit,,TF-08-10
+TF-09-01,tempere,1,9,-158.57,4155,terre,foret_temperee_coniferes,deduit,,TF-09-01
+TF-09-02,tempere,2,9,-158.57,3324,terre,foret_temperee_coniferes,deduit,,TF-09-02
+TF-09-03,tempere,3,9,-158.57,2493,terre,foret_temperee_coniferes,deduit,,TF-09-03
+TF-09-04,tempere,4,9,-158.57,1662,ocean,,deduit,,TF-09-04
+TF-09-05,tempere,5,9,-158.57,831,ocean,,deduit,,TF-09-05
+TF-09-06,tempere,6,9,-158.57,0,ocean,,deduit,,TF-09-06
+TF-09-07,tempere,7,9,-158.57,-831,terre,foret_temperee_coniferes,deduit,,TF-09-07
+TF-09-08,tempere,8,9,-158.57,-1662,terre,foret_temperee_coniferes,deduit,,TF-09-08
+TF-09-09,tempere,9,9,-158.57,-2493,ocean,,deduit,,TF-09-09
+TF-09-10,tempere,10,9,-158.57,-3324,ocean,,deduit,,TF-09-10
+TF-09-11,tempere,11,9,-158.57,-4155,terre,foret_temperee_coniferes,deduit,,TF-09-11
+TF-10-01,tempere,1,10,-150.0,3740,terre,foret_temperee_feuillue,deduit,,TF-10-01
+TF-10-02,tempere,2,10,-150.0,2908,terre,foret_temperee_feuillue,deduit,,TF-10-02
+TF-10-03,tempere,3,10,-150.0,2078,terre,foret_temperee_feuillue,deduit,,TF-10-03
+TF-10-04,tempere,4,10,-150.0,1246,ocean,,deduit,,TF-10-04
+TF-10-05,tempere,5,10,-150.0,416,ocean,,deduit,,TF-10-05
+TF-10-06,tempere,6,10,-150.0,-416,ocean,,deduit,,TF-10-06
+TF-10-07,tempere,7,10,-150.0,-1246,terre,foret_temperee_feuillue,deduit,,TF-10-07
+TF-10-08,tempere,8,10,-150.0,-2078,terre,foret_temperee_feuillue,deduit,,TF-10-08
+TF-10-09,tempere,9,10,-150.0,-2908,ocean,,deduit,,TF-10-09
+TF-10-10,tempere,10,10,-150.0,-3740,terre,foret_temperee_feuillue,deduit,,TF-10-10
+TF-11-01,tempere,1,11,-141.43,4155,terre,foret_temperee_feuillue,deduit,,TF-11-01
+TF-11-02,tempere,2,11,-141.43,3324,terre,foret_temperee_feuillue,deduit,,TF-11-02
+TF-11-03,tempere,3,11,-141.43,2493,terre,foret_temperee_feuillue,deduit,,TF-11-03
+TF-11-04,tempere,4,11,-141.43,1662,ocean,,deduit,,TF-11-04
+TF-11-05,tempere,5,11,-141.43,831,ocean,,deduit,,TF-11-05
+TF-11-06,tempere,6,11,-141.43,0,ocean,,deduit,,TF-11-06
+TF-11-07,tempere,7,11,-141.43,-831,terre,foret_temperee_feuillue,deduit,,TF-11-07
+TF-11-08,tempere,8,11,-141.43,-1662,terre,foret_temperee_feuillue,deduit,,TF-11-08
+TF-11-09,tempere,9,11,-141.43,-2493,ocean,,deduit,,TF-11-09
+TF-11-10,tempere,10,11,-141.43,-3324,ocean,,deduit,,TF-11-10
+TF-11-11,tempere,11,11,-141.43,-4155,terre,foret_temperee_feuillue,deduit,,TF-11-11
+TF-12-01,tempere,1,12,-132.86,3740,terre,foret_temperee_feuillue,deduit,,TF-12-01
+TF-12-02,tempere,2,12,-132.86,2908,terre,foret_temperee_feuillue,deduit,,TF-12-02
+TF-12-03,tempere,3,12,-132.86,2078,terre,foret_temperee_feuillue,deduit,,TF-12-03
+TF-12-04,tempere,4,12,-132.86,1246,ocean,,deduit,,TF-12-04
+TF-12-05,tempere,5,12,-132.86,416,ocean,,deduit,,TF-12-05
+TF-12-06,tempere,6,12,-132.86,-416,terre,foret_temperee_feuillue,deduit,,TF-12-06
+TF-12-07,tempere,7,12,-132.86,-1246,eau_douce,,deduit,,TF-12-07
+TF-12-08,tempere,8,12,-132.86,-2078,terre,foret_temperee_feuillue,deduit,,TF-12-08
+TF-12-09,tempere,9,12,-132.86,-2908,ocean,,deduit,,TF-12-09
+TF-12-10,tempere,10,12,-132.86,-3740,terre,foret_temperee_feuillue,deduit,,TF-12-10
+TF-13-01,tempere,1,13,-124.29,4155,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest ; en partie sur la face en biseau du bout,TF-14-01
+TF-13-02,tempere,2,13,-124.29,3324,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest,TF-14-02
+TF-13-03,tempere,3,13,-124.29,2493,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest,TF-14-03
+TF-13-04,tempere,4,13,-124.29,1662,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest,TF-14-04
+TF-13-05,tempere,5,13,-124.29,831,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest,TF-14-05
+TF-13-06,tempere,6,13,-124.29,0,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest,TF-14-06
+TF-13-07,tempere,7,13,-124.29,-831,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest,TF-14-07
+TF-13-08,tempere,8,13,-124.29,-1662,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest,TF-14-08
+TF-13-09,tempere,9,13,-124.29,-2493,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest,TF-14-09
+TF-13-10,tempere,10,13,-124.29,-3324,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest,TF-14-10
+TF-13-11,tempere,11,13,-124.29,-4155,relief,prairie_montagne,deduit,flanc ouest du relief de 120° ouest ; en partie sur la face en biseau du bout,TF-14-01
+CS-00-01,chaud_sec,1,0,-115.71,3740,relief,mediterraneen,deduit,flanc est du relief de 120° ouest ; en partie sur la face en biseau du bout,CS-00-01
+CS-00-02,chaud_sec,2,0,-115.71,2908,relief,mediterraneen,deduit,flanc est du relief de 120° ouest,CS-00-02
+CS-00-03,chaud_sec,3,0,-115.71,2078,relief,mediterraneen,deduit,flanc est du relief de 120° ouest,CS-00-03
+CS-00-04,chaud_sec,4,0,-115.71,1246,relief,mediterraneen,deduit,flanc est du relief de 120° ouest,CS-00-04
+CS-00-05,chaud_sec,5,0,-115.71,416,relief,mediterraneen,deduit,flanc est du relief de 120° ouest,CS-00-05
+CS-00-06,chaud_sec,6,0,-115.71,-416,relief,mediterraneen,deduit,flanc est du relief de 120° ouest,CS-00-06
+CS-00-07,chaud_sec,7,0,-115.71,-1246,relief,mediterraneen,deduit,flanc est du relief de 120° ouest,CS-00-07
+CS-00-08,chaud_sec,8,0,-115.71,-2078,relief,mediterraneen,deduit,flanc est du relief de 120° ouest,CS-00-08
+CS-00-09,chaud_sec,9,0,-115.71,-2908,relief,mediterraneen,deduit,flanc est du relief de 120° ouest,CS-00-09
+CS-00-10,chaud_sec,10,0,-115.71,-3740,relief,mediterraneen,deduit,flanc est du relief de 120° ouest ; en partie sur la face en biseau du bout,CS-00-10
+CS-01-01,chaud_sec,1,1,-107.14,4155,terre,prairie_temperee,extrapole,"colonne ajoutée au pied du relief, recopiée de la deuxième du relevé",CS-02-01
+CS-01-02,chaud_sec,2,1,-107.14,3324,terre,prairie_temperee,extrapole,"colonne ajoutée au pied du relief, recopiée de la deuxième du relevé",CS-02-02
+CS-01-03,chaud_sec,3,1,-107.14,2493,terre,prairie_temperee,extrapole,"colonne ajoutée au pied du relief, recopiée de la deuxième du relevé",CS-02-03
+CS-01-04,chaud_sec,4,1,-107.14,1662,terre,prairie_temperee,extrapole,"colonne ajoutée au pied du relief, recopiée de la deuxième du relevé",CS-02-04
+CS-01-05,chaud_sec,5,1,-107.14,831,ocean,,extrapole,"colonne ajoutée au pied du relief, recopiée de la deuxième du relevé",CS-02-05
+CS-01-06,chaud_sec,6,1,-107.14,0,ocean,,extrapole,"colonne ajoutée au pied du relief, recopiée de la deuxième du relevé",CS-02-06
+CS-01-07,chaud_sec,7,1,-107.14,-831,terre,mediterraneen,extrapole,"colonne ajoutée au pied du relief, recopiée de la deuxième du relevé",CS-02-07
+CS-01-08,chaud_sec,8,1,-107.14,-1662,terre,mediterraneen,extrapole,"colonne ajoutée au pied du relief, recopiée de la deuxième du relevé",CS-02-08
+CS-01-09,chaud_sec,9,1,-107.14,-2493,ocean,,extrapole,"colonne ajoutée au pied du relief, recopiée de la deuxième du relevé",CS-02-09
+CS-01-10,chaud_sec,10,1,-107.14,-3324,ocean,,extrapole,"colonne ajoutée au pied du relief, recopiée de la deuxième du relevé",CS-02-10
+CS-01-11,chaud_sec,11,1,-107.14,-4155,terre,desert,extrapole,"colonne ajoutée au pied du relief, recopiée de la deuxième du relevé",CS-02-11
+CS-02-01,chaud_sec,1,2,-98.57,3740,terre,prairie_temperee,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-01-01
+CS-02-02,chaud_sec,2,2,-98.57,2908,terre,prairie_temperee,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-01-02
+CS-02-03,chaud_sec,3,2,-98.57,2078,terre,prairie_temperee,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-01-03
+CS-02-04,chaud_sec,4,2,-98.57,1246,ocean,,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-01-04
+CS-02-05,chaud_sec,5,2,-98.57,416,ocean,,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-01-05
+CS-02-06,chaud_sec,6,2,-98.57,-416,terre,mediterraneen,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-01-06
+CS-02-07,chaud_sec,7,2,-98.57,-1246,eau_douce,,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-01-07
+CS-02-08,chaud_sec,8,2,-98.57,-2078,terre,mediterraneen,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-01-08
+CS-02-09,chaud_sec,9,2,-98.57,-2908,ocean,,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-01-09
+CS-02-10,chaud_sec,10,2,-98.57,-3740,terre,desert,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-01-10
+CS-03-01,chaud_sec,1,3,-90.0,4155,terre,prairie_temperee,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-02-01
+CS-03-02,chaud_sec,2,3,-90.0,3324,terre,prairie_temperee,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-02-02
+CS-03-03,chaud_sec,3,3,-90.0,2493,terre,prairie_temperee,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-02-03
+CS-03-04,chaud_sec,4,3,-90.0,1662,terre,prairie_temperee,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-02-04
+CS-03-05,chaud_sec,5,3,-90.0,831,ocean,,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-02-05
+CS-03-06,chaud_sec,6,3,-90.0,0,ocean,,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-02-06
+CS-03-07,chaud_sec,7,3,-90.0,-831,terre,mediterraneen,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-02-07
+CS-03-08,chaud_sec,8,3,-90.0,-1662,terre,mediterraneen,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-02-08
+CS-03-09,chaud_sec,9,3,-90.0,-2493,ocean,,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-02-09
+CS-03-10,chaud_sec,10,3,-90.0,-3324,ocean,,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-02-10
+CS-03-11,chaud_sec,11,3,-90.0,-4155,terre,desert,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-02-11
+CS-04-01,chaud_sec,1,4,-81.43,3740,terre,prairie_temperee,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-03-01
+CS-04-02,chaud_sec,2,4,-81.43,2908,terre,prairie_temperee,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-03-02
+CS-04-03,chaud_sec,3,4,-81.43,2078,terre,prairie_temperee,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-03-03
+CS-04-04,chaud_sec,4,4,-81.43,1246,ocean,,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-03-04
+CS-04-05,chaud_sec,5,4,-81.43,416,ocean,,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-03-05
+CS-04-06,chaud_sec,6,4,-81.43,-416,terre,mediterraneen,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-03-06
+CS-04-07,chaud_sec,7,4,-81.43,-1246,eau_douce,,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-03-07
+CS-04-08,chaud_sec,8,4,-81.43,-2078,terre,mediterraneen,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-03-08
+CS-04-09,chaud_sec,9,4,-81.43,-2908,ocean,,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-03-09
+CS-04-10,chaud_sec,10,4,-81.43,-3740,terre,desert,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-03-10
+CS-05-01,chaud_sec,1,5,-72.86,4155,terre,prairie_temperee,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-04-01
+CS-05-02,chaud_sec,2,5,-72.86,3324,terre,prairie_temperee,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-04-02
+CS-05-03,chaud_sec,3,5,-72.86,2493,terre,prairie_temperee,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-04-03
+CS-05-04,chaud_sec,4,5,-72.86,1662,terre,prairie_temperee,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-04-04
+CS-05-05,chaud_sec,5,5,-72.86,831,ocean,,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-04-05
+CS-05-06,chaud_sec,6,5,-72.86,0,ocean,,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-04-06
+CS-05-07,chaud_sec,7,5,-72.86,-831,terre,mediterraneen,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-04-07
+CS-05-08,chaud_sec,8,5,-72.86,-1662,terre,mediterraneen,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-04-08
+CS-05-09,chaud_sec,9,5,-72.86,-2493,ocean,,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-04-09
+CS-05-10,chaud_sec,10,5,-72.86,-3324,ocean,,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-04-10
+CS-05-11,chaud_sec,11,5,-72.86,-4155,terre,desert,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-04-11
+CS-06-01,chaud_sec,1,6,-64.29,3740,terre,prairie_temperee,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-05-01
+CS-06-02,chaud_sec,2,6,-64.29,2908,terre,prairie_temperee,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-05-02
+CS-06-03,chaud_sec,3,6,-64.29,2078,terre,prairie_temperee,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-05-03
+CS-06-04,chaud_sec,4,6,-64.29,1246,ocean,,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-05-04
+CS-06-05,chaud_sec,5,6,-64.29,416,ocean,,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-05-05
+CS-06-06,chaud_sec,6,6,-64.29,-416,terre,mediterraneen,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-05-06
+CS-06-07,chaud_sec,7,6,-64.29,-1246,eau_douce,,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-05-07
+CS-06-08,chaud_sec,8,6,-64.29,-2078,terre,mediterraneen,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-05-08
+CS-06-09,chaud_sec,9,6,-64.29,-2908,ocean,,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-05-09
+CS-06-10,chaud_sec,10,6,-64.29,-3740,terre,desert,extrapole,"avancée d'une colonne vers l'est, pour garder la rangée des lacs",CS-05-10
+CS-07-01,chaud_sec,1,7,-55.71,4155,terre,desert,deduit,,CS-07-01
+CS-07-02,chaud_sec,2,7,-55.71,3324,ocean,,deduit,,CS-07-02
+CS-07-03,chaud_sec,3,7,-55.71,2493,ocean,,deduit,case presque entièrement cachée par un objet flottant,CS-07-03
+CS-07-04,chaud_sec,4,7,-55.71,1662,ocean,,deduit,,CS-07-04
+CS-07-05,chaud_sec,5,7,-55.71,831,ocean,,deduit,,CS-07-05
+CS-07-06,chaud_sec,6,7,-55.71,0,ocean,,deduit,,CS-07-06
+CS-07-07,chaud_sec,7,7,-55.71,-831,terre,mediterraneen,deduit,,CS-07-07
+CS-07-08,chaud_sec,8,7,-55.71,-1662,terre,mediterraneen,deduit,,CS-07-08
+CS-07-09,chaud_sec,9,7,-55.71,-2493,ocean,,deduit,,CS-07-09
+CS-07-10,chaud_sec,10,7,-55.71,-3324,ocean,,deduit,,CS-07-10
+CS-07-11,chaud_sec,11,7,-55.71,-4155,terre,desert,deduit,,CS-07-11
+CS-08-01,chaud_sec,1,8,-47.14,3740,terre,desert,deduit,,CS-08-01
+CS-08-02,chaud_sec,2,8,-47.14,2908,ocean,,deduit,,CS-08-02
+CS-08-03,chaud_sec,3,8,-47.14,2078,ocean,,deduit,,CS-08-03
+CS-08-04,chaud_sec,4,8,-47.14,1246,ocean,,deduit,,CS-08-04
+CS-08-05,chaud_sec,5,8,-47.14,416,ocean,,deduit,,CS-08-05
+CS-08-06,chaud_sec,6,8,-47.14,-416,terre,mediterraneen,deduit,,CS-08-06
+CS-08-07,chaud_sec,7,8,-47.14,-1246,eau_douce,,deduit,,CS-08-07
+CS-08-08,chaud_sec,8,8,-47.14,-2078,terre,mediterraneen,deduit,,CS-08-08
+CS-08-09,chaud_sec,9,8,-47.14,-2908,ocean,,deduit,,CS-08-09
+CS-08-10,chaud_sec,10,8,-47.14,-3740,terre,desert,deduit,,CS-08-10
+CS-09-01,chaud_sec,1,9,-38.57,4155,terre,desert,deduit,,CS-09-01
+CS-09-02,chaud_sec,2,9,-38.57,3324,ocean,,deduit,,CS-09-02
+CS-09-03,chaud_sec,3,9,-38.57,2493,ocean,,deduit,,CS-09-03
+CS-09-04,chaud_sec,4,9,-38.57,1662,ocean,,deduit,,CS-09-04
+CS-09-05,chaud_sec,5,9,-38.57,831,ocean,,deduit,,CS-09-05
+CS-09-06,chaud_sec,6,9,-38.57,0,ocean,,deduit,,CS-09-06
+CS-09-07,chaud_sec,7,9,-38.57,-831,terre,mediterraneen,deduit,,CS-09-07
+CS-09-08,chaud_sec,8,9,-38.57,-1662,terre,mediterraneen,deduit,,CS-09-08
+CS-09-09,chaud_sec,9,9,-38.57,-2493,ocean,,deduit,,CS-09-09
+CS-09-10,chaud_sec,10,9,-38.57,-3324,ocean,,deduit,,CS-09-10
+CS-09-11,chaud_sec,11,9,-38.57,-4155,terre,desert,deduit,,CS-09-11
+CS-10-01,chaud_sec,1,10,-30.0,3740,terre,desert,deduit,,CS-10-01
+CS-10-02,chaud_sec,2,10,-30.0,2908,ocean,,deduit,,CS-10-02
+CS-10-03,chaud_sec,3,10,-30.0,2078,ocean,,deduit,,CS-10-03
+CS-10-04,chaud_sec,4,10,-30.0,1246,ocean,,deduit,,CS-10-04
+CS-10-05,chaud_sec,5,10,-30.0,416,ocean,,deduit,,CS-10-05
+CS-10-06,chaud_sec,6,10,-30.0,-416,ocean,,deduit,,CS-10-06
+CS-10-07,chaud_sec,7,10,-30.0,-1246,ocean,,deduit,,CS-10-07
+CS-10-08,chaud_sec,8,10,-30.0,-2078,ocean,,deduit,,CS-10-08
+CS-10-09,chaud_sec,9,10,-30.0,-2908,ocean,,deduit,,CS-10-09
+CS-10-10,chaud_sec,10,10,-30.0,-3740,terre,desert,deduit,,CS-10-10
+CS-11-01,chaud_sec,1,11,-21.43,4155,terre,desert,deduit,,CS-11-01
+CS-11-02,chaud_sec,2,11,-21.43,3324,terre,desert,deduit,,CS-11-02
+CS-11-03,chaud_sec,3,11,-21.43,2493,terre,desert,deduit,,CS-11-03
+CS-11-04,chaud_sec,4,11,-21.43,1662,terre,desert,deduit,,CS-11-04
+CS-11-05,chaud_sec,5,11,-21.43,831,terre,desert,deduit,,CS-11-05
+CS-11-06,chaud_sec,6,11,-21.43,0,ocean,,deduit,,CS-11-06
+CS-11-07,chaud_sec,7,11,-21.43,-831,ocean,,deduit,,CS-11-07
+CS-11-08,chaud_sec,8,11,-21.43,-1662,ocean,,deduit,,CS-11-08
+CS-11-09,chaud_sec,9,11,-21.43,-2493,ocean,,deduit,,CS-11-09
+CS-11-10,chaud_sec,10,11,-21.43,-3324,ocean,,deduit,,CS-11-10
+CS-11-11,chaud_sec,11,11,-21.43,-4155,terre,desert,deduit,,CS-11-11
+CS-12-01,chaud_sec,1,12,-12.86,3740,terre,desert,deduit,,CS-12-01
+CS-12-02,chaud_sec,2,12,-12.86,2908,terre,desert,deduit,,CS-12-02
+CS-12-03,chaud_sec,3,12,-12.86,2078,terre,desert,deduit,,CS-12-03
+CS-12-04,chaud_sec,4,12,-12.86,1246,terre,desert,deduit,,CS-12-04
+CS-12-05,chaud_sec,5,12,-12.86,416,terre,desert,deduit,,CS-12-05
+CS-12-06,chaud_sec,6,12,-12.86,-416,terre,desert,deduit,,CS-12-06
+CS-12-07,chaud_sec,7,12,-12.86,-1246,terre,desert,deduit,,CS-12-07
+CS-12-08,chaud_sec,8,12,-12.86,-2078,terre,desert,deduit,,CS-12-08
+CS-12-09,chaud_sec,9,12,-12.86,-2908,terre,desert,deduit,,CS-12-09
+CS-12-10,chaud_sec,10,12,-12.86,-3740,terre,desert,deduit,,CS-12-10
+CS-13-01,chaud_sec,1,13,-4.29,4155,relief,desert,deduit,flanc ouest du relief de 0° ; en partie sur la face en biseau du bout,CS-13-01
+CS-13-02,chaud_sec,2,13,-4.29,3324,relief,desert,deduit,flanc ouest du relief de 0°,CS-13-02
+CS-13-03,chaud_sec,3,13,-4.29,2493,relief,desert,deduit,flanc ouest du relief de 0°,CS-13-03
+CS-13-04,chaud_sec,4,13,-4.29,1662,relief,desert,deduit,flanc ouest du relief de 0°,CS-13-04
+CS-13-05,chaud_sec,5,13,-4.29,831,relief,desert,deduit,flanc ouest du relief de 0°,CS-13-05
+CS-13-06,chaud_sec,6,13,-4.29,0,relief,desert,deduit,flanc ouest du relief de 0°,CS-13-06
+CS-13-07,chaud_sec,7,13,-4.29,-831,relief,desert,deduit,flanc ouest du relief de 0°,CS-13-07
+CS-13-08,chaud_sec,8,13,-4.29,-1662,relief,desert,deduit,flanc ouest du relief de 0°,CS-13-08
+CS-13-09,chaud_sec,9,13,-4.29,-2493,relief,desert,deduit,flanc ouest du relief de 0°,CS-13-09
+CS-13-10,chaud_sec,10,13,-4.29,-3324,relief,desert,deduit,flanc ouest du relief de 0°,CS-13-10
+CS-13-11,chaud_sec,11,13,-4.29,-4155,relief,desert,deduit,flanc ouest du relief de 0° ; en partie sur la face en biseau du bout,CS-13-11
+IM-01,tempere,,,-151.2,790,ilot,,deduit,"îlot mobile, carte de 2020",IM-01
+IM-02,tempere,,,-150.0,-2908,ilot,,deduit,"îlot mobile, carte de 2020 ; déplacé vers l'eau libre la plus proche",IM-02
+IM-03,chaud_sec,,,-96.7,420,ilot,,deduit,"îlot mobile, carte de 2020",IM-03
+IM-04,chaud_sec,,,-81.43,-2908,ilot,,deduit,"îlot mobile, carte de 2020 ; déplacé vers l'eau libre la plus proche",IM-04
+VI-01,chaud_sec,,,-71.0,570,ville,,deduit,Kaluga ; mobile,VI-01
+IM-05,chaud_sec,,,-53.7,-3030,ilot,,deduit,"îlot mobile, carte de 2020",IM-05
+IM-06,chaud_sec,,,-52.9,2360,ilot,,deduit,"îlot mobile, carte de 2020",IM-06
+IM-07,chaud_sec,,,-42.6,2740,ilot,,deduit,"îlot mobile, carte de 2020",IM-07
+IM-08,chaud_humide,,,48.0,-210,ilot,,deduit,"îlot mobile, carte de 2020",IM-08
+IM-09,chaud_humide,,,58.4,-700,ilot,,deduit,"îlot mobile, carte de 2020",IM-09
+IM-10,tempere,,,132.86,831,ilot,,deduit,"îlot mobile, carte de 2020 ; déplacé vers l'eau libre la plus proche",IM-10
+IM-11,tempere,,,146.6,-2900,ilot,,deduit,"îlot mobile, carte de 2020 ; déplacé vers l'eau libre la plus proche",IM-11
+GL-01,tempere,,,174.71,2648,terre,glace,deduit,"champ de glace, sous la tente froide",GL-01
+GL-02,tempere,,,178.61,356,terre,glace,deduit,"champ de glace, sous la tente froide",GL-02
+IM-12,chaud_humide,,,74.7,-520,ilot,,deduit,"îlot mobile, carte de 2008",IM-12
+IM-13,tempere,,,-139.9,370,ilot,,deduit,"îlot mobile, carte de 2008",IM-13
+IM-14,tempere,,,137.6,-1660,ilot,,extrapole,îlot mobile placé par le projet ; déplacé vers l'eau libre la plus proche,IM-14
+IM-15,tempere,,,-132.86,-2908,ilot,,extrapole,îlot mobile placé par le projet ; déplacé vers l'eau libre la plus proche,IM-15
+IM-16,chaud_sec,,,-85.9,790,ilot,,extrapole,îlot mobile placé par le projet,IM-16
+IM-17,tempere,,,-151.54,-190,ilot,,extrapole,îlot mobile placé par le projet ; déplacé vers l'eau libre la plus proche,IM-17
+IM-18,chaud_sec,,,-21.43,0,ilot,,extrapole,îlot mobile placé par le projet ; déplacé vers l'eau libre la plus proche,IM-18
+IM-19,chaud_humide,,,98.6,-150,ilot,,extrapole,îlot mobile placé par le projet,IM-19
+IM-20,tempere,,,137.1,-560,ilot,,extrapole,îlot mobile placé par le projet,IM-20
+IM-21,chaud_humide,,,91.2,-990,ilot,,extrapole,îlot mobile placé par le projet,IM-21
+IL-01,chaud_humide,,,14.06,40,terre,foret_tropicale_humide,deduit,"île du lac émissaire, hors pavage",IL-01
+IL-02,chaud_humide,,,16.96,-851,terre,foret_tropicale_humide,deduit,"île du lac émissaire, hors pavage",IL-02
+IL-03,chaud_humide,,,23.13,1106,terre,foret_tropicale_humide,deduit,"île du lac émissaire, hors pavage",IL-03
+IL-04,chaud_humide,,,23.33,-1978,terre,foret_tropicale_humide,deduit,"île du lac émissaire, hors pavage",IL-04
+IL-05,chaud_humide,,,32.5,1522,terre,foret_tropicale_humide,deduit,"île du lac émissaire, hors pavage",IL-05

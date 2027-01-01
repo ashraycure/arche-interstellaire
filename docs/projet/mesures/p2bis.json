@@ -1,0 +1,270 @@
+{
+  "date": "2027-01-01",
+  "machine": {
+    "processeur": "AMD Ryzen 9 5900X 12-Core Processor",
+    "systeme": "win32 10.0.26300"
+  },
+  "partiel": false,
+  "mesures": [
+    {
+      "regime": "1080",
+      "resolution": "1920x1080",
+      "processeur_ralenti": 1,
+      "retenu": {
+        "images": 8818,
+        "ips_moyennes": 60,
+        "intervalle_centile_99_ms": 16.8,
+        "pire_image_ms": 50,
+        "pire_image_vers": "montagne-de-glace",
+        "travail_moyen_ms": 1.25,
+        "travail_pire_ms": 8,
+        "plus_longue_tache_ms": 0,
+        "appels_dessin_max": 48,
+        "triangles_max": 968924,
+        "memoire_script_mo": 45,
+        "pret_ms": 1557,
+        "moteur": "Babylon.js 9.40.0",
+        "mode": "webgpu",
+        "carte": "NVIDIA GeForce RTX 4080 SUPER"
+      },
+      "depassements": [],
+      "passages": [
+        {
+          "images": 8818,
+          "ips_moyennes": 60,
+          "intervalle_centile_99_ms": 16.8,
+          "pire_image_ms": 50,
+          "pire_image_vers": "montagne-de-glace",
+          "travail_moyen_ms": 1.25,
+          "travail_pire_ms": 8,
+          "plus_longue_tache_ms": 0,
+          "appels_dessin_max": 48,
+          "triangles_max": 968924,
+          "memoire_script_mo": 45,
+          "pret_ms": 1557,
+          "moteur": "Babylon.js 9.40.0",
+          "mode": "webgpu",
+          "carte": "NVIDIA GeForce RTX 4080 SUPER"
+        }
+      ]
+    },
+    {
+      "regime": "4k",
+      "resolution": "3840x2160",
+      "processeur_ralenti": 1,
+      "retenu": {
+        "images": 98047,
+        "ips_moyennes": 667,
+        "intervalle_centile_99_ms": 4.3,
+        "pire_image_ms": 151.1,
+        "pire_image_vers": "depart",
+        "travail_moyen_ms": 0.61,
+        "travail_pire_ms": 14.2,
+        "plus_longue_tache_ms": 122,
+        "appels_dessin_max": 48,
+        "triangles_max": 968924,
+        "memoire_script_mo": 78,
+        "pret_ms": 1519,
+        "moteur": "Babylon.js 9.40.0",
+        "mode": "webgpu",
+        "carte": "NVIDIA GeForce RTX 4080 SUPER"
+      },
+      "depassements": [
+        "une image de 151.1 ms vers « depart » (au plus 25)"
+      ],
+      "passages": [
+        {
+          "images": 98047,
+          "ips_moyennes": 667,
+          "intervalle_centile_99_ms": 4.3,
+          "pire_image_ms": 151.1,
+          "pire_image_vers": "depart",
+          "travail_moyen_ms": 0.61,
+          "travail_pire_ms": 14.2,
+          "plus_longue_tache_ms": 122,
+          "appels_dessin_max": 48,
+          "triangles_max": 968924,
+          "memoire_script_mo": 78,
+          "pret_ms": 1519,
+          "moteur": "Babylon.js 9.40.0",
+          "mode": "webgpu",
+          "carte": "NVIDIA GeForce RTX 4080 SUPER"
+        }
+      ]
+    },
+    {
+      "regime": "cpu4",
+      "resolution": "1280x720",
+      "processeur_ralenti": 4,
+      "retenu": {
+        "images": 19746,
+        "ips_moyennes": 134.3,
+        "intervalle_centile_99_ms": 19.5,
+        "pire_image_ms": 60.1,
+        "pire_image_vers": "corps-ouvert",
+        "travail_moyen_ms": 5.27,
+        "travail_pire_ms": 41.2,
+        "plus_longue_tache_ms": 163,
+        "appels_dessin_max": 48,
+        "triangles_max": 968924,
+        "memoire_script_mo": 47,
+        "pret_ms": 1591,
+        "moteur": "Babylon.js 9.40.0",
+        "mode": "webgpu",
+        "carte": "NVIDIA GeForce RTX 4080 SUPER"
+      },
+      "depassements": [
+        "une image de 60.1 ms vers « corps-ouvert » (au plus 33)"
+      ],
+      "passages": [
+        {
+          "images": 19746,
+          "ips_moyennes": 134.3,
+          "intervalle_centile_99_ms": 19.5,
+          "pire_image_ms": 60.1,
+          "pire_image_vers": "corps-ouvert",
+          "travail_moyen_ms": 5.27,
+          "travail_pire_ms": 41.2,
+          "plus_longue_tache_ms": 163,
+          "appels_dessin_max": 48,
+          "triangles_max": 968924,
+          "memoire_script_mo": 47,
+          "pret_ms": 1591,
+          "moteur": "Babylon.js 9.40.0",
+          "mode": "webgpu",
+          "carte": "NVIDIA GeForce RTX 4080 SUPER"
+        }
+      ]
+    },
+    {
+      "regime": "1080",
+      "resolution": "1920x1080",
+      "processeur_ralenti": 1,
+      "retenu": {
+        "images": 8817,
+        "ips_moyennes": 60,
+        "intervalle_centile_99_ms": 16.8,
+        "pire_image_ms": 66.5,
+        "pire_image_vers": "montagne-de-glace",
+        "travail_moyen_ms": 0.88,
+        "travail_pire_ms": 7.5,
+        "plus_longue_tache_ms": 0,
+        "appels_dessin_max": 48,
+        "triangles_max": 968924,
+        "memoire_script_mo": 41,
+        "pret_ms": 2494,
+        "moteur": "Babylon.js 9.40.0",
+        "mode": "webgl2",
+        "carte": "NVIDIA GeForce RTX 4080 SUPER"
+      },
+      "depassements": [],
+      "passages": [
+        {
+          "images": 8817,
+          "ips_moyennes": 60,
+          "intervalle_centile_99_ms": 16.8,
+          "pire_image_ms": 66.5,
+          "pire_image_vers": "montagne-de-glace",
+          "travail_moyen_ms": 0.88,
+          "travail_pire_ms": 7.5,
+          "plus_longue_tache_ms": 0,
+          "appels_dessin_max": 48,
+          "triangles_max": 968924,
+          "memoire_script_mo": 41,
+          "pret_ms": 2494,
+          "moteur": "Babylon.js 9.40.0",
+          "mode": "webgl2",
+          "carte": "NVIDIA GeForce RTX 4080 SUPER"
+        }
+      ]
+    },
+    {
+      "regime": "4k",
+      "resolution": "3840x2160",
+      "processeur_ralenti": 1,
+      "retenu": {
+        "images": 155276,
+        "ips_moyennes": 1056.3,
+        "intervalle_centile_99_ms": 1.7,
+        "pire_image_ms": 54.8,
+        "pire_image_vers": "corolle",
+        "travail_moyen_ms": 0.4,
+        "travail_pire_ms": 4.6,
+        "plus_longue_tache_ms": 181,
+        "appels_dessin_max": 48,
+        "triangles_max": 968924,
+        "memoire_script_mo": 47,
+        "pret_ms": 2257,
+        "moteur": "Babylon.js 9.40.0",
+        "mode": "webgl2",
+        "carte": "NVIDIA GeForce RTX 4080 SUPER"
+      },
+      "depassements": [
+        "une image de 54.8 ms vers « corolle » (au plus 25)"
+      ],
+      "passages": [
+        {
+          "images": 155276,
+          "ips_moyennes": 1056.3,
+          "intervalle_centile_99_ms": 1.7,
+          "pire_image_ms": 54.8,
+          "pire_image_vers": "corolle",
+          "travail_moyen_ms": 0.4,
+          "travail_pire_ms": 4.6,
+          "plus_longue_tache_ms": 181,
+          "appels_dessin_max": 48,
+          "triangles_max": 968924,
+          "memoire_script_mo": 47,
+          "pret_ms": 2257,
+          "moteur": "Babylon.js 9.40.0",
+          "mode": "webgl2",
+          "carte": "NVIDIA GeForce RTX 4080 SUPER"
+        }
+      ]
+    },
+    {
+      "regime": "cpu4",
+      "resolution": "1280x720",
+      "processeur_ralenti": 4,
+      "retenu": {
+        "images": 50064,
+        "ips_moyennes": 340.6,
+        "intervalle_centile_99_ms": 6.3,
+        "pire_image_ms": 51.3,
+        "pire_image_vers": "corolle",
+        "travail_moyen_ms": 1.96,
+        "travail_pire_ms": 31.5,
+        "plus_longue_tache_ms": 227,
+        "appels_dessin_max": 48,
+        "triangles_max": 968924,
+        "memoire_script_mo": 52,
+        "pret_ms": 2352,
+        "moteur": "Babylon.js 9.40.0",
+        "mode": "webgl2",
+        "carte": "NVIDIA GeForce RTX 4080 SUPER"
+      },
+      "depassements": [
+        "une image de 51.3 ms vers « corolle » (au plus 33)"
+      ],
+      "passages": [
+        {
+          "images": 50064,
+          "ips_moyennes": 340.6,
+          "intervalle_centile_99_ms": 6.3,
+          "pire_image_ms": 51.3,
+          "pire_image_vers": "corolle",
+          "travail_moyen_ms": 1.96,
+          "travail_pire_ms": 31.5,
+          "plus_longue_tache_ms": 227,
+          "appels_dessin_max": 48,
+          "triangles_max": 968924,
+          "memoire_script_mo": 52,
+          "pret_ms": 2352,
+          "moteur": "Babylon.js 9.40.0",
+          "mode": "webgl2",
+          "carte": "NVIDIA GeForce RTX 4080 SUPER"
+        }
+      ]
+    }
+  ]
+}

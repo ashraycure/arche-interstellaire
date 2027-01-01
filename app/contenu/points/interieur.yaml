@@ -30,7 +30,7 @@ points:
     nom: {fr: "La tente froide", en: "The cold tent"}
     resume: {fr: "Un film fin tendu au-dessus de la toundra, de la glace et de la forêt boréale, pour y garder le froid.", en: "A thin film stretched over the tundra, the ice and the boreal forest to keep the cold in."}
     element: tente_froide
-    vue: {position: {sol: [131, -3000, 350]}, cible: {point: tente_froide, decalage: [-300, -100, 0]}, haut: interieur, champ: 70, referentiel: corps}
+    vue: {position: {sol: [134, -3000, 350]}, cible: {point: tente_froide, decalage: [-300, -100, 0]}, haut: interieur, champ: 70, referentiel: corps}
   - id: banquise
     nom: {fr: "Sous la tente, la glace", en: "Under the tent, the ice"}
     resume: {fr: "Deux champs de glace flottent dans l'eau froide, sous la toile.", en: "Two ice fields float in the cold water, beneath the canopy."}
@@ -50,7 +50,7 @@ points:
     nom: {fr: "Les lignes de cabines", en: "The cabin lines"}
     resume: {fr: "Il n'y a pas de route : on circule dans des cabines électriques, suspendues à vingt-cinq mètres du sol.", en: "There are no roads: people travel in electric cabins, hung twenty-five metres above the ground."}
     element: transports_internes
-    vue: {position: {sol: [54.3, 1545, 33]}, cible: {sol: [60, 1420, 27]}, haut: interieur, champ: 55, referentiel: corps}
+    vue: {position: {case: CH-06-03, ecart: [-245, -374, 31]}, cible: {case: CH-06-03, ecart: [60, -408, 21]}, haut: interieur, champ: 55, referentiel: corps}
   - id: voisinage-du-soleil
     nom: {fr: "Tout près du soleil intérieur", en: "Close to the inner sun"}
     resume: {fr: "À cette hauteur, on ne pèse presque plus rien.", en: "At this height, one weighs almost nothing."}

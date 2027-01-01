@@ -213,7 +213,7 @@ Les cabines peuvent s'accrocher en trains et changer de voie sans s'arrêter [S 
 
 Le circuit principal suit l'Euphrate sur ses deux rives [S transports_internes.trace_principal]. En 2011, l'auteur y ajoute une ligne le long de chaque paroi, au nord et au sud, et des branches « en arêtes de poisson » vers les lieux habités [S transports_internes.trace_secondaire]. Il dit ne pas bien voir encore quelle densité donner au réseau [S t27342949-011]. Le projet dessine trois lignes est-ouest, avec une branche vers chaque milieu habité [E vie-q05].
 
-Les câbles sont portés par des pylônes, d'un hexagone à l'autre [S transports_internes.supports]. Leur écartement n'est pas donné. Le projet en place un à chaque sommet d'hexagone, soit tous les 480 m [E transports_internes.portee_cables]. Ils auraient une quarantaine de mètres de haut [E vie-l03]. On ne sait pas comment les cabines franchissent les reliefs et les voiles climatiques [E vie-q03].
+Les câbles sont portés par des pylônes, d'un hexagone à l'autre [S transports_internes.supports]. Leur écartement n'est pas donné. Le projet en place un à chaque sommet d'hexagone [E transports_internes.portee_cables]. Le côté d'un hexagone de l'auteur mesure 480 m ; sur la carte du projet, un peu étirée, il y a 499 ou 485 m d'un pylône à l'autre [E transports_internes.portee_cables, plateforme.largeur_representee]. Ils auraient une quarantaine de mètres de haut [E vie-l03]. On ne sait pas comment les cabines franchissent les reliefs et les voiles climatiques [E vie-q03].
 
 ### Les passerelles
 

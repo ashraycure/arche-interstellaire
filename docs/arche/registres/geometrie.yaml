@@ -169,10 +169,10 @@ questions:
   - id: geometrie-q07
     question: "Quelles pièces reculer pour laisser un jeu entre le corps, qui tourne, et ses voisines fixes ?"
     elements: [corps, corolle, bouclier_eau, bouclier_carburant]
-    pourquoi: "Le jeu n'est pas coté. Les plans montrent environ 200 m derrière le corps et 150 m devant."
+    pourquoi: "Le jeu n'est pas coté. Derrière le corps, le plan coté de 2015 (exposé, page 20, relevé à 600 points par pouce, environ 4,3 m par pixel) dessine la jupe à moins de 10 m et le petit bord des pétales à une trentaine de mètres ; celui de 2019 montre la même chose, à un ou deux pixels de 18 m. Devant, les deux plans laissent environ 145 m entre le corps et le plus grand rayon de la glace."
     pour: projet
     options: ["les pièces fixes", "le corps, raccourci d'environ 350 m"]
-    reponse: "Les pièces fixes : corolle et bouclier d'eau reculés de 200 m, glace avancée de 150 m ; le corps garde ses 10 000 m."
+    reponse: "Les pièces fixes : corolle et bouclier d'eau reculés de 20 m, glace avancée de 150 m ; le corps garde ses 10 000 m."
     date_reponse: "2027-01-01"
   - id: geometrie-q08
     question: "Le trait des fonds, sur le plan de l'auteur, est-il la face côté espace ou la face côté habitants de leur paroi de 46 m ?"
@@ -206,7 +206,7 @@ lacunes:
     manque: Les jeux entre pièces voisines (corolle, bouclier d'eau, corps, bouclier carburant) ne sont pas cotés.
     elements: [arche]
     effet: mineur
-    proposition: Le corps ne bouge pas. La corolle et le bouclier d'eau reculent ensemble de 200 m vers la poupe (plan de 2015), la glace avance d'un bloc de 150 m vers la proue (plan de 2019). Mât et sphère des métaux restent en place. En A3, mêmes jeux, de l'autre côté.
+    proposition: Le corps ne bouge pas. La corolle et le bouclier d'eau reculent ensemble de 20 m vers la poupe (plan de 2015, où ils sont presque au contact), la glace avance d'un bloc de 150 m vers la proue (plan de 2019). Mât et sphère des métaux restent en place. En A3, mêmes jeux, de l'autre côté.
   - id: geometrie-l04
     manque: La forme du bouclier carburant en A2, B et A3 n'est cotée nulle part.
     elements: [bouclier_carburant]

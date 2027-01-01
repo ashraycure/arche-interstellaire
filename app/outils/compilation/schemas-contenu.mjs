@@ -41,7 +41,16 @@ export const tourFile = object({
     id: field('id', identifier),
     titre: field('title', bilingual),
     texte: field('text', bilingual),
+    detail: field('detail', bilingual),
     element: optional('element', identifier, null),
+    liens: optional('links', list(object({ element: field('element', identifier), fr: field('fr', text), en: field('en', text) })), []),
+    chiffres: optional('figures', list(variant({
+      parametre: object({
+        parametre: field('parameter', text), nom: field('name', bilingual), facteur: optional('factor', number({ min: 1e-6 }), 1),
+        unite: optional('unit', text, null), precision: optional('digits', number({ min: 1, max: 6, integer: true }), 3), sans_unite: optional('bare', boolean, false),
+      }),
+      valeur: object({ valeur: field('value', bilingual), nom: field('name', bilingual) }),
+    })), []),
     vue: field('view', view),
     etat: optional('state', state, {}),
     transition: field('transition', object({
@@ -90,6 +99,11 @@ const qualityLevel = object({
   finesse: field('detail', number({ min: 0.1, max: 4 })),
 });
 
+const flank = object({ nombre: field('terraces', number({ min: 2, max: 12, integer: true })), replat: field('tread', number({ min: 0.1, max: 0.8 })) });
+const flankSide = choice({ ouest: 'west', est: 'east' });
+/** [longitude du relief, versant] */
+const steepFlank = (value, where, errors) => { const { longitude, side } = object({ longitude: field('longitude', number({ min: -180, max: 180 })), versant: field('side', flankSide) })(value, where, errors) ?? {}; return [longitude, side]; };
+
 export const representationFiles = {
   matieres: ['materials', object({
     matieres: field('materials', list(object({
@@ -109,7 +123,7 @@ export const representationFiles = {
     pas_tour: field('aroundStep', number({ min: 0.25, max: 15 })),
     coque_axe: field('hullAlong', count), fond_anneaux: field('capRings', count), colonne_axe: field('columnAlong', count), soleil_axe: field('sourceAlong', count),
     glace_axe: field('iceAlong', count), sphere_tour: field('sphereAround', count), mat_cotes: field('mastSides', count), mat_axe: field('mastAlong', count),
-    cable_cotes: field('cableSides', count), plateforme: field('tile', count), relief_axe: field('reliefAlong', count), relief_travers: field('reliefAcross', count),
+    cable_cotes: field('cableSides', count), plateforme: field('tile', count), voute_arc: field('vaultArch', count),
     ocean_axe: field('oceanAlong', count), voile_hauteur: field('veilAlong', count), voile_largeur: field('veilAcross', count),
     tente_travers: field('tentAcross', count), tente_axe: field('tentAlong', count), miroir_anneaux: field('dishRings', count), miroir_cotes: field('dishSides', count),
   })],
@@ -118,7 +132,7 @@ export const representationFiles = {
     automatique: field('automatic', object({ images: field('frames', count), image_lente_ms: field('slowFrame', positive) })),
   })],
   lumiere: ['light', object({
-    air_extinction: field('airExtinction', positive), air_couleur: field('airColor', vector),
+    air_extinction: field('airExtinction', list(positive, { size: 3 })), air_couleur: field('airColor', vector),
     interieur_intensite: field('interiorIntensity', positive), interieur_couleur: field('interiorColor', vector),
     interieur_ambiante: field('interiorAmbient', positive), interieur_ambiante_couleur: field('interiorAmbientColor', vector),
     exterieur_direction: field('exteriorDirection', vector), exterieur_intensite: field('exteriorIntensity', positive), exterieur_ambiante: field('exteriorAmbient', positive),
@@ -131,8 +145,14 @@ export const representationFiles = {
     ouverture: field('defaultOpening', object({ longitude: field('longitude', number({ min: -180, max: 180 })), largeur: field('width', number({ min: 0, max: 180 })) })),
     silhouette_case: field('silhouetteCell', text), silhouette_taille: field('silhouetteHeight', positive),
     rayon_tige_cage: field('cageRodRadius', positive), rayon_anneau_cage: field('cageRingRadius', positive), rayon_bague_palier: field('bearingRingRadius', positive), rayon_ligne_cabines: field('cabinLineRadius', positive),
+    anneau_segments: field('ringSegments', count),
     cellule_bordure: field('cellRim', positive), cellule_enfoncement: field('cellDepth', positive), petale_fond: field('slabFloorDepth', positive),
-    relief_terrasses: field('reliefTerraces', count), miroir_creux: field('dishDepth', share),
+    relief: field('relief', object({
+      terrasses: field('gentle', flank), abrupt: field('steep', flank), versants_abrupts: field('steepFlanks', list(steepFlank)),
+      irregularite: field('ragged', share), cols: field('saddle', positive), facettes: field('facets', count), ravin: field('ravine', positive),
+      voute: field('vault', object({ largeur: field('width', positive), hauteur: field('height', positive), cadre: field('frame', number({ min: 1, max: 3 })) })),
+    })),
+    miroir_creux: field('dishDepth', share),
     ville: field('city', object({ trame: field('pitch', positive), cotes: field('size', pair), etage: field('storey', positive), rayon: field('radius', positive), couleurs: field('colors', list(color, { min: 1 })) })),
     couleurs_natures: field('natureColors', object({ eau_douce: field('eau_douce', color), ilot: field('ilot', color), ville: field('ville', color) })),
     couleur_roche: field('rockColor', color),

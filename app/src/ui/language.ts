@@ -8,6 +8,9 @@ export const memory = {
   set(key: string, value: string): void { try { localStorage.setItem(key, value); } catch { /* rien à garder */ } },
 };
 
+/** Typographie : en français, deux-points, point-virgule et guillemets ne se séparent pas du mot voisin en fin de ligne. */
+export const typeset = (text: string, language: Language): string => (language === 'fr' ? text.replace(/ ([:;!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : text);
+
 export function createLanguage(texts: Readonly<Record<string, LocalizedText>>) {
   const kept = memory.get(KEY), listeners = new Set<() => void>();
   let current: Language = kept === 'fr' || kept === 'en' ? kept : /^fr\b/i.test(navigator.language) ? 'fr' : 'en';
@@ -24,7 +27,7 @@ export function createLanguage(texts: Readonly<Record<string, LocalizedText>>) {
       return text[current].replace(/\{(\w+)\}/g, (_, name: string) => String(values[name] ?? ''));
     },
     has: (key: string): boolean => Object.hasOwn(texts, key),
-    of: (text: LocalizedText): string => text[current],
+    of: (text: LocalizedText): string => typeset(text[current], current),
   };
 }
 export type LanguageControl = ReturnType<typeof createLanguage>;

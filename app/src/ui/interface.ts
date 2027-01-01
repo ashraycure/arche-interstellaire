@@ -1,24 +1,50 @@
-// Interface par-dessus le canevas : étape, frise, lieux, fiches, vol libre, informations. Elle affiche et transmet ; elle ne décide de rien.
-import type { PickResult, QualityLevel, ViewerInfo } from '../app/contracts.ts';
-import type { Dataset } from '../data/index.ts';
+// Habillage : panneau de l'étape, frise, menu, réglages, fiche, étiquettes, vue dégagée. Il affiche et transmet ; il ne décide de rien.
+import type { ChromeInsets, PickResult, QualityLevel, Viewer, ViewerInfo } from '../app/contracts.ts';
+import type { Dataset, SourceIndex } from '../data/index.ts';
+import { PACES, type Pace, type PlaybackView } from '../tour/index.ts';
 import { h, setText } from './dom.ts';
-import { formatter, formatYear } from './format.ts';
-import { createLanguage, type LanguageControl } from './language.ts';
-import { buildSheet, elementName } from './sheet.ts';
+import { formatFigure, formatter, formatYear } from './format.ts';
+import { icon, type IconName } from './icons.ts';
+import { createInsetGlide, insetsFor, type ChromeSize } from './insets.ts';
+import { createLabels, type Zone } from './labels.ts';
+import { createLanguage, memory, typeset, type LanguageControl } from './language.ts';
+import { buildSheet, elementName, familyName } from './sheet.ts';
+import { buildSources } from './sources.ts';
+import { createWindow } from './window.ts';
+import { splitText } from './words.ts';
 
 export type QualityChoice = QualityLevel | 'auto';
+/** `stroll` : se déplacer ; `ship` : piloter un vaisseau. */
+export type FlightKind = 'stroll' | 'ship';
+export type MenuKind = 'places' | 'flight' | 'settings';
 /** Ce que le visiteur peut demander. */
 export interface Actions {
   goToStep(index: number): void;
   goToPoint(id: string): void;
-  /** Entrer en vol libre, ou revenir à l'étape quittée. */
-  toggleFlight(): void;
+  /** Revenir au cadrage de la vue. */
+  recenter(): void;
+  fly(kind: FlightKind): void;
+  /** Revenir à l'étape quittée, depuis un lieu ou le vol libre. */
+  resume(): void;
   toggleOpening(): void;
+  /** Lecture automatique : lancer ou mettre en pause. */
+  togglePlayback(): void;
+  /** Le visiteur ouvre un menu ou une fiche : il prend la main. */
+  engage(): void;
+  setPace(pace: Pace): void;
+  setRhythm(rhythm: Pace): void;
+  /** Lecture automatique à l'ouverture, et après « Suivant ». */
+  setAuto(auto: boolean): void;
+  setStill(still: boolean): void;
   setQuality(choice: QualityChoice): void;
+  /** Mettre un élément en avant dans l'image. */
+  highlight(element: string | null): void;
 }
-/** Ce que l'interface montre à un instant. */
+/** Réglages du visiteur, tels qu'au départ. */
+export interface Preferences { readonly pace: Pace; readonly rhythm: Pace; readonly auto: boolean; readonly still: boolean; readonly quality: QualityChoice }
+/** Ce que l'habillage montre à un instant. */
 export interface Shown {
-  readonly mode: 'tour' | 'point' | 'flight';
+  readonly mode: 'tour' | 'point' | FlightKind;
   readonly step: number;
   readonly point: string | null;
   /** 1 une fois arrivé. */
@@ -28,8 +54,11 @@ export interface Shown {
   /** m/s, en vol libre. */
   readonly speed: number;
   readonly veil: number;
+  /** Le visiteur a déplacé la caméra : proposer de revenir au cadrage. */
+  readonly adjusted: boolean;
+  /** La caméra est dans le monde intérieur : l'image passe sous le panneau. */
+  readonly inside: boolean;
 }
-type Drawer = { readonly kind: 'places' | 'info' } | { readonly kind: 'element'; readonly id: string } | null;
 
 export interface InterfaceOptions {
   readonly data: Dataset;
@@ -38,181 +67,476 @@ export interface InterfaceOptions {
   readonly actions: Actions;
   /** Choix de qualité proposés ; `auto` n'apparaît que si l'assemblage sait le faire. */
   readonly qualities: readonly QualityChoice[];
-  readonly quality: QualityChoice;
+  readonly preferences: Preferences;
+  /** État de la lecture automatique, relu à chaque image. */
+  readonly playback: PlaybackView;
+  /** Éléments qui ont une pièce dans l'image : on peut les situer et les mettre en avant. */
+  readonly represented: ReadonlySet<string>;
+  /** Direction à l'écran d'un élément hors champ : x vers la droite, y vers le bas. */
+  readonly bearing: (element: string) => readonly [number, number] | null;
+  /** Sources par étape et par élément ; rien tant qu'elles ne sont pas chargées. */
+  readonly sources: () => SourceIndex | null;
   readonly info: () => { readonly viewer: ViewerInfo; readonly quality: QualityLevel; readonly counters: string };
 }
 export interface Interface {
   readonly language: LanguageControl;
+  /** Marges occupées à cet instant ; toujours le même objet. */
+  readonly insets: ChromeInsets;
   update(shown: Shown): void;
-  /** Étiquette près du pointeur ; `null` la retire. */
+  /** Fait glisser les marges ; vrai tant qu'elles bougent. */
+  glide(seconds: number): boolean;
+  /** Après chaque image : étiquettes et trait de la fiche. */
+  place(viewer: Viewer): void;
+  /** Le pointeur bouge : le nom de la pièce le suit. */
+  track(x: number, y: number): void;
+  /** Les sources viennent d'arriver. */
+  refresh(): void;
+  /** L'habillage est masqué : le survol ne montre rien. */
+  readonly clear: boolean;
+  /** Ce que le pointeur désigne ; `null` : rien. */
   point(result: PickResult | null, x: number, y: number): void;
   openElement(id: string): void;
-  /** Ferme le volet ouvert ; `false` s'il n'y en avait pas. */
-  closeDrawer(): boolean;
-  toggleDrawer(kind: 'places' | 'info'): void;
+  /** Le visiteur lit le texte de l'étape : pointeur posé dessus, ou clavier dedans. */
+  readonly reading: boolean;
+  /** Ferme ce qui est ouvert par-dessus (menu, fiche, à propos), ou quitte la vue dégagée ; `false` s'il n'y avait rien. */
+  close(): boolean;
+  toggleMenu(kind: MenuKind): void;
+  toggleAbout(): void;
+  toggleLabels(): void;
+  toggleClear(): void;
+  togglePanel(): void;
+  toggleFull(): void;
   dispose(): void;
 }
 
-export function createInterface({ data, root, actions, qualities, quality, info }: InterfaceOptions): Interface {
-  const { steps, chapters, pointsOfInterest: points, interface: texts } = data.content;
-  const language = createLanguage(texts), { t, of } = language;
-  let shown: Shown = { mode: 'tour', step: 0, point: null, progress: 1, date: 0, open: false, speed: 0, veil: 0 }, drawer: Drawer = null, opener: HTMLElement | null = null, chosen = quality, drawn = '', framed = '', letters = '';
+const LABELS_KEY = 'arche.etiquettes', PANEL_KEY = 'arche.panneau';
+/** Patience avant d'éteindre ce qui n'est plus survolé (ms) : passer d'une ligne à l'autre d'un mot, ou d'un triangle à l'autre d'une pièce, ne fait pas clignoter. */
+const LINGER = 180;
 
-  const veil = h('div', { class: 'veil', 'aria-hidden': 'true' }), label = h('div', { class: 'label', hidden: true, 'aria-hidden': 'true' });
-  const tools = h('nav', { class: 'tools' }), card = h('section', { class: 'card', 'aria-live': 'polite' }), timeline = h('nav', { class: 'timeline' });
-  const panel = h('aside', { class: 'drawer', hidden: true, tabindex: '-1' }), layer = h('div', { class: 'interface' }, tools, card, panel, timeline, label);
+export function createInterface({ data, root, actions, qualities, preferences, playback, represented, bearing, sources, info }: InterfaceOptions): Interface {
+  const { steps, chapters, pointsOfInterest: points, interface: texts } = data.content, parents = new Map(data.nomenclature.map((e) => [e.id, e.parent]));
+  const language = createLanguage(texts), { t, of } = language, stop = new AbortController(), { signal } = stop;
+  const chosen = { ...preferences };
+  let shown: Shown = { mode: 'tour', step: 0, point: null, progress: 1, date: 0, open: false, speed: 0, veil: 0, adjusted: false, inside: false };
+  let menu: MenuKind | null = null, opener: HTMLElement | null = null, sheet: string | null = null, about = false, reader = false, drawn = '', letters = '';
+  let collapsed = memory.get(PANEL_KEY) === 'replie', clear = false, named = memory.get(LABELS_KEY) === 'oui', hot: string | null = null;
+
+  /** Élément à situer dans l'image pour en montrer un autre : lui-même, ou la première de ses parties qui a une pièce. */
+  const anchors = new Map<string, string | null>();
+  function anchorOf(id: string): string | null {
+    if (!anchors.has(id)) anchors.set(id, represented.has(id) ? id : [...represented].find((other) => { for (let p = parents.get(other); p; p = parents.get(p)) if (p === id) return true; return false; }) ?? null);
+    return anchors.get(id) ?? null;
+  }
+
+  // ─── Charpente ────────────────────────────────────────────────────────────────────────────────────────────────
+  const veil = h('div', { class: 'veil', 'aria-hidden': 'true' });
+  const button = (content: string | Node | readonly (string | Node)[], action: () => void, attributes: Record<string, string | boolean> = {}): HTMLButtonElement =>
+    h('button', { type: 'button', onclick: action, ...attributes }, ...(Array.isArray(content) ? content as (string | Node)[] : [content as string | Node]));
+  const inner = h('div', { class: 'inner' }), card = h('section', { class: 'card block corners', 'aria-live': 'polite' }, inner), figures = h('dl', { class: 'figures block' });
+  const strip = h('div', { class: 'strip', 'aria-hidden': 'true' }), panel = h('div', { class: 'panel', id: 'panel' }, card, figures, strip);
+  const fold = button([icon('fold'), icon('unfold')], togglePanel, { class: 'fold', 'aria-controls': 'panel', 'aria-keyshortcuts': 'P' });
+  const top = h('nav', { class: 'menu block' }), drop = h('div', { class: 'drop block', id: 'menu', hidden: true });
+  const bar = h('footer', { class: 'bar' }), progress = h('div', { class: 'progress', 'aria-hidden': 'true' });
+  const recenter = button([icon('frame'), h('span')], () => actions.recenter(), { class: 'recenter block', hidden: true, 'aria-keyshortcuts': 'R' });
+  const leave = button(icon('show'), toggleClear, { class: 'leave', 'aria-keyshortcuts': 'H' });
+  const volet = h('aside', { class: 'reader block corners', 'aria-labelledby': 'reader-title', tabindex: '-1', hidden: true }), seam = h('div', { class: 'seam', 'aria-hidden': 'true' });
+  const gestures = h('div', { class: 'gestures block', id: 'gestures', role: 'tooltip' }), hint = h('div', { class: 'hint' }, button(icon('mouse'), () => { hint.toggleAttribute('data-open'); }, { class: 'square', 'aria-describedby': 'gestures', 'data-tool': 'gestures' }), gestures);
+  const pointer = h('div', { class: 'pointer', hidden: true, 'aria-hidden': 'true' }), announcement = h('p', { class: 'announcement', role: 'status' });
+  const layer = h('div', { class: 'chrome' }), aboutBox = h('section', { class: 'about block corners', role: 'dialog', 'aria-labelledby': 'about-title', tabindex: '-1', hidden: true });
+  const labels = createLabels(layer, hover, (id) => openElement(id), bearing), details = createWindow(layer, () => { close(); });
+  labels.every = named;
+  layer.prepend(seam); layer.append(panel, hint, recenter, top, drop, bar, volet, aboutBox, pointer, progress, leave, announcement);
   root.append(veil, layer);
+  // Le bouton vit dans la colonne, à droite du nom ; replié, en tête de la bande.
+  root.querySelector('.masthead')?.append(fold);
 
-  const button = (text: string, action: () => void, attributes: Record<string, string | boolean> = {}): HTMLButtonElement => h('button', { type: 'button', onclick: action, ...attributes }, text);
+  // ─── Cotes et marges ──────────────────────────────────────────────────────────────────────────────────────────
+  let size: ChromeSize, width = 0, height = 0;
+  const zone = { left: 0, top: 0, right: 0, bottom: 0 };
+  function measure(): ChromeSize {
+    const style = getComputedStyle(root), px = (name: string): number => parseFloat(style.getPropertyValue(name)) || 0;
+    width = root.clientWidth; height = root.clientHeight;
+    return { panel: px('--panel'), strip: px('--strip'), bar: px('--bar'), reader: px('--reader') };
+  }
+  size = measure();
+  const margins = createInsetGlide(insetsFor(size, { collapsed, clear, reading: reader }));
+  /** Zone que l'habillage laisse libre, pour les étiquettes et la fiche : celle où l'on arrive, pas celle d'un glissement en cours. */
+  function aim(still = false): void {
+    const next = insetsFor(size, { collapsed, clear, reading: reader });
+    margins.aim(next, still || chosen.still);
+    zone.left = next.left; zone.right = width - next.right; zone.top = 56; zone.bottom = height - next.bottom;
+  }
+  aim(true);
+  const observer = new ResizeObserver(() => { size = measure(); aim(true); tieSheet(); placeMenu(); });
+  observer.observe(root);
 
-  // ─── Barre d'outils ───────────────────────────────────────────────────────────────────────────────────────────
-  function drawTools(): void {
-    const toggle = (kind: 'places' | 'info', key: string): HTMLButtonElement => button(t(`outil.${kind}`), () => toggleDrawer(kind), { 'aria-expanded': String(drawer?.kind === kind), 'aria-keyshortcuts': key, title: `${t(`outil.${kind}`)} (${key})`, 'data-tool': kind });
-    tools.setAttribute('aria-label', t('outils'));
-    tools.replaceChildren(
-      button(t(shown.mode === 'flight' ? 'vol.quitter' : 'vol.entrer'), actions.toggleFlight, { 'aria-pressed': String(shown.mode === 'flight'), 'aria-keyshortcuts': 'V', title: `${t('vol.entrer')} (V)`, 'data-tool': 'flight' }),
-      toggle('places', 'L'), toggle('info', 'I'),
-      h('div', { class: 'languages', role: 'group', 'aria-label': t('langue') }, ...(['fr', 'en'] as const).map((code) =>
-        button(code.toUpperCase(), () => language.set(code), { lang: code, 'aria-label': code === 'fr' ? 'Français' : 'English', 'aria-pressed': String(language.current === code), 'data-tool': code }))),
-    );
+  // ─── Mot, étiquette et pièce : mis en avant ensemble ──────────────────────────────────────────────────────────
+  let leaving = 0;
+  /** Survol d'un mot, d'une étiquette ou d'une pièce : s'allume aussitôt, ne s'éteint qu'après un instant. */
+  function hover(element: string | null): void {
+    if (element === null) { leaving ||= window.setTimeout(() => { leaving = 0; setHot(null); }, LINGER); return; }
+    clearTimeout(leaving); leaving = 0; setHot(element);
+  }
+  function setHot(element: string | null): void {
+    if (element === hot) return;
+    hot = element; labels.hot = element === sheet ? null : element;
+    for (const word of card.querySelectorAll<HTMLElement>('.word')) word.classList.toggle('hot', word.dataset['element'] === element);
+    lightUp(element);
+  }
+  /** Pièce mise en avant dans l'image : celle qu'on survole, sinon celle dont la fiche est ouverte. */
+  function lightUp(element: string | null): void { const of = element ?? sheet; actions.highlight(of === null ? null : anchorOf(of)); }
+  function linkedText(text: string): (Node | string)[] {
+    return splitText(text, steps[shown.step].links, language.current).map(({ text: raw, element }) => {
+      const part = typeset(raw, language.current);
+      if (element === null) return part;
+      // Une portion de texte, pas un bouton : elle doit se couper en fin de ligne comme le reste de la phrase.
+      const word = h('span', { class: 'word', role: 'button', tabindex: '0', 'data-element': element, 'data-tool': `word-${element}`, onclick: () => openElement(element) }, part);
+      word.addEventListener('keydown', (event) => { if (event.code !== 'Enter' && event.code !== 'Space') return; event.preventDefault(); event.stopPropagation(); openElement(element); });
+      for (const type of ['pointerenter', 'focus'] as const) word.addEventListener(type, () => hover(element));
+      for (const type of ['pointerleave', 'blur'] as const) word.addEventListener(type, () => hover(null));
+      return word;
+    });
   }
 
-  // ─── Texte de l'étape, du lieu, ou aide du vol libre ──────────────────────────────────────────────────────────
+  // ─── Panneau : étape, lieu ou commandes du vol ────────────────────────────────────────────────────────────────
   const year = h('span', { class: 'year' }), speed = h('output', { class: 'speed' });
-  const more = (id: string | null): HTMLElement | null => (id ? button(t('en_savoir_plus'), () => openDrawer({ kind: 'element', id }), { class: 'link', 'data-more': '' }) : null);
+  const more = (id: string | null): HTMLElement | null => (id ? button([t('en_savoir_plus'), icon('arrow')], () => openElement(id), { class: 'plain more', 'data-tool': 'more' }) : null);
+  const back = (): HTMLElement => button([icon('left'), t('reprendre')], () => actions.resume(), { class: 'framed', 'data-tool': 'resume' });
+  const heading = (over: readonly (Node | string)[], title: string): Node[] => [h('div', { class: 'over' }, ...over), h('h2', {}, title), h('hr', { class: 'rule' })];
+  const two = (n: number): string => String(n).padStart(2, '0');
 
+  const figureCells = (): HTMLElement[] => steps[shown.step].figures.map((figure) => { const [number, unit] = formatFigure(figure, data.parameters, language.current); return h('div', {}, h('dd', {}, h('span', {}, number), unit ? ' ' : null, unit ? h('small', {}, unit) : null), h('dt', {}, of(figure.name))); });
   function drawCard(): void {
-    const step = steps[shown.step], chapter = chapters.find((c) => c.id === step.chapter);
+    const step = steps[shown.step], chapter = chapters.find((c) => c.id === step.chapter), point = shown.mode === 'point' ? points.find((p) => p.id === shown.point) : null;
+    clearTimeout(leaving); leaving = 0; hot = null; lightUp(null);
     card.dataset['mode'] = shown.mode;
-    if (shown.mode === 'flight') {
-      card.replaceChildren(
-        h('p', { class: 'eyebrow' }, t('vol.titre'), speed),
-        h('dl', { class: 'keys' }, ...(['avancer', 'monter', 'regarder', 'vitesse', 'ouvrir', 'quitter'] as const).flatMap((name) => [
-          h('dt', {}, t(`vol.touche.${name}`, { lettres: letters || t('vol.lettres') })), h('dd', {}, t(name === 'ouvrir' && shown.open ? 'vol.refermer' : `vol.${name}`)),
-        ])),
-        h('p', { class: 'actions' }, button(t(shown.open ? 'vol.refermer' : 'vol.ouvrir'), actions.toggleOpening), button(t('vol.reprendre'), actions.toggleFlight, { class: 'strong' })),
-      );
-      return;
-    }
-    const point = shown.mode === 'point' ? points.find((p) => p.id === shown.point) : null;
-    if (point) {
+    let title = of(step.title), numbers: Node[] = [];
+    if (shown.mode === 'stroll' || shown.mode === 'ship') {
+      const keys = shown.mode === 'stroll' ? ['tourner', 'deplacer', 'avancer', 'clavier', 'ouvrir', 'quitter'] as const : ['avancer', 'monter', 'regarder', 'vitesse', 'ouvrir', 'quitter'] as const, prefix = shown.mode === 'stroll' ? 'deplacement' : 'vol';
+      title = t(shown.mode === 'stroll' ? 'vol.se_deplacer' : 'vol.piloter');
+      inner.replaceChildren(...heading([h('span', {}, t('vol')), speed], title),
+        h('dl', { class: 'keys' }, ...keys.map((name) => h('div', {}, h('dt', {}, t(`${prefix}.touche.${name}`, { lettres: letters || t('vol.lettres') })), h('dd', {}, t(name === 'ouvrir' && shown.open ? 'vol.refermer' : `${prefix}.${name}`))))),
+        h('div', { class: 'actions' }, back(), button(t(shown.open ? 'vol.refermer' : 'vol.ouvrir'), () => actions.toggleOpening(), { class: 'framed', 'data-tool': 'opening' })));
+    } else if (point) {
       const text = point.summary ?? data.content.elements[point.element]?.summary;
-      card.replaceChildren(
-        h('p', { class: 'eyebrow' }, t(point.zone === 'outside' ? 'lieux.dehors' : 'lieux.dedans')), h('h2', {}, of(point.name)), text ? h('p', {}, of(text)) : '',
-        h('p', { class: 'actions' }, more(point.element), button(t('reprendre'), () => actions.goToStep(shown.step))),
-      );
-      return;
+      title = of(point.name);
+      inner.replaceChildren(...heading([h('span', {}, `${t('lieu')} · ${t(point.zone === 'outside' ? 'lieux.dehors' : 'lieux.dedans')}`)], title),
+        ...(text ? [h('p', { class: 'body' }, of(text))] : []), ...[more(point.element)].filter((n) => n !== null), h('div', { class: 'actions' }, back()));
+    } else {
+      const number = h('span', { class: 'number' }, two(shown.step + 1), h('small', {}, ` / ${two(steps.length)}`));
+      inner.replaceChildren(...heading([h('span', {}, chapter ? of(chapter.title) : '', year), number], title), h('p', { class: 'body' }, ...linkedText(step.text[language.current])), button([t('en_savoir_plus'), icon('arrow')], toggleReader, { class: 'plain more', 'data-tool': 'more', 'aria-expanded': String(reader) }));
+      numbers = figureCells();
     }
-    card.replaceChildren(
-      h('p', { class: 'eyebrow' }, h('span', {}, chapter ? of(chapter.title) : ''), year), h('h2', {}, of(step.title)), h('p', {}, of(step.text)),
-      h('p', { class: 'actions' }, more(step.element)),
-    );
+    inner.scrollTop = 0;
+    figures.replaceChildren(...numbers); figures.hidden = numbers.length === 0;
+    strip.replaceChildren(h('span', { class: 'number' }, shown.mode === 'tour' ? two(shown.step + 1) : ''), h('span', { class: 'title' }, title));
+    labels.set(shown.mode === 'tour' ? step.links.flatMap(({ element }) => { const anchor = anchorOf(element); return anchor ? [{ element, anchor, name: elementName(data, language, element) }] : []; }) : []);
   }
+  function drawFold(): void {
+    const name = t(collapsed ? 'panneau.ouvrir' : 'panneau.replier');
+    fold.setAttribute('aria-label', name); fold.title = `${name} (P)`; fold.setAttribute('aria-expanded', String(!collapsed));
+    root.toggleAttribute('data-collapsed', collapsed); card.inert = collapsed; figures.inert = collapsed;
+  }
+  function togglePanel(): void { collapsed = !collapsed; memory.set(PANEL_KEY, collapsed ? 'replie' : 'ouvert'); drawFold(); aim(); tieSheet(); }
 
   // ─── Frise ────────────────────────────────────────────────────────────────────────────────────────────────────
   // Construite une fois par langue : au départ d'une transition, l'image n'attend que quelques classes à changer.
-  const arrow = (direction: -1 | 1, name: string, key: string): HTMLButtonElement => button(t(name), () => actions.goToStep(shown.step + direction), { class: direction > 0 ? 'next strong' : 'previous', 'aria-keyshortcuts': key, 'data-tool': name });
-  let marks: { readonly previous: HTMLButtonElement; readonly next: HTMLButtonElement; readonly dots: readonly HTMLButtonElement[]; readonly items: readonly (readonly [HTMLElement, string])[]; readonly count: HTMLElement } | null = null;
-  function drawTimeline(): void {
-    timeline.setAttribute('aria-label', t('frise'));
-    const dots = steps.map((step, i) => button('', () => actions.goToStep(i), { class: 'dot', 'aria-label': `${i + 1}. ${of(step.title)}`, title: of(step.title), 'data-tool': `step-${i}` }));
+  let marks: { readonly previous: HTMLButtonElement; readonly play: HTMLButtonElement; readonly next: HTMLButtonElement; readonly pace: HTMLButtonElement; readonly left: HTMLElement; readonly ticks: readonly HTMLButtonElement[]; readonly chapters: readonly (readonly [HTMLElement, string])[] } | null = null;
+  const seen = new Set<number>([0]), gauge = h('i', { class: 'gauge' });
+  function drawBar(): void {
+    const tool = (name: IconName, key: string, action: () => void, keys: string, more = ''): HTMLButtonElement => button(icon(name), action, { class: `square ${more}`, 'aria-label': t(key), title: `${t(key)} (${keys})`, 'data-tool': key });
+    const ticks = steps.map((step, i) => button(h('i'), () => actions.goToStep(i), { class: 'tick', 'aria-label': `${i + 1}. ${of(step.title)}`, 'data-tip': of(step.title), 'data-tool': `step-${i}` }));
     const items = chapters.map((chapter): readonly [HTMLElement, string] => {
-      const own = dots.filter((_, i) => steps[i].chapter === chapter.id);
-      return [h('li', { style: `flex-grow: ${own.length}` }, h('ol', { class: 'steps' }, ...own.map((dot) => h('li', {}, dot))), h('span', { class: 'chapter' }, of(chapter.title))), chapter.id];
+      const own = ticks.filter((_, i) => steps[i].chapter === chapter.id);
+      return [h('li', { style: `flex-grow: ${own.length}` }, h('span', { class: 'chapter' }, of(chapter.title)), h('ol', {}, ...own.map((tick) => h('li', {}, tick)))), chapter.id];
     });
-    marks = { previous: arrow(-1, 'precedent', 'ArrowLeft'), next: arrow(1, 'suivant', 'ArrowRight'), dots, items, count: h('span', { class: 'count' }) };
-    timeline.replaceChildren(marks.previous, h('ol', { class: 'chapters' }, ...items.map(([item]) => item)), marks.count, marks.next);
-    markTimeline();
+    marks = {
+      previous: tool('left', 'precedent', () => actions.goToStep(shown.step - 1), '←'), next: tool('right', 'suivant', () => actions.goToStep(shown.step + 1), '→'),
+      play: button([icon('play'), icon('pause')], () => actions.togglePlayback(), { class: 'square play', 'aria-keyshortcuts': 'Space', 'data-tool': 'play' }),
+      pace: button('', () => setPace(PACES[(PACES.indexOf(chosen.pace) + 1) % PACES.length]), { class: 'square pace', 'data-tool': 'pace' }), left: h('span', { class: 'left' }), ticks, chapters: items,
+    };
+    bar.replaceChildren(h('div', { class: 'transport', role: 'group', 'aria-label': t('lecture') }, marks.previous, marks.play, marks.next),
+      h('nav', { class: 'timeline', 'aria-label': t('frise') }, h('ol', { class: 'chapters' }, ...items.map(([item]) => item))), marks.left, marks.pace);
+    progress.replaceChildren(...steps.map(() => h('i')));
+    told = ''; counted = -1; markBar(); drawPace();
   }
-  function markTimeline(): void {
+  function markBar(): void {
     if (!marks) return;
     const here = shown.step;
+    seen.add(here);
     marks.previous.disabled = here <= 0; marks.next.disabled = here >= steps.length - 1;
-    marks.dots.forEach((dot, i) => { dot.classList.toggle('past', i < here); if (i === here) dot.setAttribute('aria-current', 'step'); else dot.removeAttribute('aria-current'); });
-    for (const [item, chapter] of marks.items) item.classList.toggle('current', chapter === steps[here].chapter);
-    setText(marks.count, `${here + 1} / ${steps.length}`);
+    marks.ticks.forEach((tick, i) => { tick.classList.toggle('seen', seen.has(i) && i !== here); if (i === here) tick.setAttribute('aria-current', 'step'); else tick.removeAttribute('aria-current'); progress.children[i].className = i === here ? 'now' : seen.has(i) ? 'seen' : ''; });
+    for (const [item, chapter] of marks.chapters) item.classList.toggle('current', chapter === steps[here].chapter);
+    marks.ticks[here].append(gauge);
+  }
+  function drawPace(): void {
+    if (!marks) return;
+    marks.pace.textContent = t(`vitesse.signe.${chosen.pace}`);
+    marks.pace.title = `${t('vitesse')} : ${t(`vitesse.${chosen.pace}`)}`; marks.pace.setAttribute('aria-label', marks.pace.title);
+  }
+  function setPace(pace: Pace): void { chosen.pace = pace; actions.setPace(pace); drawPace(); if (menu === 'settings') drawMenu(); }
+
+  // ─── Lecture automatique ──────────────────────────────────────────────────────────────────────────────────────
+  let over = false, told = '', counted = -1, countdown: Animation | null = null, total = -1;
+  card.addEventListener('pointerenter', (event) => { over = event.pointerType === 'mouse'; });
+  card.addEventListener('pointerleave', () => { over = false; });
+  function showPlayback(): void {
+    if (!marks) return;
+    const { playing, waiting, held, ended, wait, spent } = playback, said = playing ? 'lecture.en_cours' : ended ? 'lecture.finie' : 'lecture.en_pause';
+    if (said !== told) {
+      // Rien à annoncer au chargement : seulement les changements.
+      if (told) setText(announcement, t(said));
+      told = said; counted = -1; bar.toggleAttribute('data-playing', playing);
+      const name = t(playing ? 'lecture.pause' : ended ? 'lecture.revoir' : 'lecture.lancer');
+      marks.play.setAttribute('aria-label', name); marks.play.title = `${name} (${t('clavier.touche.lecture')})`;
+    }
+    // Le texte ne change qu'une fois par seconde, et le navigateur anime la jauge seul : rien à écrire à chaque image.
+    const left = !playing ? -2 : waiting ? held ? -3 : Math.ceil(wait - spent) : -4;
+    if (left !== counted) { counted = left; setText(marks.left, left === -2 ? t(ended ? 'lecture.fin' : 'lecture.pause_etat') : left === -3 ? t('lecture.retenue') : left === -4 ? t('lecture.trajet') : t('lecture.suite', { secondes: left })); }
+    if (!waiting) { if (countdown) { countdown.cancel(); countdown = null; } return; }
+    if (!countdown || total !== wait) {
+      countdown?.cancel(); total = wait;
+      countdown = gauge.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: wait * 1000, fill: 'both' });
+      countdown.currentTime = spent * 1000;
+    }
+    if (held !== (countdown.playState === 'paused')) { if (held) countdown.pause(); else countdown.play(); }
   }
 
-  // ─── Volet ────────────────────────────────────────────────────────────────────────────────────────────────────
-  function drawDrawer(): void {
-    panel.hidden = drawer === null;
-    if (!drawer) return;
-    const title = drawer.kind === 'element' ? elementName(data, language, drawer.id) : t(`outil.${drawer.kind}`);
-    const body = drawer.kind === 'element' ? [buildSheet(data, language, drawer.id)] : drawer.kind === 'places' ? places() : about();
-    panel.setAttribute('aria-label', title);
-    panel.replaceChildren(h('header', {}, h('h2', {}, title), button('×', () => { closeDrawer(); }, { class: 'close', 'aria-label': t('fermer'), 'aria-keyshortcuts': 'Escape' })), ...body);
+  // ─── Menu ─────────────────────────────────────────────────────────────────────────────────────────────────────
+  function drawTop(): void {
+    const { mode } = shown, here = (on: boolean): Record<string, string | boolean> => (on ? { 'aria-current': 'true' } : {});
+    const opens = (kind: MenuKind): Record<string, string | boolean> => ({ 'aria-expanded': String(menu === kind), 'aria-controls': 'menu', 'data-tool': `menu-${kind}` });
+    const sign = (name: IconName, key: string, keys: string, action: () => void, on: boolean): HTMLButtonElement => button([icon(name), h('span', { class: 'word-wide' }, t(key))], action, { class: 'sign', 'aria-pressed': String(on), 'aria-label': t(key), 'data-tip': `${t(key)} (${keys})`, 'data-tool': key });
+    top.setAttribute('aria-label', t('menu'));
+    top.replaceChildren(
+      h('div', { class: 'group', role: 'group', 'aria-label': t('menu.ou') },
+        button(t('menu.parcours'), () => { close(); if (shown.mode !== 'tour') actions.resume(); }, { 'data-tool': 'menu-tour', ...here(mode === 'tour') }),
+        button([t('menu.lieux'), icon('down')], () => toggleMenu('places'), { ...opens('places'), ...here(mode === 'point') }),
+        button([t('menu.vol'), icon('down')], () => toggleMenu('flight'), { ...opens('flight'), ...here(mode === 'stroll' || mode === 'ship') })),
+      h('div', { class: 'group signs', role: 'group', 'aria-label': t('menu.affichage') },
+        sign('tag', 'etiquettes', 'E', toggleLabels, named), sign('clear', 'degagee', 'H', toggleClear, clear),
+        ...(document.fullscreenEnabled ? [sign(document.fullscreenElement ? 'window' : 'full', 'plein_ecran', 'F', toggleFull, document.fullscreenElement !== null)] : [])),
+      h('div', { class: 'group', role: 'group', 'aria-label': t('menu.reglages') }, button([icon('settings'), h('span', { class: 'settings-word' }, t('menu.reglages'))], () => toggleMenu('settings'), { ...opens('settings'), 'aria-label': t('menu.reglages') })),
+    );
   }
-  const places = (): HTMLElement[] => (['outside', 'inside'] as const).map((zone) => h('section', {},
-    h('h3', {}, t(zone === 'outside' ? 'lieux.dehors' : 'lieux.dedans')),
-    h('ul', { class: 'places' }, ...points.filter((p) => p.zone === zone).map((p) => h('li', {}, button(of(p.name), () => actions.goToPoint(p.id), { 'data-tool': p.id, ...(shown.mode === 'point' && shown.point === p.id && { 'aria-current': 'location' }) }))))));
-  function about(): HTMLElement[] {
-    const { viewer, quality: level, counters } = info();
-    const select = h('select', { id: 'quality', onchange: () => { chosen = select.value as QualityChoice; actions.setQuality(chosen); } }, ...qualities.map((q) => h('option', { value: q, selected: q === chosen }, t(`qualite.${q}`))));
-    return [
-      h('p', { class: 'lead' }, t('credit')), h('p', {}, t('a_propos.projet')), h('p', {}, h('a', { href: t('fil.adresse'), target: '_blank', rel: 'noopener' }, t('fil'))), h('p', {}, t('a_propos.choix')),
-      h('h3', {}, t('clavier')), h('dl', { class: 'keys' }, ...(['etapes', 'vol', 'lieux', 'fermer'] as const).flatMap((k) => [h('dt', {}, t(`clavier.touche.${k}`)), h('dd', {}, t(`clavier.${k}`))])),
-      h('h3', {}, t('affichage')), h('p', { class: 'field' }, h('label', { for: 'quality' }, t('qualite')), select),
-      h('details', {}, h('summary', {}, t('diagnostic')), h('p', { class: 'references' }, [`${viewer.engine} ${viewer.version}`, viewer.mode, viewer.adapter, t(`qualite.${level}`), counters].filter(Boolean).join(' · '))),
-    ];
+  /** Un réglage : quelques choix côte à côte. Ce sont des boutons radio : les flèches du clavier y marchent seules. */
+  function choice<T extends string>(name: string, label: string, options: readonly (readonly [T, string])[], value: T, action: (value: T) => void): HTMLElement {
+    return h('div', { class: 'row', role: 'radiogroup', 'aria-labelledby': `setting-${name}` }, h('span', { id: `setting-${name}` }, label), h('div', { class: 'segments' }, ...options.map(([option, text]) => h('label', {},
+      h('input', { type: 'radio', name: `setting-${name}`, value: option, checked: option === value, 'data-tool': `setting-${name}-${option}`, onchange: () => action(option) }), h('span', {}, text)))));
   }
-  function openDrawer(next: Drawer): void {
-    if (!drawer && document.activeElement instanceof HTMLElement && document.activeElement !== document.body) opener = document.activeElement;
-    drawer = next; drawDrawer(); drawTools(); panel.scrollTop = 0; panel.focus({ preventScroll: true });
+  const yesNo = (): readonly (readonly ['oui' | 'non', string])[] => [['oui', t('oui')], ['non', t('non')]];
+  const contents: Readonly<Record<MenuKind, () => Node[]>> = {
+    places: () => (['outside', 'inside'] as const).map((area) => h('section', { class: 'places' }, h('h3', {}, t(area === 'outside' ? 'lieux.dehors' : 'lieux.dedans')),
+      h('ul', {}, ...points.filter((p) => p.zone === area).map((p) => h('li', {}, button(of(p.name), () => { close(); actions.goToPoint(p.id); }, { 'data-tool': `place-${p.id}`, ...(shown.mode === 'point' && shown.point === p.id && { 'aria-current': 'location' }) })))))),
+    flight: () => [
+      ...([['stroll', 'move', 'vol.se_deplacer', 'vol.se_deplacer.aide', 'V'], ['ship', 'ship', 'vol.piloter', 'vol.piloter.aide', '']] as const).map(([kind, sign, name, help, key]) =>
+        button([icon(sign), h('span', {}, h('strong', {}, t(name)), h('small', {}, t(help)))], () => { close(); actions.fly(kind); }, { class: 'option', 'data-tool': `fly-${kind}`, ...(key && { 'aria-keyshortcuts': key }), ...((shown.mode === kind || (kind === 'stroll' && shown.mode !== 'ship')) && { 'data-first': '' }), ...(shown.mode === kind && { 'aria-current': 'true' }) })),
+      h('p', { class: 'note' }, t('vol.note')),
+    ],
+    settings: () => [
+      choice('language', t('langue'), [['fr', 'Français'], ['en', 'English']], language.current, (v) => language.set(v)),
+      choice('pace', t('vitesse'), PACES.map((p) => [p, t(`vitesse.${p}`)] as const), chosen.pace, setPace),
+      choice('rhythm', t('rythme'), PACES.map((p) => [p, t(`rythme.${p}`)] as const), chosen.rhythm, (v) => { chosen.rhythm = v; actions.setRhythm(v); }),
+      choice('auto', t('lecture'), yesNo(), chosen.auto ? 'oui' : 'non', (v) => { chosen.auto = v === 'oui'; actions.setAuto(chosen.auto); }),
+      choice('quality', t('qualite'), qualities.map((q) => [q, t(`qualite.${q}`)] as const), chosen.quality, (v) => { chosen.quality = v; actions.setQuality(v); }),
+      choice('still', t('moins_animations'), yesNo(), chosen.still ? 'oui' : 'non', (v) => { chosen.still = v === 'oui'; root.toggleAttribute('data-still', chosen.still); actions.setStill(chosen.still); }),
+      button([t('a_propos.lien'), icon('arrow')], () => { toggleAbout(); }, { class: 'row link', 'data-tool': 'about' }),
+    ],
+  };
+  function drawMenu(): void {
+    drop.hidden = menu === null;
+    if (!menu) return;
+    const held = document.activeElement;
+    drop.dataset['kind'] = menu; drop.replaceChildren(...contents[menu]());
+    if (held && !held.isConnected) refocus(held);
+    placeMenu();
   }
-  function closeDrawer(): boolean {
-    if (!drawer) return false;
-    drawer = null; drawDrawer(); drawTools();
-    if (opener) refocus(opener); else panel.ownerDocument.querySelector<HTMLElement>('#scene')?.focus({ preventScroll: true });
-    opener = null;
-    return true;
+  function remember(): void { const { activeElement: held } = document; if (held instanceof HTMLElement && held !== document.body && !drop.contains(held)) opener = held; }
+  /** Chaque menu s'ouvre sous son bouton, aligné sur lui, sans sortir de l'écran. */
+  function placeMenu(): void {
+    const from = menu && top.querySelector<HTMLElement>(`[data-tool="menu-${menu}"]`);
+    if (!from) return;
+    const outer = root.getBoundingClientRect(), box = from.getBoundingClientRect(), edge = outer.right - top.getBoundingClientRect().right;
+    drop.style.left = `${Math.round(Math.max(edge, Math.min(box.left - outer.left, outer.width - edge - drop.offsetWidth)))}px`;
   }
-  const toggleDrawer = (kind: 'places' | 'info'): void => { if (drawer?.kind === kind) closeDrawer(); else openDrawer({ kind }); };
+  function toggleMenu(kind: MenuKind): void {
+    if (menu === kind) { close(); return; }
+    shut(); remember(); actions.engage();
+    menu = kind; drawMenu(); drawTop(); placeMenu();
+    (drop.querySelector<HTMLElement>('[aria-current], [data-first], input:checked') ?? drop.querySelector<HTMLElement>('button, input'))?.focus({ preventScroll: true });
+  }
+
+  // ─── Fiche, à propos ──────────────────────────────────────────────────────────────────────────────────────────
+  let ties: string[] = [];
+  const tied = [{ element: '', x: 0, y: 0, visible: false, occluded: false }];
+  let unplaced = false;
+  function drawSheet(): void {
+    if (!sheet) return;
+    const family = familyName(data, language, sheet);
+    details.show(family ? `${t('element')} · ${family}` : t('element'), elementName(data, language, sheet), [...buildSheet(data, language, sheet), ...buildSources(sources(), sources()?.elements[sheet], language)], t('fermer'));
+    unplaced = true;
+  }
+  /** La fenêtre se pose à l'image suivante, quand on sait où est la pièce. */
+  function tieSheet(): void { if (sheet) unplaced = true; }
+  function openElement(id: string): void {
+    const again = sheet !== null;
+    if (!again) { shut(); remember(); }
+    actions.engage(); sheet = id; labels.hot = null; lightUp(null);
+    const anchor = anchorOf(id); ties = anchor ? [anchor] : [];
+    drawSheet();
+    details.node.focus({ preventScroll: true });
+  }
+  /** « En savoir plus » : le détail de l'étape en cours, à droite ; l'image se recadre dans ce qui reste. */
+  function drawReader(): void {
+    if (!reader) return;
+    const step = steps[shown.step], chapter = chapters.find((c) => c.id === step.chapter);
+    const closing = button(icon('close'), () => { close(); }, { class: 'plain close', 'aria-label': t('fermer'), title: t('fermer'), 'aria-keyshortcuts': 'Escape' });
+    volet.replaceChildren(h('header', { class: 'over' }, h('span', {}, `${chapter ? of(chapter.title) : ''} · ${shown.step + 1} / ${steps.length}`), closing), h('h2', { id: 'reader-title' }, of(step.title)), h('hr', { class: 'rule' }),
+      h('div', { class: 'content' }, ...of(step.detail).split(/\n\s*\n/).map((part) => h('p', { class: 'body' }, part.trim())),
+        ...(step.figures.length ? [h('dl', { class: 'values' }, ...step.figures.map((figure) => { const [number, unit] = formatFigure(figure, data.parameters, language.current); return h('div', {}, h('dt', { class: 'named' }, of(figure.name)), h('dd', {}, `${number}${unit ? `\u00a0${unit}` : ''}`)); }))] : []),
+        ...buildSources(sources(), sources()?.etapes[step.id], language)));
+  }
+  function toggleReader(): void {
+    if (reader) { close(); return; }
+    shut(); remember(); actions.engage();
+    reader = true; drawReader(); volet.hidden = false; root.toggleAttribute('data-reading', true); aim();
+    card.querySelector('.more')?.setAttribute('aria-expanded', 'true');
+    volet.focus({ preventScroll: true });
+  }
+  function toggleAbout(): void {
+    if (about) { close(); return; }
+    const from = opener;
+    shut(); opener = from; if (!opener) remember();
+    actions.engage(); about = true; root.toggleAttribute('data-about', true); drawAbout(); aboutBox.hidden = false; aboutBox.scrollTop = 0; aboutBox.focus({ preventScroll: true });
+  }
+  function drawAbout(): void {
+    if (!about) return;
+    const { viewer, quality, counters } = info(), list = (prefix: string, names: readonly string[]): HTMLElement => h('dl', { class: 'keys' }, ...names.map((k) => h('div', {}, h('dt', {}, t(`${prefix}.touche.${k}`)), h('dd', {}, t(`${prefix}.${k}`)))));
+    const closing = button(icon('close'), () => { close(); }, { class: 'plain close', 'aria-label': t('fermer'), title: t('fermer'), 'aria-keyshortcuts': 'Escape' });
+    const site = (key: string): HTMLElement => h('a', { href: t(`${key}.adresse`), target: '_blank', rel: 'noopener' }, t(key));
+    aboutBox.replaceChildren(h('header', { class: 'over' }, h('span', {}, t('titre')), closing), h('h2', { id: 'about-title' }, t('a_propos')), h('hr', { class: 'rule' }),
+      h('div', { class: 'content columns' },
+        h('div', {}, h('p', { class: 'body lead' }, t('credit')), h('p', { class: 'body' }, t('a_propos.projet')), h('p', { class: 'body' }, site('fil')), h('p', { class: 'body' }, t('a_propos.choix')),
+          h('h3', {}, t('credits')), h('p', { class: 'body' }, t('credits.composants')), h('p', { class: 'body' }, h('a', { href: 'licences.txt', target: '_blank', rel: 'noopener' }, t('credits.licences')))),
+        h('div', {}, h('h3', {}, t('camera')), list('camera', ['tourner', 'deplacer', 'zoomer', 'regarder', 'recadrer']), h('h3', {}, t('clavier')), list('clavier', ['lecture', 'etapes', 'tourner', 'deplacer', 'regarder', 'zoomer', 'recadrer', 'vol', 'lieux', 'etiquettes', 'degagee', 'panneau', 'plein_ecran', 'fermer']),
+          h('h3', {}, t('diagnostic')), h('p', { class: 'note' }, [`${viewer.engine} ${viewer.version}`, viewer.mode, viewer.adapter, t(`qualite.${quality}`), counters].filter(Boolean).join(' · ')))));
+  }
+
+  /** Referme tout ce qui est ouvert, sans toucher au clavier. */
+  function shut(): boolean {
+    const any = menu !== null || sheet !== null || about || reader;
+    if (menu) { menu = null; drawMenu(); drawTop(); }
+    if (sheet) { sheet = null; lightUp(hot); details.hide(); }
+    if (reader) { reader = false; volet.hidden = true; root.toggleAttribute('data-reading', false); card.querySelector('.more')?.setAttribute('aria-expanded', 'false'); aim(); }
+    if (about) { about = false; aboutBox.hidden = true; root.toggleAttribute('data-about', false); }
+    return any;
+  }
+  function close(): boolean {
+    if (shut()) { if (opener) refocus(opener); else scene(); opener = null; return true; }
+    if (clear) { toggleClear(); return true; }
+    return false;
+  }
+  const scene = (): void => root.querySelector<HTMLElement>('#scene')?.focus({ preventScroll: true });
+  // Un clic ailleurs referme le menu ; la fiche, elle, reste : on tourne autour de la pièce en la lisant.
+  document.addEventListener('pointerdown', (event) => { if (menu && event.target instanceof Node && !drop.contains(event.target) && !top.contains(event.target)) { opener = null; shut(); } }, { signal });
+
+  // ─── Affichage : étiquettes, vue dégagée, plein écran ─────────────────────────────────────────────────────────
+  function toggleLabels(): void { named = !named; labels.every = named; memory.set(LABELS_KEY, named ? 'oui' : 'non'); drawTop(); setText(announcement, t(named ? 'etiquettes.oui' : 'etiquettes.non')); }
+  /** Rien ne revient tant qu'on n'en sort pas : par le bouton du coin, H ou Échap. Ne restent que lui et la ligne de progression. */
+  function toggleClear(): void {
+    clear = !clear;
+    if (clear) { shut(); clearTimeout(leaving); leaving = 0; setHot(null); if (layer.contains(document.activeElement) || fold === document.activeElement) scene(); }
+    root.toggleAttribute('data-clear', clear);
+    drawTop(); aim(); tieSheet(); setText(announcement, t(clear ? 'degagee.oui' : 'degagee.non'));
+  }
+  function toggleFull(): void { void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); }
+  document.addEventListener('fullscreenchange', drawTop, { signal });
 
   /** Le dessin remplace les boutons : rendre la main à celui qui tenait le clavier. */
-  function refocus(previous: Element | null): void {
+  function refocus(previous: Element): void {
     if (!(previous instanceof HTMLElement)) return;
-    const { tool } = previous.dataset, same = previous.isConnected ? previous : tool ? layer.querySelector<HTMLElement>(`[data-tool="${CSS.escape(tool)}"]`) : 'more' in previous.dataset ? card.querySelector<HTMLElement>('[data-more]') : null;
-    if (same && !(same as HTMLButtonElement).disabled) same.focus({ preventScroll: true });
+    const { tool } = previous.dataset, same = previous.isConnected ? previous : tool ? layer.querySelector<HTMLElement>(`[data-tool="${CSS.escape(tool)}"]`) : null;
+    if (same && !(same as HTMLButtonElement).disabled) same.focus({ preventScroll: true }); else scene();
+  }
+
+  /** Rappel des gestes, au survol de la souris dessinée dans le coin. */
+  function drawGestures(): void {
+    const mode = shown.mode === 'ship' ? null : shown.mode === 'stroll' ? 'deplacement' : 'camera';
+    hint.hidden = mode === null;
+    if (!mode) return;
+    hint.firstElementChild?.setAttribute('aria-label', t('gestes'));
+    gestures.replaceChildren(h('h3', {}, t('gestes')), h('dl', { class: 'keys' }, ...(mode === 'camera' ? ['tourner', 'deplacer', 'zoomer', 'regarder', 'recadrer'] : ['tourner', 'deplacer', 'avancer', 'clavier']).map((k) => h('div', {}, h('dt', {}, t(`${mode}.touche.${k}`)), h('dd', {}, t(`${mode}.${k}`))))));
   }
 
   function draw(all = false): void {
-    const key = `${shown.mode} ${shown.step} ${shown.point} ${shown.open && shown.mode === 'flight'} ${language.current} ${letters}`;
+    const key = `${shown.mode} ${shown.step} ${shown.point} ${shown.open && (shown.mode === 'stroll' || shown.mode === 'ship')} ${language.current} ${letters}`;
     if (key === drawn && !all) return;
+    const moved = drawn !== '' && key.split(' ').slice(0, 3).join() !== drawn.split(' ').slice(0, 3).join(), held = document.activeElement;
     drawn = key;
-    const held = document.activeElement;
     root.dataset['mode'] = shown.mode;
-    const frameKey = `${shown.mode} ${language.current}`;
-    if (all || frameKey !== framed) drawTools();
-    drawCard();
-    if (all || !marks) drawTimeline(); else markTimeline();
-    framed = frameKey;
-    if (drawer && (all || drawer.kind === 'places')) drawDrawer();
+    // La fiche d'une pièce n'a plus de sens une fois parti ailleurs ; le détail, lui, suit l'étape.
+    if (moved && (sheet || (reader && shown.mode !== 'tour'))) { shut(); opener = null; }
+    drawTop(); drawCard(); drawFold();
+    if (all || !marks) drawBar(); else markBar();
+    drawReader(); drawGestures();
+    if (all) {
+      setText(recenter.lastElementChild as HTMLElement, t('recadrer')); recenter.title = `${t('recadrer')} (R)`;
+      leave.setAttribute('aria-label', t('degagee.quitter')); leave.title = `${t('degagee.quitter')} (H)`;
+      drawMenu(); drawSheet(); drawAbout();
+    }
     if (held && !held.isConnected) refocus(held);
   }
-  language.onChange(() => draw(true));
+  language.onChange(() => { draw(true); showPlayback(); });
+  root.toggleAttribute('data-still', chosen.still);
+
+  function track(x: number, y: number): void { if (!pointer.hidden) pointer.style.transform = `translate(${Math.min(x + 16, width - 190)}px, ${Math.min(y + 20, height - 40)}px)`; }
 
   // Lettres de la croix de pilotage selon le clavier réel, quand le navigateur le dit.
   const keyboard = (navigator as Navigator & { keyboard?: { getLayoutMap?(): Promise<ReadonlyMap<string, string>> } }).keyboard;
   void keyboard?.getLayoutMap?.().then((map) => { letters = ['KeyW', 'KeyA', 'KeyS', 'KeyD'].map((c) => (map.get(c) ?? '').toUpperCase()).join(' '); draw(); }).catch(() => {});
-  draw();
+  draw(true);
 
   return {
-    language, openElement: (id) => openDrawer({ kind: 'element', id }), closeDrawer, toggleDrawer,
+    language, insets: margins.current, openElement, close, toggleMenu, toggleAbout, toggleLabels, toggleClear, togglePanel, toggleFull,
+    get reading() { return shown.mode === 'tour' && (over || card.contains(document.activeElement)); },
+    glide: (seconds) => margins.update(seconds),
     update(next) {
       shown = next;
       draw();
+      showPlayback();
+      if (root.hasAttribute('data-inside') !== shown.inside) root.toggleAttribute('data-inside', shown.inside);
+      const travel = shown.progress < 1;
+      if (root.hasAttribute('data-travel') !== travel) root.toggleAttribute('data-travel', travel);
       const date = shown.mode === 'tour' && Math.floor(shown.date) > 0 ? t('annee', { annee: formatYear(shown.date, language.current) }) : '';
       setText(year, date);
-      if (shown.mode === 'flight') setText(speed, t('vol.allure', { vitesse: formatter(language.current, { maximumSignificantDigits: 2 }).format(Math.round(shown.speed * 3.6)) }));
+      if (shown.mode === 'ship') setText(speed, t('vol.allure', { vitesse: formatter(language.current, { maximumSignificantDigits: 2 }).format(Math.round(shown.speed * 3.6)) }));
+      else setText(speed, '');
+      if (recenter.hidden === shown.adjusted) {
+        // Le bouton va disparaître sous le clavier : rendre la main à la scène.
+        if (!shown.adjusted && document.activeElement === recenter) scene();
+        recenter.hidden = !shown.adjusted;
+      }
       const opacity = shown.veil.toFixed(3);
       if (veil.style.opacity !== opacity) veil.style.opacity = opacity;
     },
-    point(result, x, y) {
-      label.hidden = result === null;
-      if (!result) return;
-      setText(label, elementName(data, language, result.element));
-      label.style.transform = `translate(${Math.min(x + 14, root.clientWidth - label.offsetWidth - 8)}px, ${Math.min(y + 18, root.clientHeight - label.offsetHeight - 8)}px)`;
+    place(viewer) {
+      labels.place(viewer, zone as Zone, shown.mode === 'tour' && shown.progress === 1);
+      if (!sheet) return;
+      if (ties.length) viewer.anchors(ties, tied);
+      const at = ties.length && tied[0].visible && tied[0].x > zone.left && tied[0].x < zone.right && tied[0].y < zone.bottom ? tied[0] : null;
+      if (unplaced) { unplaced = false; details.settle(at, zone); }
+      details.tie(at);
     },
-    dispose() { layer.remove(); veil.remove(); },
+    get clear() { return clear; },
+    refresh() { drawReader(); drawSheet(); },
+    track,
+    point(result, x, y) {
+      const linked = result && shown.mode === 'tour' ? steps[shown.step].links.find(({ element }) => anchorOf(element) === result.element || element === result.element || element === parents.get(result.element))?.element ?? null : null;
+      if (linked !== null || result === null) { hover(linked); if (!pointer.hidden) { pointer.hidden = true; if (linked === null && hot === null) lightUp(null); } return; }
+      clearTimeout(leaving); leaving = 0; setHot(null);
+      actions.highlight(result.element);
+      pointer.hidden = false; setText(pointer, elementName(data, language, result.element)); track(x, y);
+    },
+    dispose() { stop.abort(); observer.disconnect(); clearTimeout(leaving); fold.remove(); layer.remove(); veil.remove(); },
   };
 }

@@ -3,7 +3,7 @@ import type { Part, Vec3 } from '../../app/contracts.ts';
 import { DEG, lerp, quaternionFromBasis } from '../math.ts';
 import { longitudeQuaternion, polarPoint } from '../frames.ts';
 import { straight, type Builder, type InstanceSpec, type ProfilePoint } from '../mesh.ts';
-import { cableBetween, squareRing, unitCable, type Detail, type PartMaker, type Workshop } from './part.ts';
+import { cableBetween, cableRing, unitCable, type Detail, type PartMaker, type Workshop } from './part.ts';
 
 /** Resserre les mailles d'un fond près du bord, où le profil tourne. */
 const RIM_TIGHTENING = 1.6;
@@ -131,9 +131,8 @@ export function bodyParts({ geometry }: Workshop, make: PartMaker): Part[] {
       placement: { list: () => Array.from({ length: cageRods }, (_, k) => { const lon = 360 * k / cageRods; return cableBetween(`rod-${k}`, polarPoint(-cageHalf, cageRadius, lon), polarPoint(cageHalf, cageRadius, lon), settings.cageRodRadius); }) },
     }),
     make({
-      id: 'cage-rings', element: 'cage_ecureuil', frame: 'body', material: 'cage',
-      shape: { fill: (b, d) => squareRing(b, 0, cageRadius, settings.cageRingRadius, d.around) },
-      placement: { list: () => parameters.list<number>('cage_ecureuil.position_anneaux').map((x, k) => ({ id: `ring-${k}`, anchor: [x, 0, 0] as Vec3 })) },
+      id: 'cage-rings', element: 'cage_ecureuil', frame: 'body', material: 'cage', thin: { radius: settings.cageRingRadius }, shape: { fill: unitCable },
+      placement: { list: () => parameters.list<number>('cage_ecureuil.position_anneaux').flatMap((x, k) => cableRing(`ring-${k}`, x, cageRadius, settings.cageRingRadius, settings.ringSegments)) },
     }),
   ];
 }

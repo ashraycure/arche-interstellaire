@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Habillage — croquis de référence</title>
+<!-- Croquis jetable : polices et icônes viennent ici de sites tiers. L'application, elle, les embarque (briefs/2.3bis-habillage.md). -->
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" rel="stylesheet">
+<style>
+body{margin:24px auto;max-width:720px;background:#1b1d21;color:#c9ced6;font:14px/1.5 sans-serif}
+.fr{--b0:#0a111b;--b1:#0f1b2a;--b2:#182c44;--ln:#2b4866;--md:#4f7fae;--br:#9cc3e8;--pl:#dbe8f5;--or:#ff8a3d;position:relative;width:680px;height:430px;background:#03060a;border-radius:12px;overflow:hidden;font-family:'Inter Tight',sans-serif;color:var(--pl);margin:0 0 6px}
+.h{font-family:'Saira',sans-serif}
+.z{position:absolute;left:250px;top:0;right:0;bottom:62px;overflow:hidden}
+.pn{position:absolute;left:0;top:0;bottom:62px;width:250px;padding:14px;box-sizing:border-box;display:flex;flex-direction:column;gap:9px}
+.bx{position:relative;background:linear-gradient(180deg,var(--b2),var(--b1));border:1px solid var(--ln);border-radius:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.mn{padding:11px 13px}
+.mn::before,.mn::after{content:"";position:absolute;width:11px;height:11px;border:2px solid var(--or)}
+.mn::before{left:-1px;top:-1px;border-right:none;border-bottom:none;border-radius:6px 0 0 0}
+.mn::after{right:-1px;bottom:-1px;border-left:none;border-top:none;border-radius:0 0 6px 0}
+.mn p{margin:8px 0 0;font-size:12.5px;line-height:1.5}
+.mn u{text-decoration:underline;text-decoration-color:var(--md);text-underline-offset:3px;color:#fff}
+.mn b{font-weight:500;color:var(--or);text-decoration:underline;text-underline-offset:3px}
+.ov{display:flex;justify-content:space-between;font-size:11px;color:var(--br)}
+.ti2{font-size:23px;font-weight:600;line-height:1.08;color:#fff;margin-top:4px}
+.rl{width:30px;height:2px;background:var(--or);margin-top:7px}
+.kp{display:flex}
+.kp div{flex:1;padding:6px 0 6px 10px;border-left:1px solid var(--ln)}
+.kp div:first-child{border-left:none}
+.kp strong{display:block;font-size:15px;font-weight:600;color:#fff}
+.kp span{font-size:11px;color:var(--br)}
+.hd{display:flex;align-items:center;gap:9px;padding:6px 8px}
+.tb{position:absolute;right:10px;top:10px;display:flex;align-items:center;gap:11px;padding:6px 11px;font-size:12px;color:#fff}
+.tb i{font-size:16px;color:var(--br)}
+.tb .on{color:var(--or)}
+.tb .sp{width:1px;height:16px;background:var(--ln)}
+.dd{position:absolute;right:10px;top:48px;padding:8px;font-size:12px;display:flex;flex-direction:column;gap:6px}
+.op{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--ln);border-radius:5px;padding:7px 9px}
+.op.sel{border-color:var(--or)}
+.op i{font-size:19px;color:var(--br);margin-top:1px}
+.op strong{display:block;font-weight:500;color:#fff}
+.sm{font-size:11px;color:var(--br)}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:5px 2px;border-top:1px solid var(--ln)}
+.rw:first-child{border-top:none}
+.sg{display:flex;border:1px solid var(--ln);border-radius:4px;overflow:hidden;font-size:11px}
+.sg span{padding:2px 7px;color:var(--br);border-left:1px solid var(--ln)}
+.sg span:first-child{border-left:none}
+.sg .a{background:var(--md);color:#fff}
+.hn{position:absolute;left:249px;top:150px;width:18px;height:48px;background:var(--b1);border:1px solid var(--ln);border-left:none;border-radius:0 6px 6px 0;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--br)}
+.lab{position:absolute;font-size:12px;padding:2px 8px;border-radius:3px;background:var(--b1);border:1px solid var(--md);color:#fff}
+.lab.hot{background:var(--or);border-color:var(--or);color:#2b1200;font-weight:500}
+.bt{position:absolute;left:0;right:0;bottom:0;height:62px;background:linear-gradient(180deg,var(--b1),var(--b0));border-top:1px solid var(--ln);display:flex;align-items:center;gap:12px;padding:0 12px;box-sizing:border-box}
+.sq{width:30px;height:30px;border:1px solid var(--ln);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--br)}
+.sq.go{background:var(--or);border-color:var(--or);color:#2b1200}
+.fz{flex:1;display:flex;gap:8px;align-self:stretch;padding-top:9px}
+.cg{font-size:11px;color:var(--br)}
+.cg.on{color:#fff}
+.tk{display:flex;gap:3px;margin-top:6px}
+.tk i{flex:1;height:7px;border-radius:2px;background:var(--ln)}
+.cg.on .tk i,.tk i.ok{background:var(--md)}
+.tk i.now{background:var(--or)}
+.src a{color:#fff;text-decoration:underline;text-decoration-color:var(--md);text-underline-offset:3px}
+.tg{font-size:11px;border:1px solid var(--md);border-radius:3px;padding:0 5px;color:var(--br)}
+.cap{margin:0 0 24px}
+svg.ark{position:absolute}
+</style>
+</head>
+<body>
+<p>Croquis validés par le responsable du projet. Ils fixent la disposition, les couleurs et le ton, pas les cotes au pixel. Le fond noir tient lieu du ciel étoilé.</p>
+
+<div class="fr">
+<div class="z"><svg class="ark" viewBox="0 0 400 200" style="left:-10px;top:70px;width:440px"><polygon points="20,20 110,55 110,145 20,180" fill="#8d9096"/><polygon points="20,20 110,55 110,75 20,62" fill="#ff8a3d" fill-opacity=".8"/><polygon points="108,40 122,52 122,148 108,160" fill="#3a3d43"/><rect x="122" y="52" width="170" height="96" fill="#1b1d22"/><polygon points="292,52 370,66 370,134 292,148" fill="#a9b7c2"/><polyline points="96,58 150,58 150,96" fill="none" stroke="#ff8a3d" stroke-width="0.8"/></svg>
+<div class="bx mn" style="position:absolute;left:150px;top:172px;width:226px;box-sizing:border-box;padding:10px 12px"><div class="ov"><span>Élément · Corolle</span><i class="ti ti-x" style="font-size:15px;color:#fff"></i></div><div class="h" style="font-size:19px;font-weight:600;color:#fff;margin-top:2px">Un pétale</div><p style="margin-top:4px">L'un des douze grands panneaux qui portent les moteurs.</p>
+<div class="kp" style="border:1px solid var(--ln);border-radius:5px;margin-top:8px"><div><strong class="h">6 km</strong><span>de long</span></div><div><strong class="h">17 km²</strong><span>surface</span></div></div>
+<div class="src" style="font-size:12px;margin-top:8px;line-height:1.45"><a href="#">Plan coté de l'auteur</a>, 2015<br><span class="tg">choix du projet</span> blanche, moteurs allumés</div></div>
+<div class="tb bx"><span class="on">Parcours</span><span>Lieux</span><span>Vol libre <i class="ti ti-chevron-down" style="font-size:12px"></i></span><span class="sp"></span><i class="ti ti-tag"></i><i class="ti ti-eye-off"></i><i class="ti ti-maximize"></i><span class="sp"></span><span><i class="ti ti-settings" style="vertical-align:-3px"></i> Réglages</span></div></div>
+<div class="pn">
+<div class="hd"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="none" stroke="#4f7fae" stroke-width="1.5"/><circle cx="13" cy="13" r="6.5" fill="none" stroke="#9cc3e8" stroke-width="1"/><circle cx="13" cy="13" r="2.2" fill="#ff8a3d"/></svg><div style="line-height:1.25"><div class="h" style="font-size:14px;font-weight:500;color:#fff">L'arche interstellaire</div><div class="sm">Gilgamesh d'Uruk</div></div></div>
+<div class="bx mn"><div class="ov"><span>Vue du dehors</span><span class="h">01 / 13</span></div><div class="h ti2">Vingt-cinq kilomètres</div><div class="rl"></div><p>Au milieu, <u>le grand cylindre noir</u> tourne ; à l'arrière, <b>douze pétales</b> portent les moteurs ; à l'avant, <u>une montagne de glace</u>.</p><div class="sm" style="margin-top:9px">En savoir plus <i class="ti ti-arrow-right" style="font-size:14px;vertical-align:-2px"></i></div></div>
+<div class="bx kp"><div><strong class="h">25 km</strong><span>de long</span></div><div><strong class="h">10 km</strong><span>diamètre</span></div><div><strong class="h">12</strong><span>pétales</span></div></div>
+</div>
+<div class="hn"><i class="ti ti-chevron-left"></i></div>
+<div class="bt"><span class="sq"><i class="ti ti-chevron-left"></i></span><span class="sq go"><i class="ti ti-player-play"></i></span><span class="sq"><i class="ti ti-chevron-right"></i></span><div class="fz"><div class="cg on" style="flex:4">Vue du dehors<div class="tk"><i class="now"></i><i></i><i></i><i></i></div></div><div class="cg" style="flex:4">Le monde intérieur<div class="tk"><i></i><i></i><i></i><i></i></div></div><div class="cg" style="flex:3">Le voyage<div class="tk"><i></i><i></i><i></i></div></div><div class="cg" style="flex:2">Freiner<div class="tk"><i></i><i></i></div></div></div><span class="sm">en pause</span><span class="sq h" style="font-size:12px;color:#fff">1×</span></div>
+</div>
+<p class="cap">1 · Une étape, vue du dehors. Le mot survolé et son étiquette passent à l'orange. La fiche d'un élément s'ouvre en fenêtre près de la pièce ; la lecture se met en pause. La poignée au bord du panneau le replie et le rouvre.</p>
+
+<div class="fr">
+<div class="z" style="left:0;background:#8aa9cf"><svg viewBox="0 0 680 368" style="position:absolute;inset:0;width:100%;height:100%"><polygon points="20,40 90,20 150,50 140,110 70,130 10,100" fill="#e3b79b"/><polygon points="120,230 200,210 250,250 240,320 170,340 110,300" fill="#4f8a63"/><polygon points="450,210 530,190 590,230 580,300 500,320 440,280" fill="#6f9a73"/><polygon points="540,40 610,30 660,70 650,120 580,130 530,90" fill="#cfc890"/><polygon points="0,236 680,88 680,118 0,266" fill="#8d8f8c"/></svg>
+<div class="lab hot" style="left:410px;top:150px">Une crête</div>
+<div class="tb bx"><span>Parcours</span><span>Lieux</span><span class="on">Vol libre <i class="ti ti-chevron-up" style="font-size:12px;color:#ff8a3d"></i></span><span class="sp"></span><i class="ti ti-tag"></i><i class="ti ti-eye-off"></i><i class="ti ti-maximize"></i><span class="sp"></span><span><i class="ti ti-settings" style="vertical-align:-3px"></i> Réglages</span></div>
+<div class="dd bx" style="width:236px"><div class="op sel"><i class="ti ti-hand-move"></i><div><strong>Se déplacer</strong><span class="sm">glisser pour tourner, molette pour avancer</span></div></div><div class="op"><i class="ti ti-rocket"></i><div><strong>Piloter un vaisseau</strong><span class="sm">clavier ou manette, inertie en option</span></div></div><span class="sm" style="padding:0 2px">Le parcours se met en pause ; « Parcours » y ramène.</span></div></div>
+<div class="pn">
+<div class="hd bx"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="none" stroke="#4f7fae" stroke-width="1.5"/><circle cx="13" cy="13" r="6.5" fill="none" stroke="#9cc3e8" stroke-width="1"/><circle cx="13" cy="13" r="2.2" fill="#ff8a3d"/></svg><div style="line-height:1.25"><div class="h" style="font-size:14px;font-weight:500;color:#fff">L'arche interstellaire</div><div class="sm">Gilgamesh d'Uruk</div></div></div>
+<div class="bx mn"><div class="ov"><span>Le monde intérieur</span><span class="h">06 / 13</span></div><div class="h ti2">Un pays enroulé</div><div class="rl"></div><p>Le sol fait le tour complet. De <b>trois crêtes</b> montent de grands voiles, qui séparent <u>trois climats</u>.</p><div class="sm" style="margin-top:9px">En savoir plus <i class="ti ti-arrow-right" style="font-size:14px;vertical-align:-2px"></i></div></div>
+<div class="bx kp"><div><strong class="h">31 km</strong><span>de tour</span></div><div><strong class="h">10 km</strong><span>de long</span></div><div><strong class="h">3</strong><span>climats</span></div></div>
+</div>
+<div class="hn"><i class="ti ti-chevron-left"></i></div>
+<div class="bt"><span class="sq"><i class="ti ti-chevron-left"></i></span><span class="sq go"><i class="ti ti-player-pause"></i></span><span class="sq"><i class="ti ti-chevron-right"></i></span><div class="fz"><div class="cg" style="flex:4">Vue du dehors<div class="tk"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div></div><div class="cg on" style="flex:4">Le monde intérieur<div class="tk"><i class="ok"></i><i class="now"></i><i style="background:var(--ln)"></i><i style="background:var(--ln)"></i></div></div><div class="cg" style="flex:3">Le voyage<div class="tk"><i></i><i></i><i></i></div></div><div class="cg" style="flex:2">Freiner<div class="tk"><i></i><i></i></div></div></div><span class="sm">suite dans 12 s</span><span class="sq h" style="font-size:12px;color:#fff">1×</span></div>
+</div>
+<p class="cap">2 · À l'intérieur, l'image passe sous le panneau. Menu « Vol libre » ouvert. Les étapes déjà vues sont marquées sur la frise.</p>
+
+<div class="fr" style="height:300px">
+<div class="z" style="left:0;bottom:0"><svg class="ark" viewBox="0 0 400 200" style="left:40px;top:70px;width:330px"><polygon points="20,20 110,55 110,145 20,180" fill="#8d9096"/><polygon points="108,40 122,52 122,148 108,160" fill="#3a3d43"/><rect x="122" y="52" width="170" height="96" fill="#1b1d22"/><polygon points="292,52 370,66 370,134 292,148" fill="#a9b7c2"/></svg>
+<div class="tb bx"><span class="on">Parcours</span><span>Lieux</span><span>Vol libre <i class="ti ti-chevron-down" style="font-size:12px"></i></span><span class="sp"></span><i class="ti ti-tag"></i><i class="ti ti-eye-off"></i><i class="ti ti-maximize"></i><span class="sp"></span><span class="on"><i class="ti ti-settings" style="vertical-align:-3px;color:#ff8a3d"></i> Réglages</span></div>
+<div class="dd bx" style="width:286px;gap:0;padding:6px 10px"><div class="rw"><span>Langue</span><div class="sg"><span class="a">Français</span><span>English</span></div></div><div class="rw"><span>Vitesse des animations</span><div class="sg"><span>Lente</span><span class="a">Normale</span><span>Rapide</span></div></div><div class="rw"><span>Rythme de lecture</span><div class="sg"><span>Lent</span><span class="a">Normal</span><span>Rapide</span></div></div><div class="rw"><span>Lecture automatique</span><div class="sg"><span class="a">Oui</span><span>Non</span></div></div><div class="rw"><span>Qualité de l'image</span><div class="sg"><span class="a">Auto</span><span>Basse</span><span>Haute</span></div></div><div class="rw"><span>Moins d'animations</span><div class="sg"><span>Oui</span><span class="a">Non</span></div></div><div class="rw"><span>À propos, sources, crédits</span><i class="ti ti-arrow-right" style="font-size:14px;color:#9cc3e8"></i></div></div></div>
+</div>
+<p class="cap">3 · Menu « Réglages » ouvert.</p>
+</body>
+</html>

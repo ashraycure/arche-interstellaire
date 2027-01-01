@@ -24,7 +24,7 @@ Sources : t58487130-002
 
 Les jeux entre pièces voisines (corolle, bouclier d'eau, corps, bouclier carburant) ne sont pas cotés.
 
-**Proposition du projet :** Le corps ne bouge pas. La corolle et le bouclier d'eau reculent ensemble de 200 m vers la poupe (plan de 2015), la glace avance d'un bloc de 150 m vers la proue (plan de 2019). Mât et sphère des métaux restent en place. En A3, mêmes jeux, de l'autre côté.
+**Proposition du projet :** Le corps ne bouge pas. La corolle et le bouclier d'eau reculent ensemble de 20 m vers la poupe (plan de 2015, où ils sont presque au contact), la glace avance d'un bloc de 150 m vers la proue (plan de 2019). Mât et sphère des métaux restent en place. En A3, mêmes jeux, de l'autre côté.
 
 ### geometrie-l04 (mineur)
 
@@ -120,9 +120,9 @@ Sources : fs-5744626-047
 
 ### sol-l01 (mineur)
 
-Le relevé des hexagones est fait (docs/arche/carte/hexagones.csv). Restent inconnus la colonne coupée par le bord de la carte, à 60° ouest, et le nom exact de trois milieux que les cartes de 2020 ne légendent plus.
+Le relevé des hexagones est fait (docs/arche/carte/releve-2020.csv). Restent inconnus la colonne coupée par le bord de la carte, à 60° ouest, que la carte de détail montre avec un cinquième lac (sol-q09), et le nom exact de trois milieux que les cartes de 2020 ne légendent plus.
 
-**Proposition du projet :** Laisser le chenal de 60° ouest tel que la carte d'ensemble le montre ; garder les noms de 2011 pour la savane inondée, la forêt tropicale sèche et les conifères tempérés.
+**Proposition du projet :** Suivre la carte d'ensemble, sans la colonne manquante ; le pavage du projet se referme à 60° ouest, et le chenal que la coupure y laissait disparaît. Garder les noms de 2011 pour la savane inondée, la forêt tropicale sèche et les conifères tempérés.
 
 ### sol-l02 (gênant)
 
@@ -260,7 +260,7 @@ Sources : t57003057-029, t57003057-030
 
 Le tracé des haubans de la corolle actuelle : nombre de brins, points d'attache, passage au travers du cône arrière du bouclier d'eau.
 
-**Proposition du projet :** Douze faisceaux de quatre brins, dans le plan des vides entre pétales, de la pointe du mât (x = -12 400 m) aux rayons 5000, 6000, 7000 et 8000 m. Seul le brin extérieur passe librement derrière le cône gris (petit bout à x = -12 000 m, r = 1000 m) ; les autres doivent le traverser par des fentes, à signaler comme extrapolées.
+**Proposition du projet :** Douze faisceaux de quatre brins, dans le plan des vides entre pétales, de la pointe du mât (x = -12 400 m) aux rayons 5000, 6000, 7000 et 8000 m. Chaque brin finit en patte d'oie sur les bords des deux pétales voisins. Seul le brin extérieur passe librement derrière le cône gris (petit bout à x = -12 000 m, r = 1000 m) ; les autres doivent le traverser par des fentes, à signaler comme extrapolées.
 
 Sources : sp-290-005, pdf-t43183187-01-179
 
@@ -684,7 +684,7 @@ Sources : t54418433-017, fs-4556507-015, t30580989-029
 
 Dimensions des pylônes, portée entre eux, disposition des trois câbles, forme et taille des cabines.
 
-**Proposition du projet :** Un pylône à chaque sommet d'hexagone (480 m), haut d'une quarantaine de mètres, haubané, en carbone ; trois câbles en triangle ; cabine de 3 m sur 2 pour deux, module de 12 m pour le fret, à la taille d'un conteneur.
+**Proposition du projet :** Un pylône à chaque sommet d'hexagone (480 m chez l'auteur, 499 et 485 m sur le pavage du projet), haut d'une quarantaine de mètres, haubané, en carbone ; trois câbles en triangle ; cabine de 3 m sur 2 pour deux, module de 12 m pour le fret, à la taille d'un conteneur.
 
 Sources : t58557802-005, sn-sol-de-l-arche-171
 

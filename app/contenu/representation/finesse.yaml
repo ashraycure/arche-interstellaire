@@ -10,8 +10,7 @@ mat_cotes: 12
 mat_axe: 48
 cable_cotes: 8
 plateforme: 8          # anneaux du centre au bord d'une plate-forme
-relief_axe: 160
-relief_travers: 54
+voute_arc: 12          # mailles du cintre d'une voûte
 ocean_axe: 24
 voile_hauteur: 24
 voile_largeur: 12

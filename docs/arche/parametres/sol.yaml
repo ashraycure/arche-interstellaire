@@ -142,22 +142,37 @@ parametres:
     sources: [t53444368-023, fs-5744623-031, fs-4556507-006, t17937843-001]
     formule: "1 - {sol.part_terres}"
     visuel: true
-    note: "Mesuré sur le plan 2020 : 29 %."
+    note: "Mesuré sur le plan 2020 : 29 %. Sur la carte du projet : ocean.part_surface_representee."
     historique:
       - {valeur: 34, unite: "%", date: "2008-10 à 2011-09", sources: [t16547748-012, sn-sol-de-l-arche-017]}
+  - id: ocean.part_surface_representee
+    nom: part de la surface en eau libre océanique sur la carte du projet
+    element: ocean
+    valeur: 26
+    unite: "%"
+    precision: arrondie
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    sources: [t53444368-023, t58487733-070]
+    calcul: "Sol de 314 km², moins 149 km² de terres, 45 de reliefs jusqu'aux parois, 13,5 de bordures, 10,6 d'eau douce et 13,7 pour les vingt et un îlots et la ville : 83 km², soit 26,4 %. Surfaces de docs/arche/carte/hexagones.csv."
+    visuel: true
+    note: "30 % chez l'auteur (ocean.part_surface), 29 % mesurés sur son plan de 2020. L'écart vient surtout des dix îlots que le projet ajoute et des hexagones, un peu plus grands. En ne comptant que les cases de flanc, sans les bouts des reliefs, on trouverait 27,5 %."
   - id: ocean.bassins
     nom: principales étendues d'océan libre
     element: ocean
-    valeur: [["chaud et humide", [28, -1680], [108, 780]], ["tempéré, ouest de la tente", [123, -3800], [152, 1190]], ["sous la tente froide", [154, -830], [-173, 3750]], ["tempéré, est de la tente", [-171, -830], [-127, 2070]], ["chenal sud du compartiment tempéré", [152, -3850], [-127, -2150]], ["chaud et sec", [-60, -4750], [-25, 4750]]]
+    valeur: [["chaud et humide", [33, -1660], [113, 830]], ["tempéré, ouest de la tente", [127, -3740], [156, 1250]], ["sous la tente froide", [161, -830], [-170, 3740]], ["tempéré, est de la tente", [-164, -830], [-127, 2080]], ["chenal sud du compartiment tempéré", [153, -3740], [-127, -2080]], ["chaud et sec", [-113, -3740], [-16, 3740]]]
     unite: ""
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-101, t53444368-090, t58487733-139]
-    calcul: "Emprises relevées par programme sur le plan 2020."
+    calcul: "Emprise des cases d'océan de docs/arche/carte/hexagones.csv, par outils/documentation/refaire_carte.py."
     visuel: true
-    note: "Nom, coin sud-ouest, coin nord-est. Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Rectangles qui contiennent l'étendue d'eau, dont le bord suit les hexagones ; le dernier se prolonge à l'ouest par deux chenaux et porte le lac exutoire."
+    note: "Nom, coin sud-ouest, coin nord-est. Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Rectangles qui contiennent l'étendue d'eau, dont le bord suit les hexagones. Le dernier contient aussi les deux chenaux qui la prolongent à l'ouest, de part et d'autre de la bande méditerranéenne, et cette bande avec ses lacs."
+    historique:
+      - {valeur: [["chaud et humide", [28, -1680], [108, 780]], ["tempéré, ouest de la tente", [123, -3800], [152, 1190]], ["sous la tente froide", [154, -830], [-173, 3750]], ["tempéré, est de la tente", [-171, -830], [-127, 2070]], ["chenal sud du compartiment tempéré", [152, -3850], [-127, -2150]], ["chaud et sec", [-60, -4750], [-25, 4750]]], unite: "", date: "2020-01", sources: [t58487733-101, t53444368-090, t58487733-139], note: "mesuré sur la carte de l'auteur de 2020"}
   - id: ocean.hauteur_sous_plateforme
     nom: hauteur d'eau laissée sous les plates-formes
     element: ocean
@@ -272,9 +287,9 @@ parametres:
     etat: actuel
     date: "2020-01"
     sources: [t58487733-070, t58487733-140]
-    calcul: "Relevé case par case, docs/arche/carte/hexagones.csv : 245 de terre, dont 5 îles du lac et 2 champs de glace, 63 sur les flancs des reliefs, 11 îlots mobiles et la ville. S'y ajoutent 22 cases de lac, dont le fond est fait d'hexagones noyés : 342 en tout."
+    calcul: "Relevé case par case, docs/arche/carte/releve-2020.csv : 245 de terre, dont 5 îles du lac et 2 champs de glace, 63 sur les flancs des reliefs, 11 îlots mobiles et la ville. S'y ajoutent 22 cases de lac, dont le fond est fait d'hexagones noyés : 342 en tout."
     visuel: true
-    note: "330 avec les dix îlots que le projet ajoute."
+    note: "C'est le compte de la carte de l'auteur. Celle du projet en a 324, îlots ajoutés compris (plateforme.nombre_represente)."
   - id: plateforme.largeur
     nom: plus grande largeur d'un hexagone, de sommet à sommet
     element: plateforme
@@ -321,7 +336,102 @@ parametres:
     sources: [t58487733-070]
     formule: "3 / 4 * {plateforme.largeur}"
     visuel: true
-    note: "Le tour ferait 43,6 colonnes, nombre qui n'est ni entier ni pair : voir sol-q03."
+    note: "Le tour ferait 43,6 colonnes, nombre qui n'est ni entier ni pair : voir sol-q03. Le projet représente 42 colonnes de 748 m (plateforme.pas_est_ouest_represente)."
+  - id: plateforme.colonnes
+    nom: colonnes d'hexagones sur le tour, dans le pavage représenté
+    element: plateforme
+    valeur: 42
+    unite: ""
+    precision: exacte
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    sources: [t58487733-070, t58495015-007]
+    calcul: "Multiple de 6 le plus proche du tour divisé par le pas de l'auteur : 31 416 / 720 = 43,6, soit 42."
+    visuel: true
+    note: "Choix du projet. Un nombre pair referme le pavage, un multiple de 3 fait tomber les trois reliefs pareil : il faut un multiple de 6. Chaque compartiment a 14 colonnes, 12 de paysage et un flanc de relief à chaque bord. L'auteur en dessine 43, plus une coupée par le bord de la carte."
+  - id: plateforme.rangees
+    nom: rangées d'hexagones du nord au sud, dans le pavage représenté
+    element: plateforme
+    valeur: 11
+    unite: ""
+    precision: exacte
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    sources: [t58487733-070]
+    calcul: "Comme sur la carte de 2020 : une colonne sur deux a 11 hexagones, l'autre 10, décalés d'un demi-pas."
+    visuel: true
+    note: "Choix du projet, repris du dessin de l'auteur. Les colonnes impaires ont 11 cases ; la sixième est centrée sur l'équateur."
+  - id: plateforme.bande_eau
+    nom: largeur de la bande d'eau entre le pavage représenté et chaque bordure
+    element: plateforme
+    valeur: 179.5
+    unite: m
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    sources: [fs-5744623-058, t58487733-070]
+    visuel: true
+    note: "Choix du projet, pour garder le pas de 831 m de l'auteur du nord au sud. Il dessine cette bande, de moins d'un hexagone ; elle mesure environ 160 m sur la carte de 2020. Des hexagones réguliers la feraient disparaître."
+  - id: plateforme.pas_est_ouest_represente
+    nom: pas des colonnes d'ouest en est, dans le pavage représenté
+    element: plateforme
+    valeur: 748
+    unite: m
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    formule: "{corps.circonference} / {plateforme.colonnes}"
+    visuel: true
+    note: "Choix du projet : 720 m chez l'auteur, soit 3,9 % de plus."
+  - id: plateforme.pas_nord_sud_represente
+    nom: pas des hexagones du nord au sud, dans le pavage représenté
+    element: plateforme
+    valeur: 831
+    unite: m
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    formule: "({corps.longueur} - 2 * {bordure.largeur} - 2 * {plateforme.bande_eau}) / {plateforme.rangees}"
+    visuel: true
+    note: "Égal à celui de l'auteur, grâce à la largeur donnée aux bandes d'eau."
+  - id: plateforme.largeur_representee
+    nom: plus grande largeur d'un hexagone représenté, de sommet à sommet
+    element: plateforme
+    valeur: 997
+    unite: m
+    precision: arrondie
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    formule: "4 / 3 * {plateforme.pas_est_ouest_represente}"
+    visuel: true
+    note: "Choix du projet : l'hexagone de 960 m de l'auteur, étiré de 3,9 % d'est en ouest pour que le tour se referme. Ses côtés mesurent 499 m au nord et au sud, 485 m ailleurs."
+  - id: plateforme.surface_representee
+    nom: surface d'un hexagone représenté
+    element: plateforme
+    valeur: 62.2
+    unite: ha
+    precision: arrondie
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    formule: "{plateforme.pas_est_ouest_represente} * {plateforme.pas_nord_sud_represente}"
+    visuel: true
+    note: "60 ha chez l'auteur. L'écart vient de l'étirement du pavage (plateforme.largeur_representee)."
+  - id: plateforme.nombre_represente
+    nom: hexagones émergés sur la carte du projet
+    element: plateforme
+    valeur: 324
+    unite: ""
+    precision: exacte
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    calcul: "docs/arche/carte/hexagones.csv : 239 de terre, dont 5 îles du lac et 2 champs de glace, 63 sur les flancs des reliefs, 21 îlots mobiles et la ville. Avec les 22 cases de lac : 346."
+    visuel: true
+    note: "La carte de 2020 en montre 320 (plateforme.nombre_carte) ; le projet y perd une colonne de forêt tempérée, six hexagones, et y ajoute dix îlots que le texte de l'auteur demande."
   - id: plateforme.orientation
     nom: orientation des hexagones
     element: plateforme
@@ -340,12 +450,12 @@ parametres:
     unite: ""
     precision: arrondie
     confiance: deduit
-    etat: actuel
+    etat: ancien
     date: "2020-01"
     sources: [t58487733-070, t58487733-140]
     calcul: "Relevé sur le plan 2020. Colonnes tous les 8,3° (724 m mesurés, 720 calculés), hexagones tous les 835 m mesurés (831 calculés)."
     visuel: true
-    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Hexagones CH-01-06, TF-03-06, CS-02-06 et CS-09-06 de docs/arche/carte/hexagones.csv, sur l'équateur à 30 m près. Leur colonne compte 11 hexagones, 5 de chaque côté ; les colonnes voisines sont décalées d'un demi-pas et en ont 10. Colonnes visibles entre les reliefs : 12 de 12,3° à 103,5° est ; 13 de 128,4° est à 132,1° ouest ; 6 de 107,4° à 66,0° ouest et 6 de 53,7° à 12,2° ouest. Les deux moitiés du compartiment sec sont séparées par un chenal d'environ 120 m à 60° ouest, où la carte est coupée."
+    note: "Remplacé en janvier 2027 par un pavage unique de 42 colonnes (plateforme.colonnes). Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Hexagones CH-01-06, TF-03-06, CS-02-06 et CS-09-06 de docs/arche/carte/releve-2020.csv, sur l'équateur à 30 m près. Leur colonne compte 11 hexagones, 5 de chaque côté ; les colonnes voisines sont décalées d'un demi-pas et en ont 10. Colonnes visibles entre les reliefs : 12 de 12,3° à 103,5° est ; 13 de 128,4° est à 132,1° ouest ; 6 de 107,4° à 66,0° ouest et 6 de 53,7° à 12,2° ouest. Les deux moitiés du compartiment sec sont séparées par un chenal d'environ 120 m à 60° ouest, où la carte est coupée."
   - id: plateforme.pavage_decalage
     nom: décalage à donner à chaque compartiment pour des reliefs espacés de 120°
     element: plateforme
@@ -353,10 +463,10 @@ parametres:
     unite: "°"
     precision: arrondie
     confiance: extrapole
-    etat: actuel
+    etat: ancien
     sources: [t58495015-007, t58487733-070]
     visuel: true
-    note: "Vers l'est. La carte trace le relief de l'est à 116° ; le mettre à 120° élargit le premier compartiment et resserre le deuxième. Décaler de 2°, soit 175 m, le pavage de ces deux compartiments et tout ce qu'il porte (lacs, fleuve, îlots, tente froide) les recentre entre leurs reliefs, dont les flancs couvrent les raccords. Les positions de ce fichier sont celles de la carte, sans ce décalage."
+    note: "Remplacé en janvier 2027 par un pavage unique de 42 colonnes (plateforme.colonnes). Il sert encore à dire d'où partent les îlots (outils/documentation/refaire_carte.py). Vers l'est. La carte trace le relief de l'est à 116° ; le mettre à 120° élargit le premier compartiment et resserre le deuxième. Décaler de 2°, soit 175 m, le pavage de ces deux compartiments et tout ce qu'il porte (lacs, fleuve, îlots, tente froide) les recentre entre leurs reliefs, dont les flancs couvrent les raccords. Les positions de ce fichier sont celles de la carte, sans ce décalage."
   - id: plateforme.tirant_eau
     nom: tirant d'eau des plates-formes
     element: plateforme
@@ -454,7 +564,7 @@ parametres:
     sources: [t58487733-085, t58487733-102, t58487733-123, t58487733-138]
     calcul: "Centres des onze hexagones gris relevés par programme sur le plan 2020."
     visuel: true
-    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Chacun est un hexagone, et mobile : positions de mouillage. Les deux hexagones bleu très pâle sous la tente froide sont des champs de glace (ecosysteme.biome_glace), non des îlots."
+    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Chacun est un hexagone, et mobile : positions de mouillage. Les deux hexagones bleu très pâle sous la tente froide sont des champs de glace (ecosysteme.biome_glace), non des îlots. Places sur la carte du projet : plateforme.ilots_mobiles_positions_representees."
   - id: plateforme.ilots_mobiles_positions_2008
     nom: positions d'îlots mobiles lues sur la carte de 2008 et encore libres en 2020
     element: plateforme
@@ -475,10 +585,23 @@ parametres:
     unite: ""
     precision: arrondie
     confiance: extrapole
-    etat: actuel
+    etat: ancien
     sources: [t16547748-082, t16547748-050]
     visuel: true
-    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. En 2008 ces îlots étaient en [132.7, -2080], [-131.2, -3060], [-107.7, 790], [-127.1, 770], [-18.5, -160], [112.1, -150], [120.2, -560] et [112.1, -990], places occupées depuis par les reliefs ou par des terres. Chacun est déplacé vers l'eau libre la plus proche du plan 2020, à 1 km au moins du centre de tout autre îlot et de la ville, hors de l'emprise des reliefs."
+    note: "Places sur la carte de l'auteur, avant le pavage unique de janvier 2027 ; remplacées par plateforme.ilots_mobiles_positions_representees. Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. En 2008 ces îlots étaient en [132.7, -2080], [-131.2, -3060], [-107.7, 790], [-127.1, 770], [-18.5, -160], [112.1, -150], [120.2, -560] et [112.1, -990], places occupées depuis par les reliefs ou par des terres. Chacun est déplacé vers l'eau libre la plus proche du plan 2020, à 1 km au moins du centre de tout autre îlot et de la ville, hors de l'emprise des reliefs."
+  - id: plateforme.ilots_mobiles_positions_representees
+    nom: positions des vingt et un îlots mobiles sur la carte du projet
+    element: plateforme
+    valeur: [[-151.2, 790], [-150, -2910], [-96.7, 420], [-81.4, -2910], [-53.7, -3030], [-52.9, 2360], [-42.6, 2740], [48, -210], [58.4, -700], [132.9, 830], [146.6, -2900], [74.7, -520], [-139.9, 370], [137.6, -1660], [-132.9, -2910], [-85.9, 790], [-151.5, -190], [-21.4, 0], [98.6, -150], [137.1, -560], [91.2, -990]]
+    unite: ""
+    precision: arrondie
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    sources: [t58487733-085, t16547748-082, sn-sol-de-l-arche-176]
+    calcul: "Objets IM-01 à IM-21 de docs/arche/carte/hexagones.csv, dans cet ordre : onze de la carte de 2020, deux de celle de 2008, huit placés par le projet. Chacun est à sa place d'avant, ou à l'eau libre la plus proche où un hexagone entier tient, à 410 m au plus."
+    visuel: true
+    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Positions de mouillage."
 
   # --- Ballasts ---
   - id: ballast.pression
@@ -744,7 +867,7 @@ parametres:
     sources: [t58487733-079, t58487733-077]
     calcul: "Plan 2020 : 97 pixels, à 59 pixels par kilomètre ; environ 820 m de chaque côté de la crête."
     visuel: true
-    note: "La section de la même planche donne environ 720 m (sol-c11)."
+    note: "La section de la même planche donne environ 720 m (sol-c11). Mesure faite aux deux bouts, contre les parois. Entre eux, le pied suit le bord des hexagones : voir relief.largeur_pointes et relief.largeur_section, que le projet représente."
   - id: relief.pente
     nom: pente moyenne des flancs
     element: relief
@@ -757,6 +880,44 @@ parametres:
     sources: [t58493760-009, t58487733-079]
     formule: "atan({relief.hauteur} / ({relief.largeur_base} / 2))"
     visuel: true
+    note: "Pour une base droite de 1 650 m. Le projet représente relief.pente_representee."
+  - id: relief.largeur_pointes
+    nom: largeur d'un relief représenté, entre les pointes de ses deux versants
+    element: relief
+    valeur: 1745
+    unite: m
+    precision: arrondie
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    sources: [t58487733-079, t58487733-070]
+    formule: "{plateforme.pas_est_ouest_represente} + {plateforme.largeur_representee}"
+    visuel: true
+    note: "Comme sur la carte de l'auteur, chaque flanc occupe une colonne d'hexagones et la crête suit leur jonction. La même largeur y mesure de 1 690 à 1 710 m ; l'écart vient de l'étirement du pavage. Pointes à 873 m de la crête, creux à 623 m."
+  - id: relief.largeur_section
+    nom: largeur d'un relief représenté, le long d'une ligne est-ouest
+    element: relief
+    valeur: 1496
+    unite: m
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    sources: [t58487733-079, t58487733-070]
+    formule: "2 * {plateforme.pas_est_ouest_represente}"
+    visuel: true
+    note: "La même partout entre les deux bouts : une pointe d'un versant fait toujours face à un creux de l'autre."
+  - id: relief.pente_representee
+    nom: pente moyenne des flancs des reliefs représentés
+    element: relief
+    valeur: 39
+    unite: "°"
+    precision: arrondie
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    formule: "atan({relief.hauteur} / ({relief.largeur_section} / 2))"
+    visuel: true
+    note: "De 35° au droit d'une pointe à 44° au droit d'un creux. 36° pour une base droite de 1 650 m (relief.pente)."
   - id: relief.longueur_crete
     nom: longueur de la crête
     element: relief
@@ -772,14 +933,16 @@ parametres:
   - id: relief.passages_fleuve
     nom: passages de l'Euphrate sous les reliefs
     element: relief
-    valeur: [[120, 1850], [-120, -1300]]
+    valeur: [["120° est", "CH-12-03 E", "TF-01-03 SO"], ["120° ouest", "TF-12-07 E", "CS-01-07 SO"]]
     unite: ""
-    precision: arrondie
     confiance: extrapole
     etat: actuel
+    date: "2027-01"
     sources: [t58487733-084, t30580989-022]
     visuel: true
-    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Choix du projet, faute d'indication (sol-q02) : à chaque point, une voûte de 60 m de large et 40 m de haut traverse le relief d'est en ouest sur toute sa base, pour le fleuve, ses deux rives et les cabines suspendues à 25 m. Un rideau transparent y prolonge le voile. Position prise entre les derniers points du fleuve tracés de part et d'autre. L'idée du tunnel transparent vient d'un récit, pour la zone froide."
+    note: "Convention : [relief, entrée, sortie], chacune un sommet de case de docs/arche/carte/hexagones.csv. À 2 078 m au nord de l'équateur sous la crête de 120° est, à 1 246 m au sud sous celle de 120° ouest. Choix du projet, faute d'indication (sol-q02) : une voûte de 60 m de large et 40 m de haut traverse le relief en ligne droite, sur 1 496 m, pour le fleuve, ses deux rives et les cabines suspendues à 25 m. Un rideau transparent y prolonge le voile. L'idée du tunnel transparent vient d'un récit, pour la zone froide."
+    historique:
+      - {valeur: [[120, 1850], [-120, -1300]], unite: "", date: "2020-01", sources: [t58487733-084, t30580989-022], note: "premier pavage du projet, un par compartiment"}
   - id: relief.forme
     nom: forme des reliefs
     element: relief
@@ -826,29 +989,34 @@ parametres:
     visuel: true
     note: "Les textes de 2008 et 2011 disent « d'Est en Ouest » (sol-c06)."
   - id: reseau_fluvial.trace
-    nom: tracé simplifié de l'Euphrate
+    nom: tracé de l'Euphrate
     element: reseau_fluvial
-    valeur: [[43, 1200], [54, 1600], [62, 1200], [70, 1600], [78, 1200], [87, 1600], [96, 1200], [101, 1600], [126, 2100], [136, 1600], [145, 2500], [150, 1900], [151, -1850], [170.5, -2100], [-171, -1700], [-170, -1300], [-139, -1300], [-107, -1300], [-91, -1300], [-74, -1300], [-46, -1300]]
+    valeur: [[44.3, 1246], [50, 1246], [52.9, 1662], [58.6, 1662], [61.4, 1246], [67.1, 1246], [70, 1662], [75.7, 1662], [78.6, 1246], [84.3, 1246], [87.1, 1662], [92.9, 1662], [95.7, 1246], [101.4, 1246], [104.3, 1662], [110, 1662], [112.9, 2078], [130, 2078], [135.7, 2078], [138.6, 1662], [144.3, 1662], [147.1, 2078], [152.9, 2078], [155.7, 1662], [152.9, 1246], [155.7, 831], [152.9, 416], [155.7, 0], [152.9, -416], [155.7, -831], [152.9, -1246], [155.7, -1662], [161.4, -1662], [164.3, -1246], [170, -1246], [172.9, -1662], [178.6, -1662], [-178.6, -1246], [-172.9, -1246], [-170, -1662], [-164.3, -1662], [-161.4, -1246], [-155.7, -1246], [-152.9, -1662], [-147.1, -1662], [-144.3, -1246], [-138.6, -1246], [-127.1, -1246], [-110, -1246], [-104.3, -1246], [-92.9, -1246], [-87.1, -1246], [-75.7, -1246], [-70, -1246], [-58.6, -1246], [-52.9, -1246]]
     unite: ""
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-084, t58487733-121, t58487733-122, t58487733-137]
-    calcul: "Points relevés sur le plan 2020, du lac émissaire au lac exutoire."
+    calcul: "docs/arche/carte/fleuve.csv, du lac émissaire au lac exutoire : chaque point est un sommet de case, désigné dans ce fichier."
     visuel: true
-    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. En réalité le lit suit en ligne brisée les bords des hexagones. Rien n'est dessiné à la traversée des reliefs (sol-q02)."
+    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Le lit suit les côtés des hexagones, comme sur la carte de l'auteur, et passe droit dans les lacs et sous les reliefs. Sous la tente froide, le projet le garde entre deux hexagones là où l'auteur lui fait longer l'océan."
+    historique:
+      - {valeur: [[43, 1200], [54, 1600], [62, 1200], [70, 1600], [78, 1200], [87, 1600], [96, 1200], [101, 1600], [126, 2100], [136, 1600], [145, 2500], [150, 1900], [151, -1850], [170.5, -2100], [-171, -1700], [-170, -1300], [-139, -1300], [-107, -1300], [-91, -1300], [-74, -1300], [-46, -1300]], unite: "", date: "2020-01", sources: [t58487733-084, t58487733-121, t58487733-122, t58487733-137], note: "mesuré sur la carte de l'auteur de 2020, tracé simplifié"}
   - id: reseau_fluvial.longueur
     nom: longueur de l'Euphrate
     element: reseau_fluvial
-    valeur: 29
+    valeur: 31
     unite: km
     precision: ordre_de_grandeur
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-084]
-    calcul: "Somme des segments du tracé simplifié ; davantage en suivant chaque bord d'hexagone."
+    calcul: "Somme des tronçons de docs/arche/carte/fleuve.csv : 23,6 km de lit, 4,5 km à travers cinq lacs et 3 km sous les deux reliefs."
+    note: "En suivant chaque côté d'hexagone, sur la carte du projet."
+    historique:
+      - {valeur: 29, unite: km, date: "2020-01", sources: [t58487733-084], note: "somme des segments du tracé simplifié, sur la carte de 2020"}
   - id: reseau_fluvial.part_surface
     nom: part de la surface en eau douce
     element: reseau_fluvial
@@ -861,71 +1029,79 @@ parametres:
     sources: [t58487733-083, t58487733-104]
     calcul: "Plan 2020 : 38 700 pixels bleu clair sur 1 095 630, soit 11 km², dont 6,5 km² pour le lac émissaire."
     visuel: true
+    note: "Mesure sur la carte de l'auteur. Sur celle du projet : environ 10,6 km², soit 3,4 %."
   - id: reseau_fluvial.lac_emissaire
     nom: emprise du lac émissaire
     element: reseau_fluvial
-    valeur: [[8, -3760], [48, 3320]]
+    valeur: [[7.1, -3740], [44.3, 3320]]
     unite: ""
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-083, t58487733-104, t58487733-016]
-    calcul: "Relevé sur le plan 2020 : 22 591 pixels, soit 6,5 km²."
+    calcul: "Emprise des 16 cases de reseau_fluvial.lac_emissaire_cases."
     visuel: true
     note: "Coins sud-ouest et nord-est du rectangle qui le contient. Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Chaîne sinueuse qui entoure cinq hexagones de forêt. « Outlet lake » sur les cartes en anglais : c'est la source du fleuve. Fond fait d'hexagones noyés, réglables (sn-sol-de-l-arche-157)."
+    historique:
+      - {valeur: [[8, -3760], [48, 3320]], unite: "", date: "2020-01", sources: [t58487733-083, t58487733-104, t58487733-016], note: "mesuré sur la carte de l'auteur de 2020"}
   - id: reseau_fluvial.lac_emissaire_cases
     nom: cases du pavage qui forment le bassin du lac émissaire
     element: reseau_fluvial
-    valeur: [[12.3, -30], [12.3, -860], [20.6, 1230], [20.6, 390], [20.6, -440], [20.6, -1280], [20.6, -2110], [28.9, 1650], [28.9, 810], [28.9, -1700], [28.9, -2530], [28.9, -3370], [37.2, 2900], [37.2, 2060], [37.2, 1230], [37.2, -2950]]
+    valeur: ["CH-01-06", "CH-01-07", "CH-02-04", "CH-02-05", "CH-02-06", "CH-02-07", "CH-02-08", "CH-03-04", "CH-03-05", "CH-03-08", "CH-03-09", "CH-03-10", "CH-04-02", "CH-04-03", "CH-04-04", "CH-04-09"]
     unite: ""
-    precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-104, t58487733-148]
-    calcul: "Cases sans hexagone de rive sur le plan 2020. 16 cases, moins les 5 îles, font 11 hexagones d'eau, soit 6,6 km², pour 6,5 km² mesurés."
+    calcul: "Les 16 mêmes cases que sur la carte de 2020. Moins les 5 îles, elles font 11 hexagones d'eau, soit 6,8 km²."
     visuel: true
-    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Le contour du lac est le bord extérieur de ces 16 hexagones."
+    note: "Cases de docs/arche/carte/hexagones.csv, qui donne leur position. Le contour du lac est le bord extérieur de ces 16 hexagones."
+    historique:
+      - {valeur: [[12.3, -30], [12.3, -860], [20.6, 1230], [20.6, 390], [20.6, -440], [20.6, -1280], [20.6, -2110], [28.9, 1650], [28.9, 810], [28.9, -1700], [28.9, -2530], [28.9, -3370], [37.2, 2900], [37.2, 2060], [37.2, 1230], [37.2, -2950]], unite: "", date: "2020-01", sources: [t58487733-104, t58487733-148], note: "mesuré sur la carte de l'auteur de 2020"}
   - id: reseau_fluvial.lac_emissaire_iles
     nom: centres des cinq hexagones de forêt entourés par le lac émissaire
     element: reseau_fluvial
-    valeur: [[13.5, 10], [16.4, -880], [22.3, 1090], [22.5, -2010], [31.4, 1510]]
+    valeur: [[14.1, 40], [17, -850], [23.1, 1110], [23.3, -1980], [32.5, 1520]]
     unite: ""
     precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-104, t58487733-148]
-    calcul: "Relevé sur le plan 2020."
+    calcul: "Objets IL-01 à IL-05 de docs/arche/carte/hexagones.csv : même place dans leur case que sur la carte de 2020."
     visuel: true
-    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Ils ne sont pas calés sur le pavage : l'eau en fait le tour."
+    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Ils ne sont pas calés sur le pavage : l'eau en fait le tour. L'application les réduit un peu, pour qu'ils ne mordent pas sur la rive."
+    historique:
+      - {valeur: [[13.5, 10], [16.4, -880], [22.3, 1090], [22.5, -2010], [31.4, 1510]], unite: "", date: "2020-01", sources: [t58487733-104, t58487733-148], note: "mesuré sur la carte de l'auteur de 2020"}
   - id: reseau_fluvial.lac_exutoire
-    nom: position du lac exutoire
+    nom: case du lac exutoire
     element: reseau_fluvial
-    valeur: [[-45.4, -1280]]
+    valeur: ["CS-08-07"]
     unite: ""
-    precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-082, t27805536-032]
-    calcul: "Centre de l'hexagone d'eau, relevé sur le plan 2020."
+    calcul: "Même case que sur la carte de 2020."
     visuel: true
-    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Un hexagone. « Inlet lake » sur les cartes en anglais, « lac déversoir » dans le texte de 2020 : c'est la fin du fleuve."
+    note: "Case de docs/arche/carte/hexagones.csv, à 47,1° ouest, 1 246 m au sud de l'équateur. Un hexagone. « Inlet lake » sur les cartes en anglais, « lac déversoir » dans le texte de 2020 : c'est la fin du fleuve."
+    historique:
+      - {valeur: [[-45.4, -1280]], unite: "", date: "2020-01", sources: [t58487733-082, t27805536-032], note: "mesuré sur la carte de l'auteur de 2020"}
   - id: reseau_fluvial.lacs_traverses
-    nom: positions des lacs d'un hexagone que l'Euphrate traverse
+    nom: cases des lacs d'un hexagone que l'Euphrate traverse
     element: reseau_fluvial
-    valeur: [[145, 2480], [-140.4, -1280], [-107.4, -1280], [-90.9, -1280], [-74.3, -1280]]
+    valeur: ["TF-03-03", "TF-12-07", "CS-02-07", "CS-04-07", "CS-06-07"]
     unite: ""
-    precision: arrondie
-    confiance: deduit
+    confiance: extrapole
     etat: actuel
-    date: "2020-01"
+    date: "2027-01"
     sources: [t58487733-122, t58487733-137]
-    calcul: "Centres des hexagones d'eau douce, relevés sur le plan 2020."
+    calcul: "Lacs de la carte de 2020, portés sur le pavage du projet. Ceux du compartiment sec avancent d'une colonne vers l'est, pour garder leur rangée."
     visuel: true
-    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Les deux premiers encadrent la tente froide, les trois autres sont dans la bande méditerranéenne. La carte de détail t58487733-06.png met cinq lacs dans cette bande, exutoire compris."
+    note: "Cases de docs/arche/carte/hexagones.csv : 150° est, + 2 493 m ; 132,9° ouest, puis 98,6°, 81,4° et 64,3° ouest, − 1 246 m. Les deux premiers encadrent la tente froide, les trois autres sont dans la bande méditerranéenne. La carte de détail t58487733-06.png met cinq lacs dans cette bande, exutoire compris."
+    historique:
+      - {valeur: [[145, 2480], [-140.4, -1280], [-107.4, -1280], [-90.9, -1280], [-74.3, -1280]], unite: "", date: "2020-01", sources: [t58487733-122, t58487733-137], note: "mesuré sur la carte de l'auteur de 2020"}
   - id: reseau_fluvial.filtre_sable
     nom: épaisseur de sable filtrant sous le lac exutoire
     element: reseau_fluvial

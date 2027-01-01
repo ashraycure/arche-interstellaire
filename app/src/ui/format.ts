@@ -1,6 +1,6 @@
 // Valeurs des paramètres, écrites pour le visiteur dans sa langue et dans l'unité de la documentation.
-import type { Language } from '../app/contracts.ts';
-import { fromSI, type ParameterEntry } from '../data/index.ts';
+import type { KeyFigure, Language } from '../app/contracts.ts';
+import { fromSI, type ParameterEntry, type ParameterTable } from '../data/index.ts';
 
 /** Unités dont le symbole n'est pas celui de la documentation : [français, anglais]. */
 const SYMBOLS: Readonly<Record<string, readonly [string, string]>> = {
@@ -29,9 +29,20 @@ export function formatParameter(entry: ParameterEntry, language: Language): stri
   if (typeof value === 'string') return value;
   if (typeof value !== 'number') return null;
   const shown = (v: number): string => exact(Number(fromSI(v, unit).toPrecision(12)), language);
-  const symbol = SYMBOLS[unit]?.[language === 'fr' ? 0 : 1] ?? unit;
   const text = max === undefined ? shown(value) : language === 'fr' ? `${shown(value)} à ${shown(max)}` : `${shown(value)} to ${shown(max)}`;
+  return withUnit(text, unit, language);
+}
+function withUnit(text: string, unit: string, language: Language): string {
+  const symbol = SYMBOLS[unit]?.[language === 'fr' ? 0 : 1] ?? unit;
   if (!symbol) return text;
   return unit === '°' || (unit === '%' && language === 'en') ? `${text}${symbol}` : `${text}\u00a0${symbol}`;
+}
+/** Chiffre clé d'une étape, arrondi comme le contenu le demande ; un compte entier s'écrit en entier. */
+export function formatFigure(figure: KeyFigure, table: ParameterTable, language: Language): readonly [number: string, unit: string] {
+  if ('value' in figure) return [figure.value[language], ''];
+  const { value, unit } = table[figure.parameter], shown = figure.unit ?? unit, scaled = Number((fromSI(Number(value), shown) * figure.factor).toPrecision(12));
+  const text = shown === '' && Number.isInteger(scaled) ? exact(scaled, language) : formatter(language, { maximumSignificantDigits: figure.digits }).format(scaled);
+  // L'unité à part : elle passe à la ligne quand la case est étroite, le nombre jamais.
+  return [text, figure.bare ? '' : SYMBOLS[shown]?.[language === 'fr' ? 0 : 1] ?? shown];
 }
 export const formatYear = (date: number, language: Language): string => formatter(language, YEAR).format(Math.floor(date));

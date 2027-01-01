@@ -37,6 +37,8 @@ La compilation dit ce qui ne va pas, fichier et champ, et n'écrit rien tant qu'
 | le nom ou la phrase de présentation d'un élément | `contenu/elements/` |
 | une étape du parcours guidé, son texte, sa vue | `contenu/parcours/`, un fichier par chapitre |
 | un point d'intérêt | `contenu/points/` |
+| les mots liés et les chiffres clés d'une étape | `contenu/parcours/` : `liens`, `chiffres` (voir « Habillage ») |
+| le rythme de la lecture automatique, les vitesses d'animation | `contenu/lecture.yaml` |
 | un texte de l'interface | `contenu/interface/fr.yaml` et `en.yaml`, mêmes clés |
 | un calque, un modèle du simulateur | `contenu/calques/`, `contenu/simulateur/` : voir leur `LISEZMOI.md` |
 | une couleur, une matière | `contenu/representation/matieres.yaml` |
@@ -75,6 +77,43 @@ Points nommés et sens du `decalage` :
 
 Pour juger un cadrage ou l'interface sans attendre le rendu : `npm run dev`, puis `/dev-parcours.html` (afficheur factice) ou `/dev-parcours.html?esquisse=1` (esquisse en couleurs à plat).
 
+## Commandes du visiteur
+
+| Geste | Dans une vue du parcours ou un lieu | « Se déplacer » | « Piloter un vaisseau » |
+|---|---|---|---|
+| glisser, bouton gauche | tourner autour du sujet | tourner la tête | regarder |
+| glisser, bouton droit | déplacer la vue | aller de côté, monter, descendre | |
+| glisser, bouton du milieu ou `Maj` | tourner la tête, sans bouger | de même | |
+| molette | s'approcher, s'éloigner | avancer, reculer | régler l'allure |
+| flèches | changer d'étape | avancer, reculer, tourner | regarder |
+| `Maj`, `Ctrl`, `Ctrl` + `Maj` et flèches | tourner autour, déplacer, tourner la tête | | |
+| `+`, `-` | s'approcher, s'éloigner | avancer, reculer | |
+| double clic, `R`, bouton « Revenir au cadrage » | revenir au cadrage de la vue | | |
+| clic sans glisser | ouvrir la fiche de l'élément | de même | de même |
+| `Espace` | lecture, pause | | monter |
+| `Échap` | fermer ce qui est ouvert, sinon revenir au parcours | de même | de même |
+
+Le rappel de ces gestes s'affiche au survol de la petite souris, en bas à droite de l'image.
+
+Partout : `V` se déplacer, `L` lieux, `I` à propos, `E` étiquettes, `H` vue dégagée, `P` panneau, `F` plein écran.
+
+La caméra ne traverse aucun obstacle que le modèle connaît : elle freine à son approche, s'arrête à distance de garde, et repart dès qu'un geste l'en éloigne (`src/tour/room.ts`). Les gestes sont sans effet pendant un trajet. Le regard, lui, va partout. Après avoir tourné la tête, on tourne autour de ce qu'on a devant soi, et l'on s'en approche. L'étape suivante part de la pose où l'on est. Réglages : `src/tour/orbit.ts` (bornes), `src/app/view-controls.ts` (sensibilité), `src/flight/flight.ts` (élans de « Se déplacer »).
+
+**Lecture automatique.** En marche à l'ouverture, sauf réglage contraire ou si le visiteur ou son système demande moins d'animations. L'attente sur une étape compte à partir de l'arrivée de la caméra : temps de lecture du titre et du texte dans la langue affichée, au rythme choisi, plus une marge (`contenu/lecture.yaml`). Poser le pointeur sur le texte suspend le compte. Déplacer la caméra, ouvrir un menu ou une fiche, revenir en arrière, choisir un passage ou un lieu, entrer en vol libre, cacher l'onglet mettent en pause ; seuls « Lecture » et « Suivant » la relancent. « Pause » arrête aussi le trajet en cours. Logique : `src/tour/autoplay.ts`. Le parcours rejoué par les outils (`?banc=1`, `capturer`, `mesurer`) n'en dépend pas.
+
+**Réglages.** Langue, vitesse des animations (à partir du trajet suivant ; le corps tourne toujours à sa vitesse réelle), rythme de lecture, lecture automatique, qualité, moins d'animations : gardés d'une visite à l'autre, comme le panneau replié et les étiquettes.
+
+## Habillage
+
+Tout ce qui n'est pas l'image 3D : `src/ui/`. Forme et couleurs arrêtées : `docs/projet/briefs/2.3bis-habillage.md`.
+
+- **« En savoir plus »** ouvre le détail de l'étape : son champ `detail` (`fr`, `en`, paragraphes séparés par une ligne vide), ses chiffres, ses sources. Rien dans `detail` qui ne soit dans `docs/arche/` ; ce que le projet a choisi y est dit tel. Les sources viennent de `genere/sources.json`, en liens, sans jamais montrer d'identifiant.
+- **Survoler un mot lié** montre toujours quelque chose : l'étiquette sur la pièce, en pointillé si une autre la cache, ou une marque au bord de l'écran si elle est hors champ.
+- **Mots liés et chiffres clés** d'une étape se déclarent dans `contenu/parcours/`. `liens` : `{element, fr, en}`, chaque expression se trouvant une fois, telle quelle, dans le texte de sa langue. `chiffres`, trois au plus : `{parametre, nom: {fr, en}}`, avec au besoin `facteur`, `unite`, `precision` (chiffres significatifs, 3 d'office) et `sans_unite: true` quand le nom dit l'unité ; sans paramètre dans la documentation, `{valeur: {fr, en}, nom: {fr, en}}`. La compilation vérifie tout cela.
+- **Marges.** L'habillage dit au rendu quelle place il prend (`setInsets`), et la fait glisser (`insets.ts`) ; les cotes se lisent dans `style.css` (`--panel`, `--strip`, `--bar`…). Le banc et `capturer --sans-interface` dessinent sans marge.
+- **Étiquettes et fiche** suivent les pièces d'après `anchors`, par transformation, sans mise en page à chaque image.
+- **Polices et icônes** embarquées, sous licence libre : `src/ui/polices/`, `src/ui/icons.ts`, textes dans `public/licences.txt`. Rien ne se charge depuis un autre site.
+
 ## Essayer et mesurer
 
 Dans l'adresse de la page :
@@ -88,7 +127,7 @@ Dans l'adresse de la page :
 
 ## Contrôler le rendu
 
-`npm run controler-rendu` ouvre un navigateur sans fenêtre et lit l'écran : éclairement (corps arrêté et tourné), ombre, voile d'air, secteur ouvert, bourrelets, moteurs, blanc de référence, courbe de tons, égalité des deux modes, console sans erreur. Il sort en erreur si un écart dépasse sa limite. `-- --panne corps` (ou `profil`, `air`, `bourrelets`, `secteur`, `moteurs`, `tons`) introduit une faute volontaire : le contrôle concerné doit alors échouer.
+`npm run controler-rendu` ouvre un navigateur sans fenêtre et lit l'écran : éclairement (corps arrêté et tourné), ombre, voile d'air, secteur ouvert, bourrelets, moteurs, haubans, toile des voiles, blanc de référence, courbe de tons, égalité des deux modes, console sans erreur. Il sort en erreur si un écart dépasse sa limite. `-- --panne corps` (ou `profil`, `air`, `bourrelets`, `secteur`, `moteurs`, `cables`, `voiles`, `tons`, `cadrage`, `decoupe`, `avant`) introduit une faute volontaire : le contrôle concerné doit alors échouer.
 
 Pour regarder le rendu sans parcours ni interface : `npm run dev`, puis `/dev-rendu.html?vue=corolle` (vues dans `src/render/dev/views.ts`). `node outils/vues-rendu.mjs --dossier <dossier>` les capture toutes, avec leurs comptes.
 
@@ -103,11 +142,11 @@ outils/       compiler-donnees.mjs et ses modules (compilation/) ; controler-ren
 src/data/     paramètres en SI, évaluateur de formules, types du contenu. Entrée : index.ts
 src/model/    l'arche : repères, état, pièces, points, obstacles, lumière de référence. Entrée : index.ts
 src/app/      contracts.ts (types partagés), fake-viewer.ts (afficheur factice)
-src/tour/     parcours guidé : trajets, transitions, séquence rejouable, navigation. Logique pure. Entrée : index.ts
+src/tour/     parcours guidé : trajets, transitions, séquence rejouable, navigation, caméra autour d'une vue, lecture automatique. Logique pure. Entrée : index.ts
 src/flight/   vol libre : pilotage (logique pure) et commandes. Entrée : index.ts
 src/render/   Babylon.js : moteur, passes, matériaux, pièces, désignation, qualité ; dev/ (page de développement). Entrée : index.ts
 src/ui/       interface visiteur : textes, frise, fiches, lieux, style. Entrée : index.ts
-src/app/      aussi : experience.ts (relie tout à un afficheur), hooks.ts (crochets window.__arche), bench.ts (?banc=1), dev/ (page de développement)
+src/app/      aussi : experience.ts (relie tout à un afficheur), view-controls.ts (gestes dans une vue), hooks.ts (crochets window.__arche), bench.ts (?banc=1), dev/ (page de développement)
 src/main.ts   assemblage
 tests/        contrôles sous node
 ```

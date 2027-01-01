@@ -18,6 +18,26 @@ export interface FlightControls {
 /** Une touche frappée dans un champ ou sur un bouton lui appartient. */
 const belongsToControl = (event: KeyboardEvent): boolean => event.target instanceof Element && event.target.closest('button, a, input, select, textarea, summary') !== null;
 
+/** « Se déplacer » au clavier : avancer, reculer, tourner, aux flèches ou aux touches de la croix. La souris et le doigt sont ceux d'une vue. */
+const STROLL: Readonly<Record<string, readonly [Axis, number]>> = {
+  ArrowUp: ['forward', 1], ArrowDown: ['forward', -1], ArrowLeft: ['yaw', 1], ArrowRight: ['yaw', -1],
+  KeyW: ['forward', 1], KeyS: ['forward', -1], KeyA: ['yaw', 1], KeyD: ['yaw', -1], PageUp: ['pitch', 1], PageDown: ['pitch', -1],
+};
+export interface StrollKeys { read(): { readonly forward: number; readonly yaw: number; readonly pitch: number }; dispose(): void }
+export function createStrollKeys(): StrollKeys {
+  const held = new Set<string>(), stop = new AbortController(), { signal } = stop, now = { forward: 0, yaw: 0, pitch: 0 };
+  window.addEventListener('keydown', (event) => {
+    if (!STROLL[event.code] || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || (event.target instanceof Element && event.target.closest('input, select, textarea'))) return;
+    held.add(event.code); event.preventDefault();
+  }, { signal });
+  window.addEventListener('keyup', (event) => { held.delete(event.code); }, { signal });
+  window.addEventListener('blur', () => held.clear(), { signal });
+  return {
+    read() { now.forward = now.yaw = now.pitch = 0; for (const code of held) { const [axis, way] = STROLL[code]; if (axis === 'forward' || axis === 'yaw' || axis === 'pitch') now[axis] += way; } return now; },
+    dispose: () => stop.abort(),
+  };
+}
+
 export function createFlightControls(surface: HTMLElement): FlightControls {
   const held = new Set<string>(), stop = new AbortController(), { signal } = stop;
   let look: [number, number] = [0, 0], from: readonly [number, number] | null = null, factor = 1, boost = false;

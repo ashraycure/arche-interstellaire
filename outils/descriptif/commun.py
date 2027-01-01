@@ -1,5 +1,4 @@
 """Cotes de l'arche, charte de couleurs et chemins, partagés par les générateurs du descriptif."""
-import csv
 import math
 from functools import lru_cache
 from pathlib import Path
@@ -8,7 +7,6 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 PARAM_DIR = ROOT / "docs" / "arche" / "parametres"
-MAP_FILE = ROOT / "docs" / "arche" / "carte" / "hexagones.csv"
 BUILD_DIR = Path(__file__).resolve().parent / "_rendu"
 OUT_DIR = ROOT / "docs" / "descriptif"
 
@@ -71,13 +69,6 @@ BIOMES = {
 OCEAN = "#2B5F94"
 FRESH_WATER = "#7FB8EA"
 ISLET = "#9AA3AB"
-
-
-def map_cells():
-    """Cases de la carte du sol : (nature, biome, longitude en degrés, distance à l'équateur en m)."""
-    with MAP_FILE.open(encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            yield row["nature"], row["biome"], float(row["longitude"]), float(row["distance_equateur"])
 
 
 def cell_color(nature, biome):

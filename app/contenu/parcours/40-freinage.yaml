@@ -5,7 +5,22 @@ etapes:
     texte:
       fr: "Pour freiner, il faut pousser vers l'avant. L'arche ne se retourne pas : vingt milliards de tonnes qui tournent sur elles-mêmes résistent à tout basculement. C'est donc la corolle qui change de bout, et la glace qui passe derrière. Le mouvement montré ici, celui d'un parapluie qui se retourne, et sa date, juste avant le freinage, sont des propositions de ce projet."
       en: "To brake, the Ark must push forwards. It does not turn round: twenty billion tonnes of spinning body resist any tilting. So it is the corolla that changes ends, while the ice goes to the back. The movement shown here, like an umbrella turning inside out, and its date, just before braking, are this project's own suggestions."
+    detail:
+      fr: |-
+        Une masse pareille, en rotation, se comporte comme une toupie : si l'on essaie de la basculer, elle part de côté. L'auteur déplace donc la corolle. Il imagine une manœuvre de quelques mois, avec 10 000 personnes : les haubans passent d'une pointe du mât à l'autre, et la glace est tractée bloc par bloc vers l'arrière.
+
+        Le geste exact n'est décrit nulle part. Ce projet a choisi de faire glisser les pétales le long du corps, par paires opposées, en les retournant à mi-chemin. Un schéma de l'auteur parle aussi de moteurs démontés, puis remontés à l'avant : on ne sait pas laquelle des deux versions il préfère.
+      en: |-
+        A mass like this, spinning, behaves like a top: try to tilt it and it veers sideways. So the author moves the corolla instead. He imagines an operation lasting a few months, with 10,000 people at work: the stays pass from one tip of the mast to the other, and the ice is hauled block by block to the stern.
+
+        The exact movement is not described anywhere. This project chose to slide the petals along the body, in opposite pairs, turning them over halfway. One of the author's diagrams also speaks of engines taken apart and put back together at the bow: which of the two he prefers is not known.
     element: corolle
+    liens:
+      - {element: corolle, fr: "la corolle", en: "the corolla"}
+      - {element: bouclier_carburant, fr: "la glace", en: "the ice"}
+    chiffres:
+      - {parametre: arche.masse_corps, unite: Gt, nom: {fr: "de corps en rotation", en: "of spinning body"}}
+      - {parametre: corolle.nombre_petales, nom: {fr: "pétales à passer", en: "petals to move"}}
     vue:
       position: {polaire: [3000, 47000, 80]}
       cible: {polaire: [-6600, 0, 0]}
@@ -20,7 +35,22 @@ etapes:
     texte:
       fr: "An 1090 : la corolle se rallume, tournée vers l'étoile. Le freinage dure 630 ans et prend à lui seul la moitié de l'énergie du voyage. L'arche s'arrêtera quand la dernière glace sera partie. Elle ne se posera jamais : elle restera en orbite, et l'on continuera d'y vivre."
       en: "Year 1090: the corolla lights up again, facing the star. Braking lasts 630 years and takes half the energy of the whole voyage. The Ark will stop when the last of the ice is gone. It will never land: it will stay in orbit, and people will go on living in it."
+    detail:
+      fr: |-
+        L'astuce du jet immobile ne marche plus : quand on freine, le jet part dans le même sens que l'arche. Il faut donc rejeter très peu de matière, très vite, ce qui coûte beaucoup d'énergie.
+
+        L'arche aborde le système d'arrivée à pleine vitesse, sans glace devant elle pour la protéger ; l'auteur juge lui-même que ce n'est pas très cohérent. Vue de là-bas, elle serait un point brillant et pulsant, visible pendant plus de six siècles. Elle ne cherche pas une planète habitable, mais des comètes et des astéroïdes glacés : ils lui donnent de quoi s'entretenir, et de quoi construire d'autres arches.
+      en: |-
+        The trick of the motionless jet no longer works: when braking, the jet travels the same way as the Ark. So it has to throw out very little matter, very fast, which takes a great deal of energy.
+
+        The Ark enters the destination system at full speed, with no ice ahead to protect it; the author himself finds this not very consistent. Seen from there, it would be a bright, pulsing point, visible for more than six centuries. It is not looking for a habitable planet but for comets and icy asteroids: they give it what it needs to maintain itself, and to build other arks.
     element: moteur
+    liens:
+      - {element: corolle, fr: "la corolle", en: "the corolla"}
+      - {element: bouclier_carburant, fr: "la dernière glace", en: "the last of the ice"}
+    chiffres:
+      - {parametre: freinage.duree, unite: an, nom: {fr: "de freinage", en: "of braking"}}
+      - {parametre: freinage.part_energie, unite: "%", nom: {fr: "de l'énergie", en: "of the energy"}}
     vue:
       position: {polaire: [26500, 16500, 62]}
       cible: {polaire: [-1400, 1800, -118]}

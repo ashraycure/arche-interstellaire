@@ -1,6 +1,6 @@
 // Compile la documentation et le contenu en fichiers que l'application charge : npm run compiler
 //
-// Entrées : docs/arche/ (paramètres, nomenclature, carte, milieux) et app/contenu/. Sortie : app/genere/, non versionné.
+// Entrées : docs/arche/ (paramètres, nomenclature, carte, milieux), sources/ (date et adresse de ce qui est cité) et app/contenu/. Sortie : app/genere/, non versionné.
 // Seul point d'entrée des données : tout est validé ici, et rien n'est écrit s'il reste une erreur.
 //
 // Changer une cote de l'arche doit changer l'arche affichée : ce qui redit la documentation (valeurs de contrôle des calques et du
@@ -9,11 +9,13 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
-import { buildCells } from './compilation/carte.mjs';
+import { buildCells, buildRiver } from './compilation/carte.mjs';
 import { checkCatalogues } from './compilation/catalogues.mjs';
 import { compileContent } from './compilation/contenu.mjs';
 import { checkFormulas, readParameters } from './compilation/parametres.mjs';
 import { buildInventory } from './compilation/inventaire.mjs';
+import { field, number, object } from './compilation/schema.mjs';
+import { buildSources } from './compilation/sources.mjs';
 
 const APP = join(dirname(fileURLToPath(import.meta.url)), '..'), DOCS = join(APP, '..', 'docs', 'arche');
 const CONTENT = join(APP, 'contenu'), OUTPUT = join(APP, 'genere');
@@ -29,6 +31,14 @@ function readFolder(folder, label) {
   return readdirSync(folder).filter((f) => f.endsWith('.yaml')).sort()
     .map((f) => ({ name: basename(f, '.yaml'), label: `${label}/${f}`, data: readYaml(join(folder, f), `${label}/${f}`) })).filter((f) => f.data !== null);
 }
+
+/** Rythme du parcours, contenu/lecture.yaml. Type rendu : PlaybackSettings, src/tour/autoplay.ts. */
+const pace = number({ min: 0.25, max: 4 });
+const playbackFile = object({
+  mots_par_minute: field('wordsPerMinute', number({ min: 60, max: 600 })), marge_s: field('margin', number({ min: 0, max: 60 })), minimum_s: field('minimum', number({ min: 1, max: 60 })),
+  vitesses: field('paces', object({ lente: field('slow', pace), normale: field('normal', pace), rapide: field('fast', pace) })),
+  rythmes: field('rhythms', object({ lent: field('slow', pace), normal: field('normal', pace), rapide: field('fast', pace) })),
+});
 
 // Documentation
 const nomenclature = (readYaml(join(DOCS, 'nomenclature.yaml'), 'nomenclature.yaml')?.elements ?? []).map((e) => ({
@@ -48,17 +58,20 @@ const value = (id) => {
   if (!written.has(id)) throw new Error(`paramètre absent de la documentation : ${id}`);
   return written.get(id);
 };
-const cells = buildCells(readFileSync(join(DOCS, 'carte', 'hexagones.csv'), 'utf8'), value, new Set(biomes.map((b) => b.id)), errors);
+const cells = buildCells(readFileSync(join(DOCS, 'carte', 'hexagones.csv'), 'utf8'), value, new Set(biomes.map((b) => b.id)), errors, mismatches);
+const river = buildRiver(readFileSync(join(DOCS, 'carte', 'fleuve.csv'), 'utf8'), value, cells, errors, mismatches);
 
 // Contenu
 const folders = Object.fromEntries(['parcours', 'points', 'elements', 'interface', 'representation', 'calques', 'simulateur']
   .map((name) => [name, readFolder(join(CONTENT, name), `contenu/${name}`)]));
 const content = compileContent(folders, { table, nomenclature, cells, errors, mismatches });
+const playback = playbackFile(readYaml(join(CONTENT, 'lecture.yaml'), 'contenu/lecture.yaml'), 'contenu/lecture.yaml', errors);
 const catalogues = checkCatalogues(folders, { table, biomes, docs: DOCS, errors, warnings, mismatches });
 (strict ? errors : warnings).push(...mismatches);
 
 // Le modèle lui-même : vues résolues, couverture de la nomenclature. Inutile si les données sont déjà fausses.
-const dataset = { parameters: table, cells, biomes, nomenclature, content };
+const dataset = { parameters: table, cells, river, biomes, nomenclature, content };
+const citations = errors.length ? null : buildSources(content, { table, sourcesOf: (id) => details[table[id].domain][id].sources, root: join(APP, '..', 'sources'), errors });
 const inventory = errors.length ? null : await buildInventory(dataset, errors);
 
 for (const line of warnings) console.warn(`avertissement : ${line}`);
@@ -76,7 +89,7 @@ const write = (name, data) => {
   if (!existsSync(path) || readFileSync(path, 'utf8') !== body) writeFileSync(path, body);
   return path;
 };
-const outputs = { parametres: table, carte: cells, milieux: biomes, nomenclature, contenu: content, calques: catalogues.layers, simulateur: catalogues.models, couverture: inventory.coverage };
+const outputs = { parametres: table, carte: cells, fleuve: river, milieux: biomes, nomenclature, contenu: content, lecture: playback, calques: catalogues.layers, simulateur: catalogues.models, couverture: inventory.coverage, sources: citations };
 for (const [name, data] of Object.entries(outputs)) write(name, data);
 for (const [domain, entries] of Object.entries(details)) write(`details/${domain}`, entries);
 for (const [folder, kept] of [[OUTPUT, Object.keys(outputs)], [join(OUTPUT, 'details'), Object.keys(details)]]) {
@@ -87,3 +100,5 @@ const disagreeing = formulas.filter((f) => !f.agrees).length;
 console.log(`Documentation : ${Object.keys(table).length} paramètres, ${formulas.length} formules (${disagreeing} hors tolérance), ${cells.length} cases, ${biomes.length} milieux, ${nomenclature.length} éléments.`);
 console.log(`Contenu : ${content.steps.length} étapes en ${content.chapters.length} chapitre(s), ${content.pointsOfInterest.length} point(s) d'intérêt, ${Object.keys(content.elements).length} éléments présentés, ${catalogues.layers.length} calques (${catalogues.layerControls} contrôles réévalués), ${catalogues.models.length} modèles (${catalogues.modelControls}).`);
 console.log(inventory.summary);
+const cited = Object.values(citations.sources), linked = cited.filter((s) => s.adresse).length;
+console.log(`Sources : ${cited.length} citées par les étapes et les éléments, dont ${linked} avec un lien. Table : app/genere/sources.json.`);

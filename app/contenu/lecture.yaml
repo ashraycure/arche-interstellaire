@@ -1,0 +1,9 @@
+# Rythme du parcours guidé : lecture automatique et vitesse des animations.
+# Attente sur une étape, une fois la caméra arrivée : le temps de lire son titre et son texte, plus la marge ; jamais moins que le minimum.
+mots_par_minute: 190      # lecture tranquille, à l'écran ; un nombre compte pour un mot
+marge_s: 3                # le temps de regarder la vue
+minimum_s: 7              # pour un texte très court
+# Trajets de caméra et mouvements du modèle pendant une transition : 2 va deux fois plus vite. Le corps tourne toujours à sa vitesse réelle.
+vitesses: {lente: 0.6, normale: 1, rapide: 1.8}
+# Rythme de lecture, au choix du visiteur : multiplie les mots par minute. Séparé de la vitesse des animations.
+rythmes: {lent: 0.65, normal: 1, rapide: 1.5}

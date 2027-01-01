@@ -4,9 +4,9 @@
 
 Le sol de l'arche se déroule en un rectangle de 31,4 km sur 10 km [S corps.circonference, corps.longueur]. L'auteur l'a dessiné comme une carte, avec un nord, un sud et des longitudes [S t58487733-092, t33454126-079]. Trois reliefs parallèles à l'axe le partagent en trois compartiments : chaud et humide, tempéré et froid, chaud et sec [S compartiment_climatique.nombre, relief.nombre].
 
-Un seul fleuve, l'Euphrate, les traverse. Il naît dans un grand lac au milieu de la forêt tropicale, coule vers l'est sur environ 29 km et finit dans un petit lac de la zone méditerranéenne, sans jamais rejoindre l'océan [D reseau_fluvial.longueur, reseau_fluvial.sens] [S sn-sol-de-l-arche-164]. La ville, Kaluga, occupe un hexagone flottant qui se déplace, comme vingt et un autres îlots [S ville.nombre, ville.nom, plateforme.ilots_mobiles_nombre].
+Un seul fleuve, l'Euphrate, les traverse. Il naît dans un grand lac au milieu de la forêt tropicale, coule vers l'est sur environ 31 km et finit dans un petit lac de la zone méditerranéenne, sans jamais rejoindre l'océan [E reseau_fluvial.longueur] [D reseau_fluvial.sens] [S sn-sol-de-l-arche-164]. La ville, Kaluga, occupe un hexagone flottant qui se déplace, comme vingt et un autres îlots [S ville.nombre, ville.nom, plateforme.ilots_mobiles_nombre].
 
-La carte de référence est celle de janvier 2020 (`t58487733-03.png` avec les légendes, `t58487733-07.png` sans). Les objets eux-mêmes sont décrits dans [Sol et océan](04-sol-et-ocean.md), les milieux naturels dans [Climat et vivant](07-climat-et-vivant.md).
+La carte de référence est celle de janvier 2020 (`t58487733-03.png` avec les légendes, `t58487733-07.png` sans). Son dessin ne se referme pas tout à fait sur le tour du cylindre. Le projet en reprend les terres, les eaux et les milieux sur un pavage qui se referme, de 42 colonnes d'hexagones [E plateforme.colonnes]. Ce document donne les positions de cette carte du projet ; celles de l'auteur, quand elles diffèrent, sont rappelées dans l'[historique](#positions-mesurées-sur-la-carte-de-lauteur). Les objets eux-mêmes sont décrits dans [Sol et océan](04-sol-et-ocean.md), les milieux naturels dans [Climat et vivant](07-climat-et-vivant.md).
 
 ## Lire la carte
 
@@ -25,7 +25,7 @@ x = (longitude + 60) × 87,3 m     (ajouter ou retrancher 31 416 m pour rester s
 y = 5 000 m − distance à l'équateur
 ```
 
-Les positions données plus bas sont mesurées sur la carte de 2020, à un degré et cinquante mètres près environ. Elles sont donc marquées comme déduites, même quand l'objet est nommé par l'auteur.
+Les positions des terres, des lacs et du fleuve sont celles de la carte du projet. Elles sont donc marquées comme extrapolées, même quand l'objet est nommé et dessiné par l'auteur. Celles qui sont mesurées sur sa carte de 2020 sont marquées comme déduites ; elles valent à un degré et cinquante mètres près environ.
 
 ### Le piège des noms anglais
 
@@ -42,14 +42,16 @@ Les cartes publiées depuis 2015 ont des légendes en anglais. « Outlet lake »
 | Relief et voile chaud | 0° | crête entre − 3 950 et + 3 970 m | [D relief.longitudes, relief.longueur_crete] |
 | Relief et voile de l'est | 120° est | idem | [D relief.longitudes] |
 | Relief et voile de l'ouest | 120° ouest | idem | [D relief.longitudes] |
-| Tente froide | de 152° est à 171° ouest | toute la longueur | [D tente_froide.longitudes] |
-| Lac émissaire | de 8° à 48° est | de − 3 760 à + 3 320 m | [D reseau_fluvial.lac_emissaire] |
-| Lacs de part et d'autre de la tente | 145° est ; 140° ouest | + 2 480 m ; − 1 280 m | [D reseau_fluvial.lacs_traverses] |
-| Lacs de la bande méditerranéenne | 107°, 91° et 74° ouest | − 1 280 m | [D reseau_fluvial.lacs_traverses] |
-| Lac exutoire | 45° ouest | − 1 280 m | [D reseau_fluvial.lac_exutoire] |
+| Tente froide | de 157° est à 166° ouest | toute la longueur | [E tente_froide.longitudes] |
+| Lac émissaire | de 7° à 44° est | de − 3 740 à + 3 320 m | [E reseau_fluvial.lac_emissaire] |
+| Lacs de part et d'autre de la tente | 150° est ; 133° ouest | + 2 493 m ; − 1 246 m | [E reseau_fluvial.lacs_traverses] |
+| Lacs de la bande méditerranéenne | 99°, 81° et 64° ouest | − 1 246 m | [E reseau_fluvial.lacs_traverses] |
+| Lac exutoire | 47° ouest | − 1 246 m | [E reseau_fluvial.lac_exutoire] |
 | Ville | 71° ouest | + 570 m | [D ville.position] |
 
-La base de chaque relief fait 1 650 m de large, soit un peu plus de 9° de part et d'autre de la crête [D relief.largeur_base]. Le relief de l'est est tracé à 116° sur les cartes, et non à 120°. L'auteur tenant à la symétrie des trois parties, le projet le place à 120° ; le dessin est décalé d'environ 370 m [E sol-c12].
+Sur la carte de l'auteur, chaque relief est une double colonne de dents triangulaires, un flanc de chaque côté du voile [S t58487733-079]. Contre les parois, sa base fait 1 650 m de large [D relief.largeur_base]. Le projet garde ce dessin : chaque flanc occupe une colonne d'hexagones, et la crête, droite, suit leur jonction. Le pied de chaque flanc suit donc le bord des hexagones, à 873 m de la crête aux pointes et à 623 m aux creux [E relief.largeur_pointes]. Une pointe fait toujours face à un creux : le relief mesure 1 745 m de pointe à pointe, mais 1 496 m sur toute ligne est-ouest [E relief.largeur_pointes, relief.largeur_section].
+
+Le relief de l'est est tracé à 116° sur les cartes, et non à 120°. L'auteur tenant à la symétrie des trois parties, le projet le place à 120° ; le dessin est décalé d'environ 370 m [E sol-c12].
 
 ### Trois compartiments
 
@@ -63,95 +65,122 @@ La nature et la surface de chaque milieu sont dans [Climat et vivant](07-climat-
 
 ### Terres et eaux
 
-L'auteur donne 70 % de terres et 30 % d'océan à ciel ouvert [S sol.part_terres, ocean.part_surface]. Le calcul le confirme : 340 hexagones de 60 ha et deux bordures de 250 m couvrent 220 km² sur 314 [D sn-sol-de-l-arche-005, sn-sol-de-l-arche-008, sn-sol-de-l-arche-015]. L'eau douce occupe environ 3,5 % de la carte, soit 11 km² [D reseau_fluvial.part_surface]. En 2023, l'auteur parle d'environ 200 km² de continents [S t69778497-003], sans doute un ordre de grandeur de conversation [D sol-c03].
+L'auteur donne 70 % de terres et 30 % d'océan à ciel ouvert [S sol.part_terres, ocean.part_surface]. Le calcul le confirme : 340 hexagones de 60 ha et deux bordures de 250 m couvrent 220 km² sur 314 [D sn-sol-de-l-arche-005, sn-sol-de-l-arche-008, sn-sol-de-l-arche-015]. L'eau douce occupe environ 3,5 % de sa carte, soit 11 km² [D reseau_fluvial.part_surface]. Sur celle du projet, c'est 10,6 km², ou 3,4 % [D reseau_fluvial.part_surface]. Sur la carte du projet, l'océan à ciel ouvert n'occupe qu'environ 26 % du sol : elle porte dix îlots de plus et des hexagones un peu plus grands [E ocean.part_surface_representee]. En 2023, l'auteur parle d'environ 200 km² de continents [S t69778497-003], sans doute un ordre de grandeur de conversation [D sol-c03].
 
-Les terres forment des massifs continus au nord et au sud, séparés par des bras d'océan [S fs-1965083-072]. Des bandes d'eau plus minces longent aussi les bordures [S fs-5744623-058]. Voici les principales étendues d'océan libre, mesurées sur la carte de 2020 [D ocean.bassins].
+Les terres forment des massifs continus au nord et au sud, séparés par des bras d'océan [S fs-1965083-072]. Des bandes d'eau plus minces longent aussi les bordures [S fs-5744623-058] ; le projet leur donne 180 m de large [E plateforme.bande_eau]. Voici les principales étendues d'océan libre, sur la carte du projet [E ocean.bassins].
 
-- **Compartiment chaud et humide** : un bassin de 28° à 108° est, entre − 1 680 et + 780 m, fermé à l'ouest [D ocean.bassins].
-- **Compartiment tempéré, à l'ouest de la tente** : de 123° à 152° est, entre − 3 800 et + 1 190 m [D ocean.bassins].
-- **Sous la tente froide** : de 154° est à 173° ouest, entre − 830 et + 3 750 m, avec deux champs de glace d'un hexagone [D ocean.bassins, ecosysteme.biome_glace].
-- **Compartiment tempéré, à l'est de la tente** : jusqu'à 127° ouest, entre − 830 et + 2 070 m [D ocean.bassins].
-- **Chenal sud du compartiment tempéré** : de 152° est à 127° ouest, entre − 3 850 et − 2 150 m [D ocean.bassins].
-- **Compartiment chaud et sec** : une large étendue entre 60° et 25° ouest, prolongée vers l'ouest par deux chenaux de part et d'autre de la bande méditerranéenne [D ocean.bassins].
+- **Compartiment chaud et humide** : un bassin de 33° à 113° est, entre − 1 660 et + 830 m, fermé à l'ouest [E ocean.bassins].
+- **Compartiment tempéré, à l'ouest de la tente** : de 127° à 156° est, entre − 3 740 et + 1 250 m [E ocean.bassins].
+- **Sous la tente froide** : de 161° est à 170° ouest, entre − 830 et + 3 740 m, avec deux champs de glace d'un hexagone [E ocean.bassins, ecosysteme.biome_glace].
+- **Compartiment tempéré, à l'est de la tente** : de 164° à 127° ouest, entre − 830 et + 2 080 m [E ocean.bassins].
+- **Chenal sud du compartiment tempéré** : de 153° est à 127° ouest, entre − 3 740 et − 2 080 m [E ocean.bassins].
+- **Compartiment chaud et sec** : de 113° à 16° ouest, entre − 3 740 et + 3 740 m. C'est une large étendue dans la moitié est, prolongée vers l'ouest par deux chenaux de part et d'autre de la bande méditerranéenne [E ocean.bassins].
 
 ### Le pavage
 
-Le sol est pavé d'hexagones, terres et lacs compris [S t53444368-025]. Les colonnes se suivent tous les 720 m d'ouest en est ; du nord au sud, les hexagones se touchent tous les 831 m [D plateforme.pas_est_ouest, plateforme.pas_nord_sud]. Une colonne est décalée d'un demi-hexagone par rapport à sa voisine [D plateforme.orientation].
+**Ce que l'auteur dessine.** Le sol est pavé d'hexagones, terres et lacs compris [S t53444368-025]. Ils ont deux côtés plats, au nord et au sud, et deux sommets, à l'est et à l'ouest [D plateforme.orientation]. Les colonnes se suivent tous les 720 m d'ouest en est ; du nord au sud, les hexagones se touchent tous les 831 m [D plateforme.pas_est_ouest, plateforme.pas_nord_sud]. Une colonne est décalée d'un demi-hexagone par rapport à sa voisine [D plateforme.orientation].
 
-Ce pavage ne se referme pas : le tour ferait 43,6 colonnes, alors qu'il en faut un nombre entier et pair. Le projet donne à chaque compartiment son propre pavage, calé sur la carte de 2020 ; les raccords sont cachés par les reliefs [E sol-q03].
+**Pourquoi cela ne se referme pas.** Avec ce pas, le tour ferait 43,6 colonnes, alors qu'il en faut un nombre entier, et pair à cause du décalage d'une colonne sur deux [D plateforme.pas_est_ouest] [E sol-q03]. Une carte à plat s'en accommode ; un sol qui fait le tour, non. Le dessin en porte trois traces :
 
-Pour caler ce pavage, voici un hexagone de référence par compartiment, centré sur l'équateur à 30 m près. Toute la grille s'en déduit avec les deux pas ci-dessus. La colonne de référence compte 11 hexagones, les colonnes voisines 10 [D plateforme.pavage_reference].
+- le relief de l'est est à 116° et non à 120° [D sol-c12] ;
+- les compartiments n'ont pas le même nombre de colonnes entre leurs reliefs : 12 dans l'humide, 13 dans le tempéré, 12 dans le sec [D plateforme.pavage_reference] ;
+- les deux moitiés du compartiment sec ne sont pas dans le même alignement : un chenal d'environ 120 m les sépare à 60° ouest, là où la carte est coupée [D plateforme.pavage_reference].
 
-| Compartiment | Centre de référence | Colonnes visibles entre les reliefs |
+**Ce que le projet représente.** Un seul pavage, qui se referme [E sol-q03]. Son nombre de colonnes est un multiple de 6 : pair, pour que le tour se referme ; divisible par trois, pour que les trois reliefs tombent de la même façon sur les hexagones [E plateforme.colonnes]. Le plus proche du dessin est 42.
+
+| Grandeur | Carte de l'auteur | Carte du projet |
 |---|---|---|
-| Chaud et humide | 12,3° est (`CH-01-06`) | 12, de 12,3° à 103,5° est [D plateforme.pavage_reference] |
-| Tempéré et froid | 145° est (`TF-03-06`) | 13, de 128,4° est à 132,1° ouest [D plateforme.pavage_reference] |
-| Chaud et sec, moitié ouest | 99,2° ouest (`CS-02-06`) | 6, de 107,4° à 66,0° ouest [D plateforme.pavage_reference] |
-| Chaud et sec, moitié est | 37,1° ouest (`CS-09-06`) | 6, de 53,7° à 12,2° ouest [D plateforme.pavage_reference] |
+| Colonnes sur le tour | 43,6 d'après le pas [D plateforme.pas_est_ouest] | 42 [E plateforme.colonnes] |
+| Pas d'ouest en est | 720 m [D plateforme.pas_est_ouest] | 748 m [E plateforme.pas_est_ouest_represente] |
+| Pas du nord au sud | 831 m [D plateforme.pas_nord_sud] | 831 m [E plateforme.pas_nord_sud_represente] |
+| Largeur d'un hexagone, de sommet à sommet | 960 m [S plateforme.largeur] | 997 m [E plateforme.largeur_representee] |
+| Surface d'un hexagone | 60 ha [S plateforme.surface] | 62,2 ha [E plateforme.surface_representee] |
+| Bande d'eau le long de chaque bordure | environ 160 m [D t58487733-070, plateforme.pas_nord_sud] | 180 m [E plateforme.bande_eau] |
 
-Les deux moitiés du compartiment sec ne sont pas dans le même alignement. Un chenal d'environ 120 m les sépare à 60° ouest, là où la carte est coupée [D plateforme.pavage_reference].
+Les hexagones du projet sont donc étirés de 3,9 % d'est en ouest. Leurs côtés mesurent 499 m au nord et au sud, 485 m ailleurs [E plateforme.largeur_representee]. Chaque compartiment a 14 colonnes : 12 de paysage, et un flanc de relief à chaque bord [E plateforme.colonnes]. Du nord au sud, une colonne sur deux compte 11 hexagones, l'autre 10 [E plateforme.rangees].
 
-Ces centres sont ceux du dessin, où le relief de l'est est à 116°. Pour le placer à 120°, le projet décale de 2° vers l'est, soit 175 m, le pavage des compartiments humide et tempéré, avec les lacs, le fleuve et les îlots qu'il porte [E sol-q06, plateforme.pavage_decalage]. Toutes les autres positions de ce document sont données sans ce décalage.
+**Ce qui se perd.** Passer d'un dessin à l'autre oblige à retirer ou à recopier quelques colonnes.
 
-### Le relevé case par case
+- Une colonne de forêt tempérée de feuillus disparaît à l'est de la tente froide : six hexagones de terre et cinq d'océan [E plateforme.nombre_represente].
+- Dans le compartiment sec, la moitié ouest avance d'une colonne vers l'est, pour que les lacs restent sur leur rangée [E reseau_fluvial.lacs_traverses]. La colonne au pied du relief est recopiée de sa voisine, et une colonne disparaît à 60° ouest : le chenal se ferme [E sol-q03].
+- Le premier lac de la bande méditerranéenne ne touche donc plus le relief de 120° ouest [E reseau_fluvial.lacs_traverses].
 
-Le fichier [`hexagones.csv`](carte/hexagones.csv) donne chaque case de la carte de 2020 : sa place, sa nature et son milieu. Son mode d'emploi est dans [`carte/LISEZMOI.md`](carte/LISEZMOI.md), et [`carte/controle.png`](carte/controle.png) montre la carte redessinée à partir du fichier, sous l'original. Les identifiants entre parenthèses ci-dessus sont les siens.
+**Retrouver une case.** Une case s'écrit `CH-03-07` : compartiment (`CH` chaud et humide, `TF` tempéré et froid, `CS` chaud et sec), colonne de 0 à 13 d'ouest en est, rangée à partir de 1 du nord au sud. Les colonnes 0 et 13 sont les flancs des reliefs. Le centre d'une case se calcule ainsi :
 
-| Nature | Nombre |
-|---|---|
-| Terre, îles du lac et champs de glace compris | 245 [D plateforme.nombre_carte] |
-| Flancs des reliefs | 63 [D plateforme.nombre_carte] |
-| Îlots mobiles de 2020, et la ville | 11 et 1 [D plateforme.nombre_carte] |
-| **Hexagones émergés** | **320** [D plateforme.nombre_carte] |
-| Cases de lac | 22 [D plateforme.nombre_carte] |
+```
+longitude = bord ouest du compartiment + (colonne + 1/2) × 8,571°     (bord ouest : 0° pour CH, 120° pour TF, −120° pour CS)
+distance à l'équateur = (6 − rangée) × 831 m       colonnes impaires, 11 rangées
+distance à l'équateur = (5,5 − rangée) × 831 m     colonnes paires, 10 rangées
+```
 
-Avec les cases de lac, on trouve 342 hexagones, tout près des 340 écrits par l'auteur [D plateforme.nombre_carte, plateforme.pavage_reference]. Une lacune demeure : la colonne que le bord de la carte coupe à 60° ouest [E sol-l01].
+### La carte case par case
+
+Deux fichiers donnent chaque case, avec sa place, sa nature et son milieu. [`releve-2020.csv`](carte/releve-2020.csv) est le relevé de la carte de l'auteur. [`hexagones.csv`](carte/hexagones.csv) est la carte du projet ; chaque case y renvoie à celle du relevé dont elle tient sa nature. Leur mode d'emploi est dans [`carte/LISEZMOI.md`](carte/LISEZMOI.md), et [`carte/controle.png`](carte/controle.png) montre la carte de l'auteur au-dessus de celle du projet.
+
+| Nature | Carte de l'auteur | Carte du projet |
+|---|---|---|
+| Terre, îles du lac et champs de glace compris | 245 [D plateforme.nombre_carte] | 239 [E plateforme.nombre_represente] |
+| Flancs des reliefs | 63 [D plateforme.nombre_carte] | 63 [E plateforme.nombre_represente] |
+| Îlots mobiles | 11 [D plateforme.nombre_carte] | 21 [E plateforme.nombre_represente] |
+| Ville | 1 [D plateforme.nombre_carte] | 1 [E plateforme.nombre_represente] |
+| **Hexagones émergés** | **320** [D plateforme.nombre_carte] | **324** [E plateforme.nombre_represente] |
+| Cases de lac | 22 [D plateforme.nombre_carte] | 22 [E plateforme.nombre_represente] |
+
+Avec les cases de lac, la carte de l'auteur compte 342 hexagones, tout près des 340 qu'il écrit [D plateforme.nombre_carte] [S plateforme.nombre]. Celle du projet en a 346, parce qu'elle montre les vingt et un îlots du texte ; avec les onze du dessin, elle en aurait 336 [E plateforme.nombre_represente].
+
+Une lacune demeure. La carte de détail du compartiment sec montre une file de cinq lacs, et non quatre [S t58487733-137] : il y a là une colonne de plus que sur la carte d'ensemble, coupée à cet endroit. Le projet suit la carte d'ensemble [E sol-l01, sol-q09].
 
 ## Le circuit de l'eau douce
 
 ### De la pluie au lac émissaire
 
-La forêt tropicale humide reçoit l'essentiel des pluies. L'eau ruisselle jusqu'au lac émissaire, la plus grande étendue d'eau douce de l'arche, juste à l'est du voile chaud [S sn-sol-de-l-arche-156, t58487733-016]. C'est une chaîne sinueuse de 6,5 km², qui traverse presque toute la longueur du sol du nord au sud et entoure cinq hexagones de forêt [D reseau_fluvial.lac_emissaire]. Son fond est fait d'hexagones noyés dont on règle la hauteur [S sn-sol-de-l-arche-157].
+La forêt tropicale humide reçoit l'essentiel des pluies. L'eau ruisselle jusqu'au lac émissaire, la plus grande étendue d'eau douce de l'arche, juste à l'est du voile chaud [S sn-sol-de-l-arche-156, t58487733-016]. C'est une chaîne sinueuse, qui traverse presque toute la longueur du sol du nord au sud et entoure cinq hexagones de forêt [E reseau_fluvial.lac_emissaire]. Elle couvre 6,5 km² sur la carte de l'auteur [D reseau_fluvial.part_surface] et 6,8 sur celle du projet [E reseau_fluvial.lac_emissaire_cases]. Son fond est fait d'hexagones noyés dont on règle la hauteur [S sn-sol-de-l-arche-157].
 
-Sur le pavage de 2020, son bassin occupe seize cases ; cinq hexagones de forêt y flottent, un peu décalés par rapport à la grille. Le contour du lac est le bord extérieur de ces seize cases [D reseau_fluvial.lac_emissaire_cases, reseau_fluvial.lac_emissaire_iles].
+Son bassin occupe seize cases, les mêmes que sur la carte de 2020. Cinq hexagones de forêt y flottent, un peu décalés par rapport à la grille. Le contour du lac est le bord extérieur de ces seize cases [E reseau_fluvial.lac_emissaire_cases, reseau_fluvial.lac_emissaire_iles].
 
-| Longitude de la colonne | Cases du lac : distance de leur centre à l'équateur |
-|---|---|
-| 12,3° est | − 30 ; − 860 m [D reseau_fluvial.lac_emissaire_cases] |
-| 20,6° est | + 1 230 ; + 390 ; − 440 ; − 1 280 ; − 2 110 m [D reseau_fluvial.lac_emissaire_cases] |
-| 28,9° est | + 1 650 ; + 810 ; − 1 700 ; − 2 530 ; − 3 370 m [D reseau_fluvial.lac_emissaire_cases] |
-| 37,2° est | + 2 900 ; + 2 060 ; + 1 230 ; − 2 950 m [D reseau_fluvial.lac_emissaire_cases] |
+| Colonne | Cases du lac | Source |
+|---|---|---|
+| `CH-01` | rangées 6 et 7 | [E reseau_fluvial.lac_emissaire_cases] |
+| `CH-02` | rangées 4 à 8 | [E reseau_fluvial.lac_emissaire_cases] |
+| `CH-03` | rangées 4, 5, 8, 9 et 10 | [E reseau_fluvial.lac_emissaire_cases] |
+| `CH-04` | rangées 2, 3, 4 et 9 | [E reseau_fluvial.lac_emissaire_cases] |
 
-Centres des cinq îles : (13,5 ; + 10), (16,4 ; − 880), (22,3 ; + 1 090), (22,5 ; − 2 010), (31,4 ; + 1 510) [D reseau_fluvial.lac_emissaire_iles].
+Centres des cinq îles : (14,1 ; + 40), (17 ; − 850), (23,1 ; + 1 110), (23,3 ; − 1 980), (32,5 ; + 1 520) [E reseau_fluvial.lac_emissaire_iles].
 
 ### L'Euphrate
 
 Le lac alimente le cours d'eau principal, l'Euphrate [S reseau_fluvial.nom_fleuve, sn-sol-de-l-arche-158]. Son débit moyen est de l'ordre de 20 m³/s [S reseau_fluvial.debit]. En 2007, l'auteur imaginait quatre fois plus : l'eau tirée de la vapeur des centrales aurait alimenté une ou plusieurs rivières [S sol-c14, t11770678-070]. Sur les cartes, il suit en ligne brisée les bords des hexagones [S sn-sol-de-l-arche-197, t58487733-121]. Il baigne tous les milieux de l'arche, dans cet ordre [S sn-sol-de-l-arche-162, t58487733-019, t58487733-023].
 
-1. **Tropiques plus secs.** Il quitte le lac vers 43° est et court au nord de l'équateur, entre + 1 200 et + 1 600 m, entre la savane inondée et la mangrove [D reseau_fluvial.trace].
-2. **Forêt tempérée.** Il reparaît à l'est du relief de 120°, vers + 2 100 m, et atteint un lac d'un hexagone à 145° est [D reseau_fluvial.trace, reseau_fluvial.lacs_traverses].
-3. **Zone froide.** Il descend vers le sud le long du flanc ouest de la tente froide, puis passe dessous vers − 2 000 m, dans la forêt boréale [D reseau_fluvial.trace]. Le texte dit seulement qu'il passe « à côté » [S t58487733-021].
-4. **Milieux semi-arides.** Il traverse un lac à 140° ouest, puis, après le relief de 120° ouest, le chapelet de lacs de la bande méditerranéenne [D reseau_fluvial.lacs_traverses].
-5. **Lac exutoire.** Il finit à 45° ouest [D reseau_fluvial.lac_exutoire].
+1. **Tropiques plus secs.** Il quitte le lac à 44° est et court au nord de l'équateur, entre + 1 246 et + 1 662 m, entre la savane inondée et la mangrove [E reseau_fluvial.trace].
+2. **Forêt tempérée.** Il reparaît à l'est du relief de 120°, à + 2 078 m, et atteint un lac d'un hexagone à 150° est [E reseau_fluvial.trace, reseau_fluvial.lacs_traverses].
+3. **Zone froide.** Il descend vers le sud le long du flanc ouest de la tente froide, puis passe dessous entre − 1 246 et − 1 662 m, dans la forêt boréale, à la lisière de la toundra [E reseau_fluvial.trace]. Le texte dit seulement qu'il passe « à côté » [S t58487733-021].
+4. **Milieux semi-arides.** Il traverse un lac à 133° ouest, juste avant le relief de 120° ouest, puis le chapelet de lacs de la bande méditerranéenne [E reseau_fluvial.lacs_traverses].
+5. **Lac exutoire.** Il finit à 47° ouest [E reseau_fluvial.lac_exutoire].
 
 L'Euphrate coule donc vers l'est [D reseau_fluvial.sens]. Deux textes de 2008 et 2011 disent « d'Est en Ouest » : la phrase s'accorde avec les cartes si elle décrit le passage des longitudes est aux longitudes ouest [D sol-c06].
 
 Des cours d'eau moins importants en partent et y reviennent ; la hauteur des hexagones commande leur remplissage et leur vidange [S sn-sol-de-l-arche-163]. Leur tracé n'est pas connu (sol-l06). En changeant la façon dont les hexagones sont amarrés, on peut modifier tout le parcours [S sn-sol-de-l-arche-037].
 
-Voici les points relevés sur la carte, d'amont en aval, en couples longitude et distance à l'équateur. Entre deux points, le lit suit en réalité les bords des hexagones [D reseau_fluvial.trace].
+Le projet suit la carte de l'auteur, côté par côté, sauf en un endroit. Sous la tente froide, l'auteur fait passer le fleuve au sud de deux hexagones de taïga, au bord même de l'océan. Or c'est la double rive, entre deux plates-formes, qui contient l'eau douce. Le projet le fait donc passer au nord de ces deux hexagones, entre deux terres [E reseau_fluvial.trace, sol-q10].
 
-| Tronçon | Points |
-|---|---|
-| Tropiques | (43 ; + 1 200), (54 ; + 1 600), (62 ; + 1 200), (70 ; + 1 600), (78 ; + 1 200), (87 ; + 1 600), (96 ; + 1 200), (101 ; + 1 600) [D reseau_fluvial.trace] |
-| Forêt tempérée | (126 ; + 2 100), (136 ; + 1 600), (145 ; + 2 500) [D reseau_fluvial.trace] |
-| Zone froide | (150 ; + 1 900), (151 ; − 1 850), (170,5 ; − 2 100), (− 171 ; − 1 700), (− 170 ; − 1 300) [D reseau_fluvial.trace] |
-| Jusqu'au lac exutoire | (− 139 ; − 1 300), (− 107 ; − 1 300), (− 91 ; − 1 300), (− 74 ; − 1 300), (− 46 ; − 1 300) [D reseau_fluvial.trace] |
+Voici ce tracé, d'amont en aval. Chaque bout est un couple longitude et distance à l'équateur ; entre les deux, le lit suit les côtés des hexagones. Tous les sommets sont dans [`fleuve.csv`](carte/fleuve.csv).
+
+| Tronçon | De | À | Source |
+|---|---|---|---|
+| Tropiques | (44,3 ; + 1 246) | (112,9 ; + 2 078) | [E reseau_fluvial.trace] |
+| Voûte de 120° est | (112,9 ; + 2 078) | (130 ; + 2 078) | [E reseau_fluvial.trace] |
+| Forêt tempérée, jusqu'au lac | (130 ; + 2 078) | (147,1 ; + 2 078) | [E reseau_fluvial.trace] |
+| Zone froide, du lac au lac suivant | (152,9 ; + 2 078) | (− 138,6 ; − 1 246) | [E reseau_fluvial.trace] |
+| Voûte de 120° ouest | (− 127,1 ; − 1 246) | (− 110 ; − 1 246) | [E reseau_fluvial.trace] |
+| Bande méditerranéenne, par trois lacs | (− 110 ; − 1 246) | (− 52,9 ; − 1 246) | [E reseau_fluvial.trace] |
+
+En tout, le fleuve fait 31 km : 23,6 km de lit, 4,5 km à travers cinq lacs et 3 km sous les deux reliefs [E reseau_fluvial.longueur].
 
 ### Le passage des reliefs
 
 La carte interrompt le fleuve au pied des reliefs et le reprend de l'autre côté, et l'auteur n'explique pas le passage. En attendant sa réponse, le projet fait les choix suivants [E sol-q07, sol-q02].
 
-- **Le fleuve** passe sous une voûte de 60 m de large et 40 m de haut, percée à travers toute la base du relief : à + 1 850 m sous la crête de 120° est, à − 1 300 m sous celle de 120° ouest. Ses deux rives et les cabines y passent aussi, et un rideau transparent y prolonge le voile [E relief.passages_fleuve]. L'idée vient d'un récit, où un tunnel transparent traverse la zone froide [S t30580989-022].
+- **Le fleuve** passe sous une voûte de 60 m de large et 40 m de haut, percée en ligne droite à travers toute la base du relief, sur 1 496 m : à + 2 078 m sous la crête de 120° est, à − 1 246 m sous celle de 120° ouest. Ses deux rives et les cabines y passent aussi, et un rideau transparent y prolonge le voile [E relief.passages_fleuve]. L'idée vient d'un récit, où un tunnel transparent traverse la zone froide [S t30580989-022].
 - **L'océan** communique sous les reliefs, dans l'eau laissée libre sous les plates-formes [E sol-q02].
 - **La ville et les îlots** restent dans leur compartiment, bien que l'auteur dise la ville capable d'aller d'un bout à l'autre de l'arche [E sol-q02].
 
@@ -205,13 +234,13 @@ Vingt et un hexagones, en plus de la ville, sont isolés dans l'océan et se dé
 
 Le projet en représente vingt et un, comme le dit le texte [E sol-q04]. Les couples donnent la longitude en degrés et la distance à l'équateur en mètres.
 
-| Origine | Positions |
+| Origine | Sur la carte du projet |
 |---|---|
-| Carte de 2020, onze îlots | (− 153,2 ; + 790), (− 147,5 ; − 3 010), (− 96,7 ; + 420), (− 80,6 ; − 2 860), (− 53,7 ; − 3 030), (− 52,9 ; + 2 360), (− 42,6 ; + 2 740), (46 ; − 210), (56,4 ; − 700), (127,9 ; + 550), (144,6 ; − 2 920) [D plateforme.ilots_mobiles_positions] |
-| Carte de 2008, deux îlots encore en eau libre | (72,7 ; − 520), (− 141,9 ; + 370) [D plateforme.ilots_mobiles_positions_2008] |
-| Placés par le projet, huit îlots | (135,6 ; − 2 030), (− 135,2 ; − 3 010), (− 85,9 ; + 790), (− 154 ; − 230), (− 20,8 ; − 10), (96,6 ; − 150), (135,1 ; − 560), (89,2 ; − 990) [E plateforme.ilots_mobiles_positions_ajoutees] |
+| Carte de 2020, onze îlots | (− 151,2 ; + 790), (− 150 ; − 2 910), (− 96,7 ; + 420), (− 81,4 ; − 2 910), (− 53,7 ; − 3 030), (− 52,9 ; + 2 360), (− 42,6 ; + 2 740), (48 ; − 210), (58,4 ; − 700), (132,9 ; + 830), (146,6 ; − 2 900) [E plateforme.ilots_mobiles_positions_representees] |
+| Carte de 2008, deux îlots encore en eau libre en 2020 | (74,7 ; − 520), (− 139,9 ; + 370) [E plateforme.ilots_mobiles_positions_representees] |
+| Placés par le projet, huit îlots | (137,6 ; − 1 660), (− 132,9 ; − 2 910), (− 85,9 ; + 790), (− 151,5 ; − 190), (− 21,4 ; 0), (98,6 ; − 150), (137,1 ; − 560), (91,2 ; − 990) [E plateforme.ilots_mobiles_positions_representees] |
 
-Les huit derniers existaient en 2008, mais des reliefs ou des terres occupent aujourd'hui leur place. Chacun est déplacé vers l'eau libre la plus proche [E plateforme.ilots_mobiles_positions_ajoutees].
+Les huit derniers existaient en 2008, mais des reliefs ou des terres occupent aujourd'hui leur place ; chacun est déplacé vers l'eau libre la plus proche [E plateforme.ilots_mobiles_positions_ajoutees]. Dans les compartiments humide et tempéré, les îlots suivent de 2° vers l'est le recentrage de leur compartiment [E plateforme.pavage_decalage]. Ceux qui toucheraient alors une terre sont poussés vers l'eau libre voisine, de 410 m au plus [E plateforme.ilots_mobiles_positions_representees].
 
 ## Dans les récits
 
@@ -231,10 +260,68 @@ Les huit derniers existaient en 2008, mais des reliefs ou des terres occupent au
 
 **Janvier 2020.** Publication en grand format des cartes d'ensemble et de détail, à la demande de Herbert de Vaucanson, participant du forum qui préparait des rendus en 3D [S t58487130-001, t58487733-070].
 
+**Janvier 2027, choix du projet.** La première carte du projet donnait à chaque compartiment son propre pavage, calé sur la carte de 2020. Ceux des compartiments humide et tempéré étaient décalés de 2° vers l'est, soit 175 m, pour placer le relief de l'est à 120° ; les reliefs cachaient les raccords [E plateforme.pavage_decalage]. Mais les trois reliefs ne tombaient pas de la même façon sur les hexagones. Un pavage unique de 42 colonnes l'a remplacée le même mois [E sol-q03, sol-q06, plateforme.colonnes]. Rien ne change dans ce que l'auteur a écrit ou dessiné.
+
+### Positions mesurées sur la carte de l'auteur
+
+Ces mesures sont celles de la carte de janvier 2020, avec son relief de l'est à 116° [D sol-c12]. Le projet les a suivies jusqu'à son pavage unique ; elles restent la description la plus fidèle du dessin. Chaque case est dans [`releve-2020.csv`](carte/releve-2020.csv), et les valeurs remplacées sont dans l'historique des [paramètres](vues/parametres.md).
+
+**Hexagones de référence.** Toute la grille de l'auteur se déduit d'un hexagone par compartiment, centré sur l'équateur à 30 m près, et des deux pas de 720 et 831 m [D plateforme.pavage_reference, plateforme.pas_est_ouest, plateforme.pas_nord_sud]. Les identifiants sont ceux du relevé.
+
+| Compartiment | Centre de référence | Colonnes visibles entre les reliefs |
+|---|---|---|
+| Chaud et humide | 12,3° est (`CH-01-06`) | 12, de 12,3° à 103,5° est [D plateforme.pavage_reference] |
+| Tempéré et froid | 145° est (`TF-03-06`) | 13, de 128,4° est à 132,1° ouest [D plateforme.pavage_reference] |
+| Chaud et sec, moitié ouest | 99,2° ouest (`CS-02-06`) | 6, de 107,4° à 66,0° ouest [D plateforme.pavage_reference] |
+| Chaud et sec, moitié est | 37,1° ouest (`CS-09-06`) | 6, de 53,7° à 12,2° ouest [D plateforme.pavage_reference] |
+
+**Repères.**
+
+| Repère | Longitude | Distance à l'équateur | Source |
+|---|---|---|---|
+| Tente froide | de 152° est à 171° ouest | toute la longueur | [D climat-c11] |
+| Lac émissaire | de 8° à 48° est | de − 3 760 à + 3 320 m | [D t58487733-083, t58487733-104] |
+| Lacs de part et d'autre de la tente | 145° est ; 140° ouest | + 2 480 m ; − 1 280 m | [D t58487733-122] |
+| Lacs de la bande méditerranéenne | 107°, 91° et 74° ouest | − 1 280 m | [D t58487733-137] |
+| Lac exutoire | 45° ouest | − 1 280 m | [D t58487733-082] |
+| Onze îlots mobiles | (− 153,2 ; + 790), (− 147,5 ; − 3 010), (− 96,7 ; + 420), (− 80,6 ; − 2 860), (− 53,7 ; − 3 030), (− 52,9 ; + 2 360), (− 42,6 ; + 2 740), (46 ; − 210), (56,4 ; − 700), (127,9 ; + 550), (144,6 ; − 2 920) | avec la longitude | [D plateforme.ilots_mobiles_positions] |
+| Deux îlots de 2008 encore en eau libre | (72,7 ; − 520), (− 141,9 ; + 370) | avec la longitude | [D plateforme.ilots_mobiles_positions_2008] |
+| Huit îlots que le projet y avait placés | (135,6 ; − 2 030), (− 135,2 ; − 3 010), (− 85,9 ; + 790), (− 154 ; − 230), (− 20,8 ; − 10), (96,6 ; − 150), (135,1 ; − 560), (89,2 ; − 990) | avec la longitude | [E plateforme.ilots_mobiles_positions_ajoutees] |
+
+**Lac émissaire.** Centres de ses seize cases, puis de ses cinq îles [D t58487733-104, t58487733-148].
+
+| Longitude | Distance à l'équateur |
+|---|---|
+| 12,3° est | − 30 ; − 860 m [D t58487733-104, t58487733-148] |
+| 20,6° est | + 1 230 ; + 390 ; − 440 ; − 1 280 ; − 2 110 m [D t58487733-104, t58487733-148] |
+| 28,9° est | + 1 650 ; + 810 ; − 1 700 ; − 2 530 ; − 3 370 m [D t58487733-104, t58487733-148] |
+| 37,2° est | + 2 900 ; + 2 060 ; + 1 230 ; − 2 950 m [D t58487733-104, t58487733-148] |
+| Îles | (13,5 ; + 10), (16,4 ; − 880), (22,3 ; + 1 090), (22,5 ; − 2 010), (31,4 ; + 1 510) [D t58487733-104, t58487733-148] |
+
+**Étendues d'océan.** Du sud-ouest au nord-est de chacune [D t58487733-101, t53444368-090, t58487733-139].
+
+| Étendue | Longitudes | Distance à l'équateur |
+|---|---|---|
+| Chaud et humide | de 28° à 108° est | de − 1 680 à + 780 m [D t58487733-101] |
+| Tempéré, à l'ouest de la tente | de 123° à 152° est | de − 3 800 à + 1 190 m [D t53444368-090] |
+| Sous la tente froide | de 154° est à 173° ouest | de − 830 à + 3 750 m [D t53444368-090] |
+| Tempéré, à l'est de la tente | de 171° à 127° ouest | de − 830 à + 2 070 m [D t53444368-090] |
+| Chenal sud du tempéré | de 152° est à 127° ouest | de − 3 850 à − 2 150 m [D t53444368-090] |
+| Chaud et sec, sans ses deux chenaux | de 60° à 25° ouest | de − 4 750 à + 4 750 m [D t58487733-139] |
+
+**Euphrate.** Tracé simplifié, long de 29 km [D t58487733-084].
+
+| Tronçon | Points |
+|---|---|
+| Tropiques | (43 ; + 1 200), (54 ; + 1 600), (62 ; + 1 200), (70 ; + 1 600), (78 ; + 1 200), (87 ; + 1 600), (96 ; + 1 200), (101 ; + 1 600) [D t58487733-084] |
+| Forêt tempérée | (126 ; + 2 100), (136 ; + 1 600), (145 ; + 2 500) [D t58487733-122] |
+| Zone froide | (150 ; + 1 900), (151 ; − 1 850), (170,5 ; − 2 100), (− 171 ; − 1 700), (− 170 ; − 1 300) [D t58487733-121] |
+| Jusqu'au lac exutoire | (− 139 ; − 1 300), (− 107 ; − 1 300), (− 91 ; − 1 300), (− 74 ; − 1 300), (− 46 ; − 1 300) [D t58487733-137] |
+
 ## Ce qui reste ouvert
 
 - L'orientation du sud et le sens de rotation (sol-q01).
 - Le passage du fleuve, de l'océan et des îlots à travers les reliefs et les voiles (sol-q02).
-- La colonne coupée à 60° ouest (sol-l01), les cours d'eau secondaires (sol-l06), les hameaux (sol-l09).
+- La colonne coupée à 60° ouest et son lac (sol-l01, sol-q09), le fleuve au bord de l'océan sous la tente froide (sol-q10), les cours d'eau secondaires (sol-l06), les hameaux (sol-l09).
 
 Détail : [questions](vues/questions.md) et [lacunes](vues/lacunes.md).

@@ -80,7 +80,7 @@ On ne sait pas comment le fleuve, l'océan et la ville flottante passent d'un co
 
 ## 4. La tente froide
 
-La tente froide est un toit à deux pentes posé au-dessus de la zone arctique [S t58487733-046, t58487733-022]. Elle va de 152° à 189° de longitude, soit 171° ouest [D tente_froide.longitudes].
+La tente froide est un toit à deux pentes posé au-dessus de la zone arctique [S t58487733-046, t58487733-022]. Sur la carte de l'auteur, elle va de 152° est à 171° ouest [D climat-c11]. Le projet lui garde cette ouverture de 37° et la centre sur une colonne d'hexagones de sa propre carte : de 157° est à 166° ouest [E tente_froide.longitudes]. Le creux de lumière, que l'auteur place au droit de la tente, la suit [S t58487733-055] [E source_lumineuse.profil_eclairement].
 
 | Grandeur | Valeur | Source |
 |---|---|---|
@@ -174,24 +174,26 @@ Sur la terre ferme, les milieux naturels couvrent environ 200 km² [S ecosysteme
 
 ### Les biomes
 
-Les surfaces et les positions sont mesurées sur la carte de 2020. Les distances sont comptées depuis l'équateur, positives vers le nord. Les reliefs ne sont pas compris.
+Chaque hexagone de la carte du projet tient son milieu de celle de l'auteur. Les surfaces et les positions sont celles de la carte du projet ; la troisième colonne rappelle la surface mesurée en pixels sur la carte de 2020. L'écart a deux causes. Les hexagones du projet sont un peu plus grands, 62,2 ha au lieu de 60 [E plateforme.surface_representee]. Et la mesure en pixels ne comptait pas les traits qui les séparent. La forêt tempérée de feuillus est la seule à y perdre : une colonne de six hexagones a disparu pour que le pavage se referme [E plateforme.nombre_represente] (voir [Carte du monde intérieur](05-carte-interieure.md#le-pavage)).
 
-| Biome | Surface | Longitudes | Du sud au nord | Source |
-|---|---|---|---|---|
-| Forêt tropicale humide de feuillus | 21 km² | 10 à 66° est | toute la longueur | [D ecosysteme.biome_foret_tropicale_humide] |
-| Mangrove, inondée d'eau salée | 11 km² | 24 à 107° est | −2 500 à +1 600 m | [D ecosysteme.biome_mangrove] |
-| Prairies et savanes tropicales, semi-arides | 10 km² | 48 à 107° est | +1 700 à +4 600 m | [D ecosysteme.biome_savane_tropicale] |
-| Prairies et savanes inondées | 3 km² | 57 à 107° est | +1 250 à +2 500 m | [D ecosysteme.biome_savane_inondee] |
-| Forêt tropicale de conifères, semi-humide | 4 km² | 66 à 91° est | −4 600 à −2 100 m | [D ecosysteme.biome_coniferes_tropicaux] |
-| Forêt tropicale sèche | 2,8 km² | 90 à 107° est | −4 600 à −2 100 m | [D ecosysteme.biome_foret_tropicale_seche] |
-| Forêt tempérée de feuillus et mixte, humide | 19 km² | 124 à 141° est, 159 à 128° ouest | toute la longueur | [D ecosysteme.biome_foret_temperee_feuillue] |
-| Forêt tempérée de conifères, froide et humide | 8 km² | 139 à 151° est, 170 à 159° ouest | toute la longueur | [D ecosysteme.biome_foret_temperee_coniferes] |
-| Toundra, sèche | 9,4 km² | sous la tente froide | −1 200 à +4 600 m | [D ecosysteme.biome_toundra] |
-| Champs de glace, deux hexagones | 1,1 km² | 170° est et 173° est | +2 600 m et +300 m | [D ecosysteme.biome_glace] |
-| Forêt boréale ou taïga, humide | 7 km² | sous la tente froide | −4 600 à −850 m | [D ecosysteme.biome_taiga] |
-| Prairies tempérées, semi-arides | 12 km² | 112 à 61° ouest | +1 250 à +4 550 m | [D ecosysteme.biome_prairie_temperee] |
-| Forêts et maquis méditerranéens, pluies d'hiver | 10 km² | 112 à 32° ouest | −2 550 à 0 m | [D ecosysteme.biome_mediterraneen] |
-| Déserts et broussailles arides | 16 km² | 27 à 9° ouest, et bords nord et sud | presque toute la longueur | [D ecosysteme.biome_desert] |
+Les distances sont comptées depuis l'équateur, positives vers le nord. Les reliefs ne sont pas compris.
+
+| Biome | Surface | Sur la carte de l'auteur | Longitudes | Du sud au nord | Source |
+|---|---|---|---|---|---|
+| Forêt tropicale humide de feuillus | 23,6 km² | 21 km² | 7 à 70° est | toute la longueur | [E ecosysteme.biome_foret_tropicale_humide] |
+| Mangrove, inondée d'eau salée | 12,4 km² | 11 km² | 24 à 113° est | −2 500 à +1 650 m | [E ecosysteme.biome_mangrove] |
+| Prairies et savanes tropicales, semi-arides | 11,2 km² | 10 km² | 50 à 113° est | +1 650 à +4 550 m | [E ecosysteme.biome_savane_tropicale] |
+| Prairies et savanes inondées | 3,7 km² | 3 km² | 59 à 113° est | +1 250 à +2 500 m | [E ecosysteme.biome_savane_inondee] |
+| Forêt tropicale de conifères, semi-humide | 4,4 km² | 4 km² | 67 à 96° est | −4 550 à −2 100 m | [E ecosysteme.biome_coniferes_tropicaux] |
+| Forêt tropicale sèche | 3,1 km² | 2,8 km² | 93 à 113° est | −4 550 à −2 100 m | [E ecosysteme.biome_foret_tropicale_seche] |
+| Forêt tempérée de feuillus et mixte, humide | 18,6 km² | 19 km² | 127 à 147° est, 156 à 127° ouest | toute la longueur | [E ecosysteme.biome_foret_temperee_feuillue] |
+| Forêt tempérée de conifères, froide et humide | 8,7 km² | 8 km² | 144 à 156° est, 164 à 153° ouest | toute la longueur | [E ecosysteme.biome_foret_temperee_coniferes] |
+| Toundra, sèche | 10,6 km² | 9,4 km² | sous la tente froide | −1 250 à +4 550 m | [E ecosysteme.biome_toundra] |
+| Champs de glace, deux hexagones | 1,2 km² | 1,1 km² | 175° est et 179° est | +2 650 m et +360 m | [E ecosysteme.biome_glace] |
+| Forêt boréale ou taïga, humide | 8,1 km² | 7 km² | sous la tente froide | −4 550 à −850 m | [E ecosysteme.biome_taiga] |
+| Prairies tempérées, semi-arides | 13,1 km² | 12 km² | 113 à 59° ouest | +1 250 à +4 550 m | [E ecosysteme.biome_prairie_temperee] |
+| Forêts et maquis méditerranéens, pluies d'hiver | 11,2 km² | 10 km² | 113 à 33° ouest | −2 500 à 0 m | [E ecosysteme.biome_mediterraneen] |
+| Déserts et broussailles arides | 18,6 km² | 16 km² | 27 à 7° ouest, et bords nord et sud | presque toute la longueur | [E ecosysteme.biome_desert] |
 
 Quelques traits aident à se représenter les lieux.
 
@@ -200,7 +202,7 @@ Quelques traits aident à se représenter les lieux.
 - La forêt tempérée se découpe en massifs et en chapelets d'îles, de part et d'autre de la tente et le long du fleuve [S t58487733-110].
 - Sous la tente, la toundra entoure une étendue d'eau où se trouvent les champs de glace ; la taïga est au sud [S t58487733-116, t58487733-118, t58487733-120].
 - Les déserts longent le voile de 0° et forment des îles en rangée au sud [S t58487733-133].
-- Les flancs des trois reliefs, en terrasses, portent eux aussi de la végétation [S fs-4536149-021]. Les prairies de montagne n'existent que sur l'un d'eux, à l'ouest de la crête de 120° ouest [D ecosysteme.flancs_reliefs, climat-c13].
+- Les flancs des trois reliefs, en terrasses, portent eux aussi de la végétation [S fs-4536149-021]. Les prairies de montagne n'existent que sur l'un d'eux, à l'ouest de la crête de 120° ouest [D ecosysteme.flancs_reliefs, climat-c13]. Elles y couvrent 6,8 km² sur la carte du projet, pour 5 mesurés sur celle de l'auteur [E ecosysteme.biome_prairie_montagne].
 
 La terre porte des arbres et des buissons, dessinés jusque sur la coupe d'une plate-forme [S t58510205-019, t50363041-002]. Pour ces reliefs, l'auteur rêvait en 2009 de paliers couverts d'une végétation luxuriante [S sp-1332-006] et de très grands arbres, aux racines ancrées sur un réseau de câbles [S sp-1332-007, sp-1332-008]. Le choix des espèces est, en 2020, « encore assez flou » pour l'auteur [S t59544181-001].
 
@@ -228,7 +230,7 @@ L'auteur ne donne presque rien ici. Le projet a donc rempli la table qui suit, a
 
 « Jour » veut dire début d'après-midi, et « nuit » juste avant l'aube. L'été a des jours de 15 heures et l'hiver de 9 heures, partout à la fois [E source_lumineuse.duree_jour_saisons]. Hors de la tente froide, le vent souffle vers l'ouest ; il double à moins d'un kilomètre d'un voile [E ecosysteme.vent].
 
-La pluie suit les mots de la carte, et non le schéma climatique, qui arroserait la savane semi-aride autant qu'une forêt [E ecosysteme.pluie]. Elle ne suffit pas à remplir l'Euphrate : la forêt humide ne recueille que 2,7 m³/s, pour un fleuve de 20 m³/s [E ecosysteme.pluie] [S reseau_fluvial.debit]. Le reste doit venir de l'eau condensée sur les voiles et de l'eau recyclée [E ecosysteme.pluie].
+La pluie suit les mots de la carte, et non le schéma climatique, qui arroserait la savane semi-aride autant qu'une forêt [E ecosysteme.pluie]. Elle ne suffit pas à remplir l'Euphrate : la forêt humide ne recueille que 2,7 m³/s avec la surface mesurée sur la carte de l'auteur, et 3 avec celle du projet, pour un fleuve de 20 m³/s [E ecosysteme.pluie, ecosysteme.biome_foret_tropicale_humide] [S reseau_fluvial.debit]. Le reste doit venir de l'eau condensée sur les voiles et de l'eau recyclée [E ecosysteme.pluie].
 
 ### Ce qui pousse et ce qui vit dans chaque milieu
 
@@ -324,6 +326,7 @@ La réserve sert aussi à amener les espèces depuis la Terre [S t58497490-001].
 - **Octobre 2011 et février 2013.** Le matériau des voiles tapisse aussi les parois [S fs-3737252-031]. Ses trois fonctions sont décrites [S t33454126-042].
 - **Décembre 2015.** L'arche de Noé [S t44357407-019].
 - **Janvier 2020.** Dernière description de l'ensemble, en texte et en images [S t58487733-001, t58487733-029].
+- **Janvier 2027, choix du projet.** Les milieux et la tente froide sont reportés sur un pavage de 42 colonnes, qui fait le tour exact [E plateforme.colonnes]. Les mesures faites sur la carte de l'auteur restent dans la colonne du tableau des biomes et dans l'historique des [paramètres](vues/parametres.md).
 
 ## 12. Ce qui reste ouvert
 

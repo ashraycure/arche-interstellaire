@@ -1,6 +1,6 @@
 """Écrit scene.json : toutes les cotes, cases et réglages que le socle commun emploie.
 
-Lit docs/arche/parametres/*.yaml, docs/arche/milieux/milieux.yaml et docs/arche/carte/hexagones.csv.
+Lit docs/arche/parametres/*.yaml, docs/arche/milieux/milieux.yaml et docs/arche/carte/releve-2020.csv.
 Déterministe : mêmes entrées, même fichier, à l'octet près.
 
     python -X utf8 prototypes/commun/generer_scene.py
@@ -204,7 +204,7 @@ def load_cells(value, colors):
     references = {name: center for name, center in value("plateforme.pavage_reference")}
     shifts = dict(value("plateforme.pavage_decalage"))
     cells = []
-    with open(DOCS / "carte" / "hexagones.csv", encoding="utf-8", newline="") as stream:
+    with open(DOCS / "carte" / "releve-2020.csv", encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):
             label = COMPARTMENT_LABELS[row["compartiment"]]
             shift = shifts[label]

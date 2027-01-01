@@ -250,7 +250,7 @@ Il distingue enfin deux sortes de petites arches : l'« entrepôt de germes », 
 
 ### Le Moyeu seul
 
-Le Moyeu est le tube habité logé au centre du corps, décrit dans [Géométrie et rotation](02-geometrie-et-rotation.md). On peut imaginer de ne faire partir que lui.
+Le Moyeu est le tube où l'on travaille, logé au centre du corps, décrit dans [Géométrie et rotation](02-geometrie-et-rotation.md). On peut imaginer de ne faire partir que lui.
 
 En 2018, l'auteur note que le Moyeu est environ cent fois moins massif que l'arche : à énergie égale, il irait dix fois plus vite [S moyeu_seul.facteur_masse, moyeu_seul.facteur_vitesse]. En 2013, il parlait d'un facteur mille, avec un équipage endormi [S t34830456-031]. La contrepartie serait lourde : à l'arrivée, une population enfermée devrait construire une arche ou transformer une planète, sans aide de la Terre [S fs-4542364-043].
 

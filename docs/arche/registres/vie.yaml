@@ -146,7 +146,7 @@ lacunes:
     manque: "Dimensions des pylônes, portée entre eux, disposition des trois câbles, forme et taille des cabines."
     elements: [transports_internes]
     effet: genant
-    proposition: "Un pylône à chaque sommet d'hexagone (480 m), haut d'une quarantaine de mètres, haubané, en carbone ; trois câbles en triangle ; cabine de 3 m sur 2 pour deux, module de 12 m pour le fret, à la taille d'un conteneur."
+    proposition: "Un pylône à chaque sommet d'hexagone (480 m chez l'auteur, 499 et 485 m sur le pavage du projet), haut d'une quarantaine de mètres, haubané, en carbone ; trois câbles en triangle ; cabine de 3 m sur 2 pour deux, module de 12 m pour le fret, à la taille d'un conteneur."
     sources: [t58557802-005, sn-sol-de-l-arche-171]
   - id: vie-l04
     manque: "Répartition des 20 niveaux du Moyeu entre cabines, ateliers, centrales, alvéoles de l'arche de Noé et circulations."

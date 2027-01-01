@@ -1,6 +1,6 @@
 # 01 — Vue d'ensemble
 
-L'arche est un vaisseau de vingt-cinq kilomètres de long qui emporte vers une autre étoile un morceau de nature terrestre et la petite nation qui y vit. Elle a été imaginée par Gilgamesh d'Uruk (alias Gilga), qui la développe depuis 2005. Ce document la présente en quelques pages, dans son dernier état connu ; chaque partie renvoie au document qui la détaille. Les marques `[S …]`, `[D …]` et `[E …]` disent si une information est sourcée, déduite ou choisie par ce projet : voir [Ce que valent les informations](README.md#ce-que-valent-les-informations).
+L'arche est un vaisseau de vingt-cinq kilomètres de long qui emporte vers une autre étoile un morceau de nature terrestre et la petite nation qui y vit. Elle a été imaginée par Gilgamesh d'Uruk, qui la développe depuis 2005. Ce document la présente en quelques pages, dans son dernier état connu ; chaque partie renvoie au document qui la détaille. Les marques `[S …]`, `[D …]` et `[E …]` disent si une information est sourcée, déduite ou choisie par ce projet : voir [Ce que valent les informations](README.md#ce-que-valent-les-informations).
 
 ## L'idée
 
@@ -25,7 +25,7 @@ De l'arrière vers l'avant, le long d'un même axe [S arche.ordre_axial] :
 | **Corolle** | douze pétales plats couverts de moteurs, évasés comme une fleur | 8000 m de rayon au bord [S arche.rayon_hors_tout] | non |
 | **Bouclier d'eau** | un cône et une jupe d'eau borée, qui arrêtent les neutrons des moteurs | 50 cm à 1 m d'épaisseur [S bouclier_eau.epaisseur] | non |
 | **Corps** | le cylindre habité, creusé à ses deux bouts | 10 000 m de long, 5000 m de rayon [S corps.longueur, corps.rayon] | oui |
-| **Moyeu** | un tube habité, dans le tunnel au centre du corps : centrales, industrie, cultures | 3000 m de long, 450 m de rayon [S moyeu.longueur, moyeu.rayon_exterieur] | oui |
+| **Moyeu** | un tube où l'on travaille, dans le tunnel au centre du corps : centrales, industrie, cultures | 3000 m de long, 450 m de rayon [S moyeu.longueur, moyeu.rayon_exterieur] | oui |
 | **Bouclier carburant** | une montagne de glace d'eau, logée en partie dans le creux avant du corps | dépasse de 5100 m [S bouclier_carburant.longueur_exterieure] | non |
 | **Mât** | un faisceau de tubes de carbone qui traverse tout sur l'axe et porte les moteurs | environ 25 km [D arche.longueur_tracee] | non |
 | **Sphère des métaux** | une réserve de métaux, à la pointe avant du mât | non cotée [S t55774363-042] | non |
@@ -41,7 +41,7 @@ Le corps fait un tour en 2 minutes et 22 secondes [S corps.periode_rotation]. La
 - **Un océan** de 25 m de profondeur couvre toute la surface [S ocean.profondeur]. Environ 340 plates-formes hexagonales de 960 m y flottent et portent la terre, les forêts et la ville [S plateforme.nombre, plateforme.largeur].
 - **Un soleil** immobile, cylindre de diodes de 125 GW, entoure le tunnel central [S source_lumineuse.puissance]. La nuit tombe partout en même temps ; sa lumière nourrit alors les parois [S source_lumineuse.simultaneite, source_lumineuse.usage_nuit].
 - **Trois climats** se partagent le tour : chaud et humide, tempéré, chaud et sec, séparés par de grands voiles transparents. Une tente froide abrite la toundra et la glace [S compartiment_climatique.nombre, voile_climatique.nombre].
-- **Un fleuve**, l'Euphrate, naît dans la forêt tropicale et coule vers l'est [D reseau_fluvial.sens].
+- **Un fleuve**, l'Euphrate, naît dans la forêt tropicale et coule vers l'est [D reseau_fluvial.sens], sur environ 31 km [E reseau_fluvial.longueur].
 - **Une ville** flottante, Kaluga, occupe un hexagone [S ville.nom, ville.nombre].
 
 Environ 50 000 personnes vivent à bord [S population.effectif], sans route ni voiture : elles circulent en cabines suspendues à des câbles [S transports_internes.routes]. Leur nourriture vient surtout de micro-algues cultivées au Moyeu [S alimentation.base].

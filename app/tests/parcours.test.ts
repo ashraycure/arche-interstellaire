@@ -1,8 +1,9 @@
 // Parcours guidé : trajets continus, sans paroi traversée, toujours les mêmes au même instant ; et la logique de navigation.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { ArkState, Pose, Vec3 } from '../src/app/contracts.ts';
-import { convertPose, distance, dot, length, poseBasis, sub, toPolar } from '../src/model/index.ts';
-import { createPlayer, createTimeline, createTransitions, destinationOf, DWELL, pointState, type Shot, type Transition } from '../src/tour/index.ts';
+import { add, convertPose, createRandom, cross, distance, dot, hashString, length, polarPoint, poseBasis, scale, sub, toPolar } from '../src/model/index.ts';
+import { countWords, createAutoplay, createOrbit, createPlayer, createRoom, createTimeline, createTransitions, destinationOf, DWELL, PACES, pointState, readingTime, stepWait, type PlaybackSettings, type Shot, type Transition } from '../src/tour/index.ts';
 import { ark, dataset } from './outils.ts';
 
 const { steps, pointsOfInterest: points } = dataset.content, { size, mastRadius, terrainAltitude } = ark.geometry;
@@ -161,5 +162,452 @@ describe('navigation en direct', () => {
     expect(Math.max(...veils)).toBeGreaterThan(0.9);
     expect(veils[59]).toBe(0);
     expect(player.frame().pose).toEqual(ark.resolveView(steps[4].view, player.frame().state));
+  });
+});
+
+// ─── Sens du mouvement ──────────────────────────────────────────────────────────────────────────────────────────
+// Un aller-retour, c'est une vitesse qui s'inverse : plus de 120° entre deux instants distants d'un quart de seconde, allures sensibles.
+// On le cherche dans le repère fixe et dans celui du corps : vu d'un seul des deux, c'est le corps qui tourne, pas la caméra qui recule.
+const WINDOW = 15, OPPOSED = -0.5;
+interface Motion { readonly moves: readonly Vec3[]; readonly turns: readonly Vec3[] }
+function motionOf(shots: readonly Shot[], frame: Pose['frame']): Motion {
+  const poses = shots.map((s) => convertPose(s.pose, frame, s.state.rotation)), bases = poses.map(poseBasis), moves: Vec3[] = [], turns: Vec3[] = [];
+  for (let i = 1; i < shots.length; i++) {
+    const a = bases[i - 1], b = bases[i];
+    moves.push(scale(sub(poses[i].position, poses[i - 1].position), 1 / FRAME));
+    turns.push(scale(add(add(cross(a.right, b.right), cross(a.up, b.up)), cross(a.forward, b.forward)), 90 / Math.PI / FRAME));
+  }
+  return { moves, turns };
+}
+/** Instants où la vitesse s'inverse, en secondes ; une inversion qui dure ne compte qu'une fois. */
+function reversals(speeds: readonly Vec3[], least: number): number[] {
+  const found: number[] = [];
+  let during = false;
+  for (let i = 0; i + WINDOW < speeds.length; i++) {
+    const a = speeds[i], b = speeds[i + WINDOW], la = length(a), lb = length(b), now = la > least && lb > least && dot(a, b) < OPPOSED * la * lb;
+    if (now && !during) found.push(i * FRAME);
+    during = now;
+  }
+  return found;
+}
+/** Inversions de la caméra et du regard, au moins visibles des deux repères. */
+function backtracks(shots: readonly Shot[]): { readonly camera: number[]; readonly gaze: number[] } {
+  const [fixedMotion, bodyMotion] = (['fixed', 'body'] as const).map((frame) => motionOf(shots, frame));
+  // Le même événement, vu des deux repères à la fois : au même moment, à la fenêtre de mesure près.
+  const both = (a: number[], b: number[]): number[] => a.filter((t) => b.some((u) => Math.abs(t - u) < 2 * WINDOW * FRAME));
+  const least = Math.max(2, 0.002 * fixedMotion.moves.reduce((m, v) => Math.max(m, length(v)), 0));
+  return { camera: both(reversals(fixedMotion.moves, least), reversals(bodyMotion.moves, least)), gaze: both(reversals(fixedMotion.turns, 0.7), reversals(bodyMotion.turns, 0.7)) };
+}
+/** Changements de sens d'une variable de l'état. */
+function wavers(shots: readonly Shot[], key: 'date' | 'ice' | 'flip' | 'engines'): number {
+  let way = 0, count = 0;
+  for (let i = 1; i < shots.length; i++) { const d = Math.sign(shots[i].state[key] - shots[i - 1].state[key]); if (d && way && d !== way) count++; if (d) way = d; }
+  return count;
+}
+/** Joue jusqu'à l'arrivée, ou pendant `frames` images ; un fondu serait un saut. */
+function record(player: ReturnType<typeof createPlayer>, frames = Infinity): Shot[] {
+  const shots: Shot[] = [player.frame()];
+  for (let i = 0; i < frames && player.moving; i++) { const frame = player.update(FRAME); expect(frame.veil).toBe(0); shots.push(frame); }
+  return shots;
+}
+const KEYS = ['date', 'ice', 'flip', 'engines'] as const;
+const playerAt = (index: number): ReturnType<typeof createPlayer> => { const player = createPlayer(ark, steps, points, transitions); player.jumpTo(index); for (let i = 0; i < 30; i++) player.update(FRAME); return player; };
+
+describe('aucun aller-retour', () => {
+  it.each(steps.map((s, i) => [s.id, i] as const))('depuis l\'arrêt à %s, vers toutes les autres étapes', (id, from) => {
+    steps.forEach((to, index) => {
+      if (index === from) return;
+      const player = playerAt(from);
+      player.goToStep(index);
+      const shots = record(player), what = `${id} → ${to.id}`;
+      expect(backtracks(shots), what).toEqual({ camera: [], gaze: [] });
+      for (const key of KEYS) expect(wavers(shots, key), `${what}, ${key}`).toBe(0);
+    });
+  });
+
+  it('entre une étape et un lieu, dans les deux sens', () => {
+    const glances: string[] = [];
+    let count = 0;
+    steps.forEach((step, index) => points.forEach((point) => {
+      const player = playerAt(index);
+      for (const [what, go] of [[`${step.id} → ${point.id}`, () => player.goToPoint(point.id)], [`${point.id} → ${step.id}`, () => player.goToStep(index)]] as const) {
+        go(); count++;
+        const { camera, gaze } = backtracks(record(player));
+        expect(camera, what).toEqual([]);
+        // Un aller-retour en compterait deux. Un seul : le regard change de côté en sortant tout près de l'axe, où la longitude défile.
+        expect(gaze.length, what).toBeLessThanOrEqual(1);
+        if (gaze.length) glances.push(what);
+      }
+    }));
+    expect(glances.length / count, glances.join(', ')).toBeLessThan(0.01);
+  }, 120000);
+
+  // Étapes numérotées à partir de 1, comme à l'écran : aller de a vers b, puis demander c en chemin.
+  const reported = [[1, 2, 5], [2, 3, 1], [4, 5, 8], [5, 6, 3], [9, 10, 13], [3, 4, 3]] as const;
+  const others = steps.slice(1).flatMap((_, i) => [1, 4, 7, 10].map((jump) => [i + 1, i + 2, (i + 1 + jump) % steps.length + 1] as const)), all = [...reported, ...others];
+  it.each([0.1, 0.4, 0.8])('en changeant d\'avis à %f du trajet : au plus un virage, pris tout de suite, sans à-coup', (share) => {
+    for (const [a, b, c] of all) {
+      const player = playerAt(a - 1), what = `${a} → ${b} puis ${c}`;
+      player.goToStep(b - 1);
+      const before = record(player, Math.round(share * steps[b - 1].transition.duration / FRAME));
+      player.goToStep(c - 1);
+      const after = record(player), shots = [...before.slice(-WINDOW - 1, -1), ...after], { camera, gaze } = backtracks(shots);
+      for (const [name, times] of [['caméra', camera], ['regard', gaze]] as const) {
+        expect(times.length, `${what} : ${name}, à ${times.map((t) => t.toFixed(2)).join(' et ')} s`).toBeLessThanOrEqual(1);
+        if (times.length) expect(times[0], `${what} : ${name}`).toBeLessThan(1.5);
+      }
+      for (const key of KEYS) expect(wavers(shots, key), `${what}, ${key}`).toBeLessThanOrEqual(1);
+      // La première image prolonge le mouvement : ni arrêt, ni bond.
+      const { moves, turns } = motionOf([...before.slice(-2), after[1]], 'fixed');
+      expect(distance(moves[0], moves[1]), what).toBeLessThan(0.25 * length(moves[0]) + 200);
+      expect(distance(turns[0], turns[1]), what).toBeLessThan(0.25 * length(turns[0]) + 2);
+    }
+  }, 60000);
+  it('ne relance pas un trajet demandé deux fois : un double clic vaut un clic', () => {
+    const once = playerAt(3), twice = playerAt(3);
+    once.goToStep(4); twice.goToStep(4); twice.goToStep(4);
+    for (let i = 0; i < 60; i++) { if (i === 12) twice.goToStep(4); expect(twice.update(FRAME)).toEqual(once.update(FRAME)); }
+    const still = playerAt(3);
+    still.goToStep(3);
+    expect(still.moving).toBe(false);
+  });
+});
+
+// ─── Regarder autour de soi dans une vue ────────────────────────────────────────────────────────────────────────
+describe('caméra déplacée dans une vue', () => {
+  const views = [...steps.map((s, i) => [s.id, (p: ReturnType<typeof createPlayer>) => p.jumpTo(i)] as const), ...points.map((p) => [p.id, (player: ReturnType<typeof createPlayer>) => { player.still = true; player.goToPoint(p.id); for (let i = 0; i < 60; i++) player.update(FRAME); player.still = false; }] as const)];
+  const arrive = (go: (p: ReturnType<typeof createPlayer>) => void): ReturnType<typeof createPlayer> => { const player = createPlayer(ark, steps, points, transitions); go(player); player.update(FRAME); return player; };
+  const gestures = [[0.03, 0, 0], [-0.03, 0, 0], [0, 0.03, 0], [0, -0.03, 0], [0, 0, 0.03], [0, 0, -0.03], [0.05, -0.02, -0.02], [0.4, 0.3, 0.1]] as const;
+
+  it.each(views)('%s : ne traverse ni paroi, ni sol, ni axe, quel que soit le geste', (id, go) => {
+    for (const [yaw, pitch, zoom] of gestures) {
+      const player = arrive(go), first = player.frame(), nearest = Math.min(0.8, 0.4 * ark.obstacleDistance(first.pose.position, first.pose.frame, first.state));
+      let before: Shot = first;
+      for (let i = 0; i < 150; i++) {
+        if (i < 120) player.orbit({ yaw, pitch, zoom });
+        const shot = player.update(FRAME), what = `${id}, geste ${yaw} ${pitch} ${zoom}, image ${i}`;
+        expect(fault(shot), what).toBeNull();
+        expect(ark.obstacleDistance(shot.pose.position, shot.pose.frame, shot.state), what).toBeGreaterThan(nearest);
+        // Le long d'un fond bombé, la corde entre deux images peut mordre la paroi ; traverser, ce serait changer de côté hors de l'ouverture.
+        const [a, b] = [before, shot].map((s) => convertPose(s.pose, 'body', s.state.rotation).position), lon = toPolar(b).lon;
+        if (!ark.inOpening(lon, shot.state)) expect(ark.region(b) === 'habitat', what).toBe(ark.region(a) === 'habitat');
+        before = shot;
+      }
+    }
+  }, 60000);
+  /** Profils des pièces fixes, dans le demi-plan (x, r) : pétales, bouclier d'eau, face et flanc de la glace. */
+  function fixedProfiles(state: ArkState): readonly (readonly [readonly [number, number], readonly [number, number]])[] {
+    const at = (named: string): readonly [number, number] => { const q = toPolar(ark.resolvePoint({ named, offset: [0, 0, 0] }, 'fixed', state)); return [q.x, q.r]; };
+    const root = at('attache_petale'), edge = at('bord_glace'), side = Math.sign(edge[0]), ends = [at('bord_jupe'), at('bord_cone')];
+    return [[root, at('bord_petale')], ...ends.map((end) => [[Math.sign(end[0]) * (size.halfLength + size.corollaClearance), size.corollaRadius], end] as const), [[edge[0], edge[1] * 0.5], edge], [[side * size.halfLength * 1.02, edge[1]], edge]];
+  }
+  const crosses = (a: readonly number[], b: readonly number[], c: readonly number[], d: readonly number[]): boolean => {
+    const side = (p: readonly number[], q: readonly number[], s: readonly number[]): number => Math.sign((q[0] - p[0]) * (s[1] - p[1]) - (q[1] - p[1]) * (s[0] - p[0]));
+    return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
+  };
+  it.each(views)('%s : poussée contre un obstacle, par rotation ou par zoom, n\'entre dans aucune pièce et s\'en dégage toujours', (id, go) => {
+    const pushes = [[0.03, 0, 0], [-0.03, 0, 0], [0, 0.03, 0], [0, -0.03, 0], [0, 0, 0.05], [0, 0, -0.05], [0.02, 0.02, 0.03], [-0.02, -0.02, 0.03]] as const;
+    for (const [yaw, pitch, zoom] of pushes) {
+      const player = arrive(go), start = player.frame(), profiles = fixedProfiles(start.state);
+      let last = toPolar(start.pose.position);
+      const step = (factor: number): void => {
+        player.orbit({ yaw: yaw * factor, pitch: pitch * factor, zoom: zoom * factor });
+        const shot = player.update(FRAME), now = toPolar(shot.pose.position);
+        expect(fault(shot), id).toBeNull();
+        for (const [c, d] of profiles) expect(crosses([last.x, last.r], [now.x, now.r], c, d), `${id}, geste ${yaw} ${pitch} ${zoom} : pièce traversée`).toBe(false);
+        last = now;
+      };
+      for (let i = 0; i < 200; i++) step(1);
+      const stuck = player.frame().pose, reach = distance(stuck.position, stuck.target);
+      for (let i = 0; i < 20; i++) step(-1);
+      for (let i = 0; i < 30; i++) step(0);
+      expect(distance(player.frame().pose.position, stuck.position) / reach, `${id}, geste ${yaw} ${pitch} ${zoom} : coincée`).toBeGreaterThan(0.01);
+    }
+  }, 60000);
+  it.each(views)('%s : un geste maintenu avance sans jamais revenir, freine, puis s\'arrête tout à fait', (id, go) => {
+    const holds = [[0.03, 0, 0], [-0.03, 0, 0], [0, 0.03, 0], [0, -0.03, 0], [0, 0, 0.05], [0, 0, -0.05], [0.02, 0.02, 0.03], [-0.02, -0.02, 0.03], [0.02, -0.02, -0.02], [-0.004, 0.006, 0.01]] as const;
+    for (const [yaw, pitch, zoom] of holds) {
+      const player = arrive(go), { state } = player.frame(), margin = Math.min(1.5, ark.obstacleDistance(player.frame().pose.position, player.frame().pose.frame, state) / 2), what = `${id}, geste ${yaw} ${pitch} ${zoom}`;
+      let { position } = player.frame().pose, before: Vec3 = [0, 0, 0], stopped = false, fastest = 0;
+      for (let i = 0; i < 500; i++) {
+        player.orbit({ yaw, pitch, zoom });
+        const { pose } = player.update(FRAME), move = sub(pose.position, position), step = length(move);
+        // Dans le référentiel de la vue : celui du corps qui tourne, s'il porte la caméra.
+        if (stopped) expect(pose.position, `${what}, image ${i} : repartie après l'arrêt`).toEqual(position);
+        expect(dot(move, before), `${what}, image ${i} : revenue en arrière`).toBeGreaterThanOrEqual(-1e-9);
+        if (zoom && !yaw) expect(-Math.sign(zoom) * dot(move, poseBasis(pose).forward), what).toBeGreaterThanOrEqual(-1e-6);
+        if (step === 0 && i > 0) {
+          stopped = true;
+          // Contre un obstacle, ou au bout de la course du zoom ou de l'inclinaison ; jamais d'arrêt brutal à pleine allure contre une paroi.
+          if (ark.obstacleDistance(pose.position, pose.frame, state) < 2 * margin) expect(length(before), `${what} : arrêt brutal`).toBeLessThan(0.3 * fastest + 1);
+        } else before = move;
+        fastest = Math.max(fastest, step); position = pose.position;
+      }
+      // Le geste inverse agit dès l'image suivante.
+      if (stopped) {
+        player.orbit({ yaw: -yaw, pitch: -pitch, zoom: -zoom });
+        expect(distance(player.update(FRAME).pose.position, position), `${what} : geste inverse`).toBeGreaterThan(0);
+      }
+    }
+  }, 60000);
+  it.each(views)('%s : après cent gestes au hasard, la caméra peut toujours bouger', (id, go) => {
+    const random = createRandom(hashString(id)), player = arrive(go);
+    for (let k = 0; k < 100; k++) {
+      const [yaw, pitch, zoom] = [0, 1, 2].map(() => 0.08 * (random() - 0.5));
+      for (let i = 0; i < 20; i++) { player.orbit({ yaw, pitch, zoom }); expect(fault(player.update(FRAME)), id).toBeNull(); }
+      if (k % 10) continue;
+      const moves = [[0.02, 0, 0], [-0.02, 0, 0], [0, 0.02, 0], [0, -0.02, 0], [0, 0, 0.02], [0, 0, -0.02]].map(([y, p, z]) => {
+        const { pose } = player.frame();
+        for (let i = 0; i < 10; i++) { player.orbit({ yaw: y, pitch: p, zoom: z }); player.update(FRAME); }
+        return distance(player.frame().pose.position, pose.position) / distance(pose.position, pose.target);
+      });
+      expect(Math.max(...moves), `${id}, après ${k + 1} gestes`).toBeGreaterThan(0.01);
+    }
+  }, 60000);
+  it('ramène au point libre le plus proche une caméra que l\'état a mise du mauvais côté', () => {
+    const wall = (base: Pose, zoom: number, state: ArkState): void => {
+      const orbit = createOrbit(ark), open: ArkState = { ...state, opening: { longitude: 60, width: 110 } };
+      orbit.add({ yaw: 0, pitch: 0, zoom });
+      // Corps ouvert : la caméra passe dans l'épaisseur. Il se referme : elle doit en sortir, et rester libre.
+      let pose = base;
+      for (let i = 0; i < 300; i++) pose = orbit.update(FRAME, base, open);
+      expect(ark.region(pose.position)).toBe('wall');
+      // En douceur : aucun bond d'une image à l'autre, et dans un seul sens.
+      const inWall = pose.position;
+      let last = inWall, way: Vec3 = [0, 0, 0];
+      for (let i = 0; i < 60; i++) {
+        pose = orbit.update(FRAME, base, state);
+        const move = sub(pose.position, last), whole = distance(pose.position, inWall);
+        expect(length(move)).toBeLessThan(5);
+        expect(dot(move, way)).toBeGreaterThanOrEqual(0);
+        last = pose.position; if (whole > 0) way = move;
+      }
+      expect(orbit.moving).toBe(false);
+      expect(ark.region(pose.position)).not.toBe('wall');
+      const before = pose.position;
+      orbit.add({ yaw: 0.2, pitch: 0, zoom: -zoom / 4 });
+      for (let i = 0; i < 60; i++) pose = orbit.update(FRAME, base, state);
+      expect(ark.region(pose.position)).not.toBe('wall');
+      expect(distance(pose.position, before)).toBeGreaterThan(10);
+    };
+    const middle = (size.seaRadius + size.radius) / 2, at = (r: number): Vec3 => polarPoint(0, r, 60);
+    wall({ position: at(4000), target: at(3000), up: [1, 0, 0], fov: 50, frame: 'body' }, Math.log((middle - 3000) / 1000), ark.stateAt(0));
+    wall({ position: at(6000), target: at(4000), up: [1, 0, 0], fov: 50, frame: 'body' }, Math.log((middle - 4000) / 2000), ark.stateAt(0));
+  });
+  const inside = [...steps.map((s, i) => [s.id, (p: ReturnType<typeof createPlayer>) => p.jumpTo(i), s.view] as const), ...points.map((p, i) => [p.id, views[steps.length + i][1], p.view] as const)].filter(([, , view]) => ark.region(ark.resolveView(view, ark.stateAt(0)).position) === 'habitat');
+  it.each(inside)('%s : le regard atteint le soleil intérieur, le sol d\'en face et ses pieds, sans que la caméra bouge', (id, go) => {
+    const player = arrive(go), { position } = player.frame().pose, q = toPolar(position);
+    const goals: readonly (readonly [string, Vec3])[] = [['soleil', [0, 0, 0]], ['sol d\'en face', polarPoint(q.x, size.seaRadius, q.lon + 180)], ['pieds', polarPoint(q.x, size.seaRadius, q.lon)]];
+    for (const [name, goal] of goals) {
+      // Comme le ferait une main : tourner la tête du côté du but, jusqu'à l'avoir au milieu de l'image.
+      for (let i = 0; i < 900; i++) {
+        const { forward, right, up } = poseBasis(player.frame().pose), to = sub(goal, position), ahead = dot(to, forward), yaw = Math.atan2(-dot(to, right), ahead), pitch = Math.atan2(dot(to, up), Math.hypot(ahead, dot(to, right)));
+        player.orbit({ yaw: 0, pitch: 0, zoom: 0, lookYaw: 0.1 * yaw, lookPitch: 0.1 * pitch }); player.update(FRAME);
+      }
+      const { pose } = player.frame(), to = sub(goal, pose.position);
+      expect(Math.acos(Math.min(1, dot(to, poseBasis(pose).forward) / length(to))) * 180 / Math.PI, `${id}, ${name}`).toBeLessThan(4);
+      expect(distance(pose.position, position), id).toBeLessThan(1e-9);
+    }
+  }, 60000);
+  it.each(inside)('%s : on peut s\'éloigner assez pour voir le pays entier', (id, go) => {
+    const player = arrive(go), start = player.frame().pose;
+    // Lever la tête vers l'axe, puis s'en approcher : du sol jusqu'au milieu de l'arche.
+    for (let i = 0; i < 300; i++) { player.orbit({ yaw: 0, pitch: 0, zoom: 0, lookPitch: 0.03 }); player.update(FRAME); }
+    for (let i = 0; i < 400; i++) { player.orbit({ yaw: 0, pitch: 0, zoom: -0.03 }); expect(fault(player.update(FRAME)), id).toBeNull(); }
+    // Jusqu'au milieu, ou jusqu'à ce qui s'y trouve au-dessus de lui : soleil, fond du corps.
+    const { pose, state } = player.frame(), high = toPolar(pose.position).r;
+    expect(high < 3600 || createRoom(ark)(pose.position, pose.frame, state) < 4, `${id}, à ${high.toFixed(0)} m de l'axe`).toBe(true);
+    expect(high, id).toBeLessThan(toPolar(start.position).r);
+  }, 60000);
+  it.each(views)('%s : se déplace de côté comme la main, sans rien traverser', (id, go) => {
+    for (const [x, y] of [[0.02, 0], [-0.02, 0], [0, 0.02], [0, -0.02]] as const) {
+      const player = arrive(go), start = player.frame().pose, { right, up } = poseBasis(start);
+      player.orbit({ yaw: 0, pitch: 0, zoom: 0, panX: x, panY: y });
+      const first = player.update(FRAME), move = sub(first.pose.position, start.position);
+      if (length(move) > 0) expect(dot(move, right) * -x + dot(move, up) * y, id).toBeGreaterThan(0);
+      expect(distance(sub(first.pose.target, first.pose.position), sub(start.target, start.position)), id).toBeLessThan(1e-6);
+      for (let i = 0; i < 200; i++) { player.orbit({ yaw: 0, pitch: 0, zoom: 0, panX: x, panY: y }); expect(fault(player.update(FRAME)), id).toBeNull(); }
+    }
+  }, 60000);
+  it('tourne autour du sujet, à la même distance, et s\'en approche', () => {
+    const player = arrive((p) => p.jumpTo(0)), { pose } = player.frame(), away = distance(pose.position, pose.target);
+    player.orbit({ yaw: 0.5, pitch: 0, zoom: 0 }); for (let i = 0; i < 90; i++) player.update(FRAME);
+    const turned = player.frame().pose;
+    expect(turned.target).toEqual(pose.target);
+    expect(distance(turned.position, turned.target)).toBeCloseTo(away, 3);
+    expect(Math.acos(dot(sub(turned.position, pose.target), sub(pose.position, pose.target)) / away ** 2)).toBeCloseTo(0.5, 2);
+    player.orbit({ yaw: 0, pitch: 0, zoom: -0.5 }); for (let i = 0; i < 90; i++) player.update(FRAME);
+    expect(distance(player.frame().pose.position, pose.target)).toBeCloseTo(away * Math.exp(-0.5), 1);
+    player.orbit({ yaw: 0, pitch: 0, zoom: 50 }); for (let i = 0; i < 400; i++) player.update(FRAME);
+    expect(length(player.frame().pose.position)).toBeLessThan(1.7e5);
+  });
+  it('reste emportée par le corps qui tourne', () => {
+    const index = steps.findIndex((s) => s.view.frame === 'body'), player = arrive((p) => p.jumpTo(index));
+    player.orbit({ yaw: 0.2, pitch: 0, zoom: 0.1 }); for (let i = 0; i < 90; i++) player.update(FRAME);
+    const a = player.frame(); for (let i = 0; i < 120; i++) player.update(FRAME);
+    const b = player.frame();
+    expect(b.pose.frame).toBe('body');
+    expect(b.pose).toEqual(a.pose);
+    expect(b.state.rotation).toBeGreaterThan(a.state.rotation);
+  });
+  it('sans geste, rend la pose de la vue, à l\'identique', () => {
+    const player = arrive((p) => p.jumpTo(2));
+    player.orbit({ yaw: 0, pitch: 0, zoom: 0 }); player.recenter();
+    const { pose, state, adjusted } = player.update(FRAME);
+    expect(adjusted).toBe(false);
+    expect(pose).toEqual(ark.resolveView(steps[2].view, state));
+  });
+  it.each(views)('%s : revient au cadrage exact, sans saut ni obstacle', (id, go) => {
+    const player = arrive(go), wanted = player.frame().pose;
+    for (let i = 0; i < 40; i++) { player.orbit({ yaw: 0.04, pitch: -0.01, zoom: 0.01 }); player.update(FRAME); }
+    for (let i = 0; i < 60; i++) player.update(FRAME);
+    expect(player.frame().adjusted, id).toBe(true);
+    player.recenter();
+    for (let i = 0; i < 400 && (player.moving || player.adjusting); i++) expect(fault(player.update(FRAME)), id).toBeNull();
+    const { pose, adjusted } = player.update(FRAME);
+    expect(adjusted).toBe(false);
+    expect(distance(pose.position, wanted.position), id).toBeLessThan(1e-6);
+  });
+  it('part de la pose où l\'on est, sans à-coup, même en plein geste ; et revenir à l\'étape en cours recadre', () => {
+    const player = arrive((p) => p.jumpTo(1));
+    for (let i = 0; i < 30; i++) { player.orbit({ yaw: 0.02, pitch: 0, zoom: 0 }); player.update(FRAME); }
+    const a = fixed(player.frame()).position, b = fixed(player.update(FRAME)).position;
+    player.goToStep(2);
+    const c = fixed(player.update(FRAME)).position;
+    expect(distance(sub(c, b), sub(b, a))).toBeLessThan(0.3 * distance(a, b) + 4);
+    while (player.moving) player.update(FRAME);
+    expect(player.frame().pose).toEqual(ark.resolveView(steps[2].view, player.frame().state));
+    player.orbit({ yaw: 0.3, pitch: 0, zoom: 0 }); for (let i = 0; i < 60; i++) player.update(FRAME);
+    player.goToStep(2); for (let i = 0; i < 400 && (player.moving || player.adjusting); i++) player.update(FRAME);
+    expect(player.frame().pose).toEqual(ark.resolveView(steps[2].view, player.frame().state));
+  });
+  it('ignore les gestes pendant un trajet', () => {
+    const moved = playerAt(0), plain = playerAt(0);
+    moved.goToStep(1); plain.goToStep(1);
+    for (let i = 0; i < 60; i++) { moved.orbit({ yaw: 0.1, pitch: 0.1, zoom: 0.1 }); expect(moved.update(FRAME)).toEqual(plain.update(FRAME)); }
+  });
+});
+
+// ─── Rythme ─────────────────────────────────────────────────────────────────────────────────────────────────────
+const playback = JSON.parse(readFileSync(new URL('../genere/lecture.json', import.meta.url), 'utf8')) as PlaybackSettings;
+
+describe('temps de lecture', () => {
+  const rule: PlaybackSettings = { ...playback, wordsPerMinute: 120, margin: 3, minimum: 7 };
+  it('compte les mots comme on les lit', () => {
+    expect(countWords('')).toBe(0);
+    expect(countWords('Un pays enroulé : trente et un kilomètres !')).toBe(7);
+    expect(countWords('Il pèse 25 000 tonnes')).toBe(4);
+    expect(countWords('en 2005 800 personnes')).toBe(4);
+  });
+  it('suit la longueur du texte, avec une marge et un minimum', () => {
+    expect(readingTime('mot '.repeat(60), rule)).toBe(33);
+    expect(readingTime('mot '.repeat(120), rule)).toBe(63);
+    expect(readingTime('mot', rule)).toBe(7);
+  });
+  it('donne à chaque étape, dans chaque langue, une attente raisonnable', () => {
+    for (const step of steps) for (const language of ['fr', 'en'] as const) {
+      const wait = stepWait(step, language, playback);
+      expect(wait, `${step.id}, ${language}`).toBeGreaterThanOrEqual(playback.minimum);
+      expect(wait, `${step.id}, ${language}`).toBeLessThan(45);
+    }
+  });
+});
+
+describe('lecture automatique', () => {
+  const at = (step: number, more: Partial<{ arrived: boolean; reading: boolean; wait: number }> = {}) => ({ step, arrived: true, reading: false, wait: 2, ...more });
+  const run = (auto: ReturnType<typeof createAutoplay>, seconds: number, now: ReturnType<typeof at>): boolean => { for (let t = 0; t < seconds - 1e-9; t += 0.25) if (auto.update(0.25, now)) return true; return false; };
+  it('attend d\'être arrivée, puis le temps de lecture, et demande la suite une seule fois', () => {
+    const auto = createAutoplay(3);
+    expect(run(auto, 60, at(0, { arrived: false }))).toBe(false);
+    expect(auto.waiting).toBe(false);
+    expect(run(auto, 1.75, at(0))).toBe(false);
+    expect([auto.waiting, auto.spent, auto.wait]).toEqual([true, 1.75, 2]);
+    expect(auto.update(0.25, at(0))).toBe(true);
+    expect(auto.update(0.25, at(1, { arrived: false }))).toBe(false);
+    expect(auto.spent).toBe(0);
+  });
+  it('suspend le compte pendant la lecture, et le reprend où il en était', () => {
+    const auto = createAutoplay(3);
+    run(auto, 1, at(0));
+    expect(run(auto, 60, at(0, { reading: true }))).toBe(false);
+    expect([auto.playing, auto.held, auto.spent]).toEqual([true, true, 1]);
+    expect(run(auto, 1, at(0))).toBe(true);
+  });
+  it('en pause, ne repart que si on le demande, et recompte alors tout le temps de lecture', () => {
+    const auto = createAutoplay(3);
+    run(auto, 1.5, at(0)); auto.pause();
+    expect(run(auto, 60, at(0))).toBe(false);
+    expect(run(auto, 60, at(1))).toBe(false);
+    auto.toggle();
+    expect(run(auto, 1.75, at(1))).toBe(false);
+    expect(run(auto, 0.25, at(1))).toBe(true);
+    expect(createAutoplay(3, false).playing).toBe(false);
+  });
+  it('s\'arrête à la dernière étape', () => {
+    const auto = createAutoplay(2);
+    expect(run(auto, 60, at(1, { arrived: false }))).toBe(false);
+    expect(auto.playing).toBe(true);
+    expect(run(auto, 60, at(1))).toBe(false);
+    expect([auto.playing, auto.ended]).toEqual([false, true]);
+    auto.play();
+    expect(run(auto, 2, at(0))).toBe(true);
+  });
+  it('enchaîne tout le parcours, dans l\'ordre, chaque texte affiché le temps prévu', () => {
+    const player = createPlayer(ark, steps, points, transitions), auto = createAutoplay(steps.length), rested: number[] = [];
+    let index = 0, rest = 0;
+    for (let t = 0; t < 900 && !auto.ended; t += 0.05) {
+      player.update(0.05);
+      if (!player.moving && auto.playing) rest += 0.05;
+      if (auto.update(0.05, { step: index, arrived: !player.moving, reading: false, wait: stepWait(steps[index], 'fr', playback) })) { rested.push(rest); rest = 0; player.goToStep(++index); }
+    }
+    expect([index, auto.ended]).toEqual([steps.length - 1, true]);
+    rested.forEach((seconds, i) => expect(Math.abs(seconds - stepWait(steps[i], 'fr', playback)), steps[i].id).toBeLessThan(0.11));
+  });
+});
+
+describe('vitesse des animations', () => {
+  it.each(PACES)('%s : durée des trajets divisée d\'autant, sans obstacle ni aller-retour, le corps à sa vitesse', (pace) => {
+    const factor = playback.paces[pace];
+    for (let index = 1; index < steps.length; index++) {
+      const player = playerAt(index - 1), from = player.frame().state.rotation;
+      player.pace = factor; player.goToStep(index);
+      const shots = record(player), what = `${steps[index].id}, ${pace}`, seconds = (shots.length - 1) * FRAME;
+      expect(Math.abs(seconds - steps[index].transition.duration / factor), what).toBeLessThan(2 * FRAME);
+      expect(shots[shots.length - 1].state.rotation - from, what).toBeCloseTo(ark.degreesPerSecond * seconds, 3);
+      for (const shot of shots) expect(fault(shot), what).toBeNull();
+      expect(backtracks(shots), what).toEqual({ camera: [], gaze: [] });
+    }
+  }, 60000);
+});
+
+describe('trajet arrêté en chemin', () => {
+  it.each([0.1, 0.35, 0.6, 0.9])('à %f du trajet : tout s\'arrête sauf le corps, sans paroi sur la caméra, et la reprise arrive au cadrage', (share) => {
+    for (let index = 1; index < steps.length; index++) {
+      const player = playerAt(index - 1), { id, transition } = steps[index];
+      player.goToStep(index);
+      record(player, Math.round(share * transition.duration / FRAME));
+      player.halt();
+      expect([player.moving, player.halted], id).toEqual([false, true]);
+      const stopped = player.frame();
+      for (let i = 0; i < 600; i++) expect(fault(player.update(FRAME)), id).toBeNull();
+      const { pose, state } = player.frame();
+      expect(pose, id).toEqual(stopped.pose);
+      expect({ ...state, rotation: 0 }, id).toEqual({ ...stopped.state, rotation: 0 });
+      expect(state.rotation - stopped.state.rotation, id).toBeCloseTo(ark.degreesPerSecond * 10, 3);
+      player.goToStep(index);
+      expect(player.moving, id).toBe(true);
+      for (const shot of record(player)) expect(fault(shot), id).toBeNull();
+      expect(player.frame().pose, id).toEqual(ark.resolveView(steps[index].view, player.frame().state));
+      expect(player.halted).toBe(false);
+    }
+  }, 60000);
+  it('n\'a pas d\'effet à l\'arrêt ; Suivant repart de là', () => {
+    const player = playerAt(1);
+    player.halt();
+    expect(player.halted).toBe(false);
+    player.goToStep(2); record(player, 120); player.halt(); player.goToStep(3);
+    record(player);
+    expect(player.place).toEqual({ kind: 'step', index: 3 });
+    expect(player.frame().pose).toEqual(ark.resolveView(steps[3].view, player.frame().state));
   });
 });

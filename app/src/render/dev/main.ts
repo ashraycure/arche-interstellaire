@@ -4,7 +4,7 @@
 //   &tourne=1 : le corps tourne, cent fois plus vite qu'en vrai
 //
 // outils/controler-rendu.mjs et outils/vues-rendu.mjs s'en servent par window.__rendu. Cette page n'entre pas dans le site construit.
-import type { ArkState, Instances, Mesh, Part, Pose, QualityLevel, StateSpec, Vec3, ViewerInfo } from '../../app/contracts.ts';
+import type { ArkState, ChromeInsets, Instances, LabelPlacement, Mesh, Part, Pose, QualityLevel, StateSpec, Vec3, ViewerInfo } from '../../app/contracts.ts';
 import { loadDataset } from '../../data/index.ts';
 import { createArk, type Ark } from '../../model/index.ts';
 import type { Fault } from '../materials/index.ts';
@@ -65,11 +65,63 @@ const hooks = {
     copy.drawImage(canvas, 0, 0);
     return points.map(([u, v]) => [...copy.getImageData(Math.floor(u * canvas.width), Math.floor(v * canvas.height), 1, 1).data].slice(0, 3));
   },
+  /** Dessine deux poses et compare un rectangle de l'image, en pixels : pire écart (niveaux), et pixels allumés dans la première. */
+  async compare(first: Pose, second: Pose, state: StateSpec, [x, y, w, h]: readonly [number, number, number, number]) {
+    const copy = new OffscreenCanvas(canvas.width, canvas.height).getContext('2d', { willReadFrequently: true })!, seen: Uint8ClampedArray[] = [];
+    for (const pose of [first, second]) { await hooks.show(pose, ark.resolveState(state)); copy.drawImage(canvas, 0, 0); seen.push(copy.getImageData(x, y, w, h).data); }
+    let worst = 0, lit = 0;
+    for (let i = 0; i < seen[0].length; i += 4) { let level = 0; for (let k = 0; k < 3; k++) { worst = Math.max(worst, Math.abs(seen[0][i + k] - seen[1][i + k])); level = Math.max(level, seen[0][i + k]); } if (level > 8) lit++; }
+    return { worst, lit };
+  },
+  /** Élément de la pièce sous un point de l'écran, sans égard à ce qui était désigné avant. */
+  async elementAt(x: number, y: number) { (viewer as unknown as { held: string | null }).held = null; const hit = await viewer!.pick(x, y); return hit && { element: hit.element, part: hit.part }; },
+  /** Pixels franchement orange de la dernière image : contours de la mise en avant. */
+  orange(): number {
+    const copy = new OffscreenCanvas(canvas.width, canvas.height).getContext('2d')!;
+    viewer!.render(0);
+    copy.drawImage(canvas, 0, 0);
+    const d = copy.getImageData(0, 0, canvas.width, canvas.height).data;
+    let n = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i] > 200 && Math.abs(d[i + 1] - 138) < 30 && Math.abs(d[i + 2] - 61) < 40) n++;
+    return n;
+  },
+  /** Changements d'élément désigné sous des pointeurs immobiles, le corps tournant. */
+  async steadiness(points: readonly (readonly [number, number])[], images: number): Promise<number> {
+    let changes = 0;
+    for (const [x, y] of points) {
+      let last: string | null | undefined;
+      for (let k = 0; k < images; k++) {
+        viewer!.setState(ark.advanceRotation(viewer!.state, 1 / 10)); viewer!.render(0);
+        const now = (await viewer!.pick(x, y))?.element ?? null;
+        if (last !== undefined && now !== last) changes++;
+        last = now;
+      }
+    }
+    return changes;
+  },
+  /** Éléments désignés, dans l'ordre, par un pointeur qui va d'un point à l'autre. */
+  async sweep(from: readonly [number, number], to: readonly [number, number], steps: number): Promise<string[]> {
+    const seen: string[] = [];
+    for (let k = 0; k <= steps; k++) { const name = (await viewer!.pick(from[0] + (to[0] - from[0]) * k / steps, from[1] + (to[1] - from[1]) * k / steps))?.element ?? '—'; if (name !== seen.at(-1)) seen.push(name); }
+    return seen;
+  },
   /** Programmes compilés depuis la création du moteur : membre interne, lu ici pour les seuls contrôles. */
   programs: (): number => Object.keys((viewer as unknown as { engine: { _compiledEffects: object } }).engine._compiledEffects).length,
   setQuality(level: QualityLevel) { viewer!.setQuality(level); },
+  setInsets(insets: ChromeInsets) { viewer!.setInsets(insets); },
+  highlight(element: string | null) { viewer!.highlight(element); },
+  /** Ancrages pour la dernière image, et durée moyenne (µs) d'un appel répété `again` fois. */
+  anchors(elements: readonly string[], again = 0) {
+    const out: LabelPlacement[] = [];
+    viewer!.anchors(elements, out);
+    const start = performance.now();
+    for (let k = 0; k < again; k++) { viewer!.render(0); viewer!.anchors(elements, out); }
+    const both = performance.now();
+    for (let k = 0; k < again; k++) viewer!.render(0);
+    return { placements: out, cost: again ? (2 * both - start - performance.now()) / again * 1000 : 0 };
+  },
   resize(width: number, height: number) { viewer!.resize(width, height, 1); },
-  setAir(extinction: number, radius: number, halfLength: number) { viewer!.shared.setAir(extinction, radius, halfLength); },
+  setAir(extinction: Vec3, radius: number, halfLength: number) { viewer!.shared.setAir(extinction, radius, halfLength); },
   /** Travail de la page (ms) et intervalles d'une suite d'images, le corps tournant et la caméra avançant un peu. */
   async measure(name: string, frames: number) {
     await hooks.showView(name);

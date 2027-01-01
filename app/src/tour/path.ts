@@ -2,7 +2,7 @@
 // Tous les obstacles du modèle étant de révolution, éviter une collision dans ce demi-plan suffit ; le relief, lui, est revérifié en volume.
 import type { ArkState, Frame, Route, Vec3 } from '../app/contracts.ts';
 import type { Ark } from '../model/index.ts';
-import { clamp, lerp, polarPoint } from '../model/index.ts';
+import { clamp, lerp, polarPoint, wrapDegrees } from '../model/index.ts';
 
 /** Point du demi-plan : position le long de l'axe, distance à l'axe. */
 export type Flat = readonly [x: number, r: number];
@@ -30,6 +30,10 @@ const FAR = 2500;
 const SLOWEST = 6;
 /** Part du changement de longitude faite pendant les premier et dernier tronçons, près du sol. */
 const LOW_LEG_TURN = [0.3, 0.1, 0];
+/** Dedans : au plus court, sinon au-dessus des reliefs, en restant à cette part de la demi-longueur : jusqu'à l'aplomb de la porte, ou plus loin des fonds. */
+const CRUISES = [null, 0.5, 0.45];
+/** Distance au bord du secteur ouvert, en degrés, en deçà de laquelle un bout du trajet passe par le milieu de la porte. */
+const DOOR_EDGE = 8;
 
 const flatDistance = (a: Flat, b: Flat): number => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const mix = (a: Flat, b: Flat, t: number): Flat => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
@@ -38,7 +42,7 @@ export function createPlanner(ark: Ark) {
   const { size, settings, sourceRadius } = ark.geometry;
   const L = size.halfLength, R = size.radius, gap = (size.hubOuter + size.neckRadius) / 2;
   const reach = size.flipRadius + size.petalLength, mouth = size.neckHalf + size.hubOuter, rim = L + size.corollaClearance / 2;
-  const air = size.seaRadius - size.reliefHeight;
+  const air = size.seaRadius - size.reliefHeight, doorWidth = settings.defaultOpening.width;
 
   /** Lieux de passage connus : tour du vaisseau au large et au ras de la coque, creux des fonds, col, volume d'air. */
   const outsideNodes: Flat[] = [-1, 1].flatMap((s): Flat[] => [
@@ -149,8 +153,8 @@ export function createPlanner(ark: Ark) {
         const goal = u * whole;
         let lo = 0, hi = SAMPLES;
         while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (time[mid] <= goal) lo = mid; else hi = mid; }
-        // Cubique d'Hermite sur la réciproque : la vitesse reste continue d'un échantillon à l'autre.
-        const h = time[lo + 1] - time[lo], t = (goal - time[lo]) / h, a = h / slowness[lo], b = h / slowness[lo + 1];
+        // Cubique d'Hermite sur la réciproque : la vitesse reste continue d'un échantillon à l'autre. Pentes bornées à 3, sans quoi elle reviendrait en arrière.
+        const h = time[lo + 1] - time[lo], t = (goal - time[lo]) / h, a = Math.min(3, h / slowness[lo]), b = Math.min(3, h / slowness[lo + 1]);
         return blendAt((lo + (t ** 3 - 2 * t * t + t) * a + (3 * t * t - 2 * t ** 3) + (t ** 3 - t * t) * b) / SAMPLES);
       },
     };
@@ -161,20 +165,31 @@ export function createPlanner(ark: Ark) {
    * `lonBody` : longitude d'un point de passage dans le repère du corps, au milieu du trajet, sans saut d'un tour.
    */
   function* plans(stops: readonly Anchor[], lonBody: (anchors: readonly Anchor[]) => number[], states: readonly ArkState[], openLon: number, mode: Route): Generator<Path> {
+    if (yield* plansThrough(stops, lonBody, states, openLon, mode, true)) yield* plansThrough(stops, lonBody, states, openLon, mode, false);
+  }
+  /** `short` : un bout déjà dans l'embrasure tient lieu de porte ; sinon on passe toujours par les deux côtés. Rend vrai si cela s'est présenté. */
+  function* plansThrough(stops: readonly Anchor[], lonBody: (anchors: readonly Anchor[]) => number[], states: readonly ArkState[], openLon: number, mode: Route, short: boolean): Generator<Path, boolean> {
     const clearance = clearanceOf(states), sheltered = clearanceOf(states.slice(-1)), inHabitat = (a: Anchor): boolean => ark.region(polarPoint(a.at[0], a.at[1], 0)) === 'habitat';
     const inWall = (a: Anchor): boolean => ark.region(polarPoint(a.at[0], a.at[1], 0)) === 'wall';
+    const stopLons = lonBody(stops);
     // Points de passage : ceux du contenu, plus la porte entre dehors et dedans, plus le col si on le demande.
     const anchors: Anchor[] = [stops[0]];
-    let doorStart: number | null = null;
+    let doorStart: number | null = null, shortened = false;
     for (let i = 1; i < stops.length; i++) {
       const a = stops[i - 1], b = stops[i], aIn = inHabitat(a), bIn = inHabitat(b);
       const [outer, inner] = door((aIn ? a : b).at[0]);
+      /** Un bout déjà dans le secteur à ouvrir, entre les deux côtés de la porte : il en tient lieu. Y passer ferait faire un aller-retour. */
+      const atDoor = (k: number, [x, r]: Flat): boolean => short && r > inner[1] && r < outer[1] && Math.abs(x) < L / 2 && Math.abs(wrapDegrees(stopLons[k] - openLon)) < doorWidth / 2 - DOOR_EDGE;
       const gate = (at: Flat): Anchor => ({ at, lon: openLon, frame: 'body' });
       // Un bout pris dans l'épaisseur de la coque ouverte en sort d'abord, du côté où l'on va.
       if (inWall(a)) { doorStart = anchors.length - 1; anchors.push({ at: bIn ? [a.at[0], inner[1]] : [a.at[0], outer[1]], lon: a.lon, frame: a.frame }); }
       else if (inWall(b)) { doorStart = anchors.length; anchors.push({ at: aIn ? [b.at[0], inner[1]] : [b.at[0], outer[1]], lon: b.lon, frame: b.frame }); }
-      else if (aIn !== bIn) { doorStart = anchors.length; anchors.push(...(aIn ? [gate(inner), gate(outer)] : [gate(outer), gate(inner)])); }
-      else if (mode === 'axe' && !aIn && i === 1) {
+      else if (aIn !== bIn) {
+        const first = atDoor(i - 1, a.at), last = atDoor(i, b.at);
+        shortened ||= first || last;
+        doorStart = anchors.length - (first ? 1 : 0);
+        anchors.push(...(first ? [] : [gate(aIn ? inner : outer)]), ...(last ? [] : [gate(aIn ? outer : inner)]));
+      } else if (mode === 'axe' && !aIn && i === 1) {
         const side = a.at[0] <= b.at[0] ? 1 : -1;
         for (const s of [-side, side]) anchors.push({ at: [s * size.neckHalf, gap], lon: a.lon, frame: a.frame });
       }
@@ -186,16 +201,16 @@ export function createPlanner(ark: Ark) {
       if (!known.has(leg)) known.set(leg, route(anchors[leg].at, anchors[leg + 1].at, lons[leg], inside, inside ? sheltered : clearance));
       return known.get(leg) ?? null;
     };
-    for (const lowTurn of LOW_LEG_TURN) for (const cruise of [false, true]) {
+    for (const lowTurn of LOW_LEG_TURN) for (const cruise of CRUISES) {
       const vertices: Vertex[] = [{ at: anchors[0].at, leg: 0, share: 0 }];
       let doorVertex: number | null = null, blocked = false;
       for (let leg = 0; leg < anchors.length - 1 && !blocked; leg++) {
         const a = anchors[leg], b = anchors[leg + 1], inside = inHabitat(a) || inHabitat(b);
         let line: Flat[] | null;
         if (leg === doorStart) { doorVertex = vertices.length - 1; line = [a.at, b.at]; }
-        else if (inside && cruise) {
+        else if (inside && cruise !== null) {
           // Monter au-dessus des reliefs, tourner, redescendre.
-          const high = Math.min(a.at[1], b.at[1], air * 0.93), x = (v: Flat): number => clamp(v[0], -L * 0.45, L * 0.45);
+          const high = Math.min(a.at[1], b.at[1], air * 0.93), x = (v: Flat): number => clamp(v[0], -L * cruise, L * cruise);
           line = [a.at, [lerp(x(a.at), x(b.at), 0.2), high], [lerp(x(a.at), x(b.at), 0.8), high], b.at];
         } else line = routeOf(leg, inside);
         if (!line) { blocked = true; break; }
@@ -206,8 +221,9 @@ export function createPlanner(ark: Ark) {
         line.slice(1).forEach((at, i) => { run += pieces[i]; vertices.push({ at, leg, share: i === line.length - 2 ? 1 : run / sum }); });
       }
       if (!blocked) yield shape(anchors, vertices, (v) => lerp(lons[v.leg], lons[Math.min(v.leg + 1, lons.length - 1)], v.share), clearance, doorVertex);
-      if (!variants) return;
+      if (!variants) return shortened;
     }
+    return shortened;
   }
 
   /** Longitude du secteur à ouvrir : celui de l'arrivée, sinon celui du départ, sinon celui par défaut. */
@@ -216,7 +232,7 @@ export function createPlanner(ark: Ark) {
     return (open ?? { opening: settings.defaultOpening }).opening.longitude;
   }
 
-  return { plans, openingLongitude, doorWidth: settings.defaultOpening.width };
+  return { plans, openingLongitude, doorWidth };
 }
 export type Planner = ReturnType<typeof createPlanner>;
 
