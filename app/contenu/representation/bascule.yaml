@@ -1,12 +1,20 @@
 # Passage de la corolle à la proue : découpage de la variable « bascule », de 0 (poupe) à 1 (proue).
-# Le mouvement est celui de docs/arche/09-corolle-mat-et-palier.md, « Comment le projet l'anime » ; les durées relatives
-# sont des choix de dessin. Tous les pétales vont ensemble.
+# Le mouvement des pétales est celui de docs/arche/09-corolle-mat-et-palier.md, « Comment le projet l'anime » ; l'ordre, le trajet de la sphère
+# et les durées relatives sont des choix du projet, avec leurs raisons dans docs/projet/briefs/2.4-pieces/choix-t.md. Tous les pétales vont ensemble.
+#
+# Trois temps. Chacun finit avant que le suivant commence : c'est ce qui évite aux pièces de se traverser (tests/bascule.test.ts).
+# 1. Tout se détend.
 bouclier_vidange: [0, 0.08]       # le bouclier d'eau se vide, pour laisser passer les pétales
 ecartement: [0, 0.10]             # le petit bord des pétales s'écarte du corps ; les haubans rentrent
+haubans_glace_detente: [0, 0.10]  # les haubans de proue rentrent ; télescopes et radars se rangent
+# 2. Tout se croise, moteurs éteints : la corolle vers la proue, la glace et la sphère vers la poupe.
 glissement: [0.10, 0.62]          # le petit bord longe le corps, de l'arrière vers l'avant, et le pétale pivote
 retournement: [0.24, 0.48]        # le pétale tourne d'un demi-tour sur sa longueur : ses moteurs regardent alors vers l'avant
+glace: [0.12, 0.60]               # la glace passe bloc par bloc de la proue à la poupe
+sphere: [0.10, 0.62]              # la sphère des métaux passe par le dehors, entre deux pétales
+sphere_longitude: 90              # degrés ; elle prend le vide le plus proche. 90 : le côté des vues du dehors
+# 3. Tout se retend, chacun à son nouveau bout.
 pose: [0.62, 0.70]                # le petit bord revient contre le corps ; les haubans ressortent
 bouclier_remplissage: [0.68, 0.80]
-glace: [0.78, 0.94]               # la glace passe bloc par bloc de la proue à la poupe
-sphere: [0.80, 1]                 # la sphère des métaux suit l'axe
+haubans_glace_tension: [0.70, 1]  # les haubans de la glace se nouent à la sphère, à la poupe
 duree_ans: 1                      # sur la frise, juste avant le freinage ; l'auteur parle de quelques mois

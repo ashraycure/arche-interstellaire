@@ -192,14 +192,14 @@ export function mastParts({ geometry, flip, drawing, detailReach }: Workshop, ma
   const smoothPile = (b: Builder, d: Detail): void => { const around = Math.max(12, d.count('sphereAround')), r = R - ingot / 4; pebble(b, [r, r, r], around, Math.ceil(around / 2)); };
   const spherePlace = { on: ['flip'] as const, list: (state: ArkState) => [{ id: 'metal-sphere', anchor: flip.spherePosition(state.flip) }] };
   const netRadius = draw('filet_cable'), netR = R + netRadius, meridians = draw('filet_mailles') * n('arche.symetrie'), rows = draw('filet_rangs'), arcs = draw('filet_segments'), shaft = draw('mandrin_rayon') * R;
-  /** Une maille du filet, du fût au fût, et sa part des parallèles ; le reste s'en déduit par un tour. */
+  /** Le filet, autour de la sphère : pour chaque méridien, sa maille du fût au fût et sa part des parallèles. */
   const netPoint = (angle: number, lon: number): Vec3 => polarPoint(netR * Math.cos(angle), netR * Math.sin(angle), lon), pole = Math.asin(shaft / netR);
   /** Un brin, un peu plus long que son écart : deux brins qui se suivent ferment leur angle. */
   const strand = (a: Vec3, z: Vec3): InstanceSpec => { const more = scale(normalize(sub(z, a)), netRadius / 2); return cableBetween('', sub(a, more), add(z, more), netRadius); };
-  const net: readonly InstanceSpec[] = [
-    ...Array.from({ length: arcs }, (_, k) => strand(netPoint(lerp(pole, Math.PI - pole, k / arcs), 0), netPoint(lerp(pole, Math.PI - pole, (k + 1) / arcs), 0))),
-    ...Array.from({ length: rows }, (_, k) => { const a = lerp(pole, Math.PI - pole, (k + 1) / (rows + 1)); return strand(netPoint(a, 0), netPoint(a, 360 / meridians)); }),
-  ];
+  const net: readonly InstanceSpec[] = Array.from({ length: meridians }, (_, turn) => 360 * turn / meridians).flatMap((lon) => [
+    ...Array.from({ length: arcs }, (_, k) => strand(netPoint(lerp(pole, Math.PI - pole, k / arcs), lon), netPoint(lerp(pole, Math.PI - pole, (k + 1) / arcs), lon))),
+    ...Array.from({ length: rows }, (_, k) => { const a = lerp(pole, Math.PI - pole, (k + 1) / (rows + 1)); return strand(netPoint(a, lon), netPoint(a, lon + 360 / meridians)); }),
+  ]);
   /** Le fût va de la sphère à la boule de la pointe. Il dépasse des deux côtés : la sphère s'accroche à l'une ou à l'autre pointe. */
   const shaftEnd = Math.max(R + shaft, Math.abs(size.sphereX) - L - nodeRadius * 0.9);
 
@@ -245,7 +245,7 @@ export function mastParts({ geometry, flip, drawing, detailReach }: Workshop, ma
     make({
       id: 'metal-net', element: 'sphere_metaux', frame: 'fixed', material: 'mast-cable', thin: { radius: netRadius }, shape: { fill: unitCable },
       placement: {
-        on: ['flip'], around: ring(meridians, net.map((_, k) => (turn: number) => `net-${turn}-${k}`)),
+        on: ['flip'], around: ring(1, net.map((_, k) => () => `net-${Math.floor(k / (net.length / meridians))}-${k % (net.length / meridians)}`)),
         list: (state) => { const at = flip.spherePosition(state.flip); return net.map((cable) => ({ ...cable, anchor: add(cable.anchor!, at) })); },
       },
     }),

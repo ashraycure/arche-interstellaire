@@ -2,7 +2,7 @@
 // Mouvement du document 09, « Comment le projet l'anime » ; découpage dans contenu/representation/bascule.yaml.
 import type { Vec3 } from '../app/contracts.ts';
 import type { FlipTimeline, Span } from '../data/content.ts';
-import { add, clamp, cross, DEG, lerp, rotateAround, scale, smoothstep } from './math.ts';
+import { add, clamp, cross, DEG, lerp, rotateAround, scale, smoothstep, wrapDegrees } from './math.ts';
 import { polarPoint, radial, type LocalFrame } from './frames.ts';
 import type { Geometry } from './geometry.ts';
 
@@ -45,14 +45,33 @@ export function createFlip({ size, parameters }: Geometry, timeline: FlipTimelin
     ? { side: -1, extent: 1 - during(timeline.spread, flip) } : { side: 1, extent: during(timeline.settle, flip) });
   /** Part de la glace déjà passée à la poupe. */
   const iceTransfer = (flip: number): number => clamp((flip - timeline.ice[0]) / (timeline.ice[1] - timeline.ice[0]), 0, 1);
-  /** Haubans de la glace : rentrés au début de son transfert, ressortis quand la sphère finit sa course. */
-  const iceStays = (flip: number): Rigging => {
-    const [start, end] = timeline.ice;
-    return flip < (start + end) / 2
-      ? { side: 1, extent: 1 - during([start, lerp(start, end, 0.25)], flip) } : { side: -1, extent: during([lerp(start, end, 0.75), 1], flip) };
-  };
-  const spherePosition = (flip: number): Vec3 => [size.sphereX * (1 - 2 * during(timeline.sphere, flip)), 0, 0];
+  /** Haubans de la glace : détendus avant que la sphère, où ils se nouent, quitte la proue ; retendus à la poupe quand elle y est. */
+  const iceStays = (flip: number): Rigging => (flip < timeline.iceStaysTighten[0]
+    ? { side: 1, extent: 1 - during(timeline.iceStaysSlacken, flip) } : { side: -1, extent: during(timeline.iceStaysTighten, flip) });
+  /** Ce que porte la face avant de la glace, télescopes et radars : rangé pendant que les haubans se détendent, avant que la glace parte. */
+  const iceGear = (flip: number): number => 1 - during(timeline.iceStaysSlacken, flip);
 
-  return { petalLongitude, corolla, petalFrame, waterShield, stays, iceTransfer, iceStays, spherePosition };
+  // ─── Trajet de la sphère des métaux ───
+  // Par l'axe, le palier, ses câbles et le mât lui barrent la route. Elle passe donc par le dehors, dans le plan du milieu d'un vide entre deux
+  // pétales : ils la croisent sans la toucher. Elle quitte l'axe droit vers le large, s'arrondit vers la poupe, longe la coque, et redescend.
+  const firstGap = firstLongitude + 180 / size.petalCount, gapStep = 360 / size.petalCount;
+  const sphereLongitude = firstGap + gapStep * Math.round(wrapDegrees(timeline.sphereLongitude - firstGap) / gapStep);
+  /** Rayon où elle longe la coque : celui du petit bord des pétales, ou plus loin si sa taille le demande. */
+  const cruise = Math.max(size.flipRadius, size.radius + size.corollaClearance + 2 * size.sphereRadius);
+  /** Rayon du virage : elle est à sa hauteur de croisière avant d'atteindre le bord du corps. */
+  const bend = Math.min(cruise, size.sphereX - size.halfLength), climb = cruise - bend, turn = bend * Math.PI / 2, halfWay = climb + turn + size.sphereX - bend;
+  /** Position sur la première moitié du trajet, à tant de mètres de la proue ; la seconde est son image dans un miroir. */
+  function departure(along: number): { x: number; r: number } {
+    if (along <= climb) return { x: size.sphereX, r: along };
+    if (along >= climb + turn) return { x: size.sphereX - bend - (along - climb - turn), r: cruise };
+    const angle = (along - climb) / bend;
+    return { x: size.sphereX - bend * (1 - Math.cos(angle)), r: climb + bend * Math.sin(angle) };
+  }
+  function spherePosition(flip: number): Vec3 {
+    const along = 2 * halfWay * during(timeline.sphere, flip), { x, r } = departure(Math.min(along, 2 * halfWay - along));
+    return polarPoint(along <= halfWay ? x : -x, r, sphereLongitude);
+  }
+
+  return { petalLongitude, corolla, petalFrame, waterShield, stays, iceTransfer, iceStays, iceGear, spherePosition };
 }
 export type Flip = ReturnType<typeof createFlip>;

@@ -75,9 +75,10 @@ export function shieldParts({ geometry, ice, flip, representation, drawing, deta
   const onIce = ({ name, count, circle, diameter, offset }: Dishes, unit: boolean) => ({
     on: ['ice', 'flip'] as const, around: ring(count, [(k) => `${name}-${k}`]),
     list(state: ArkState): InstanceSpec[] {
-      const { thickness: t } = ice.shape(remaining(state).bow);
-      if (t <= 0 || flip.iceTransfer(state.flip) > 0) return [];
-      const lon = 360 * offset / count, Y = radial(lon), f: LocalFrame = { position: polarPoint(edge + t + (unit ? lift : 0), circle, lon), X: [1, 0, 0], Y, Z: [0, -Y[2], Y[1]] }, s = unit ? diameter : 1;
+      const { thickness: t } = ice.shape(remaining(state).bow), gear = flip.iceGear(state.flip);
+      if (t <= 0 || gear <= 0) return [];
+      // En se rangeant, ils se réduisent au-dessus des gradins.
+      const lon = 360 * offset / count, Y = radial(lon), f: LocalFrame = { position: polarPoint(edge + t + benchHeight * (1 - gear) + (unit ? lift * gear : 0), circle, lon), X: [1, 0, 0], Y, Z: [0, -Y[2], Y[1]] }, s = (unit ? diameter : 1) * gear;
       return [{ id: name, anchor: f.position, quaternion: frameQuaternion(f), scale: [s, s, s] }];
     },
   });
