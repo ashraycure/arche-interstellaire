@@ -6,9 +6,10 @@ import { pointIn, polarPoint, radial, type LocalFrame } from '../frames.ts';
 import { frameQuaternion } from '../geometry.ts';
 import type { InstanceSpec } from '../mesh.ts';
 import {
-  cableTurn, emitter, EMITTER_HUB, eye, gantry, gantryLight, grid, lamp, lander, LANDER_BACK, landerSeams, mooring, quay, quayDock, quayLights, quayPlate, quayRails, shuttleCabin, shuttleFrame,
+  cableTurn, emitter, eye, gantry, gantryLight, grid, lamp, lander, LANDER_BACK, landerSeams, mooring, quay, quayDock, quayLights, quayPlate, quayRails, shuttleCabin, shuttleFrame,
   shuttleShell, station, stationEnd, stationLights, stationReach, type Grid, type LineSize, type QuaySize, type ShuttleSize,
 } from './link-forms.ts';
+import { mastProfile } from './mast-shapes.ts';
 import { cableBetween, unitCable, type Detail, type PartMaker, type Workshop } from './part.ts';
 
 export function linkParts({ geometry, flip, drawing, detailReach }: Workshop, make: PartMaker): Part[] {
@@ -36,17 +37,18 @@ export function linkParts({ geometry, flip, drawing, detailReach }: Workshop, ma
 
   // ─── Ligne des navettes de service ────────────────────────────────────────────────────────────────────────────
   const length = n('navette.service_longueur'), shuttle: ShuttleSize = { length, width: length * draw('navette_largeur'), water: length * draw('navette_eau'), line: length * draw('ligne_cercle'), cables: n('navette.service_cables') };
-  const strut = draw('montant_rayon'), hub = draw('station_tambour'), neck = draw('station_col'), sweep = stationReach(hub, neck, shuttle);
+  const strut = draw('montant_rayon'), water = n('bouclier_eau.epaisseur'), hub = draw('station_tambour'), neck = draw('station_col'), sweep = stationReach(hub, neck, shuttle);
   // Assez haut pour que la station pivote sans toucher la jupe.
-  const line: LineSize = { height: sweep + neck, line: shuttle.line, cables: shuttle.cables, strut, shuttle };
+  const line: LineSize = { height: sweep + neck, line: shuttle.line, cables: shuttle.cables, strut, sink: water / 2, shuttle };
   const quaySize: QuaySize = { width: draw('quai_largeur'), depth: draw('quai_profondeur'), cabin: draw('quai_salle'), airlock: draw('quai_sas'), berths: draw('quai_postes') };
-  const lineLongitude = Math.round(draw('ligne_longitude') * beams / 360) * 360 / beams;
+  // À cheval sur un joint entre deux secteurs de la jupe : la nervure passe entre les pieds, et la face y est exactement à sa cote.
+  const sectors = n('cables.haubans_corolle_nombre'), lineLongitude = Math.round(draw('ligne_longitude') * sectors / 360) * 360 / sectors;
   const skirtLength = Math.hypot(size.skirtRadius - size.corollaRadius, Math.abs(size.skirtX) - size.halfLength);
   // Le quai se tient assez loin du pied de la jupe pour garder deux fois le jeu avec la coque, qui tourne.
   const rise = (size.skirtRadius - size.corollaRadius) / skirtLength, footGap = 2 * size.corollaClearance / rise;
 
   interface Line {
-    /** Pied de la partie en place, sur la jupe ; X le long de la jupe vers son bord libre, Y vers le corps. */ readonly frame: LocalFrame; readonly quaternion: Quat;
+    /** Pied de la partie en place, sur la face de la jupe qui regarde le corps ; X le long de la jupe vers son bord libre, Y vers le corps. */ readonly frame: LocalFrame; readonly quaternion: Quat;
     /** Taille des pièces : 1, moins quand la jupe se vide. */ readonly share: number;
     /** Du pied au quai, au pivot de la station et au bord libre, en mètres. */ readonly quay: number; readonly station: number; readonly edge: number;
   }
@@ -60,10 +62,11 @@ export function linkParts({ geometry, flip, drawing, detailReach }: Workshop, ma
     const edge = at(0), X = normalize(sub(edge, at(skirtLength))), Y = normalize(addScaled(addScaled([0, 0, 0], [-side, 0, 0], dot(X, out)), out, Math.abs(X[0])));
     // La station reste sous la droite d'ombre, du bord de la jupe au bord opposé du corps, quelle que soit sa position autour du pivot.
     const ray = normalize(sub(polarPoint(-side * size.halfLength, size.radius, lineLongitude), edge)), toLight = normalize(addScaled(out, ray, -dot(out, ray)));
-    const station = (reach: number): number => full - (reach + line.height * dot(Y, toLight)) / dot(X, toLight);
+    const station = (reach: number): number => full - (reach + (water + line.height) * dot(Y, toLight)) / dot(X, toLight);
     const room = station(sweep + neck) - footGap;
     if (room <= 0) return null;
-    return { frame: { position: at(full), X, Y, Z: cross(X, Y) }, quaternion: frameQuaternion({ position: edge, X, Y, Z: cross(X, Y) }), share: smoothstep(0, draw('station_repli'), room), quay: footGap, station: station(sweep + neck), edge: full };
+    // Le cône que donnent les cotes est la face tournée vers les moteurs : l'autre en est séparée par l'épaisseur d'eau.
+    return { frame: { position: addScaled(at(full), Y, water), X, Y, Z: cross(X, Y) }, quaternion: frameQuaternion({ position: edge, X, Y, Z: cross(X, Y) }), share: smoothstep(0, draw('station_repli'), room), quay: footGap, station: station(sweep + neck), edge: full };
   }
   const on = ['flip'] as const;
   /** Point de la ligne : `along` depuis le pied, puis un écart dans le repère d'une pièce, réduit avec elle. */
@@ -91,8 +94,10 @@ export function linkParts({ geometry, flip, drawing, detailReach }: Workshop, ma
   const rail = draw('garde_corps'), railRadius = draw('garde_corps_rayon'), cableRadius = draw('cable_rayon'), window = quaySize.cabin / 2;
 
   // ─── Émetteur et sas du mât ───────────────────────────────────────────────────────────────────────────────────
-  const aperture = 2 * n('communications.rayon_faisceau_emission'), spoke = draw('emetteur_bras_rayon'), eyeWidth = draw('sas_mat_largeur');
-  const tipFrame: LocalFrame = { position: [size.sternTip, 0, 0], X: [-1, 0, 0], Y: radial(lineLongitude), Z: cross([-1, 0, 0], radial(lineLongitude)) };
+  const aperture = 2 * n('communications.rayon_faisceau_emission'), eyeWidth = draw('sas_mat_largeur');
+  /** Sur la boule où se joignent les tubes, à l'arrière du mât. */
+  const ballEnd = size.sternTip - mastProfile(geometry, drawing('mat')).nodeRadius;
+  const tipFrame: LocalFrame = { position: [ballEnd, 0, 0], X: [-1, 0, 0], Y: radial(lineLongitude), Z: cross([-1, 0, 0], radial(lineLongitude)) };
   // Là où arriveraient les lignes venues du quai : entre le corps et le cône du bouclier d'eau.
   const eyeAt = clamp(size.halfLength + 5 * size.corollaClearance, 0, size.mastLength - eyeWidth);
 
@@ -154,7 +159,7 @@ export function linkParts({ geometry, flip, drawing, detailReach }: Workshop, ma
       // De près, avec ce qu'on voit à travers la coque : plancher, banquettes, occupants.
       id: 'service-shuttle-frames', element: 'navette', frame: 'fixed', material: 'link-structure', smallest: shuttle.width, fades: true, placement: shuttles,
       shape: {
-        fill: (b, d) => { shuttleFrame(b, shuttle, latches, fine(d), middle, dark, light); shuttleCabin(b, shuttle, n('navette.service_places'), coarse(d), middle, dark, light); },
+        fill: (b, d) => { shuttleFrame(b, shuttle, latches, fine(d), middle, dark, light); shuttleCabin(b, shuttle, n('navette.service_places'), grid(d, draw('mailles_long') / 2, draw('mailles_tour')), middle, dark, light); },
         coarser: [{ loses: shuttle.water / 2, fill: (b, d) => shuttleFrame(b, shuttle, latches, coarse(d), middle, dark, light) }],
       },
     }),
@@ -162,12 +167,11 @@ export function linkParts({ geometry, flip, drawing, detailReach }: Workshop, ma
     make({ id: 'service-shuttle-shells', element: 'navette', frame: 'fixed', material: 'link-water', smallest: shuttle.width, fades: true, placement: shuttles, shape: { fill: (b, d) => shuttleShell(b, shuttle, fine(d)) } }),
     make({
       id: 'emitter', element: 'communications', frame: 'fixed', material: 'link-structure', smallest: aperture, fades: true, shape: { fill: (b, d) => emitter(b, aperture, grid(d, draw('mailles_long') / 2, draw('mailles_tour') / 2), middle, dark, draw('miroir')) },
-      placement: { list: () => [{ id: 'emitter', anchor: tipFrame.position, quaternion: frameQuaternion(tipFrame) }] },
-    }),
-    make({
-      // Un bras par tube : il tient au bout fermé du tube.
-      id: 'emitter-arms', element: 'communications', frame: 'fixed', material: 'link-rail', thin: { radius: spoke }, smallest: 2 * spoke, fades: true, shape: { fill: unitCable },
-      placement: { list: () => Array.from({ length: beams }, (_, k) => cableBetween(`emitter-arm-${k}`, polarPoint(size.sternTip - EMITTER_HUB * aperture, aperture / 2, 360 * k / beams), polarPoint(size.sternTip, size.mastEnd, 360 * k / beams), spoke)) },
+      // Il se replie à mesure que la sphère des métaux approche : au freinage, elle tient à cette même boule.
+      placement: { on, list: (state) => {
+        const share = smoothstep(2 * size.sphereRadius, size.sphereX - ballEnd, flip.spherePosition(state.flip)[0] - ballEnd);
+        return share > 0 ? [{ id: 'emitter', anchor: tipFrame.position, quaternion: frameQuaternion(tipFrame), scale: [share, share, share] }] : [];
+      } },
     }),
     make({
       id: 'mast-airlocks', element: 'sas', frame: 'fixed', material: 'link-structure', smallest: eyeWidth / 4, fades: true, shape: { fill: (b, d) => eye(b, eyeWidth, size.mastTube, grid(d, draw('mailles_long') / 2, draw('mailles_tour') / 2), light, dark) },

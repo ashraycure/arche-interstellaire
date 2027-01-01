@@ -38,9 +38,10 @@ La place de l'émetteur et toutes les longueurs des navettes (8 m, 60 m) sont de
 | Une navette à quai, une en route à 100 m | l'écart du récit se voit | `navettes_en_route` | la ligne pleine |
 | Trois bras, un par câble ; deux pilotes et quatre passagers | le récit met un bras par câble ; six places en tout | nombres tirés des paramètres | – |
 | Deux parois transparentes, l'eau entre elles teintée de bleu | le récit les dit transparentes | matière `link-water` | coque opaque |
+| Ligne à cheval sur un joint entre deux secteurs de la jupe ; pieds ancrés à mi-épaisseur de l'eau | la nervure du joint passe entre les pieds ; rien ne ressort du côté des moteurs | calculé | – |
 | La ligne court à 14 m de la jupe | la station doit pivoter, navettes en place, sans la toucher | calculé | – |
 | Le quai à 46 m du pied de la jupe | deux fois le jeu de 20 m avec la coque, qui tourne | calculé | au ras du pied |
-| Salle d'attente en cylindre, plateforme à claire-voie, garde-corps de 1,1 m, deux postes | aucune pesanteur ici : une salle pressurisée, des prises partout | `quai_*`, `garde_corps` | – |
+| Salle d'attente en cylindre, plateforme à claire-voie, garde-corps de 1,1 m, deux postes | aucune pesanteur ici : une salle pressurisée, des prises partout ; teintes sombres, car tout est à l'ombre du bouclier d'eau et paraîtrait sinon au soleil | `quai_*`, `clair`, `moyen`, `garde_corps` | – |
 | Portiques tous les 300 m | 2500 m de câble ne tiennent pas seuls ; ils portent les câbles par le dehors, la navette passe dedans | `portique_pas` | câble nu |
 | Station : tambour à deux sas opposés, sur une fourche maigre, 30 m sous le bord | pivoter d'un demi-tour présente au départ la navette qui vient d'arriver ; plus haut, elle sortirait de l'ombre de la jupe | `station_tambour`, `station_col` | les deux sas côte à côte |
 | Feux de service faibles : vitres, lampes de quai, une balise par portique | sans eux on ne verrait rien ; **les récits disent ce côté noir** | matière `link-light`, `emission` | noir des récits |
@@ -49,14 +50,14 @@ La place de l'émetteur et toutes les longueurs des navettes (8 m, 60 m) sont de
 
 | Choix | Pourquoi | Réglage | Autre possibilité |
 |---|---|---|---|
-| Télescope de 2 m sur monture à deux axes, volet rabattu, tenu par un bras par tube | il faut viser la Terre et protéger le miroir | `emetteur_bras_rayon` ; proportions dans `emitter` | – |
+| Télescope de 2 m sur monture à deux axes, volet rabattu, socle posé sur la boule qui finit le mât | il faut viser la Terre et protéger le miroir | proportions dans `emitter` | – |
 | Aucun rayon visible | le faisceau est infrarouge, dans le vide | aucun | un trait, dans un calque seulement |
 | Sas de 10 m, à 100 m derrière la face du corps | là où arriverait une ligne venue du quai, entre le corps et le cône | `sas_mat_largeur` | – |
 | Œil en amande, bien que le récit le dise rond | deux paupières sur un bord fuselé dessinent une amande | `eye` | cercle |
 
 ## 3. Pendant le passage de la corolle à la proue
 
-La jupe se vide depuis son pied. Le quai remonte avec le bord de l'eau, les portiques se replient en arrivant à la station, puis tout rapetisse et disparaît au bord libre. La ligne se redéploie de la même façon à la proue quand la jupe s'y remplit. Réglage : `station_repli`. L'auteur ne dit rien de ce moment. Les vaisseaux de débarquement et l'émetteur ne bougent pas.
+La jupe se vide depuis son pied. Le quai remonte avec le bord de l'eau, les portiques se replient en arrivant à la station, puis tout rapetisse et disparaît au bord libre. La ligne se redéploie de la même façon à la proue quand la jupe s'y remplit. Réglage : `station_repli`. L'auteur ne dit rien de ce moment. Les vaisseaux de débarquement ne bougent pas. L'émetteur se replie à mesure que la sphère des métaux approche de la pointe arrière.
 
 ## 4. Ce qui n'est pas montré
 
@@ -67,5 +68,5 @@ La jupe se vide depuis son pied. Le quai remonte avec le bord de l'eau, les port
 
 ## 5. À signaler
 
-- **L'émetteur au freinage.** La sphère des métaux (70 m de rayon) vient alors se placer 100 m derrière lui, dans l'axe : elle lui cache la Terre. Le projet l'a laissé sur l'axe. À verser à la question `liaisons-q01`.
+- **L'émetteur au freinage.** La sphère des métaux et le fût qui la porte prennent alors sa place, à la pointe arrière du mât, et cacheraient la Terre. Le projet ne le montre donc plus pendant le freinage ; où il se trouve alors n'est pas tranché. À verser à la question `liaisons-q01`.
 - **Le dessin de la jupe.** La fiche plaçait le quai entre r = 5010 et 5040, x = −5030 et −5060 : à ces cotes, la moitié du quai serait de l'autre côté de la jupe.
