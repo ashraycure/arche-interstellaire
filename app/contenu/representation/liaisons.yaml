@@ -24,3 +24,5 @@ liaisons:
   tente_froide.faitage: "{corps.longueur} - 2900"
   # Le petit bord des pétales passe à la même distance de la coque pendant la bascule
   corolle.bascule_rayon_bord: "{corps.rayon} + 200"
+  # Une navette de débarquement par secteur de l'arche
+  navette.debarquement_nombre: "{arche.symetrie}"
