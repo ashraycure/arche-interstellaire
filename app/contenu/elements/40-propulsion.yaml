@@ -44,6 +44,7 @@ elements:
     nom: {fr: "Le bouclier de glace", en: "The ice shield"}
     resume: {fr: "Une montagne de glace à l'avant : le carburant de tout le voyage, et une protection contre les poussières.", en: "A mountain of ice at the bow: the fuel for the whole voyage, and a shield against dust."}
     parametres: [bouclier_carburant.masse, bouclier_carburant.longueur, bouclier_carburant.rayon_base]
+    survol: {de: 1500}
   - id: proue
     nom: {fr: "Les télescopes de proue", en: "The bow telescopes"}
     resume: {fr: "Douze grands miroirs posés sur la glace, tournés vers l'étoile visée.", en: "Twelve large mirrors resting on the ice, turned towards the target star."}

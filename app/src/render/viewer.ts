@@ -14,7 +14,7 @@ import { countDraws } from './counters.ts';
 import { createEngine, describeEngine } from './engine.ts';
 import { FrameList } from './frame-list.ts';
 import { createMaterialLibrary, createStarMaterial, OutsideLight, SharedValues, type Fault, type MaterialLibrary } from './materials/index.ts';
-import { PartObject } from './part-object.ts';
+import { ALL, PartObject, type Marked } from './part-object.ts';
 import { GRIP, pick, type PickHit } from './picking.ts';
 import { createPipeline, type Pipeline } from './pipeline.ts';
 import { Screen } from './screen.ts';
@@ -89,8 +89,10 @@ export class BabylonViewer implements Viewer {
   private readonly masked = new FrameList();
   /** Pièces de l'élément mis en avant. */
   private marked: readonly PartObject[] = [];
-  /** Dernier élément désigné : voir `GRIP`. */
-  private held: string | null = null;
+  /** Dernier exemplaire désigné : voir `GRIP`. */
+  private held: { readonly element: string; readonly instance: string } | null = null;
+  /** Élément au-dessus de chaque élément. */
+  private readonly parents: ReadonlyMap<string, string | null>;
   private materials!: MaterialLibrary;
   private pipeline!: Pipeline;
   private building: Promise<void> | null = null;
@@ -144,6 +146,7 @@ export class BabylonViewer implements Viewer {
 
     this.objects = [...ark.parts, ...(options.extraParts ?? [])].map((part) =>
       new PartObject(part, ark.materials[part.material], scene, part.frame === 'body' ? this.body : null, this.applied, this.level, plain, ark.parts.includes(part), ark.data.content.representation.details.hysteresis));
+    this.parents = new Map(ark.data.nomenclature.map((e) => [e.id, e.parent]));
     this.followers = this.objects.filter((object) => object.part.follows);
     this.tracker = new AnchorTracker(ark, this.screen, this.objects);
     const { catalogue = null, lighting = null } = options, outside = this.shared.outside = catalogue || lighting !== null ? new OutsideLight(scene, ark, lighting, fault) : null;
@@ -194,10 +197,30 @@ export class BabylonViewer implements Viewer {
   setInsets(insets: ChromeInsets): void { this.screen.insets = insets; this.screen.layout(); }
   setSeam(seam: Seam): void { this.seam = seam; }
   anchors(elements: readonly string[], out: LabelPlacement[]): void { this.tracker.place(elements, out); }
-  highlight(element: string | null): void {
-    const parts = element === null ? null : this.ark.anchorsOf(element).parts;
-    for (const object of this.objects) object.mark(parts !== null && parts.has(object.part.id));
-    this.marked = parts === null ? [] : this.objects.filter((object) => parts.has(object.part.id));
+  highlight(element: string | null, picked: Pick<PickResult, 'part' | 'instance'> | null = null): void {
+    const touched = picked && this.objects.find(({ part }) => part.id === picked.part), chosen = element === null ? null : touched ? this.exemplar(touched, picked.instance) : this.whole(element);
+    for (const object of this.objects) object.mark(chosen?.get(object) ?? null);
+    this.marked = chosen ? [...chosen.keys()] : [];
+  }
+  /** Deux pièces qui peuvent montrer le même exemplaire : même élément, ou deux parties d'un même ensemble (les moteurs et leur pétale). */
+  private related(a: PartObject, b: PartObject): boolean { const { parents } = this, [one, two] = [a.part.element, b.part.element]; return one === two || (parents.get(one) ?? one) === (parents.get(two) ?? two); }
+  /** L'exemplaire touché, avec tout ce qui porte son nom. Une pièce unique vient avec celles du même élément qui sont emboîtées dans elle. */
+  private exemplar(touched: PartObject, name: string | null): ReadonlyMap<PartObject, Marked> {
+    const found = new Map<PartObject, Marked>([[touched, name ?? ALL]]);
+    for (const object of this.objects) {
+      if (object === touched || object.intangible || !this.related(object, touched)) continue;
+      if (name !== null) { if (!object.part.follows && !touched.part.follows && object.instances.ids.includes(name)) found.set(object, name); continue; }
+      const { center: a, radius } = object, { center: b } = touched;
+      if (object.part.element === touched.part.element && object.instances.count === 1 && Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < Math.max(radius, touched.radius)) found.set(object, ALL);
+    }
+    return found;
+  }
+  /** Tout l'élément, et ce qui porte les mêmes noms : sans leurs pétales, les moteurs ne seraient qu'une poussière de contours. */
+  private whole(element: string): ReadonlyMap<PartObject, Marked> {
+    const { parts } = this.ark.anchorsOf(element), own = this.objects.filter((object) => parts.has(object.part.id) && !object.intangible), found = new Map<PartObject, Marked>(own.map((object) => [object, ALL]));
+    const named = own.filter(({ part, instances }) => !part.follows && instances.count > 1), names = new Set(named.flatMap(({ instances }) => instances.ids));
+    for (const object of this.objects) if (!found.has(object) && !object.part.follows && object.instances.ids.some((id) => names.has(id)) && named.some((other) => this.related(object, other))) found.set(object, names);
+    return found;
   }
 
   // ─── Construction ─────────────────────────────────────────────────────────────────────────────────────────────
@@ -404,10 +427,12 @@ export class BabylonViewer implements Viewer {
     this.pipeline.setMarksActive(masked.count > 0);
     mark[0] = masked.count && !all ? this.shared.markStrength : 0; mark[3] = 0;
     let largest = 0;
-    for (const { empty, center: c, radius, part } of marked) {
+    for (let k = 0; k < marked.length; k++) {
+      const { empty, center, radius: extent, part, markIndex, spheres } = marked[k];
       if (empty) continue;
-      const turning = part.frame === 'body';
-      screen.project(c[0], turning ? c[1] * cos + c[2] * sin : c[1], turning ? c[2] * cos - c[1] * sin : c[2], spot);
+      // Un seul exemplaire : sa sphère, et non celle de toute la pièce.
+      const one = markIndex >= 0, i = 4 * markIndex, turning = part.frame === 'body', x = one ? spheres[i] : center[0], y = one ? spheres[i + 1] : center[1], z = one ? spheres[i + 2] : center[2], radius = one ? spheres[i + 3] : extent;
+      screen.project(x, turning ? y * cos + z * sin : y, turning ? z * cos - y * sin : z, spot);
       const size = spot[2] > radius ? radius / spot[2] / screen.pixelAngle : Infinity;
       if (size <= largest) continue;
       largest = size;
@@ -468,22 +493,23 @@ export class BabylonViewer implements Viewer {
   pick(x: number, y: number): Promise<PickResult | null> {
     const { rotation, opening } = this.applied, pose = convertPose(this.currentPose, 'fixed', rotation), { right, up, forward } = poseBasis(pose), { hidden } = this.tracker;
     this.screen.aim(pose.position, right, up, forward, pose.fov);
-    const targets = this.objects.filter((o) => !o.empty && o.material.lighting !== hidden).map(({ part, source, instances, material }) => ({ part, source, instances, opacity: material.opacity, doubleSided: material.doubleSided }));
+    const targets = this.objects.filter((o) => !o.empty && !o.intangible && o.material.lighting !== hidden).map(({ part, source, instances, material }) => ({ part, source, instances, opacity: material.opacity, doubleSided: material.doubleSided }));
+    const { parents } = this, kin = (a: string, b: string): boolean => parents.get(a) === b || parents.get(b) === a;
     const at = (px: number, py: number): PickHit | null => {
       const direction = normalize(addScaled(addScaled(forward, right, this.screen.across(px)), up, this.screen.along(py)));
-      return pick(targets, { fixed: { origin: pose.position, direction }, body: { origin: fixedToBody(pose.position, rotation), direction: fixedToBody(direction, rotation) } }, opening, this.screen.pixelAngle);
+      return pick(targets, { fixed: { origin: pose.position, direction }, body: { origin: fixedToBody(pose.position, rotation), direction: fixedToBody(direction, rotation) } }, opening, this.screen.pixelAngle, kin);
     };
     let hit = at(x, y);
-    // Le pointeur est au bord de ce qu'il désignait, ou dans un de ses creux : la désignation ne change pas.
-    const { held } = this;
-    if (held !== null && hit?.target.part.element !== held && !hit?.target.part.thin) for (const [dx, dy] of [[GRIP, 0], [-GRIP, 0], [0, GRIP], [0, -GRIP]] as const) {
+    // Le pointeur est dans un creux de ce qu'il désignait, ou sur une autre pièce du même exemplaire : la désignation ne change pas.
+    const { held } = this, nameOf = (found: PickHit): string => found.target.instances.ids[found.index];
+    if (held && (!hit || (hit.target.part.element !== held.element && nameOf(hit) === held.instance))) for (const [dx, dy] of [[GRIP, 0], [-GRIP, 0], [0, GRIP], [0, -GRIP]] as const) {
       const near = at(x + dx, y + dy);
-      if (near?.target.part.element === held) { hit = near; break; }
+      if (near?.target.part.element === held.element) { hit = near; break; }
     }
-    this.held = hit?.target.part.element ?? null;
+    this.held = hit && { element: hit.target.part.element, instance: nameOf(hit) };
     if (!hit) return Promise.resolve(null);
     const { part, instances } = hit.target;
-    return Promise.resolve({ part: part.id, element: part.element, instance: instances.count > 1 ? instances.ids[hit.index] : null, point: hit.point, frame: part.frame });
+    return Promise.resolve({ part: part.id, element: part.element, instance: instances.count > 1 ? nameOf(hit) : null, point: hit.point, frame: part.frame, distance: hit.distance });
   }
 
   /** Programmes de matériaux en service : diagnostic. */

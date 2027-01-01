@@ -11,8 +11,8 @@ const BLOOM_LIMIT = 3;
 
 export const EXTRACT_UNIFORMS = ['archeTexel', 'archeThreshold'], FINAL_UNIFORMS = ['archeTone', 'archeCut', 'archeMark', 'archeScreen', 'archeSeam'], FINAL_SAMPLERS = ['archeMasks'];
 
-/** Mise en avant : #ff8a3d à l'écran, part donnée à la silhouette, demi-largeur du contour et du repère en pixels, points lus autour de chaque pixel. */
-const MARK_SCREEN = [1, 0.5412, 0.2392] as const, MARK_FILL = 0.3, CONTOUR = 2.5, RING = 1.5, TAPS = 12;
+/** Mise en avant, un contour et jamais un aplat : #ff8a3d à l'écran, largeur du contour et demi-largeur du repère en pixels, points lus autour de chaque pixel. */
+const MARK_SCREEN = [1, 0.5412, 0.2392] as const, CONTOUR = 1.75, RING = 1, TAPS = 12;
 const AROUND = Array.from({ length: TAPS }, (_, k) => [Math.cos(2 * Math.PI * k / TAPS), Math.sin(2 * Math.PI * k / TAPS)].map((v) => (CONTOUR * v).toFixed(4)));
 
 const decimal = (x: number): string => (Number.isInteger(x) ? `${x}.0` : String(x));
@@ -72,7 +72,7 @@ void main(void) {
     float own = texture2D(archeMasks, vUV).r, near = (${AROUND.map(([x, y]) => `texture2D(archeMasks, vUV + vec2(${x}, ${y}) / archeScreen).r`).join(' + ')}) / ${decimal(TAPS)};
     float ring = archeMark.w > 0.0 ? 1.0 - smoothstep(${decimal(RING - 0.5)}, ${decimal(RING + 0.5)}, abs(distance(vUV * archeScreen, archeMark.yz * archeScreen) - archeMark.w)) : 0.0;
     float edge = max(smoothstep(0.02, 0.25, near) * (1.0 - own) * step(archeCut, vUV.x), ring);
-    c = mix(c, vec3(${MARK_SCREEN.join(', ')}), max(edge, own * ${MARK_FILL}) * archeMark.x);
+    c = mix(c, vec3(${MARK_SCREEN.join(', ')}), edge * archeMark.x);
   }
   float past = vUV.x - archeSeam.x;
   c = mix(c, vec3(${SPACE_SCREEN.join(', ')}), past < 0.0 ? archeSeam.w : archeSeam.z * clamp(1.0 - past / max(archeSeam.y, 1e-6), 0.0, 1.0));
@@ -103,7 +103,7 @@ fn main(input: FragmentInputs) -> FragmentOutputs {
     let near = (${AROUND.map(([x, y]) => `textureSampleLevel(archeMasks, archeMasksSampler, uv + vec2f(${x}, ${y}) / size, 0.0).r`).join(' + ')}) / ${decimal(TAPS)};
     let ring = select(0.0, 1.0 - smoothstep(${decimal(RING - 0.5)}, ${decimal(RING + 0.5)}, abs(distance(uv * size, mark.yz * size) - mark.w)), mark.w > 0.0);
     let edge = max(smoothstep(0.02, 0.25, near) * (1.0 - own) * step(uniforms.archeCut, uv.x), ring);
-    c = mix(c, vec3f(${MARK_SCREEN.join(', ')}), max(edge, own * ${MARK_FILL}) * mark.x);
+    c = mix(c, vec3f(${MARK_SCREEN.join(', ')}), edge * mark.x);
   }
   let seam = uniforms.archeSeam; let past = uv.x - seam.x;
   c = mix(c, vec3f(${SPACE_SCREEN.join(', ')}), select(seam.z * clamp(1.0 - past / max(seam.y, 1e-6), 0.0, 1.0), seam.w, past < 0.0));

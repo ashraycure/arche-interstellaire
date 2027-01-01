@@ -2,8 +2,8 @@
 import type { ArkState, PointOfInterest, Pose, Step, StateSpec } from '../app/contracts.ts';
 import { convertPose, type Ark } from '../model/index.ts';
 import { createOrbit, type OrbitInput } from './orbit.ts';
-import { destinationOf } from './timeline.ts';
-import { createTransitions, type Destination, type Shot, type Transition, type Transitions } from './transition.ts';
+import { changeOf, destinationOf } from './timeline.ts';
+import { createTransitions, type Change, type Destination, type Shot, type Transition, type Transitions } from './transition.ts';
 
 /** Un saut qui n'est pas vers l'étape suivante est plus court : de tant, entre ces bornes (s). */
 const JUMP = { share: 0.7, min: 3, max: 7 };
@@ -15,7 +15,7 @@ const TO_POINT = 6;
 export type Place = { readonly kind: 'step'; readonly index: number } | { readonly kind: 'point'; readonly id: string };
 export interface PlayerFrame extends Shot {
   readonly place: Place;
-  /** 1 une fois arrivé. */
+  /** Avancement du trajet : 1 une fois la caméra arrivée, même si l'état change encore. */
   readonly progress: number;
   /** Le visiteur a déplacé la caméra : elle n'est plus au cadrage de la vue. */
   readonly adjusted: boolean;
@@ -36,24 +36,37 @@ export function createPlayer(ark: Ark, steps: readonly Step[], points: readonly 
   let place: Place = { kind: 'step', index: 0 }, target: Destination = opening, run: Transition | null = null, elapsed = 0, still = false, pace = 1;
   /** Posé par le vol libre : on n'est à aucune vue, même si `place` dit d'où l'on vient. */
   let adrift = false;
-  /** Trajet arrêté en chemin par le visiteur : où il menait, et ce qu'il en restait, en secondes à vitesse normale. */
-  let halted: { readonly to: Destination; readonly place: Place; readonly left: number } | null = null, usual = 0;
-  const orbit = createOrbit(ark), underWay = (): boolean => run !== null && elapsed < run.duration;
+  /** Trajet arrêté en chemin par le visiteur : où il menait, et ce qu'il restait du trajet et du changement d'état, en secondes à vitesse normale. */
+  let halted: { readonly to: Destination; readonly place: Place; readonly left: number; readonly change: Change | null } | null = null;
+  /** Trajet en cours, à vitesse normale : sa durée, son changement d'état, et la vitesse où il se joue. */
+  let usual = 0, change: Change | null = null, rhythm = 1;
+  const orbit = createOrbit(ark), underWay = (): boolean => run !== null && elapsed < run.duration, travelling = (): boolean => run !== null && elapsed < run.travel;
+  /** Ce qu'il reste du changement d'état en cours, à compter de maintenant et à vitesse normale. */
+  const remainder = (): Change | null => {
+    if (!change || !underWay() || run?.kind !== 'path') return null;
+    const since = elapsed * rhythm;
+    return since < change.start ? { ...change, start: change.start - since } : { start: 0, seconds: change.start + change.seconds - since };
+  };
 
-  function travel(to: Destination, next: Place, duration: number, route: Step['transition']['route'], through: Step['transition']['through'] = []): void {
-    const moving = underWay() ? run?.kind === 'path' : orbit.moving;
-    run = transitions.create(shot, to, { duration: still ? STILL : duration / pace, route, through, still, ...(moving && { momentum: { before, seconds: lastStep } }) });
-    elapsed = 0; usual = duration; target = to; place = next; adrift = false; halted = null; orbit.clear();
+  function travel(to: Destination, next: Place, duration: number, route: Step['transition']['route'], through: Step['transition']['through'] = [], planned: Change | null = null): void {
+    const moving = underWay() ? run?.kind === 'path' : orbit.moving, seconds = (value: number): number => value / pace;
+    // Un changement interrompu s'achève pendant le trajet, avant que le suivant commence : rien ne revient en arrière.
+    if (planned && !planned.pending && planned.start > 0 && target !== to && remainder()) planned = { ...planned, pending: target.state };
+    run = transitions.create(shot, to, {
+      duration: still ? STILL : seconds(duration), route, through, still, change: planned && { ...planned, start: seconds(planned.start), seconds: seconds(planned.seconds) },
+      ...(moving && { momentum: { before, seconds: lastStep } }),
+    });
+    elapsed = 0; usual = duration; change = planned; rhythm = pace; target = to; place = next; adrift = false; halted = null; orbit.clear();
   }
   /** La caméra reste où elle est, hors de toute vue. */
   function settle(pose: Pose, state: ArkState): void { shot = { pose, state }; before = shot; run = null; target = { view: pose, state, holdsRotation: false }; adrift = true; orbit.clear(); }
   /** Reprend un trajet arrêté, dans le temps qu'il en restait. */
-  function resume(): void { if (halted) travel(halted.to, halted.place, Math.max(JUMP.min, halted.left), 'tour'); }
+  function resume(): void { if (halted) travel(halted.to, halted.place, halted.left > 0 ? Math.max(JUMP.min, halted.left) : BACK, 'tour', [], halted.change); }
 
   /** Revient au cadrage de la vue où l'on est. */
   function recenter(): void {
-    if (underWay() || !orbit.moved) return;
-    travel(target, place, BACK, 'direct');
+    if (travelling() || !orbit.moved) return;
+    travel(target, place, BACK, 'direct', [], remainder());
   }
   /** Déjà à cette vue, ou en route vers elle : une demande répétée (double clic) ne relance pas le trajet, elle ramène au plus au cadrage. */
   function settledAt(next: Place): boolean {
@@ -63,12 +76,13 @@ export function createPlayer(ark: Ark, steps: readonly Step[], points: readonly 
   }
 
   const frame = (): PlayerFrame => {
-    const progress = run ? Math.min(1, elapsed / run.duration) : 1;
+    const progress = run ? Math.min(1, elapsed / run.travel) : 1;
     return { ...shot, place, progress, adjusted: progress === 1 && orbit.moved, veil: run?.kind === 'fade' && progress < 1 ? 1 - Math.abs(2 * progress - 1) : 0 };
   };
 
   return {
     get place() { return place; },
+    /** La caméra va quelque part, ou l'état change encore : rien n'est posé. */
     get moving() { return underWay(); },
     /** Le visiteur déplace la caméra, ou elle revient au cadrage. */
     get adjusting() { return orbit.moving; },
@@ -81,7 +95,7 @@ export function createPlayer(ark: Ark, steps: readonly Step[], points: readonly 
     /** Arrête tout de suite le trajet en cours ; le corps continue de tourner. Un fondu, lui, va à son terme. */
     halt(): void {
       if (!underWay() || run?.kind !== 'path') return;
-      const rest = { to: target, place, left: usual * (1 - elapsed / run.duration) }, { pose, state } = shot, near = convertPose(pose, 'body', state.rotation);
+      const rest = { to: target, place, left: Math.max(0, usual - elapsed * rhythm), change: remainder() }, { pose, state } = shot, near = convertPose(pose, 'body', state.rotation);
       // Dans le corps ou dans l'épaisseur ouverte, la caméra tourne avec lui : la paroi viendrait sinon à sa rencontre.
       settle(ark.region(near.position) === 'outside' ? pose : near, state);
       halted = rest;
@@ -96,11 +110,11 @@ export function createPlayer(ark: Ark, steps: readonly Step[], points: readonly 
         const state = target.holdsRotation ? shot.state : ark.advanceRotation(shot.state, seconds);
         shot = { state, pose: transitions.poseFor(target.view, state) };
       }
-      if (orbit.moved && !underWay()) shot = { state: shot.state, pose: orbit.update(seconds, shot.pose, shot.state) };
+      if (orbit.moved && !travelling()) shot = { state: shot.state, pose: orbit.update(seconds, shot.pose, shot.state) };
       return frame();
     },
     /** Tourne autour du sujet de la vue, s'en approche ou s'en éloigne. Sans effet pendant un trajet. */
-    orbit(input: OrbitInput): void { if (!underWay()) orbit.add(input); },
+    orbit(input: OrbitInput): void { if (!travelling()) orbit.add(input); },
     recenter,
     /** Va à une étape. Vers la suivante, la transition prévue ; sinon un saut plus court. */
     goToStep(index: number): void {
@@ -108,7 +122,7 @@ export function createPlayer(ark: Ark, steps: readonly Step[], points: readonly 
       if (settledAt({ kind: 'step', index: i })) return;
       const next = place.kind === 'step' && i === place.index + 1;
       const shorter = Math.min(JUMP.max, Math.max(JUMP.min, duration * JUMP.share));
-      travel(destinationOf(ark, steps[i]), { kind: 'step', index: i }, next ? duration : shorter, next ? route : 'tour', next ? through : []);
+      travel(destinationOf(ark, steps[i]), { kind: 'step', index: i }, next ? duration : shorter, next ? route : 'tour', next ? through : [], next ? changeOf(ark, steps, i) : null);
     },
     goToPoint(id: string): void {
       const point = points.find((p) => p.id === id);

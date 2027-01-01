@@ -10,6 +10,8 @@ export interface PlacedPart {
   readonly part: Part; readonly source: Mesh; readonly instances: Instances; readonly empty: boolean;
   /** Sphères des exemplaires (bounds.ts), et sphère de l'ensemble. */
   readonly spheres: Float64Array; readonly center: readonly number[]; readonly radius: number;
+  /** Une lueur : elle ne cache rien. */
+  readonly intangible?: boolean;
   readonly material: { readonly opacity: number; readonly doubleSided: boolean; readonly lighting: 'interior' | 'exterior' };
 }
 /** Une matière plus transparente que cela ne cache rien. */
@@ -177,7 +179,7 @@ export class AnchorTracker {
     const dx = fx / distance, fdy = fy / distance, fdz = fz / distance, bdy = fdy * cos - fdz * sin, bdz = fdz * cos + fdy * sin;
     for (const object of this.objects) {
       const { part, material } = object;
-      if (object.empty || part.thin || material.opacity < SEE_THROUGH || material.lighting === this.hidden || own.has(part.id)) continue;
+      if (object.empty || object.intangible || part.thin || material.opacity < SEE_THROUGH || material.lighting === this.hidden || own.has(part.id)) continue;
       const turning = part.frame === 'body', ox = eye[0], oy = turning ? bodyEye[1] : eye[1], oz = turning ? bodyEye[2] : eye[2], dy = turning ? bdy : fdy, dz = turning ? bdz : fdz, { center, spheres, instances } = object;
       if (misses(center[0] - ox, center[1] - oy, center[2] - oz, object.radius, dx, dy, dz, limit)) continue;
       for (let i = 0; i < instances.count; i++) {

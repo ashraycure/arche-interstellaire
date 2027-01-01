@@ -30,7 +30,7 @@ etapes:
       champ: 28
       referentiel: corps
     etat: {date: 0, ouverture: {longitude: 60, largeur: 110}}
-    transition: {duree: 9, trajet: tour}
+    transition: {duree: 9, trajet: tour, changement: {debut: 0.8, duree: 5}}
 
   - id: vu-de-haut
     titre: {fr: "Un pays enroulé", en: "A land rolled up"}

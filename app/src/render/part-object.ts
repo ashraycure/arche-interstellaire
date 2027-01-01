@@ -9,6 +9,7 @@ import { instanceMatrix } from '../model/index.ts';
 import { instanceSpheres } from './bounds.ts';
 import { joinLevels, pickLevel, withinReach, type JoinedLevels } from './levels.ts';
 import { MARK, REACH, SURFACE, TINT } from './materials/index.ts';
+import { isIntangible } from './picking.ts';
 
 /** Un triangle nul : un maillage vide garde ainsi son programme compilé, prêt pour le jour où il se remplit. */
 const NOTHING: Pick<Mesh, 'positions' | 'normals' | 'uvs' | 'indices' | 'vertexCount'> = {
@@ -22,12 +23,21 @@ const sameIndices = (a: ArrayLike<number> | null, b: ArrayLike<number>): boolean
   return true;
 };
 
+/** Toute la pièce. */
+export const ALL: unique symbol = Symbol('toute la pièce');
+/** Ce qu'une pièce montre en avant : tout, un exemplaire, plusieurs, ou rien. */
+export type Marked = typeof ALL | string | ReadonlySet<string> | null;
+/** Deux places d'un même exemplaire, en mètres. */
+const SAME_PLACE = 0.5;
+
 export class PartObject {
   readonly part: Part;
   readonly node: EngineMesh;
   readonly material: Material;
   /** Pièce de l'arche, que la paroi peut cacher ; fausse pour les plaques des contrôles, posées n'importe où. */
   readonly enclosed: boolean;
+  /** Une lueur, qui ne se désigne pas, ne se met pas en avant et ne cache rien. */
+  readonly intangible: boolean;
   /** La distance décide si elle se dessine, ou sous quelle forme : voir `approach`. */
   readonly graded: boolean;
   /** Maillage du niveau en cours et derniers exemplaires du modèle : désignation à la souris. */
@@ -38,8 +48,11 @@ export class PartObject {
   radius = 0;
   /** Sphère de chaque exemplaire : centre et rayon. */
   spheres: Float64Array = new Float64Array(0);
-  /** Élément mis en avant : voir `mark`. */
-  private marked = false;
+  /** Exemplaires mis en avant : voir `mark`. */
+  private marked: Marked = null;
+  /** Le seul exemplaire mis en avant, ou -1 ; et sa place, pour une pièce suiveuse dont les noms changent de place avec la caméra. */
+  markIndex = -1;
+  private readonly markSpot = new Float64Array(3);
   private levels: readonly MeshLevel[] | undefined;
   /** Niveau en cours ; tous les niveaux dans les mêmes tampons, s'il y en a plusieurs. */
   private level = 0;
@@ -63,7 +76,7 @@ export class PartObject {
 
   /** `margin` : voir levels.ts. */
   constructor(part: Part, material: Material, scene: Scene, parent: TransformNode | null, state: ArkState, level: QualityLevel, plain: boolean, enclosed: boolean, margin: number) {
-    this.enclosed = enclosed; this.margin = margin;
+    this.enclosed = enclosed; this.margin = margin; this.intangible = isIntangible(material);
     this.near = part.reach === undefined;
     this.local = part.reach !== undefined || part.follows !== undefined;
     this.part = part; this.material = material; this.plain = plain;
@@ -166,6 +179,7 @@ export class PartObject {
       if (follows) node.thinInstanceCount = Math.max(1, count); // avant l'envoi, qui s'arrête à ce nombre
       for (let i = 0; i < count; i++) instanceMatrix(instances, i, origin, this.matrices, 16 * i);
       if (count) node.thinInstanceBufferUpdated('matrix');
+      if (follows && typeof this.marked === 'string') this.chase();
     } else {
       this.fill();
       node.thinInstanceCount = Math.max(1, count);
@@ -174,13 +188,33 @@ export class PartObject {
     this.updateBounds();
   }
 
-  /** Met la pièce en avant, ou non. Un nombre change dans un tampon : aucun programme à recompiler, rien à faire aux images suivantes. */
-  mark(on: boolean): void {
-    if (on === this.marked) return;
-    this.marked = on;
-    for (let i = 1; i < (this.part.follows ? this.surfaces.length : 4 * this.instanceCount); i += 4) this.surfaces[i] += on ? MARK : -MARK;
+  /**
+   * Met en avant toute la pièce, certains de ses exemplaires, par leur nom, ou rien. Un nombre change dans un tampon : aucun programme à
+   * recompiler, rien à faire aux images suivantes.
+   */
+  mark(marked: Marked): void {
+    const { instances: { ids, anchors, count }, markSpot } = this;
+    if (marked === this.marked && !(this.part.follows && typeof marked === 'string')) return;
+    this.marked = marked;
+    this.markIndex = typeof marked === 'string' ? ids.indexOf(marked) : -1;
+    if (this.markIndex >= count) this.markIndex = -1;
+    if (this.markIndex >= 0) for (let k = 0; k < 3; k++) markSpot[k] = anchors[3 * this.markIndex + k];
+    this.paint();
+  }
+  /** La caméra a bougé : retrouve à sa place l'exemplaire mis en avant d'une pièce suiveuse. */
+  private chase(): void {
+    const { instances: { anchors, count }, markSpot: [x, y, z] } = this;
+    let found = -1;
+    for (let i = 0; i < count && found < 0; i++) if (Math.hypot(anchors[3 * i] - x, anchors[3 * i + 1] - y, anchors[3 * i + 2] - z) < SAME_PLACE) found = i;
+    if (found !== this.markIndex) { this.markIndex = found; this.paint(); }
+  }
+  private paint(): void {
+    const { surfaces } = this, base = this.metalness;
+    for (let i = 0; i < surfaces.length / 4; i++) surfaces[4 * i + 1] = base + (this.isMarked(i) ? MARK : 0);
     this.node.thinInstanceBufferUpdated(SURFACE);
   }
+  private isMarked(i: number): boolean { const { marked } = this; return marked === ALL || (typeof marked === 'string' ? i === this.markIndex : marked !== null && marked.has(this.instances.ids[i])); }
+  private get metalness(): number { const { material } = this; return this.plain && material.emissive === 0 ? 0 : material.metalness; }
 
   private fill(): void {
     const { instances, material, plain, part, tints, surfaces } = this, { count, colors } = instances, c = material.colorLinear;
@@ -191,7 +225,7 @@ export class PartObject {
       for (let a = 0; a < 3; a++) tints[4 * i + a] = lit ? 1 : c[a] * (colors ? colors[3 * i + a] : 1);
       tints[4 * i + 3] = material.opacity;
       surfaces[4 * i] = material.roughness;
-      surfaces[4 * i + 1] = (lit ? 0 : material.metalness) + (this.marked ? MARK : 0);
+      surfaces[4 * i + 1] = this.metalness + (this.isMarked(i) ? MARK : 0);
       surfaces[4 * i + 2] = material.emissive;
       surfaces[4 * i + 3] = part.thin?.radius ?? 0;
     }

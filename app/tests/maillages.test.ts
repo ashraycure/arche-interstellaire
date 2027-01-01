@@ -62,10 +62,13 @@ describe('dépendances déclarées', () => {
     date: { ...base, date: 900 }, destination: { ...base, destination: 'proxima' }, ice: { ...base, ice: 0.9 }, flip: { ...base, flip: 0.9 }, engines: { ...base, engines: 0 },
     nakedEye: { ...base, nakedEye: 1 }, growth: { ...base, growth: 0.5 }, opening: { ...base, opening: { longitude: 20, width: 90 } }, exploded: { ...base, exploded: 1 }, hour: { ...base, hour: 3 }, rotation: { ...base, rotation: 77 },
   };
+  const melted: ArkState = { ...ark.stateAt(0), ice: 0.85, opening: open };
   it.each(Object.entries(moved) as [StateVariable, ArkState][])('%s ne change que les pièces qui le disent', (variable, state) => {
     for (const part of ark.parts) {
       const declared = part.dependsOn.shape.includes(variable) || part.dependsOn.placement.includes(variable);
-      expect(snapshot(part, state) !== snapshot(part, base), `${part.id} selon ${variable}`).toBe(declared);
+      // Glace presque fondue aussi : sa face s'élargit en fondant, et ses couronnes extérieures n'existent qu'alors.
+      const changed = [base, melted].some((from) => snapshot(part, { ...from, [variable]: state[variable] }) !== snapshot(part, from));
+      expect(changed, `${part.id} selon ${variable}`).toBe(declared);
     }
   });
   it('partChanges nomme les pièces à reprendre', () => {

@@ -7,7 +7,7 @@
 //
 // outils/controler-rendu.mjs et outils/vues-rendu.mjs s'en servent par window.__rendu. Cette page n'entre pas dans le site construit.
 import type { ArkState, ChromeInsets, Instances, LabelPlacement, Mesh, Part, Pose, QualityLevel, StateSpec, Vec3, ViewerInfo } from '../../app/contracts.ts';
-import { loadDataset } from '../../data/index.ts';
+import { isPointable, loadDataset } from '../../data/index.ts';
 import { createArk, type Ark } from '../../model/index.ts';
 import type { Fault } from '../materials/index.ts';
 import { createViewer, type BabylonViewer } from '../index.ts';
@@ -112,16 +112,22 @@ const hooks = {
     for (let i = 0; i < seen[0].length; i += 4) { let level = 0; for (let k = 0; k < 3; k++) { worst = Math.max(worst, Math.abs(seen[0][i + k] - seen[1][i + k])); level = Math.max(level, seen[0][i + k]); } if (level > 8) lit++; }
     return { worst, lit };
   },
+  /** Survol, comme dans l'application : désigne et entoure ce qui est sous le pointeur, sauf un fond. */
+  async hover(x: number, y: number) {
+    const hit = await viewer!.pick(x, y), shown = hit && isPointable(ark.data.content.elements[hit.element], hit.distance) ? hit : null;
+    viewer!.highlight(shown?.element ?? null, shown);
+    return { element: shown?.element ?? null, instance: shown?.instance ?? null, part: hit?.part ?? null, distance: Math.round(hit?.distance ?? 0) };
+  },
   /** Élément de la pièce sous un point de l'écran, sans égard à ce qui était désigné avant. */
-  async elementAt(x: number, y: number) { (viewer as unknown as { held: string | null }).held = null; const hit = await viewer!.pick(x, y); return hit && { element: hit.element, part: hit.part }; },
-  /** Pixels franchement orange de la dernière image : contours de la mise en avant. */
-  orange(): number {
+  async elementAt(x: number, y: number) { (viewer as unknown as { held: unknown }).held = null; const hit = await viewer!.pick(x, y); return hit && { element: hit.element, part: hit.part }; },
+  /** Pixels franchement orange de la dernière image : contours de la mise en avant. `least` : rouge au-dessus duquel un pixel compte ; à 245, le plein orange seulement. */
+  orange(least = 200): number {
     const copy = new OffscreenCanvas(canvas.width, canvas.height).getContext('2d')!;
     viewer!.render(0);
     copy.drawImage(canvas, 0, 0);
     const d = copy.getImageData(0, 0, canvas.width, canvas.height).data;
     let n = 0;
-    for (let i = 0; i < d.length; i += 4) if (d[i] > 200 && Math.abs(d[i + 1] - 138) < 30 && Math.abs(d[i + 2] - 61) < 40) n++;
+    for (let i = 0; i < d.length; i += 4) if (d[i] > least && Math.abs(d[i + 1] - 138) < 30 && Math.abs(d[i + 2] - 61) < 40) n++;
     return n;
   },
   /** Changements d'élément désigné sous des pointeurs immobiles, le corps tournant. */

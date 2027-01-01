@@ -58,7 +58,7 @@ etapes:
       champ: 46
       referentiel: fixe
     etat: {date: 380}
-    transition: {duree: 9, trajet: tour}
+    transition: {duree: 9, trajet: tour, changement: {debut: 1, duree: 8}}
 
   - id: vol-libre
     titre: {fr: "Quatre siècles moteurs éteints", en: "Four centuries with the engines off"}
@@ -90,4 +90,34 @@ etapes:
       champ: 42
       referentiel: fixe
     etat: {date: 670}
-    transition: {duree: 9, trajet: tour}
+    transition: {duree: 9, trajet: tour, changement: {debut: 1, duree: 6}}
+
+  - id: oeil-nu
+    titre: {fr: "Ce que l'œil verrait", en: "What the eye would see"}
+    texte:
+      fr: "Revoici l'arche entière, huit siècles après le Départ, moteurs éteints, loin de tout soleil. Partout ailleurs dans cette visite, nous ajoutons de la lumière pour que les formes se lisent. Ici, non : un œil ne verrait presque rien, une ombre devant les étoiles."
+      en: "Here is the whole Ark again, eight centuries after Departure, engines off, far from any sun. Everywhere else in this tour, we add light so that shapes can be read. Not here: an eye would see almost nothing, a shadow against the stars."
+    detail:
+      fr: |-
+        Au Départ, le Soleil éclaire l'arche de biais, et la jupe jette son ombre sur l'arrière de la coque. Quelques années plus tard il est juste derrière, et le corps passe dans l'ombre. Trois siècles après le Départ, il n'éclaire pas plus que les étoiles.
+
+        Moteurs allumés, la corolle brille à peu près autant que la surface du Soleil. Elle inonde le cône et les haubans, mais pas la coque ni la glace, que le bouclier d'eau tient dans l'ombre. Aucune image ne peut montrer à la fois la corolle et la coque : pour voir l'une, il faut perdre l'autre. Ce que montrent les autres étapes est donc une composition, où chaque source a son propre réglage.
+
+        Entre les deux, pendant le vol libre, il ne reste que les étoiles. Une lumière d'appoint, ajoutée par ce projet, donne alors leur relief aux formes. Ce choix n'est pas celui de l'auteur, qui ne décrit ni le ciel ni l'éclairage du dehors.
+      en: |-
+        At Departure the Sun lights the Ark at an angle, and the skirt casts its shadow over the rear of the hull. A few years later it is directly behind, and the body falls into shadow. Three centuries after Departure, it gives no more light than the stars.
+
+        With the engines running, the corolla shines about as brightly as the surface of the Sun. It floods the cone and the stays, but not the hull or the ice, which the water shield keeps in shadow. No image can show both the corolla and the hull: to see one, you must lose the other. What the other steps show is therefore a composite, with a separate setting for each source.
+
+        In between, during the coast, only the stars remain. A fill light added by this project then gives the shapes their relief. This choice is not the author's, who describes neither the sky nor the light outside.
+    element: arche
+    liens:
+      - {element: arche, fr: "l'arche entière", en: "the whole Ark"}
+    vue:
+      position: {polaire: [-4500, 52000, 66]}
+      cible: {polaire: [-2800, 0, 0]}
+      haut: axe
+      champ: 23
+      referentiel: fixe
+    etat: {date: 800, oeil_nu: 1}
+    transition: {duree: 10, trajet: tour, changement: {debut: 1, duree: 6}}

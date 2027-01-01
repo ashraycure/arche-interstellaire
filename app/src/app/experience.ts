@@ -6,7 +6,7 @@
 //   const viewer = …;                                                   // tout objet qui réalise le contrat Viewer
 //   await createExperience({ ark, viewer, dataset, root });             // root contient le canevas ; rend la main à la première image
 import type { ArkHooks, ArkState, BenchResult, Counters, Pose, QualityLevel, TourFrame, Viewer } from './contracts.ts';
-import { loadPlayback, loadSources, type Dataset, type SourceIndex } from '../data/index.ts';
+import { isPointable, loadPlayback, loadSources, type Dataset, type SourceIndex } from '../data/index.ts';
 import { createFlight, createFlightControls, createStrollKeys, REST, type Flight, type FlightControls, type FlightInput, type StrollKeys } from '../flight/index.ts';
 import { convertFrame, convertPose, dot, poseBasis, smoothstep, sub, type Ark } from '../model/index.ts';
 import { createAutoplay, createPlayer, createTimeline, createTransitions, PACES, stepWait, type Pace, type PlaybackSettings } from '../tour/index.ts';
@@ -138,7 +138,7 @@ export async function createExperience({ ark, viewer, dataset, root, surface, ch
   const ui = createInterface({
     data: dataset, root, qualities, start: stepIndex, preferences: { pace, rhythm, auto, still, quality }, playback: autoplay, represented: new Set(ark.parts.map((p) => p.element)), bearing, sources: () => sources, info: () => ({ viewer: viewer.info, quality: viewer.quality, counters: describe(viewer.counters()) }),
     actions: {
-      goToStep: chooseStep, goToPoint, recenter, fly, resume, toggleOpening, togglePlayback, engage: autoplay.pause, highlight: (element) => viewer.highlight(element),
+      goToStep: chooseStep, goToPoint, recenter, fly, resume, toggleOpening, togglePlayback, engage: autoplay.pause, highlight: (element, picked) => viewer.highlight(element, picked),
       setPace(choice: Pace) { memory.set(PACE_KEY, choice); player.pace = settings.paces[choice]; },
       setRhythm(choice: Pace) { memory.set(RHYTHM_KEY, choice); waits = waitsAt(choice); },
       setAuto(choice: boolean) { auto = choice; memory.set(AUTO_KEY, choice ? 'oui' : 'non'); if (choice) autoplay.play(); else autoplay.pause(); },
@@ -233,7 +233,9 @@ export async function createExperience({ ark, viewer, dataset, root, surface, ch
   async function designate(x: number, y: number, open: boolean): Promise<void> {
     const mine = ++turn, result = await viewer.pick(x, y);
     if (mine !== turn) return;
-    if (open && result) { forget(); ui.openElement(result.element); } else ui.point(result, x, y);
+    if (open && result) { forget(); ui.openElement(result.element, result); return; }
+    // Un fond (l'océan, le sol vu de loin) ne s'annonce pas sous le pointeur ; un clic l'ouvre.
+    ui.point(result && isPointable(dataset.content.elements[result.element], result.distance) ? result : null, x, y);
   }
   // Le survol se cherche en continu, une demande à la fois, et garde la dernière réponse en attendant la suivante : l'éteindre à chaque
   // mouvement, puis attendre l'immobilité du pointeur, le faisait clignoter.

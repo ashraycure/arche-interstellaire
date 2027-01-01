@@ -12,10 +12,12 @@ elements:
     nom: {fr: "La coque", en: "The hull"}
     resume: {fr: "La paroi cylindrique, noire et grenue vue du dehors. Elle porte l'océan et tout ce qui flotte dessus.", en: "The cylindrical wall, black and grainy from outside. It carries the ocean and everything afloat on it."}
     parametres: [paroi_perimetrique.epaisseur, corps.rayon, epiderme.couleur]
+    survol: {de: 1500}
   - id: paroi_radiale
     nom: {fr: "Les fonds", en: "The end walls"}
     resume: {fr: "Les deux bouts du corps, creusés vers l'intérieur jusqu'au tunnel central.", en: "The two ends of the body, hollowed inwards down to the central tunnel."}
     parametres: [corps.profondeur_fond, paroi_radiale.epaisseur_totale]
+    survol: {de: 1500}
   - id: paroi_axiale
     nom: {fr: "La paroi du col", en: "The neck wall"}
     resume: {fr: "Le tube qui entoure le tunnel central, vu du monde habité.", en: "The tube around the central tunnel, seen from the inhabited world."}

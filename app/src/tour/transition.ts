@@ -27,9 +27,19 @@ export interface TransitionOptions {
   readonly momentum?: { readonly before: Shot; readonly seconds: number };
   /** Pas de déplacement : un fondu (animations réduites). */
   readonly still?: boolean;
+  /** Changement joué sous les yeux du visiteur ; sans lui, l'état s'interpole pendant tout le trajet. */
+  readonly change?: Change | null;
 }
+/**
+ * L'état garde sa valeur de départ jusqu'à `start` secondes après le départ, puis change en `seconds` secondes, au besoin après l'arrivée de la
+ * caméra. `pending` : ce qu'un changement interrompu n'a pas fini ; il s'achève d'abord, pendant le trajet.
+ */
+export interface Change { readonly start: number; readonly seconds: number; readonly pending?: ArkState | null }
 export interface Transition {
+  /** Jusqu'à la fin du trajet et du changement d'état. */
   readonly duration: number;
+  /** Jusqu'à l'arrivée de la caméra. */
+  readonly travel: number;
   /** `path` : la caméra se déplace. `fade` : elle change de place d'un coup, à mi-durée, sous un fondu que l'interface dessine. */
   readonly kind: 'path' | 'fade';
   /** Longueurs et passages du trajet retenu, pour les contrôles ; `null` pour un fondu. */
@@ -138,7 +148,7 @@ export function createTransitions(ark: Ark) {
   const poseFor = (view: ViewSpec | Pose, state: ArkState): Pose => (isPose(view) ? view : ark.resolveView(view, state));
 
   function create(from: Shot, to: Destination, options: TransitionOptions): Transition {
-    const duration = Math.max(options.duration, 1e-3), start = from.state.rotation;
+    const duration = Math.max(options.duration, 1e-3), start = from.state.rotation, change = options.still ? null : options.change ?? null, total = change ? Math.max(duration, change.start + change.seconds) : duration;
     // Rotation : elle avance seule ; une vue qui la fige l'attire vers l'angle voulu, par le plus court.
     const free = start + turn * duration, pull = to.holdsRotation ? wrapDegrees(to.state.rotation - free) : 0;
     const rotationAt = (time: number): number => {
@@ -146,12 +156,30 @@ export function createTransitions(ark: Ark) {
       return start + turn * time * (to.holdsRotation ? 1 - easeTravel(time / duration, RAMP) ** 4 : 1) + (to.holdsRotation ? (free + pull - start) * easeTravel(time / duration, RAMP) ** 4 : 0);
     };
     const arrival = { ...to.state, rotation: rotationAt(duration) };
+    // Élan de l'état à l'instant du départ.
+    const { momentum } = options, live = momentum && momentum.seconds > 0 ? momentum : null;
+    const rate = (f: (shot: Shot) => number): number => (live ? (f(from) - f(live.before)) / live.seconds : 0);
+    const rates = { date: rate((s) => s.state.date), ice: rate((s) => s.state.ice), flip: rate((s) => s.state.flip), engines: rate((s) => s.state.engines) };
+    /** De `first` à `last` en `seconds` secondes ; `moving` : en prolongeant l'élan du départ. */
+    const blend = (first: ArkState, last: ArkState, time: number, seconds: number, moving: boolean): ArkState => {
+      const eased = interpolateState({ ...first, rotation: 0 }, { ...last, rotation: 0 }, easeTravel(time / seconds, RAMP));
+      if (!moving || time >= seconds) return eased;
+      const go = (key: 'ice' | 'flip' | 'engines'): number => clamp(coast(first[key], last[key], rates[key], time, seconds), 0, 1);
+      return { ...eased, date: coast(first.date, last.date, rates.date, time, seconds), ice: go('ice'), flip: go('flip'), engines: go('engines') };
+    };
+    /** État à un instant, rotation et passage de la coque à part. */
+    const evolve = (time: number): ArkState => {
+      if (!change) return blend(from.state, arrival, time, duration, live !== null);
+      const first = change.pending ?? from.state, began = change.start <= 0;
+      if (time < change.start) return blend(from.state, first, time, change.start, live !== null);
+      return blend(began ? from.state : first, arrival, time - change.start, change.seconds, began && live !== null);
+    };
     const after = (time: number): Shot => {
-      const state = { ...arrival, rotation: rotationAt(time) };
+      const state = { ...(change && time < total ? evolve(time) : arrival), rotation: rotationAt(time) };
       return { state, pose: poseFor(to.view, state) };
     };
     const end = after(duration).pose;
-    const fade: Transition = { duration, kind: 'fade', path: null, at: (time) => (time < duration / 2 ? { pose: from.pose, state: { ...from.state, rotation: rotationAt(Math.max(0, time)) } } : after(time)) };
+    const fade: Transition = { duration, travel: duration, kind: 'fade', path: null, at: (time) => (time < duration / 2 ? { pose: from.pose, state: { ...from.state, rotation: rotationAt(Math.max(0, time)) } } : { state: { ...arrival, rotation: rotationAt(time) }, pose: poseFor(to.view, { ...arrival, rotation: rotationAt(time) }) }) };
     if (options.still) return fade;
 
     const a = endOf(from.pose), b = endOf(end), middle = rotationAt(duration / 2);
@@ -175,14 +203,12 @@ export function createTransitions(ark: Ark) {
       : from.state.ice !== arrival.ice ? [from.state, arrival] : [arrival];
     const openLon = planner.openingLongitude([from.state, arrival]);
 
-    // Élan : vitesse de la caméra, de son regard, de son champ et de l'état à l'instant du départ, dans le référentiel de la caméra.
-    const { momentum } = options, live = momentum && momentum.seconds > 0 ? momentum : null, frame = a.pose.frame;
-    const rate = (f: (shot: Shot) => number): number => (live ? (f(from) - f(live.before)) / live.seconds : 0);
+    // Élan : vitesse de la caméra, de son regard et de son champ à l'instant du départ, dans le référentiel de la caméra.
+    const frame = a.pose.frame;
     const held = live && convertPose(live.before.pose, frame, live.before.state.rotation);
     const speed: Vec3 = held && live ? scale(sub(from.pose.position, held.position), 1 / live.seconds) : [0, 0, 0];
     const spin: Vec3 = held && live ? scale(turnBetween(held, from.pose), 1 / live.seconds) : [0, 0, 0];
     const opened = (pose: Pose): number => Math.tan(pose.fov * DEG / 2), widening = rate((s) => opened(s.pose));
-    const rates = { date: rate((s) => s.state.date), ice: rate((s) => s.state.ice), flip: rate((s) => s.state.flip), engines: rate((s) => s.state.engines) };
 
     /** Place de la caméra et état le long d'un trajet, l'élan s'amortissant en `settle` secondes. */
     const follow = (path: Path, settle: number): Course => {
@@ -193,9 +219,7 @@ export function createTransitions(ark: Ark) {
       // À l'arrivée, l'élan est résorbé avant que le corps se referme autour de la caméra.
       const settled = duration * (1 - after);
       const stateAt = (time: number): ArkState => {
-        const t = clamp(time / duration, 0, 1), eased = interpolateState({ ...from.state, rotation: 0 }, { ...arrival, rotation: 0 }, easeTravel(t, RAMP));
-        const go = (key: 'ice' | 'flip' | 'engines'): number => clamp(coast(from.state[key], arrival[key], rates[key], time, duration), 0, 1);
-        const base = live && time < duration ? { ...eased, date: coast(from.state.date, arrival.date, rates.date, time, duration), ice: go('ice'), flip: go('flip'), engines: go('engines') } : eased;
+        const t = clamp(time / duration, 0, 1), base = evolve(time);
         if (!path.door) return { ...base, rotation: rotationAt(time) };
         // Le corps s'ouvre le temps de passer, et se referme derrière.
         const ready = before > 0 ? before * 1.2 : Math.max(inverseEase(path.door[0]) * 0.9, 1e-6), passed = after > 0 ? 1 - after * 1.2 : Math.min(lerp(before + share * inverseEase(path.door[1]), 1, 0.1), 1 - 1e-6);
@@ -285,7 +309,7 @@ export function createTransitions(ark: Ark) {
       }
       const view = best ?? look(course, KEPT[2], GAZE_SPANS[0]), { path, stateAt, placeAt } = course;
       return {
-        duration, kind: 'path', path,
+        duration: total, travel: duration, kind: 'path', path,
         at(time) {
           if (time >= duration) return after(time);
           if (time <= 0) return { pose: from.pose, state: from.state };
