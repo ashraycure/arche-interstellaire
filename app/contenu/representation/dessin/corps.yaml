@@ -1,0 +1,42 @@
+# Choix de dessin de la coque, des fonds, du col et des passerelles : ce que la documentation ne cote pas. Raisons : docs/projet/briefs/2.4-pieces/choix-c1.md.
+
+# ─── Surface ───
+# Le profil des fonds rejoint l'arrondi du bord à cette part du rayon du corps, en deçà du bord (200 m) : plus court, le raccord ferait une vague.
+bord_raccord: 0.04
+col_arrondi: 10              # m, petit rayon de l'entrée du col, lu sur la coupe de 2012, non coté
+torons_multiple: 12          # le compte de torons d'un étage est un multiple de ce nombre : l'arche se répète par douzièmes
+# Trace d'un peigne au dehors : l'épiderme y couvre le mur de carbone, entre le creux des sillons (0) et la crête des bourrelets (1).
+peigne_niveau: 0.6
+peigne_epaulement: 1         # m, pente où les bourrelets se perdent dans cette bande
+
+# ─── Vrai relief, près de la caméra ───
+# Distances en parts de la portée d'un détail profond comme un sillon (details.yaml) : plein relief, fin du relief, altitude où il ne sert plus.
+relief_plein: 0.12
+relief_bord: 0.21
+relief_altitude: 0.5
+relief_rang: 36              # m, mailles le long d'un bourrelet : il suit le tour du corps à moins de 4 cm près
+relief_fin: 12               # mailles en travers d'un bourrelet, près de la caméra ; puis à mi-distance, puis au bord
+relief_moyen: 5
+relief_grossier: 3
+etage_rangs: 2               # mailles le long d'un étage de fond
+arrondi_rangs: 10            # mailles dans l'arrondi du bord
+toron_rangs: 4               # mailles par rang de torons dans la marche du bord
+
+# ─── Passerelles ───
+montant_pas: 3.7             # m, mesuré sur le dessin de l'auteur ; ramené à un nombre entier par travée de peigne
+montant_rayon: 0.06          # m, tube d'aluminium : « deux montants gris fins »
+lisse_rayon: 0.03            # m, main courante, prise dans un gant de scaphandre
+lisse_hauteur: 1.1           # m, usage courant ; une seconde à mi-hauteur
+trappe_longueur: 2           # m ; on la passe en scaphandre
+trappe_largeur: 1.2          # m
+echelle_pas: 0.3             # m entre barreaux, usage courant
+echelle_largeur: 0.5         # m
+conduite_rayon: 0.12         # m, deux conduites d'eau entre le peigne et le plancher
+plancher_tours: 2            # mailles du plancher par travée de peigne
+
+# ─── Silhouette ───
+# Une personne en scaphandre, pour l'échelle : on va en scaphandre sur les passerelles. Place : anneau du milieu, à tant de mètres d'une trappe.
+silhouette_taille: 1.9       # m, scaphandre compris
+silhouette_longitude: 90     # degrés, à la travée la plus proche
+silhouette_ecart: 9          # m
+silhouette_mailles: 12

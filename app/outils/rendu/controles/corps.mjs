@@ -1,22 +1,32 @@
-// Groupe « corps » : bourrelets de la coque.
+// Groupe « corps » : bourrelets de la coque, de près (vrai relief) et sous le pixel ; caillebotis des passerelles.
 import { bodyToFixed, normalize, polarPoint, radial } from '../../../src/model/index.ts';
+import { ridgeLean } from '../../../src/render/materials/patterns/ridges.ts';
 import { ark, gap, lambert, LIMIT, linear, poseAbove, report, size } from './commun.mjs';
 
 /** Vues comparées d'un mode à l'autre. */
-export const vues = ['coque-50m'];
+export const vues = ['coque-50m', 'coque-rasant', 'passerelle-dedans'];
 
-/** Bourrelets sous la lumière d'appoint. */
 export async function controler({ call, mode, fault }) {
   await call('open', { mode, plain: true, fault, width: 800, height: 600 });
-  // Près du bord arrière : plus loin, la coordonnée en mètres perd de la précision et l'écart monte à 2,5 niveaux vu de 20 m.
-  // Onze points d'une période, comparés à la normale calculée d'après la flèche et la période ; corps tourné, lumière fixe.
-  const { period, height } = ark.materials.hull.pattern, rotation = 37, steps = 4, lon = 150 - rotation, gaps = [], levels = [];
+  // Onze points d'une période, comparés à la normale de l'arc de cercle ; corps tourné, lumière fixe. Loin d'un peigne et d'une passerelle.
+  const { period, radius } = ark.materials.hull.pattern, rotation = 37, lon = 150 - rotation, pitch = ark.parameters.number('passerelle.espacement'), out = bodyToFixed(radial(lon), rotation);
+  const first = Math.ceil((size.halfLength + 1000) / pitch) * pitch - size.halfLength, steps = Math.round((first + size.halfLength) / period), gaps = [], levels = [];
   for (let k = 0; k <= 10; k++) {
-    // Le pixel lu est centré un demi-pixel sous le milieu de l'image, soit vers la poupe : sur une pente raide, cela se voit.
-    const phase = 0.03 + 0.94 * k / 10, x = -size.halfLength + (steps + phase) * period, t = 2 * (phase - 20 * Math.tan(5 * Math.PI / 180) / 600 / period) - 1;
-    const slope = -height * t / Math.sqrt(Math.max(1 - t * t, 0.04)) * 2 / period, out = bodyToFixed(radial(lon), rotation), e = lambert(normalize([-slope, out[1], out[2]]));
-    const [measured] = await call('read', poseAbove(polarPoint(x, size.radius, lon), radial(lon), 20, 10), { rotation });
+    const phase = 0.06 + 0.88 * k / 10, x = -size.halfLength + (steps + phase) * period, distance = 20;
+    // Le pixel lu est centré un demi-pixel sous le milieu de l'image, soit vers la poupe.
+    const across = (phase - 0.5) * period - distance * Math.tan(5 * Math.PI / 180) / 600, slope = -across / Math.sqrt(radius ** 2 - across ** 2), e = lambert(normalize([-slope, out[1], out[2]]));
+    // Grain et craquelures inclinent la normale çà et là : médiane de soixante-deux pixels le long du bourrelet, à la même phase.
+    const along = [];
+    for (const aside of [-0.05, 0.05]) along.push(...await call('read', poseAbove(polarPoint(x, size.radius, lon + aside), radial(lon + aside), distance, 10), { rotation }, Array.from({ length: 31 }, (_, i) => [0.05 + 0.9 * i / 30, 0.5])));
+    const measured = [0, 1, 2].map((c) => along.map((p) => p[c]).sort((a, b) => a - b)[31]);
     gaps.push(gap(measured, linear([e, e, e]))); levels.push(linear([e, e, e])[0]);
   }
   report(`bourrelets, onze points, corps à ${rotation}° (niveaux attendus de ${Math.min(...levels).toFixed(0)} à ${Math.max(...levels).toFixed(0)})`, Math.max(...gaps), LIMIT);
+
+  // Sous le pixel : la normale moyenne penche vers l'œil de K tan θ. Regard incliné de 40° vers la proue, depuis 30 km.
+  const tilt = 40 * Math.PI / 180, target = polarPoint(first, size.radius, lon), d = radial(lon), far = 30000;
+  const position = [target[0] + far * Math.sin(tilt), ...[1, 2].map((a) => target[a] + d[a] * far * Math.cos(tilt))], lean = ridgeLean(period, radius) * Math.tan(tilt), e = lambert(normalize([lean, out[1], out[2]]));
+  const [seen] = await call('read', { position, target, up: [1, 0, 0], fov: 10, frame: 'body' }, { rotation });
+  // La marqueterie et les peignes changent la clarté de quelques pour cent autour de cette valeur.
+  report('satiné des bourrelets sous le pixel', gap(seen, linear([e, e, e])), 3 * LIMIT, `, ${seen[0]} pour ${linear([e, e, e])[0].toFixed(0)}`);
 }

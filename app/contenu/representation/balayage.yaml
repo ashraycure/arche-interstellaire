@@ -32,6 +32,8 @@ parts:
 constructions:
   # Dehors
   - {piece: walkways, avec: [hull], raison: "collées à la coque"}
+  - {piece: caps-outer, avec: [hull], raison: "le fond commence sous le pied de la marche du bord"}
+  - {piece: walkway-suit, avec: [walkways], raison: "debout sur le plancher"}
   - {piece: cage-rings, avec: [cage-rods], raison: "les anneaux tiennent les tiges"}
   - {piece: corolla-stays, avec: [corolla-stays, mast, petal-slab], raison: "haubans noués entre eux, à la pointe du mât et au bord des pétales"}
   - {piece: ice-stays, avec: [ice-stays, metal-sphere, ice-shield], raison: "haubans noués dans la sphère et au bord de la face avant de la glace"}
