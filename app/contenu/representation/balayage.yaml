@@ -36,6 +36,17 @@ constructions:
   - {piece: corolla-stays, avec: [corolla-stays, mast, petal-slab], raison: "haubans noués entre eux, à la pointe du mât et au bord des pétales"}
   - {piece: ice-stays, avec: [ice-stays, metal-sphere, ice-shield], raison: "haubans noués dans la sphère et au bord de la face avant de la glace"}
   - {piece: telescopes, avec: [ice-shield], raison: "miroirs posés sur la glace"}
+  - {piece: mast, avec: [mast, mast-collars, mast-tip-collars, mast-nodes, mast-clevises, bearing], raison: "tubes qui se touchent aux bouts, colliers qui les serrent, boule de la pointe et disque fixe où ils finissent"}
+  - {piece: mast-bands, avec: [mast-collars, mast-tip-collars], raison: "les nappes de câbles traversent les colliers"}
+  - {piece: mast-clevises, avec: [mast-nodes, corolla-stays], raison: "chapes prises dans la boule, où s'attachent les haubans"}
+  - {piece: mast-nodes, avec: [corolla-stays], raison: "haubans noués à la pointe"}
+  - {piece: bearing-ties, avec: [bearing-ties, bearing-rotors, bearing-rings, cage-rings], raison: "câbles pris dans les disques tournants, les selles des bagues et les anneaux de la cage"}
+  - {piece: bearing-rings, avec: [bearing-rotors], raison: "selles posées sur les bagues"}
+  - {piece: wall-bridles, avec: [wall-bridles, cage-rings, cage-rods, bridle-plates, neck], raison: "brides nouées aux anneaux, prises dans les plaques et dans la paroi, racines côte à côte"}
+  - {piece: bridle-plates, avec: [neck], raison: "plaques ancrées dans la paroi du tunnel"}
+  - {piece: metal-sphere, avec: [metal-sphere, metal-mount, metal-net], raison: "blocs serrés, tenus par le filet, sur leur fût"}
+  - {piece: metal-net, avec: [metal-net, metal-mount, ice-stays], raison: "mailles nouées entre elles et au fût"}
+  - {piece: metal-mount, avec: [mast-nodes, ice-stays], raison: "le fût prend appui sur la boule de la pointe ; les haubans finissent dans la sphère qu'il porte"}
   # Dedans
   - {piece: inner-sun, avec: [column-air], raison: "le soleil entoure la colonne"}
   - {piece: sky-veil, avec: [ocean, borders, relief-0, relief-1, relief-2, climate-veils, cold-tent], raison: "chacun entre un peu dans la face du fond, pour ne pas laisser de jour"}

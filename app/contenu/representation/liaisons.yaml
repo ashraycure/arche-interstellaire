@@ -20,3 +20,6 @@ liaisons:
   tente_froide.faitage: "{corps.longueur} - 2900"
   # Le petit bord des pétales passe à la même distance de la coque pendant la bascule
   corolle.bascule_rayon_bord: "{corps.rayon} + 200"
+  # Mât et palier : un tube par rang de symétrie, et autant de segments au palier (douze partout chez l'auteur)
+  mat.nombre_poutres: "{arche.symetrie}"
+  palier.segments: "{arche.symetrie}"

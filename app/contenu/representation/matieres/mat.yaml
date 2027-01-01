@@ -1,5 +1,11 @@
 # Matières du mât, du palier et de la sphère des métaux. Format et règles : LISEZMOI.md de ce dossier.
 matieres:
-  - {id: mast, couleur: "#6d7076", rugosite: 0.6, metal: 0.2, eclairage: exterieur}
-  - {id: bearing, couleur: "#b8bcc2", rugosite: 0.35, metal: 0.8, eclairage: exterieur}
-  - {id: metal, couleur: "#a8a39a", rugosite: 0.35, metal: 0.9, eclairage: exterieur}
+  # Carbone : gris sombre et mat sur le rendu publié par l'auteur. Le fil enroulé fait un nombre entier de tours et de reprises (dessin/mat.yaml, troncons).
+  - {id: mast, couleur: "#686b71", rugosite: 0.6, metal: 0.1, eclairage: exterieur, motif: {type: enroulement, tour: {taille: 0.9, etendue: "pi * {mat.diametre_poutre}"}, pas: {taille: 1.2, etendue: "{mat.longueur_fuseau} / 12"}, rainure: 0.16, contraste: 0.45}}
+  - {id: mast-fitting, couleur: "#72757b", rugosite: 0.55, metal: 0.2, eclairage: exterieur}
+  # Noirs sur les images de l'auteur ; relevés juste assez pour qu'on en voie le volume.
+  - {id: mast-cable, couleur: "#3a3d43", rugosite: 0.6, metal: 0.1, eclairage: exterieur}
+  - {id: bearing, couleur: "#8f93b8", rugosite: 0.35, metal: 0.6, eclairage: exterieur}
+  - {id: bearing-rotor, couleur: "#a9c4d2", rugosite: 0.4, metal: 0.5, eclairage: exterieur}
+  - {id: bridle, couleur: "#a88c62", rugosite: 0.9, metal: 0, eclairage: exterieur, motif: {type: grain, taille: 3, octaves: 6, contraste: 0.45, volume: true}}
+  - {id: metal, couleur: "#97979a", rugosite: 0.4, metal: 0.55, eclairage: exterieur, motif: {type: grain, taille: 3, octaves: 6, contraste: 0.45, volume: true}}

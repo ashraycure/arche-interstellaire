@@ -1,0 +1,46 @@
+# Choix de dessin du mât, du palier et de la sphère des métaux. Ce ne sont pas des données de l'arche : quand la documentation donne une cote,
+# le modèle la lit dans les paramètres. Raisons et autres possibilités : docs/projet/briefs/2.4-pieces/choix-p2.md.
+# Les parts suivent la pièce dont elles sont une part ; les longueurs en mètres sont celles d'objets qui ne grandissent pas avec l'arche.
+
+# Mât
+troncons: 12                # le fil enroulé reprend son compte à chacun ; même nombre que « etendue » dans matieres/mat.yaml
+raccord_pointe: 1.7         # longueur de l'amincissement à la pointe, en part du rayon du cercle des tubes au bout (100 m environ)
+noeud_rayon: 1              # boule de la pointe, en part du rayon d'un tube : 30 m de diamètre, la boule grise de l'exposé de 2015
+pied_rayon: 0.52            # rayon du faisceau aminci dans le palier, en part de celui du palier : laisse aux disques tournants de quoi porter
+collier_largeur: 1.17       # en part du diamètre d'un tube : 35 m pour 30, lu sur le rendu « à travers le mât »
+collier_longueur: 1         # de même
+collier_angle: 0.18         # angle abattu, en part de la largeur
+collier_epaulement: 0.15    # longueur de chaque épaulement, en part de celle du collier
+collier_jour: 2.5           # m, entre deux colliers voisins au pied de la pointe, où les tubes se touchent presque : les câbles s'y voient
+cerclage_nappes: 6          # nappes de câbles entre deux colliers, comptées sur le même rendu
+cerclage_cables: 3          # câbles d'une nappe : les groupes de trois du texte
+cerclage_etendue: 0.57      # longueur de mât que couvrent les nappes, en part de celle du collier : 17 m pour 30
+chape_longueur: 0.5         # saillie d'une chape hors de la boule, en part du rayon de celle-ci
+
+# Palier
+disque_epaisseur: 0.2       # en part du diamètre : trois disques serrés, sur la coupe de l'auteur
+disque_jour: 0.4            # m, entre ce qui est fixe et ce qui tourne
+disque_courbure: 2          # rayon des faces, en diamètres : une rotule, dont les faces ont le même centre
+disque_rainure: 0.35        # m, entre deux segments
+disque_retrait: 0.8         # m, recul du jeu de segments en entretien
+bague_segments: 8           # facettes d'une bague par tige de la cage
+selle: 1.5                  # côté d'une selle, en part de la largeur d'un faisceau
+
+# Brides de paroi
+bride_contrainte: 1.0e+8    # Pa, bois ordinaire : c'est la référence que l'auteur prend pour ses torons
+bride_inclinaison: 45       # degrés avec l'axe, entre les 40 et 50 de l'auteur
+bride_racine: 2.6           # grosseur à l'ancrage, en part de celle de la bride
+bride_cotes: 10             # mailles autour
+bride_anneaux: 14           # mailles le long
+plaque_largeur: 5           # largeur d'une plaque en lentille, en diamètres de bride
+plaque_epaisseur: 1.2       # saillie dans le tunnel, en diamètres de bride
+paroi_marge: 15             # m, entre un ancrage et le Moyeu ou la lèvre du col
+
+# Sphère des métaux
+lingot: 9                   # m, côté moyen d'un bloc
+lingot_relief: 0.45         # irrégularité, en part du côté
+filet_cable: 0.35           # m, rayon : les mêmes 70 cm que les câbles du mât
+filet_mailles: 2            # méridiens par rang de symétrie
+filet_rangs: 7              # parallèles
+filet_segments: 16          # segments droits d'un demi-méridien ; un multiple de filet_rangs + 1 met les nœuds à leurs angles
+mandrin_rayon: 0.1          # fût qui porte la sphère, en part de son rayon

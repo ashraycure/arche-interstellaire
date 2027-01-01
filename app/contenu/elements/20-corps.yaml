@@ -38,5 +38,5 @@ elements:
     parametres: [chemise_eau.epaisseur, chemise_eau.masse]
   - id: cage_ecureuil
     nom: {fr: "La cage d'écureuil", en: "The squirrel cage"}
-    resume: {fr: "Une cage de tiges autour du mât. Elle tourne avec le corps et lui transmet la poussée.", en: "A cage of rods around the mast. It spins with the body and passes the thrust on to it."}
+    resume: {fr: "Une cage de tiges autour du mât. Elle tourne avec le corps et lui transmet la poussée par des brides de bois.", en: "A cage of rods around the mast. It spins with the body and passes the thrust on to it through wooden braces."}
     parametres: [cage_ecureuil.rayon, cage_ecureuil.longueur, cage_ecureuil.nombre_tiges]

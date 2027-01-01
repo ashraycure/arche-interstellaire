@@ -6,7 +6,7 @@ elements:
     parametres: [mat.longueur_fuseau, mat.nombre_poutres, mat.diametre_poutre]
   - id: palier
     nom: {fr: "Le palier", en: "The bearing"}
-    resume: {fr: "La pièce magnétique où le mât fixe pousse le corps qui tourne, sans le toucher.", en: "The magnetic joint where the fixed mast pushes the spinning body without touching it."}
+    resume: {fr: "La pièce magnétique où le mât fixe pousse le corps qui tourne, sans le toucher. Des câbles croisés la relient à la cage.", en: "The magnetic joint where the fixed mast pushes the spinning body without touching it. Crossed cables tie it to the cage."}
     parametres: [palier.diametre, palier.champ]
   - id: cables
     nom: {fr: "Les haubans", en: "The stays"}

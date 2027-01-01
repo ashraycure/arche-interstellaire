@@ -31,7 +31,7 @@ describe('aucune cote en dur dans le modèle', () => {
     'model/mesh.ts': { ...Object.fromEntries([9, 10, 11, 12, 13, 14, 15, 16].map((n) => [n, 'rangs d\'une matrice 4×4'])), 65535: 'plus grand indice sur 16 bits' },
     'model/petal-paving.ts': { 100: 'phases essayées pour le pavage' },
     'model/state.ts': { 12: 'midi, heure de départ' },
-    'model/parts/mast.ts': { 12: 'facettes au moins d\'une sphère' },
+    'model/parts/mast.ts': { 12: 'facettes au moins d\'une sphère', 1000: 'un millimètre : tronçon trop court pour être dessiné' },
     'model/parts/world.ts': { 10: 'facettes de la silhouette', 12: 'facettes de la silhouette', 14: 'facettes de la silhouette' },
   };
   // math.ts : constantes des générateurs pseudo-aléatoires et de la conversion des couleurs, sans rapport avec l'arche.
