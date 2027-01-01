@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { ArkState, Vec3 } from '../src/app/contracts.ts';
 import { createFakeViewer } from '../src/app/fake-viewer.ts';
 import { bodyToFixed, convertPose, cross, distance, dot, east, fixedToBody, interpolateState, polarPoint, poseBasis, radial, scale, toPolar } from '../src/model/index.ts';
-import { ark, dataset } from './outils.ts';
+import { ark, dataset, partOf, placedVertices, wider } from './outils.ts';
 
 const start = ark.stateAt(0), opened = { ...start, opening: { longitude: -60, width: 60 } };
 
@@ -58,6 +58,15 @@ describe('se déplacer', () => {
     const attached = (part: string, state: ArkState): Vec3[] => { const { mesh } = ark.parts.find((p) => p.id === part)!.shape(state, 'bas')[0], p = mesh.positions; return Array.from({ length: mesh.vertexCount }, (_, i): Vec3 => [p[3 * i], p[3 * i + 1], p[3 * i + 2]]).filter((_, i) => i % 37 === 0); };
     for (const flip of [0, 0.03, 0.06, 0.5, 0.72, 0.77, 1]) for (const part of ['rear-cone', 'skirt']) for (const p of attached(part, { ...start, flip })) {
       expect(ark.obstacleDistance(p, 'fixed', { ...start, flip }), `${part}, bascule ${flip}`).toBeLessThan(0.5);
+    }
+  });
+  it('tient le mât, le palier et le bord du corps pour des obstacles là où ils sont dessinés', () => {
+    // Les angles des colliers et les facettes dépassent du rayon annoncé de moins d'un mètre.
+    for (const from of [ark, wider]) {
+      const state = from.stateAt(0), surface = (part: string) => placedVertices(partOf(part, from), state);
+      for (const part of ['mast', 'mast-collars', 'mast-tip-collars', 'mast-nodes', 'bearing']) for (const { x, r, instance } of surface(part)) { expect(Math.abs(x), `${part}, ${instance}`).toBeLessThan(from.mastReach + 1); expect(r, `${part}, ${instance}, x ${x}`).toBeLessThan(from.mastOuterAt(x) + 1); }
+      // Les corps de la coque et des fonds : la caméra s'arrête à un mètre et demi, les sillons en ont un, et les rangs en quinconce de la marche, une demi-largeur de toron, quatre.
+      for (const part of ['hull', 'caps-outer']) for (const [i, { x, r }] of surface(part).entries()) if (i % 7 === 0) expect(from.obstacleDistance(polarPoint(x, r, 50), 'body', state), `${part}, x ${x}, r ${r}`).toBeLessThan(5);
     }
   });
   it('mesure la distance aux obstacles', () => {

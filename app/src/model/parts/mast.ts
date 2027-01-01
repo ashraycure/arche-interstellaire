@@ -15,7 +15,7 @@ const nameOf = (side: number): string => (side > 0 ? 'bow' : 'stern');
 
 export function mastParts({ geometry, flip, drawing, detailReach }: Workshop, make: PartMaker): Part[] {
   const { size, parameters, settings } = geometry, draw = drawing('mat'), n = (id: string): number => parameters.number(id);
-  const profile = mastProfile(geometry, draw), { beams, knots, sample, collars, nodeRadius, neckRadius, bearingRadius, disc } = profile, L = size.mastLength, tubeRadius = size.mastTube;
+  const profile = mastProfile(geometry, draw), { beams, knots, sample, collars, nodeRadius, neckRadius, bearingRadius, disc, collarHalf, collarLength } = profile, L = size.mastLength, tubeRadius = size.mastTube;
   const beamLongitude = (k: number): number => 360 * k / beams;
 
   // ─── Tubes ────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -49,7 +49,7 @@ export function mastParts({ geometry, flip, drawing, detailReach }: Workshop, ma
   }));
 
   // ─── Colliers et cerclage ─────────────────────────────────────────────────────────────────────────────────────
-  const collarHalf = draw('collier_largeur') * tubeRadius, collarLength = draw('collier_longueur') * 2 * tubeRadius, half = 180 / beams * DEG;
+  const half = 180 / beams * DEG;
   const regular = collars.filter((c) => !c.tip), tipRank = collars.filter((c) => c.tip);
   /** Demi-largeur d'un collier au droit de l'axe du tube. Au pied de la pointe, ses voisins le taillent en coin. */
   const wedgeOf = ({ radius }: CollarRank) => ({ base: radius * Math.tan(half) - draw('collier_jour') / 2, slope: Math.tan(half) });
@@ -92,20 +92,16 @@ export function mastParts({ geometry, flip, drawing, detailReach }: Workshop, ma
   };
 
   // ─── Palier ───────────────────────────────────────────────────────────────────────────────────────────────────
-  const bearingX = n('arche.position_palier'), play = draw('disque_jour'), curve = draw('disque_courbure') * 2 * bearingRadius, sag = (r: number): number => curve - Math.sqrt(curve * curve - r * r);
+  const { play, groove, thrust, ringRadius, ringAt, ringThickness, rotorFrom, rotorMiddle, tieRadius, pack, tieFoot, tieCrest } = profile.bearing, bearingX = n('arche.position_palier'), curve = draw('disque_courbure') * 2 * bearingRadius, sag = (r: number): number => curve - Math.sqrt(curve * curve - r * r);
   /** Faces en calotte, toutes de même centre ou presque : ce qui est fixe peut s'incliner dans ce qui tourne. */
   const face = (x: number) => (r: number): number => bearingX + x + sag(r) - sag(bearingRadius) / 2;
-  const segments = n('palier.segments'), teams = n('palier.jeux'), groove = draw('disque_rainure'), discSector = (b: Builder, range: readonly [number, number], k: number, from: number, to: number): void =>
+  const segments = n('palier.segments'), teams = n('palier.jeux'), discSector = (b: Builder, range: readonly [number, number], k: number, from: number, to: number): void =>
     sector(b, range, 360 * (k + 1 / 2) / segments, 180 / segments, groove, face(from), face(to), 4, 4);
-  const coilRange = [neckRadius + 2 * groove, bearingRadius - 2 * groove] as const, rotorFrom = disc / 2 + play, rotorMiddle = rotorFrom + disc / 2;
+  const coilRange = [neckRadius + 2 * groove, bearingRadius - 2 * groove] as const;
 
   const rods = n('cage_ecureuil.nombre_tiges'), cageRadius = n('cage_ecureuil.rayon'), cageRings = parameters.list<number>('cage_ecureuil.position_anneaux');
   const ringsOf = (side: number): number[] => cageRings.filter((x) => x * side > 0).sort((a, b) => Math.abs(a) - Math.abs(b));
-  const ringRadius = n('palier.diametre_bagues') / 2, ringAt = n('palier.ecart_bagues') / 2, ringThickness = settings.bearingRingRadius;
-  // Poussée la plus forte des deux voyages, comme pour les haubans de la corolle.
-  const thrust = n('proxima.poussee_a1'), strands = n('redondance.exemplaires'), steepest = Math.atan((ringRadius + ringThickness - bearingRadius) / (ringAt + rotorMiddle));
-  const tieRadius = Math.sqrt(thrust / Math.cos(steepest) / n('cables.contrainte') / (rods * strands) / Math.PI), pack = 1.05 * tieRadius;
-  const tieFoot = bearingRadius + play + tieRadius + pack, tieCrest = ringRadius + ringThickness + tieRadius + pack;
+  const strands = n('redondance.exemplaires');
   /** Les deux familles de câbles se croisent au droit du palier : chacune garde ses longitudes, à un quart de pas de la tige. */
   const tieLongitude = (k: number, side: number): number => 360 * (k + side / 4) / rods;
   /** Câbles en X : du disque tournant d'un côté à la bague, puis aux anneaux de la cage de l'autre côté. Par quatre, serrés au palier, écartés à la cage. */
@@ -124,9 +120,9 @@ export function mastParts({ geometry, flip, drawing, detailReach }: Workshop, ma
         discSector(b, coilRange, k, side > 0 ? far : -cap, side > 0 ? cap : -far);
       }
       for (let k = 0; k < rods; k++) {
-        const lon = tieLongitude(k, side), axes = [[1, 0, 0], radial(lon), east(lon)] as const, bundle = (Math.ceil(strands / 2) - 1) * pack + tieRadius, wide = draw('selle') * bundle, low = bearingRadius - groove, high = tieFoot + pack + 2 * tieRadius;
+        const lon = tieLongitude(k, side), axes = [[1, 0, 0], radial(lon), east(lon)] as const, bundle = (Math.ceil(strands / 2) - 1) * pack + tieRadius, wide = draw('selle') * bundle, low = bearingRadius - groove, high = profile.bearing.saddleTop;
         box(b, polarPoint(bearingX + side * rotorMiddle, (low + high) / 2, lon), axes, [disc / 4, (high - low) / 2, bundle + groove]);
-        const foot = ringRadius - ringThickness, top = tieCrest + pack + tieRadius;
+        const foot = ringRadius - ringThickness, top = profile.bearing.ringTop;
         box(b, polarPoint(bearingX - side * ringAt, (foot + top) / 2, lon), axes, [1.2 * ringThickness, (top - foot) / 2 + groove, wide]);
       }
     }

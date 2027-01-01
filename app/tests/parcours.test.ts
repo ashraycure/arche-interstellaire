@@ -7,7 +7,7 @@ import { countWords, createAutoplay, createOrbit, createPlayer, createRoom, crea
 import { dragOf, gestureOf } from '../src/app/view-controls.ts';
 import { ark, dataset } from './outils.ts';
 
-const { steps, pointsOfInterest: points } = dataset.content, { size, mastRadius, terrainAltitude } = ark.geometry;
+const { steps, pointsOfInterest: points } = dataset.content, { size, terrainAltitude } = ark.geometry;
 const transitions = createTransitions(ark), timeline = createTimeline(ark, steps, transitions), FRAME = 1 / 60;
 
 /** Ce qui ne va pas à un instant : dans une paroi, sous le sol, dans l'axe. */
@@ -15,7 +15,7 @@ function fault({ pose, state }: Shot): string | null {
   const p = convertPose(pose, 'body', state.rotation).position, q = toPolar(p), region = ark.region(p), open = ark.inOpening(q.lon, state);
   if (region === 'wall' && !open) return 'dans la paroi';
   if (region === 'habitat' && !open && size.seaRadius - q.r < terrainAltitude(q.lon, q.x)) return 'sous le sol';
-  if (Math.abs(q.x) < size.mastLength && q.r < mastRadius(q.x) + size.mastTube) return 'dans le mât';
+  if (Math.abs(q.x) < ark.mastReach && q.r < ark.mastOuterAt(q.x)) return 'dans le mât';
   return null;
 }
 function checkRun(at: (time: number) => Shot, duration: number, frame: number, what: string): void {

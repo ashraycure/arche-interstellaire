@@ -8,16 +8,16 @@ const beyond = (along: number, half: number, r: number, radius: number): number 
 export type Room = (position: Vec3, frame: Frame, state: ArkState) => number;
 /** Place libre en un point, en mètres ; négative dans une pièce. Le mât, le soleil intérieur et les fonds sont repris d'après leur vrai profil : la distance aux obstacles n'en connaît que des cordes. */
 export function createRoom(ark: Ark): Room {
-  const { size, mastRadius, sourceRadius, capAirAt, capOuterAt } = ark.geometry;
+  const { size, sourceRadius, capAirAt } = ark.geometry;
   return (position, frame, state) => {
     const body = convertFrame(position, frame, 'body', state.rotation), { x, r, lon } = toPolar(body), region = ark.region(body), along = Math.abs(x);
     let room = ark.obstacleDistance(position, frame, state);
-    room = Math.min(room, beyond(along, size.mastLength, r, mastRadius(clamp(x, -size.mastLength, size.mastLength)) + size.mastTube));
+    room = Math.min(room, beyond(along, ark.mastReach, r, ark.mastOuterAt(x)));
     if (region === 'habitat') room = Math.min(room, beyond(along, size.sourceHalf, r, sourceRadius(clamp(x, -size.sourceHalf, size.sourceHalf))));
     if (ark.inOpening(lon, state)) return room;
     if (region === 'wall') return -1;
     if (region === 'habitat') return Math.min(room, capAirAt(r).x - along);
-    return region === 'outside' && r > size.neckRadius && r < size.radius ? Math.min(room, along - capOuterAt(r).x) : room;
+    return region === 'outside' && r > size.neckRadius && r < size.radius ? Math.min(room, along - ark.hullFaceAt(r)) : room;
   };
 }
 

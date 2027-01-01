@@ -15,7 +15,7 @@ export interface CollarRank { readonly at: number; readonly radius: number; read
  * rapprochent jusqu'à se toucher : sur la boule de la pointe, et dans le palier, bien plus étroit que leur couronne. Partout où un tube change
  * de direction, un rang de colliers le tient.
  */
-export function mastProfile({ size, parameters, mastRadius }: Geometry, draw: Drawing) {
+export function mastProfile({ size, parameters, mastRadius, settings }: Geometry, draw: Drawing) {
   const n = (id: string): number => parameters.number(id), L = size.mastLength, beams = n('mat.nombre_poutres'), ranks = n('mat.nombre_colliers'), touching = Math.sin(Math.PI / beams);
   const nodeRadius = draw('noeud_rayon') * size.mastTube, tipLength = draw('raccord_pointe') * size.mastEnd, tipFoot = L - tipLength;
   /** Cercle des axes et rayon des tubes, quand ils se touchent et que le faisceau a ce rayon hors tout. */
@@ -39,8 +39,28 @@ export function mastProfile({ size, parameters, mastRadius }: Geometry, draw: Dr
     // À l'angle des tubes, l'axe du collier n'en suit aucun des deux côtés : il reste celui de l'arche.
     { at: tipFoot, radius: mastRadius(tipFoot), slope: 0, tip: true },
   ];
-  return { beams, knots, sample, collars, tipFoot, nodeRadius, tip, neckRadius, neckEnd, bearingRadius, disc };
+  const collarHalf = draw('collier_largeur') * size.mastTube, collarLength = draw('collier_longueur') * 2 * size.mastTube;
+
+  // ─── Palier : disques, bagues, et les câbles en X qui vont des uns aux autres ───
+  const play = draw('disque_jour'), groove = draw('disque_rainure'), ringRadius = n('palier.diametre_bagues') / 2, ringAt = n('palier.ecart_bagues') / 2, ringThickness = settings.bearingRingRadius;
+  const rotorFrom = disc / 2 + play, rotorMiddle = rotorFrom + disc / 2;
+  // Poussée la plus forte des deux voyages, comme pour les haubans de la corolle.
+  const thrust = n('proxima.poussee_a1'), steepest = Math.atan((ringRadius + ringThickness - bearingRadius) / (ringAt + rotorMiddle));
+  const tieRadius = Math.sqrt(thrust / Math.cos(steepest) / n('cables.contrainte') / (n('cage_ecureuil.nombre_tiges') * n('redondance.exemplaires')) / Math.PI), pack = 1.05 * tieRadius;
+  const tieFoot = bearingRadius + play + tieRadius + pack, tieCrest = ringRadius + ringThickness + tieRadius + pack;
+  const bearing = { play, groove, thrust, ringRadius, ringAt, ringThickness, rotorFrom, rotorMiddle, tieRadius, pack, tieFoot, tieCrest, saddleTop: tieFoot + pack + 2 * tieRadius, ringTop: tieCrest + pack + tieRadius, halfLength: rotorFrom + draw('disque_retrait') + disc + groove };
+
+  /** Rayon hors tout du mât à cette place le long de l'axe, colliers, boules des pointes et disques du palier compris : ce qu'une caméra ne traverse pas. */
+  function outerAt(x: number): number {
+    const at = Math.min(Math.abs(x), L), bay = Math.max(0, knots.findIndex((k, i) => i > 0 && at <= k.at) - 1), { axis, tube } = sample(at, bay);
+    let outer = axis + tube;
+    for (const c of collars) if (Math.abs(at - c.at) <= collarLength / 2 + Math.abs(c.slope) * collarHalf) outer = Math.max(outer, c.radius + c.slope * (at - c.at) + collarHalf);
+    if (Math.abs(x) >= L - nodeRadius) outer = Math.max(outer, nodeRadius);
+    return Math.abs(x - n('arche.position_palier')) <= bearing.halfLength ? Math.max(outer, bearing.saddleTop) : outer;
+  }
+  return { beams, knots, sample, collars, tipFoot, nodeRadius, tip, neckRadius, neckEnd, bearingRadius, disc, collarHalf, collarLength, bearing, outerAt, /** Demi-longueur, boules comprises. */ reach: L + nodeRadius };
 }
+export type MastProfile = ReturnType<typeof mastProfile>;
 const pick = ({ axis, slope }: { axis: number; slope: number }) => ({ radius: axis, slope });
 
 /** Repère posé sur un tube : X le long du tube vers la pointe, Y en s'éloignant de l'axe. `side` : +1 proue, -1 poupe. */

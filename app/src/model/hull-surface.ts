@@ -80,6 +80,14 @@ export function createHullSurface({ size, parameters, capOuterAt }: Geometry, dr
     const a = capProfile[lo], b = capProfile[hi], t = Math.min(1, Math.max(0, (s - a.s) / (b.s - a.s || 1))), nx = lerp(a.nx, b.nx, t), nr = lerp(a.nr, b.nr, t), l = Math.hypot(nx, nr);
     return { x: lerp(a.x, b.x, t), r: lerp(a.r, b.r, t), nx: nx / l, nr: nr / l, s };
   };
+  /** Distance au centre de la face d'un fond, à ce rayon : celle du profil, ou le bord de la marche au-dessus de son pied. */
+  const faceAt = (r: number): number => {
+    if (r > capProfile[0].r) return ledgeX;
+    let lo = 1, hi = capProfile.length - 1;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (capProfile[mid].r >= r) lo = mid; else hi = mid; }
+    const a = capProfile[lo], b = capProfile[hi];
+    return lerp(a.x, b.x, Math.min(1, Math.max(0, (a.r - r) / (a.r - b.r || 1))));
+  };
   const storeyCount = Math.max(1, Math.round(n('peigne.nombre_radial'))), multiple = draw('torons_multiple');
   /** À chaque étage de peignes, un nouveau compte : des torons de la bonne largeur au milieu de l'étage. */
   const storeys: readonly Storey[] = Array.from({ length: storeyCount }, (_, k) => {
@@ -87,6 +95,6 @@ export function createHullSurface({ size, parameters, capOuterAt }: Geometry, dr
     return { from, to, strands: Math.max(1, Math.round(2 * Math.PI * capAt((from + to) / 2).r / strand / multiple)) * multiple };
   });
 
-  return { period, bulge, groove, ridgeHeight, nearestCrest, combCount, combAngle, combPitch, combWidth, rounding, ledgeX, ledgeDepth, ledge, capProfile, capLength, capAt, storeys, neckEnd };
+  return { period, bulge, groove, ridgeHeight, nearestCrest, combCount, combAngle, combPitch, combWidth, rounding, ledgeX, ledgeDepth, ledge, capProfile, capLength, capAt, faceAt, storeys, neckEnd };
 }
 export type HullSurface = ReturnType<typeof createHullSurface>;

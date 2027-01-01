@@ -6,6 +6,7 @@ import { createAnchors } from './anchors.ts';
 import { createOutside, type Outside } from './exterior-light.ts';
 import { createFlip } from './flip.ts';
 import { createGeometry } from './geometry.ts';
+import { createHullSurface } from './hull-surface.ts';
 import { createIce } from './ice.ts';
 import { createLight } from './light.ts';
 import { createMaterials } from './materials.ts';
@@ -15,6 +16,7 @@ import { cutawayParts } from './parts/cutaway.ts';
 import { hullParts } from './parts/hull.ts';
 import { linkParts } from './parts/links.ts';
 import { mastParts } from './parts/mast.ts';
+import { mastProfile } from './parts/mast-shapes.ts';
 import { createDetailReach, createDrawing, createPartMaker, type Workshop } from './parts/part.ts';
 import { propulsionParts } from './parts/propulsion.ts';
 import { shieldParts } from './parts/shields.ts';
@@ -66,7 +68,7 @@ export function createArk(data: Dataset, parameters: Parameters = createParamete
     data, parameters, geometry, ice, flip, parts, materials, light: createLight(geometry, representation.light),
     /** Ciel vu de l'arche et lumière du dehors. Calculés à la première demande : tout le monde n'en a pas besoin. */
     outside: (): Outside => (outside ??= createOutside(parameters, geometry, flip, states, representation.light)),
-    ...states, ...createPoints(geometry, ice, flip, parameters), ...createObstacles(geometry, ice, flip),
+    ...states, ...createPoints(geometry, ice, flip, parameters), ...createObstacles(geometry, ice, flip, createHullSurface(geometry, workshop.drawing('corps')), mastProfile(geometry, workshop.drawing('mat'))),
     /** Une arche neuve, avec d'autres valeurs (SI) pour certains paramètres et tout ce qui en dépend : simulateur, essais. */
     withParameters: (overrides: Readonly<Record<string, number>>): Ark => createArk(data, parameters.with(overrides)),
     /**
