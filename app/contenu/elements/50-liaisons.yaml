@@ -1,0 +1,20 @@
+# Ce qui relie l'arche au dehors : navettes, quais, émetteur, sas. Aucune de ces pièces n'est dessinée par l'auteur : chaque phrase le dit.
+elements:
+  - id: navette
+    nom: {fr: "Les navettes", en: "The shuttles"}
+    resume:
+      fr: "Douze vaisseaux de débarquement amarrés au mât, de forme proposée par le projet ; et, d'après un récit de l'auteur, des navettes de service à coque d'eau, qui montent sur trois câbles jaunes du quai à la station."
+      en: "Twelve landing ships moored to the mast, in a shape proposed by this project; and, after a story by the author, service shuttles with a hull of water, which ride three yellow cables from the quay to the station."
+    parametres: [navette.debarquement_nombre, navette.service_places, navette.trajet_bouclier]
+  - id: communications
+    nom: {fr: "L'émetteur vers la Terre", en: "The transmitter to Earth"}
+    resume:
+      fr: "Un télescope de deux mètres, à la pointe arrière du mât, d'où part un laser invisible vers la Terre. Place et forme proposées par le projet."
+      en: "A two-metre telescope at the stern tip of the mast, which sends an invisible laser beam to Earth. Position and shape proposed by this project."
+    parametres: [communications.puissance, communications.rayon_faisceau_emission, communications.debit_1al]
+  - id: sas
+    nom: {fr: "Les sas du mât", en: "The mast airlocks"}
+    resume:
+      fr: "Un par tube du mât : un œil à deux paupières, par où entrent les navettes de service. D'après un récit de l'auteur ; place et taille proposées par le projet."
+      en: "One for each tube of the mast: an eye with two lids, through which the service shuttles enter. After a story by the author; position and size proposed by this project."
+    parametres: [mat.diametre_interieur_poutre]

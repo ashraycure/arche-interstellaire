@@ -1,2 +1,11 @@
 # Matières de ce qui relie l'arche au dehors : quais, navettes, station, émetteur. Format et règles : LISEZMOI.md de ce dossier.
-matieres: []
+matieres:
+  # Métal et carbone peints ; chaque surface y choisit sa clarté (dessin/liaisons.yaml). Un grain léger, pour qu'au contact rien ne soit lisse.
+  - {id: link-structure, couleur: "#e6e7ea", rugosite: 0.55, metal: 0.1, eclairage: exterieur, motif: {type: grain, taille: 0.6, octaves: 5, contraste: 0.14, volume: true}}
+  # Feux de service, faibles : un choix du projet, les récits disent ce côté noir. Même programme que la structure.
+  - {id: link-light, couleur: "#ffd9a0", rugosite: 1, metal: 0, emission: 0.55, eclairage: exterieur, motif: {type: grain, taille: 0.6, octaves: 5, contraste: 0.14, volume: true}}
+  # Coque d'eau : deux parois transparentes et l'eau entre elles.
+  - {id: link-water, couleur: "#9fd0e6", rugosite: 0.12, metal: 0, opacite: 0.28, eclairage: exterieur}
+  # Câbles jaune vif, d'après le récit.
+  - {id: link-cable, couleur: "#f5c400", rugosite: 0.5, metal: 0, eclairage: exterieur}
+  - {id: link-rail, couleur: "#c9ccd0", rugosite: 0.5, metal: 0.3, eclairage: exterieur}

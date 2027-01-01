@@ -1,0 +1,49 @@
+# Choix de dessin des quais, navettes, station, émetteur et sas du mât. Aucun n'est de l'auteur : il donne des nombres, des places et, dans
+# ses récits, des aspects ; jamais une image. Raisons détaillées : docs/projet/briefs/2.4-pieces/choix-c3.md. Mètres, sauf mention.
+
+# Vaisseaux de débarquement, amarrés au mât arrière
+debarquement_envergure: 0.6667   # part de la longueur : 40 m pour 60 ; douze tiennent autour du mât
+debarquement_ecart: 9            # du dos du vaisseau au tube : la place du tunnel et des bras
+debarquement_recul: 1            # du renflement du mât vers la poupe, en longueurs de vaisseau : hors du collier qui s'y trouve
+debarquement_bras: 0.5           # rayon d'un bras
+debarquement_tunnel: 1.6         # rayon du tunnel d'accès : deux personnes de front
+debarquement_panneau: 2.5        # côté d'un panneau de peau
+debarquement_joint: 0.04         # joint entre deux panneaux
+
+# Navette de service
+navette_largeur: 0.5             # part de la longueur : 4 m pour 8 (registre liaisons-l02)
+navette_eau: 0.0938              # part de la longueur : 0,75 m d'eau pour 8 (registre liaisons-l02)
+navette_fermetures: 8            # fermetures de la porte, d'après le récit
+navettes_en_route: 1             # navettes montrées sur la ligne, en plus de celle qui est à quai
+
+# La ligne, du quai à la station
+ligne_longitude: 90              # degrés ; ramenée au tube du mât le plus proche
+ligne_cercle: 0.375              # rayon du cercle des câbles, en part de la longueur d'une navette : 3 m pour 8
+cable_rayon: 0.05                # câble de 10 cm
+portique_pas: 300                # entre deux portiques ; ramené à un multiple de l'écart entre navettes
+montant_rayon: 0.15
+quai_largeur: 40                 # autour de l'axe
+quai_profondeur: 12              # le long de la ligne
+quai_salle: 2.6                  # rayon de la salle d'attente
+quai_sas: 1.6                    # rayon d'un sas
+quai_postes: 2
+garde_corps: 1.1
+garde_corps_rayon: 0.025
+station_tambour: 3               # rayon du tambour qui pivote
+station_col: 1.5                 # longueur d'un sas, hors du tambour
+station_repli: 400               # pendant le passage de la corolle : longueur de ligne sous laquelle tout se replie
+
+# Émetteur et sas du mât
+emetteur_bras_rayon: 0.3
+sas_mat_largeur: 10              # registre des liaisons, fiche du sas en œil
+
+# Clarté des surfaces, de 0 à 1 : elle multiplie le blanc cassé de la matière « link-structure »
+clair: 0.8
+moyen: 0.42
+sombre: 0.16
+ventre: 0.13                     # bouclier thermique
+miroir: 1
+
+# Mailles en qualité « haut »
+mailles_long: 30
+mailles_tour: 26

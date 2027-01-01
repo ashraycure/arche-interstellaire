@@ -12,7 +12,6 @@ absents:
   - {element: peigne, raison: cache, texte: "murs dans l'épaisseur de la paroi ; cotes connues, à montrer avec les coupes"}
   - {element: cavalier, raison: trop_petit, texte: "dent d'un peigne"}
   - {element: bots_arachneens, raison: trop_petit, texte: "robots de 10 kg, taille non donnée"}
-  - {element: sas, raison: sans_cote, texte: "ni dimension ni place précise"}
   - {element: ballast, raison: cache, texte: "volume d'air sous la dalle d'une plate-forme ; hauteur connue, à montrer en coupe"}
   - {element: compartiment_climatique, raison: non_materiel, texte: "région du volume, bornée par les voiles climatiques"}
   - {element: atmosphere, raison: non_materiel, texte: "air du corps : rendu par le voile d'air, non par une pièce"}
@@ -28,7 +27,5 @@ absents:
   - {element: cone_ombre, raison: non_materiel, texte: "volume protégé du rayonnement ; candidat à un calque"}
   - {element: risques, raison: non_materiel, texte: "sujet, pas un objet"}
   - {element: poupe, raison: non_materiel, texte: "région arrière de l'arche"}
-  - {element: navette, raison: sans_cote, texte: "longueurs connues, mais ni quai ni place sur le mât ne sont cotés"}
-  - {element: sonde, raison: plus_tard, texte: "objets de 10 m, à des milliers de kilomètres de l'arche"}
-  - {element: communications, raison: sans_cote, texte: "émetteur à la pointe arrière du mât, taille non donnée"}
+  - {element: sonde, raison: plus_tard, texte: "objets de 10 m, à des millions de kilomètres de l'arche : à l'échelle, rien à voir"}
   - {element: pilotage, raison: non_materiel, texte: "fonction ; la salle de commande n'a ni cote ni place"}
