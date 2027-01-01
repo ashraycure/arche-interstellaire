@@ -54,7 +54,7 @@ dehors:
   # etoile_pleine : magnitude de l'étoile qui sort presque blanche, tant que rien n'éblouit ; null : calcul d'un appareil photo.
   # lueurs : garde les feux et les reflets de la maquette, dont la vraie clarté n'est pas connue.
   # fond : part montrée de la clarté des étoiles trop faibles pour être dessinées une à une. Elle est répartie comme la Voie lactée (contenu/etoiles/voie-lactee.jpg).
-  # Dans le parti retenu, 0.045 est un choix d'image : la bande se voit sans disputer l'arche.
+  # Dans le parti retenu, 0.03 est un choix d'image : la bande se voit sans disputer l'arche.
   # Retenu par le responsable du projet, sur images : une vraie source à chaque moment, plus un appoint atténué, dit au visiteur.
   parti: relais_relief
   partis:
@@ -64,4 +64,4 @@ dehors:
     corolle:     {appoint: 0, soleil: 350000000, ciel: 350000000, corolle: 350000000, adapte: [], etoile_pleine: null, fond: 1}
     soleil:      {appoint: 0, soleil: 0.0004, ciel: 0.0004, corolle: 0.0004, adapte: [soleil], etoile_pleine: null, fond: 1}
     relais:      {appoint: 0, soleil: 0.00015, ciel: 0.00015, corolle: 0.00015, adapte: [soleil, corolle], separees: true, etoile_pleine: 2.3, fond: 0}
-    relais_relief: {appoint: 0.5, soleil: 0.0003, ciel: 0.0003, corolle: 0.0003, adapte: [soleil, corolle], separees: true, etoile_pleine: 2.3, fond: 0.045, lueurs: true}
+    relais_relief: {appoint: 0.5, soleil: 0.0003, ciel: 0.0003, corolle: 0.0003, adapte: [soleil, corolle], separees: true, etoile_pleine: 2.3, fond: 0.03, lueurs: true}
