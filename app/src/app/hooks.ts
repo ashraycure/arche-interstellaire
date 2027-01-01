@@ -14,6 +14,6 @@ export function reportFailure(problem: unknown, notice: HTMLElement | null = doc
   const text = problem instanceof Error ? problem.message : String(problem);
   const hooks = window.__arche ?? installHooks();
   hooks.status = 'error'; hooks.error = text;
-  if (notice) { notice.hidden = false; notice.setAttribute('role', 'alert'); notice.textContent = document.documentElement.lang === 'fr' ? `L'arche n'a pas pu être affichée : ${text}` : `The Ark could not be displayed: ${text}`; }
+  if (notice) { notice.hidden = false; delete notice.dataset['done']; notice.setAttribute('role', 'alert'); notice.textContent = document.documentElement.lang === 'fr' ? `L'arche n'a pas pu être affichée : ${text}` : `The Ark could not be displayed: ${text}`; }
   console.error(problem);
 }

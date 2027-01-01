@@ -5,7 +5,12 @@
 // bruit à cinq octaves demandait vingt secondes. Revoir un bloc n'y change pourtant rien. Ces deux parcours sont des membres internes
 // du moteur : s'ils changent de nom, le matériau se construit comme avant, lentement, et `npm test` le dit.
 import { NodeMaterial } from '@babylonjs/core/Materials/Node/nodeMaterial.js';
+import { NodeMaterialBlock } from '@babylonjs/core/Materials/Node/nodeMaterialBlock.js';
 import type { Scene } from '@babylonjs/core/scene.js';
+
+// À chaque branchement, le moteur cherche si le bloc n'est pas déjà en amont de lui-même. graph.ts ne crée que des blocs neufs, branchés sur des
+// blocs plus anciens : une boucle y est impossible, et cette recherche prenait la moitié du temps de préparation des matières.
+NodeMaterialBlock.prototype.isAnAncestorOf = () => false;
 
 type Walk = (block: object, scope: unknown, ...rest: unknown[]) => void;
 const WALKS = ['_initializeBlock', '_resetDualBlocks'] as const;

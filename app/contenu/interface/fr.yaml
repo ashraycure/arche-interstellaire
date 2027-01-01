@@ -7,6 +7,16 @@ a_propos.projet: "Gilgamesh d'Uruk développe cette arche depuis 2005. Ce site l
 a_propos.choix: "Là où il n'a rien précisé, ce projet a dû choisir : les couleurs, la ville, le détail des mouvements. Ces choix ne viennent pas de lui, et il n'a pas relu cette page. Le monde intérieur est encore une maquette aux formes simples. Les grandes dimensions sont les siennes ; d'autres sont mesurées sur ses plans, à une cinquantaine de mètres près, ou choisies par ce projet."
 a_propos.lumiere: "La lumière du dehors. L'arche voyage loin de tout soleil. Nous montrons la vraie source de chaque moment : le Soleil au Départ, l'éclat des moteurs quand ils marchent, les étoiles le reste du temps. Nous y ajoutons une lumière douce, qui n'existe pas, pour que les formes se lisent. L'œil, lui, ne verrait souvent qu'une ombre devant les étoiles. Ce choix est celui du projet, pas celui de l'auteur."
 
+# Écran de chargement : ce qui se prépare
+chargement.donnees: "Lecture de la documentation…"
+chargement.modele: "Calcul de l'arche à ses dimensions…"
+chargement.moteur: "Mise en route de l'affichage…"
+chargement.pieces: "Assemblage des pièces…"
+chargement.matieres: "Préparation des matières et de la lumière…"
+chargement.programmes: "Mise au point de l'image par la carte graphique…"
+chargement.voyage: "Répétition du voyage…"
+chargement.interface: "Dernières vérifications…"
+
 # Parcours
 suivant: "Étape suivante"
 precedent: "Étape précédente"

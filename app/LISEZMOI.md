@@ -25,6 +25,7 @@ Node 22.18 ou plus récent. Dans ce dossier :
 | `npm run balayage` | déplace une à une les valeurs que le modèle lit et dit ce qui ne suit pas ; compris dans `npm test` (voir « Balayer les valeurs ») |
 | `npm run capturer` | une image par étape du parcours, dans `captures/` (après `npm run build` ; options en tête de `outils/capturer.mjs`) |
 | `npm run mesurer` | rejoue le parcours et compare la fluidité au budget, sans fenêtre (après `npm run build`, machine au repos) |
+| `node outils/mesurer-chargement.mjs` | temps jusqu'à la première image et où il passe, et contrôle de la barre de chargement (après `npm run build`) |
 | `npm run controler-rendu` | compare l'image aux formules de référence, dans les deux modes de rendu, sans fenêtre (voir « Contrôler le rendu ») |
 | `node outils/vues-rendu.mjs --dossier <dossier> --detail` | chaque pièce du dehors à 45 km, 5 km, 50 m et au contact, avec ses comptes (voir « Détailler une pièce ») |
 | `npx vitest run tests/cotes.test.ts` | un seul fichier de contrôles, sur les données déjà compilées |
@@ -158,6 +159,8 @@ etat: {date: 800, oeil_nu: 1}
 ```
 
 Une pièce du dehors n'a rien à faire pour suivre. Sa lueur propre (`emission`) est réglée par l'exposition : gardée par la lumière retenue, éteinte pour l'œil, sauf celle qui suit les moteurs.
+
+**Chargement** : dix secondes au plus jusqu'à la première image, barre comprise. Étapes et poids de la barre dans `src/app/loading.ts`, textes sous `chargement.*` dans `contenu/interface/`. Un long travail fait au chargement appelle `createBreather`, pour que la barre se redessine, et rien n'est remis à plus tard : tout programme et tout maillage est prêt avant la première image.
 
 **Écrire un matériau** : toujours par `createNodeMaterial` (`materials/node-material.ts`). Le moteur, seul, reparcourt tout ce dont dépend une valeur chaque fois qu'elle est employée : un bruit à cinq octaves demandait vingt secondes au chargement.
 

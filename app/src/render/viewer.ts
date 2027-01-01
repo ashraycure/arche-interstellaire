@@ -8,6 +8,7 @@ import { DirectionalLight } from '@babylonjs/core/Lights/directionalLight.js';
 import type { AbstractEngine } from '@babylonjs/core/Engines/abstractEngine.js';
 import type { ArkState, ChromeInsets, LabelPlacement, Part, PickResult, Pose, QualityLevel, RenderMode, Seam, StateVariable, Vec3, Viewer } from '../app/contracts.ts';
 import { add, addScaled, bodyQuaternion, bodyToFixed, convertPose, cross, DEG, dot, fixedToBody, normalize, poseBasis, scale, smoothstep, type Ark, type CatalogueStar } from '../model/index.ts';
+import { createBreather, type LoadingStage, type Progress } from '../app/loading.ts';
 import { AnchorTracker } from './anchors.ts';
 import { PoseCamera } from './camera.ts';
 import { countDraws } from './counters.ts';
@@ -35,6 +36,8 @@ const TINY = 12, CIRCLE = 16;
 /** Largeur de la couture au bord du panneau, en pixels CSS. */
 const SEAM_WIDTH = 90;
 const READY_TIMEOUT = 60000;
+/** En WebGPU : part de l'étape « programmes » que prend leur compilation, le reste allant à leur premier dessin ; et dessins en attente sur la carte, au plus. */
+const COMPILED = 0.08, PENDING = 4;
 /** Répétition avant la première image : avancements de la bascule montrés, et nombre de tours. */
 const REHEARSED_FLIPS = [0.1, 0.3, 0.5, 0.7, 0.9], REHEARSALS = 4;
 
@@ -58,10 +61,12 @@ export interface ViewerOptions {
   readonly lighting?: string | null;
   /** Étoiles lues par `createViewer` ; absentes des contrôles, qui veulent un fond noir. */
   readonly catalogue?: readonly CatalogueStar[] | null;
+  /** Avancement de la préparation. */
+  readonly onProgress?: Progress;
 }
 
 export class BabylonViewer implements Viewer {
-  readonly ready: Promise<void>;
+  ready!: Promise<void>;
   readonly info;
   /** Valeurs communes des matériaux ; les contrôles de rendu y règlent l'air. */
   readonly shared: SharedValues;
@@ -73,11 +78,11 @@ export class BabylonViewer implements Viewer {
   private readonly body: TransformNode;
   private readonly sun: DirectionalLight;
   private readonly counting;
-  private readonly objects: readonly PartObject[];
+  private objects: readonly PartObject[] = [];
   /** Celles dont la place dépend de la caméra. */
-  private readonly followers: readonly PartObject[];
+  private followers: readonly PartObject[] = [];
   /** Le ciel ; absent des contrôles, qui veulent un fond noir. */
-  private readonly stars: StarField | null;
+  private stars: StarField | null = null;
   /** Pour chaque variable d'état : les pièces dont elle change la place, et celles dont elle change la forme. */
   private readonly placedBy = new Map<StateVariable, PartObject[]>();
   private readonly shapedBy = new Map<StateVariable, PartObject[]>();
@@ -92,7 +97,7 @@ export class BabylonViewer implements Viewer {
   /** Dernier exemplaire désigné : voir `GRIP`. */
   private held: { readonly element: string; readonly instance: string } | null = null;
   /** Élément au-dessus de chaque élément. */
-  private readonly parents: ReadonlyMap<string, string | null>;
+  private parents!: ReadonlyMap<string, string | null>;
   private materials!: MaterialLibrary;
   private pipeline!: Pipeline;
   private building: Promise<void> | null = null;
@@ -106,7 +111,7 @@ export class BabylonViewer implements Viewer {
   private appliedLevel: QualityLevel;
   /** Cadrage de l'image, marges de l'habillage comprises. */
   private readonly screen = new Screen();
-  private readonly tracker: AnchorTracker;
+  private tracker!: AnchorTracker;
   /** Regard de l'image précédente : voir `JUMP`. */
   private lastEye: Vec3 = [0, 0, 0];
   private lastForward: Vec3 = [0, 0, 0];
@@ -119,7 +124,7 @@ export class BabylonViewer implements Viewer {
   private disposed = false;
 
   constructor(engine: AbstractEngine, options: ViewerOptions) {
-    const { ark, plain = false, fault = null } = options;
+    const { ark, fault = null } = options;
     this.engine = engine; this.options = options; this.ark = ark;
     this.info = describeEngine(engine);
     this.counting = countDraws(engine);
@@ -143,23 +148,34 @@ export class BabylonViewer implements Viewer {
     const sun = this.sun = new DirectionalLight('soleil-interieur', new Vector3(0, -1, 0), scene);
     sun.diffuse = Color3.Black(); sun.specular = Color3.Black();
     sun.shadowFrustumSize = shadowWidth; sun.shadowMinZ = 0; sun.shadowMaxZ = shadowDepth;
+  }
 
-    this.objects = [...ark.parts, ...(options.extraParts ?? [])].map((part) =>
-      new PartObject(part, ark.materials[part.material], scene, part.frame === 'body' ? this.body : null, this.applied, this.level, plain, ark.parts.includes(part), ark.data.content.representation.details.hysteresis));
+  /** Construit pièces et matériaux, par petites tranches qui laissent la page vivre. À attendre avant tout autre appel : `createViewer` s'en charge. */
+  async prepare(): Promise<void> {
+    const { ark, plain = false, fault = null, catalogue = null, lighting = null, extraParts = [] } = this.options, { scene } = this, breathe = createBreather(), objects: PartObject[] = [], parts = [...ark.parts, ...extraParts], own = new Set(ark.parts);
+    for (const part of parts) {
+      objects.push(new PartObject(part, ark.materials[part.material], scene, part.frame === 'body' ? this.body : null, this.applied, this.level, plain, own.has(part), ark.data.content.representation.details.hysteresis));
+      this.report('pieces', objects.length / parts.length);
+      await breathe();
+    }
+    this.objects = objects;
     this.parents = new Map(ark.data.nomenclature.map((e) => [e.id, e.parent]));
     this.followers = this.objects.filter((object) => object.part.follows);
     this.tracker = new AnchorTracker(ark, this.screen, this.objects);
-    const { catalogue = null, lighting = null } = options, outside = this.shared.outside = catalogue || lighting !== null ? new OutsideLight(scene, ark, lighting, fault) : null;
+    this.report('matieres', 0);
+    await breathe();
+    const outside = this.shared.outside = catalogue || lighting !== null ? new OutsideLight(scene, ark, lighting, fault) : null;
     this.stars = catalogue && outside ? new StarField(scene, createStarMaterial(scene, this.shared, outside), catalogue, outside) : null;
     for (const object of this.objects) for (const [map, keys] of [[this.placedBy, object.part.dependsOn.placement], [this.shapedBy, object.part.dependsOn.shape]] as const) {
       for (const key of keys) map.set(key, [...(map.get(key) ?? []), object]);
     }
-    this.createMaterials();
+    for (const done of this.createMaterials()) { this.report('matieres', done); await breathe(); }
     this.createPipeline();
     this.applyMaterialState();
     this.ready = this.start();
     this.ready.catch(() => {}); // l'appelant la traite ; évite un second message si elle échoue avant qu'il ne l'attende
   }
+  private report(stage: LoadingStage, share: number): void { this.options.onProgress?.(stage, share); }
 
   get pose(): Pose { return this.currentPose; }
   get state(): ArkState { return this.currentState; }
@@ -225,16 +241,19 @@ export class BabylonViewer implements Viewer {
 
   // ─── Construction ─────────────────────────────────────────────────────────────────────────────────────────────
 
-  private createMaterials(): void {
+  /** Par étapes, une pièce après l'autre : rend la part déjà faite. */
+  private *createMaterials(): Generator<number> {
     const { plain = false, fault = null } = this.options;
     this.frozen = false;
     this.materials = createMaterialLibrary(this.scene, this.ark, this.shared, { shadows: this.settings.shadowMap > 0, plain, fault });
     const receivers = [];
+    let done = 0;
     for (const object of this.objects) {
       const receives = this.materials.receivesShadows(object.part);
       object.node.material = this.materials.forPart(object.part, object.source);
       object.node.receiveShadows = receives;
       if (receives) receivers.push(object.node);
+      yield ++done / this.objects.length;
     }
     this.sun.includedOnlyMeshes = receivers; // en une fois : la liste est surveillée par le moteur
   }
@@ -263,10 +282,57 @@ export class BabylonViewer implements Viewer {
 
   private async start(): Promise<void> {
     await this.building;
+    this.report('programmes', 0);
+    await this.compile();
     // Tout est dessiné une fois : chaque programme est compilé avant « ready », pas à son entrée dans le champ.
     await this.untilReady(true);
+    this.report('voyage', 0);
     this.draw(true);
     await this.rehearse();
+    this.report('interface', 0);
+  }
+
+  /**
+   * Demande tous les programmes à la fois : le navigateur les compile sur plusieurs fils. Le moteur, devant une image entière, s'arrête à la
+   * première pièce qui n'est pas prête, et ils se compileraient l'un après l'autre. On lui présente donc une pièce par matériau, seule.
+   */
+  private async compile(): Promise<void> {
+    const { objects } = this, kinds = new Map<unknown, PartObject>(), deadline = performance.now() + READY_TIMEOUT;
+    for (const object of objects) { const { material } = object.node; if (!kinds.has(material)) kinds.set(material, object); }
+    for (const object of objects) { const outline = this.materials.silhouetteFor(object.part); if (!kinds.has(outline)) kinds.set(outline, object); }
+    this.place(true); // caméra et valeurs communes
+    const waiting = new Set(kinds.values()), total = waiting.size;
+    this.pipeline.setMarksActive(true);
+    while (waiting.size && !this.disposed && performance.now() < deadline) {
+      for (const object of waiting) {
+        this.single(object);
+        if (this.pipeline.isReady()) waiting.delete(object);
+      }
+      this.report('programmes', (1 - waiting.size / total) * (this.engine.isWebGPU ? COMPILED : 1));
+      if (waiting.size) await wait(4);
+    }
+    // WebGPU n'achève un programme qu'à son premier dessin, sur un seul fil, et bloque la page si on lui en donne trop d'un coup : un par image, quelques images d'avance.
+    if (!this.engine.isWebGPU) return;
+    const queue = (this.engine as unknown as { _device?: { queue: { onSubmittedWorkDone(): Promise<unknown> } } })._device?.queue;
+    const ahead: Promise<unknown>[] = [];
+    let finished = 0;
+    const report = (): void => this.report('programmes', COMPILED + (1 - COMPILED) * ++finished / total);
+    for (const object of kinds.values()) {
+      if (this.disposed) return;
+      this.single(object);
+      this.paint();
+      ahead.push((queue?.onSubmittedWorkDone() ?? Promise.resolve()).then(report));
+      if (ahead.length >= PENDING) await ahead.shift();
+    }
+    await Promise.all(ahead);
+  }
+  /** Une seule pièce dans les listes de l'image, comme si elle était mise en avant. */
+  private single(object: PartObject): void {
+    const { drawn, casters, masked } = this;
+    drawn.begin(); casters.begin(); masked.begin();
+    drawn.add(object.node); masked.add(object.node); if (this.casts(object)) casters.add(object.node);
+    if (this.stars) drawn.add(this.stars.mesh);
+    drawn.end(); casters.end(); masked.end();
   }
 
   /**
@@ -283,6 +349,7 @@ export class BabylonViewer implements Viewer {
         this.reshapeAll();
         if (!this.building) this.draw();
       }
+      this.report('voyage', (round + 1) / REHEARSALS);
       await wait(0); // rend la main au navigateur
     }
     if (states.includes(this.currentState)) this.currentState = asked;
@@ -342,7 +409,7 @@ export class BabylonViewer implements Viewer {
     if (p.samples === samples && p.shadowMap === shadowMap && p.bloom === bloom) { this.rebuild(); return; }
     const shadowsChange = (p.shadowMap > 0) !== (shadowMap > 0);
     p.dispose();
-    if (shadowsChange) { this.materials.dispose(); this.createMaterials(); }
+    if (shadowsChange) { this.materials.dispose(); for (const _ of this.createMaterials()); }
     this.createPipeline();
   }
 
@@ -466,13 +533,18 @@ export class BabylonViewer implements Viewer {
     return center;
   }
 
-  private draw(all = false): void {
-    this.place(all);
+  /** Dessine ce que contiennent les listes. */
+  private paint(): void {
     this.engine.beginFrame();
     this.counting.begin();
     this.scene.render();
     this.counting.end();
     this.engine.endFrame();
+  }
+
+  private draw(all = false): void {
+    this.place(all);
+    this.paint();
     const { eye, forward } = this.screen, { lastEye, lastForward } = this, moved = Math.hypot(eye[0] - lastEye[0], eye[1] - lastEye[1], eye[2] - lastEye[2]);
     this.tracker.follow(this.applied, this.settled || Math.hypot(forward[0] - lastForward[0], forward[1] - lastForward[1], forward[2] - lastForward[2]) > JUMP || moved > JUMP * Math.hypot(eye[0], eye[1], eye[2]));
     this.lastEye = eye; this.lastForward = forward; this.settled = false;
@@ -529,5 +601,7 @@ export class BabylonViewer implements Viewer {
 /** Crée l'afficheur. Rejetée si aucun mode de rendu ne marche ; attendre ensuite `ready` pour la première image complète. */
 export async function createViewer(options: ViewerOptions): Promise<BabylonViewer> {
   const [engine, catalogue] = await Promise.all([createEngine(options.canvas, options.mode ?? null), options.plain ? null : loadCatalogue()]);
-  return new BabylonViewer(engine, { catalogue, ...options });
+  const viewer = new BabylonViewer(engine, { catalogue, ...options });
+  await viewer.prepare();
+  return viewer;
 }

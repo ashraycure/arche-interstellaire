@@ -8,10 +8,11 @@ import type { QualityLevel } from './app/contracts.ts';
 import { runBench } from './app/bench.ts';
 import { createExperience } from './app/experience.ts';
 import { installHooks, reportFailure } from './app/hooks.ts';
+import { trackLoading } from './app/loading.ts';
 import { loadDataset } from './data/index.ts';
 import { createArk } from './model/index.ts';
 import { createViewer, QualityTuner } from './render/index.ts';
-import { memory } from './ui/index.ts';
+import { createLoadingScreen, memory } from './ui/index.ts';
 
 /** Niveau mesuré au premier lancement ; distinct du choix du visiteur, que l'interface garde elle-même. */
 const MEASURED_KEY = 'arche.qualite-mesuree';
@@ -24,8 +25,14 @@ try {
   const one = <T extends string>(name: string, values: readonly T[]): T | null => values.find((v) => v === query.get(name)) ?? null;
   const held = one<QualityLevel>('qualite', ['bas', 'moyen', 'haut']) ?? (bench ? 'haut' : null);
 
-  const dataset = await loadDataset(), ark = createArk(dataset);
-  const viewer = await createViewer({ canvas, ark, mode: one('rendu', ['webgpu', 'webgl2']), quality: held ?? 'haut', lighting: one('lumiere', ark.outside().schemes) });
+  const notice = createLoadingScreen(document.querySelector<HTMLElement>('#loading') ?? root), progress = trackLoading(notice.show);
+  progress('donnees', 0);
+  const dataset = await loadDataset();
+  notice.setTexts(dataset.content.interface);
+  progress('modele', 0);
+  const ark = createArk(dataset);
+  progress('moteur', 0);
+  const viewer = await createViewer({ canvas, ark, mode: one('rendu', ['webgpu', 'webgl2']), quality: held ?? 'haut', lighting: one('lumiere', Object.keys(dataset.content.representation.light.outside.schemes)), onProgress: progress });
   const tuner = new QualityTuner(viewer, dataset.content.representation.quality, { get: () => memory.get(MEASURED_KEY), set: (level) => memory.set(MEASURED_KEY, level) });
   if (held) tuner.hold(held); else tuner.choose('auto');
   const { hooks } = await createExperience({

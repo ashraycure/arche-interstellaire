@@ -10,7 +10,7 @@ import { isPointable, loadPlayback, loadSources, type Dataset, type SourceIndex 
 import { createFlight, createFlightControls, createStrollKeys, REST, type Flight, type FlightControls, type FlightInput, type StrollKeys } from '../flight/index.ts';
 import { convertFrame, convertPose, dot, poseBasis, smoothstep, sub, type Ark } from '../model/index.ts';
 import { createAutoplay, createPlayer, createTimeline, createTransitions, PACES, stepWait, type Pace, type PlaybackSettings } from '../tour/index.ts';
-import { createInterface, memory, type FlightKind, type QualityChoice, type Shown } from '../ui/index.ts';
+import { closeLoadingScreen, createInterface, memory, type FlightKind, type QualityChoice, type Shown } from '../ui/index.ts';
 import { installHooks } from './hooks.ts';
 import { createViewControls } from './view-controls.ts';
 
@@ -187,7 +187,7 @@ export async function createExperience({ ark, viewer, dataset, root, surface, ch
     request = requestAnimationFrame(tick);
   }
   /** Les outils prennent la main : la boucle s'arrête, et ne reprend qu'au rechargement de la page. */
-  function drive(): void { driven = true; viewer.setSeam({ edge: 0, under: 0 }); autoplay.pause(); cancelAnimationFrame(request); endFlight(); }
+  function drive(): void { driven = true; closeLoadingScreen(document.querySelector<HTMLElement>('#loading'), true); viewer.setSeam({ edge: 0, under: 0 }); autoplay.pause(); cancelAnimationFrame(request); endFlight(); }
 
   // ─── Écran, adresse, clavier, pointeur ────────────────────────────────────────────────────────────────────────
   const resize = (): void => { viewer.resize(root.clientWidth, root.clientHeight, window.devicePixelRatio); if (!driven) viewer.setInsets({ ...ui.insets }); };
@@ -330,8 +330,9 @@ export async function createExperience({ ark, viewer, dataset, root, surface, ch
   advance(0);
   await viewer.settle();
   viewer.render(0);
-  const notice = root.querySelector<HTMLElement>('#loading') ?? document.querySelector<HTMLElement>('#loading');
-  if (notice) notice.hidden = true;
+  const notice = document.querySelector<HTMLElement>('#loading');
+  closeLoadingScreen(notice);
+  performance.mark('arche:pret');
   root.dataset['ready'] = '';
   request = requestAnimationFrame(tick);
   hooks.status = 'ready';
