@@ -7,9 +7,9 @@
 Trois moteurs ont construit les mêmes quatre scènes, aux vraies cotes de l'arche, à partir d'une géométrie commune, et sont passés par le même banc de mesure : three.js, Babylon.js et PlayCanvas (moteur seul), chacun en WebGL 2 et en WebGPU.
 
 - **Les trois tiennent tous les points durs.** L'arche entière et un objet d'un mètre dans la même image, le monde courbe éclairé par le fuseau, l'océan, 3,37 millions d'arbres : aucun n'échoue, sur aucun des deux modes de rendu.
-- **Les trois donnent la même image** quand on leur donne la même recette. Le moteur ne fait pas la beauté ; ce qu'on écrira dessus la fera.
+- **Les trois donnent des images proches** quand on leur donne la même recette ; les écarts qui restent viennent des prototypes. Le moteur ne fait pas la beauté ; ce qu'on écrira dessus la fera.
 - **Les trois sont largement assez rapides** sur la machine de mesure : au pire 94 images par seconde, avec toute la végétation et un processeur ralenti quatre fois.
-- **PlayCanvas est le plus rapide, Babylon.js le suit de près sur la scène lourde, three.js est le plus lent** et le seul à montrer des à-coups. Une partie de l'écart vient des prototypes et non des moteurs (voir « Réserves »).
+- **La vitesse ne les départage pas.** Le classement mesuré (PlayCanvas, puis Babylon.js, puis three.js) se reproduit, mais la vérification indépendante montre qu'il tient surtout aux choix de chaque prototype, d'abord à sa chaîne de halo. À charge égale, les trois se valent sur la scène lourde, et les à-coups de three.js sont un défaut de son prototype (voir « Vérification indépendante »).
 - **Ils se séparent sur la durée** : ce que le moteur fournit tout fait, la stabilité de son interface, ce qu'il faut écrire deux fois.
 
 **Recommandation : Babylon.js**, avec WebGPU pour mode principal et WebGL 2 en repli.
@@ -32,7 +32,7 @@ Campagne : 168 passages, aucun échec ; trajets de 8 secondes après 3 secondes 
 
 ## Rendu
 
-Après une passe d'alignement (exposition étalonnée sur un blanc de référence, halo, vagues), les captures des trois moteurs se superposent : mêmes formes, mêmes teintes, mêmes ombres. Restent deux écarts, propres au prototype Babylon.js : un reflet du fuseau plus marqué sur l'océan et des taches de lumière en sous-bois. Dans chaque moteur, WebGL 2 et WebGPU donnent la même image.
+Après une passe d'alignement (exposition étalonnée sur un blanc de référence, halo, vagues), les captures des trois moteurs montrent les mêmes formes, la même lumière et des teintes proches. Elles ne se superposent pas au pixel. Écarts relevés par la vérification, tous dus aux prototypes : sur l'océan vu de la rive, un grand reflet blanc du fuseau chez Babylon.js, une tache floue chez three.js, rien chez PlayCanvas ; en forêt, des arbres lointains sombres et mouchetés et une limite en escalier à 4000 m chez Babylon.js, où des ombres d'arbres manquent aussi au bord de l'hexagone détaillé ; un sol plus saturé chez PlayCanvas ; un halo plus large chez three.js. Dans chaque moteur, WebGL 2 et WebGPU donnent la même image, à 0 à 2,6 % de pixels près.
 
 ![L'arche entière à 45 km](../../prototypes/mesures/planches/exterieur-ensemble-45km.jpg)
 
@@ -82,13 +82,14 @@ Travail de la page par image sur le fil principal, en millisecondes, en 1920×10
 | Extérieur | 0,83 / 1,23 | 0,89 / 1,17 | 0,29 / 0,37 |
 | Végétation C | 1,61 / 2,42 | 0,98 / 1,19 | 0,53 / 0,79 |
 
-**À-coups.** Pire image du trajet, en 1920×1080 : three.js 84 ms (WebGL 2) et 188 ms (WebGPU) sur l'extérieur, avec deux images au-delà de 50 ms ; Babylon.js et PlayCanvas, de 3 à 18 ms sur toutes les scènes, aucune image au-delà de 33 ms.
+**À-coups.** Pire image du trajet, en 1920×1080 : three.js 84 ms (WebGL 2) et 188 ms (WebGPU) sur l'extérieur, avec deux images au-delà de 50 ms ; Babylon.js et PlayCanvas, de 3 à 18 ms sur toutes les scènes, aucune image au-delà de 33 ms. Ces à-coups sont un défaut du prototype three.js, pas du moteur : il crée les arbres proches en plein vol, quand les deux autres les préparent avant le départ. Le trajet parcouru une fois au préalable, sa pire image tombe à 6,4 ms (WebGL 2) et 16,7 ms (WebGPU).
 
-**Lecture.**
+**Lecture.** Ces tableaux sont ceux de la campagne. Ils se lisent avec la section « Vérification indépendante », qui les corrige :
 
-- Au-delà de quelques centaines d'images par seconde, les écarts n'ont plus de sens pratique, et l'horloge du navigateur (0,1 ms) ne les distingue plus finement.
-- La scène qui compte est la végétation : c'est la seule qui approche d'une charge réelle. PlayCanvas et Babylon.js y sont proches en WebGPU (400 et 385), et PlayCanvas garde l'avantage quand le processeur est lent (233 contre 110).
-- WebGPU l'emporte sur WebGL 2 dès que la scène est lourde, chez three.js et Babylon.js.
+- Au-delà de 500 images par seconde, un écart de médiane de moins de 20 % ne dit rien : l'horloge du navigateur avance par pas de 0,1 ms, et d'un passage à l'autre la même case varie jusqu'à 20 % sur la végétation et 55 % sur l'extérieur.
+- La scène qui compte est la végétation : c'est la seule qui approche d'une charge réelle. Les trois y sont à égalité une fois le halo retiré, et Babylon.js et PlayCanvas y sont à égalité en WebGPU même avec lui.
+- Le retard de three.js sur les scènes légères vient surtout de sa chaîne de halo (douze passes, contre quatre et huit), qui est le module fourni avec le moteur : coût réel si on le garde, mais remplaçable.
+- L'avance de PlayCanvas sur les scènes légères est réelle mais plus faible que les tableaux ne le disent : de 1,0 à 1,9 fois, dont une part tient à un format de couleur deux fois plus léger que celui des deux autres.
 
 ## Chargement
 
@@ -136,7 +137,7 @@ Vérifié sur les documentations officielles le 2027-01-01.
 
 **Babylon.js, en WebGPU d'abord, WebGL 2 en repli.**
 
-1. **Il est rapide sans réserve.** Deuxième partout, à égalité pratique avec PlayCanvas sur la scène lourde en WebGPU, aucun à-coup.
+1. **Il est aussi rapide que les autres là où cela compte.** À égalité avec PlayCanvas et three.js sur la scène lourde. La vitesse ne départage pas les trois moteurs : ce motif ne joue ni pour ni contre lui.
 2. **Il fournit ce que ce projet a de plus difficile.** La grande échelle s'y règle par trois options, sur les deux modes, lumières et ombres comprises. L'enchaînement des passes (anticrénelage, halo, courbe de tons, profondeur relue) y est fourni.
 3. **Il est fait pour durer.** Engagement de compatibilité entre versions, types complets : c'est ce qui compte pour un dépôt que d'autres reprendront et que des IA écriront.
 
@@ -145,18 +146,58 @@ Ce qu'il coûte : un téléchargement deux fois plus lourd que three.js, qui res
 **Les deux autres, et quand les préférer.**
 
 - **PlayCanvas** si la vitesse sur machine modeste passe avant tout : il est le plus rapide et le plus économe en processeur. Son prototype repose pourtant sur quatre greffes dans l'intérieur du moteur, dont la profondeur en WebGL 2, et sur une traduction de shaders appelée à disparaître ; sa communauté est la plus petite.
-- **three.js** si l'on veut n'écrire chaque shader qu'une fois et profiter de la plus grande communauté. Il est le plus lent des trois ici, le seul à montrer des à-coups, et son moteur de rendu WebGPU est encore dit expérimental par son manuel.
+- **three.js** si l'on veut n'écrire chaque shader qu'une fois et profiter de la plus grande communauté. Sa lenteur et ses à-coups mesurés ici tiennent à son prototype ; restent contre lui un moteur de rendu WebGPU encore dit expérimental par son manuel, une interface qui change d'une version à l'autre, et quinze envois à la carte graphique par image là où les deux autres en font un. La vérification en fait le concurrent le plus sérieux de Babylon.js.
 
 Le choix n'enferme pas : le générateur de géométrie est indépendant du moteur, et doit le rester dans l'architecture de l'application (étape P2).
 
 ## Réserves
 
-- **Les prototypes ne dessinent pas exactement la même charge.** Sur la végétation, three.js déclare 1,2 million d'arbres dessinés par image, les deux autres environ 0,5 million ; sur l'intérieur, Babylon.js déclare trois fois moins de triangles que les autres. La mise à jour de la carte d'ombres diffère aussi (à chaque image chez three.js, tous les 8 m chez PlayCanvas). L'écart de cadence mêle donc le moteur et les choix de chaque agent ; le retard de three.js en est sans doute grossi.
+- **Les prototypes ne font pas le même travail à chaque image**, et c'est ce qui explique l'essentiel des écarts de cadence : détail dans « Vérification indépendante ». Les compteurs d'arbres ne sont pas comparables : three.js compte avant le tri par la caméra, d'où 1,2 million contre 0,5 million.
+- **Un seul passage par case.** La dispersion d'un passage à l'autre atteint 20 % sur la végétation et 55 % sur l'extérieur. Douze passages de cadence débridée ont été lancés sur un processeur occupé et n'ont pas été refaits.
 - **Machine de mesure très puissante**, et occupée à 15 ou 20 % du processeur par d'autres applications pendant la campagne : 40 passages sur 168 sont signalés comme tels. Aucune mesure n'a été faite sur une machine modeste ni sur mobile.
 - **Non mesuré** : charge de la carte graphique à cadence d'écran (le régime à fenêtres visibles a été abandonné, les cadences débridées rendant la mesure sans objet) ; Firefox en WebGPU ; Safari, macOS, Linux ; le vol libre à la main.
-- **Origine des à-coups de three.js** : non établie à la rédaction.
-- **Vérification indépendante** : voir la section suivante.
+- **Indicateur « attente de la carte graphique »** de `synthese.md` : il compte aussi le processus graphique du navigateur et ne prouve pas que la carte limite la cadence.
 
 ## Vérification indépendante
 
-En cours à la rédaction de ce document ; ses constats sont portés ici à son retour.
+Faite par un agent qui n'avait rien produit : lecture du code des trois prototypes, trace des passes à l'exécution, relances au banc, variantes dans une copie temporaire. Ses essais durent 5 secondes, un passage par variante : ce sont des ordres de grandeur.
+
+**Conclusion.** Le classement publié se reproduit, mais il ne mesure pas les moteurs. Il compare surtout des chaînes de halo et le coût fixe du navigateur par image. Tous restent largement assez rapides.
+
+**Ce que chaque prototype fait de différent** (scène intérieure, WebGPU) :
+
+| Point | three.js | Babylon.js | PlayCanvas | Sens de l'erreur |
+|---|---|---|---|---|
+| Halo | 12 passes, cinq niveaux | 4 passes, dont une fusion en pleine résolution | 8 petites passes | pénalise three.js, fortement |
+| Envois à la carte par image | 15 | 1 | 1 | pénalise three.js ; propre au moteur |
+| Format de couleur | 64 bits par pixel | 64 bits par pixel | 32 bits par pixel | avantage PlayCanvas, surtout en 3840×2160 |
+| Carte d'ombres | refaite à chaque image | refaite à chaque image | refaite à chaque image | neutre |
+| Plates-formes dessinées | 259 | 32 à 34, triées une à une | 259 | avantage Babylon.js |
+| Arbres proches | tampons recopiés à chaque image | recopiés seulement si la liste change | recopiés à chaque image | pénalise three.js et PlayCanvas |
+| Océan | copie de profondeur | profondeur résolue | prépasse : plus de triangles | pénalise PlayCanvas |
+
+**Temps moyen par image sans le halo**, en millisecondes, 1920×1080, WebGL 2 / WebGPU :
+
+| Scène | three.js | Babylon.js | PlayCanvas |
+|---|---|---|---|
+| Extérieur | 0,73 / 1,21 | 1,00 / 1,11 | 0,64 / 0,80 |
+| Intérieur | 0,78 / 1,36 | 0,84 / 1,00 | 0,56 / 0,73 |
+| Océan | 0,62 / 1,02 | 0,72 / 0,92 | 0,59 / 0,78 |
+| Végétation C | 2,00 / 2,09 | 2,50 / 2,38 | 2,09 / 2,31 |
+
+Avec son halo, three.js passe à 1,96 / 3,26 ms sur l'intérieur et 2,25 / 3,71 ms sur l'extérieur. En 3840×2160, à format de couleur égal, l'écart entre PlayCanvas et Babylon.js disparaît presque (0,90 contre 0,94 à 0,98 ms sur l'intérieur).
+
+**Reproductibilité.** Médianes en images par seconde, valeur publiée puis deux relances :
+
+| Passage | three.js | Babylon.js | PlayCanvas |
+|---|---|---|---|
+| Végétation C, WebGL 2 | 196, puis 189 et 217 | 333, puis 400 et 385 | 417, puis 455 et 455 |
+| Végétation C, WebGPU | 294, puis 333 et 263 | 385, puis 417 et 400 | 400, puis 417 et 400 |
+| Extérieur, WebGL 2 | 455, puis 667 et 476 | — | — |
+| Extérieur, WebGPU | 278, puis 435 et 294 | — | — |
+
+**Fidélité des tableaux.** Les 360 cases de cadence, d'à-coups, d'attente et de travail de page de `synthese.md` ont été recalculées depuis les fichiers de résultats : toutes conformes, aux arrondis près. Chargement, poids et stabilité n'ont pas été recontrôlés.
+
+**Ce que cela change pour le choix.** Des trois motifs de la recommandation, celui de la vitesse tombe : les moteurs ne se départagent pas là-dessus. Les deux autres tiennent : ce que Babylon.js fournit tout fait, et son engagement de compatibilité. three.js en sort réhabilité sur la vitesse et les à-coups.
+
+**Ce qui reste à faire si l'on veut des chiffres de référence** : mesurer la moyenne plutôt que la médiane, trois passages par case, sur une machine au repos, avec la même chaîne de halo et le même format de couleur pour les trois.

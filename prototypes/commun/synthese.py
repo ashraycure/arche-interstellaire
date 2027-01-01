@@ -129,7 +129,7 @@ class Report:
             self.comparison("Fil principal, en ms par image : script / toutes les tâches", fields("processeur.script_ms_par_image", "processeur.tache_ms_par_image", digits=2), **criteria)
         else:
             self.comparison("Part du temps passée à attendre la carte graphique, en %", fields("attente_carte_pct", digits=0),
-                            "Élevée : la carte limite la cadence. Près de 0 : c'est le processeur.", **criteria)
+                            "Cette attente compte aussi le processus graphique du navigateur : elle ne prouve pas que la carte limite la cadence.", **criteria)
             self.comparison("Travail de la page sur le fil principal, en ms par image, attente de la carte exclue", fields("processeur.rappels_ms_par_image", digits=2), **criteria)
 
     def conditions(self):

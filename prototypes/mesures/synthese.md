@@ -46,7 +46,7 @@ Produit par `prototypes/commun/synthese.py` : ne pas modifier à la main. Protoc
 
 ### Part du temps passée à attendre la carte graphique, en %
 
-Élevée : la carte limite la cadence. Près de 0 : c'est le processeur.
+Cette attente compte aussi le processus graphique du navigateur : elle ne prouve pas que la carte limite la cadence.
 
 | Passage | three.js, WebGL 2 | three.js, WebGPU | Babylon.js, WebGL 2 | Babylon.js, WebGPU | PlayCanvas, WebGL 2 | PlayCanvas, WebGPU |
 |---|---|---|---|---|---|---|
@@ -95,7 +95,7 @@ Produit par `prototypes/commun/synthese.py` : ne pas modifier à la main. Protoc
 
 ### Part du temps passée à attendre la carte graphique, en %
 
-Élevée : la carte limite la cadence. Près de 0 : c'est le processeur.
+Cette attente compte aussi le processus graphique du navigateur : elle ne prouve pas que la carte limite la cadence.
 
 | Passage | three.js, WebGL 2 | three.js, WebGPU | Babylon.js, WebGL 2 | Babylon.js, WebGPU | PlayCanvas, WebGL 2 | PlayCanvas, WebGPU |
 |---|---|---|---|---|---|---|
@@ -144,7 +144,7 @@ Produit par `prototypes/commun/synthese.py` : ne pas modifier à la main. Protoc
 
 ### Part du temps passée à attendre la carte graphique, en %
 
-Élevée : la carte limite la cadence. Près de 0 : c'est le processeur.
+Cette attente compte aussi le processus graphique du navigateur : elle ne prouve pas que la carte limite la cadence.
 
 | Passage | three.js, WebGL 2 | three.js, WebGPU | Babylon.js, WebGL 2 | Babylon.js, WebGPU | PlayCanvas, WebGL 2 | PlayCanvas, WebGPU |
 |---|---|---|---|---|---|---|
