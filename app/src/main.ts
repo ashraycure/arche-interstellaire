@@ -25,7 +25,7 @@ try {
   const held = one<QualityLevel>('qualite', ['bas', 'moyen', 'haut']) ?? (bench ? 'haut' : null);
 
   const dataset = await loadDataset(), ark = createArk(dataset);
-  const viewer = await createViewer({ canvas, ark, mode: one('rendu', ['webgpu', 'webgl2']), quality: held ?? 'haut' });
+  const viewer = await createViewer({ canvas, ark, mode: one('rendu', ['webgpu', 'webgl2']), quality: held ?? 'haut', lighting: one('lumiere', ark.outside().schemes) });
   const tuner = new QualityTuner(viewer, dataset.content.representation.quality, { get: () => memory.get(MEASURED_KEY), set: (level) => memory.set(MEASURED_KEY, level) });
   if (held) tuner.hold(held); else tuner.choose('auto');
   const { hooks } = await createExperience({

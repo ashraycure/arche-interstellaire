@@ -44,7 +44,7 @@ export function createStates(p: Parameters, ice: Ice, timeline: FlipTimeline, de
       ice: 1 - iceMass(date, destination) / ice.mass,
       flip: smoothstep(v.braking - timeline.years, v.braking, date),
       engines: (date >= 0 && date < v.endA2) || (date >= v.braking && date < v.arrival) ? 1 : 0,
-      growth: 1, opening: { longitude: defaultOpening.longitude, width: 0 }, exploded: 0, hour: NOON, rotation: 0,
+      nakedEye: 0, growth: 1, opening: { longitude: defaultOpening.longitude, width: 0 }, exploded: 0, hour: NOON, rotation: 0,
     };
   }
 
@@ -82,7 +82,7 @@ export function interpolateState(a: ArkState, b: ArkState, t: number): ArkState 
   const to = b.opening.width > 0 ? b.opening.longitude : from;
   return {
     date: lerp(a.date, b.date, t), destination: t < 0.5 ? a.destination : b.destination,
-    ice: lerp(a.ice, b.ice, t), flip: lerp(a.flip, b.flip, t), engines: lerp(a.engines, b.engines, t), growth: lerp(a.growth, b.growth, t),
+    ice: lerp(a.ice, b.ice, t), flip: lerp(a.flip, b.flip, t), engines: lerp(a.engines, b.engines, t), nakedEye: lerp(a.nakedEye, b.nakedEye, t), growth: lerp(a.growth, b.growth, t),
     opening: { longitude: wrapDegrees(from + wrapDegrees(to - from) * t), width: lerp(a.opening.width, b.opening.width, t) },
     exploded: lerp(a.exploded, b.exploded, t), hour: lerp(a.hour, b.hour, t), rotation: lerp(a.rotation, b.rotation, t),
   };

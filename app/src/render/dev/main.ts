@@ -15,17 +15,17 @@ import { SAMPLE_MATERIALS, SAMPLES, sampleParts } from './samples.ts';
 import { CLOSE_UPS, closeUpView, DEV_VIEWS, DISTANCES, VIEW_GROUPS, type DistanceName } from './views/index.ts';
 
 /** Carré horizontal dans son repère : normale +Y, côté 1. Employé par les contrôles comme surface de position connue. */
-export interface Plate { readonly id: string; readonly material: string; readonly anchor: Vec3; readonly quaternion: readonly [number, number, number, number]; readonly size: number; readonly cut?: boolean }
+export interface Plate { readonly id: string; readonly material: string; readonly anchor: Vec3; readonly quaternion: readonly [number, number, number, number]; readonly size: number; readonly cut?: boolean; /** Référentiel ; celui du corps s'il manque. */ readonly frame?: 'body' | 'fixed' }
 export interface OpenOptions { readonly mode?: 'webgpu' | 'webgl2' | null; readonly quality?: QualityLevel; readonly plain?: boolean; readonly toneMapping?: boolean; readonly fault?: Fault | null; readonly plates?: readonly Plate[]; /** Ajoute les pièces d'essai (samples.ts), toutes ou certaines. */ readonly samples?: boolean | readonly string[]; readonly state?: StateSpec; readonly width?: number; readonly height?: number; /** Parti de lumière du dehors. */ readonly lighting?: string | null }
 
 const PLATE: Mesh = {
   positions: new Float32Array([-0.5, 0, -0.5, 0.5, 0, -0.5, 0.5, 0, 0.5, -0.5, 0, 0.5]), normals: new Float32Array([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0]), uvs: new Float32Array(8),
   colors: null, indices: new Uint16Array([0, 2, 1, 0, 3, 2]), vertexCount: 4, triangleCount: 2, bounds: { min: [-0.5, 0, -0.5], max: [0.5, 0, 0.5], center: [0, 0, 0], radius: 0.71 },
 };
-const platePart = ({ id, material, anchor, quaternion, size, cut = false }: Plate): Part => {
+const platePart = ({ id, material, anchor, quaternion, size, cut = false, frame = 'body' }: Plate): Part => {
   const instances: Instances = { count: 1, ids: [id], anchors: Float64Array.from(anchor), quaternions: Float64Array.from(quaternion), scales: Float32Array.of(size, size, size), colors: null };
   return {
-    id, element: id, includes: [], frame: 'body', material, cut, thin: null, dependsOn: { shape: [], placement: [], material: [] },
+    id, element: id, includes: [], frame, material, cut, thin: null, dependsOn: { shape: [], placement: [], material: [] },
     shape: () => [{ mesh: PLATE, from: 0 }], placement: () => instances,
   };
 };

@@ -6,7 +6,7 @@
 // n'y lit jamais la lumière de l'autre côté d'une paroi. Elle vaut pour la corolle à la poupe ; à la proue, c'est son image dans un miroir.
 import type { Vec3 } from '../app/contracts.ts';
 import { addScaled, clamp, dot, lerp, scale, sub } from './math.ts';
-import { pointIn, polarPoint, radial, type LocalFrame } from './frames.ts';
+import { pointIn, radial, type LocalFrame } from './frames.ts';
 import type { Flip } from './flip.ts';
 import type { Geometry } from './geometry.ts';
 
@@ -67,21 +67,49 @@ export function createCorollaGlow({ size }: Geometry, flip: Flip) {
     return { center: pointIn(frame, [x, y, 0]), normal: frame.Z, area: 2 * half / ACROSS * (far - near) * size.petalLength };
   }));
 
-  /** En un point (x, r) : flux reçu de toutes les directions, et sa somme vectorielle le long de l'axe et en s'en éloignant. */
-  function gather(x: number, r: number): readonly [total: number, along: number, out: number] {
+  // Les mêmes carreaux et les mêmes pétales, en nombres à la suite : la table se calcule au chargement, et rien ne doit s'y allouer.
+  const flat = Float64Array.from(tiles.flatMap(({ center, normal, area }) => [...center, ...normal, area])), TILE = 7;
+  const planes = Float64Array.from(petals.flatMap(({ position, X, Y, Z }) => [...position, ...X, ...Y, ...Z])), PLANE = planes.length / petals.length;
+  const cones = Float64Array.from(shells.flatMap(({ x0, r0, x1, r1 }) => [x0, x1, r0 - (r1 - r0) / (x1 - x0) * x0, (r1 - r0) / (x1 - x0)])), CONE = 4;
+  /** `crossesShell` et `crossesPetal`, pour le segment qui part de p dans la direction d. `inside` : devant la face des moteurs, seul le cône s'interpose. */
+  function hidden(px: number, py: number, pz: number, dx: number, dy: number, dz: number, reach: number, inside: boolean): boolean {
+    for (let k = 0; k < (inside ? CONE : cones.length); k += CONE) {
+      const x0 = cones[k], x1 = cones[k + 1], slope = cones[k + 3], base = cones[k + 2] + slope * px, rise = slope * dx;
+      const a = dy * dy + dz * dz - rise * rise, b = py * dy + pz * dz - base * rise, disc = b * b - a * (py * py + pz * pz - base * base);
+      if (disc <= 0 || Math.abs(a) < 1e-12) continue;
+      const root = Math.sqrt(disc);
+      for (let sign = -1; sign <= 1; sign += 2) {
+        const t = (-b + sign * root) / a, x = px + t * dx;
+        if (t > CLOSE && t < reach - 1 && (x - x0) * (x - x1) < 0 && base + rise * t > 0) return true;
+      }
+    }
+    if (inside) return false;
+    for (let k = 0; k < planes.length; k += PLANE) {
+      const ox = px - planes[k], oy = py - planes[k + 1], oz = pz - planes[k + 2], along = dx * planes[k + 9] + dy * planes[k + 10] + dz * planes[k + 11];
+      const t = -(ox * planes[k + 9] + oy * planes[k + 10] + oz * planes[k + 11]) / along;
+      if (!(t > CLOSE && t < reach - 1)) continue;
+      const hx = ox + t * dx, hy = oy + t * dy, hz = oz + t * dz, y = hx * planes[k + 6] + hy * planes[k + 7] + hz * planes[k + 8];
+      if (y > 0 && y < size.petalLength && Math.abs(hx * planes[k + 3] + hy * planes[k + 4] + hz * planes[k + 5]) < lerp(size.petalInner, size.petalOuter, y / size.petalLength)) return true;
+    }
+    return false;
+  }
+  /** En un point (x, r) : flux reçu de toutes les directions, et sa somme vectorielle le long de l'axe et en s'en éloignant ; écrits dans `out`, à partir de `at`. */
+  function gather(x: number, r: number, inside: boolean, out: Float32Array, at: number): void {
     let total = 0, along = 0, outward = 0;
     for (let turn = 0; turn < TURNS; turn++) {
-      const lon = flip.petalLongitude(0) + spacing / 2 * turn / (TURNS - 1), p = polarPoint(x, r, lon), out = radial(lon), weight = turn % (TURNS - 1) ? 2 : 1;
-      for (const { center, normal, area } of tiles) {
-        const offset = sub(center, p), d2 = dot(offset, offset), d = Math.sqrt(d2), direction = scale(offset, 1 / d), cos = -dot(direction, normal);
+      const [, uy, uz] = radial(flip.petalLongitude(0) + spacing / 2 * turn / (TURNS - 1)), py = r * uy, pz = r * uz, weight = turn % (TURNS - 1) ? 2 : 1;
+      for (let k = 0; k < flat.length; k += TILE) {
+        const ox = flat[k] - x, oy = flat[k + 1] - py, oz = flat[k + 2] - pz, facing = -(ox * flat[k + 3] + oy * flat[k + 4] + oz * flat[k + 5]);
+        if (facing <= 0) continue;
+        const d2 = ox * ox + oy * oy + oz * oz, d = Math.sqrt(d2), dx = ox / d, dy = oy / d, dz = oz / d;
+        if (hidden(x, py, pz, dx, dy, dz, d, inside)) continue;
         // Un carreau tout proche n'est plus un point : son éclat est borné par l'angle qu'il occupe.
-        if (cos <= 0 || shells.some((shell) => crossesShell(p, direction, d, shell)) || petals.some((petal) => crossesPetal(p, direction, d, petal))) continue;
-        const flux = weight * cos * area / (Math.PI * d2 + area);
-        total += flux; along += flux * direction[0]; outward += flux * dot(direction, out);
+        const flux = weight * facing / d * flat[k + 6] / (Math.PI * d2 + flat[k + 6]);
+        total += flux; along += flux * dx; outward += flux * (dy * uy + dz * uz);
       }
     }
     const share = 1 / (2 * (TURNS - 1));
-    return [total * share, along * share, outward * share];
+    out[at] = total * share; out[at + 1] = along * share; out[at + 2] = outward * share;
   }
 
   let cells: Float32Array | null = null;
@@ -94,7 +122,7 @@ export function createCorollaGlow({ size }: Geometry, flip: Flip) {
       const x = from + i * stepX, behind = to - x, low = lowAt(behind), high = highAt(behind);
       for (let j = 0; j < ROWS; j++) {
         const r = j < INNER_ROWS ? lerp(Math.min(low + 1, high), Math.max(high - 1, low), j / (INNER_ROWS - 1)) : high + 1 + depth * (j - INNER_ROWS) / (OUTER_ROWS - 1);
-        cells.set(gather(x, Math.max(r, 1)), 4 * (j * COLUMNS + i));
+        gather(x, Math.max(r, 1), j < INNER_ROWS, cells, 4 * (j * COLUMNS + i));
       }
     }
     return cells;
@@ -122,7 +150,7 @@ export function createCorollaGlow({ size }: Geometry, flip: Flip) {
     const gate = outside ? clamp(-2 * (nx * back[0] + nr * back[1]), 0, 1) : 1;
     return gate * capIrradiance(at(0), mean, (nx * along + nr * out) / Math.max(mean, 1e-9));
   }
-  return { table, irradiance, gather, direct: directIrradiance, columns: COLUMNS, rows: ROWS, innerRows: INNER_ROWS, from, to, root, lift: LIFT, nearest, petalSlope, coneSlope, skirtSlope, depth, back, coneEnd: to - size.coneX, coneRoot: size.corollaRadius };
+  return { table, irradiance, direct: directIrradiance, columns: COLUMNS, rows: ROWS, innerRows: INNER_ROWS, from, to, root, lift: LIFT, nearest, petalSlope, coneSlope, skirtSlope, depth, back, coneEnd: to - size.coneX, coneRoot: size.corollaRadius };
 
   /** Éclairement calculé carreau par carreau, sans la table ni l'hypothèse d'une corolle ronde : pour juger les deux. */
   function directIrradiance(point: Vec3, normal: Vec3): number {

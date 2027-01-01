@@ -23,6 +23,7 @@ export const SAMPLES = {
 const white: Omit<Material, 'id' | 'pattern'> = { color: '#ffffff', colorLinear: [1, 1, 1], roughness: 1, metalness: 0, lighting: 'exterior', opacity: 1, emissive: 0, followsEngines: false, doubleSided: false };
 export const SAMPLE_MATERIALS: Readonly<Record<string, Material>> = {
   essai: { ...white, id: 'essai', pattern: null },
+  'essai-vitre': { ...white, id: 'essai-vitre', pattern: null, opacity: 0.3 },
   'essai-grain': { ...white, id: 'essai-grain', pattern: { type: 'grain', size: 5, octaves: 3, contrast: 0.5, relief: 0, solid: false } },
   'essai-volume': { ...white, id: 'essai-volume', pattern: { type: 'grain', size: 5, octaves: 3, contrast: 0.5, relief: 0, solid: true } },
   'essai-relief': { ...white, id: 'essai-relief', pattern: { type: 'grain', size: 1, octaves: 1, contrast: 0, relief: 100, solid: false } },

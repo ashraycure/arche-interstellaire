@@ -45,6 +45,8 @@ export class StarField {
     mesh.setIndices(indices, 4 * quads);
     mesh.material = material;
     mesh.isPickable = false; mesh.alwaysSelectAsActiveMesh = true; mesh.doNotSyncBoundingInfo = true;
+    // Avant toute surface transparente : ce qui laisse voir le ciel se pose sur lui, et non l'inverse. Les opaques, déjà dessinés, le cachent.
+    mesh.alphaIndex = light.orderError ? Infinity : -1;
     mesh.freezeWorldMatrix();
   }
   private readonly tinted: VertexBuffer;

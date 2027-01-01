@@ -60,7 +60,7 @@ it('est déterministe : deux arches, mêmes octets', () => {
 describe('dépendances déclarées', () => {
   const base: ArkState = { ...ark.stateAt(100), opening: open }, moved: Partial<Record<StateVariable, ArkState>> = {
     date: { ...base, date: 900 }, destination: { ...base, destination: 'proxima' }, ice: { ...base, ice: 0.9 }, flip: { ...base, flip: 0.9 }, engines: { ...base, engines: 0 },
-    growth: { ...base, growth: 0.5 }, opening: { ...base, opening: { longitude: 20, width: 90 } }, exploded: { ...base, exploded: 1 }, hour: { ...base, hour: 3 }, rotation: { ...base, rotation: 77 },
+    nakedEye: { ...base, nakedEye: 1 }, growth: { ...base, growth: 0.5 }, opening: { ...base, opening: { longitude: 20, width: 90 } }, exploded: { ...base, exploded: 1 }, hour: { ...base, hour: 3 }, rotation: { ...base, rotation: 77 },
   };
   it.each(Object.entries(moved) as [StateVariable, ArkState][])('%s ne change que les pièces qui le disent', (variable, state) => {
     for (const part of ark.parts) {

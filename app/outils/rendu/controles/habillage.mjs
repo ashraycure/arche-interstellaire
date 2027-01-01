@@ -77,8 +77,9 @@ export async function controler({ call, mode, fault }) {
 
   // 4. Mise en avant : orange, selon la lumière reçue ; rien ne se recompile, et l'image revient à l'identique.
   await call('open', { mode, plain: true, fault, width, height });
-  const marks = [], flank = polarPoint(size.halfLength + 2500, 4600, 60), tile = geometry.cells.find((c) => c.tile && c.onGrid && c.id !== geometry.settings.silhouetteCell && c.x > 500), sea = geometry.cells.find((c) => c.nature === 'ocean' && !geometry.tileAt(c.lon, c.x));
-  const shots = [['jupe', { position: [-5600, 20000, 0], target: [-5600, 6000, 0], up: [1, 0, 0], fov: 2, frame: 'fixed' }], ['bouclier_carburant', { position: addScaled(flank, radial(60), 3000), target: flank, up: [1, 0, 0], fov: 2, frame: 'fixed' }], ['plateforme', poseAbove(geometry.cellPoint(tile, 0, 0, 0), inward(tile.lon), 300, 2)], ['ocean', poseAbove(geometry.surfacePoint(sea.lon, sea.x, 0), inward(sea.lon), 300, 2)]];
+  // La jupe se regarde au milieu d'un secteur : ses joints portent une nervure, qui est une autre pièce.
+  const between = ark.flip.petalLongitude(0), marks = [], flank = polarPoint(size.halfLength + 2500, 4600, 60), tile = geometry.cells.find((c) => c.tile && c.onGrid && c.id !== geometry.settings.silhouetteCell && c.x > 500), sea = geometry.cells.find((c) => c.nature === 'ocean' && !geometry.tileAt(c.lon, c.x));
+  const shots = [['jupe', { position: polarPoint(-5600, 20000, between), target: polarPoint(-5600, 6000, between), up: [1, 0, 0], fov: 2, frame: 'fixed' }], ['bouclier_carburant', { position: addScaled(flank, radial(60), 3000), target: flank, up: [1, 0, 0], fov: 2, frame: 'fixed' }], ['plateforme', poseAbove(geometry.cellPoint(tile, 0, 0, 0), inward(tile.lon), 300, 2)], ['ocean', poseAbove(geometry.surfacePoint(sea.lon, sea.x, 0), inward(sea.lon), 300, 2)]];
   for (const [, p] of shots) await call('read', p, {});
   const before = await call('programs');
   let changed = 0;

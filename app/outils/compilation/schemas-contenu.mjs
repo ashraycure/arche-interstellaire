@@ -29,6 +29,7 @@ const state = object({
   glace: optional('ice', share),
   bascule: optional('flip', share),
   moteurs: optional('engines', share),
+  oeil_nu: optional('nakedEye', share),
   croissance: optional('growth', share),
   ouverture: optional('opening', object({ longitude: optional('longitude', number({ min: -180, max: 180 })), largeur: optional('width', number({ min: 0, max: 180 })) })),
   eclate: optional('exploded', share),
@@ -148,10 +149,11 @@ const outside = object({
   soleil_eclairement: field('sunIlluminance', positive), ciel_luminance: field('skyLuminance', positive), part_chaleur: field('heatShare', share), arrivee_distance: field('arrivalDistance', positive),
   pole_ecliptique: field('eclipticPole', pair), soleil_depart_longitude: field('sunLongitude', any),
   etoiles: field('stars', object({ rayon: field('radius', number({ min: 0.5, max: 8 })), plafond: field('ceiling', positive), croissance: field('growth', share), croissance_max: field('largest', number({ min: 1, max: 40 })) })),
+  jet: field('jet', object({ coeur: field('core', number({ min: 0, max: 90 })), bord: field('edge', number({ min: 0, max: 90 })), reste: field('kept', share) })),
   parti: field('scheme', text),
   partis: field('schemes', table(object({
     appoint: field('fill', share), soleil: optional('sun', exposure, null), ciel: optional('sky', exposure, null), corolle: optional('corolla', exposure, null), adapte: field('adapts', list(source)), separees: optional('apart', boolean, false),
-    etoile_pleine: optional('fullStar', any, null), fond: field('backdrop', share),
+    etoile_pleine: optional('fullStar', any, null), lueurs: optional('symbols', boolean, false), fond: field('backdrop', share),
   }))),
 });
 export const representationFiles = {

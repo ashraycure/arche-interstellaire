@@ -67,7 +67,7 @@ export function createArk(data: Dataset, parameters: Parameters = createParamete
     detailReach,
     data, parameters, geometry, ice, flip, parts, materials, light: createLight(geometry, representation.light),
     /** Ciel vu de l'arche et lumière du dehors. Calculés à la première demande : tout le monde n'en a pas besoin. */
-    outside: (): Outside => (outside ??= createOutside(parameters, geometry, flip, states, representation.light)),
+    outside: (): Outside => (outside ??= createOutside(parameters, geometry, flip, states, representation.light, materials)),
     ...states, ...createPoints(geometry, ice, flip, parameters), ...createObstacles(geometry, ice, flip, createHullSurface(geometry, workshop.drawing('corps')), mastProfile(geometry, workshop.drawing('mat'))),
     /** Une arche neuve, avec d'autres valeurs (SI) pour certains paramètres et tout ce qui en dépend : simulateur, essais. */
     withParameters: (overrides: Readonly<Record<string, number>>): Ark => createArk(data, parameters.with(overrides)),

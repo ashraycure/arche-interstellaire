@@ -1,5 +1,6 @@
 // Groupe « ciel » : étoiles et lumière du dehors.
 import { readFileSync } from 'node:fs';
+import { NodeMaterial } from '@babylonjs/core/Materials/Node/nodeMaterial.js';
 import { describe, expect, it } from 'vitest';
 import type { Destination, Vec3 } from '../../src/app/contracts.ts';
 import { addScaled, DEG, dot, normalize, polarPoint, scale, sub, cross } from '../../src/model/index.ts';
@@ -149,22 +150,69 @@ describe('la lumière du dehors', () => {
     expect(outside.sunShare(line(edge - 60), sun, 0)).toBe(0);
     expect(outside.sunShare(line(edge + 60), sun, 0)).toBe(1);
   });
+  it('n\'a pas besoin des pétales pour ombrer le corps, ni au Départ ni ensuite', () => {
+    for (const voyage of VOYAGES) for (const date of [0, 1, 2, 4, 8, 18, 100]) {
+      const sun = sky.sunAt(date, voyage).direction;
+      for (let x = -size.halfLength; x <= size.halfLength; x += 200) for (let a = 0; a < 360; a += 5) {
+        const n = polarPoint(0, 1, a), p = addScaled(polarPoint(x, size.radius, a), n, 2);
+        if (dot(n, sun) > 0) expect(Math.abs(outside.sunShare(p, sun, 0) - outside.sunShare(p, sun, 0, -1, true)), `${voyage}, an ${date}, x ${x}, ${a}°`).toBe(0);
+      }
+    }
+  });
   it('met le corps à l\'ombre dès que l\'arche est alignée, et laisse le Soleil au cône', () => {
     const sun: Vec3 = [-1, 0, 0];
     for (const x of [-4000, 0, 4000]) expect(outside.sunShare(polarPoint(x, size.radius + 1, 40), sun, 0)).toBe(0);
     expect(outside.sunShare(polarPoint(-9000, 2800, 40), sun, 0)).toBe(1);
   });
 
-  it('garde la lumière d\'appoint par défaut, et rien d\'autre', () => {
-    const { settings } = ark.light, v = outside.update(settings.outside.scheme, ark.stateAt(0));
-    expect([settings.outside.scheme, v.sunlit, v.sky, v.engines, v.backdrop, v.fill]).toEqual(['appoint', 0, 0, 0, 0, 1]);
+  it('emploie le parti retenu : une vraie source à chaque moment, et la moitié de l\'appoint', () => {
+    const { settings } = ark.light, { scheme } = settings.outside, at = (date: number) => { const { direction, received, glow: shine, ...rest } = outside.update(scheme, ark.stateAt(date)); return { ...rest, direction: [...direction], received: [...received], glow: [...shine] }; };
+    const start = at(0), burning = at(100), coasting = at(800);
+    expect(scheme).toBe('relais_relief');
+    for (const v of [start, burning, coasting]) expect([v.fill, v.sunlit, v.side]).toEqual([0.5, 1, settings.exteriorIntensity / 2]);
+    expect(start.received[0]).toBeCloseTo(Math.PI, 6); // un blanc face au Soleil du Départ sort blanc
+    expect(coasting.received[0]).toBeLessThan(0.02);
+    expect(coasting.sky).toBeCloseTo(burning.sky, 9);
+    expect(burning.glow[1]).toBeGreaterThan(3);
+    expect(coasting.glow).toEqual([0, 0, 0]);
+  });
+  it('laisse l\'appoint seul sous son propre parti', () => {
+    const { settings } = ark.light, v = outside.update('appoint', ark.stateAt(0));
+    expect([v.sunlit, v.sky, v.engines, v.symbols, v.backdrop, v.fill]).toEqual([0, 0, 1, 1, 0, 1]);
     expect(v.received).toEqual([1, 1, 1].map(() => settings.exteriorIntensity));
     expect(Math.max(...sub(v.direction, normalize(settings.exteriorDirection)).map(Math.abs))).toBeLessThan(1e-12);
   });
+  it('passe continûment de la lumière retenue à celle de l\'œil, par la variable d\'état', () => {
+    const copy = (share: number, date: number): number[] => Object.values(outside.update('relais_relief', { ...ark.stateAt(date), nakedEye: share })).flat() as number[];
+    for (const date of [0, 100, 800]) {
+      const eye = Object.values(outside.update('oeil_nu', ark.stateAt(date))).flat() as number[], ends = [copy(0, date), copy(1, date)];
+      ends[1].forEach((v, k) => expect(v).toBeCloseTo(eye[k], 9));
+      copy(0.25, date).forEach((v, k) => expect(v).toBeCloseTo(ends[0][k] * 0.75 + ends[1][k] * 0.25, 9));
+    }
+    expect(ark.resolveState({ date: 800 }).nakedEye).toBe(0);
+  });
+  it('fait refroidir la lueur du cône comme les moteurs, et rend peu à peu le ciel à l\'œil', () => {
+    let last = Infinity, sky = 0;
+    for (const engines of [1, 0.8, 0.6, 0.4, 0.2, 0.05, 0.01, 0]) {
+      const v = outside.update('oeil_nu', { ...ark.stateAt(800), engines });
+      expect(v.glow[0]).toBeLessThanOrEqual(last); expect(v.sky).toBeGreaterThanOrEqual(sky);
+      if (engines > 0 && engines < 1) expect(v.glow[0] / v.glow[2], `à ${engines}`).toBeGreaterThan(outside.coreColor[0] / outside.coreColor[2]); // vers le rouge
+      last = v.glow[0]; sky = v.sky;
+    }
+    expect(last).toBe(0);
+  });
+  it('voile les étoiles dans l\'axe du jet, du côté de la corolle, moteurs allumés seulement', () => {
+    const { jet } = ark.light.settings.outside, on = outside.update('relais_relief', ark.stateAt(100)), ahead = (degrees: number, side: number): Vec3 => [side * Math.cos(degrees * DEG), Math.sin(degrees * DEG), 0];
+    expect(outside.jetVeil(on, ahead(0, -1))).toBeCloseTo(jet.kept, 9);
+    expect(outside.jetVeil(on, ahead(jet.edge + 1, -1))).toBe(1);
+    expect(outside.jetVeil(on, ahead(0, 1))).toBe(1);
+    expect(outside.jetVeil(outside.update('relais_relief', ark.stateAt(1400)), ahead(0, 1))).toBeCloseTo(jet.kept, 9);
+    expect(outside.jetVeil(outside.update('relais_relief', ark.stateAt(800)), ahead(0, -1))).toBe(1);
+  });
   it('règle l\'exposition d\'après la source la plus forte, et reste dans ce que l\'image contient', () => {
     for (const scheme of outside.schemes) for (const date of [0, 100, 800, 1400, 1719]) for (const value of Object.values(outside.update(scheme, ark.stateAt(date))).flat()) expect(Number.isFinite(value), `${scheme}, an ${date}`).toBe(true);
-    const lit = { ...outside.update('oeil_nu', ark.stateAt(100)) }, dark = { ...outside.update('oeil_nu', ark.stateAt(800)) };
-    expect(lit.engines).toBeCloseTo(4, 6);
+    const lit = structuredClone(outside.update('oeil_nu', ark.stateAt(100))), dark = { ...outside.update('oeil_nu', ark.stateAt(800)) };
+    expect([lit.engines, lit.glow[1]]).toEqual([1, 4 * outside.coreColor[1]]);
     expect(lit.sky / dark.sky).toBeLessThan(1e-10); // quatorze ordres de grandeur entre la corolle et la coque : rien d'autre ne se voit
     expect(outside.update('soleil', { ...ark.stateAt(0), engines: 0 }).received[0]).toBeCloseTo(Math.PI, 6);
   });
@@ -172,5 +220,11 @@ describe('la lumière du dehors', () => {
     const v = outside.update('corolle', ark.stateAt(100)), frame = ark.flip.petalFrame(0, 0), n = normalize(cross(frame.X, frame.Y)), p = pointIn(frame, [0, 3000, 1]);
     expect(outside.radiance(v, p, n)[1]).toBeCloseTo(v.glow[1] * glow.irradiance(p, n) + v.sky, 6);
     expect(Math.max(...outside.radiance(v, p, scale(n, -1)))).toBeLessThan(1e-9);
+  });
+});
+
+describe('la construction des matériaux', () => {
+  it('trouve encore dans le moteur les deux parcours qu\'elle abrège (materials/node-material.ts)', () => {
+    for (const walk of ['_initializeBlock', '_resetDualBlocks']) expect(typeof (NodeMaterial.prototype as unknown as Record<string, unknown>)[walk], walk).toBe('function');
   });
 });
