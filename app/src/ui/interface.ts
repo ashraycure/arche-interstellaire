@@ -11,7 +11,7 @@ import { createLanguage, memory, typeset, type LanguageControl } from './languag
 import { buildSheet, elementName, familyName } from './sheet.ts';
 import { buildSources } from './sources.ts';
 import { createWindow } from './window.ts';
-import { splitText } from './words.ts';
+import { markOf, splitText } from './words.ts';
 
 export type QualityChoice = QualityLevel | 'auto';
 /** `stroll` : se déplacer ; `ship` : piloter un vaisseau. */
@@ -67,6 +67,8 @@ export interface InterfaceOptions {
   readonly actions: Actions;
   /** Choix de qualité proposés ; `auto` n'apparaît que si l'assemblage sait le faire. */
   readonly qualities: readonly QualityChoice[];
+  /** Étape sur laquelle s'ouvre la page. */
+  readonly start: number;
   readonly preferences: Preferences;
   /** État de la lecture automatique, relu à chaque image. */
   readonly playback: PlaybackView;
@@ -113,11 +115,11 @@ const LABELS_KEY = 'arche.etiquettes', PANEL_KEY = 'arche.panneau';
 /** Patience avant d'éteindre ce qui n'est plus survolé (ms) : passer d'une ligne à l'autre d'un mot, ou d'un triangle à l'autre d'une pièce, ne fait pas clignoter. */
 const LINGER = 180;
 
-export function createInterface({ data, root, actions, qualities, preferences, playback, represented, bearing, sources, info }: InterfaceOptions): Interface {
+export function createInterface({ data, root, actions, qualities, start, preferences, playback, represented, bearing, sources, info }: InterfaceOptions): Interface {
   const { steps, chapters, pointsOfInterest: points, interface: texts } = data.content, parents = new Map(data.nomenclature.map((e) => [e.id, e.parent]));
   const language = createLanguage(texts), { t, of } = language, stop = new AbortController(), { signal } = stop;
   const chosen = { ...preferences };
-  let shown: Shown = { mode: 'tour', step: 0, point: null, progress: 1, date: 0, open: false, speed: 0, veil: 0, adjusted: false, inside: false };
+  let shown: Shown = { mode: 'tour', step: start, point: null, progress: 1, date: 0, open: false, speed: 0, veil: 0, adjusted: false, inside: false };
   let menu: MenuKind | null = null, opener: HTMLElement | null = null, sheet: string | null = null, about = false, reader = false, drawn = '', letters = '';
   let collapsed = memory.get(PANEL_KEY) === 'replie', clear = false, named = memory.get(LABELS_KEY) === 'oui', hot: string | null = null;
 
@@ -242,7 +244,7 @@ export function createInterface({ data, root, actions, qualities, preferences, p
   // ─── Frise ────────────────────────────────────────────────────────────────────────────────────────────────────
   // Construite une fois par langue : au départ d'une transition, l'image n'attend que quelques classes à changer.
   let marks: { readonly previous: HTMLButtonElement; readonly play: HTMLButtonElement; readonly next: HTMLButtonElement; readonly pace: HTMLButtonElement; readonly left: HTMLElement; readonly ticks: readonly HTMLButtonElement[]; readonly chapters: readonly (readonly [HTMLElement, string])[] } | null = null;
-  const seen = new Set<number>([0]), gauge = h('i', { class: 'gauge' });
+  const gauge = h('i', { class: 'gauge' });
   function drawBar(): void {
     const tool = (name: IconName, key: string, action: () => void, keys: string, more = ''): HTMLButtonElement => button(icon(name), action, { class: `square ${more}`, 'aria-label': t(key), title: `${t(key)} (${keys})`, 'data-tool': key });
     const ticks = steps.map((step, i) => button(h('i'), () => actions.goToStep(i), { class: 'tick', 'aria-label': `${i + 1}. ${of(step.title)}`, 'data-tip': of(step.title), 'data-tool': `step-${i}` }));
@@ -263,9 +265,8 @@ export function createInterface({ data, root, actions, qualities, preferences, p
   function markBar(): void {
     if (!marks) return;
     const here = shown.step;
-    seen.add(here);
     marks.previous.disabled = here <= 0; marks.next.disabled = here >= steps.length - 1;
-    marks.ticks.forEach((tick, i) => { tick.classList.toggle('seen', seen.has(i) && i !== here); if (i === here) tick.setAttribute('aria-current', 'step'); else tick.removeAttribute('aria-current'); progress.children[i].className = i === here ? 'now' : seen.has(i) ? 'seen' : ''; });
+    marks.ticks.forEach((tick, i) => { const mark = markOf(i, here); tick.classList.toggle('past', mark === 'past'); if (mark === 'now') tick.setAttribute('aria-current', 'step'); else tick.removeAttribute('aria-current'); progress.children[i].className = mark; });
     for (const [item, chapter] of marks.chapters) item.classList.toggle('current', chapter === steps[here].chapter);
     marks.ticks[here].append(gauge);
   }

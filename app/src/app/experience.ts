@@ -65,7 +65,11 @@ export async function createExperience({ ark, viewer, dataset, root, surface, ch
   if (kept !== null && quality === kept) applyQuality(quality);
 
   // ─── Parcours, points d'intérêt, vol libre ────────────────────────────────────────────────────────────────────
-  let stepIndex = 0, flight: Flight | null = null, flying: FlightKind = 'stroll', controls: FlightControls | null = null, strollKeys: StrollKeys | null = null, state: ArkState = player.frame().state, driven = false;
+  // L'étape demandée par l'adresse d'abord : l'habillage se dessine dès maintenant, bien avant la première image, et montrerait sinon la première.
+  const addressed = (): number => steps.findIndex((s) => s.id === decodeURIComponent(location.hash.slice(1)));
+  let stepIndex = Math.max(0, addressed());
+  if (stepIndex > 0) player.jumpTo(stepIndex);
+  let flight: Flight | null = null, flying: FlightKind = 'stroll', controls: FlightControls | null = null, strollKeys: StrollKeys | null = null, state: ArkState = player.frame().state, driven = false;
   let opening: { readonly from: number; readonly to: number; time: number } | null = null;
 
   /** Retire l'étiquette : ce qu'elle désignait n'est plus sous le pointeur. Une réponse encore attendue sera ignorée. */
@@ -132,7 +136,7 @@ export async function createExperience({ ark, viewer, dataset, root, surface, ch
   }
   const describe = (c: Counters): string => `${c.drawCalls} dessins, ${c.triangles} triangles`;
   const ui = createInterface({
-    data: dataset, root, qualities, preferences: { pace, rhythm, auto, still, quality }, playback: autoplay, represented: new Set(ark.parts.map((p) => p.element)), bearing, sources: () => sources, info: () => ({ viewer: viewer.info, quality: viewer.quality, counters: describe(viewer.counters()) }),
+    data: dataset, root, qualities, start: stepIndex, preferences: { pace, rhythm, auto, still, quality }, playback: autoplay, represented: new Set(ark.parts.map((p) => p.element)), bearing, sources: () => sources, info: () => ({ viewer: viewer.info, quality: viewer.quality, counters: describe(viewer.counters()) }),
     actions: {
       goToStep: chooseStep, goToPoint, recenter, fly, resume, toggleOpening, togglePlayback, engage: autoplay.pause, highlight: (element) => viewer.highlight(element),
       setPace(choice: Pace) { memory.set(PACE_KEY, choice); player.pace = settings.paces[choice]; },
@@ -193,9 +197,6 @@ export async function createExperience({ ark, viewer, dataset, root, surface, ch
   asked.addEventListener('change', () => { if (memory.get(STILL_KEY) === null) reduce(asked.matches); }, { signal });
   document.addEventListener('visibilitychange', () => { if (document.hidden) autoplay.pause(); }, { signal });
 
-  const addressed = (): number => steps.findIndex((s) => s.id === decodeURIComponent(location.hash.slice(1)));
-  const first = addressed();
-  if (first > 0) { stepIndex = first; player.jumpTo(first); }
   window.addEventListener('hashchange', () => { const i = addressed(); if (i >= 0 && i !== stepIndex) chooseStep(i); }, { signal });
 
   window.addEventListener('keydown', (event) => {

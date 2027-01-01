@@ -8,7 +8,7 @@ import { createInsetGlide, insetsFor } from '../src/ui/insets.ts';
 import { edgePoint, stack } from '../src/ui/labels.ts';
 import type { SourceIndex } from '../src/data/index.ts';
 import { placeWindow } from '../src/ui/window.ts';
-import { splitText } from '../src/ui/words.ts';
+import { markOf, splitText } from '../src/ui/words.ts';
 import { ark, dataset } from './outils.ts';
 
 const texts = dataset.content.interface, ui = join(import.meta.dirname, '../src/ui');
@@ -89,6 +89,23 @@ describe('mots liés et chiffres clés', () => {
     expect(plain('coque', 'en')).toEqual(['50 m', '800 km/h', '100 m']);
     expect(plain('depart', 'fr')).toEqual(['10,5', '1 720', '400 Gt']);
     for (const step of steps) { expect(step.figures.length).toBeLessThanOrEqual(3); for (const language of ['fr', 'en'] as const) for (const text of plain(step.id, language)) expect(text.length, `${step.id} : ${text}`).toBeLessThanOrEqual(10); }
+  });
+});
+
+describe('frise', () => {
+  const { steps } = dataset.content, marks = (here: number): string[] => steps.map((_, i) => markOf(i, here));
+  it('marque passées toutes les étapes d\'avant, et elles seules, où qu\'on arrive par un lien direct', () => {
+    steps.forEach((_, here) => expect(marks(here)).toEqual([...Array(here).fill('past'), 'now', ...Array(steps.length - 1 - here).fill('next')]));
+  });
+  it('ne garde rien du chemin suivi : un saut en avant passe tout, un retour en arrière l\'annule', () => {
+    let here = 1;
+    for (const to of [9, 3, 12, 0]) { here = to; expect(marks(here).filter((m) => m === 'past')).toHaveLength(to); }
+  });
+  it('se dessine dès l\'ouverture sur l\'étape demandée par l\'adresse', () => {
+    const experience = readFileSync(join(ui, '../app/experience.ts'), 'utf8');
+    expect(experience.indexOf('player.jumpTo(stepIndex)')).toBeGreaterThan(0);
+    expect(experience.indexOf('player.jumpTo(stepIndex)')).toBeLessThan(experience.indexOf('createInterface({'));
+    expect(experience).toContain('start: stepIndex');
   });
 });
 

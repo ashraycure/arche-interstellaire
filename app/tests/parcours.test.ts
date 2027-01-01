@@ -139,6 +139,15 @@ describe('navigation en direct', () => {
     player.goToStep(0); settle(player); player.goToStep(99); settle(player);
     expect(player.place).toEqual({ kind: 'step', index: steps.length - 1 });
   });
+  it('s\'ouvre par un lien direct exactement sur l\'étape, sans trajet', () => {
+    steps.forEach((step, index) => {
+      const player = createPlayer(ark, steps, points, transitions);
+      player.jumpTo(index);
+      const { pose, state, progress } = player.update(0);
+      expect([player.moving, progress], step.id).toEqual([false, 1]);
+      expect(pose, step.id).toEqual(ark.resolveView(step.view, state));
+    });
+  });
   it('garde l\'état du voyage en allant à un lieu qui n\'en demande pas', () => {
     const braking = ark.stateAt(1100), kept = pointState(ark, points.find((p) => p.id === 'ville')?.state ?? {}, { ...braking, rotation: 55, opening: { longitude: 0, width: 80 } });
     expect(kept).toMatchObject({ flip: 1, ice: braking.ice, rotation: 55 });
