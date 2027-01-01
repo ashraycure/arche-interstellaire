@@ -46,7 +46,7 @@ export function createMaterialLibrary(scene: Scene, ark: Ark, shared: SharedValu
       const definition = pattern && patternOf(pattern.type), fades = part.fades === true, seeThrough = m.opacity < 1 || part.band !== undefined || part.thin !== null || definition?.transparent === true;
       if (pattern && fault && definition?.fault?.name === fault) pattern = definition.fault.spoil(pattern);
       const recipe: Recipe = {
-        interior: m.lighting === 'interior', cut: part.cut, doubleSided: m.doubleSided, blend: seeThrough || fades, band: part.band ?? null, thin: part.thin !== null, fades, solid: fades && !seeThrough,
+        interior: m.lighting === 'interior', sheltered: m.lighting === 'exterior' && part.frame === 'body' && shared.outside?.real === true, cut: part.cut, doubleSided: m.doubleSided, blend: seeThrough || fades, band: part.band ?? null, thin: part.thin !== null, fades, solid: fades && !seeThrough,
         vertexColors: mesh.colors !== null && !plain, shadows: receives(part), followsEngines: m.followsEngines, pattern, plain,
       };
       const key = JSON.stringify(recipe);
@@ -55,7 +55,7 @@ export function createMaterialLibrary(scene: Scene, ark: Ark, shared: SharedValu
       return material;
     },
     silhouetteFor(part) {
-      const recipe: Recipe = { interior: false, cut: part.cut, doubleSided: true, blend: false, band: null, fades: false, solid: false, thin: part.thin !== null, vertexColors: false, shadows: false, followsEngines: false, pattern: null, plain: true, mask: true }, key = JSON.stringify(recipe);
+      const recipe: Recipe = { interior: false, sheltered: false, cut: part.cut, doubleSided: true, blend: false, band: null, fades: false, solid: false, thin: part.thin !== null, vertexColors: false, shadows: false, followsEngines: false, pattern: null, plain: true, mask: true }, key = JSON.stringify(recipe);
       let material = created.get(key);
       if (!material) created.set(key, material = createArcheMaterial(`silhouette-${created.size}`, scene, recipe, shared, ark.light.settings, ark.light.sourceHalf));
       return material;

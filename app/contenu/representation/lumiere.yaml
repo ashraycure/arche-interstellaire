@@ -39,7 +39,11 @@ dehors:
   # grossissement, et grossissement le plus fort.
   etoiles: {rayon: 1.6, plafond: 2, croissance: 0.12, croissance_max: 8}
 
-  # Partis de lumière. Aucun n'est choisi : `parti` garde la lumière d'appoint de la maquette. Planche d'images :
+  # Moteurs allumés, le jet voile les étoiles dans son axe : plein effet jusqu'à `coeur` degrés, aucun au-delà de `bord`, et part d'éclat qui
+  # reste. L'auteur ne donne pas la brillance du jet : choix du projet.
+  jet: {coeur: 4, bord: 14, reste: 0.25}
+
+  # Partis de lumière ; `parti` est celui de l'application. `oeil_nu` se demande aussi dans l'état d'une étape ou d'un lieu. Planche d'images :
   # docs/projet/briefs/2.4-pieces/choix-ciel.md. Dans la page de développement, `&lumiere=<nom>`.
   #
   # appoint : part de la lumière d'appoint (réglages exterieur_* ci-dessus). Chaque source réelle a son exposition, donnée par la luminance, en
@@ -48,13 +52,15 @@ dehors:
   # adapte : l'exposition baisse quand la source citée l'exige : soleil, corolle, ou les deux (comme un œil). separees : chaque source citée ne
   # baisse alors que la sienne, au lieu de celle de toute l'image.
   # etoile_pleine : magnitude de l'étoile qui sort presque blanche, tant que rien n'éblouit ; null : calcul d'un appareil photo.
+  # lueurs : garde les feux et les reflets de la maquette, dont la vraie clarté n'est pas connue.
   # fond : part montrée de la clarté des étoiles trop faibles pour être dessinées une à une.
-  parti: appoint
+  # Retenu par le responsable du projet, sur images : une vraie source à chaque moment, plus un appoint atténué, dit au visiteur.
+  parti: relais_relief
   partis:
-    appoint:     {appoint: 1, soleil: null, ciel: null, corolle: null, adapte: [], etoile_pleine: 2.3, fond: 0}
+    appoint:     {appoint: 1, soleil: null, ciel: null, corolle: null, adapte: [], etoile_pleine: 2.3, fond: 0, lueurs: true}
     oeil_nu:     {appoint: 0, soleil: 0.004, ciel: 0.004, corolle: 0.004, adapte: [soleil, corolle], etoile_pleine: 2.3, fond: 1}
     longue_pose: {appoint: 0, soleil: 0.0004, ciel: 0.0004, corolle: 0.0004, adapte: [], etoile_pleine: null, fond: 1}
     corolle:     {appoint: 0, soleil: 350000000, ciel: 350000000, corolle: 350000000, adapte: [], etoile_pleine: null, fond: 1}
     soleil:      {appoint: 0, soleil: 0.0004, ciel: 0.0004, corolle: 0.0004, adapte: [soleil], etoile_pleine: null, fond: 1}
     relais:      {appoint: 0, soleil: 0.00015, ciel: 0.00015, corolle: 0.00015, adapte: [soleil, corolle], separees: true, etoile_pleine: 2.3, fond: 0}
-    relais_relief: {appoint: 0.5, soleil: 0.0003, ciel: 0.0003, corolle: 0.0003, adapte: [soleil, corolle], separees: true, etoile_pleine: 2.3, fond: 0}
+    relais_relief: {appoint: 0.5, soleil: 0.0003, ciel: 0.0003, corolle: 0.0003, adapte: [soleil, corolle], separees: true, etoile_pleine: 2.3, fond: 0, lueurs: true}

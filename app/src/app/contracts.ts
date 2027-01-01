@@ -49,6 +49,8 @@ export interface ArkState {
   readonly flip: number;
   /** [moteurs] Corolle éteinte (0) ou allumée (1). Ne change que la matière. */
   readonly engines: number;
+  /** [oeil_nu] De 0, lumière retenue par le projet, à 1, ce que verrait un œil : parti `oeil_nu` de lumiere.yaml. N'agit que sur le dehors. */
+  readonly nakedEye: number;
   /** [croissance] Taille du corps pendant le chantier. Pas encore mise en œuvre : toujours 1. */
   readonly growth: number;
   /** [ouverture] */

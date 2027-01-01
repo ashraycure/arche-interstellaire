@@ -2,7 +2,7 @@
 // secteur ouvert, épaisseur minimale des câbles, fondu des détails sous le pixel. Les motifs sont dans patterns/, la lumière du dehors dans
 // exterior-light.ts.
 // Référence des calculs : `ark.light` du modèle. Contrôle chiffré : outils/controler-rendu.mjs.
-import { NodeMaterial } from '@babylonjs/core/Materials/Node/nodeMaterial.js';
+import type { NodeMaterial } from '@babylonjs/core/Materials/Node/nodeMaterial.js';
 import { InstancesBlock } from '@babylonjs/core/Materials/Node/Blocks/Vertex/instancesBlock.js';
 import { VertexOutputBlock } from '@babylonjs/core/Materials/Node/Blocks/Vertex/vertexOutputBlock.js';
 import { FragmentOutputBlock } from '@babylonjs/core/Materials/Node/Blocks/Fragment/fragmentOutputBlock.js';
@@ -20,6 +20,7 @@ import {
 } from './graph.ts';
 import { exteriorEmission, exteriorLight } from './exterior-light.ts';
 import { blurred } from './filters.ts';
+import { createNodeMaterial } from './node-material.ts';
 import { patternOf } from './patterns/index.ts';
 import type { PatternSurface } from './patterns/pattern.ts';
 import type { Gain, SharedValues } from './shared.ts';
@@ -47,6 +48,8 @@ const GONE = 1 / 255;
 /** Ce qui distingue deux programmes. Couleur, rugosité, métal et émission sont des attributs : elles ne multiplient pas les matériaux. */
 export interface Recipe {
   readonly interior: boolean;
+  /** Tient au corps : la corolle ne l'éclaire jamais, et seuls le bord de la jupe et celui du corps lui cachent le Soleil. Programme plus court. */
+  readonly sheltered: boolean;
   readonly cut: boolean;
   readonly doubleSided: boolean;
   readonly blend: boolean;
@@ -110,8 +113,7 @@ function cableCoverage(n: Node, view: Node, axis: Node, radius: Node): Node {
 }
 
 export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, shared: SharedValues, light: LightSettings, sourceHalf: number): NodeMaterial {
-  NodeMaterial.UseNativeShaderLanguageOfEngine = true; // sinon : GLSL traduit en WebGPU, par une bibliothèque téléchargée
-  const material = new NodeMaterial(name, scene), { interior, plain } = recipe;
+  const material = createNodeMaterial(name, scene), { interior, plain } = recipe;
   const constant3 = (id: string, values: Vec3, k = 1): Node => parameter(id, 'Vector3', new Vector3(values[0] * k, values[1] * k, values[2] * k));
 
   const cablePixel = (): Node => uniform('archePixel', 'Float', () => shared.cablePixel);
@@ -161,7 +163,6 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
   const color = recipe.vertexColors ? mul(tint.xyzOut, split(attribute('color')).xyzOut) : tint.xyzOut;
   let emission = mul(color, surface.z);
   if (recipe.followsEngines) emission = mul(emission, uniform('archeEngines', 'Float', () => shared.engines));
-  if (!interior) emission = exteriorEmission(color, emission, recipe.followsEngines, shared);
   let seen: PatternSurface = { normal: n, base: color, emission, roughness: surface.x, opacity: tint.w };
   if (pattern) seen = { ...seen, ...pattern.shade(vocabulary, seen, { uv: attribute('uv'), local: attribute('position'), ray, view }, recipe.pattern!) };
   const { base } = seen;
@@ -186,8 +187,8 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
     }
     received = mul(constant3('archeLight', light.interiorColor, light.interiorIntensity), level);
     ambient = () => constant3('archeAmbient', light.interiorAmbientColor, light.interiorAmbient / Math.PI);
-  } else ({ direction, received, ambient } = exteriorLight({ normal: n, view, ray, point }, light, shared));
-  let result = add(seen.emission, reflect(turn(n), turn(view), direction, received, reflection));
+  } else ({ direction, received, ambient } = exteriorLight({ normal: n, view, ray, point }, light, shared, recipe.sheltered));
+  let result = add(interior ? seen.emission : exteriorEmission(seen.emission, recipe.followsEngines, shared), reflect(turn(n), turn(view), direction, received, reflection));
   // Un métal nu n'a pas de diffus : sans reflet d'environnement, son ambiante vient de sa couleur propre.
   if (!plain) result = sum(result, mul(ambient(), base));
   if (interior) {

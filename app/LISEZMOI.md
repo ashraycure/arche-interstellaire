@@ -78,7 +78,7 @@ Points nommés et sens du `decalage` :
 | `attache_petale`, `milieu_petale`, `bord_petale` | en travers du pétale ; vers son grand bord ; du côté des moteurs |
 | `silhouette`, `ville`, `tente_froide`, `relief_1` à `relief_3` | est ; haut ; sud |
 
-**État d'une étape** (`etat`) : `date` en années depuis le Départ fixe la glace, la corolle et les moteurs d'après la documentation ; `glace`, `bascule`, `moteurs` (de 0 à 1), `ouverture: {longitude, largeur}` et `rotation` les fixent à la main. `croissance`, `eclate` et `heure` sont acceptés, sans effet pour l'instant.
+**État d'une étape** (`etat`) : `date` en années depuis le Départ fixe la glace, la corolle et les moteurs d'après la documentation ; `glace`, `bascule`, `moteurs` (de 0 à 1), `ouverture: {longitude, largeur}` et `rotation` les fixent à la main. `oeil_nu: 1` montre le dehors comme un œil le verrait, au lieu de la lumière retenue par le projet (voir « La lumière du dehors ») ; `croissance`, `eclate` et `heure` sont acceptés, sans effet pour l'instant.
 
 **Transition** (`transition`) : elle mène à l'étape depuis la précédente. `duree` en secondes ; `passage`, des points de passage facultatifs. La caméra évite d'elle-même les obstacles et ouvre la coque le temps de la traverser : `direct` et `tour` ne diffèrent que par l'intention, `axe` passe par le tunnel central. Dehors, garder des longitudes positives : la corolle est alors à gauche et la proue à droite, comme sur les plans de l'auteur ; du côté négatif, l'image se retourne.
 
@@ -136,11 +136,26 @@ Dans l'adresse de la page :
 
 ## Contrôler le rendu
 
-`npm run controler-rendu` ouvre un navigateur sans fenêtre et lit l'écran : éclairement (corps arrêté et tourné), ombre, voile d'air, secteur ouvert, bourrelets, moteurs, haubans, toile des voiles, blanc de référence, courbe de tons, égalité des deux modes, console sans erreur. Il sort en erreur si un écart dépasse sa limite. `-- --panne corps` (ou `profil`, `air`, `bourrelets`, `secteur`, `moteurs`, `cables`, `voiles`, `tons`, `cadrage`, `decoupe`, `couture`, `avant`, `portee`, `fondu`, `suiveuse`, `grain`, `etoiles`, `ombre-soleil`, `lueur`, `alveoles`, `caillebotis`, `torons`, `glace`, `segments`, `caissons`, `enroulement`) introduit une faute volontaire : le contrôle concerné doit alors échouer. Les contrôles sont dans `outils/rendu/controles/`, un fichier par groupe ; `-- --groupes corps,mat` n'en passe que certains, et `--rendu webgl2` qu'un mode.
+`npm run controler-rendu` ouvre un navigateur sans fenêtre et lit l'écran : éclairement (corps arrêté et tourné), ombre, voile d'air, secteur ouvert, bourrelets, moteurs, haubans, toile des voiles, blanc de référence, courbe de tons, égalité des deux modes, console sans erreur. Il sort en erreur si un écart dépasse sa limite. `-- --panne corps` (ou `profil`, `air`, `bourrelets`, `secteur`, `moteurs`, `cables`, `voiles`, `tons`, `cadrage`, `decoupe`, `couture`, `avant`, `portee`, `fondu`, `suiveuse`, `grain`, `etoiles`, `ombre-soleil`, `lueur`, `ciel-devant`, `alveoles`, `caillebotis`, `torons`, `glace`, `segments`, `caissons`, `enroulement`) introduit une faute volontaire : le contrôle concerné doit alors échouer. Les contrôles sont dans `outils/rendu/controles/`, un fichier par groupe ; `-- --groupes corps,mat` n'en passe que certains, et `--rendu webgl2` qu'un mode.
 
 Pour regarder le rendu sans parcours ni interface : `npm run dev`, puis `/dev-rendu.html?vue=corolle` ou `/dev-rendu.html?piece=moteurs&distance=50m` (vues dans `src/render/dev/views/`, un fichier par groupe). `node outils/vues-rendu.mjs --dossier <dossier>` capture toutes les vues, avec leurs comptes. `&lumiere=oeil_nu` y montre un autre parti de lumière du dehors, et `node outils/planche-lumiere.mjs --dossier <dossier>` les mêmes vues sous chacun.
 
 Règles des matériaux (`src/render/materials/`) : tout calcul s'écrit une fois, en nœuds, avec les fonctions de `graph.ts` ; ce qui ne varie que d'une pièce à l'autre (couleur, rugosité, métal, émission, opacité, portée d'un fondu) passe par les exemplaires et n'ajoute pas de matériau, et c'est le seul chemin : tout autre réglage, celui d'un motif compris, est une constante du programme, et chaque valeur différente en compile un ; un calcul nouveau a son contrôle chiffré.
+
+## La lumière du dehors
+
+Il n'y a pas de soleil proche pendant le voyage. L'application enchaîne les vraies sources et y ajoute la moitié d'une lumière d'appoint : c'est le parti `relais_relief` de `contenu/representation/lumiere.yaml`, bloc `dehors`, où sont aussi les autres. Calculs de référence : `src/model/exterior-light.ts`, `sky.ts`, `corolla-glow.ts`.
+
+- **Changer de parti pour toute l'application** : `parti`, dans ce fichier. Pour comparer sans rien modifier : `?lumiere=oeil_nu` dans l'adresse de l'application comme dans celle de `dev-rendu.html`.
+- **Montrer ce que l'œil verrait, à une étape ou à un lieu** : `oeil_nu: 1` dans son `etat`. C'est une variable d'état comme `moteurs`, de 0 à 1 : la lumière passe de l'une à l'autre pendant le trajet, revient à l'étape suivante, et rien ne se compile.
+
+```yaml
+etat: {date: 800, oeil_nu: 1}
+```
+
+Une pièce du dehors n'a rien à faire pour suivre. Sa lueur propre (`emission`) est réglée par l'exposition : gardée par la lumière retenue, éteinte pour l'œil, sauf celle qui suit les moteurs.
+
+**Écrire un matériau** : toujours par `createNodeMaterial` (`materials/node-material.ts`). Le moteur, seul, reparcourt tout ce dont dépend une valeur chaque fois qu'elle est employée : un bruit à cinq octaves demandait vingt secondes au chargement.
 
 ## Détailler une pièce
 

@@ -92,6 +92,8 @@ export interface OutsideSettings {
   /** Longitude du Soleil au Départ, en degrés : fixe le roulis. */
   readonly sunLongitude: number;
   readonly stars: { readonly radius: number; readonly ceiling: number; readonly growth: number; readonly largest: number };
+  /** Étoiles voilées dans l'axe du jet : angles (°) du plein effet et de sa fin, et part d'éclat qui reste. */
+  readonly jet: { readonly core: number; readonly edge: number; readonly kept: number };
   /** Parti en vigueur. */
   readonly scheme: string;
   readonly schemes: Readonly<Record<string, LightScheme>>;
@@ -109,6 +111,8 @@ export interface LightScheme {
   /** Magnitude qui sort presque blanche ; null : calcul d'un appareil photo. */
   readonly fullStar: number | null;
   readonly backdrop: number;
+  /** Garde les lueurs de la maquette : feux, reflets. */
+  readonly symbols: boolean;
 }
 
 /** Dessin des reliefs. Parts sans dimension, longueurs en mètres. */

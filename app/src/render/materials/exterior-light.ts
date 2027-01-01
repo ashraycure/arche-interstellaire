@@ -60,16 +60,18 @@ export class OutsideLight {
   readonly glowError: number;
   readonly shadeError: number;
   readonly placeError: number;
+  /** Faute volontaire : le ciel dessiné après les surfaces transparentes. */
+  readonly orderError: boolean;
   private scheme: string;
-  private readonly last = { scheme: '', date: NaN, destination: '', engines: NaN, flip: NaN };
+  private readonly last = { scheme: '', date: NaN, destination: '', engines: NaN, flip: NaN, nakedEye: NaN };
 
   constructor(scene: Scene, ark: Ark, scheme: string | null, fault: string | null) {
     const { settings } = ark.light;
     this.model = ark.outside(); this.values = this.model.values;
     this.settings = settings.outside.stars;
     this.scheme = scheme ?? settings.outside.scheme;
-    this.real = scheme !== null || this.scheme !== FILL_ONLY;
-    this.glowError = fault === 'lueur' ? 1.1 : 1; this.shadeError = fault === 'ombre-soleil' ? 1.03 : 1; this.placeError = fault === 'etoiles' ? 1.02 : 1;
+    this.real = this.scheme !== FILL_ONLY;
+    this.glowError = fault === 'lueur' ? 1.1 : 1; this.shadeError = fault === 'ombre-soleil' ? 1.03 : 1; this.placeError = fault === 'etoiles' ? 1.02 : 1; this.orderError = fault === 'ciel-devant';
     const { glow } = this.model;
     this.table = this.real ? new RawTexture(Uint16Array.from(glow.table(), ToHalfFloat), glow.columns, glow.rows, Constants.TEXTUREFORMAT_RGBA, scene, false, false, Constants.TEXTURE_BILINEAR_SAMPLINGMODE, Constants.TEXTURETYPE_HALF_FLOAT) : null;
     if (this.table) this.table.wrapU = this.table.wrapV = Constants.TEXTURE_CLAMP_ADDRESSMODE;
@@ -83,8 +85,8 @@ export class OutsideLight {
   /** À appeler quand l'état a changé. Ne recalcule que si une des variables dont la lumière dépend a bougé. */
   update(state: ArkState): void {
     const { last, scheme, values } = this;
-    if (last.scheme === scheme && last.date === state.date && last.destination === state.destination && last.engines === state.engines && last.flip === state.flip) return;
-    last.scheme = scheme; last.date = state.date; last.destination = state.destination; last.engines = state.engines; last.flip = state.flip;
+    if (last.scheme === scheme && last.date === state.date && last.destination === state.destination && last.engines === state.engines && last.flip === state.flip && last.nakedEye === state.nakedEye) return;
+    last.scheme = scheme; last.date = state.date; last.destination = state.destination; last.engines = state.engines; last.flip = state.flip; last.nakedEye = state.nakedEye;
     this.model.update(scheme, state);
     this.direction.set(values.direction[0], values.direction[1], values.direction[2]);
     this.received.set(values.received[0], values.received[1], values.received[2]);
@@ -98,32 +100,32 @@ const white = (id: string, level: number): Node => parameter(id, 'Vector3', new 
 /** Le côté nuit n'aurait aucun relief : l'ambiante d'appoint faiblit quand la surface se présente de biais. */
 const fillAmbient = ({ normal, view }: ExteriorPoint, light: LightSettings): Node => mul(white('archeAmbient', light.exteriorAmbient / Math.PI), mix(GRAZING_AMBIENT, 1, max(dot(normal, view), 0)));
 
-/** `shared` : valeurs tenues à jour à chaque image, à lire par `uniform`. */
-export function exteriorLight(at: ExteriorPoint, light: LightSettings, shared: SharedValues): ExteriorLight {
+/** `shared` : valeurs tenues à jour à chaque image, à lire par `uniform`. `sheltered` : voir `Recipe`, arche.ts. */
+export function exteriorLight(at: ExteriorPoint, light: LightSettings, shared: SharedValues, sheltered: boolean): ExteriorLight {
   const { outside } = shared, fill = new Vector3(...light.exteriorDirection).normalize();
   if (!outside?.real) return { direction: parameter('archeDirection', 'Vector3', fill), received: white('archeLight', light.exteriorIntensity), ambient: () => fillAmbient(at, light) };
 
   const { values } = outside, place = split(add(at.ray, uniform('archeFixedEye', 'Vector3', () => shared.fixedEye))), direction = uniform('archeDirection', 'Vector3', () => outside.direction);
-  const x = place.x, across = max(length(vec2(place.y, place.z)), 1), shade = mix(1, sunShare(outside, x, place.y, place.z, direction), uniform('archeSunlit', 'Float', () => values.sunlit));
+  const x = place.x, across = max(length(vec2(place.y, place.z)), 1), shade = mix(1, sunShare(outside, x, place.y, place.z, direction, sheltered), uniform('archeSunlit', 'Float', () => values.sunlit));
   return {
     direction, received: mul(uniform('archeLight', 'Vector3', () => outside.received), shade),
     ambient: () => {
       const even = add(uniform('archeSky', 'Float', () => values.sky), mul(max(dot(at.normal, parameter('archeFill', 'Vector3', fill)), 0), uniform('archeSide', 'Float', () => values.side / Math.PI)));
-      const lit = add(mul(uniform('archeGlow', 'Vector3', () => outside.glow), corollaShare(outside, x, place.y, place.z, across, at.normal)), mul(vec3(1, 1, 1), even));
+      const white = mul(vec3(1, 1, 1), even), lit = sheltered ? white : add(mul(uniform('archeGlow', 'Vector3', () => outside.glow), corollaShare(outside, x, place.y, place.z, across, at.normal)), white);
       return add(min(lit, vec3(BRIGHTEST, BRIGHTEST, BRIGHTEST)), mul(fillAmbient(at, light), uniform('archeFillShare', 'Float', () => values.fill)));
     },
   };
 }
 
-/** Lumière propre d'une matière du dehors. `symbol` : celle de la maquette ; les sources réelles la remplacent par l'éclat de la corolle. */
-export function exteriorEmission(color: Node, symbol: Node, followsEngines: boolean, { outside }: SharedValues): Node {
-  if (!outside?.real) return symbol;
-  const { values } = outside, kept = mul(symbol, uniform('archeSymbol', 'Float', () => values.fill));
-  return followsEngines ? add(kept, mul(color, uniform('archeCore', 'Float', () => values.engines))) : kept;
+/** Lumière propre d'une matière du dehors, motif compris, selon l'exposition du parti. */
+export function exteriorEmission(emission: Node, followsEngines: boolean, { outside }: SharedValues): Node {
+  if (!outside?.real) return emission;
+  const { values } = outside;
+  return mul(emission, followsEngines ? uniform('archeCore', 'Float', () => values.engines) : uniform('archeSymbol', 'Float', () => values.symbols));
 }
 
 /** Part du Soleil qui atteint un point : `sunShare` du modèle. */
-function sunShare({ values, model, shadeError }: OutsideLight, x: Node, y: Node, z: Node, direction: Node): Node {
+function sunShare({ values, model, shadeError }: OutsideLight, x: Node, y: Node, z: Node, direction: Node, discsOnly: boolean): Node {
   const d = split(direction), dx = min(d.x, -1e-4), penumbra = uniform('archePenumbra', 'Float', () => values.penumbra), stern = model.discs(-1), bow = model.discs(1), { petals } = model;
   const edge = (inside: Node, blur: Node): Node => clamp(add(div(inside, blur), 0.5), 0, 1), blurAt = (t: Node): Node => max(mul(penumbra, t), SHARPEST);
   const behind = step(0, uniform('archeCorolla', 'Float', () => values.corolla)); // 1 : corolle à la proue
@@ -133,6 +135,7 @@ function sunShare({ values, model, shadeError }: OutsideLight, x: Node, y: Node,
     const lit = sub(1, mul(edge(sub(radius, length(vec2(add(y, mul(t, d.y)), add(z, mul(t, d.z))))), blurAt(t)), step(1e-6, t)));
     share = share ? mul(share, lit) : lit;
   }
+  if (discsOnly) return share!;
   const base = add(mul(sub(petals.x, x), petals.slope), petals.r), k = mul(d.x, petals.slope), raw = sub(add(mul(d.y, d.y), mul(d.z, d.z)), mul(k, k));
   const a = mix(raw, 1e-5, sub(1, step(1e-5, abs(raw)))), b = sum(mul(y, d.y), mul(z, d.z), mul(base, k)), c = sub(add(mul(y, y), mul(z, z)), mul(base, base));
   const disc = sub(mul(b, b), mul(a, c)), root = sqrt(max(disc, 0)), met = mul(step(0, disc), sub(1, behind));
