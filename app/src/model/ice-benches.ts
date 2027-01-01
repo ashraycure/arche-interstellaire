@@ -15,27 +15,41 @@ export function iceCutting(pattern: Pattern | null): { readonly width: number; r
   return { width, joint, block: width / blocksAcross(width, block) };
 }
 
+/** Un cône déroulé : distance à la pointe par mètre de rayon, tours de feuille par tour d'arche, et distance de la pointe à l'origine des uv. */
+export interface Sheet { readonly reach: number; readonly turn: number; readonly origin: number }
+/**
+ * Un pavage d'hexagones se referme autour d'un cône si un tour complet de celui-ci vaut, à plat, un nombre entier de sixièmes de tour, et si
+ * sa pointe est au centre d'un hexagone. On prend l'angle permis le plus proche du vrai, et l'on garde les aires : les hexagones du flanc de la
+ * documentation (69° à plat, ramenés à 60°) sont larges de 7 % de plus que hauts. `taper` : sinus du demi-angle. Null : trop peu conique.
+ */
+export function unrolledCone(taper: number, base: number, width: number): Sheet | null {
+  const turn = Math.round(6 * taper) / 6, row = width * ROOT3;
+  if (turn === 0) return null;
+  // Aire d'un morceau de feuille, reach² × turn, pour celle du cône, 1 / taper.
+  const reach = 1 / Math.sqrt(taper * turn);
+  return { reach, turn, origin: Math.round(base * reach / row) * row };
+}
+
 // Places de travail : la glace se refait pendant que la caméra bouge, sans rien laisser à ramasser.
 const at: [number, number, number] = [0, 0, 0], facing: [number, number, number] = [0, 0, 0], drawn: [number, number] = [0, 0];
 /**
  * Une face de la glace, tronc de cône droit de (x0, r0) à (x1, r1), du côté (sideX, sideR) ; `side` : -1 à la poupe. En uv, la place du point
  * dans l'arche, pour que le découpage reste fixe quand la glace fond. Trois façons, toutes justes en tout point d'une facette :
  * - `plane` : les deux coordonnées du plan perpendiculaire à l'axe ;
- * - `unrolled` : le cône déroulé à plat, où les hexagones restent réguliers ; une seule couture, à la longitude 0 ;
+ * - une feuille : le cône déroulé à plat, voir `unrolledCone` ;
  * - un rayon : cylindre, le tour à ce rayon et la place le long de l'axe.
  */
-export function fillIceFace(b: Builder, side: 1 | -1, x0: number, r0: number, x1: number, r1: number, sideX: number, sideR: number, columns: number, paper: 'plane' | 'unrolled' | number = 'plane'): void {
-  const length = Math.hypot(x1 - x0, r1 - r0), start = b.count, taper = Math.abs(r1 - r0) / length;
+export function fillIceFace(b: Builder, side: 1 | -1, x0: number, r0: number, x1: number, r1: number, sideX: number, sideR: number, columns: number, paper: 'plane' | Sheet | number = 'plane'): void {
+  const length = Math.hypot(x1 - x0, r1 - r0), start = b.count;
   let nx = -(r1 - r0) / length, nr = (x1 - x0) / length;
   if (nx * sideX + nr * sideR < 0) { nx = -nx; nr = -nr; }
   for (let row = 0; row < 2; row++) for (let c = 0; c <= columns; c++) {
     const angle = 2 * Math.PI * c / columns, y = -Math.cos(angle), z = Math.sin(angle), x = side * (row ? x1 : x0), r = row ? r1 : r0;
     at[0] = x; at[1] = y * r; at[2] = z * r;
     facing[0] = side * nx; facing[1] = y * nr; facing[2] = z * nr;
-    if (paper === 'plane') { drawn[0] = at[1]; drawn[1] = at[2]; } else if (paper === 'unrolled') {
-      // Depuis la pointe du cône ; l'origine des coordonnées est ramenée sur la glace, pour garder des millimètres.
-      const turn = (angle - Math.PI) * taper;
-      drawn[0] = r / taper * Math.sin(turn); drawn[1] = (r * Math.cos(turn) - r0) / taper;
+    if (paper === 'plane') { drawn[0] = at[1]; drawn[1] = at[2]; } else if (typeof paper === 'object') {
+      const turn = (angle - Math.PI) * paper.turn;
+      drawn[0] = r * paper.reach * Math.sin(turn); drawn[1] = r * paper.reach * Math.cos(turn) - paper.origin;
     } else { drawn[0] = angle * paper; drawn[1] = x; }
     b.vertex(at, facing, drawn);
   }
@@ -68,6 +82,18 @@ function clip(points: readonly Point[], center: Point, half: number): readonly P
 
 export interface Bench { readonly center: Point; /** Hauteur (m), et celle où les blocs déjà enlevés ont ramené la moitié de l'hexagone, ou null. */ readonly height: number; readonly lowered: number | null }
 
+/** Couronnes que le bord de la face découvre en reculant : en nombre fixe, pour que l'arche ait les mêmes pièces quelles que soient ses cotes. */
+const CROWNS = 3;
+/**
+ * Partage les gradins selon le rayon de face qu'il leur faut : ceux de la face du départ, puis, couronne par couronne, ceux que le bord
+ * découvre en reculant. `first` : rayon du départ ; `last` : le plus grand à garnir. Chaque groupe porte le rayon où il tient en entier.
+ */
+export function benchCrowns(benches: readonly Bench[], width: number, margin: number, first: number, last: number): { readonly rim: number; readonly benches: readonly Bench[] }[] {
+  const groups = Array.from({ length: CROWNS + 1 }, (_, k): { rim: number; benches: Bench[] } => ({ rim: first + (last - first) * k / CROWNS, benches: [] }));
+  for (const bench of benches) { const need = Math.hypot(...bench.center) + width / ROOT3 + margin; groups.find(({ rim }) => need <= rim)?.benches.push(bench); }
+  return groups;
+}
+
 export interface BenchPlan {
   readonly width: number; readonly block: number;
   /** Les hexagones entiers compris entre ces deux rayons, à un bloc près. */
@@ -85,6 +111,8 @@ export function planBenches({ width, block, inner, outer, sectors, levels, worki
   });
 }
 
+/** Ce dont le pied d'un gradin s'enfonce dans la face (m) : il y tient, au lieu d'y être posé au ras. */
+const FOOTING = 1;
 /** `joint` : jour entre deux hexagones (0 : aucun) ; `blocks` : montre les blocs enlevés. */
 export function fillBenches(b: Builder, benches: readonly Bench[], width: number, block: number, joint: number, blocks: boolean): void {
   const half = (width - joint) / 2, layout = blocks ? blockLayout(width, block, half) : [];
@@ -100,7 +128,7 @@ export function fillBenches(b: Builder, benches: readonly Bench[], width: number
     if (lowered === null || !blocks) {
       const outline = hexagon(center, half), level = lowered === null ? height : (height + lowered) / 2;
       top(outline, level);
-      SIDES.forEach((side, k) => wall(outline[k], outline[(k + 1) % 6], side, 0, level));
+      SIDES.forEach((side, k) => wall(outline[k], outline[(k + 1) % 6], side, -FOOTING, level));
       continue;
     }
     // Le front de taille passe par le milieu, en travers du secteur : d'un côté les blocs sont enlevés.
@@ -108,7 +136,7 @@ export function fillBenches(b: Builder, benches: readonly Bench[], width: number
     for (const { outline, middle, edges } of layout) {
       const level = heightAt(middle), placed = outline.map(([y, z]): Point => [y + cy, z + cz]);
       top(placed, level);
-      edges.forEach(({ side, beyond }, k) => { const low = beyond ? heightAt(beyond) : 0; if (low < level) wall(placed[k], placed[(k + 1) % placed.length], side, low, level); });
+      edges.forEach(({ side, beyond }, k) => { const low = beyond ? heightAt(beyond) : -FOOTING; if (low < level) wall(placed[k], placed[(k + 1) % placed.length], side, low, level); });
     }
   }
 }

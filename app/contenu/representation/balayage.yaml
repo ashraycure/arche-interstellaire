@@ -54,6 +54,9 @@ constructions:
   - {piece: telescopes, avec: [telescope-frames], raison: "le miroir est au ras de sa coque"}
   - {piece: radars, avec: [radar-frames], raison: "de même"}
   - {piece: ice-benches, avec: [ice-shield, ice-stays, telescope-frames, radar-frames], raison: "gradins posés sur la face ; câbles et pieds les traversent jusqu'à elle"}
+  - {piece: ice-benches-1, avec: [ice-shield, ice-stays], raison: "de même, pour les couronnes que le bord découvre"}
+  - {piece: ice-benches-2, avec: [ice-shield, ice-stays], raison: "de même, pour les couronnes que le bord découvre"}
+  - {piece: ice-benches-3, avec: [ice-shield, ice-stays], raison: "de même, pour les couronnes que le bord découvre"}
   - {piece: telescope-frames, avec: [ice-shield], raison: "pieds ancrés dans la glace"}
   - {piece: radar-frames, avec: [ice-shield], raison: "de même"}
   - {piece: water-shield-ribs, avec: [water-shield-ribs, rear-cone, skirt, rear-cone-back, skirt-back], raison: "nervures qui bordent les deux faces du bouclier d'eau"}

@@ -3,7 +3,7 @@ import type { ArkState, Part, Pattern } from '../../app/contracts.ts';
 import { add, lerp, scale, sub } from '../math.ts';
 import { polarPoint, radial, type LocalFrame } from '../frames.ts';
 import { frameQuaternion } from '../geometry.ts';
-import { createRails, fillBenches, fillIceFace, iceCutting, mostRails, planBenches } from '../ice-benches.ts';
+import { benchCrowns, createRails, fillBenches, fillIceFace, iceCutting, mostRails, planBenches, unrolledCone } from '../ice-benches.ts';
 import { createMaterials } from '../materials.ts';
 import { ring, straight, type Builder, type InstanceSpec } from '../mesh.ts';
 import { fillShieldFace, shieldRibs, slitLength, type ShieldCone, type ShieldDrawing } from '../water-shield.ts';
@@ -29,8 +29,10 @@ export function shieldParts({ geometry, ice, flip, representation, drawing, deta
   const edge = size.halfLength + size.iceClearance;
   const remaining = (state: ArkState): { bow: number; stern: number } => { const m = ice.mass * (1 - state.ice), t = flip.iceTransfer(state.flip); return { bow: m * (1 - t), stern: m * t }; };
   const cutting = iceCutting(patternOf('ice'));
-  /** Coordonnées de matière du passage du mât : un nombre entier d'hexagones en fait le tour. */
-  const wellRadius = cutting.width * Math.max(1, Math.round(2 * Math.PI * ice.bore / cutting.width)) / (2 * Math.PI);
+  /** Coordonnées de matière d'un cylindre : un nombre entier d'hexagones en fait le tour. */
+  const wrapped = (r: number): number => cutting.width * Math.max(1, Math.round(2 * Math.PI * r / cutting.width)) / (2 * Math.PI);
+  const wellRadius = wrapped(ice.bore);
+  const flankSlope = (ice.base - ice.frontRadius(ice.outside)) / ice.outside, flankSheet = unrolledCone(flankSlope / Math.hypot(1, flankSlope), ice.base, cutting.width) ?? wrapped(ice.base);
   function iceBlock(b: Builder, d: Detail, state: ArkState): void {
     const masses = remaining(state);
     for (const [side, mass] of [[1, masses.bow], [-1, masses.stern]] as const) {
@@ -40,19 +42,22 @@ export function shieldParts({ geometry, ice, flip, representation, drawing, deta
       if (depth > NEGLIGIBLE) fillIceFace(b, side, back, rBack, edge, ice.base, -1, 1, d.around);
       // Petit bout (réduit à une arête au départ, où il a le rayon du passage), flanc, face libre, passage du mât.
       if (rBack > ice.bore + NEGLIGIBLE) fillIceFace(b, side, back, ice.bore, back, rBack, -1, 0, d.around);
-      fillIceFace(b, side, edge, ice.base, front, rFront, 0, 1, d.around, 'unrolled');
+      fillIceFace(b, side, edge, ice.base, front, rFront, 0, 1, d.around, flankSheet);
       fillIceFace(b, side, front, rFront, front, ice.bore, 1, 0, d.around);
       fillIceFace(b, side, back, ice.bore, front, ice.bore, 0, -1, d.around, wellRadius);
     }
   }
   const benchHeight = cutting.block, benchLevels = draw('gradins');
-  const benches = planBenches({ width: cutting.width, block: cutting.block, inner: ice.bore, outer: ice.frontRadius(ice.outside), sectors: symmetry, levels: benchLevels, working: draw('part_en_taille') });
-  /** Les gradins suivent la face libre, à la proue et, pendant le transfert, à la poupe. Un demi-tour les y retourne : le pavage se superpose à lui-même. */
-  const benchPlaces = (state: ArkState): InstanceSpec[] => {
+  const firstRim = ice.frontRadius(ice.outside), crowns = benchCrowns(planBenches({ width: cutting.width, block: cutting.block, inner: ice.bore, outer: ice.base, sectors: symmetry, levels: benchLevels, working: draw('part_en_taille') }), cutting.width, cutting.block, firstRim, Math.max(firstRim, ice.frontRadius(ice.disc) - benchHeight)); // la dernière couronne est sortie quand il ne reste que le disque
+  const benches = crowns[0].benches;
+  /** En qualité « bas », un hexagone entamé reste d'un seul tenant, à mi-hauteur : ses blocs ne sont plus que dans la matière. */
+  const showsBlocks = (d: Detail): boolean => d.scaled(4) > 2;
+  /** Les gradins suivent la face libre, à la proue et, pendant le transfert, à la poupe. Un demi-tour les y retourne : le pavage se superpose à lui-même. Une couronne sort de la face quand le bord s'élargit assez pour elle. */
+  const benchPlaces = (crown: number) => (state: ArkState): InstanceSpec[] => {
     const { bow, stern } = remaining(state);
     return ([[1, bow], [-1, stern]] as const).flatMap(([side, mass]) => {
-      const { thickness: t } = ice.shape(mass), rise = Math.min(1, t / benchHeight / FLATTENING);
-      return t <= NEGLIGIBLE ? [] : [{ id: side > 0 ? 'ice-benches-bow' : 'ice-benches-stern', anchor: [side * (edge + t), 0, 0] as const, quaternion: side > 0 ? [0, 0, 0, 1] as const : [0, 1, 0, 0] as const, scale: [rise, 1, 1] as const }];
+      const { thickness: t } = ice.shape(mass), room = crown ? (ice.frontRadius(t) - crowns[crown].rim) / benchHeight : 1, rise = Math.min(1, t / benchHeight / FLATTENING, room);
+      return t <= NEGLIGIBLE || rise <= 0 ? [] : [{ id: side > 0 ? 'ice-benches-bow' : 'ice-benches-stern', anchor: [side * (edge + t), 0, 0] as const, quaternion: side > 0 ? [0, 0, 0, 1] as const : [0, 1, 0, 0] as const, scale: [rise, 1, 1] as const }];
     });
   };
 
@@ -85,17 +90,17 @@ export function shieldParts({ geometry, ice, flip, representation, drawing, deta
   }
   /** Coque du miroir, trois barres et le récepteur au foyer, trois pieds et leurs semelles. En mètres, depuis la face de la glace. `bars` : avec les barres. */
   const frame = ({ diameter: D }: Dishes, bars: boolean) => (b: Builder, d: Detail): void => {
-    const sides = Math.max(TUBE_SIDES, d.count('dishSides')), shell = draw('miroir_coque'), bar = draw('miroir_barre') * D / 2, foot = draw('miroir_pied') * D / 2, receiver = draw('miroir_recepteur') * D / 2;
+    const sides = Math.max(TUBE_SIDES, d.count('dishSides')), tube = d.scaled(TUBE_SIDES, 4), shell = draw('miroir_coque'), bar = draw('miroir_barre') * D / 2, foot = draw('miroir_pied') * D / 2, receiver = draw('miroir_recepteur') * D / 2;
     const put = ({ x, r, nx, nr }: { x: number; r: number; nx: number; nr: number }) => ({ x: lift + x * D, r: r * D, nx, nr });
     const rim = lift + settings.dishDepth * D, f = lift + focus * D, legRadius = D / 4, under = lift + (4 * settings.dishDepth / 4 ** 2 - shell / 2) * D;
     b.lathe(bowl(d.count('dishRings'), -1, shell).map(put), sides);
     b.lathe(straight(rim - shell * D, D / 2, rim, D / 2, 1, 0, 1), sides);
-    b.tube([f - receiver, 0, 0], [f + receiver, 0, 0], receiver, receiver, TUBE_SIDES);
+    b.tube([f - receiver, 0, 0], [f + receiver, 0, 0], receiver, receiver, tube);
     for (let k = 0; k < LEGS; k++) {
       const turn = 360 * k / LEGS;
-      if (bars) b.tube(polarPoint(rim, D / 2 - bar, turn), polarPoint(f, receiver / 2, turn), bar, bar, TUBE_SIDES);
-      b.tube(polarPoint(0, legRadius * 3 / 2, turn), polarPoint(under, legRadius, turn), foot, foot, TUBE_SIDES);
-      b.tube(polarPoint(0, legRadius * 3 / 2, turn), polarPoint(foot, legRadius * 3 / 2, turn), 3 * foot, 3 * foot, TUBE_SIDES);
+      if (bars) b.tube(polarPoint(rim, D / 2 - bar, turn), polarPoint(f, receiver / 2, turn), bar, bar, tube);
+      b.tube(polarPoint(0, legRadius * 3 / 2, turn), polarPoint(under, legRadius, turn), foot, foot, tube);
+      b.tube(polarPoint(0, legRadius * 3 / 2, turn), polarPoint(foot, legRadius * 3 / 2, turn), 3 * foot, 3 * foot, tube);
     }
   };
   const frameShape = (dishes: Dishes) => ({ fill: frame(dishes, true), coarser: [{ loses: draw('miroir_barre') * dishes.diameter, fill: frame(dishes, false) }] });
@@ -189,13 +194,13 @@ export function shieldParts({ geometry, ice, flip, representation, drawing, deta
       placement: { on: ['flip'], around: ring(sheet.sectors, ribNames), list: (state) => { const { side, extent } = flip.waterShield(state.flip); return ribsOf(side, extent); } },
     }),
     make({ id: 'ice-shield', element: 'bouclier_carburant', frame: 'fixed', material: 'ice', shape: { on: ['ice', 'flip'], fill: iceBlock } }),
-    make({
-      id: 'ice-benches', element: 'bouclier_carburant', frame: 'fixed', material: 'ice', placement: { on: ['ice', 'flip'], list: benchPlaces },
+    ...crowns.map((crown, k) => make({
+      id: k ? `ice-benches-${k}` : 'ice-benches', element: 'bouclier_carburant', frame: 'fixed', material: 'ice', placement: { on: ['ice', 'flip'], list: benchPlaces(k) },
       shape: {
-        fill: (b) => fillBenches(b, benches, cutting.width, cutting.block, cutting.joint, true),
-        coarser: [{ loses: cutting.joint, fill: (b) => fillBenches(b, benches, cutting.width, cutting.block, 0, true) }, { loses: benchHeight / benchLevels / 2, fill: (b) => fillBenches(b, benches, cutting.width, cutting.block, 0, false) }],
+        fill: (b, d) => fillBenches(b, crown.benches, cutting.width, cutting.block, cutting.joint, showsBlocks(d)),
+        coarser: [{ loses: cutting.joint, fill: (b, d) => fillBenches(b, crown.benches, cutting.width, cutting.block, 0, showsBlocks(d)) }, { loses: benchHeight / benchLevels / 2, fill: (b) => fillBenches(b, crown.benches, cutting.width, cutting.block, 0, false) }],
       },
-    }),
+    })),
     make({
       id: 'ice-rails', element: 'bouclier_carburant', frame: 'fixed', material: 'bow-structure', smallest: railDiameter, fades: true, shape: { fill: unitCable },
       placement: {

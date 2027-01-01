@@ -1,6 +1,7 @@
 // Groupe « boucliers » : un câble du bouclier de glace, du plus loin au plus près. Le même calcul sert à tous les câbles.
 import { add, addScaled, cross, dot, normalize, scale } from '../../../src/model/index.ts';
-import { draw, spots as noise } from '../bruit-leger.mjs';
+import { unrolledCone } from '../../../src/model/ice-benches.ts';
+import { valueNoise } from '../bruit.mjs';
 import { ark, gap, lambert, LIMIT, linear, report, settings, size } from './commun.mjs';
 
 const { ice } = ark, sun = () => normalize(settings.exteriorDirection);
@@ -42,6 +43,9 @@ export async function controler({ call, mode, fault }) {
   await checkPatterns({ call, mode, fault }, state);
 }
 
+/** Tirage d'une case : le bruit de valeur, pris sur un sommet de sa grille. */
+const cellHash = (cell) => valueNoise(cell);
+
 /** Motifs : vus de si près qu'aucun trait ne s'efface. Le point lu, sa normale et ses coordonnées de matière viennent du maillage. */
 async function checkPatterns({ call, mode, fault }, state) {
   const grey = (v) => linear([v, v, v]), root3 = Math.sqrt(3), spread = (n, k) => 1 + (2 * n - 1) * k, meshOf = (id) => ark.parts.find((p) => p.id === id).shape(state, 'haut')[0].mesh;
@@ -61,7 +65,7 @@ async function checkPatterns({ call, mode, fault }, state) {
   for (let t = 0; t < cone.triangleCount; t++) { const m = middleOf(cone, t), f = m.uv.map((v) => Math.abs(v / panel.period - Math.round(v / panel.period)) * panel.period); if (lambert(m.normal) > 0.5 * lambert(sun()) && Math.min(...f) > 2 * panel.joint) sunny.push(m); }
   for (let k = 0; k < 24; k++) {
     const { point, normal, uv: [u, v] } = sunny[Math.floor((k + 0.5) / 24 * sunny.length)], [measured] = await call('read', facing(point, normal, 3, 2), { date: 0 });
-    caissons.push(gap(measured, grey(lambert(normal) * spread(draw(Math.floor(u / panel.period), Math.floor(v / panel.period)), panel.contrast) * spread(noise(u, v, panel.grain), panel.mottle))));
+    caissons.push(gap(measured, grey(lambert(normal) * spread(cellHash([Math.floor(u / panel.period), Math.floor(v / panel.period)]), panel.contrast) * spread(valueNoise([u / panel.grain, v / panel.grain]), panel.mottle))));
   }
   report("caissons du bouclier d'eau, clarté de 24 points", Math.max(...caissons), LIMIT);
 
@@ -69,16 +73,18 @@ async function checkPatterns({ call, mode, fault }, state) {
   const g = ark.materials.ice.pattern, widths = [], places = [];
   const width = 800, across = 24, fov = 20, distance = across / 2 / (Math.tan(fov / 2 * Math.PI / 180) * 4 / 3), line = Array.from({ length: width / 4 }, (_, k) => [(4 * k + 2) / width, 0.5]);
   // Le cône du flanc, déroulé : la place d'un point de la feuille dans l'arche, et la normale.
-  const edge = size.halfLength + size.iceClearance, slope = (ice.base - ice.frontRadius(ice.outside)) / ice.outside, taper = slope / Math.hypot(1, slope);
-  const folded = ([u, v]) => { const far = v + ice.base / taper, apex = Math.hypot(u, far), lon = Math.atan2(u, far) / taper + Math.PI, r = apex * taper; return { point: [edge + (ice.base - r) / slope, -r * Math.cos(lon), r * Math.sin(lon)], normal: normalize([slope, -Math.cos(lon), Math.sin(lon)]) }; };
+  const edge = size.halfLength + size.iceClearance, slope = (ice.base - ice.frontRadius(ice.outside)) / ice.outside, taper = slope / Math.hypot(1, slope), sheet = unrolledCone(taper, ice.base, g.width);
+  const folded = ([u, v]) => { const far = v + sheet.origin, lon = Math.atan2(u, far) / sheet.turn + Math.PI, r = Math.hypot(u, far) / sheet.reach; return { point: [edge + (ice.base - r) / slope, -r * Math.cos(lon), r * Math.sin(lon)], normal: normalize([slope, -Math.cos(lon), Math.sin(lon)]) }; };
+  // Le pavage se referme : un tour complet du cône tourne la feuille d'un nombre entier de sixièmes de tour autour d'un centre d'hexagone.
+  report('fermeture du pavage autour du flanc, en sixièmes de tour', Math.abs(6 * sheet.turn - Math.round(6 * sheet.turn)) + Math.abs(sheet.origin / (root3 * g.width) - Math.round(sheet.origin / (root3 * g.width))), 1e-9);
   // Joints entre deux voisins d'une même rangée, au soleil ; la ligne lue les coupe d'équerre.
   for (let j = -30; j <= 0; j++) for (let i = -40; i < 40; i++) {
     const on = [(i + 0.5) * g.width, j * root3 * g.width], { point, normal } = folded(on), next = folded([on[0] + 1, on[1]]).point;
     if (places.length >= 12 || point[0] < edge + g.width || point[0] > edge + ice.outside - 3 * g.width || dot(normal, sun()) < 0.7) continue;
     for (const consumed of [state.ice, 0.1]) {
-      const pose = { ...facing(point, normal, distance, fov), up: cross(normal, addScaled(next, point, -1)) }, levels = (await call('read', pose, { ice: consumed }, line)).map(([level]) => level), sorted = [...levels].sort((a, b) => a - b);
+      const stretch = Math.hypot(...addScaled(next, point, -1)) ** -1, pose = { ...facing(point, normal, distance, fov), up: cross(normal, addScaled(next, point, -1)) }, levels = (await call('read', pose, { ice: consumed }, line)).map(([level]) => level), sorted = [...levels].sort((a, b) => a - b);
       const half = (sorted[line.length >> 4] + sorted[sorted.length >> 1]) / 2, dark = levels.flatMap((level, k) => (level < half ? [k] : [])), step = across / line.length;
-      widths.push(Math.abs(dark.length * step - g.joint)); places.push(Math.abs((dark.reduce((a, b) => a + b, 0) / dark.length + 0.5) * step - across / 2));
+      widths.push(Math.abs(dark.length * step - g.joint / stretch)); places.push(Math.abs((dark.reduce((a, b) => a + b, 0) / dark.length + 0.5) * step - across / 2));
     }
   }
   report(`joints de la glace, largeur (m), ${widths.length} lectures, glace entière puis entamée`, Math.max(...widths), 0.4);
@@ -93,7 +99,7 @@ async function checkPatterns({ call, mode, fault }, state) {
     const { point, normal, uv: [y, z] } = middleOf(mirror, t), h = hexagon(y / cut.width, z / cut.width);
     if (Math.abs(h.edge * cut.width - cut.joint / 2) < cut.joint) continue; // trop près du bord d'un joint
     const [[, level]] = await call('read', facing(add([anchors[0], anchors[1], anchors[2]], turn(scale(point, scales[0]))), turn(normal), 3, 2), { date: 0 }), v = level / 255;
-    read.push({ level, light: v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4, tint: spread(draw(h.i, h.j), cut.contrast) });
+    read.push({ level, light: v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4, tint: spread(cellHash([h.i, h.j]), cut.contrast) });
   }
   const common = read.reduce((sum, r) => sum + r.light / r.tint, 0) / read.length;
   report(`segments d'un miroir, ${read.length} panneaux entre eux (niveaux de ${Math.min(...read.map((r) => r.level))} à ${Math.max(...read.map((r) => r.level))})`, Math.max(...read.map((r) => Math.abs(r.level - grey(common * r.tint)[0]))), SEGMENT_LIMIT);

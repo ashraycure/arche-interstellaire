@@ -34,6 +34,8 @@ const onSlit = (offset: readonly [number, number, number]) => ({ named: 'bord_co
 export const shieldViews: ViewGroup = {
   views: {
     glace: { view: { position: { polar: [17500, 7500, 75] }, target: { polar: [6500, 0, 0] }, up: 'axis', fov: 45, frame: 'fixed' }, state: { date: 0 } },
+    'glace-vol-libre': { view: { position: { polar: [13500, 7500, 75] }, target: { polar: [4500, 0, 0] }, up: 'axis', fov: 45, frame: 'fixed' }, state: { date: 800 } },
+    'glace-flanc': { view: { position: { polar: [15000, 9000, 20] }, target: { polar: [7500, 3000, 10] }, up: 'axis', fov: 45, frame: 'fixed' }, state: { date: 0 } },
     'glace-mince': { view: { position: { polar: [13500, 7500, 75] }, target: { polar: [4500, 0, 0] }, up: 'axis', fov: 45, frame: 'fixed' }, state: { ice: 0.9 } },
     'glace-poupe': { view: { position: { polar: [-13500, 7500, 75] }, target: { polar: [-4500, 0, 0] }, up: 'axis', fov: 45, frame: 'fixed' }, state: { ice: 0.9, flip: 1, engines: 0 } },
     'bouclier-eau': { view: { position: { polar: [-17000, 6000, 75] }, target: { polar: [-8500, 0, 0] }, up: 'axis', fov: 45, frame: 'fixed' }, state: { date: 0, engines: 0 } },
@@ -42,6 +44,7 @@ export const shieldViews: ViewGroup = {
   closeUps: {
     glace: { part: 'ice-shield', target: { named: 'bord_glace', offset: [0, -250, 600] }, from: { named: 'bord_glace', offset: [1000, 150, 900] }, frame: 'fixed' },
     gradins: { part: 'ice-benches', target: onBench(0.8, 100), from: onBench(0.8, 100, [900, 250, 500]), frame: 'fixed' },
+    'glace-vol-libre': { part: 'ice-shield', target: { named: 'bord_glace', offset: [0, -250, 600] }, from: { named: 'bord_glace', offset: [1000, 150, 900] }, frame: 'fixed', state: { date: 800 } },
     'main-courante': { part: 'ice-rails', target: onBenchEdge(0.85, 1, 1.5), from: onBenchEdge(0.85, 3, 9, 7), up: 'axis', frame: 'fixed', distances: ['50m', 'contact'] },
     'hauban-de-proue': { part: 'ice-stays', target: onInstance('ice-stays', 1 / 4, [6, -10, 0]), from: onInstance('ice-stays', 1 / 4, [800, 500, 400]), frame: 'fixed' },
     telescope: { part: 'telescopes', target: onInstance('telescopes', 1 / 4), from: onInstance('telescopes', 1 / 4, [1000, 500, 200]), frame: 'fixed' },
