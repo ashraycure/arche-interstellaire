@@ -28,9 +28,9 @@ ecarts:
   - {valeurs: [moyeu.diametre_evidement], controle: traversee, sujets: [neck + water-jacket], sort: etape, raison: "le rayon du Moyeu n'est pas relié à celui du col où il est logé : à 450 m, les deux surfaces se confondent"}
   # ─── Extérieur : navettes, quai, émetteur ───
   - {valeurs: [arche.rayon_hors_tout, bouclier_eau.inclinaison_jupe, corps.longueur], controle: ordre_axial, sujets: [lander-moorings + line-gantries, line-gantries + mast-landers], sort: admis, raison: "les portiques suivent la jupe, à 7000 m de l'axe, les vaisseaux le renflement du mât, à 200 m : leur ordre le long de l'axe ne veut rien dire"}
-  - {valeurs: [corolle.angle_axe], controle: ordre_axial, sujets: [lander-moorings + line-gantries], sort: admis, raison: "de même"}
+  - {valeurs: [corolle.angle_axe, petale.longueur], controle: ordre_axial, sujets: [lander-moorings + line-gantries], sort: admis, raison: "de même"}
   - {valeurs: [arche.symetrie], controle: symetrie, sujets: [emitter-arms, mast-airlocks], sort: etape, raison: "un par tube du mât : ils suivront dès que le nombre de tubes sera relié à l'ordre de symétrie"}
-  - {valeurs: [documentation, navette.debarquement_longueur], controle: calcul, sujets: [lander-seams], sort: etape, raison: "faux défaut du contrôle : une pièce suiveuse réserve ses noms d'avance et n'a aucun exemplaire sans caméra ; à corriger dans tests/balayage/invariants.ts"}
+  - {valeurs: [documentation], controle: traversee, sujets: [corolla-stays + emitter-arms, emitter + stay-fittings, emitter-arms + stay-fittings], sort: etape, raison: "à la pointe arrière du mât, les chapes des haubans et l'émetteur occupent la même place : à régler avec le nœud du mât (lot P2)"}
   # ─── Intérieur ───
   - {valeurs: [documentation], controle: traversee, sujets: [caps-outer + relief-0, caps-outer + relief-1, caps-outer + relief-2], sort: P4, raison: "le bout des reliefs dépasse la face du fond tournée vers l'espace"}
   - {valeurs: [documentation], controle: traversee, sujets: [cabin-lines + relief-1, cabin-lines + cold-tent], sort: P4, raison: "les lignes de cabines traversent la roche et la toile de la tente, sans passage dessiné"}
