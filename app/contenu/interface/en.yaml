@@ -7,6 +7,16 @@ a_propos.projet: "Gilgamesh d'Uruk has been developing this ark since 2005. This
 a_propos.choix: "Where the author left things open, this project had to choose: the colours, the town, the details of movements. Those choices are not the author's, and this page has not been reviewed by the author. The inner world is still a mock-up with simple shapes. The main dimensions are the author's; others are measured on the plans, to within some fifty metres, or chosen by this project."
 a_propos.lumiere: "Light outside. The Ark travels far from any sun. We show the real source at each moment: the Sun at Departure, the glare of the engines while they run, the stars the rest of the time. We add a soft light that does not exist, so that shapes can be read. The eye itself would often see only a shadow against the stars. This is the project's choice, not the author's."
 
+# Loading screen: what is being prepared
+chargement.donnees: "Reading the documentation…"
+chargement.modele: "Working out the Ark at full size…"
+chargement.moteur: "Starting the display…"
+chargement.pieces: "Assembling the parts…"
+chargement.matieres: "Preparing materials and light…"
+chargement.programmes: "Setting up the image on the graphics card…"
+chargement.voyage: "Rehearsing the voyage…"
+chargement.interface: "Final checks…"
+
 # Tour
 suivant: "Next step"
 precedent: "Previous step"
