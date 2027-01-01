@@ -273,7 +273,7 @@ export function calculable(survey: Survey, reference: Survey | null): Fault[] {
     for (const fault of meshFaults(shape.mesh)) add(shape.id, `${fault}, ${state}`);
     const { anchors, quaternions, scales, ids, count } = shape.instances;
     if (![anchors, quaternions, scales].every((list) => list.every(Number.isFinite))) add(shape.id, `exemplaires non finis, ${state}`);
-    if (new Set(ids).size !== count) add(shape.id, `noms d'exemplaires répétés, ${state}`);
+    if (ids.length < count || new Set(ids).size !== ids.length) add(shape.id, `noms d'exemplaires répétés, ${state}`);
     if (before?.placed.length && !shape.placed.length) add(shape.id, `n'a plus rien à montrer, ${state}`);
     if (before && count && scales.some((v) => v <= 0) && !before.instances.scales.some((v) => v <= 0)) add(shape.id, `échelle nulle ou négative, ${state}`);
   }

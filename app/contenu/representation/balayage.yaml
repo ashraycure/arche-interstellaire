@@ -33,7 +33,11 @@ constructions:
   # Dehors
   - {piece: walkways, avec: [hull], raison: "collées à la coque"}
   - {piece: cage-rings, avec: [cage-rods], raison: "les anneaux tiennent les tiges"}
-  - {piece: corolla-stays, avec: [corolla-stays, mast, petal-slab], raison: "haubans noués entre eux, à la pointe du mât et au bord des pétales"}
+  - {piece: corolla-stays, avec: [corolla-stays, mast, petal-slab, petal-net], raison: "haubans noués entre eux, à la pointe du mât et au bord des pétales"}
+  - {piece: stay-fittings, avec: [corolla-stays, petal-slab, petal-net, petal-links, stay-fittings, mast, rear-cone], raison: "chapes serrées sur les haubans, le câble de rive et la pointe du mât ; celle du premier brin est là où il sort du cône"}
+  - {piece: stay-spacers, avec: [corolla-stays, rear-cone], raison: "entretoises prises dans les haubans ; elles passent avec eux dans la fente du cône"}
+  - {piece: petal-links, avec: [petal-slab, petal-net, corolla-stays], raison: "liens noués au câble de rive, aux attaches des haubans"}
+  - {piece: petal-net, avec: [petal-slab, petal-cells], raison: "le filet porte les hexagones, et son bord est pris dans le câble de rive"}
   - {piece: ice-stays, avec: [ice-stays, metal-sphere, ice-shield], raison: "haubans noués dans la sphère et au bord de la face avant de la glace"}
   - {piece: telescopes, avec: [ice-shield], raison: "miroirs posés sur la glace"}
   # Dedans

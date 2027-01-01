@@ -2,5 +2,14 @@
 matieres:
   # Du carbone serait presque noir : invisible sur le ciel. Éclairci pour que les haubans se lisent.
   - {id: cable, couleur: "#a9afb7", rugosite: 0.7, metal: 0.2, eclairage: exterieur}
-  - {id: petal, couleur: "#b9bcc0", rugosite: 0.7, metal: 0.1, eclairage: exterieur}
-  - {id: petal-cell, couleur: "#dfe2e6", rugosite: 1, metal: 0, eclairage: exterieur, emission: 4, suit_moteurs: true, motif: {type: alveoles, largeur: "{moteur.largeur_alveole}", ouverture: "{moteur.ouverture}"}}
+  # Chapes et entretoises : métal.
+  - {id: fitting, couleur: "#8d9299", rugosite: 0.5, metal: 0.5, eclairage: exterieur}
+  # Structure de carbone, très sombre ; relevée juste assez pour se distinguer du ciel.
+  - {id: petal, couleur: "#5a5e66", rugosite: 0.7, metal: 0.1, eclairage: exterieur}
+  - {id: petal-net, couleur: "#5a5e66", rugosite: 0.7, metal: 0.1, eclairage: exterieur, double_face: true, motif: {type: filet, maille: "{moteur.largeur_alveole}", cable: 1}}
+  # Fond clair sous les moteurs, plaque sombre autour. eclat : radiance, 1 = blanc de l'écran ; un symbole, la vraie serait des milliers de fois plus forte.
+  # temperature_froide : là où la lueur s'éteint. contraste : ce que l'image garde des écarts de clarté entre le blanc, l'orange et le rouge.
+  - {id: petal-cell, couleur: "#dfe2e6", rugosite: 0.9, metal: 0, eclairage: exterieur, emission: 1, suit_moteurs: true, motif: {type: alveoles, eclat: 14, temperature: "{corolle.temperature}", temperature_froide: 800, contraste: 0.3, plaque: 0.07, culot: 0.12, inegalite: 0.12}}
+  - {id: engine, couleur: "#ffffff", rugosite: 0.6, metal: 0, eclairage: exterieur, emission: 1, suit_moteurs: true, motif: {type: incandescent, eclat: 14, temperature: "{corolle.temperature}", temperature_froide: 800, contraste: 0.3}}
+  # Jet : un voile à peine visible. force : opacité d'un feuillet à la sortie ; 0.008, réaliste ; 0.2, jet franc, pour comparer.
+  - {id: jet, couleur: "#dfe9ff", rugosite: 1, metal: 0, eclairage: exterieur, emission: 1, suit_moteurs: true, motif: {type: voile, force: 0.008, eclat: 1, couleur_loin: "#c9b2e6"}}

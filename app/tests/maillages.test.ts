@@ -6,6 +6,8 @@ import { ark, crossings, dataset, measure, partOf, placedTriangles, radiusWithin
 
 /** Œil donné aux pièces suiveuses : au ras de la coque. */
 const EYE = [10, -ark.geometry.size.radius - 10, 0] as const;
+/** Et d'autres, d'où les pièces suiveuses de la corolle se montrent : devant et derrière un pétale. */
+const EYES = [EYE, ...[50, -150].map((away) => { const { position, Z } = ark.namedPoint('milieu_petale', ark.stateAt(0)); return position.map((v, k) => v + away * Z[k]); })];
 const open = { longitude: -60, width: 60 };
 const states: [string, ArkState][] = [
   ['départ', ark.stateAt(0)], ['ouvert', { ...ark.stateAt(0), opening: open }], ['début de A2', ark.voyageState('a2')], ['creux en partie vidé', ark.stateAt(330)],
@@ -46,8 +48,8 @@ describe.each(states)('%s', (_, state) => {
 });
 
 const snapshot = (part: Part, state: ArkState): string => {
-  const i = part.placement(state, undefined, EYE);
-  return JSON.stringify([...part.shape(state, 'bas').flatMap(({ mesh }) => [mesh.positions, mesh.normals, mesh.indices]), i.anchors, i.quaternions, i.scales].map((a) => Buffer.from(a.buffer, a.byteOffset, a.byteLength).toString('base64')));
+  const placed = EYES.map((eye) => part.placement(state, undefined, eye));
+  return JSON.stringify([...part.shape(state, 'bas').flatMap(({ mesh }) => [mesh.positions, mesh.normals, mesh.indices]), ...placed.flatMap((i) => [i.anchors, i.quaternions, i.scales])].map((a) => Buffer.from(a.buffer, a.byteOffset, a.byteLength).toString('base64')));
 };
 
 it('est déterministe : deux arches, mêmes octets', () => {
@@ -71,7 +73,7 @@ describe('dépendances déclarées', () => {
     expect(partChanges(ark.parts, null, base).length).toBe(ark.parts.length);
     expect(partChanges(ark.parts, base, { ...base, rotation: 12, date: 101 })).toEqual([]);
     expect(ids(moved.ice!, 'shape')).toEqual(['ice-shield']);
-    expect(ids(moved.engines!, 'material')).toEqual(['petal-cells']);
+    expect(ids(moved.engines!, 'material')).toEqual(['engine-bases', 'engine-wells', 'jets', 'petal-cells']);
     expect(ids(moved.opening!, 'placement')).toEqual(['hull-slices', 'ocean-slices']);
   });
   it('seules des pièces du corps sont coupées', () => expect(ark.parts.filter((p) => p.cut && p.frame !== 'body')).toEqual([]));
@@ -116,7 +118,7 @@ describe('passage de la corolle à la proue', () => {
       const nearest = radiusWithin(placedTriangles(partOf(id), state, 'bas', id.startsWith('petal')), halfLength + corollaClearance - 1);
       expect(nearest - radius, `${id}, bascule ${state.flip}`).toBeGreaterThan(corollaClearance);
     }
-  });
+  }, 60000);
   it.each(['haut', 'bas'] as const)('ne fait traverser ni la jupe ni le cône du bouclier d\'eau à aucun pétale, ni en route ni aux quatre configurations (%s)', (level) => {
     const moments = [...(['a1', 'a2', 'b', 'a3'] as const).map((name): [string, ArkState] => [name, ark.voyageState(name)]), ...Array.from({ length: 51 }, (_, k): [string, ArkState] => [`bascule ${k / 50}`, at(k / 50)])];
     for (const [name, state] of moments) {

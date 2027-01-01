@@ -23,7 +23,6 @@ absents:
   - {element: alimentation, raison: non_materiel, texte: "culture d'algues dans la chemise d'eau, qui est représentée"}
   - {element: recyclage, raison: sans_cote, texte: "dans le Moyeu, sans plan"}
   - {element: memoire, raison: sans_cote, texte: "ni forme ni place"}
-  - {element: tuyere_magnetique, raison: sans_cote, texte: "forme et taille non données ; comprise dans l'alvéole du moteur"}
   - {element: cone_danger, raison: non_materiel, texte: "région de l'espace devant l'arche"}
   - {element: cone_ombre, raison: non_materiel, texte: "volume protégé du rayonnement ; candidat à un calque"}
   - {element: risques, raison: non_materiel, texte: "sujet, pas un objet"}

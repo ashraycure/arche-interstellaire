@@ -2,12 +2,18 @@
 import type { AnyPattern } from './pattern.ts';
 import { grain } from './grain.ts';
 import { hexagons } from './hexagons.ts';
+import { incandescent } from './incandescent.ts';
+import { net } from './net.ts';
 import { ridges } from './ridges.ts';
+import { veil } from './veil.ts';
 
 export const PATTERNS: readonly AnyPattern[] = [
   grain,
   hexagons,
+  incandescent,
+  net,
   ridges,
+  veil,
 ];
 
 export const patternOf = (type: string): AnyPattern => {

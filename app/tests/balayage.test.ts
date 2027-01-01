@@ -48,7 +48,7 @@ describe('le balayage voit une faute introduite', () => {
   it('une pièce enfermée dans le corps', () => expect(faultsWith({ 'bouclier_carburant.longueur_logee': 4200 })).toContain('traversee corps + ice-shield'));
   it('une pièce hors du cône d\'ombre', () => expect(faultsWith({ 'arche.rayon_bord_jupe': 7600 })).toContain('cone_ombre skirt'));
   it('une matière dont la masse volumique change', () => expect(faultsWith({ 'proue.sphere_rayon': 90 })).toContain('masse_volumique sphère des métaux'));
-  it('un nombre de pièces que d\'autres ne suivent pas', () => expect(faultsWith({ 'cables.haubans_corolle_nombre': 11 }).some((f) => f === 'cable_libre corolla-stays' || f === 'traversee corolla-stays + petal-slab')).toBe(true));
+  it('un nombre de pièces que d\'autres ne suivent pas', () => expect(faultsWith({ 'cables.haubans_corolle_nombre': 11 }).some((f) => f === 'cable_libre corolla-stays' || f === 'traversee corolla-stays + petal-cells')).toBe(true));
   it('deux pièces qui ne se tiennent plus', () => expect(faultsWith({ 'mat.longueur_fuseau': 11000 })).toContain('contact corolla-stays + mast'));
   it('déplace dans les deux sens, et pas au-dessous d\'un exemplaire', () => {
     const count = { id: 'corolle.nombre_petales', parameter: 'corolle.nombre_petales', rank: null, kind: 'libre', read: true } as const;
