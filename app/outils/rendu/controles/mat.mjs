@@ -1,5 +1,5 @@
 // Groupe « mat » : mât, palier, sphère des métaux.
-import { draw } from '../bruit-leger.mjs';
+import { valueNoise } from '../bruit.mjs';
 import { addScaled, cross, normalize, polarPoint, radial } from '../../../src/model/index.ts';
 import { ark, gap, lambert, LIMIT, linear, report, settings, size } from './commun.mjs';
 
@@ -12,9 +12,8 @@ const wound = ({ around, along, groove, contrast }, u, v) => [1, -1].reduce((sha
 
 /** Référence des stries (src/render/materials/patterns/streaks.ts), de même : trois octaves de hasard étiré, gerçures de 0,16 autour de la moyenne. */
 function streaked({ width, length, contrast, cracks }, x, y) {
-  const noise = (s, t) => { const i = Math.floor(s), j = Math.floor(t), a = smoothstep(0, 1, s - i), b = smoothstep(0, 1, t - j), row = (k) => draw(i, j + k) * (1 - a) + draw(i + 1, j + k) * a; return row(0) * (1 - b) + row(1) * b; };
   let total = 0, weight = 0;
-  for (const share of [1, 1 / 2, 1 / 4]) { total += share * noise(x / width / share, y / length / share); weight += share; }
+  for (const share of [1, 1 / 2, 1 / 4]) { total += share * valueNoise([x / width / share, y / length / share]); weight += share; }
   const n = 2 * total / weight - 1;
   return (1 + n * contrast) * (1 - cracks * (1 - smoothstep(0, 0.16, Math.abs(n))));
 }

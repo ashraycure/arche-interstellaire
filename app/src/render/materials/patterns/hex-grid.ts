@@ -2,8 +2,8 @@
 import type { Node } from '../graph.ts';
 import type { Vocabulary } from './pattern.ts';
 
-/** `q` : position, en largeurs d'hexagone (deux coordonnées). Rend la distance au bord le plus proche, dans la même unité, et la case, en deux nombres entiers. */
-export function hexGrid({ abs, add, floor, fract, max, mix, mul, split, step, sub }: Vocabulary, q: Node): { readonly edge: Node; readonly i: Node; readonly j: Node } {
+/** `q` : position, en largeurs d'hexagone (deux coordonnées). Rend la distance au bord le plus proche, dans la même unité, et la case, deux nombres entiers à tirer au sort. */
+export function hexGrid({ abs, add, floor, fract, max, mix, mul, split, step, sub, vec3 }: Vocabulary, q: Node): { readonly edge: Node; readonly cell: Node } {
   const root3 = Math.sqrt(3), at = split(q), column = at.x, row = mul(at.y, 1 / root3);
   // Deux grilles de centres, décalées d'une demi-case : le plus proche l'emporte.
   const around = (shift: number) => {
@@ -11,7 +11,7 @@ export function hexGrid({ abs, add, floor, fract, max, mix, mul, split, step, su
     return { x: abs(x), y: abs(y), square: add(mul(x, x), mul(y, y)), i: add(mul(floor(a), 2), 1 - 2 * shift), j: add(mul(floor(b), 2), 1 - 2 * shift) };
   };
   const a = around(0), b = around(0.5), nearer = step(a.square, b.square), x = mix(b.x, a.x, nearer), y = mix(b.y, a.y, nearer);
-  return { edge: sub(0.5, max(x, add(mul(x, 0.5), mul(y, root3 / 2)))), i: mix(b.i, a.i, nearer), j: mix(b.j, a.j, nearer) };
+  return { edge: sub(0.5, max(x, add(mul(x, 0.5), mul(y, root3 / 2)))), cell: split(vec3(mix(b.i, a.i, nearer), mix(b.j, a.j, nearer), 0)).xyOut };
 }
 
 /** Part d'un pixel que couvre un trait de demi-largeur `half`, à `distance` de son milieu. Plus fin que le pixel, il pâlit au lieu de grossir. */

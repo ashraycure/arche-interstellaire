@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ArkState } from '../../src/app/contracts.ts';
 import { toPolar, type Ark } from '../../src/model/index.ts';
+import { unrolledCone } from '../../src/model/ice-benches.ts';
 import { InstanceWriter } from '../../src/model/mesh.ts';
 import { ark, measure, near, wider } from '../outils.ts';
 
@@ -47,6 +48,28 @@ describe('la glace', () => {
     expect(near_.count).toBeGreaterThan(0); expect(near_.full).toBe(false);
     for (let i = 0; i < near_.count; i++) expect(near_.anchors[3 * i] - face).toBeGreaterThan(0);
     expect(out([face + 5000, 3330, 150]).count).toBe(0);
+  });
+});
+
+describe('le flanc et le bord de la glace', () => {
+  it('referme son pavage autour du cône : le premier et le dernier bord de la feuille se superposent par un sixième de tour', () => {
+    const { positions: p, normals: n, uvs, vertexCount } = part('ice-shield').shape(iceAt(0), 'haut')[0].mesh, { width } = ark.materials.ice.pattern as unknown as { width: number }, slope = (ark.ice.base - ark.ice.frontRadius(ark.ice.outside)) / ark.ice.outside;
+    const sheet = unrolledCone(slope / Math.hypot(1, slope), ark.ice.base, width)!;
+    expect(Number.isInteger(Math.round(6e9 * sheet.turn) / 1e9)).toBe(true);
+    let seen = 0;
+    for (let k = 0; k < vertexCount; k++) if (Math.abs(n[3 * k]) > 0.01 && Math.abs(n[3 * k]) < 0.5) {
+      const far = Math.hypot(uvs[2 * k], uvs[2 * k + 1] + sheet.origin);
+      near(far / sheet.reach, Math.hypot(p[3 * k + 1], p[3 * k + 2]), 'distance à la pointe', 0.01); seen++;
+    }
+    expect(seen).toBeGreaterThan(100);
+  });
+  it('taille la couronne que le bord découvre en reculant, sans jamais en dépasser', () => {
+    const crowns = ark.parts.filter((q) => q.id.startsWith('ice-benches')), shown = (ice: number) => crowns.filter((q) => q.placement(iceAt(ice)).count);
+    expect(shown(0).length).toBe(1); expect(shown(0.85).length).toBeGreaterThan(1);
+    for (const ice of [0, 0.2, 0.5, 0.85]) {
+      const rim = ark.ice.frontRadius(ark.ice.shape(ark.ice.mass * (1 - ice)).thickness);
+      for (const q of shown(ice)) { const { positions: p, vertexCount } = q.shape(iceAt(ice), 'haut')[0].mesh; for (let k = 0; k < vertexCount; k++) expect(Math.hypot(p[3 * k + 1], p[3 * k + 2])).toBeLessThan(rim); }
+    }
   });
 });
 

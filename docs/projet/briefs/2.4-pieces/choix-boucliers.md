@@ -6,15 +6,17 @@ Lot B de l'étape P3. Ce que les sources ne tranchent pas, et que le projet a ch
 
 | Sujet | Pris | Pourquoi | Réglage | Autre possibilité |
 |---|---|---|---|---|
-| Teinte | blanc gris à peine bleuté, joints plus bleus | de la glace sciée et grenue diffuse la lumière ; le bleu n'apparaît que sur des mètres de glace claire | M `ice.couleur`, `couleur_joint` | bleu des schémas, `#9cc4e4` |
+| Teinte | masse claire et froide, blanc à peine bleuté ; chaque hexagone et chaque bloc est plus ou moins limpide, et tire alors un peu sur le bleu | de la glace pleine de bulles est blanche ; limpide, elle bleuit sur des mètres | M `ice.couleur`, `couleur_limpide`, `contraste`, `contraste_blocs`, `couleur_joint` | bleu des schémas : `couleur: "#9cc4e4"` |
+| Surface | coupes planes, traits de scie fins, givre à l'échelle de la main ; reflet doux ; ombre de 14 m au bord des hexagones | une glace sciée n'a pas de relief plus grand ; l'ombre garde les gradins lisibles en vol libre, où la lumière n'a presque pas de direction | M `contraste_givre`, `ombre_joint`, `ombre_largeur`, `rugosite` | – |
 | Grands hexagones | même largeur que ceux des pétales (370 m) | l'auteur parle de « grands hexagones » sans donner leur taille ; c'est la seule qu'il donne ailleurs | M `hexagone`, en formule | toute autre largeur |
 | Blocs | un septième d'hexagone, 53 m, hauts d'autant | un hexagone entier ne passe pas dans le tunnel, large de 60 m autour du mât | M `bloc` (50 m, ramené à une part entière) | – |
-| Joints | 4 m entre hexagones, 0,5 m entre blocs | il faut saisir et détacher les blocs | M `joint`, `intervalle` | – |
+| Joints | 4 m entre hexagones, 0,35 m entre blocs | il faut saisir et détacher les blocs | M `joint`, `intervalle` | – |
 | Face avant | carrière : trois hauteurs de gradin, d'un bloc en tout ; un quart des hexagones à moitié entamés | l'auteur veut une usure symétrique : les secteurs se taillent à peu près pareillement | D `gradins`, `part_en_taille` | face lisse : `gradins: 1` |
+| Qualité `bas` | les hexagones entamés y sont d'un seul tenant, à mi-hauteur | trente mille triangles pour tout le groupe | – | – |
 | Gradins et masse | posés sur la face calculée, ils ajoutent environ 0,3 % au volume | la loi d'usure et la masse restent celles de la documentation | – | – |
-| Couronne sans gradins | bord de la face, élargi quand elle recule | les gradins sont un maillage fixe, taillé au rayon de départ | – | – |
+| Couronne que le bord découvre | taillée à son tour : trois groupes d'hexagones sortent de la face, l'un après l'autre, quand le bord s'élargit | la face reste exploitée jusqu'au bord, à un hexagone près ; aucun maillage ne se refait | calculé | – |
 | Flanc | mêmes hexagones, plus sombres, sans gradins | il n'est jamais exploité | M `clarte_flanc` | – |
-| Couture du flanc | une ligne à la longitude 0, où les hexagones sont coupés | un pavage régulier ne se referme pas autour d'un cône | – | – |
+| Flanc qui se referme | le cône, déroulé, fait 69° ; le pavage est étiré de 7 % dans un sens et resserré d'autant dans l'autre pour en faire 60° | un pavage d'hexagones ne se referme autour d'un cône que par sixièmes de tour ; les joints se raccordent, seule la teinte change dans les hexagones à cheval sur la longitude 0 | calculé | hexagones réguliers, et une ligne de coupure |
 | Mains courantes | au bord des gradins entiers, 1,1 m, un poteau tous les 5 m, près de la caméra seulement | l'auteur les dit « repositionnables » ; les cotes sont d'usage | D `main_courante_*` | aucune |
 | Non montrés | galeries, feux de position, câbles au fond des joints, cratères, engins | pas de cote, ou pas de description | – | – |
 
