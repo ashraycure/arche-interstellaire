@@ -4,7 +4,9 @@ Coque, fonds, col, passerelles. Chaque ligne est un choix du projet, jamais attr
 
 | Sujet | Pris | Pourquoi | Réglage | Autre possibilité |
 |---|---|---|---|---|
-| Teinte de la peau | gris sombre `#32343a`, le même partout | choix provisoire du brief ; les fonds avaient un gris un peu plus clair, sans raison | M, `&peau`, une ligne | noir `#1c1c1e` du rendu de l'auteur |
+| Teinte de la peau | noir de l'auteur, `#1c1c1e`, le même partout | décision D108 | M, `&peau`, une ligne | gris sombre `#32343a` de la maquette |
+| Satiné de la peau | rugosité 0,8 quand les bourrelets se voient, 0,95 de loin | un noir ne montre son relief que par son reflet ; de loin, les flancs le dispersent et le corps redevient mat | M, `&mat`, `rugosite_loin` | mat partout : relief presque perdu au Départ |
+| Creux assombris | sillons et craquelures plus sombres, crêtes plus claires, à clarté moyenne égale | en vol libre, aucune source n'a de direction : seule la clarté dessine le relief | M, `creux` | peau de clarté unie |
 | Forme d'un bourrelet | arc de cercle de rayon 2,75 m, sillons de 1,17 m | une peau d'épaisseur constante sur un toron rond (fiche, section 5) | formule de `toron.diametre` et `epiderme.epaisseur` | peau plus épaisse au creux, sillons moins profonds |
 | Crêtes | à 5000 m de l'axe ; les sillons sont en retrait | `corps.rayon` est la face extérieure | – | rayon pris au milieu du relief |
 | Satiné de loin | la normale moyenne penche vers l'œil, comme le ferait la moyenne des flancs visibles | les bourrelets passent sous le pixel | calculé | reflet uni |

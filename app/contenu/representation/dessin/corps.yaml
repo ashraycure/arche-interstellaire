@@ -15,9 +15,10 @@ relief_plein: 0.12
 relief_bord: 0.21
 relief_altitude: 0.5
 relief_rang: 36              # m, mailles le long d'un bourrelet : il suit le tour du corps à moins de 4 cm près
-relief_fin: 12               # mailles en travers d'un bourrelet, près de la caméra ; puis à mi-distance, puis au bord
+relief_fin: 10               # mailles en travers d'un bourrelet, près de la caméra ; puis à mi-distance, puis au bord
 relief_moyen: 5
 relief_grossier: 3
+coque_rangs: 4               # mailles le long de la coque, de loin : elle est droite, plus de mailles n'y changent rien
 etage_rangs: 2               # mailles le long d'un étage de fond
 arrondi_rangs: 10            # mailles dans l'arrondi du bord
 toron_rangs: 4               # mailles par rang de torons dans la marche du bord

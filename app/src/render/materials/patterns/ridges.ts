@@ -15,6 +15,10 @@ interface Ridges {
   readonly marquetry: number; readonly marquetryFrom: readonly [number, number];
   /** Brillance du latex au creux des sillons : part de rugosité en moins. */
   readonly gloss: number;
+  /** Rugosité de loin : des bourrelets sous le pixel dispersent le reflet de la peau sur tous leurs flancs. 0 : celle de la matière. */
+  readonly farRoughness: number;
+  /** Assombrissement du fond des sillons et des craquelures, qui voient moins de ciel ; les crêtes s'éclaircissent d'autant, la clarté moyenne ne change pas. */
+  readonly hollow: number;
   /**
    * Nombre de bourrelets au bout duquel grain et craquelures se répètent ; 0 : ni l'un ni l'autre. Hauteurs (m). Un morceau qui suit la caméra
    * avance d'autant : rien n'y bouge. Le maillage compte alors, le long des bourrelets, cette même longueur d'un peigne au suivant.
@@ -30,8 +34,8 @@ const FINEST = 0.01;
 const PATCHES = [2, 8, 32] as const;
 /** Côté de la table du hasard (noise.ts) : le grain se répète sans couture si une répétition fait ce nombre de mailles. */
 const TABLE = 289;
-/** Netteté des plaques (plus grand : craquelures plus fines), part de croisement où une craquelure s'ouvre, et mailles du grain par plaque, par octave. */
-const SHARP = 30, OPEN = [1.22, 1.4] as const, GRAINS = [3, 9, 27] as const;
+/** Distance d'un centre de plaque aux bords de sa maille : deux centres confondus feraient une plaque toute en craquelure. Netteté des plaques (plus grand : craquelures plus fines), part de croisement où une craquelure s'ouvre, et mailles du grain par plaque, par octave. */
+const APART = 0.2, SHARP = 30, OPEN = [1.22, 1.4] as const, GRAINS = [3, 9, 27] as const;
 
 // Un tirage écrit pour ce motif, à la place de ceux de noise.ts : le moteur reparcourt le graphe autant de fois qu'il a de chemins, et chaque
 // valeur réemployée les multiplie. Avec eux, ce programme mettait plus d'une minute à se construire. Comme eux, il ne manie que des entiers que la
@@ -73,12 +77,13 @@ function roughGrain(v: Vocabulary, x: Node, y: Node, scale: number): Node {
  * Relief fin, en mètres : des plaques de croûte, une par maille autour d'un centre tiré au hasard, séparées par des craquelures ressoudées, et le
  * grain du bitume. Chaque centre pèse exp(-k d) ; Σ poids / √(Σ poids²) dit combien de centres se partagent le point : 1 dans une plaque, √2 au bord.
  */
-function bark(v: Vocabulary, uv: Node, { period, repeat, grain, crack }: Ridges): Node {
+function bark(v: Vocabulary, uv: Node, { period, repeat, grain, crack }: Ridges): { readonly height: Node; readonly cracks: Node } {
   const { add, blurred, coordinates, div, exp, floor, fract, fwidthLargest, length, mul, smoothstep, sqrt, sub, vec3 } = v, p = div(uv, period * repeat / TABLE), [x, y] = coordinates(p);
   const total = (k: number): Node => {
     const weights: Node[] = [];
     for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
-      const h = draw(v, add(floor(x), i), add(floor(y), j)), dx = sub(add(i, h), fract(x)), dy = sub(add(j, fract(mul(h, 11.3))), fract(y));
+      const h = draw(v, add(floor(x), i), add(floor(y), j)), within = (share: Node): Node => add(mul(share, 1 - 2 * APART), APART);
+      const dx = sub(add(i, within(h)), fract(x)), dy = sub(add(j, within(fract(mul(h, 11.3)))), fract(y));
       weights.push(exp(mul(length(vec3(dx, dy, 0)), -SHARP * k)));
     }
     return weights.reduce((a, b) => add(a, b));
@@ -86,7 +91,7 @@ function bark(v: Vocabulary, uv: Node, { period, repeat, grain, crack }: Ridges)
   const pixel = fwidthLargest(p), cracks = mul(smoothstep(OPEN[0], OPEN[1], div(total(1), sqrt(total(2)))), sub(1, blurred(pixel, 1, [0.02, 0.12])));
   // Chaque octave s'efface à la taille de ses mailles ; la plus fine compte le moins.
   const grains = GRAINS.map((scale) => mul(roughGrain(v, x, y, scale), mul(sub(1, blurred(pixel, 1 / scale, [0.2, 0.7])), GRAINS[0] / scale))).reduce((a, b) => add(a, b));
-  return sub(mul(grains, grain), mul(cracks, crack));
+  return { height: sub(mul(grains, grain), mul(cracks, crack)), cracks };
 }
 
 export const ridges = definePattern<Ridges>({
@@ -95,11 +100,11 @@ export const ridges = definePattern<Ridges>({
     axe: { name: 'axis', kind: { choice: ['u', 'v'] } }, periode: { name: 'period', kind: 'period' }, rayon: { name: 'radius', kind: 'number' },
     peigne_periode: { name: 'combPeriod', kind: 'period', fallback: 0 }, peigne_largeur: { name: 'combWidth', kind: 'number', fallback: 0 }, peigne_epaulement: { name: 'combSlope', kind: 'number', fallback: 0 },
     marqueterie: { name: 'marquetry', kind: 'share', fallback: 0 }, marqueterie_des: { name: 'marquetryFrom', kind: 'pair', fallback: 0 },
-    brillance_sillon: { name: 'gloss', kind: 'share', fallback: 0 },
+    brillance_sillon: { name: 'gloss', kind: 'share', fallback: 0 }, rugosite_loin: { name: 'farRoughness', kind: 'share', fallback: 0 }, creux: { name: 'hollow', kind: 'share', fallback: 0 },
     repetition: { name: 'repeat', kind: 'number', fallback: 0 }, grain: { name: 'grain', kind: 'number', fallback: 0 }, craquelure: { name: 'crack', kind: 'number', fallback: 0 },
   },
   shade(v, { normal, base, roughness }, { uv, ray, view }, settings) {
-    const { abs, add, blurred, clamp, covered, div, dot, fract, fwidth, max, mix, mul, product, split, sqrt, sub, tilt, wrap } = v, { axis, period, radius, combWidth, combSlope, marquetry, gloss, repeat } = settings, combPeriod = repeat > 0 ? repeat * period : settings.combPeriod;
+    const { abs, add, blurred, clamp, covered, div, dot, fract, fwidth, max, mix, mul, product, split, sqrt, sub, tilt, wrap } = v, { axis, period, radius, combWidth, combSlope, marquetry, gloss, farRoughness, hollow, repeat } = settings, combPeriod = repeat > 0 ? repeat * period : settings.combPeriod;
     const { x, y } = split(uv), [s, along] = axis === 'u' ? [x, y] : [y, x], pixel = fwidth(s), resolved = sub(1, blurred(pixel, period, BLUR));
     const across = mul(sub(fract(div(s, period)), 0.5), period);
     // Pente moyenne sur la largeur du pixel, et non au point : le creux d'un sillon est une arête, qui ferait un pointillé de loin.
@@ -109,13 +114,18 @@ export const ridges = definePattern<Ridges>({
     const upright = dot(normal, view), sideways = sub(upright, mul(dot(tilt(normal, ray, s, 1), view), Math.SQRT2));
     const mean = mul(clamp(div(sideways, max(upright, 0.05)), -STEEPEST, STEEPEST), -ridgeLean(period, radius));
     let steep = mix(mean, slope, resolved), rough = mul(roughness, sub(1, product(gloss, resolved, mul(across, across), 4 / period ** 2)));
+    if (farRoughness > 0) rough = mix(farRoughness, rough, resolved);
+    // Parabole de moyenne nulle sur un bourrelet : 1 + creux / 2 à la crête, 1 - creux au fond.
+    let shade = mul(product(sub(1 / 3, mul(mul(across, across), 4 / period ** 2)), 1.5 * hollow), resolved);
     if (combPeriod > 0) {
       const soft = fwidth(along), comb = mul(covered(abs(sub(wrap(along, combPeriod), combPeriod / 2)), (combWidth + combSlope) / 2, max(soft, combSlope / 2)), sub(1, blurred(soft, combPeriod, BLUR)));
-      steep = mul(steep, sub(1, comb)); rough = mix(rough, roughness, comb);
+      steep = mul(steep, sub(1, comb)); shade = mul(shade, sub(1, comb)); rough = mix(rough, farRoughness > 0 ? mix(farRoughness, roughness, resolved) : roughness, comb);
     }
     let n = tilt(normal, ray, s, steep);
-    if (repeat > 0) n = tilt(n, ray, bark(v, uv, settings), 1);
-    return { normal: n, roughness: rough, ...(marquetry > 0 && { base: mul(base, patchwork(v, s, along, ray, settings)) }) };
+    let clarity = add(1, shade);
+    if (repeat > 0) { const { height, cracks } = bark(v, uv, settings); n = tilt(n, ray, height, 1); clarity = mul(clarity, sub(1, mul(cracks, hollow))); }
+    if (marquetry > 0) clarity = mul(clarity, patchwork(v, s, along, ray, settings));
+    return { normal: n, roughness: rough, base: mul(base, clarity) };
   },
   fault: { name: 'bourrelets', spoil: (settings) => ({ ...settings, radius: settings.radius * 1.1 }) },
 });
