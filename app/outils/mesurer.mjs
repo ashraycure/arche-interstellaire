@@ -22,7 +22,7 @@ import { preload, startServer } from './servir.mjs';
 const REGIMES = {
   '4k': { resolution: '3840x2160', uncapped: true, limits: { fps: 120, worst: 25 } },
   cpu4: { resolution: '1280x720', uncapped: true, slowdown: 4, limits: { fps: 90, worst: 33 } },
-  1080: { resolution: '1920x1080', limits: { work: 3, task: 50 } },
+  1080: { resolution: '1920x1080', limits: { work: 3, task: 50, worst: 25 } },
 };
 const LIMITS = { drawCalls: 400, triangles: 3e6, memory: 400 };
 const MODES = ['webgpu', 'webgl2'];

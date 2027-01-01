@@ -243,7 +243,7 @@ La machine de mesure du projet est très au-dessus de ces cibles (`techno.md`). 
 |---|---|---|
 | `4k` | 3840×2160, qualité `haut`, cadence débridée | ≥ 120 images par seconde en moyenne ; aucune image au-delà de 25 ms |
 | `cpu4` | 1280×720, qualité `haut`, processeur ralenti quatre fois | ≥ 90 images par seconde en moyenne ; aucune image au-delà de 33 ms |
-| `1080` | 1920×1080, qualité `haut` | travail de la page ≤ 3 ms par image en moyenne ; aucune tâche de plus de 50 ms pendant une transition |
+| `1080` | 1920×1080, qualité `haut` | travail de la page ≤ 3 ms par image en moyenne ; aucune tâche de plus de 50 ms pendant une transition ; aucune image de plus de 25 ms, soit aucune image sautée à 60 par seconde (D121) |
 
 Le régime `4k` tient lieu d'une carte quatre fois moins puissante en 1920×1080 ; le régime `cpu4`, d'un processeur modeste. C'est au processeur ralenti que le prototype Babylon.js de l'étape P1 avait le moins de marge (5 à 7 ms de travail de page par image sur la scène extérieure) : ce régime est celui à surveiller.
 

@@ -27,6 +27,7 @@ Toute session se termine en mettant à jour `ETAT.md`, et `03-decisions.md` si q
 
 9. **Contributions.** Le dépôt est public et pensé pour être repris par d'autres. Le contenu (paramètres, fiches, traductions, visites) vit dans des fichiers texte séparés du code, et le modèle 3D est généré depuis les paramètres. Fichiers petits et fusionnables, générateurs déterministes, outils libres uniquement, rien qui exige un éditeur ou une licence. Détail : `docs/projet/01-cahier-des-charges.md`, section 4.
 10. **Crédit à l'auteur.** L'arche est l'œuvre de Gilgamesh d'Uruk. Il est crédité en tête du `README.md` et, de façon visible, dans l'application. On écrit « Gilgamesh d'Uruk », ou « Gilgamesh » quand le nom revient ; la forme longue « Gilgamesh d'Uruk (alias Gilga) » ne s'emploie qu'à deux endroits : l'en-tête du `README.md` et le crédit « À propos » de l'application. On n'emploie que son pseudonyme, sauf s'il demande autre chose. « Humwawa », son second compte sur le forum, ne sert qu'à identifier ses messages dans l'archive. Ce que le projet extrapole n'est jamais présenté comme venant de lui.
+11. **Tests.** Après un changement, on ne rejoue que le contrôle qui le concerne ; la batterie entière tourne une fois, à la clôture d'une étape. Aucun test ni mesure de plus de 20 minutes ne se lance sans l'accord du responsable du projet. Détail : `docs/projet/05-sessions.md`, règle 10.
 
 ## Modèles par type de tâche
 
