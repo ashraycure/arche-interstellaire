@@ -47,7 +47,11 @@ describe('contenu du parcours', () => {
     expect(ark.obstacleDistance(a.position, a.frame, state)).toBeGreaterThan(0.9);
   });
   it('range chaque lieu du bon côté de la coque', () => {
-    for (const p of points) expect(ark.region(ark.resolveView(p.view, ark.stateAt(0)).position), p.id).toBe(p.zone === 'inside' ? 'habitat' : 'outside');
+    for (const p of points) {
+      const state = pointState(ark, p.state, ark.stateAt(0)), region = ark.region(ark.resolveView(p.view, state).position);
+      // Du dehors aussi : le tunnel, et la paroi en coupe, que l'on regarde depuis la place du secteur retiré.
+      if (p.zone === 'inside') expect(region, p.id).toBe('habitat'); else if (!state.opening.width) expect(['outside', 'tunnel'], p.id).toContain(region);
+    }
   });
   it('n\'a aucune marque de source dans les textes, et des étapes assez courtes', () => {
     const texts = [...steps.flatMap((s) => [s.title, s.text]), ...points.flatMap((p) => [p.name, p.summary]), ...Object.values(dataset.content.elements).flatMap((e) => [e.name, e.summary])];
@@ -223,14 +227,19 @@ function record(player: ReturnType<typeof createPlayer>, frames = Infinity): Sho
 const KEYS = ['date', 'ice', 'flip', 'engines'] as const;
 const playerAt = (index: number): ReturnType<typeof createPlayer> => { const player = createPlayer(ark, steps, points, transitions); player.jumpTo(index); for (let i = 0; i < 30; i++) player.update(FRAME); return player; };
 
+/** La vue de cette étape est dans le tunnel, près de l'axe. */
+const inTunnel = (step: (typeof steps)[number]): boolean => ark.region(ark.resolveView(step.view, ark.resolveState(step.state)).position) === 'tunnel';
+
 describe('aucun aller-retour', () => {
   it.each(steps.map((s, i) => [s.id, i] as const))('depuis l\'arrêt à %s, vers toutes les autres étapes', (id, from) => {
     steps.forEach((to, index) => {
       if (index === from) return;
       const player = playerAt(from);
       player.goToStep(index);
-      const shots = record(player), what = `${id} → ${to.id}`;
-      expect(backtracks(shots), what).toEqual({ camera: [], gaze: [] });
+      const shots = record(player), what = `${id} → ${to.id}`, { camera, gaze } = backtracks(shots);
+      expect(camera, what).toEqual([]);
+      // Comme pour un lieu : le regard peut changer de côté, une fois, en sortant du tunnel tout près de l'axe, où la longitude défile.
+      expect(gaze.length, what).toBeLessThanOrEqual(inTunnel(steps[from]) || inTunnel(to) ? 1 : 0);
       for (const key of KEYS) expect(wavers(shots, key), `${what}, ${key}`).toBe(0);
     });
   });
@@ -246,7 +255,7 @@ describe('aucun aller-retour', () => {
         expect(camera, what).toEqual([]);
         // Un aller-retour en compterait deux. Un seul : le regard change de côté en sortant tout près de l'axe, où la longitude défile.
         expect(gaze.length, what).toBeLessThanOrEqual(1);
-        if (gaze.length) glances.push(what);
+        if (gaze.length && !inTunnel(step)) glances.push(what);
       }
     }));
     expect(glances.length / count, glances.join(', ')).toBeLessThan(0.01);
@@ -264,7 +273,8 @@ describe('aucun aller-retour', () => {
       const after = record(player), shots = [...before.slice(-WINDOW - 1, -1), ...after], { camera, gaze } = backtracks(shots);
       for (const [name, times] of [['caméra', camera], ['regard', gaze]] as const) {
         expect(times.length, `${what} : ${name}, à ${times.map((t) => t.toFixed(2)).join(' et ')} s`).toBeLessThanOrEqual(1);
-        if (times.length) expect(times[0], `${what} : ${name}`).toBeLessThan(1.5);
+        // Le virage pris en sortant du tunnel vient quand la caméra en sort, pas au départ.
+        if (times.length && ![a, b, c].some((k) => inTunnel(steps[k - 1]))) expect(times[0], `${what} : ${name}`).toBeLessThan(1.5);
       }
       for (const key of KEYS) expect(wavers(shots, key), `${what}, ${key}`).toBeLessThanOrEqual(1);
       // La première image prolonge le mouvement : ni arrêt, ni bond.

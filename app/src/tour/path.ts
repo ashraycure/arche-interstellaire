@@ -42,12 +42,16 @@ export function createPlanner(ark: Ark) {
   const { size, settings, sourceRadius } = ark.geometry;
   const L = size.halfLength, R = size.radius, gap = (size.hubOuter + size.neckRadius) / 2;
   const reach = size.flipRadius + size.petalLength, mouth = size.neckHalf + size.hubOuter, rim = L + size.corollaClearance / 2;
+  /** Dans le Moyeu, entre le mât et lui : par là on va au palier. */
+  const bore = (size.hubInner + ark.mastOuterAt(size.hubHalf)) / 2;
   const air = size.seaRadius - size.reliefHeight, doorWidth = settings.defaultOpening.width;
 
   /** Lieux de passage connus : tour du vaisseau au large et au ras de la coque, creux des fonds, col, volume d'air. */
   const outsideNodes: Flat[] = [-1, 1].flatMap((s): Flat[] => [
     [s * size.mastLength * 1.25, reach * 1.08], [s * size.mastLength * 1.25, R], [s * L, reach * 1.08], [s * L * 0.9, R * 1.12],
-    [s * rim, R * 1.02], [s * rim, R * 0.98], [s * L * 0.85, R * 0.7], [s * L * 0.6, R * 0.3], [s * mouth, size.neckRadius * 1.2], [s * size.neckHalf, gap],
+    [s * rim, R * 1.02], [s * rim, R * 0.98], [s * L * 0.85, R * 0.7], [s * L * 0.6, R * 0.3], [s * mouth, size.neckRadius * 1.2], [s * size.neckHalf, gap], [s * mouth, bore],
+    // Par le petit bout, ouvert, du cône du bouclier d'eau : il ferme le creux du corps de son côté, et la glace l'autre.
+    [s * size.mastLength * 1.06, size.coneRadius * 0.6], [s * mouth, size.coneRadius * 0.6],
   ]).concat([[0, reach * 1.08], [0, R * 1.12]]);
   const insideNodes: Flat[] = [-1, 0, 1].flatMap((s): Flat[] => [
     [s * L * 0.3, lerp(sourceRadius(0), air, 0.5)], [s * L * 0.45, air * 0.93], [s * L * 0.64, air * 0.98], [s * L * 0.84, size.seaRadius * 0.97],

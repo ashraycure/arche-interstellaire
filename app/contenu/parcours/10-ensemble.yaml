@@ -41,8 +41,8 @@ etapes:
   - id: corolle
     titre: {fr: "La corolle", en: "The corolla"}
     texte:
-      fr: "Douze pétales plats de six kilomètres, évasés comme une fleur. Chacun est un filet de câbles où sont arrimés des milliers de moteurs. En marche, ils brillent d'un blanc proche de celui du Soleil. La corolle ne tourne pas : elle tire sur des haubans, comme une voile."
-      en: "Twelve flat petals, six kilometres long, flaring like a flower. Each is a net of cables with thousands of engines lashed to it. When running, they glow almost as white as the Sun. The corolla does not spin: it pulls on its stays, as a sail does."
+      fr: "Douze pétales plats de six kilomètres, évasés comme une fleur. Chacun est un filet de câbles au bord denté, où sont arrimés des milliers de moteurs. En marche, ils brillent d'un blanc proche de celui du Soleil. La corolle ne tourne pas : elle tire sur des haubans, comme une voile."
+      en: "Twelve flat petals, six kilometres long, flaring like a flower. Each is a net of cables with a jagged edge and thousands of engines lashed to it. When running, they glow almost as white as the Sun. The corolla does not spin: it pulls on its stays, as a sail does."
     detail:
       fr: |-
         Un pétale n'est pas une plaque, mais un filet de câbles tendus, avec un moteur à chaque nœud. Beaucoup de petits moteurs, plutôt qu'un seul, donnent aussi l'immense surface qu'il faut pour évacuer leur chaleur. Allumée, la corolle est à environ 6000 degrés au plus, comme la surface du Soleil.
@@ -65,16 +65,147 @@ etapes:
       position: {polaire: [-25500, 9500, 52]}
       cible: {polaire: [-19000, 4300, 52]}
       haut: axe
-      champ: 54
+      champ: 60
       referentiel: fixe
     etat: {date: 0}
     transition: {duree: 8, trajet: tour}
 
+  - id: mosaique-de-moteurs
+    titre: {fr: "Une mosaïque de moteurs", en: "A mosaic of engines"}
+    texte:
+      fr: "Les moteurs sont éteints ici, pour qu'on les voie. Ils sont près de cent mille, groupés par cinquante-quatre en grands hexagones. Chacun est un puits de trente mètres d'ouverture. En marche, des charges de fusion y explosent une à une, et un champ magnétique rejette le plasma vers l'arrière."
+      en: "The engines are off here, so that they can be seen. There are nearly a hundred thousand of them, grouped by fifty-fours into large hexagons. Each is a well thirty metres across. When they run, fusion charges explode inside one by one, and a magnetic field throws the plasma backwards."
+    detail:
+      fr: |-
+        Aucune paroi ne peut contenir un plasma d'un milliard de degrés : c'est le champ magnétique qui tient l'explosion et dirige le jet. Chaque charge est un peu de deutérium au cœur d'un gros glaçon. Les neutrons de la réaction chauffent la glace, qui devient plasma et part vers l'arrière. Entre deux tirs, les surfaces ont le temps de rayonner leur chaleur.
+
+        L'auteur veut des moteurs simples, presque sans pièce mobile, et le moins solides possible. Si une poussière en abîme un, on le répare ou on le remplace. Il ne cache pas que c'est la partie la moins avancée de l'arche, et le nombre de moteurs pourrait changer. L'intérieur des puits, vu ici de près, est une proposition de ce projet.
+      en: |-
+        No wall can hold a plasma at a billion degrees: the magnetic field is what contains the explosion and steers the jet. Each charge is a little deuterium at the heart of a large block of ice. The neutrons from the reaction heat the ice, which turns to plasma and leaves backwards. Between two shots, the surfaces have time to radiate their heat away.
+
+        The author wants simple engines, with almost no moving parts and as little solid matter as possible. If a speck of dust damages one, it is repaired or replaced. The author makes no secret that this is the least advanced part of the Ark, and the number of engines could change. The inside of the wells, seen up close here, is a proposal by this project.
+    element: moteur
+    liens:
+      - {element: moteur, fr: "Les moteurs", en: "The engines"}
+      - {element: petale, fr: "grands hexagones", en: "large hexagons"}
+    chiffres:
+      - {parametre: moteur.ouverture, nom: {fr: "d'ouverture", en: "across"}}
+      - {parametre: moteur.nombre_par_hexagone, nom: {fr: "moteurs par hexagone", en: "engines per hexagon"}}
+      - {parametre: petale.nombre_hexagones, nom: {fr: "hexagones par pétale", en: "hexagons per petal"}}
+    vue:
+      position: {point: milieu_petale, decalage: [-300, -600, 750]}
+      cible: {point: milieu_petale, decalage: [0, 150, 0]}
+      haut: axe
+      champ: 50
+      referentiel: fixe
+    etat: {date: 0, moteurs: 0}
+    transition: {duree: 9, trajet: tour}
+
+  - id: greement
+    titre: {fr: "Le gréement", en: "The rigging"}
+    texte:
+      fr: "La corolle ne pousse pas l'arche, elle tire dessus. Douze faisceaux de haubans, un par vide entre deux pétales, la retiennent à la pointe arrière du mât. Toute la poussée passe par ces câbles tendus, puis par le mât, qu'elle comprime."
+      en: "The corolla does not push the Ark, it pulls on it. Twelve bundles of stays, one for each gap between two petals, hold it to the stern tip of the mast. All the thrust runs through these taut cables, then through the mast, which it compresses."
+    detail:
+      fr: |-
+        Une longue pièce que l'on comprime risque de plier d'un coup : il faut donc la faire bien plus lourde qu'une pièce que l'on tend. D'où la règle de l'auteur : dès qu'il y a une force, la faire passer dans un câble. Chaque faisceau s'attache à la corolle en plusieurs points, sinon la poussée la ferait basculer.
+
+        Le mât, lui, doit tenir en compression. Il est fait de deux longs fuseaux, chacun de douze tubes de carbone, renflés en leur milieu et cerclés de câbles pour ne pas plier. Comme tout ce qui porte une charge, les câbles sont en quatre exemplaires, et on les examine en permanence. Le nombre des attaches sur les pétales est un choix de ce projet.
+      en: |-
+        A long part under compression may suddenly buckle, so it has to be made far heavier than a part under tension. Hence the author's rule: wherever there is a force, run it through a cable. Each bundle is fastened to the corolla at several points, otherwise the thrust would tip it over.
+
+        The mast does have to stand compression. It is made of two long spindles, each of twelve carbon tubes, swelling in the middle and hooped with cables so as not to buckle. Like everything that carries a load, the cables come in four copies, and they are inspected constantly. The number of fastenings on the petals is a choice made by this project.
+    element: cables
+    liens:
+      - {element: corolle, fr: "La corolle", en: "The corolla"}
+      - {element: cables, fr: "Douze faisceaux de haubans", en: "Twelve bundles of stays"}
+      - {element: mat, fr: "la pointe arrière du mât", en: "the stern tip of the mast"}
+    chiffres:
+      - {parametre: cables.haubans_corolle_nombre, nom: {fr: "faisceaux", en: "bundles"}}
+      - {parametre: cables.haubans_corolle_diametre_proxima, nom: {fr: "de diamètre chacun", en: "across each"}}
+      - {parametre: mat.longueur_fuseau, unite: km, nom: {fr: "par moitié de mât", en: "per half of the mast"}}
+    vue:
+      position: {point: pointe_poupe, decalage: [-800, 650, 500]}
+      cible: {point: pointe_poupe, decalage: [500, 250, 0]}
+      haut: axe
+      champ: 62
+      referentiel: fixe
+    etat: {date: 0, moteurs: 0}
+    transition: {duree: 9, trajet: tour}
+
+  - id: palier
+    titre: {fr: "Vingt-cinq mètres pour tout porter", en: "Twenty-five metres to carry it all"}
+    texte:
+      fr: "Au cœur du tunnel, le mât est immobile et le corps tourne autour. Entre les deux, le palier : des aimants puissants s'y repoussent sans se toucher, et toute la poussée passe par ce seul point. Des câbles croisés la portent à une cage qui tourne avec le corps, puis des brides de bois la donnent à la paroi."
+      en: "At the heart of the tunnel, the mast stands still and the body spins around it. Between the two is the bearing: powerful magnets repel each other there without touching, and all the thrust passes through this single point. Crossed cables carry it to a cage that spins with the body, then wooden braces hand it to the wall."
+    detail:
+      fr: |-
+        Le corps en rotation est un énorme gyroscope. Poussé de travers, ou à côté de son axe, il se mettrait à danser : la poussée doit donc s'appliquer en un point, exactement sur l'axe. L'auteur y voit le point le plus sensible de l'arche.
+
+        Le palier est sphérique, comme une rotule. Ses bobines supraconductrices forment quatre jeux : l'un travaille, le deuxième est prêt à le relayer, le troisième est en entretien, le dernier en réserve. D'autres paliers de secours sont prévus autour.
+
+        La disposition des disques, le raccord du mât et le détail des câbles sont des propositions de ce projet. Une question demeure : tant que la glace est à l'avant, le centre de gravité de l'arche est loin devant ce point.
+      en: |-
+        The spinning body is an enormous gyroscope. Pushed askew, or off its axis, it would start to dance: so the thrust must be applied at one point, exactly on the axis. The author sees this as the most sensitive spot in the Ark.
+
+        The bearing is spherical, like a ball joint. Its superconducting coils form four sets: one works, the second is ready to take over, the third is being serviced, the last is in reserve. Further backup bearings are planned around it.
+
+        The arrangement of the discs, the way the mast joins them and the details of the cables are proposals by this project. One question remains: as long as the ice is at the bow, the Ark's centre of gravity lies far ahead of this point.
+    element: palier
+    liens:
+      - {element: mat, fr: "le mât", en: "the mast"}
+      - {element: palier, fr: "le palier", en: "the bearing"}
+      - {element: cage_ecureuil, fr: "une cage", en: "a cage"}
+    chiffres:
+      - {parametre: palier.diametre, nom: {fr: "de diamètre", en: "across"}}
+      - {parametre: palier.champ, unite: T, nom: {fr: "de champ magnétique", en: "of magnetic field"}}
+      - {parametre: corps.longueur_col, unite: km, nom: {fr: "de tunnel", en: "of tunnel"}}
+    vue:
+      position: {point: palier, decalage: [-150, 110, 10]}
+      cible: {point: palier, decalage: [0, 0, 0]}
+      haut: axe
+      champ: 60
+      referentiel: fixe
+    etat: {date: 0, moteurs: 0}
+    transition: {duree: 11, trajet: tour}
+
+  - id: bouclier-d-eau
+    titre: {fr: "Un bouclier d'eau", en: "A shield of water"}
+    texte:
+      fr: "Entre les moteurs et le monde habité s'interpose une mince coque d'eau. Elle arrête les neutrons et les rayons gamma, qui traversent les champs magnétiques. Le cône se resserre sous les pétales ; la jupe s'évase autour de leur base. Les haubans passent par des fentes."
+      en: "Between the engines and the inhabited world stands a thin shell of water. It stops the neutrons and gamma rays, which pass through magnetic fields. The cone narrows beneath the petals; the skirt flares around their base. The stays pass through slits."
+    detail:
+      fr: |-
+        Les neutrons traversent les champs magnétiques, abîment les métaux et les rendent radioactifs. La glace qui entoure chaque charge les ralentit ; le bouclier les capture. Son eau contient du bore 10, qui les absorbe très bien : une épaisseur de cinquante centimètres à un mètre suffit, d'après l'auteur. Le bouclier ne tourne pas avec le corps, et il reste toujours entre la corolle et lui.
+
+        Deux questions restent ouvertes : où garder la réserve de bore, et comment évacuer la chaleur que l'eau reçoit. Les fentes et la face claire, tournée vers les moteurs, sont des propositions de ce projet.
+      en: |-
+        Neutrons pass through magnetic fields, damage metals and make them radioactive. The ice around each charge slows them down; the shield captures them. Its water contains boron-10, which absorbs them very well: a thickness of fifty centimetres to one metre is enough, according to the author. The shield does not spin with the body, and always stays between the body and the corolla.
+
+        Two questions remain open: where to keep the store of boron, and how to get rid of the heat the water receives. The slits and the bright face, turned towards the engines, are proposals by this project.
+    element: bouclier_eau
+    liens:
+      - {element: bouclier_eau, fr: "une mince coque d'eau", en: "a thin shell of water"}
+      - {element: cone_arriere, fr: "Le cône", en: "The cone"}
+      - {element: jupe, fr: "la jupe", en: "the skirt"}
+      - {element: cables, fr: "Les haubans", en: "The stays"}
+    chiffres:
+      - {parametre: bouclier_eau.surface, unite: km², nom: {fr: "de surface", en: "of surface"}}
+      - {parametre: arche.rayon_bord_jupe, facteur: 2, unite: km, nom: {fr: "de large", en: "wide"}}
+    vue:
+      position: {polaire: [-14200, 5200, 75]}
+      cible: {polaire: [-7200, 4200, 75]}
+      haut: axe
+      champ: 62
+      referentiel: fixe
+    etat: {date: 0, moteurs: 0}
+    transition: {duree: 10, trajet: tour}
+
   - id: montagne-de-glace
     titre: {fr: "La montagne de glace", en: "The ice mountain"}
     texte:
-      fr: "À l'avant, 380 milliards de tonnes de glace, logées en partie dans le creux du corps, dépassent de cinq kilomètres. Les moteurs la rejetteront peu à peu pour faire avancer l'arche ; en attendant, elle encaisse les chocs. Au bout du mât, la petite sphère est une réserve de métaux."
-      en: "At the bow, 380 billion tonnes of ice, partly lodged in the hollow of the body, jut out by five kilometres. The engines will throw it backwards, little by little, to drive the Ark forwards; until then, it takes the impacts. At the tip of the mast, the small sphere is a store of metals."
+      fr: "À l'avant, 380 milliards de tonnes de glace, logées en partie dans le creux du corps, dépassent de cinq kilomètres. Les moteurs la rejetteront peu à peu pour faire avancer l'arche ; en attendant, elle encaisse les chocs. Sa face avant porte des télescopes et des radars. Au bout du mât, la petite sphère est une réserve de métaux."
+      en: "At the bow, 380 billion tonnes of ice, partly lodged in the hollow of the body, jut out by five kilometres. The engines will throw it backwards, little by little, to drive the Ark forwards; until then, it takes the impacts. Its front face carries telescopes and radars. At the tip of the mast, the small sphere is a store of metals."
     detail:
       fr: |-
         La glace n'est pas le combustible : c'est la matière que l'arche jette derrière elle pour avancer. Le combustible, le deutérium, y est contenu en petite quantité. Au départ, l'arche pèse vingt fois ce qu'elle pèsera à l'arrivée.
@@ -87,6 +218,8 @@ etapes:
     element: bouclier_carburant
     liens:
       - {element: bouclier_carburant, fr: "380 milliards de tonnes de glace", en: "380 billion tonnes of ice"}
+      - {element: proue, fr: "des télescopes", en: "telescopes"}
+      - {element: radar, fr: "des radars", en: "radars"}
       - {element: mat, fr: "du mât", en: "the mast"}
       - {element: sphere_metaux, fr: "la petite sphère", en: "the small sphere"}
     chiffres:
@@ -101,6 +234,38 @@ etapes:
       referentiel: fixe
     etat: {date: 0}
     transition: {duree: 10, trajet: tour}
+
+  - id: observatoire
+    titre: {fr: "L'observatoire de proue", en: "The bow observatory"}
+    texte:
+      fr: "Douze télescopes larges d'un kilomètre sont posés sur la face avant de la glace, tournés vers l'étoile visée. Autour d'eux, des radars guettent les débris, sans relâche. Dessous, la glace s'exploite comme une carrière : sa face recule d'environ quatre centimètres par jour."
+      en: "Twelve telescopes, a kilometre wide, rest on the front face of the ice, turned towards the target star. Around them, radars watch for debris without pause. Beneath them, the ice is worked like a quarry: its face retreats by about four centimetres a day."
+    detail:
+      fr: |-
+        Le vide, l'obscurité, le froid et presque pas de pesanteur : selon l'auteur, l'astronomie ne peut rêver mieux. Les miroirs peuvent rester très minces, et travailler ensemble comme un seul instrument. Ils suivent la destination, et aussi les systèmes voisins, pour préparer le voyage suivant.
+
+        L'auteur donne le nombre des télescopes et la taille des radars, mais il ne les a pas dessinés : leur place, le nombre des radars et les gradins de la glace sont des choix de ce projet. Quand la glace s'use, ce projet fait reculer télescopes et radars avec elle, de plus de quatre kilomètres pendant la première accélération. Au freinage, la corolle passe à l'avant et leur ôte leur support et la vue ; l'auteur ne dit pas ce qu'ils deviennent, et nous ne les montrons plus.
+      en: |-
+        Vacuum, darkness, cold and almost no gravity: according to the author, astronomy could not dream of better. The mirrors can stay very thin, and work together as a single instrument. They follow the destination, and the neighbouring systems too, to prepare the next voyage.
+
+        The author gives the number of telescopes and the size of the radars, but has not drawn them: their position, the number of radars and the steps in the ice are choices made by this project. As the ice is used up, this project moves telescopes and radars back with it, by more than four kilometres during the first acceleration. For braking, the corolla moves to the bow and takes away both their support and their view; the author does not say what becomes of them, and we no longer show them.
+    element: proue
+    liens:
+      - {element: proue, fr: "Douze télescopes", en: "Twelve telescopes"}
+      - {element: bouclier_carburant, fr: "la face avant de la glace", en: "the front face of the ice"}
+      - {element: radar, fr: "des radars", en: "radars"}
+    chiffres:
+      - {parametre: proue.telescopes_nombre, nom: {fr: "télescopes", en: "telescopes"}}
+      - {parametre: radar.diametre, nom: {fr: "de large par radar", en: "across each radar"}}
+      - {parametre: bouclier_carburant.rayon_avant, facteur: 2, unite: km, nom: {fr: "de face avant", en: "of front face"}}
+    vue:
+      position: {point: telescope, decalage: [3000, 2100, -600]}
+      cible: {point: telescope, decalage: [0, -700, 200]}
+      haut: axe
+      champ: 58
+      referentiel: fixe
+    etat: {date: 0}
+    transition: {duree: 8, trajet: tour}
 
   - id: coque
     titre: {fr: "Une coque de bois vivant", en: "A hull of living wood"}
@@ -132,3 +297,100 @@ etapes:
       referentiel: corps
     etat: {date: 0}
     transition: {duree: 9, trajet: tour}
+
+  - id: paroi-en-coupe
+    titre: {fr: "Cinquante mètres de paroi", en: "Fifty metres of wall"}
+    texte:
+      fr: "Le corps est ouvert ici, pour montrer l'épaisseur de la coque. En bas, côté vide, une peau de bitume noir. Au-dessus, dix rangs de torons font le tour du corps, comme les cerceaux d'un tonneau ; deux autres bandes courent en long. L'océan repose sur le tout. Le mur creux qui les traverse est un peigne : il leur apporte l'eau et la lumière."
+      en: "The body is opened here to show how thick the hull is. At the bottom, on the vacuum side, a skin of black bitumen. Above it, ten rows of ropes run around the body, like the hoops of a barrel; two more bands run lengthwise. The ocean rests on top of it all. The hollow wall that crosses them is a comb: it brings them water and light."
+    detail:
+      fr: |-
+        Chaque toron est une corde de bois vivant, creuse, large de quatre mètres et demi. Les rangs s'emboîtent en quinconce, sans aucun vide. Ceux qui font le tour portent tout l'effort de la rotation. Les bandes en long prolongent les parois des deux bouts du corps.
+
+        Un toron ne fait pas tout le tour : il est tendu entre deux peignes, distants de 220 mètres. Le peigne est un mur de carbone creux, où l'on circule pour atteindre chaque fibre. L'eau des torons s'écoule dans un canal assez large pour qu'un plongeur s'y retourne. Les torons s'éclairent quand il fait nuit dans l'arche.
+
+        L'ordre des couches est une proposition : les dessins de l'auteur varient. L'intérieur du peigne est aussi un choix de ce projet, et la façon d'y accrocher les fibres n'est pas résolue.
+      en: |-
+        Each rope is made of living wood, hollow, four and a half metres wide. The rows nest in a staggered pattern, leaving no gaps. Those that run around the body carry all the load of its spin. The lengthwise bands continue the walls at both ends of the body.
+
+        A rope does not go all the way round: it is stretched between two combs, 220 metres apart. A comb is a hollow carbon wall that people walk through to reach every fibre. The water in the ropes flows along a channel wide enough for a diver to turn around in. The ropes light up when it is night inside the Ark.
+
+        The order of the layers is a proposal: the author's drawings vary. The inside of the comb is also a choice made by this project, and how to fasten the fibres to it remains unsolved.
+    element: paroi
+    liens:
+      - {element: epiderme, fr: "une peau de bitume noir", en: "a skin of black bitumen"}
+      - {element: toron, fr: "dix rangs de torons", en: "ten rows of ropes"}
+      - {element: peigne, fr: "un peigne", en: "a comb"}
+    chiffres:
+      - {parametre: paroi_perimetrique.epaisseur, nom: {fr: "d'épaisseur", en: "thick"}}
+      - {parametre: toron.diametre, nom: {fr: "par toron", en: "per rope"}}
+      - {parametre: peigne.espacement_perimetrique, nom: {fr: "entre deux peignes", en: "between two combs"}}
+    vue:
+      position: {point: bloc_coupe, decalage: [-66, -95, -98]}
+      cible: {point: bloc_coupe, decalage: [15, -28, -17]}
+      haut: interieur
+      champ: 45
+      referentiel: corps
+    etat: {date: 0, ouverture: {longitude: 60, largeur: 60}}
+    transition: {duree: 9, trajet: tour}
+
+  - id: tete-en-bas
+    titre: {fr: "La tête en bas", en: "Upside down"}
+    texte:
+      fr: "Sous la coque, tout est renversé. La rotation rejette vers le dehors : sur cette passerelle, on marche en scaphandre, la tête vers l'écorce noire, et sous le plancher à claire-voie il n'y a que le vide. Le chemin fait le tour du corps : trente et un kilomètres."
+      en: "Beneath the hull, everything is upside down. The spin throws things outwards: on this walkway, people go in spacesuits, heads towards the black bark, and under the slatted floor there is nothing but space. The path circles the body: thirty-one kilometres."
+    detail:
+      fr: |-
+        On vient ici inspecter l'écorce. On y arrive en traversant la paroi par les peignes de carbone. L'auteur parle de la sensation vertigineuse de surplomber un espace infini.
+
+        Les passerelles servent aussi de radiateurs : de l'eau circule dans leur plancher d'aluminium et rayonne la chaleur de l'arche vers l'espace. À elles seules, elles n'y suffisent pas, et l'auteur n'a pas donné de chiffre définitif. La largeur et la hauteur sont mesurées sur un de ses croquis ; les mains courantes, les échelles et les trappes sont des propositions de ce projet.
+      en: |-
+        People come here to inspect the bark. They get here by crossing the wall through the carbon combs. The author speaks of the dizzying feeling of hanging over an infinite space.
+
+        The walkways are also radiators: water runs through their aluminium floor and radiates the Ark's heat into space. They are not enough on their own, and the author has not given a final figure. The width and height are measured on one of the author's sketches; the handrails, ladders and hatches are proposals by this project.
+    element: passerelle
+    liens:
+      - {element: passerelle, fr: "cette passerelle", en: "this walkway"}
+      - {element: paroi_perimetrique, fr: "l'écorce noire", en: "the black bark"}
+    chiffres:
+      - {parametre: passerelle.largeur, nom: {fr: "de large", en: "wide"}}
+      - {parametre: passerelle.nombre, nom: {fr: "passerelles", en: "walkways"}}
+      - {parametre: corps.circonference, unite: km, precision: 2, nom: {fr: "de tour", en: "around"}}
+    vue:
+      position: {point: passerelle, decalage: [-6, 0.3, 9]}
+      cible: {point: passerelle, decalage: [0, -1, 0]}
+      haut: interieur
+      champ: 60
+      referentiel: corps
+    etat: {date: 0}
+    transition: {duree: 9, trajet: tour}
+
+  - id: oeil-nu
+    titre: {fr: "Ce que l'œil verrait", en: "What the eye would see"}
+    texte:
+      fr: "Revoici l'arche entière, huit siècles après le Départ, moteurs éteints, loin de tout soleil. Partout ailleurs dans cette visite, nous ajoutons de la lumière pour que les formes se lisent. Ici, non : un œil ne verrait presque rien, une ombre devant les étoiles."
+      en: "Here is the whole Ark again, eight centuries after Departure, engines off, far from any sun. Everywhere else in this tour, we add light so that shapes can be read. Not here: an eye would see almost nothing, a shadow against the stars."
+    detail:
+      fr: |-
+        Au Départ, le Soleil éclaire l'arche de biais, et la jupe jette son ombre sur l'arrière de la coque. Quelques années plus tard il est juste derrière, et le corps passe dans l'ombre. Trois siècles après le Départ, il n'éclaire pas plus que les étoiles.
+
+        Moteurs allumés, la corolle brille à peu près autant que la surface du Soleil. Elle inonde le cône et les haubans, mais pas la coque ni la glace, que le bouclier d'eau tient dans l'ombre. Aucune image ne peut montrer à la fois la corolle et la coque : pour voir l'une, il faut perdre l'autre. Ce que montrent les autres étapes est donc une composition, où chaque source a son propre réglage.
+
+        Entre les deux, pendant le vol libre, il ne reste que les étoiles. Une lumière d'appoint, ajoutée par ce projet, donne alors leur relief aux formes. Ce choix n'est pas celui de l'auteur, qui ne décrit ni le ciel ni l'éclairage du dehors.
+      en: |-
+        At Departure the Sun lights the Ark at an angle, and the skirt casts its shadow over the rear of the hull. A few years later it is directly behind, and the body falls into shadow. Three centuries after Departure, it gives no more light than the stars.
+
+        With the engines running, the corolla shines about as brightly as the surface of the Sun. It floods the cone and the stays, but not the hull or the ice, which the water shield keeps in shadow. No image can show both the corolla and the hull: to see one, you must lose the other. What the other steps show is therefore a composite, with a separate setting for each source.
+
+        In between, during the coast, only the stars remain. A fill light added by this project then gives the shapes their relief. This choice is not the author's, who describes neither the sky nor the light outside.
+    element: arche
+    liens:
+      - {element: arche, fr: "l'arche entière", en: "the whole Ark"}
+    vue:
+      position: {polaire: [-4500, 52000, 66]}
+      cible: {polaire: [-2800, 0, 0]}
+      haut: axe
+      champ: 23
+      referentiel: fixe
+    etat: {date: 800, oeil_nu: 1}
+    transition: {duree: 10, trajet: tour}

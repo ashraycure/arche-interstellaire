@@ -6,26 +6,26 @@ points:
     nom: {fr: "La pointe arrière du mât", en: "The stern tip of the mast"}
     resume: {fr: "Tous les haubans de la corolle partent de ce nœud : douze faisceaux, un par vide entre deux pétales.", en: "All the stays of the corolla start from this knot: twelve bundles, one for each gap between two petals."}
     element: cables
-    vue: {position: {polaire: [-14400, 900, 75]}, cible: {polaire: [-11000, 300, 100]}, haut: axe, champ: 60, referentiel: fixe}
-    etat: {date: 0}
+    vue: {position: {point: pointe_poupe, decalage: [-330, 260, 60]}, cible: {point: pointe_poupe, decalage: [40, 20, 0]}, haut: axe, champ: 55, referentiel: fixe}
+    etat: {date: 0, moteurs: 0}
   - id: bord-petale
     nom: {fr: "Le bord d'un pétale", en: "The edge of a petal"}
-    resume: {fr: "Le grand côté d'un pétale mesure 3900 mètres ; ses cellules portent les moteurs.", en: "The long side of a petal measures 3,900 metres; its cells carry the engines."}
+    resume: {fr: "Le grand côté d'un pétale mesure 3900 mètres ; son contour est denté, car on n'y loge que des hexagones entiers.", en: "The long side of a petal measures 3,900 metres; its outline is jagged, because only whole hexagons fit in."}
     element: petale
     vue: {position: {point: bord_petale, decalage: [900, 1100, 1300]}, cible: {point: bord_petale, decalage: [-300, -1500, 0]}, haut: axe, champ: 55, referentiel: fixe}
-    etat: {date: 0}
+    etat: {date: 0, moteurs: 0}
   - id: moteurs
     nom: {fr: "Les moteurs de près", en: "The engines up close"}
-    resume: {fr: "Des alvéoles de trente mètres d'ouverture, où des charges de fusion explosent une à une.", en: "Cells with thirty-metre openings, in which fusion charges explode one by one."}
+    resume: {fr: "Des alvéoles de trente mètres d'ouverture, où des charges de fusion explosent une à une. L'intérieur est une proposition de ce projet.", en: "Cells with thirty-metre openings, in which fusion charges explode one by one. The inside is a proposal by this project."}
     element: moteur
-    vue: {position: {point: milieu_petale, decalage: [260, -420, 420]}, cible: {point: milieu_petale, decalage: [-40, 60, 0]}, haut: axe, champ: 55, referentiel: fixe}
-    etat: {date: 0}
+    vue: {position: {point: milieu_petale, decalage: [-25, 20, 65]}, cible: {point: milieu_petale, decalage: [10, 50, 0]}, haut: axe, champ: 55, referentiel: fixe}
+    etat: {date: 0, moteurs: 0}
   - id: bouclier-eau
     nom: {fr: "Le bouclier d'eau", en: "The water shield"}
     resume: {fr: "Entre les moteurs et le corps, un cône et une jupe d'eau mince arrêtent le rayonnement.", en: "Between the engines and the body, a thin cone and skirt of water stop the radiation."}
     element: bouclier_eau
-    vue: {position: {polaire: [-14200, 5200, 75]}, cible: {polaire: [-7200, 4200, 75]}, haut: axe, champ: 62, referentiel: fixe}
-    etat: {date: 0}
+    vue: {position: {polaire: [-17000, 6000, 75]}, cible: {polaire: [-8500, 0, 0]}, haut: axe, champ: 45, referentiel: fixe}
+    etat: {date: 0, moteurs: 0}
   - id: passerelles
     nom: {fr: "Les passerelles de la coque", en: "The hull walkways"}
     resume: {fr: "On y marche la tête vers la coque, au-dessus du vide.", en: "People walk on them with their heads towards the hull, above the void."}
@@ -47,7 +47,7 @@ points:
     nom: {fr: "Les télescopes de proue", en: "The bow telescopes"}
     resume: {fr: "Douze grands miroirs sur la face avant de la glace, tournés vers l'étoile visée, et les radars autour.", en: "Twelve large mirrors on the front face of the ice, turned towards the target star, with the radars around them."}
     element: proue
-    vue: {position: {polaire: [13300, 4300, 75]}, cible: {polaire: [10300, 1500, 95]}, haut: axe, champ: 58, referentiel: fixe}
+    vue: {position: {point: telescope, decalage: [900, 1400, 900]}, cible: {point: telescope, decalage: [0, -50, 0]}, haut: axe, champ: 58, referentiel: fixe}
     etat: {date: 0}
   - id: radar
     nom: {fr: "Un radar de proue", en: "A bow radar"}
@@ -59,5 +59,71 @@ points:
     nom: {fr: "La sphère des métaux", en: "The metals sphere"}
     resume: {fr: "Cinq millions de tonnes de métaux en réserve, à la pointe avant du mât.", en: "Five million tonnes of metals in store, at the bow tip of the mast."}
     element: sphere_metaux
-    vue: {position: {polaire: [12950, 330, 70]}, cible: {point: sphere_metaux, decalage: [-60, 0, 0]}, haut: axe, champ: 50, referentiel: fixe}
+    vue: {position: {point: sphere_metaux, decalage: [120, 600, 0]}, cible: {point: sphere_metaux, decalage: [-40, 0, 0]}, haut: axe, champ: 36, referentiel: fixe}
+    etat: {date: 0}
+  - id: a-travers-le-mat
+    nom: {fr: "À travers le mât", en: "Through the mast"}
+    resume: {fr: "Douze tubes de carbone de trente mètres, serrés par des câbles et des colliers pour ne pas plier.", en: "Twelve carbon tubes, thirty metres across, bound by cables and collars so as not to buckle."}
+    element: mat
+    vue: {position: {point: pointe_poupe, decalage: [70, 190, 40]}, cible: {point: pointe_poupe, decalage: [160, 10, 0]}, haut: axe, champ: 60, referentiel: fixe}
+    etat: {date: 0}
+  - id: emetteur
+    nom: {fr: "Parler à la Terre", en: "Talking to Earth"}
+    resume: {fr: "Un télescope de deux mètres envoie vers la Terre un laser invisible. L'auteur ne dit pas où il se trouve : cette place et cette forme sont des choix de ce projet.", en: "A two-metre telescope sends an invisible laser beam to Earth. The author does not say where it is: this position and shape are choices made by this project."}
+    element: communications
+    vue: {position: {point: emetteur, decalage: [-25, 80, 25]}, cible: {point: emetteur, decalage: [-5, 0, 0]}, haut: axe, champ: 24, referentiel: fixe}
+    etat: {date: 0, moteurs: 0}
+  - id: dos-de-petale
+    nom: {fr: "Le dos d'un pétale", en: "The back of a petal"}
+    resume: {fr: "Un pétale n'est pas une plaque : vu de derrière, c'est un filet de câbles où chaque moteur est arrimé. Le dessin du filet est un choix de ce projet.", en: "A petal is not a plate: seen from behind, it is a net of cables with every engine lashed to it. The pattern of the net is a choice made by this project."}
+    element: petale
+    vue: {position: {point: milieu_petale, decalage: [2000, -300, -500]}, cible: {point: milieu_petale, decalage: [600, 0, -50]}, haut: axe, champ: 55, referentiel: fixe}
+    etat: {date: 0}
+  - id: fente-du-bouclier
+    nom: {fr: "Les fentes du bouclier d'eau", en: "The slits in the water shield"}
+    resume: {fr: "Les haubans doivent traverser le cône d'eau pour rejoindre le mât. Ces fentes sont une proposition de ce projet.", en: "The stays have to cross the cone of water to reach the mast. These slits are a proposal by this project."}
+    element: cone_arriere
+    vue: {position: {point: bord_cone, decalage: [-900, 900, -500]}, cible: {point: bord_cone, decalage: [500, 200, -500]}, haut: axe, champ: 55, referentiel: fixe}
+    etat: {date: 0, moteurs: 0}
+  - id: vaisseaux-du-mat
+    nom: {fr: "Les vaisseaux du mât", en: "The ships on the mast"}
+    resume: {fr: "Douze vaisseaux de débarquement attendent l'arrivée, amarrés au mât : l'arche, elle, ne peut pas se poser. Leur forme est une proposition de ce projet.", en: "Twelve landing ships wait for arrival, moored to the mast: the Ark itself cannot land. Their shape is a proposal by this project."}
+    element: navette
+    vue: {position: {point: vaisseau_mat, decalage: [-130, 60, 110]}, cible: {point: vaisseau_mat, decalage: [20, -20, 0]}, haut: axe, champ: 50, referentiel: fixe}
+    etat: {date: 0}
+  - id: quai-des-navettes
+    nom: {fr: "Le quai des navettes", en: "The shuttle quay"}
+    resume: {fr: "D'après un récit de l'auteur : des navettes à coque d'eau partent d'ici sur trois câbles jaunes, à l'ombre du bouclier. Les lampes sont un ajout de ce projet.", en: "After a story by the author: shuttles with a hull of water leave from here on three yellow cables, in the shadow of the shield. The lamps are an addition by this project."}
+    element: navette
+    vue: {position: {point: quai, decalage: [6, 46, 36]}, cible: {point: quai, decalage: [-6, 13, -4]}, haut: axe, champ: 55, referentiel: fixe}
+    etat: {date: 0}
+  - id: station-du-bord
+    nom: {fr: "La station du bord", en: "The rim station"}
+    resume: {fr: "D'après un récit de l'auteur : au bord de la jupe, cette petite station pivote et lance les navettes vers le mât, devant la corolle.", en: "After a story by the author: at the rim of the skirt, this small station turns and launches the shuttles towards the mast, facing the corolla."}
+    element: navette
+    vue: {position: {point: station, decalage: [36, 46, 42]}, cible: {point: station, decalage: [5, 8, 0]}, haut: axe, champ: 50, referentiel: fixe}
+    etat: {date: 0}
+  - id: carriere-de-glace
+    nom: {fr: "La carrière de glace", en: "The ice quarry"}
+    resume: {fr: "Cent ans après le Départ, la face avant a déjà reculé de plus d'un kilomètre. La taille en gradins est une proposition de ce projet.", en: "A hundred years after Departure, the front face has already retreated by more than a kilometre. Cutting it in steps is a proposal by this project."}
+    element: bouclier_carburant
+    vue: {position: {point: face_glace, decalage: [1950, 1700, -2000]}, cible: {point: face_glace, decalage: [0, 300, -300]}, haut: axe, champ: 58, referentiel: fixe}
+    etat: {date: 100}
+  - id: corde-de-bois
+    nom: {fr: "Une corde de bois", en: "A rope of wood"}
+    resume: {fr: "Un toron coupé net : des fibres torsadées autour d'un canal d'eau, large d'un mètre et demi.", en: "A rope cut clean through: fibres twisted around a water channel a metre and a half wide."}
+    element: toron
+    vue: {position: {point: bloc_coupe, decalage: [6, -22, -46]}, cible: {point: bloc_coupe, decalage: [17, -25, -16]}, haut: interieur, champ: 50, referentiel: corps}
+    etat: {date: 0, ouverture: {longitude: 60, largeur: 60}}
+  - id: dans-un-peigne
+    nom: {fr: "Dans un peigne", en: "Inside a comb"}
+    resume: {fr: "Un mur de carbone creux, où passent l'eau, la lumière et les techniciens. Son intérieur est une proposition de ce projet.", en: "A hollow carbon wall for water, light and technicians. Its interior is a proposal by this project."}
+    element: peigne
+    vue: {position: {point: bloc_coupe, decalage: [-13, -25, -14]}, cible: {point: bloc_coupe, decalage: [2, -26, -11]}, haut: interieur, champ: 55, referentiel: corps}
+    etat: {date: 0, ouverture: {longitude: 60, largeur: 60}}
+  - id: brides
+    nom: {fr: "Les brides de bois", en: "The wooden braces"}
+    resume: {fr: "Dans le tunnel, des brides vivantes prolongent la paroi et reçoivent la poussée de la cage qui tourne avec elles.", en: "In the tunnel, living braces extend the wall and take the thrust from the cage that spins with them."}
+    element: cage_ecureuil
+    vue: {position: {polaire: [-2500, 330, 97]}, cible: {polaire: [-1650, 370, 75]}, haut: axe, champ: 65, referentiel: corps}
     etat: {date: 0}

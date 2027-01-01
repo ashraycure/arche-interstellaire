@@ -418,8 +418,8 @@ export function createInterface({ data, root, actions, qualities, start, prefere
     const site = (key: string): HTMLElement => h('a', { href: t(`${key}.adresse`), target: '_blank', rel: 'noopener' }, t(key));
     aboutBox.replaceChildren(h('header', { class: 'over' }, h('span', {}, t('titre')), closing), h('h2', { id: 'about-title' }, t('a_propos')), h('hr', { class: 'rule' }),
       h('div', { class: 'content columns' },
-        h('div', {}, h('p', { class: 'body lead' }, t('credit')), h('p', { class: 'body' }, t('a_propos.projet')), h('p', { class: 'body' }, site('fil')), h('p', { class: 'body' }, t('a_propos.choix')),
-          h('h3', {}, t('credits')), h('p', { class: 'body' }, t('credits.composants')), h('p', { class: 'body' }, h('a', { href: 'licences.txt', target: '_blank', rel: 'noopener' }, t('credits.licences')))),
+        h('div', {}, h('p', { class: 'body lead' }, t('credit')), h('p', { class: 'body' }, t('a_propos.projet')), h('p', { class: 'body' }, site('fil')), h('p', { class: 'body' }, t('a_propos.choix')), h('p', { class: 'body' }, t('a_propos.lumiere')),
+          h('h3', {}, t('credits')), h('p', { class: 'body' }, t('credits.composants')), h('p', { class: 'body' }, t('credits.etoiles')), h('p', { class: 'body' }, h('a', { href: 'licences.txt', target: '_blank', rel: 'noopener' }, t('credits.licences')))),
         h('div', {}, h('h3', {}, t('camera')), list('camera', ['tourner', 'deplacer', 'zoomer', 'regarder', 'recadrer']), h('h3', {}, t('dedans')), list('dedans', ['tourner', 'regarder']), h('h3', {}, t('clavier')), list('clavier', ['lecture', 'etapes', 'tourner', 'deplacer', 'regarder', 'zoomer', 'recadrer', 'vol', 'lieux', 'etiquettes', 'degagee', 'panneau', 'plein_ecran', 'fermer']),
           h('h3', {}, t('diagnostic')), h('p', { class: 'note' }, [`${viewer.engine} ${viewer.version}`, viewer.mode, viewer.adapter, t(`qualite.${quality}`), counters].filter(Boolean).join(' · ')))));
   }

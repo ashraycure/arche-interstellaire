@@ -66,15 +66,25 @@ export function createAnchors({ nomenclature }: Dataset, { size, parameters, cel
   const sliceRadius = (size.wallInnerRadius + R) / 2;
 
   /** Corps ouvert seulement : milieu d'une pièce du bloc de paroi, et points des deux tranches (x, r). */
-  const block = (part: string): AnchorCandidate => ({ kind: 'instance', part, frame: 'body', share: 0 });
+  const block = (part: string): AnchorCandidate => {
+    // Au milieu de la face perpendiculaire à l'axe, du côté de la poupe : celle où l'on voit les couches et le peigne. L'origine du bloc est un coin.
+    const { positions: p, vertexCount } = byId.get(part)!.shape(start, 'bas')[0].mesh, low = [Infinity, Infinity, Infinity], high = [-Infinity, -Infinity, -Infinity];
+    for (let i = 0; i < vertexCount; i++) for (let k = 0; k < 3; k++) { low[k] = Math.min(low[k], p[3 * i + k]); high[k] = Math.max(high[k], p[3 * i + k]); }
+    return { kind: 'instance', part, frame: 'body', share: 0, at: [low[0] - LIFT / 4, (low[1] + high[1]) / 2, (low[2] + high[2]) / 2] };
+  };
+  /** Au-dessus de la personne en scaphandre, à cette hauteur (m) : sur la passerelle, ce qui est à la longitude de la caméra est hors champ. */
+  const suit = (part: string, up: number): AnchorCandidate[] => {
+    const { anchors: a, count } = byId.get('walkway-suit')!.placement(start), r = Math.hypot(a[1], a[2]);
+    return count ? [{ kind: 'point', part, frame: 'body', position: [a[0], a[1] * (r - up) / r, a[2] * (r - up) / r] }] : [];
+  };
   const onSlices = (part: string, points: readonly (readonly [number, number])[]): AnchorCandidate[] => points.flatMap(([x, r]) => [0, 1 / 2].map((share): AnchorCandidate => ({ kind: 'instance', part, frame: 'body', share, at: [x, -r, LIFT] })));
   const capGap = capRadii.flatMap((r) => both((capOuterAt(r).x + capAirAt(r).x) / 2).map((x) => [x, r] as const));
 
   /** Éléments dont le milieu des exemplaires ne dirait rien : surfaces autour de l'axe, sol, toiles. */
   const special: Readonly<Record<string, () => readonly AnchorCandidate[]>> = {
     arche: () => hull, corps: () => [...hull, ...onTiles],
-    paroi: () => [...[0, L / 2, -L / 2].flatMap((x) => [-1, 1].map((side) => ring('hull-slices', x, (s) => (s.opening.width > 0 ? sliceRadius : NaN), false, (s) => s.opening.longitude + side * s.opening.width / 2))), ...hull],
-    paroi_perimetrique: () => hull,
+    paroi: () => [block('block-sections'), ...[0, L / 2, -L / 2].flatMap((x) => [-1, 1].map((side) => ring('hull-slices', x, (s) => (s.opening.width > 0 ? sliceRadius : NaN), false, (s) => s.opening.longitude + side * s.opening.width / 2))), ...hull],
+    paroi_perimetrique: () => [...hull, ...suit('hull', (parameters.number('passerelle.hauteur') * 3) / 4)],
     toron: () => [block('block-strands'), ...onSlices('hull-slices', [0, L / 2, -L / 2].map((x) => [x, sliceRadius]))],
     epiderme: () => [block('block-skin'), ...onSlices('skin-slices', [0, L / 2, -L / 2].map((x) => [x, R]))],
     interparoi: () => onSlices('gap-slices', capGap), peigne: () => [block('block-comb'), ...onSlices('comb-slices', capGap)], cavalier: () => [block('block-riders')],
@@ -82,12 +92,12 @@ export function createAnchors({ nomenclature }: Dataset, { size, parameters, cel
     voile_ciel: () => capRadii.flatMap((r) => both(capAirAt(r).x - LIFT).map((x) => ring('sky-veil', x, r))),
     paroi_axiale: () => both((size.sourceHalf + size.neckHalf) / 2).map((x) => ring('column-air', x, size.neckAirRadius + LIFT)),
     col: () => both(size.neckHalf * 0.9).map((x) => ring('neck', x, size.neckRadius - LIFT, true)),
-    passerelle: walkways,
+    passerelle: () => [...walkways(), ...suit('walkway-suit', LIFT)],
     moyeu: () => [...both(size.hubHalf + LIFT).map((x) => ring('hub', x, (size.hubInner + size.hubOuter) / 2)), ring('hub', 0, size.hubInner - LIFT, true)],
     chemise_eau: () => both(size.hubHalf + LIFT).map((x) => ring('water-jacket', x, size.hubOuter - size.jacket / 2)),
     source_lumineuse: () => [0, size.sourceHalf / 2, -size.sourceHalf / 2].map((x) => ring('inner-sun', x, sourceRadius(x) + LIFT)),
     // Au milieu d'un tube, pas dans un vide entre deux.
-    mat: () => { const beams = parameters.number('mat.nombre_poutres'); return [0.9, 1 / 2].flatMap((t) => both(size.mastLength * t)).flatMap((x) => Array.from({ length: beams }, (_, k) => ring('mast', x, mastRadius(x), false, () => 360 * k / beams))); },
+    mat: () => { const beams = parameters.number('mat.nombre_poutres'); return [0.9, 1 / 2, 1 / (parameters.number('mat.nombre_colliers') + 1)].flatMap((t) => both(size.mastLength * t)).flatMap((x) => Array.from({ length: beams }, (_, k) => ring('mast', x, mastRadius(x), false, () => 360 * k / beams))); },
     petale: petals, corolle: petals,
     bouclier_eau: () => [skirt, cone], jupe: () => [skirt], cone_arriere: () => [cone], bouclier_carburant: () => iceRings,
     sol: () => onTiles, plateforme: () => onTiles, sol_naturel: () => onTiles, ecosysteme: () => onTiles,

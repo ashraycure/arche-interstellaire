@@ -22,11 +22,11 @@ elements:
     parametres: [petale.longueur, petale.petit_cote, petale.grand_cote, petale.nombre_hexagones]
   - id: moteur
     nom: {fr: "Les moteurs", en: "The engines"}
-    resume: {fr: "Près de cent mille alvéoles où des charges de fusion explosent une à une. L'intérieur des puits, vu de près, est une proposition de ce projet.", en: "Nearly a hundred thousand cells in which fusion charges explode one by one. The inside of the wells, seen up close, is this project's suggestion."}
+    resume: {fr: "Près de cent mille alvéoles où des charges de fusion explosent une à une. L'intérieur des puits, vu de près, est une proposition de ce projet.", en: "Nearly a hundred thousand cells in which fusion charges explode one by one. The inside of the wells, seen up close, is a proposal by this project."}
     parametres: [moteur.ouverture, moteur.puissance]   # moteur.nombre (93 312) est un ordre de grandeur : il se dit dans le résumé, arrondi
   - id: tuyere_magnetique
     nom: {fr: "La tuyère magnétique", en: "The magnetic nozzle"}
-    resume: {fr: "Le champ magnétique qui retient chaque explosion et dirige le jet. Ses anneaux de bobines sont une proposition de ce projet : l'auteur n'en donne pas la forme.", en: "The magnetic field that holds each explosion and steers the jet. Its rings of coils are this project's suggestion: the author does not describe their shape."}
+    resume: {fr: "Le champ magnétique qui retient chaque explosion et dirige le jet. Ses anneaux de bobines sont une proposition de ce projet : l'auteur n'en donne pas la forme.", en: "The magnetic field that holds each explosion and steers the jet. Its rings of coils are a proposal by this project: the author does not describe their shape."}
     parametres: [moteur.ouverture]
   - id: bouclier_eau
     nom: {fr: "Le bouclier d'eau", en: "The water shield"}
