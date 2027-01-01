@@ -18,7 +18,7 @@ const listed = (changes: readonly string[]): ReadonlySet<string> => new Set([...
  * - Chapes des haubans de la corolle : pendant que les câbles rentrent ou ressortent, elles glissent avec leur bout et traversent ce qui s'y
  *   trouve. Les haubans seront repris un à un à l'étape P6.
  */
-const MOVING_CLEVISES = new Set(['skirt', 'stay-spacers', 'mast-tip-collars', 'water-shield-ribs'].map((id) => pairName('stay-fittings', id)));
+const MOVING_CLEVISES = new Set([pairName('stay-fittings', 'skirt')]);
 /** - Ligne des navettes : repliée au bord libre de la jupe, elle s'y réduit à rien, et finit plus petite que la nervure qui la porte. */
 const LINE = ['shuttle-quay', 'shuttle-station', 'line-gantries', 'line-cables', 'quay-rails', 'service-lights', 'service-shuttle-frames', 'service-shuttle-shells'], ON_RIB = [...LINE, 'water-shield-ribs'];
 const folding = (from: Ark, flip: number): boolean => ['shuttle-quay', 'line-gantries'].some((id) => { const { scales, count } = partOf(id, from).placement({ ...from.voyageState('b'), flip }); return Array.from({ length: count }, (_, k) => scales[3 * k]).some((s) => s < 1); });
