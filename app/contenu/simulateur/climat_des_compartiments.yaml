@@ -1,0 +1,27 @@
+id: climat_des_compartiments
+nom: {fr: "Régler le climat", en: "Setting the climate"}
+question: {fr: "Quelle température fait-il dans chaque compartiment ?", en: "How warm is it in each compartment?"}
+resume: {fr: "Les voiles séparent un monde chaud d'un monde froid. La température dépend de la lumière reçue, de la chaleur rayonnée et des échanges d'air.", en: "The veils part a warm world from a cold one. Temperature depends on the light received, the heat radiated and the air exchanged."}
+domaine: climat
+entrees:
+  - {id: source_lumineuse.eclairement_jour, min: 10, max: 1400, unite: "W/m²", pas: 10}
+  - {id: compartiment_climatique.temperature_chaud, min: 0, max: 50, unite: "°C", pas: 1}
+  - {id: compartiment_climatique.temperature_froid, min: -40, max: 20, unite: "°C", pas: 1}
+intermediaires: []
+sorties:
+  - id: temperature_tempere
+    nom: {fr: "Température du compartiment tempéré", en: "Temperature of the temperate compartment"}
+    unite: "°C"
+    expression: ""
+    confiance: deduit
+calcul: |
+  Pour chaque compartiment : lumière reçue (source_lumineuse.profil_eclairement) + infrarouge échangé avec le sol d'en face à travers les voiles - chaleur emportée par l'eau vers la coque - échange avec les voisins = 0. Résoudre les trois températures.
+effets_visibles: []
+calques_lies: [temperature_des_zones, temperature_de_l_air]
+limites: {fr: "Les températures affichées ailleurs sont des objectifs, pas des résultats de calcul.", en: "The temperatures shown elsewhere are targets, not computed results."}
+confiance: deduit
+etat: a_modeliser
+manque: "La part d'infrarouge que les voiles réfléchissent, leur isolation, et la chaleur prise par l'eau dans chaque compartiment."
+priorite: 2
+documents: ["07-climat-et-vivant.md#2-trois-compartiments", "07-climat-et-vivant.md#ce-quils-font"]
+note: ""

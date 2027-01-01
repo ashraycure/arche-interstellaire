@@ -17,7 +17,7 @@ Il avance en deux temps :
 
 Pour découvrir l'arche, le plus simple est le [descriptif technique illustré](docs/descriptif/arche-descriptif-technique.pdf) (PDF, 24 pages).
 
-La documentation technique complète est écrite : commencer par la [vue d'ensemble](docs/arche/01-vue-d-ensemble.md). Elle est validée ; la prochaine étape est le choix de la technologie 3D. L'état courant est tenu dans [`docs/projet/ETAT.md`](docs/projet/ETAT.md).
+La documentation technique complète est écrite : commencer par la [vue d'ensemble](docs/arche/01-vue-d-ensemble.md). Elle est validée. L'application 3D en est à sa maquette : toute l'arche à ses cotes, en formes simples, avec un premier parcours guidé ([comment la lancer](app/LISEZMOI.md)) ; le détail de l'extérieur, puis de l'intérieur, vient ensuite. L'état courant est tenu dans [`docs/projet/ETAT.md`](docs/projet/ETAT.md).
 
 ## Contenu du dépôt
 
@@ -28,7 +28,8 @@ La documentation technique complète est écrite : commencer par la [vue d'ensem
 | [`docs/descriptif/`](docs/descriptif/arche-descriptif-technique.pdf) | descriptif technique illustré, en PDF |
 | `sources/` | archive du fil et de ses médias, et ce qui en est extrait |
 | `outils/` | scripts de collecte, d'extraction et de calcul |
-| `app/` | application web 3D (à venir) |
+| [`app/`](app/LISEZMOI.md) | application web 3D : maquette jouable, contenu en fichiers texte |
+| `prototypes/` | prototypes jetables des essais de technologie |
 
 Les règles de travail du projet sont dans [`CLAUDE.md`](CLAUDE.md).
 

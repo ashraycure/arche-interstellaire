@@ -265,6 +265,20 @@ Perpendiculaires au pétale, les jets partiraient à 60° de l'axe et la moitié
 
 Sources : t42071033-063, sp-686-022
 
+### propulsion-q11 (pour le projet)
+
+**Pendant le passage de la corolle à la proue, comment les moteurs se retrouvent-ils tournés vers l'avant, et comment les pétales franchissent-ils la jupe du bouclier d'eau ?**
+
+Le pivot de 120° autour du petit bord (propulsion-q10) met chaque pétale à sa place, mais pas dans le bon sens. En poupe, la face des moteurs regarde vers l'arrière et vers l'axe ; après le pivot, elle regarde encore vers l'arrière, et vers l'extérieur. La position voulue est l'image de la première dans un miroir, ce qu'aucun pivot dans ce plan ne donne. De plus, la jupe, à 60° de l'axe, est sur le chemin du pétale, qui balaie tous les angles de 30° à 150°. La maquette fait provisoirement tourner chaque pétale d'un demi-tour sur sa longueur, quand il est presque perpendiculaire à l'axe, et vide le bouclier d'eau pendant le passage. En 2006, l'auteur écrivait que les panneaux de la corolle « peuvent pivoter sur leur axe radial », puis basculer « en position symétrique vers l'avant » : le projet y lit ce demi-tour, sans certitude, car la corolle a changé depuis. Le même point est à lui demander avec propulsion-q03.
+
+- demi-tour de chaque pétale sur sa longueur, comme dans la maquette
+- pétale sans demi-tour, chaque moteur retourné dans sa maille du filet
+- moteurs démontés puis remontés face vers l'avant ; le schéma de 2015 à 2026 parle de démontage, sans dire la face
+- pour la jupe : bouclier d'eau vidé pendant le passage, comme dans la maquette
+- pour la jupe : pétales d'abord reculés derrière elle, puis passés au-delà de ses 7230 m de rayon
+
+Sources : t49830828-006, t7640805-121, t7640805-122, t74653641-078, t55774363-046
+
 ## Carburant, fusion et bilan de masse
 
 ### carburant-q01 (pour l'auteur)
@@ -303,6 +317,30 @@ Sources : t74653641-035, t74653641-037
 **Les 20 Gt comprennent-elles la corolle, le mât, les câbles et le bouclier d'eau ?**
 
 Paroi, océan, atmosphère et Moyeu suffisent à faire 20 Gt. Le bâti de 3,1 Gt (2011) inclut le mât et la câblerie, mais aucune masse de moteurs ni de corolle n'est donnée depuis 2006. S'y ajoutent les 2,9 Gt de bore 10, un septième des 20 Gt. Sans réponse, le projet n'affiche pas de masse pour ces pièces.
+
+### carburant-q06 (pour l'auteur)
+
+**Quelle perte d'eau l'arche peut-elle supporter sur un voyage de 1720 ans, et à quel taux faut-il la tenir ?**
+
+À 1 % par siècle, l'arche perdrait 16 % de sa masse vers Epsilon Eridani, plus que le dixième jugé dangereux en 2008 et que les « quelques pour cent » de 2023 (carburant-c15). Sans réponse, le simulateur montre le calcul avec ces valeurs et laisse le visiteur changer le taux.
+
+- un taux plus bas, d'environ 0,2 % par siècle
+- une perte compensée par la glace du bouclier
+- un seuil plus élevé
+
+Sources : t30749718-015, t14471860-004, t69540632-009, t55774363-017
+
+### carburant-q07 (pour l'auteur)
+
+**Les 1,9 Gt d'« eau lumineuse » de 2012 sont-elles l'eau du canal central des torons ?**
+
+C'est la lecture du projet. Avec un canal de 1,5 m et 860 000 km de torons, longueur calculée par le projet, les canaux centraux contiennent 1,5 Gt ; les petits canaux, dont la taille n'est pas donnée, peuvent faire la différence. Sans réponse, on garde 1,9 Gt.
+
+- le canal central seul
+- tous les canaux du toron
+- une autre eau
+
+Sources : t31320566-052, t34629892-002
 
 ## Énergie de bord et évacuation de la chaleur
 
@@ -412,6 +450,18 @@ Le préavis passe à 67 millions de km, le double de la portée du radar de prou
 - accepter 6 h
 
 Sources : fs-4537064-022, t74653641-059, t17527282-083
+
+### protection-q08 (pour l'auteur)
+
+**Les fonds du corps protègent-ils assez du rayonnement cosmique, avec deux fois 8 m de torons au lieu des 50 m du cylindre ?**
+
+D'après ses cotes, un fond n'oppose que 13 t/m², contre 65 vers le sol et 10 pour l'atmosphère terrestre. L'auteur raisonne avec les 50 m de paroi, l'océan et la glace de l'avant, sans chiffrer les fonds à part. Le bloc de glace couvre le fond avant jusqu'à la fin du vol libre ; au freinage il est en poupe. Sans réponse, le calque montre les 13 t/m² et les compare à la Terre.
+
+- oui, l'équivalent de l'atmosphère suffit
+- les fonds sont plus épais que 2 × 8 m
+- une protection de plus est prévue
+
+Sources : sp-1316-049, sp-1316-052, t66225992-004, fs-3596452-004
 
 ## Construction, croissance et précurseurs
 

@@ -1,0 +1,182 @@
+# Calques de données : domaine « vie ». Format et conventions : LISEZMOI.md
+domaine: vie
+calques:
+  - id: densite_de_population
+    nom: {fr: "Où vivent les habitants", en: "Where people live"}
+    resume: {fr: "Le nombre d'habitants par kilomètre carré, en ville et dans la campagne.", en: "How many people live per square kilometre, in town and in the countryside."}
+    grandeur: "densité de population"
+    unite: "hab/km²"
+    support: hexagones
+    valeurs:
+      - {id: moyenne, nom: {fr: "Moyenne du sol", en: "Average over the ground"}, expression: "{population.effectif} / {corps.surface_sol}", controle: {ou: {}, valeur: 160, tolerance: 0.01, parametre: population.densite}}
+      - {id: ville, nom: {fr: "Kaluga, si tous y logeaient", en: "Kaluga, if everyone stayed there"}, expression: "{population.effectif} / {plateforme.surface}", controle: {ou: {}, valeur: 83300, tolerance: 0.02}}
+      - {id: campagne, nom: {fr: "Terrains habités, si tous y logeaient", en: "Settled land, if everyone stayed there"}, expression: "1 / {population.logement_terrain}", controle: {ou: {}, valeur: 2270, tolerance: 0.01}}
+    parametres:
+      - corps.surface_sol
+      - plateforme.surface
+      - population.densite
+      - population.effectif
+      - population.logement_terrain
+    condition: ""
+    echelle: {min: 100, max: 100000.0, forme: sequentielle, graduation: logarithmique}
+    confiance: deduit
+    etat: partiel
+    manque: "La répartition entre la ville et la campagne, et l'emplacement des hameaux (sol-l09)."
+    priorite: 1
+    documents: ["17-population-et-vie-a-bord.md#combien-dhabitants", "17-population-et-vie-a-bord.md#où-lon-habite"]
+    note: "Chacun a un logement en ville, un à la campagne et une cabine au Moyeu : les deux dernières valeurs sont des maximums, pas des effectifs présents."
+
+  - id: generations
+    nom: {fr: "Générations successives", en: "Successive generations"}
+    resume: {fr: "Le nombre de générations nées depuis le départ.", en: "How many generations have been born since departure."}
+    grandeur: "nombre de générations"
+    unite: ""
+    support: temps
+    variables:
+      - {id: annee, nom: "années depuis l'allumage des moteurs", unite: an, de: 0, a: "{trajet.duree}"}
+    expression: "annee / {population.duree_generation}"
+    parametres:
+      - population.duree_generation
+      - proxima.generations
+      - trajet.duree
+      - trajet.generations
+    condition: ""
+    echelle: {min: 0, max: 63, forme: sequentielle}
+    controle: {ou: {annee: 1720}, valeur: 63, tolerance: 0.02, parametre: trajet.generations}
+    autres_controles:
+      - {ou: {annee: 937}, valeur: 34, tolerance: 0.02, parametre: proxima.generations}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["17-population-et-vie-a-bord.md#les-générations-du-voyage"]
+    note: ""
+
+  - id: origine_de_la_nourriture
+    nom: {fr: "D'où vient la nourriture", en: "Where food comes from"}
+    resume: {fr: "Neuf dixièmes des repas viennent des algues du Moyeu, le reste de la nature.", en: "Nine tenths of the food comes from algae grown in the hub, the rest from the wild."}
+    grandeur: "part de la ration"
+    unite: "%"
+    support: piece
+    valeurs:
+      - {id: chemise_eau, nom: {fr: "Chemise d'eau du Moyeu", en: "Water jacket of the hub"}, expression: "{alimentation.part_base}", controle: {ou: {}, valeur: 90, tolerance: 0.01, parametre: alimentation.part_base}}
+      - {id: complements, nom: {fr: "Milieux sauvages, parois et vergers", en: "Wild areas, walls and orchards"}, expression: "1 - {alimentation.part_base}", controle: {ou: {}, valeur: 10, tolerance: 0.01}}
+    parametres:
+      - alimentation.complements
+      - alimentation.part_base
+    condition: ""
+    echelle: {min: 0, max: 100, forme: sequentielle}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["17-population-et-vie-a-bord.md#des-algues-autour-du-moyeu"]
+    note: "Le partage des 10 % entre cueillette, pêche, faune des parois et vergers n'est pas donné."
+
+  - id: poids_en_cabine
+    nom: {fr: "Votre poids en cabine", en: "Your weight in a cabin"}
+    resume: {fr: "En roulant dans le sens de la rotation, on pèse un quart de plus ; en sens inverse, un quart de moins.", en: "Travelling with the spin makes you a quarter heavier; against it, a quarter lighter."}
+    grandeur: "pesanteur apparente"
+    unite: g0
+    support: piece
+    valeurs:
+      - {id: vers_est, nom: {fr: "Vers l'est, avec la rotation", en: "Eastward, with the spin"}, expression: "({corps.vitesse_angulaire} * {corps.rayon} + {transports_internes.vitesse_max})**2 / {corps.rayon}", controle: {ou: {}, valeur: 1.25, tolerance: 0.01}}
+      - {id: nord_sud, nom: {fr: "Du nord au sud", en: "North to south"}, expression: "{corps.vitesse_angulaire}**2 * {corps.rayon}", controle: {ou: {}, valeur: 1.0, tolerance: 0.02, parametre: corps.pesanteur_sol}}
+      - {id: vers_ouest, nom: {fr: "Vers l'ouest, contre la rotation", en: "Westward, against the spin"}, expression: "({corps.vitesse_angulaire} * {corps.rayon} - {transports_internes.vitesse_max})**2 / {corps.rayon}", controle: {ou: {}, valeur: 0.754, tolerance: 0.01}}
+    parametres:
+      - corps.pesanteur_sol
+      - corps.rayon
+      - corps.sens_rotation
+      - corps.vitesse_angulaire
+      - transports_internes.vitesse_max
+    condition: ""
+    echelle: {min: 0.7, max: 1.3, forme: divergente, centre: 1}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["17-population-et-vie-a-bord.md#les-cabines", "02-geometrie-et-rotation.md#coriolis"]
+    note: "Calcul du projet, à 100 km/h, la vitesse donnée par l'auteur, qui ne parle pas de cet effet."
+
+  - id: reseau_de_cabines
+    nom: {fr: "Réseau des lignes de cabines", en: "Network of cabin lines"}
+    resume: {fr: "Les lignes de cabines suspendues qui relient les lieux habités, sans aucune route.", en: "The suspended cabin lines linking inhabited places, with no roads at all."}
+    grandeur: "type de ligne"
+    unite: ""
+    support: sol
+    donnee: "transports_internes.trace_principal et trace_secondaire"
+    categories:
+      - {id: principale, nom: {fr: "Ligne de l'Euphrate, sur ses deux rives", en: "Euphrates line, along both banks"}, parametre: reseau_fluvial.trace}
+      - {id: bordure_nord, nom: {fr: "Ligne de la paroi nord", en: "North wall line"}}
+      - {id: bordure_sud, nom: {fr: "Ligne de la paroi sud", en: "South wall line"}}
+      - {id: branches, nom: {fr: "Branches vers les lieux habités", en: "Branches to inhabited places"}}
+      - {id: moyeu, nom: {fr: "Téléphériques du Moyeu", en: "Cable cars to the hub"}}
+    parametres:
+      - reseau_fluvial.trace
+      - transports_internes.liaison_moyeu
+      - transports_internes.longueur_moyeu
+      - transports_internes.portee_cables
+      - transports_internes.trace_principal
+      - transports_internes.trace_secondaire
+    condition: ""
+    echelle: {forme: categories}
+    confiance: extrapole
+    etat: partiel
+    manque: "Le tracé des branches, la place des stations et des hameaux, et le passage des reliefs et des voiles (vie-q03)."
+    priorite: 1
+    documents: ["17-population-et-vie-a-bord.md#le-tracé"]
+    note: "Trois lignes est-ouest et une branche par milieu habité : choix du projet (vie-q05)."
+
+  - id: temps_de_trajet
+    nom: {fr: "Temps de trajet depuis la ville", en: "Travel time from the town"}
+    resume: {fr: "Le temps qu'il faut en cabine pour rejoindre Kaluga : neuf minutes au plus loin.", en: "How long it takes to reach Kaluga by cabin: nine minutes from the farthest side."}
+    grandeur: "durée de trajet"
+    unite: min
+    support: sol
+    variables:
+      - {id: ecart, nom: "écart de longitude avec la ville", unite: "°", de: -180, a: 180}
+      - {id: dx, nom: "écart nord-sud avec la ville", unite: m, de: -5570, a: 4430}
+    expression: "sqrt(({corps.rayon} * ecart)**2 + dx**2) / {transports_internes.vitesse_max}"
+    parametres:
+      - corps.rayon
+      - transports_internes.duree_max
+      - transports_internes.vitesse_max
+      - ville.position
+    condition: ""
+    echelle: {min: 0, max: 10, forme: sequentielle}
+    controle: {ou: {ecart: 180, dx: 0}, valeur: 9, tolerance: 0.05, parametre: transports_internes.duree_max}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["17-population-et-vie-a-bord.md#les-cabines"]
+    note: "En ligne droite sur le sol et sans arrêt : c'est un minimum, le réseau réel n'étant pas tracé. L'auteur compte 15 km pour un demi-tour, le calcul 15,7."
+
+  - id: usages_du_moyeu
+    nom: {fr: "Ce que contient le Moyeu", en: "What the hub contains"}
+    resume: {fr: "Cultures d'algues, cabines, arche de Noé, ateliers et centrales, du bord vers l'axe.", en: "Algae farms, cabins, Noah's ark, workshops and power plants, from the rim to the axis."}
+    grandeur: "usage des niveaux"
+    unite: ""
+    support: piece
+    donnee: "ordre ci-dessus, du bord vers l'axe"
+    categories:
+      - {id: cultures, nom: {fr: "Chemise d'eau : algues et nourriture", en: "Water jacket: algae and food"}, pieces: [chemise_eau]}
+      - {id: cabines, nom: {fr: "Cabines", en: "Cabins"}, pieces: [locaux_moyeu]}
+      - {id: arche_de_noe, nom: {fr: "Arche de Noé : réserve d'espèces", en: "Noah's ark: species reserve"}, pieces: [arche_de_noe]}
+      - {id: ateliers, nom: {fr: "Ateliers et industrie", en: "Workshops and industry"}, pieces: [industrie]}
+      - {id: centrales, nom: {fr: "Centrales à fusion", en: "Fusion plants"}, pieces: [centrale_fusion]}
+    parametres:
+      - arche_de_noe.emplacement
+      - centrale_fusion.emplacement
+      - chemise_eau.role
+      - industrie.lieu
+      - moyeu.nombre_niveaux
+      - population.cabines_part_moyeu
+    condition: ""
+    echelle: {forme: categories}
+    confiance: extrapole
+    etat: partiel
+    manque: "Le nombre de niveaux donné à chaque usage (vie-l04)."
+    priorite: 1
+    documents: ["17-population-et-vie-a-bord.md#le-moyeu", "11-energie-et-chaleur.md#la-chemise-deau-du-moyeu"]
+    note: ""

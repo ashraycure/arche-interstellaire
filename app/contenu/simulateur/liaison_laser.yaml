@@ -1,0 +1,115 @@
+id: liaison_laser
+nom: {fr: "Parler à la Terre", en: "Talking to Earth"}
+question: {fr: "Quel débit passe encore à dix années-lumière ?", en: "What data rate still gets through at ten light-years?"}
+resume: {fr: "Un laser d'un mégawatt porte à dix années-lumière autant qu'un vieux modem. La réponse, elle, met vingt ans à revenir.", en: "A one-megawatt laser carries as much as an old modem across ten light-years. The reply, however, takes twenty years to come back."}
+domaine: liaisons
+entrees:
+  - {id: communications.puissance, min: 0.0001, max: 100000, unite: "MW", pas: 0.1}
+  - {id: communications.longueur_onde, min: 0.1, max: 100, unite: "µm", pas: 0.1}
+  - {id: communications.rayon_faisceau_emission, min: 0.01, max: 1000, unite: "m", pas: 0.1}
+  - {id: communications.surface_reception, min: 1, max: 1000000000, unite: "m²", pas: 1}
+  - {id: communications.photons_par_impulsion, min: 1, max: 1000, unite: "", pas: 1}
+  - {id: trajet.distance, min: 0.001, max: 1000, unite: "al", pas: 0.05}
+  - {id: population.effectif, min: 1000, max: 1000000, unite: "hab", pas: 1000}
+variables:
+  - id: part_utile
+    nom: {fr: "part du débit théorique qui passe vraiment", en: "share of the theoretical rate that really gets through"}
+    unite: "%"
+    min: 1
+    max: 100
+    defaut: 28.57
+    origine: deduit
+choix:
+  - id: destination
+    nom: {fr: "distance", en: "distance"}
+    defaut: epsilon_eridani
+    options:
+      - id: epsilon_eridani
+        nom: {fr: "Epsilon Eridani", en: "Epsilon Eridani"}
+        parametres: {}
+      - id: proxima
+        nom: {fr: "Proxima", en: "Proxima"}
+        parametres: {trajet.distance: "{proxima.distance}"}
+      - id: une_annee_lumiere
+        nom: {fr: "une année-lumière", en: "one light-year"}
+        parametres: {trajet.distance: 1}
+intermediaires:
+  - id: divergence
+    nom: {fr: "angle d'ouverture du faisceau", en: "opening angle of the beam"}
+    unite: "rad"
+    expression: "{communications.longueur_onde} / (pi * {communications.rayon_faisceau_emission})"
+  - id: eclairement
+    nom: {fr: "lumière reçue au centre du faisceau", en: "light received at the centre of the beam"}
+    unite: "W/m²"
+    expression: "2 * {communications.puissance} / (pi * (divergence * {trajet.distance})**2)"
+sorties:
+  - id: debit_utile
+    nom: {fr: "Débit utile", en: "Useful data rate"}
+    unite: "bit/s"
+    expression: "debit_theorique * part_utile"
+    parametre: communications.debit_destination
+    controle: {valeur: 91000, tolerance: 0.05, origine: parametre}
+    confiance: deduit
+  - id: debit_theorique
+    nom: {fr: "Débit théorique", en: "Theoretical data rate"}
+    unite: "bit/s"
+    expression: "eclairement * {communications.surface_reception} * {communications.longueur_onde} / (6.62607e-34 * c) / {communications.photons_par_impulsion}"
+    controle: {valeur: 320500, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: rayon_faisceau
+    nom: {fr: "Rayon du faisceau à l'arrivée", en: "Radius of the beam on arrival"}
+    unite: "km"
+    expression: "divergence * {trajet.distance}"
+    controle: {valeur: 31620000, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: delai_aller
+    nom: {fr: "Temps que met un message", en: "Time a message takes"}
+    unite: "an"
+    expression: "{trajet.distance} / c"
+    parametre: communications.delai_aller
+    controle: {valeur: 10.5, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: delai_reponse
+    nom: {fr: "Temps avant d'avoir la réponse", en: "Time before the reply arrives"}
+    unite: "an"
+    expression: "2 * delai_aller"
+    parametre: communications.delai_reponse
+    controle: {valeur: 21, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: duree_photo
+    nom: {fr: "Temps pour envoyer une photo de 2 mégaoctets", en: "Time to send a 2-megabyte photo"}
+    unite: "s"
+    expression: "1.6e7 / debit_utile"
+    controle: {valeur: 174.7, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: photos_par_an_par_habitant
+    nom: {fr: "Photos par habitant et par an", en: "Photos per inhabitant per year"}
+    unite: ""
+    expression: "an / duree_photo / {population.effectif}"
+    controle: {valeur: 3.612, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+controles:
+  - attendu:
+      debit_utile: {valeur: 550000, tolerance: 0.05, parametre: communications.debit_proxima}
+      delai_aller: {valeur: 4.25, tolerance: 0.01, parametre: communications.delai_aller_proxima}
+    choix: {destination: "proxima"}
+  - attendu:
+      debit_theorique: {valeur: 35000000, tolerance: 0.03, parametre: communications.debit_theorique_1al}
+      debit_utile: {valeur: 10000000, tolerance: 0.03, parametre: communications.debit_1al}
+    choix: {destination: "une_annee_lumiere"}
+  - attendu:
+      debit_utile: {valeur: 1000000, tolerance: 0.03, parametre: communications.debit_100al}
+    entrees: {trajet.distance: 100, communications.puissance: 1000}
+  - attendu:
+      rayon_faisceau: {valeur: 30000000, tolerance: 0.01, parametre: communications.rayon_faisceau_10al}
+    entrees: {trajet.distance: 10}
+effets_visibles:
+  - {fr: "Le faisceau part vers la Terre et s'élargit, hors échelle.", en: "The beam leaves for Earth and widens, not to scale."}
+calques_lies: [debit_vers_la_terre, delai_des_messages, eclairement_du_laser, faisceau_laser]
+limites: {fr: "Visée parfaite. Les pertes et le bruit sont pris dans le rapport entre les 35 et les 10 Mbit/s de l'auteur.", en: "Perfect aim. Losses and noise are taken from the ratio between the author's 35 and 10 Mbit/s."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["18-liaisons-et-vaisseaux-annexes.md#combien-dinformation-passe", "18-liaisons-et-vaisseaux-annexes.md#le-faisceau-laser"]
+note: "Calcul d'un participant, adopté par l'auteur le jour même."

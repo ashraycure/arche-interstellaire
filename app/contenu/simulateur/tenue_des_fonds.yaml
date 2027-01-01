@@ -1,0 +1,54 @@
+id: tenue_des_fonds
+nom: {fr: "Torons pendus dans les fonds", en: "Ropes hanging in the end walls"}
+question: {fr: "Un câble de bois de plusieurs kilomètres se porte-t-il lui-même ?", en: "Can a wooden cable several kilometres long carry itself?"}
+resume: {fr: "Dans les fonds du corps, chaque toron pend du centre vers le sol sous son propre poids. Comme la pesanteur s'annule au centre, l'effort est deux fois moindre que sur Terre.", en: "In the end walls each rope hangs from the centre to the ground under its own weight. As gravity fades towards the centre, the load is half what it would be on Earth."}
+domaine: paroi
+entrees:
+  - {id: corps.rayon, min: 1000, max: 50000, unite: "m", pas: 100}
+  - {id: corps.rayon_col, min: 50, max: 900, unite: "m", pas: 10}
+  - {id: paroi.densite, min: 300, max: 2000, unite: "kg/m³", pas: 10}
+  - {id: corps.periode_rotation, min: 60, max: 600, unite: "s", pas: 1}
+  - {id: toron.resistance_traction, min: 50, max: 5000, unite: "MPa", pas: 10}
+intermediaires:
+  - id: omega
+    nom: {fr: "vitesse angulaire", en: "angular speed"}
+    unite: "rad/s"
+    expression: "2 * pi / {corps.periode_rotation}"
+sorties:
+  - id: contrainte
+    nom: {fr: "Traction en haut du toron", en: "Tension at the top of the rope"}
+    unite: "MPa"
+    expression: "{paroi.densite} * omega**2 * ({corps.rayon}**2 - {corps.rayon_col}**2) / 2"
+    parametre: paroi_radiale.contrainte
+    controle: {valeur: 19, tolerance: 0.03, origine: parametre}
+    confiance: deduit
+  - id: coefficient
+    nom: {fr: "Coefficient de sécurité", en: "Safety factor"}
+    unite: ""
+    expression: "{toron.resistance_traction} / contrainte"
+    controle: {valeur: 20.64, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: portee_equivalente
+    nom: {fr: "Longueur équivalente pendue sur Terre", en: "Equivalent length hanging on Earth"}
+    unite: "m"
+    expression: "({corps.rayon} - {corps.rayon_col}) / 2"
+    parametre: paroi_radiale.portee_equivalente
+    controle: {valeur: 2250, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: pression_eau
+    nom: {fr: "Pression de l'eau en bas du toron", en: "Water pressure at the bottom of the rope"}
+    unite: "bar"
+    expression: "1000 * omega**2 * {corps.rayon}**2 / 2"
+    parametre: toron.pression_max
+    controle: {valeur: 250, tolerance: 0.03, origine: parametre}
+    confiance: source
+effets_visibles:
+  - {fr: "La couleur de contrainte change le long des torons des fonds.", en: "The stress colour changes along the ropes of the end walls."}
+calques_lies: [contrainte_fonds, pression_eau_torons]
+limites: {fr: "Toron droit, du sol au col. La forme réelle, bombée, est plus longue.", en: "A straight rope, from the ground to the neck. The real, curved shape is longer."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["03-paroi-et-structure.md#la-forme--un-drap-mouillé", "03-paroi-et-structure.md#les-chiffres", "11-energie-et-chaleur.md#dans-les-parois"]
+note: ""

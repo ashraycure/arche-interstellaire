@@ -1,0 +1,65 @@
+id: pesanteur_propre
+nom: {fr: "Tourner autour de l'arche", en: "Orbiting the Ark"}
+question: {fr: "L'arche attire-t-elle ce qui l'approche ?", en: "Does the Ark pull in what comes near?"}
+resume: {fr: "Quatre cents milliards de tonnes attirent à peine : on ferait le tour de l'arche en orbite au pas d'un marcheur.", en: "Four hundred billion tonnes barely pull at all: you could orbit the Ark at walking pace."}
+domaine: geometrie
+entrees:
+  - {id: arche.masse_depart, min: 1, max: 10000, unite: "Gt", pas: 1}
+variables:
+  - id: distance
+    nom: {fr: "distance au centre de l'arche", en: "distance from the centre of the Ark"}
+    unite: "km"
+    min: 10
+    max: 1000
+    defaut: 10
+    origine: choix
+choix:
+  - id: moment
+    nom: {fr: "moment du voyage", en: "stage of the voyage"}
+    defaut: depart
+    options:
+      - id: depart
+        nom: {fr: "départ", en: "departure"}
+        parametres: {}
+      - id: vol_libre
+        nom: {fr: "vol libre", en: "coasting"}
+        parametres: {arche.masse_depart: "{arche.masse_vol_libre}"}
+      - id: arrivee
+        nom: {fr: "arrivée", en: "arrival"}
+        parametres: {arche.masse_depart: "{arche.masse_finale}"}
+intermediaires: []
+sorties:
+  - id: pesanteur
+    nom: {fr: "Attraction de l'arche", en: "Pull of the Ark"}
+    unite: "g0"
+    expression: "G * {arche.masse_depart} / distance**2"
+    controle: {valeur: 2.7e-05, tolerance: 0.02, origine: documentation, lieu: "geometrie-c10"}
+    confiance: deduit
+  - id: vitesse_orbite
+    nom: {fr: "Vitesse pour tourner autour", en: "Speed to orbit it"}
+    unite: "km/h"
+    expression: "sqrt(G * {arche.masse_depart} / distance)"
+    controle: {valeur: 6, tolerance: 0.03, origine: documentation, lieu: "geometrie-c10"}
+    confiance: deduit
+  - id: duree_orbite
+    nom: {fr: "Durée d'un tour", en: "Time for one orbit"}
+    unite: "h"
+    expression: "2 * pi * distance / vitesse_orbite"
+    controle: {valeur: 10.68, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: vitesse_liberation
+    nom: {fr: "Vitesse pour s'échapper", en: "Speed to escape"}
+    unite: "km/h"
+    expression: "vitesse_orbite * sqrt(2)"
+    controle: {valeur: 8.319, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+effets_visibles:
+  - {fr: "Un satellite tourne autour de l'arche à la vitesse calculée.", en: "A satellite circles the Ark at the computed speed."}
+calques_lies: [pesanteur_propre, vitesse_satellisation]
+limites: {fr: "Arche réduite à un point : vrai seulement loin d'elle. Moteurs éteints.", en: "Ark treated as a point: true only far from it. Engines off."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 3
+documents: ["02-geometrie-et-rotation.md#calculs-de-lauteur-à-relire"]
+note: "L'auteur écrit 20 km/h ; le calcul donne 6 (geometrie-c10)."

@@ -1,0 +1,63 @@
+id: orbite_du_chantier
+nom: {fr: "Suspendue à un astéroïde", en: "Hanging over an asteroid"}
+question: {fr: "Où l'arche reste-t-elle immobile au-dessus du puits ?", en: "Where does the Ark hover motionless above the well?"}
+resume: {fr: "À une certaine hauteur, l'arche tourne autour de l'astéroïde en même temps qu'il tourne sur lui-même. La conduite peut alors rester droite.", en: "At a certain height the Ark orbits the asteroid just as it turns on itself. The pipeline can then stay straight."}
+domaine: construction
+entrees:
+  - {id: chantier.asteroide_masse, min: 1000000000000000.0, max: 1.0e+21, unite: "kg", pas: 1000000000000000.0}
+  - {id: chantier.asteroide_rayon, min: 1, max: 90, unite: "km", pas: 1}
+  - {id: chantier.orbite_demi_grand_axe, min: 100, max: 5000, unite: "km", pas: 1}
+intermediaires: []
+sorties:
+  - id: pesanteur
+    nom: {fr: "Pesanteur à la surface de l'astéroïde", en: "Gravity at the surface of the asteroid"}
+    unite: "m/s²"
+    expression: "G * {chantier.asteroide_masse} / {chantier.asteroide_rayon}**2"
+    parametre: chantier.asteroide_pesanteur
+    controle: {valeur: 0.0158, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: vitesse_liberation
+    nom: {fr: "Vitesse pour s'en échapper", en: "Speed to escape from it"}
+    unite: "m/s"
+    expression: "sqrt(2 * G * {chantier.asteroide_masse} / {chantier.asteroide_rayon})"
+    parametre: chantier.asteroide_vitesse_liberation
+    controle: {valeur: 45, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: periode
+    nom: {fr: "Durée d'un tour de l'arche", en: "Time for one orbit of the Ark"}
+    unite: "h"
+    expression: "2 * pi * sqrt({chantier.orbite_demi_grand_axe}**3 / (G * {chantier.asteroide_masse}))"
+    parametre: chantier.orbite_periode
+    controle: {valeur: 6.6, tolerance: 0.03, origine: parametre}
+    confiance: source
+  - id: altitude
+    nom: {fr: "Longueur de la conduite", en: "Length of the pipeline"}
+    unite: "km"
+    expression: "{chantier.orbite_demi_grand_axe} - {chantier.asteroide_rayon}"
+    parametre: chantier.orbite_altitude
+    controle: {valeur: 35, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: densite
+    nom: {fr: "Masse volumique de l'astéroïde", en: "Density of the asteroid"}
+    unite: "kg/m³"
+    expression: "{chantier.asteroide_masse} / (4 / 3 * pi * {chantier.asteroide_rayon}**3)"
+    parametre: chantier.asteroide_densite
+    controle: {valeur: 870, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: pression
+    nom: {fr: "Poids de la colonne d'eau au pied de la conduite", en: "Weight of the water column at the foot of the pipeline"}
+    unite: "bar"
+    expression: "1000 * (G * {chantier.asteroide_masse} * (1 / {chantier.asteroide_rayon} - 1 / {chantier.orbite_demi_grand_axe}) - G * {chantier.asteroide_masse} / {chantier.orbite_demi_grand_axe}**3 * ({chantier.orbite_demi_grand_axe}**2 - {chantier.asteroide_rayon}**2) / 2)"
+    parametre: chantier.conduite_pression_poids
+    controle: {valeur: 1.7, tolerance: 0.03, origine: parametre}
+    confiance: deduit
+effets_visibles:
+  - {fr: "L'arche monte ou descend au-dessus de l'astéroïde.", en: "The Ark moves up or down above the asteroid."}
+calques_lies: [pesanteur_asteroide, pression_dans_la_conduite]
+limites: {fr: "Astéroïde rond et seul. La durée du tour doit égaler celle de son jour, 6,6 heures.", en: "A round, isolated asteroid. The orbit must take as long as its day, 6.6 hours."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 3
+documents: ["13-construction-et-croissance.md#lorbite-de-larche", "13-construction-et-croissance.md#la-conduite"]
+note: ""

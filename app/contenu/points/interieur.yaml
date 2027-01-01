@@ -1,0 +1,58 @@
+# Points d'intérêt dans le corps. Mêmes vues que dans le parcours (voir parcours/10-ensemble.yaml).
+zone: interieur
+points:
+  - id: silhouette
+    nom: {fr: "Une personne au sol", en: "A person on the ground"}
+    resume: {fr: "Une silhouette d'un mètre soixante-quinze, pour mesurer le reste.", en: "A figure one metre seventy-five tall, to measure everything else by."}
+    element: population
+    vue: {position: {point: silhouette, decalage: [-6, 1.7, 2]}, cible: {point: silhouette, decalage: [0, 1, 0]}, haut: interieur, champ: 55, referentiel: corps}
+  - id: ville
+    nom: {fr: "Kaluga, la ville", en: "Kaluga, the town"}
+    resume: {fr: "L'unique ville flotte sur son propre hexagone. L'auteur l'imagine presque tout entière sous l'eau, avec un seul étage au-dessus.", en: "The only town floats on a hexagon of its own. The author pictures it almost entirely under water, with a single storey above."}
+    element: ville
+    vue: {position: {point: ville, decalage: [-620, 300, 620]}, cible: {point: ville, decalage: [0, 0, 0]}, haut: interieur, champ: 55, referentiel: corps}
+  - id: lac
+    nom: {fr: "Le grand lac", en: "The great lake"}
+    resume: {fr: "La plus grande eau douce de l'arche, au milieu de la forêt tropicale. Le fleuve, l'Euphrate, en sort.", en: "The Ark's largest body of fresh water, in the middle of the rainforest. Its river, the Euphrates, flows out of it."}
+    element: reseau_fluvial
+    vue: {position: {sol: [20, -3300, 900]}, cible: {sol: [26, -600, 0]}, haut: interieur, champ: 60, referentiel: corps}
+  - id: foret-tropicale
+    nom: {fr: "La forêt tropicale", en: "The rainforest"}
+    resume: {fr: "L'essentiel des pluies tombe ici, au pied du voile chaud.", en: "Most of the rain falls here, at the foot of the warm veil."}
+    element: ecosysteme
+    vue: {position: {case: CH-01-03, ecart: [700, -500, 260]}, cible: {case: CH-01-02, ecart: [-500, 200, 120]}, haut: interieur, champ: 60, referentiel: corps}
+  - id: relief
+    nom: {fr: "Une crête et son voile", en: "A ridge and its veil"}
+    resume: {fr: "Une crête creuse de six cents mètres au plus. Le voile qui en part monte jusqu'au soleil intérieur.", en: "A hollow ridge, six hundred metres high at most. The veil that rises from it reaches the inner sun."}
+    element: relief
+    vue: {position: {sol: [-15, -2900, 900]}, cible: {point: relief_1, decalage: [0, 300, 0]}, haut: interieur, champ: 62, referentiel: corps}
+  - id: tente-froide
+    nom: {fr: "La tente froide", en: "The cold tent"}
+    resume: {fr: "Un film fin tendu au-dessus de la toundra, de la glace et de la forêt boréale, pour y garder le froid.", en: "A thin film stretched over the tundra, the ice and the boreal forest to keep the cold in."}
+    element: tente_froide
+    vue: {position: {sol: [131, -3000, 350]}, cible: {point: tente_froide, decalage: [-300, -100, 0]}, haut: interieur, champ: 70, referentiel: corps}
+  - id: banquise
+    nom: {fr: "Sous la tente, la glace", en: "Under the tent, the ice"}
+    resume: {fr: "Deux champs de glace flottent dans l'eau froide, sous la toile.", en: "Two ice fields float in the cold water, beneath the canopy."}
+    element: tente_froide
+    vue: {position: {case: GL-01, ecart: [300, -1000, 170]}, cible: {case: GL-01, ecart: [0, 100, 0]}, haut: interieur, champ: 60, referentiel: corps}
+  - id: ilot-mobile
+    nom: {fr: "Un îlot mobile", en: "A mobile island"}
+    resume: {fr: "Vingt et un hexagones, en plus de la ville, sont détachés des terres et se déplacent sur l'océan.", en: "Twenty-one hexagons, besides the town, are detached from the land and move about on the ocean."}
+    element: plateforme
+    vue: {position: {case: IM-05, ecart: [-520, -700, 260]}, cible: {case: IM-05, ecart: [0, 0, 0]}, haut: interieur, champ: 55, referentiel: corps}
+  - id: bordure-nord
+    nom: {fr: "Au pied de la paroi nord", en: "At the foot of the north wall"}
+    resume: {fr: "Une bande de terre relie le sol au fond du corps, que couvre un voile couleur de ciel.", en: "A strip of land joins the ground to the end wall, which is covered by a sky-coloured veil."}
+    element: bordure
+    vue: {position: {sol: [50, 3700, 320]}, cible: {sol: [56, 4900, 150]}, haut: interieur, champ: 65, referentiel: corps}
+  - id: cabines
+    nom: {fr: "Les lignes de cabines", en: "The cabin lines"}
+    resume: {fr: "Il n'y a pas de route : on circule dans des cabines électriques, suspendues à vingt-cinq mètres du sol.", en: "There are no roads: people travel in electric cabins, hung twenty-five metres above the ground."}
+    element: transports_internes
+    vue: {position: {sol: [54.3, 1545, 33]}, cible: {sol: [60, 1420, 27]}, haut: interieur, champ: 55, referentiel: corps}
+  - id: voisinage-du-soleil
+    nom: {fr: "Tout près du soleil intérieur", en: "Close to the inner sun"}
+    resume: {fr: "À cette hauteur, on ne pèse presque plus rien.", en: "At this height, one weighs almost nothing."}
+    element: source_lumineuse
+    vue: {position: {polaire: [-2000, 1100, -95]}, cible: {polaire: [900, 640, -70]}, haut: interieur, champ: 65, referentiel: corps}

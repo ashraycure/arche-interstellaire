@@ -50,6 +50,14 @@ La déformation du corps sous l'accélération n'a pas été calculée. En 2013,
 
 Sources : fs-4537064-057, fs-4598135-052, fs-4598135-053
 
+### geometrie-l07 (mineur)
+
+Le point de départ et la méthode de la chute simulée depuis le Moyeu : l'auteur donne le résultat, 250 s jusqu'à 500 m du sol et 35 m/s à l'arrivée.
+
+**Proposition du projet :** En partant de la paroi du Moyeu, à 450 m de l'axe, avec son corps de 80 kg et un air qui tourne, le projet trouve 225 s, 18 s pour les 100 premiers mètres et 34 m/s. Ses 250 s se retrouvent en partant à 320 m de l'axe environ, ou à 50 m dans un calcul purement radial, qui donne 43 s pour les 100 premiers mètres, près de sa « minute ». Le départ à 450 m est une hypothèse du projet : pas d'erreur à lui reprocher. Le simulateur laisse choisir le départ.
+
+Sources : t33711467-008, t33711467-015, t10120651-003, t10108701-001
+
 ## Paroi et structure
 
 ### paroi-l01 (gênant)
@@ -421,6 +429,14 @@ Pour la vue infrarouge, il manque la température du bouclier d'eau, du mât, de
 **Proposition du projet :** Colorer selon les températures connues la corolle allumée, le corps et le bouclier carburant ; laisser les autres pièces en gris neutre, avec la mention « température inconnue ».
 
 Sources : t56979229-009, t49830828-018
+
+### energie-l08 (mineur)
+
+Le tracé des 30 km que parcourt l'eau des parois. L'auteur pose cette longueur comme hypothèse d'un calcul, sans la détailler.
+
+**Proposition du projet :** Le trajet qu'il décrit, un fond, le cylindre, l'autre fond, fait 21,5 km sur le profil mesuré par le projet : 5750 + 10 000 + 5750 m. Un tour complet du cylindre ferait 31,4 km, mais ce n'est pas le trajet décrit. Garder 30 km pour la durée et la vitesse, et montrer le trajet décrit sans afficher sa longueur.
+
+Sources : t34629892-014, t34655458-002, t16919731-014
 
 ## Protection, risques et pannes
 

@@ -1,0 +1,99 @@
+id: mise_en_orbite
+nom: {fr: "S'arrêter près de l'étoile", en: "Stopping by the star"}
+question: {fr: "Que reste-t-il à freiner pour se mettre en orbite ?", en: "How much braking is left to settle into orbit?"}
+resume: {fr: "Après trois mille kilomètres par seconde de freinage, il en reste une dizaine pour tourner autour de l'étoile. Un ou deux ans suffisent.", en: "After braking from three thousand kilometres per second, only about ten are left to start circling the star. A year or two is enough."}
+domaine: arrivee
+entrees:
+  - {id: freinage.acceleration_fin, min: -500, max: -0.01, unite: "km/s/an", pas: 0.1}
+variables:
+  - id: masse_etoile
+    nom: {fr: "masse de l'étoile, en soleils", en: "mass of the star, in suns"}
+    unite: ""
+    min: 0.05
+    max: 20
+    defaut: 0.82
+    origine: deduit
+  - id: rayon_etoile
+    nom: {fr: "rayon de l'étoile, en soleils", en: "radius of the star, in suns"}
+    unite: ""
+    min: 0.05
+    max: 50
+    defaut: 0.735
+    origine: deduit
+  - id: distance
+    nom: {fr: "distance à l'étoile, en UA", en: "distance from the star, in AU"}
+    unite: ""
+    min: 0.01
+    max: 50
+    defaut: 1
+    origine: extrapole
+choix:
+  - id: destination
+    nom: {fr: "destination", en: "destination"}
+    defaut: epsilon_eridani
+    options:
+      - id: epsilon_eridani
+        nom: {fr: "Epsilon Eridani", en: "Epsilon Eridani"}
+        parametres: {}
+      - id: proxima
+        nom: {fr: "Proxima", en: "Proxima"}
+        parametres: {freinage.acceleration_fin: "{proxima.acceleration_fin_a3}"}
+        variables: {masse_etoile: 0.122, rayon_etoile: 0.154, distance: 0.0485}
+intermediaires: []
+sorties:
+  - id: vitesse_chute
+    nom: {fr: "Vitesse prise en tombant vers l'étoile", en: "Speed gained falling towards the star"}
+    unite: "km/s"
+    expression: "sqrt(2 * G * masse_etoile * 1.989e30 / (distance * 1.495978707e11))"
+    parametre: arrivee.vitesse_liberation
+    controle: {valeur: 38, tolerance: 0.01, origine: parametre}
+    confiance: extrapole
+  - id: vitesse_orbite
+    nom: {fr: "Vitesse à garder pour l'orbite", en: "Speed to keep for the orbit"}
+    unite: "km/s"
+    expression: "vitesse_chute / sqrt(2)"
+    controle: {valeur: 27, tolerance: 0.01, origine: documentation, lieu: "16"}
+    confiance: extrapole
+  - id: reste_a_freiner
+    nom: {fr: "Vitesse à perdre", en: "Speed to lose"}
+    unite: "km/s"
+    expression: "vitesse_chute - vitesse_orbite"
+    parametre: arrivee.mise_en_orbite
+    controle: {valeur: 11, tolerance: 0.02, origine: parametre}
+    confiance: extrapole
+  - id: duree
+    nom: {fr: "Durée de la manœuvre", en: "Duration of the manoeuvre"}
+    unite: "an"
+    expression: "reste_a_freiner / abs({freinage.acceleration_fin})"
+    parametre: arrivee.mise_en_orbite_duree
+    controle: {valeur: 1.7, tolerance: 0.02, origine: parametre}
+    confiance: extrapole
+  - id: annee_locale
+    nom: {fr: "Durée d'un tour autour de l'étoile", en: "Time for one orbit of the star"}
+    unite: "j"
+    expression: "2 * pi * distance * 1.495978707e11 / vitesse_orbite"
+    controle: {valeur: 403.3, tolerance: 0.001, origine: calcul}
+    confiance: extrapole
+  - id: diametre_etoile
+    nom: {fr: "Largeur de l'étoile dans le ciel", en: "Width of the star in the sky"}
+    unite: "°"
+    expression: "2 * atan(rayon_etoile * 6.957e8 / (distance * 1.495978707e11))"
+    parametre: ciel.eri_diametre
+    controle: {valeur: 0.39, tolerance: 0.02, origine: parametre}
+    confiance: extrapole
+controles:
+  - attendu:
+      reste_a_freiner: {valeur: 20, tolerance: 0.03, parametre: arrivee.proxima_mise_en_orbite}
+      duree: {valeur: 2.1, tolerance: 0.05, parametre: arrivee.proxima_mise_en_orbite_duree}
+      diametre_etoile: {valeur: 1.7, tolerance: 0.02, parametre: ciel.proxima_diametre}
+    choix: {destination: "proxima"}
+effets_visibles:
+  - {fr: "L'orbite de l'arche s'élargit ou se resserre autour de l'étoile.", en: "The Ark's orbit widens or tightens around the star."}
+calques_lies: [vitesses_autour_de_l_etoile]
+limites: {fr: "Orbite circulaire, moteurs à fond. L'endroit où l'arche s'arrête n'est pas fixé par l'auteur.", en: "Circular orbit, engines at full power. The author has not said where the Ark stops."}
+confiance: extrapole
+etat: pret
+manque: ""
+priorite: 2
+documents: ["16-arrivee.md#la-mise-en-orbite", "14-mission-et-trajectoire.md#à-larrivée"]
+note: "L'auteur dit garder environ 30 km/s pour l'orbite ; le calcul donne 27."

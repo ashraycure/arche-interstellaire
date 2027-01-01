@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="L'arche interstellaire imaginée par Gilgamesh d'Uruk (alias Gilga), en 3D dans le navigateur.">
+    <title>Arche : page de développement du parcours</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/src/ui/style.css">
+    <script>
+      // Langue fixée avant le premier affichage, pour que le titre et le crédit s'écrivent tout de suite dans la bonne.
+      try { var kept = localStorage.getItem('arche.langue'); } catch (e) { /* mémoire refusée */ }
+      document.documentElement.lang = kept === 'fr' || kept === 'en' ? kept : /^fr\b/i.test(navigator.language) ? 'fr' : 'en';
+    </script>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" tabindex="0" aria-label="L'arche en 3D / The Ark in 3D"></canvas>
+      <header class="masthead">
+        <h1><span lang="fr">L'arche interstellaire</span><span lang="en">The Interstellar Ark</span></h1>
+        <p>
+          <span lang="fr">Une arche imaginée par <a href="https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_1.htm" target="_blank" rel="noopener">Gilgamesh d'Uruk (alias Gilga)</a></span>
+          <span lang="en">An ark imagined by <a href="https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_1.htm" target="_blank" rel="noopener">Gilgamesh d'Uruk (alias Gilga)</a></span>
+        </p>
+      </header>
+      <p id="loading" role="status"><span lang="fr">Construction de l'arche…</span><span lang="en">Building the Ark…</span></p>
+      <noscript><p class="blocked">Cette page a besoin de JavaScript. This page needs JavaScript.</p></noscript>
+    </main>
+    <script type="module" src="/src/app/dev/main.ts"></script>
+  </body>
+</html>

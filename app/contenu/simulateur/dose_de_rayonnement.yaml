@@ -1,0 +1,27 @@
+id: dose_de_rayonnement
+nom: {fr: "La dose reçue", en: "The dose received"}
+question: {fr: "Quelle dose de rayonnement un habitant reçoit-il en un an ?", en: "What radiation dose does an inhabitant receive in a year?"}
+resume: {fr: "La dose baisse quand l'écran s'épaissit. Derrière la paroi et l'océan, elle doit être proche de celle du bord de mer.", en: "The dose drops as the shield thickens. Behind the wall and the ocean it should be close to that at the seaside."}
+domaine: protection
+entrees:
+  - {id: paroi_perimetrique.epaisseur, min: 0, max: 150, unite: "m", pas: 1}
+  - {id: ocean.profondeur, min: 0, max: 100, unite: "m", pas: 1}
+  - {id: chemise_eau.epaisseur, min: 0, max: 50, unite: "m", pas: 0.5}
+intermediaires: []
+sorties:
+  - id: dose
+    nom: {fr: "Dose par an", en: "Dose per year"}
+    unite: "mSv/an"
+    expression: ""
+    confiance: deduit
+calcul: |
+  Masse traversée : voir ecran_contre_le_rayonnement. Il faut ensuite une courbe de la dose selon la masse traversée, pour le rayonnement cosmique interstellaire, à prendre dans la littérature.
+effets_visibles: []
+calques_lies: [dose_de_rayonnement]
+limites: {fr: "Seule l'estimation de l'auteur est connue : 1 à 5 mSv par an.", en: "Only the author's estimate is known: 1 to 5 mSv per year."}
+confiance: deduit
+etat: a_modeliser
+manque: "La dose hors blindage entre les étoiles et la loi d'atténuation ; l'auteur ne donne que le résultat (texte de rayonnement.dose)."
+priorite: 2
+documents: ["12-protection-et-risques.md#le-rayonnement-cosmique"]
+note: ""

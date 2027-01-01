@@ -1,0 +1,48 @@
+id: temperature_de_la_corolle
+nom: {fr: "La chaleur de la corolle", en: "The heat of the corolla"}
+question: {fr: "À quelle température monte la corolle allumée ?", en: "How hot does the firing corolla get?"}
+resume: {fr: "Une partie de la puissance des moteurs finit en chaleur, que la corolle doit rayonner. Plus elle est grande, moins elle chauffe.", en: "Part of the engine power ends up as heat, which the corolla must radiate. The larger it is, the cooler it stays."}
+domaine: propulsion
+entrees:
+  - {id: moteur.puissance, min: 0.001, max: 1000, unite: "PW", pas: 0.1}
+  - {id: corolle.surface, min: 1, max: 2000, unite: "km²", pas: 1}
+variables:
+  - id: part_chaleur
+    nom: {fr: "part de la puissance perdue en chaleur", en: "share of the power lost as heat"}
+    unite: "%"
+    min: 0.01
+    max: 100
+    defaut: 100
+    origine: source
+intermediaires: []
+sorties:
+  - id: temperature
+    nom: {fr: "Température de rayonnement", en: "Radiating temperature"}
+    unite: "K"
+    expression: "(part_chaleur * {moteur.puissance} / ({corolle.surface} * sigma))**0.25"
+    parametre: corolle.temperature
+    controle: {valeur: 6000, tolerance: 0.12, origine: parametre}
+    confiance: deduit
+  - id: longueur_onde
+    nom: {fr: "Couleur dominante (longueur d'onde)", en: "Main colour (wavelength)"}
+    unite: "µm"
+    expression: "2.898e-3 / temperature"
+    parametre: evacuation_chaleur.longueur_onde_corolle
+    controle: {valeur: 0.48, tolerance: 0.12, origine: parametre}
+    confiance: deduit
+  - id: flux
+    nom: {fr: "Chaleur rayonnée par mètre carré", en: "Heat radiated per square metre"}
+    unite: "MW/m²"
+    expression: "part_chaleur * {moteur.puissance} / {corolle.surface}"
+    controle: {valeur: 49.02, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+effets_visibles:
+  - {fr: "La corolle passe du rouge sombre au blanc éblouissant.", en: "The corolla goes from dull red to dazzling white."}
+calques_lies: [temperature_des_pieces, couleur_du_rayonnement]
+limites: {fr: "Corolle parfaitement noire, rayonnant d'un seul côté et en continu. La part réelle de chaleur n'est pas connue.", en: "A perfectly black corolla, radiating from one side only, continuously. The real share of heat is unknown."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["08-propulsion.md#la-chaleur-et-le-rayonnement", "11-energie-et-chaleur.md#la-chaleur-de-la-propulsion"]
+note: "L'auteur écrit 6000 K, sa formule donne 5400 K (08, « La chaleur et le rayonnement »). 100 % de pertes est son hypothèse, un maximum."

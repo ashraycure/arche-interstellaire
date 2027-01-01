@@ -1,0 +1,58 @@
+id: centre_de_masse
+nom: {fr: "Où est le centre de masse ?", en: "Where is the centre of mass?"}
+question: {fr: "Comment le point d'équilibre de l'arche se déplace-t-il quand la glace s'épuise ?", en: "How does the balance point of the Ark move as the ice runs out?"}
+resume: {fr: "La glace, à l'avant, tire le centre de masse vers la proue. Il recule vers le milieu du corps à mesure qu'elle est consommée.", en: "The ice at the front pulls the centre of mass towards the bow. It moves back to the middle of the body as the ice is used up."}
+domaine: geometrie
+entrees:
+  - {id: arche.masse_corps, min: 1, max: 60, unite: "Gt", pas: 1}
+  - {id: bouclier_carburant.masse_vol_libre, min: 0, max: 61, unite: "Gt", pas: 0.5}
+  - {id: corps.longueur, min: 2000, max: 20000, unite: "m", pas: 100}
+  - {id: bouclier_carburant.rayon_base, min: 1000, max: 10000, unite: "m", pas: 100}
+choix:
+  - id: moment
+    nom: {fr: "moment du voyage", en: "stage of the voyage"}
+    defaut: vol_libre
+    options:
+      - id: debut_a2
+        nom: {fr: "début de la phase A2", en: "start of phase A2"}
+        parametres: {bouclier_carburant.masse_vol_libre: "{bouclier_carburant.masse_fin_a1}"}
+      - id: vol_libre
+        nom: {fr: "vol libre", en: "coasting"}
+        parametres: {}
+      - id: arrivee
+        nom: {fr: "arrivée", en: "arrival"}
+        parametres: {bouclier_carburant.masse_vol_libre: 0}
+intermediaires: []
+sorties:
+  - id: epaisseur_glace
+    nom: {fr: "Épaisseur du disque de glace", en: "Thickness of the ice disc"}
+    unite: "m"
+    expression: "{bouclier_carburant.masse_vol_libre} / ({bouclier_carburant.masse_volumique} * pi * {bouclier_carburant.rayon_base}**2)"
+    parametre: bouclier_carburant.epaisseur_vol_libre
+    controle: {valeur: 240, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: position
+    nom: {fr: "Distance du centre de masse au milieu du corps", en: "Distance from the centre of mass to the middle of the body"}
+    unite: "m"
+    expression: "{bouclier_carburant.masse_vol_libre} / ({arche.masse_corps} + {bouclier_carburant.masse_vol_libre}) * ({corps.longueur} + epaisseur_glace) / 2"
+    parametre: arche.position_centre_masse_b
+    controle: {valeur: 2400, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+controles:
+  - attendu:
+      position: {valeur: 4100, tolerance: 0.02, parametre: arche.position_centre_masse_a2}
+    choix: {moment: "debut_a2"}
+  - attendu:
+      position: {valeur: 0, tolerance: 0.01}
+    choix: {moment: "arrivee"}
+effets_visibles:
+  - {fr: "Un repère se déplace le long de l'axe, et le disque de glace s'amincit.", en: "A marker moves along the axis, and the ice disc gets thinner."}
+calques_lies: [centre_de_masse, glace_restante]
+references: [bouclier_carburant.masse_volumique]
+limites: {fr: "Vaut quand la glace n'est plus qu'un disque, soit moins de 61 Gt. Mât, corolle et bouclier d'eau sont négligés. Au départ, le centre de masse est à 6300 m.", en: "Valid once the ice is just a disc, below 61 Gt. Mast, corolla and water shield are neglected. At departure the centre of mass is at 6300 m."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["02-geometrie-et-rotation.md#larche-est-un-gyroscope", "10-masses-et-carburant.md#comment-la-glace-suse"]
+note: ""

@@ -1,0 +1,73 @@
+id: haubans
+nom: {fr: "Les haubans de la corolle", en: "The stays of the corolla"}
+question: {fr: "Quelle grosseur de câble retient les moteurs ?", en: "How thick must the cables holding the engines be?"}
+resume: {fr: "Douze faisceaux relient les pétales à la pointe du mât et lui passent toute la poussée. D'autres câbles tirent la glace.", en: "Twelve bundles link the petals to the tip of the mast and pass it all the thrust. Other cables pull the ice."}
+domaine: propulsion
+entrees:
+  - {id: moteur.poussee_a1, min: 0.01, max: 20, unite: "Mtf", pas: 0.01}
+  - {id: cables.contrainte, min: 10, max: 30000, unite: "MPa", pas: 10}
+  - {id: cables.haubans_corolle_nombre, min: 3, max: 96, unite: "", pas: 1}
+  - {id: bouclier_carburant.masse, min: 0, max: 1000, unite: "Gt", pas: 1}
+variables:
+  - id: angle
+    nom: {fr: "angle moyen des haubans avec l'axe", en: "average angle between stays and axis"}
+    unite: "°"
+    min: 5
+    max: 85
+    defaut: 53.56
+    origine: deduit
+choix:
+  - id: voyage
+    nom: {fr: "voyage", en: "voyage"}
+    defaut: epsilon_eridani
+    options:
+      - id: epsilon_eridani
+        nom: {fr: "Epsilon Eridani", en: "Epsilon Eridani"}
+        parametres: {}
+      - id: proxima
+        nom: {fr: "Proxima", en: "Proxima"}
+        parametres: {moteur.poussee_a1: "{proxima.poussee_a1}"}
+intermediaires: []
+sorties:
+  - id: tension
+    nom: {fr: "Traction totale dans les haubans", en: "Total pull in the stays"}
+    unite: "GN"
+    expression: "{moteur.poussee_a1} / cos(angle)"
+    parametre: cables.haubans_corolle_tension
+    controle: {valeur: 40, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: section
+    nom: {fr: "Section totale de câble", en: "Total cable cross-section"}
+    unite: "m²"
+    expression: "tension / {cables.contrainte}"
+    parametre: cables.haubans_corolle_section
+    controle: {valeur: 66, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: diametre
+    nom: {fr: "Diamètre de chaque faisceau", en: "Diameter of each bundle"}
+    unite: "m"
+    expression: "sqrt(4 / pi * section / {cables.haubans_corolle_nombre})"
+    parametre: cables.haubans_corolle_diametre
+    controle: {valeur: 2.6, tolerance: 0.03, origine: parametre}
+    confiance: deduit
+  - id: traction_glace
+    nom: {fr: "Traction du bouclier de glace sur les haubans de proue", en: "Pull of the ice shield on the bow stays"}
+    unite: "Mtf"
+    expression: "{moteur.poussee_a1} * {bouclier_carburant.masse} / ({arche.masse_corps} + {bouclier_carburant.masse})"
+    parametre: cables.haubans_proue_traction
+    controle: {valeur: 2.2, tolerance: 0.04, origine: parametre}
+    confiance: deduit
+controles:
+  - attendu:
+      diametre: {valeur: 3.2, tolerance: 0.02, parametre: cables.haubans_corolle_diametre_proxima}
+    choix: {voyage: "proxima"}
+effets_visibles:
+  - {fr: "Les câbles s'épaississent ou s'amincissent.", en: "The cables get thicker or thinner."}
+calques_lies: [efforts_de_la_poussee]
+limites: {fr: "Poussée constante, également partagée. La redondance par quatre demandée par l'auteur n'est pas comptée.", en: "Steady thrust, equally shared. The fourfold redundancy the author asks for is not included."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["09-corolle-mat-et-palier.md#les-haubans-de-la-corolle", "09-corolle-mat-et-palier.md#les-haubans-de-proue"]
+note: "Angle : arc tangente de 6500 / 4800, du milieu d'un pétale à la pointe du mât."

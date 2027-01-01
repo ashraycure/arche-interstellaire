@@ -1,0 +1,59 @@
+id: cone_d_ombre
+nom: {fr: "Rester à l'ombre des moteurs", en: "Staying in the shadow of the engines"}
+question: {fr: "Quelle forme protège l'arche de sa propre corolle ?", en: "What shape shields the Ark from its own corolla?"}
+resume: {fr: "L'inclinaison et la longueur des pétales fixent un cône d'ombre. Le corps et la glace doivent y tenir, sinon ils chauffent.", en: "The tilt and length of the petals define a shadow cone. The body and the ice must fit inside, or they heat up."}
+domaine: propulsion
+entrees:
+  - {id: petale.longueur, min: 500, max: 15000, unite: "m", pas: 100}
+  - {id: corolle.angle_axe, min: 0, max: 89, unite: "°", pas: 1}
+  - {id: corps.longueur, min: 2000, max: 30000, unite: "m", pas: 100}
+  - {id: corps.rayon, min: 500, max: 15000, unite: "m", pas: 100}
+  - {id: bouclier_carburant.longueur_exterieure, min: 0, max: 15000, unite: "m", pas: 100}
+intermediaires: []
+sorties:
+  - id: rayon_hors_tout
+    nom: {fr: "Rayon hors tout", en: "Overall radius"}
+    unite: "m"
+    expression: "{corps.rayon} + {petale.longueur} * sin({corolle.angle_axe})"
+    parametre: arche.rayon_hors_tout
+    controle: {valeur: 8000, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: longueur_axiale
+    nom: {fr: "Longueur de la corolle le long de l'axe", en: "Length of the corolla along the axis"}
+    unite: "m"
+    expression: "{petale.longueur} * cos({corolle.angle_axe})"
+    parametre: corolle.longueur_axiale
+    controle: {valeur: 5200, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: demi_angle
+    nom: {fr: "Demi-angle du cône d'ombre", en: "Half-angle of the shadow cone"}
+    unite: "°"
+    expression: "atan({petale.longueur} * sin({corolle.angle_axe}) / ({corps.longueur} + longueur_axiale))"
+    parametre: arche.angle_cone_ombre
+    controle: {valeur: 11, tolerance: 0.02, origine: parametre}
+    confiance: source
+  - id: rayon_glace_max
+    nom: {fr: "Plus grand rayon permis à l'avant de la glace", en: "Largest radius allowed at the front of the ice"}
+    unite: "m"
+    expression: "{corps.rayon} - {bouclier_carburant.longueur_exterieure} * tan(demi_angle)"
+    parametre: bouclier_carburant.rayon_avant
+    controle: {valeur: 4000, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: surface_motrice
+    nom: {fr: "Surface de la corolle", en: "Area of the corolla"}
+    unite: "km²"
+    expression: "{corolle.nombre_petales} * ({petale.petit_cote} + {petale.grand_cote}) / 2 * {petale.longueur}"
+    parametre: corolle.surface
+    controle: {valeur: 204, tolerance: 0.01, origine: parametre}
+    confiance: source
+effets_visibles:
+  - {fr: "Les pétales s'ouvrent ou se ferment ; le cône d'ombre est tracé.", en: "The petals open or close; the shadow cone is drawn."}
+  - {fr: "La pointe de la glace s'affine ou s'élargit.", en: "The tip of the ice gets thinner or wider."}
+calques_lies: [cone_ombre]
+limites: {fr: "Ombre purement géométrique, source réduite à la corolle. La largeur des pétales reste fixe. Un rayon négatif veut dire que l'ombre s'arrête avant le bout de la glace.", en: "Purely geometric shadow, with the corolla as the only source. Petal width stays fixed. A negative radius means the shadow ends before the tip of the ice."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["02-geometrie-et-rotation.md#la-ligne-qui-fixe-la-silhouette", "12-protection-et-risques.md#le-cône-dombre", "09-corolle-mat-et-palier.md#dimensions"]
+note: ""

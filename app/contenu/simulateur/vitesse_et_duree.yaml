@@ -1,0 +1,97 @@
+id: vitesse_et_duree
+nom: {fr: "Ce que coûte la vitesse", en: "What speed costs"}
+question: {fr: "Pourquoi voyager si lentement ?", en: "Why travel so slowly?"}
+resume: {fr: "Aller dix fois plus vite demande cent fois plus d'énergie. À l'échelle d'une étoile, c'est l'énergie qui manque, pas le temps.", en: "Going ten times faster takes a hundred times more energy. On the scale of a star, energy is what is scarce, not time."}
+domaine: mission
+entrees:
+  - {id: trajet.vitesse_pointe, min: 1, max: 100000, unite: "km/s", pas: 1}
+  - {id: trajet.distance, min: 0.1, max: 100, unite: "al", pas: 0.05}
+  - {id: arche.masse_finale, min: 0.001, max: 100, unite: "Gt", pas: 0.1}
+variables:
+  - id: vitesse_jet
+    nom: {fr: "vitesse du jet", en: "exhaust velocity"}
+    unite: "km/s"
+    min: 3
+    max: 300000
+    defaut: 4800
+    origine: choix
+choix:
+  - id: destination
+    nom: {fr: "destination", en: "destination"}
+    defaut: epsilon_eridani
+    options:
+      - id: epsilon_eridani
+        nom: {fr: "Epsilon Eridani", en: "Epsilon Eridani"}
+        parametres: {}
+      - id: proxima
+        nom: {fr: "Proxima", en: "Proxima"}
+        parametres: {trajet.distance: "{proxima.distance}"}
+  - id: moteur
+    nom: {fr: "moteur", en: "engine"}
+    defaut: freinage
+    options:
+      - id: freinage
+        nom: {fr: "jet de freinage de l'arche", en: "braking jet of the Ark"}
+        parametres: {}
+      - id: chimique
+        nom: {fr: "moteur chimique", en: "chemical engine"}
+        parametres: {}
+        variables: {vitesse_jet: 3}
+      - id: ionique
+        nom: {fr: "moteur ionique", en: "ion engine"}
+        parametres: {}
+        variables: {vitesse_jet: 300}
+intermediaires: []
+sorties:
+  - id: duree
+    nom: {fr: "Durée du trajet, sans compter l'accélération", en: "Travel time, ignoring acceleration"}
+    unite: "an"
+    expression: "{trajet.distance} / {trajet.vitesse_pointe}"
+    controle: {valeur: 1049, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: energie_par_kg
+    nom: {fr: "Énergie pour lancer puis arrêter un kilogramme", en: "Energy to launch and then stop one kilogram"}
+    unite: "TJ"
+    expression: "{trajet.vitesse_pointe}**2"
+    parametre: trajet.energie_utile_par_kg
+    controle: {valeur: 10, tolerance: 0.11, origine: parametre}
+    confiance: deduit
+  - id: energie_arche
+    nom: {fr: "Énergie utile pour toute l'arche", en: "Useful energy for the whole Ark"}
+    unite: "YJ"
+    expression: "{arche.masse_finale} * {trajet.vitesse_pointe}**2"
+    controle: {valeur: 180, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: puissance_de_dix
+    nom: {fr: "Rapport de masse, en puissance de dix", en: "Mass ratio, as a power of ten"}
+    unite: ""
+    expression: "2 * {trajet.vitesse_pointe} / vitesse_jet / log(10)"
+    controle: {valeur: 0.5429, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+controles:
+  - attendu:
+      duree: {valeur: 420, tolerance: 0.02}
+    choix: {destination: "proxima"}
+  - attendu:
+      duree: {valeur: 1200, tolerance: 0.07}
+      energie_par_kg: {valeur: 1, tolerance: 0.01}
+    choix: {destination: "proxima"}
+    entrees: {trajet.vitesse_pointe: 1000}
+  - attendu:
+      duree: {valeur: 42, tolerance: 0.02}
+      energie_par_kg: {valeur: 1000, tolerance: 0.11}
+    choix: {destination: "proxima"}
+    entrees: {trajet.vitesse_pointe: 30000}
+  - attendu:
+      puissance_de_dix: {valeur: 868.6, tolerance: 0.01}
+    choix: {moteur: "chimique"}
+effets_visibles:
+  - {fr: "L'arche franchit la carte des étoiles plus ou moins vite.", en: "The Ark crosses the star map faster or slower."}
+calques_lies: []
+limites: {fr: "Accélération et freinage supposés instantanés. Le rapport de masse est celui d'une fusée simple, à jet constant.", en: "Acceleration and braking assumed instant. The mass ratio is that of a simple rocket with a constant jet."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["14-mission-et-trajectoire.md#ce-que-coûte-la-vitesse", "10-masses-et-carburant.md#pourquoi-emporter-vingt-fois-sa-masse"]
+note: "Table de l'auteur pour Proxima. Avec un moteur chimique, le rapport de masse est un 1 suivi de 868 zéros : sa phrase « la masse de l'univers n'y suffirait pas ». Les 300 km/s du moteur ionique représentent ses « quelques centaines de km/s »."

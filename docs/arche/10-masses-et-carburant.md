@@ -89,7 +89,7 @@ L'eau se partage elle-même en trois : 3,5 Gt dans l'océan, 2,8 Gt dans les tis
 
 Ces deux découpages se recoupent, ce que l'auteur ne dit pas mais que le projet a vérifié :
 
-- **Parois** : 6,6 Gt de fibre, 2,8 Gt d'eau des tissus et 1,9 Gt d'eau « lumineuse » font 11,3 Gt [D arche.masse_fibre_vegetale] [S arche.masse_parois, arche.masse_eau_constitutive, arche.masse_eau_lumieres]. L'« eau lumineuse » est donc, selon toute vraisemblance, celle qui remplit la *lumière* des torons, c'est-à-dire leur canal central. Les [torons](03-paroi-et-structure.md) sont les gros cordages végétaux qui forment la paroi.
+- **Parois** : 6,6 Gt de fibre, 2,8 Gt d'eau des tissus et 1,9 Gt d'eau « lumineuse » font 11,3 Gt [D arche.masse_fibre_vegetale] [S arche.masse_parois, arche.masse_eau_constitutive, arche.masse_eau_lumieres]. L'« eau lumineuse » est donc, selon toute vraisemblance, celle qui remplit la *lumière* des torons, c'est-à-dire leur canal central. Les [torons](03-paroi-et-structure.md) sont les gros cordages végétaux qui forment la paroi. Avec leurs cotes, le projet trouve 1,5 Gt pour les seuls canaux centraux ; les petits canaux, non mesurés, peuvent faire la différence [E carburant-q07]. L'eau compterait alors pour 42 % de la paroi ; les 50 % que l'auteur prend dans un calcul de 2015 sont un chiffre rond [D paroi-c20].
 - **Océan et ce qu'il porte** : 3,5 Gt d'eau, 1,3 Gt de sols et 3,1 Gt de bâti font 7,9 Gt [D t31320566-051, fs-3790262-003, fs-3790262-019], pour 8 annoncées [S arche.masse_ocean]. On retrouve le même total par la poussée d'Archimède, puisqu'un corps flottant pèse autant que l'eau qu'il déplace.
 
 Deux réserves. Le bâti comprend le mât et les câbles, qui sont hors du corps. Et le Moyeu est passé de 2 Mt en 2013 à 130 Mt en 2019 sans que les autres masses soient reprises ; la somme reste malgré tout voisine de 20 Gt [E carburant-l06].
@@ -123,9 +123,11 @@ La masse critique, celle qui permet de refermer les cycles naturels comme sur Te
 
 ## Les pertes en route
 
-L'arche perd un peu de matière, surtout de l'eau, à travers ses parois vivantes [S t30749718-014, t30749718-016]. L'auteur pense pouvoir limiter cette perte à environ 1 % par siècle [S t30749718-015]. Elle ne devrait pas dépasser quelques pour cent au total [S t69540632-009].
+L'arche perd un peu de matière, surtout de l'eau, à travers ses parois vivantes [S t30749718-014, t30749718-016]. L'auteur pense pouvoir limiter cette perte à environ 1 % par siècle [S arche.masse_perte_siecle]. En 2023, il écrit que l'arche ne peut pas se déshydrater au-delà de quelques pour cent [S t69540632-009].
 
-Un calcul de 2008 fixe le seuil dangereux à un dixième de la masse perdue. Pour tenir mille ans, la fuite ne doit pas dépasser 4 kg par mètre carré et par an [S t14471860-004, t14471860-006].
+Un calcul de 2008 fixe le seuil dangereux à un dixième de la masse perdue [S arche.masse_perte_seuil]. Pour tenir mille ans, la fuite ne doit pas dépasser 4 kg par mètre carré et par an [S t14471860-004, t14471860-006].
+
+Ces chiffres ne vont plus ensemble. Un pour cent par siècle, c'est justement 4 kg par mètre carré et par an : assez bas pour un millénaire, mais pas pour le voyage actuel. En 1720 ans, l'arche perdrait 16 % de sa masse, et le seuil serait franchi vers l'an 1050 [D carburant-c15]. En 2019, l'auteur admet pourtant des trajets d'un à deux millénaires, sans redonner de taux [S t55774363-012]. La question est à lui poser [E carburant-q06].
 
 C'est pourquoi l'auteur écrit que l'arche manquera d'eau avant de manquer d'énergie [S t30749718-018]. La glace du bouclier donne une marge : elle compenserait des pertes accidentelles pendant l'accélération, au prix d'une vitesse moindre et d'un trajet plus long [S bouclier_carburant.reserve_eau]. À terme, l'arche s'assèche, et il lui faut refaire le plein dans un système stellaire [S t33767488-004].
 

@@ -1,0 +1,65 @@
+id: peupler_l_arche
+nom: {fr: "De 5 000 à 50 000 habitants", en: "From 5,000 to 50,000 inhabitants"}
+question: {fr: "Combien d'enfants faut-il pour remplir l'arche avant le départ ?", en: "How many children does it take to fill the Ark before departure?"}
+resume: {fr: "Une petite population souche grandit avec l'arche. Une croissance de moins de 1 % par an suffit.", en: "A small founding population grows along with the Ark. Less than 1% growth a year is enough."}
+domaine: vie
+entrees:
+  - {id: acclimatation.population_initiale, min: 100, max: 50000, unite: "hab", pas: 100}
+  - {id: population.effectif, min: 1000, max: 1000000, unite: "hab", pas: 1000}
+  - {id: population.croissance_duree, min: 20, max: 2000, unite: "an", pas: 10}
+  - {id: population.duree_generation, min: 18, max: 45, unite: "an", pas: 0.5}
+choix:
+  - id: scenario
+    nom: {fr: "scénario", en: "scenario"}
+    defaut: depart
+    options:
+      - id: depart
+        nom: {fr: "avant le départ", en: "before departure"}
+        parametres: {}
+      - id: essaim
+        nom: {fr: "peupler dix arches en 1660 ans", en: "peopling ten arks in 1,660 years"}
+        parametres: {population.croissance_duree: "{arrivee.essaim_production}"}
+intermediaires: []
+sorties:
+  - id: croissance_annuelle
+    nom: {fr: "Croissance par an", en: "Growth per year"}
+    unite: "%"
+    expression: "log({population.effectif} / {acclimatation.population_initiale}) / {population.croissance_duree} * an"
+    parametre: acclimatation.taux_croissance
+    controle: {valeur: 0.92, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: enfants_par_femme
+    nom: {fr: "Enfants par femme", en: "Children per woman"}
+    unite: ""
+    expression: "2 * exp(croissance_annuelle * {population.duree_generation} / an)"
+    controle: {valeur: 2.6, tolerance: 0.02, origine: documentation, lieu: "vie-c07"}
+    confiance: deduit
+  - id: temps_doublement
+    nom: {fr: "Temps pour doubler", en: "Time to double"}
+    unite: "an"
+    expression: "log(2) / max(croissance_annuelle, 1e-9) * an"
+    controle: {valeur: 75.26, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: generations
+    nom: {fr: "Nombre de générations", en: "Number of generations"}
+    unite: ""
+    expression: "{population.croissance_duree} / {population.duree_generation}"
+    controle: {valeur: 9.091, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+controles:
+  - attendu:
+      enfants_par_femme: {valeur: 2.8, tolerance: 0.01, parametre: population.fecondite_croissance}
+    entrees: {population.duree_generation: 36}
+  - attendu:
+      croissance_annuelle: {valeur: 0.14, tolerance: 0.02, parametre: population.croissance_annuelle_essaim}
+      enfants_par_femme: {valeur: 2.1, tolerance: 0.02, parametre: population.fecondite_essaim}
+    choix: {scenario: "essaim"}
+effets_visibles: []
+calques_lies: []
+limites: {fr: "Croissance régulière, tous les enfants survivent, autant de femmes que d'hommes. Une croissance négative veut dire que la population diminue.", en: "Steady growth, all children survive, as many women as men. Negative growth means the population shrinks."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["17-population-et-vie-a-bord.md#nés-à-bord"]
+note: "L'auteur écrit 2,8 enfants par femme, ce qui suppose des générations de 36 ans."

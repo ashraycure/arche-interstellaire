@@ -1,0 +1,64 @@
+id: place_par_habitant
+nom: {fr: "De la place pour chacun", en: "Room for everyone"}
+question: {fr: "Et si l'arche était vingt fois plus peuplée ?", en: "What if the Ark held twenty times more people?"}
+resume: {fr: "L'arche est grande pour que le regard porte loin, pas pour loger du monde. La limite vient de la place laissée à la nature.", en: "The Ark is large so that the eye can see far, not to house people. The limit comes from the room left to nature."}
+domaine: vie
+entrees:
+  - {id: population.effectif, min: 1000, max: 2000000, unite: "hab", pas: 1000}
+  - {id: sol.part_anthropisee, min: 0, max: 100, unite: "%", pas: 1}
+  - {id: corps.rayon, min: 500, max: 10000, unite: "m", pas: 100}
+  - {id: corps.longueur, min: 1000, max: 20000, unite: "m", pas: 100}
+intermediaires:
+  - id: surface
+    nom: {fr: "surface du sol", en: "ground area"}
+    unite: "km²"
+    expression: "2 * pi * {corps.rayon} * {corps.longueur}"
+sorties:
+  - id: densite
+    nom: {fr: "Habitants par kilomètre carré", en: "Inhabitants per square kilometre"}
+    unite: "hab/km²"
+    expression: "{population.effectif} / surface"
+    parametre: population.densite
+    controle: {valeur: 160, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: terrain
+    nom: {fr: "Terrain habitable par personne, à la campagne", en: "Liveable land per person, in the country"}
+    unite: "m²"
+    expression: "{sol.part_anthropisee} * {sol.part_terres} * surface / {population.effectif}"
+    parametre: population.logement_terrain
+    controle: {valeur: 440, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: nature
+    nom: {fr: "Nature par personne", en: "Nature per person"}
+    unite: "m²"
+    expression: "(1 - {sol.part_anthropisee}) * {sol.part_terres} * surface / {population.effectif}"
+    controle: {valeur: 3958, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: masse_par_habitant
+    nom: {fr: "Masse de l'arche par personne, glace non comptée", en: "Mass of the Ark per person, ice not counted"}
+    unite: "t"
+    expression: "{arche.masse_corps} / {population.effectif}"
+    controle: {valeur: 400000, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: logement_ville
+    nom: {fr: "Logement par personne en ville", en: "Housing per person in town"}
+    unite: "m²"
+    expression: "{ville.nombre} * {plateforme.surface} * {ville.niveaux} * {population.logement_ville_part} / {population.effectif}"
+    parametre: population.logement_ville_surface
+    controle: {valeur: 50, tolerance: 0.21, origine: parametre}
+    confiance: deduit
+controles:
+  - attendu:
+      masse_par_habitant: {valeur: 200000, tolerance: 0.01}
+    entrees: {population.effectif: 100000}
+effets_visibles:
+  - {fr: "La ville et les hameaux s'étendent ou se vident.", en: "The town and hamlets spread or empty out."}
+calques_lies: [densite_de_population]
+references: [sol.part_terres]
+limites: {fr: "La part des terres reste de 70 %, la masse aussi reste la même. Le Moyeu, qui offre aussi des cabines, n'est pas compté.", en: "Land stays at 70% of the ground, and the mass stays the same too. The hub, which also has cabins, is not counted."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["17-population-et-vie-a-bord.md#combien-dhabitants", "17-population-et-vie-a-bord.md#où-lon-habite"]
+note: "Logement en ville : la formule donne 60 m² par personne, l'auteur écrit 50 (vie-c04). L'auteur admet de 10 000 à un million d'habitants."

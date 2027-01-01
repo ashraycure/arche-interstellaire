@@ -1,0 +1,60 @@
+id: compte_des_torons
+nom: {fr: "Combien de torons ?", en: "How many ropes?"}
+question: {fr: "De quoi est faite l'épaisseur de la coque ?", en: "What is the thickness of the hull made of?"}
+resume: {fr: "La paroi est un empilement serré de gros cordages creux. Leur diamètre et le nombre de rangs fixent l'épaisseur et la longueur totale à faire pousser.", en: "The wall is a tight stack of thick hollow ropes. Their diameter and the number of rows set the thickness and the total length to grow."}
+domaine: paroi
+entrees:
+  - {id: toron.diametre, min: 0.5, max: 10, unite: "m", pas: 0.1}
+  - {id: toron.diametre_canal, min: 0.1, max: 5, unite: "m", pas: 0.1}
+  - {id: paroi_perimetrique.nombre_rangs, min: 1, max: 30, unite: "", pas: 1}
+  - {id: peigne.espacement_perimetrique, min: 20, max: 1000, unite: "m", pas: 10}
+  - {id: corps.rayon, min: 500, max: 10000, unite: "m", pas: 100}
+  - {id: corps.longueur, min: 1000, max: 20000, unite: "m", pas: 100}
+intermediaires: []
+sorties:
+  - id: epaisseur_rangs
+    nom: {fr: "Épaisseur des rangs emboîtés", en: "Thickness of the nested rows"}
+    unite: "m"
+    expression: "{toron.diametre} * (1 + ({paroi_perimetrique.nombre_rangs} - 1) * sqrt(3) / 2)"
+    parametre: paroi_perimetrique.epaisseur_rangs
+    controle: {valeur: 40, tolerance: 0.02, origine: parametre}
+    confiance: source
+  - id: torons_par_rang
+    nom: {fr: "Torons côte à côte dans un rang", en: "Ropes side by side in one row"}
+    unite: ""
+    expression: "{corps.longueur} / {toron.diametre}"
+    parametre: toron.torons_par_rang
+    controle: {valeur: 2220, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: longueur_totale
+    nom: {fr: "Longueur de tous les torons mis bout à bout", en: "Length of all ropes end to end"}
+    unite: "km"
+    expression: "{paroi_perimetrique.nombre_rangs} * torons_par_rang * 2 * pi * {corps.rayon} + 2 * {paroi_radiale.nombre_epaisseurs} * {paroi_radiale.nombre_rangs} * {paroi_radiale.surface} / {toron.diametre}"
+    parametre: toron.longueur_cumulee
+    controle: {valeur: 860000, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: nombre_peignes
+    nom: {fr: "Peignes sur le tour du corps", en: "Combs around the body"}
+    unite: ""
+    expression: "2 * pi * {corps.rayon} / {peigne.espacement_perimetrique}"
+    parametre: peigne.nombre_perimetrique
+    controle: {valeur: 144, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: eau_des_canaux
+    nom: {fr: "Masse d'eau dans les canaux", en: "Mass of water in the channels"}
+    unite: "Gt"
+    expression: "1000 * pi / 4 * {toron.diametre_canal}**2 * longueur_totale"
+    parametre: arche.masse_eau_lumieres
+    controle: {valeur: 1.9, tolerance: 0.22, origine: parametre}
+    confiance: deduit
+effets_visibles:
+  - {fr: "L'empilement des torons change sur la coupe de la paroi.", en: "The stack of ropes changes in the wall cutaway."}
+calques_lies: [couches_paroi_sol, reseau_des_peignes]
+references: [paroi_radiale.surface]
+limites: {fr: "Les fonds gardent leur surface écrite par l'auteur, quel que soit le rayon.", en: "The end walls keep the area given by the author, whatever the radius."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 3
+documents: ["03-paroi-et-structure.md#combien-de-torons", "03-paroi-et-structure.md#une-corde-creuse-et-vivante"]
+note: "Eau des canaux : 1,5 Gt calculées, 1,9 Gt écrites par l'auteur. Les petits canaux, non comptés ici, peuvent expliquer la différence (carburant-q07)."

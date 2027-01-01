@@ -1,0 +1,87 @@
+id: duree_du_jour
+nom: {fr: "Jours, nuits et saisons", en: "Days, nights and seasons"}
+question: {fr: "Que change la durée du jour à la lumière reçue ?", en: "How does day length change the light received?"}
+resume: {fr: "On règle les saisons par la durée du jour. Le reste du temps, la même puissance nourrit les parois.", en: "Seasons are set by day length. The rest of the time the same power feeds the walls."}
+domaine: climat
+entrees:
+  - {id: source_lumineuse.rendu_velum_chaud, min: 50, max: 1400, unite: "W/m²", pas: 10}
+  - {id: source_lumineuse.duree_cycle, min: 24, max: 72, unite: "h", pas: 1}
+variables:
+  - id: duree_jour
+    nom: {fr: "durée du jour", en: "day length"}
+    unite: "h"
+    min: 0.1
+    max: 24
+    defaut: 12
+    origine: extrapole
+  - id: heure
+    nom: {fr: "heure", en: "time of day"}
+    unite: "h"
+    min: 0
+    max: 24
+    defaut: 9
+    origine: choix
+choix:
+  - id: saison
+    nom: {fr: "saison", en: "season"}
+    defaut: equinoxe
+    options:
+      - id: ete
+        nom: {fr: "été", en: "summer"}
+        parametres: {}
+        variables: {duree_jour: 15}
+      - id: equinoxe
+        nom: {fr: "équinoxe", en: "equinox"}
+        parametres: {}
+      - id: hiver
+        nom: {fr: "hiver", en: "winter"}
+        parametres: {}
+        variables: {duree_jour: 9}
+intermediaires:
+  - id: lever
+    nom: {fr: "heure du lever", en: "sunrise time"}
+    unite: "h"
+    expression: "({source_lumineuse.duree_cycle} - duree_jour) / 2"
+sorties:
+  - id: eclairement_midi
+    nom: {fr: "Éclairement à midi", en: "Brightness at noon"}
+    unite: "W/m²"
+    expression: "{source_lumineuse.rendu_velum_chaud} * pi / 2"
+    parametre: source_lumineuse.rendu_midi
+    controle: {valeur: 1040, tolerance: 0.01, origine: parametre}
+    confiance: extrapole
+  - id: eclairement_heure
+    nom: {fr: "Éclairement à l'heure choisie", en: "Brightness at the chosen time"}
+    unite: "W/m²"
+    expression: "eclairement_midi * max(0, sin(pi * min(1, max(0, (heure - lever) / duree_jour))))"
+    controle: {valeur: 733.1, tolerance: 0.001, origine: calcul}
+    confiance: extrapole
+  - id: moyenne_24h
+    nom: {fr: "Moyenne sur le cycle entier", en: "Average over the full cycle"}
+    unite: "W/m²"
+    expression: "{source_lumineuse.rendu_velum_chaud} * duree_jour / {source_lumineuse.duree_cycle}"
+    controle: {valeur: 330, tolerance: 0.01, origine: calcul}
+    confiance: extrapole
+  - id: part_parois
+    nom: {fr: "Part du cycle où la puissance va aux parois", en: "Share of the cycle when the power goes to the walls"}
+    unite: "%"
+    expression: "1 - duree_jour / {source_lumineuse.duree_cycle}"
+    controle: {valeur: 50, tolerance: 0.01, origine: documentation, lieu: "06"}
+    confiance: extrapole
+controles:
+  - attendu:
+      moyenne_24h: {valeur: 412, tolerance: 0.01}
+    choix: {saison: "ete"}
+  - attendu:
+      moyenne_24h: {valeur: 247, tolerance: 0.01}
+    choix: {saison: "hiver"}
+effets_visibles:
+  - {fr: "La lumière suit l'heure choisie ; l'aube et le soir rougissent.", en: "The light follows the chosen time; dawn and dusk turn red."}
+calques_lies: [journee, lumiere_jour_et_nuit]
+limites: {fr: "Éclairement au pied du voile de 0°, l'endroit le plus lumineux. La courbe du jour est un choix de représentation.", en: "Brightness at the foot of the 0° veil, the brightest place. The daily curve is a choice made for display."}
+confiance: extrapole
+etat: pret
+manque: ""
+priorite: 2
+documents: ["06-soleil-interieur.md#6-jours-nuits-et-saisons", "06-soleil-interieur.md#4-répartition-sur-le-sol"]
+note: "Les 15 h d'été et 9 h d'hiver sont des choix du projet (source_lumineuse.duree_jour_saisons, qui est une liste et ne peut pas entrer dans une expression)."

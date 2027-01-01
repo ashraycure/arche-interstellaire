@@ -1,0 +1,47 @@
+id: panne_de_refroidissement
+nom: {fr: "Si le refroidissement tombe en panne", en: "If the cooling fails"}
+question: {fr: "Combien de temps a-t-on pour réparer ?", en: "How long is there to fix it?"}
+resume: {fr: "L'arche est si lourde qu'elle chauffe lentement : un degré tous les six jours environ. Tout y meurt en moins de six mois.", en: "The Ark is so heavy that it warms slowly: about one degree every six days. Everything dies in less than six months."}
+domaine: energie
+entrees:
+  - {id: corps.puissance_entretien, min: 1, max: 1000, unite: "GW", pas: 5}
+  - {id: evacuation_chaleur.capacite_calorifique, min: 1.0e+14, max: 1.0e+18, unite: "J"}
+variables:
+  - id: echauffement
+    nom: {fr: "échauffement", en: "warming"}
+    unite: "K"
+    min: 1
+    max: 60
+    defaut: 30
+    origine: choix
+intermediaires: []
+sorties:
+  - id: jours_par_degre
+    nom: {fr: "Temps pour gagner un degré", en: "Time to gain one degree"}
+    unite: "j"
+    expression: "{evacuation_chaleur.capacite_calorifique} / {corps.puissance_entretien}"
+    parametre: evacuation_chaleur.duree_echauffement
+    controle: {valeur: 6, tolerance: 0.05, origine: parametre}
+    confiance: source
+  - id: delai
+    nom: {fr: "Temps avant d'atteindre l'échauffement choisi", en: "Time to reach the chosen warming"}
+    unite: "j"
+    expression: "jours_par_degre * echauffement"
+    controle: {valeur: 180, tolerance: 0.05, origine: documentation, lieu: "panne.refroidissement_survie, moins de six mois"}
+    confiance: deduit
+  - id: temperature_finale
+    nom: {fr: "Température moyenne atteinte", en: "Average temperature reached"}
+    unite: "°C"
+    expression: "{atmosphere.temperature_reference} + echauffement"
+    controle: {valeur: 45, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+effets_visibles:
+  - {fr: "La végétation jaunit, l'air se trouble à mesure que la température monte.", en: "Vegetation turns yellow and the air hazes as the temperature climbs."}
+calques_lies: []
+limites: {fr: "Aucune chaleur ne sort. L'éclairage continue. L'arche chauffe partout à la même vitesse.", en: "No heat escapes. The lighting stays on. The Ark warms at the same rate everywhere."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["11-energie-et-chaleur.md#si-le-refroidissement-sarrête", "12-protection-et-risques.md#panne-par-panne"]
+note: "La capacité calorifique est l'énergie qui échauffe l'arche d'un kelvin : des joules, et non des joules par kelvin. L'échauffement mortel de 30 K est la lecture faite par la documentation des « moins de six mois » de l'auteur."

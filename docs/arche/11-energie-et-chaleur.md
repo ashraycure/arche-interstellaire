@@ -73,6 +73,8 @@ La réaction du bore 11 a surtout l'avantage de ne pas produire de neutrons [S t
 | Puissance électrique d'une centrale | 35 à 40 GW | [S centrale_fusion.puissance_unitaire] |
 | Puissance installée, secours compris | 450 GW | [D centrale_fusion.puissance_installee] |
 
+Trois centrales donnent 105 à 120 GW : c'est assez pour les 100 GW que l'auteur compte le plus souvent [S corps.puissance_entretien]. Avec les 125 GW que le projet retient pour le fuseau, il en faudrait une quatrième à charge partielle [D energie-c13].
+
 Le nombre suit la symétrie d'ordre 12 de l'arche. Pour une centrale en marche, il y en a quatre en tout [S centrale_fusion.redondance]. C'est la règle des pièces vitales : une en service, un jumeau pour la relayer à chaud, une autre démontable pour la maintenance, une dernière hors service [S t58494950-005].
 
 ### Emplacement et forme
@@ -123,6 +125,8 @@ Elle part du Moyeu, descend dans une paroi radiale, traverse la paroi périmétr
 | Durée | 38 jours | [S evacuation_chaleur.duree_circuit] |
 | Température d'entrée | 20 °C | [S evacuation_chaleur.temperature_entree] |
 | Température visée à la fin | 4 °C | [S evacuation_chaleur.temperature_sortie] |
+
+Les 30 km sont une hypothèse de calcul, que l'auteur ne détaille pas. Le trajet décrit plus haut, mesuré sur le profil du corps, n'en fait que 21,5 [E energie-l08].
 
 L'eau ne doit jamais geler dans les parois, sinon l'arche meurt [S t34648951-014]. À l'inverse, si elle ne circulait pas, les fibres extérieures resteraient congelées et l'intérieur serait trop chaud. Elle doit amener sa chaleur à moins d'un mètre de l'épiderme [S sp-1316-075, sp-1316-076]. Une circulation lente limite l'énergie perdue en frottements [S fs-1240428-012].
 

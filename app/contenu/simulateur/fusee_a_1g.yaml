@@ -1,0 +1,73 @@
+id: fusee_a_1g
+nom: {fr: "Et avec une fusée presque aussi rapide que la lumière ?", en: "What about a rocket almost as fast as light?"}
+question: {fr: "Combien durerait le voyage à 1 g tout du long ?", en: "How long would the trip take at 1 g all the way?"}
+resume: {fr: "En poussant sans cesse, quelques années à bord suffisent pour atteindre les étoiles. Le carburant, lui, devient démesuré.", en: "Pushing all the way, a few years on board are enough to reach the stars. The fuel, however, becomes outrageous."}
+domaine: variantes
+comparaison: true
+entrees:
+  - {id: fusee_1g.acceleration, min: 0.01, max: 3, unite: "g0", pas: 0.01}
+  - {id: trajet.distance, min: 0.1, max: 100000, unite: "al", pas: 0.1}
+choix:
+  - id: destination
+    nom: {fr: "destination", en: "destination"}
+    defaut: epsilon_eridani
+    options:
+      - id: epsilon_eridani
+        nom: {fr: "Epsilon Eridani", en: "Epsilon Eridani"}
+        parametres: {}
+      - id: alpha_centauri
+        nom: {fr: "Alpha du Centaure", en: "Alpha Centauri"}
+        parametres: {trajet.distance: 4.2}
+      - id: galaxie
+        nom: {fr: "l'autre bout de la Galaxie", en: "the far side of the Galaxy"}
+        parametres: {trajet.distance: 100000}
+intermediaires:
+  - id: gamma
+    nom: {fr: "facteur de Lorentz à mi-chemin", en: "Lorentz factor at the midpoint"}
+    unite: ""
+    expression: "1 + {fusee_1g.acceleration} * {trajet.distance} / (2 * c**2)"
+sorties:
+  - id: duree_bord
+    nom: {fr: "Durée pour les passagers", en: "Time for the passengers"}
+    unite: "an"
+    expression: "2 * c / {fusee_1g.acceleration} * log(gamma + sqrt(gamma**2 - 1))"
+    parametre: fusee_1g.duree_epsilon_eridani
+    controle: {valeur: 4.92, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: duree_terre
+    nom: {fr: "Durée vue de la Terre", en: "Time seen from Earth"}
+    unite: "an"
+    expression: "2 * sqrt(({trajet.distance} / (2 * c))**2 + {trajet.distance} / {fusee_1g.acceleration})"
+    controle: {valeur: 12.29, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: vitesse_max
+    nom: {fr: "Vitesse à mi-chemin, en parts de celle de la lumière", en: "Speed at the midpoint, as a share of light speed"}
+    unite: "%"
+    expression: "sqrt(1 - 1 / gamma**2)"
+    controle: {valeur: 98.78, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: antimatiere
+    nom: {fr: "Antimatière et matière à brûler par kilogramme arrivé", en: "Matter and antimatter to burn per kilogram delivered"}
+    unite: "kg"
+    expression: "exp({fusee_1g.acceleration} * duree_bord / c) - 1"
+    parametre: fusee_1g.antimatiere_epsilon_eridani
+    controle: {valeur: 151, tolerance: 0.08, origine: parametre}
+    confiance: deduit
+controles:
+  - attendu:
+      duree_bord: {valeur: 3.52, tolerance: 0.01, parametre: fusee_1g.duree_alpha_centauri}
+      antimatiere: {valeur: 36, tolerance: 0.04, parametre: fusee_1g.antimatiere_alpha_centauri}
+    choix: {destination: "alpha_centauri"}
+  - attendu:
+      duree_bord: {valeur: 22.4, tolerance: 0.01, parametre: fusee_1g.duree_galaxie}
+      antimatiere: {valeur: 10000000000, tolerance: 0.1, parametre: fusee_1g.carburant_galaxie}
+    choix: {destination: "galaxie"}
+effets_visibles: []
+calques_lies: []
+limites: {fr: "Cas limite, étudié puis écarté par l'auteur : tout le carburant est changé en un faisceau de lumière parfait.", en: "A limiting case, studied then set aside by the author: all the fuel is turned into a perfect beam of light."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["19-variantes-etudiees.md#la-fusée-relativiste"]
+note: "L'auteur prend 10,4 années-lumière pour Epsilon Eridani, la documentation 10,5. Il écrit 151 kg d'antimatière ; sa propre durée de 4,92 ans en donne 160, et les 10,5 années-lumière 162 (variantes-c15)."

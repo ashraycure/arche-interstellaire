@@ -1,0 +1,60 @@
+id: bouclier_contre_les_neutrons
+nom: {fr: "Le bouclier d'eau borée", en: "The boron water shield"}
+question: {fr: "Combien d'eau et de bore faut-il derrière l'arche ?", en: "How much water and boron are needed behind the Ark?"}
+resume: {fr: "Un mètre d'eau suffit à arrêter les neutrons à chaque instant. Mais le bore s'use, et il faudrait le renouveler plus de mille fois.", en: "One metre of water is enough to stop the neutrons at any moment. But the boron is used up, and would have to be renewed over a thousand times."}
+domaine: protection
+entrees:
+  - {id: bouclier_eau.epaisseur, min: 0.05, max: 20, unite: "m", pas: 0.05}
+  - {id: bouclier_eau.surface, min: 10, max: 2000, unite: "km²", pas: 1}
+  - {id: fusion.neutrons_acceleration, min: 1.0e+36, max: 1.0e+40, unite: "", pas: 1.0e+36}
+variables:
+  - id: teneur_acide
+    nom: {fr: "teneur en acide borique", en: "boric acid content"}
+    unite: "%"
+    min: 0.1
+    max: 20
+    defaut: 4
+    origine: source
+intermediaires: []
+sorties:
+  - id: masse_eau
+    nom: {fr: "Masse d'eau", en: "Mass of water"}
+    unite: "Gt"
+    expression: "1000 * {bouclier_eau.surface} * {bouclier_eau.epaisseur}"
+    parametre: bouclier_eau.masse_eau
+    controle: {valeur: 0.19, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: bore_dissous
+    nom: {fr: "Bore contenu dans cette eau", en: "Boron held in that water"}
+    unite: "Mt"
+    expression: "masse_eau * teneur_acide * 0.1748"
+    controle: {valeur: 1.316, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: bore_necessaire
+    nom: {fr: "Bore 10 nécessaire pour toute l'accélération", en: "Boron-10 needed for the whole acceleration"}
+    unite: "Gt"
+    expression: "{fusion.neutrons_acceleration} * 10.013 * 1.66054e-27"
+    parametre: bouclier_eau.masse_bore_10
+    controle: {valeur: 2.9, tolerance: 0.03, origine: parametre}
+    confiance: source
+  - id: renouvellements
+    nom: {fr: "Nombre de fois où il faut renouveler le bore", en: "Number of times the boron must be renewed"}
+    unite: ""
+    expression: "bore_necessaire / bore_dissous"
+    controle: {valeur: 2147, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+controles:
+  - attendu:
+      renouvellements: {valeur: 1700, tolerance: 0.06}
+      bore_dissous: {valeur: 1.8, tolerance: 0.03}
+    entrees: {bouclier_eau.epaisseur: 1}
+effets_visibles:
+  - {fr: "L'épaisseur du bouclier d'eau change sur la coupe.", en: "The thickness of the water shield changes in the cutaway."}
+calques_lies: [flux_de_neutrons]
+limites: {fr: "Tout le bore est supposé être du bore 10, et chaque neutron capturé une fois.", en: "All the boron is assumed to be boron-10, and each neutron captured once."}
+confiance: deduit
+etat: partiel
+manque: "L'épaisseur qui arrête les neutrons n'a pas de loi de calcul, et ni la réserve de bore ni sa recharge ne sont décrites (protection-c02, question protection-q01)."
+priorite: 3
+documents: ["12-protection-et-risques.md#leau-et-le-bore"]
+note: "0,1748 est la part du bore dans la masse de l'acide borique."

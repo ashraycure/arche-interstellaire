@@ -311,6 +311,15 @@ Affirmations de l'auteur qui ne s'accordent pas, et ce que la documentation reti
 
 **Pourquoi :** En 2014, l'auteur parle du mode de reproduction, pour dire qu'une mutation ne se répand pas. Il ne revient pas sur la diversité voulue en 2007, seule réponse argumentée à la question.
 
+### paroi-c20 — Teneur en eau de la paroi : 50 % ou 42 %
+
+- parois avec une teneur en eau de 50 %, hypothèse d'un calcul de capacité calorifique — 2015-09 [t43299857-014]
+- 1,9 et 2,8 Gt d'eau dans 11,3 Gt de parois, soit 42 % — 2012-08 à 2013-04, recalculé [t31320566-052, t31320566-053, fs-4477172-036]
+
+**Retenu (provisoire) :** 50 % pour refaire le calcul de 2015 ; 42 % d'après les masses
+
+**Pourquoi :** Chiffre rond pris pour un ordre de grandeur, et non une erreur. Les 42 % supposent que l'« eau lumineuse » est dans les torons, ce qui est une lecture du projet (carburant-q07). Les 50 % de 2005 (fs-313833-005) sont une porosité, donc une part du volume.
+
 ## Sol, océan, plates-formes et cours d'eau
 
 ### sol-c01 — Profondeur de l'océan
@@ -946,6 +955,18 @@ Affirmations de l'auteur qui ne s'accordent pas, et ce que la documentation reti
 
 **Pourquoi :** Le message de 2018 recopie l'article de 2007 (sp-article-fr-325). Les galeries, elles, sont redites pour la version eau et bore en 2013 (fs-4536149-028).
 
+### carburant-c15 — Pertes d'eau : taux, durée du voyage et limite admise
+
+- les ennuis commencent vraiment quand un dixième de la masse est perdu ; 4 kg/m² par an au plus pour tenir mille ans — 2008-03 [t14471860-004, t14471860-005, t14471860-006]
+- environ 1 % par siècle — 2012-06 [t30749718-015]
+- les pertes militent pour des trajets qui n'excèdent pas un à deux millénaires — 2019-02 [t55774363-011, t55774363-012]
+- l'arche ne peut pas se déshydrater au-delà de quelques pour cent — 2023-11 [t69540632-009]
+- voyage de 380 + 290 + 420 + 630 ans, soit 1720 ans — 2026-05 [t74653641-040, t74653641-052, t74653641-063, t74653641-068]
+
+**Retenu (provisoire) :** 1 % par siècle et un seuil d'un dixième, seules valeurs chiffrées ; l'écart est affiché
+
+**Pourquoi :** 1 % de 20 Gt par siècle sur 498 km² font 4,0 kg/m² par an : le taux de 2012 est exactement la limite de 2008, et atteint le dixième en mille ans environ (an 1054 si la perte suit la masse restante). Il allait avec un voyage d'un millénaire. Sur les 1720 ans du profil actuel, la perte est de 16 %, soit 3,2 Gt, au-delà du seuil de 2008 et plus encore des « quelques pour cent » de 2023. Vers Proxima, en 937 ans (voyage recalculé par le projet), elle serait de 9 %. En 2019, l'auteur admet jusqu'à deux millénaires à cause de ces pertes, sans redonner de taux : il en suppose sans doute un plus bas ; la glace du bouclier peut servir de réserve.
+
 ## Énergie de bord et évacuation de la chaleur
 
 ### energie-c01 — Puissance de bord : 100, 125, 130 ou 200 GW
@@ -1067,6 +1088,15 @@ Affirmations de l'auteur qui ne s'accordent pas, et ce que la documentation reti
 
 **Pourquoi :** Les deux premières versions viennent du même récit. Hors récit, la chemise est toujours une culture. On ne voit pas non plus l'espace depuis le Moyeu, logé dans le col du corps, sauf à ses bouts.
 
+### energie-c13 — Trois centrales suffisent-elles ?
+
+- 3 centrales de 35 à 40 GW suffisent, soit 105 à 120 GW — 2012-06 et 2020-06 [t30748051-007, t30748051-008, t60093774-003]
+- 125 GW de lumière, divisés par un rendement de 99 %, et 0,5 GW pour les habitants font 127 GW : 3,2 à 3,6 centrales — 2011-02, recalculé [sn-anneau-solaire-004, sn-anneau-solaire-027, t20235579-008]
+
+**Retenu (provisoire) :** 3 centrales en service, valeur de l'auteur
+
+**Pourquoi :** Ce n'est pas une erreur : ses trois centrales vont avec les 100 GW qu'il emploie le plus souvent, et couvrent alors tout. L'écart vient du projet, qui retient 125 GW pour le fuseau (energie-c01, climat-c03) ; il faudrait alors une quatrième centrale à charge partielle, ou des centrales de 42 GW.
+
 ## Protection, risques et pannes
 
 ### protection-c01 — Sens de la jupe du bouclier d'eau
@@ -1163,6 +1193,15 @@ Affirmations de l'auteur qui ne s'accordent pas, et ce que la documentation reti
 **Retenu :** Pas de bouclier magnétique
 
 **Pourquoi :** Jamais repris ensuite ; en 2016 et 2022 la protection n'est faite que de glace, de paroi et d'eau (fs-5749767-003, t66225992-004).
+
+### protection-c11 — Gain et portée du radar de proue
+
+- gain d'environ 10 puissance 18 pour une parabole de 200 m à 1 µm, d'où 3 millions de km pour 1 cm² et 30 pour 1 m² — 2009-02 [t17527282-077, t17527282-081, t17527282-083]
+- la formule du même message, G = 4 pi A / lambda², donne 3,9e17, d'où 1,7 million de km pour 1 cm² et 17 pour 1 m² — 2009-02, recalculé [t17527282-075, t17527282-076, t17527282-073, t17527282-079]
+
+**Retenu :** 3 et 30 millions de km, valeurs de l'auteur ; écart signalé
+
+**Pourquoi :** Gain arrondi à la puissance de dix supérieure ; avec 1e18, sa formule de portée donne 2,7 millions de km, qu'il écrit 3. Le préavis pour un corps de 1 m² tombe de 2 h à 1 h à 4500 km/s, et vaut 1 h 30 à 3000 km/s. La conclusion, des sondes placées loin devant, en sort renforcée.
 
 ## Construction, croissance et précurseurs
 
@@ -1728,6 +1767,15 @@ Affirmations de l'auteur qui ne s'accordent pas, et ce que la documentation reti
 **Retenu :** 54 kt en tout
 
 **Pourquoi :** C'est la masse totale au départ du projet de la British Interplanetary Society, carburant compris. Donnée extérieure à l'arche.
+
+### variantes-c15 — Antimatière d'une fusée à 1 g vers Epsilon Eridani
+
+- 151 kg par kilogramme de vaisseau, pour 4,92 ans à bord — 2007-10 [sp-c19690-007, sp-c19690-003]
+- 4,92 ans à 1 g en demandent 159 — 2007-10, recalculé [sp-c19690-003]
+
+**Retenu :** 151 kg, valeur de l'auteur ; écart signalé
+
+**Pourquoi :** Exp(g T / c) - 1, la formule qui redonne ses valeurs pour Alpha du Centaure (37 pour 36) et pour la Galaxie, donne 158 à 160 kg selon l'arrondi des constantes. Écart de 5 %, sans effet sur la conclusion ; 151 kg correspondraient à 10,1 années-lumière et non 10,4.
 
 ## Population, vie à bord et systèmes internes
 

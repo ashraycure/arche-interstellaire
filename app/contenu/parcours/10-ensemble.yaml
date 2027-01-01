@@ -1,0 +1,66 @@
+# Parcours guidé, un fichier par chapitre : l'ordre est celui des noms de fichiers, puis des étapes.
+# Points : polaire [x, r, longitude] · sol [longitude, x, altitude sur l'océan] · case + ecart [est, nord, altitude sur le sol]
+#          · point (nom calculé par le modèle) + decalage dans son repère local. Détail : app/LISEZMOI.md.
+# Dehors, rester à des longitudes positives : comme sur les plans de l'auteur, la corolle est alors à gauche et la proue à droite.
+# Du côté négatif, « haut: axe » retourne l'image, et la transition ferait un tonneau.
+chapitre: {id: ensemble, titre: {fr: "Vue du dehors", en: "Seen from outside"}}
+etapes:
+  - id: arche-entiere
+    titre: {fr: "Vingt-cinq kilomètres", en: "Twenty-five kilometres"}
+    texte:
+      fr: "Voici l'arche, d'une pointe à l'autre de son mât. Au milieu, le grand cylindre noir tourne et abrite un monde vivant ; à l'arrière, douze pétales portent les moteurs ; à l'avant, une montagne de glace sert de carburant et de bouclier."
+      en: "This is the Ark, from one tip of its mast to the other. In the middle, the great black cylinder spins and shelters a living world; at the stern, twelve petals carry the engines; at the bow, a mountain of ice serves as fuel and shield."
+    element: arche
+    vue:
+      position: {polaire: [-4500, 52000, 66]}
+      cible: {polaire: [-2800, 0, 0]}
+      haut: axe
+      champ: 23
+      referentiel: fixe
+    etat: {date: 0, ouverture: {largeur: 0}}
+    transition: {duree: 6, trajet: tour}
+
+  - id: corolle
+    titre: {fr: "La corolle", en: "The corolla"}
+    texte:
+      fr: "Douze pétales plats de six kilomètres, évasés comme une fleur. Chacun est un filet de câbles où sont arrimés des milliers de moteurs. En marche, ils brillent d'un blanc proche de celui du Soleil. La corolle ne tourne pas : elle tire sur des haubans, comme une voile."
+      en: "Twelve flat petals, six kilometres long, flaring like a flower. Each is a net of cables with thousands of engines lashed to it. When running, they glow almost as white as the Sun. The corolla does not spin: it pulls on its stays, as a sail does."
+    element: corolle
+    vue:
+      position: {polaire: [-25500, 9500, 52]}
+      cible: {polaire: [-19000, 4300, 52]}
+      haut: axe
+      champ: 54
+      referentiel: fixe
+    etat: {date: 0}
+    transition: {duree: 8, trajet: tour}
+
+  - id: montagne-de-glace
+    titre: {fr: "La montagne de glace", en: "The ice mountain"}
+    texte:
+      fr: "À l'avant, 380 milliards de tonnes de glace, logées en partie dans le creux du corps, dépassent de cinq kilomètres. Les moteurs la rejetteront peu à peu pour faire avancer l'arche ; en attendant, elle encaisse les chocs. Au bout du mât, la petite sphère est une réserve de métaux."
+      en: "At the bow, 380 billion tonnes of ice, partly lodged in the hollow of the body, jut out by five kilometres. The engines will throw it backwards, little by little, to drive the Ark forwards; until then, it takes the impacts. At the tip of the mast, the small sphere is a store of metals."
+    element: bouclier_carburant
+    vue:
+      position: {polaire: [24500, 11500, 74]}
+      cible: {polaire: [-9000, 3300, -106]}
+      haut: axe
+      champ: 46
+      referentiel: fixe
+    etat: {date: 0}
+    transition: {duree: 10, trajet: tour}
+
+  - id: coque
+    titre: {fr: "Une coque de bois vivant", en: "A hull of living wood"}
+    texte:
+      fr: "De près, la coque est noire et grenue, sans un seul hublot. Ses bourrelets sont des cordes de bois creuses, larges de quatre mètres et demi, où circule de l'eau : la paroi est une plante, qu'on a fait pousser. Elle file ici à 800 km/h, et la vue tourne avec elle. Des passerelles en font le tour, tous les cent mètres."
+      en: "Up close, the hull is black and grainy, without a single window. Its ridges are hollow ropes of wood, four and a half metres wide, with water running through them: the wall is a plant, and it was grown. It is racing along at 800 km/h here, and the view turns with it. Walkways circle it every hundred metres."
+    element: paroi_perimetrique
+    vue:
+      position: {polaire: [1420, 5042, 59.3]}
+      cible: {polaire: [1180, 5000, 60.9]}
+      haut: exterieur
+      champ: 55
+      referentiel: corps
+    etat: {date: 0}
+    transition: {duree: 9, trajet: tour}

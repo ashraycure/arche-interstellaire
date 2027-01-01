@@ -1,0 +1,175 @@
+# Calques de données : domaine « liaisons ». Format et conventions : LISEZMOI.md
+domaine: liaisons
+calques:
+  - id: debit_vers_la_terre
+    nom: {fr: "Débit vers la Terre", en: "Data rate to Earth"}
+    resume: {fr: "Ce que la liaison laser peut transporter : de moins en moins à mesure que l'arche s'éloigne.", en: "What the laser link can carry: less and less as the Ark moves away."}
+    grandeur: "débit de données"
+    unite: "bit/s"
+    support: espace
+    variables:
+      - {id: d, nom: "distance à la Terre", unite: al, de: 0.1, a: "{trajet.distance}"}
+    expression: "{communications.debit_1al} * (9.4607304725808e15 / d)**2"
+    parametres:
+      - communications.debit_1al
+      - communications.debit_destination
+      - communications.debit_proxima
+      - trajet.distance
+    condition: ""
+    echelle: {min: 50000.0, max: 1000000000.0, forme: sequentielle, graduation: logarithmique}
+    controle: {ou: {d: 10.5}, valeur: 91000, tolerance: 0.01, parametre: communications.debit_destination}
+    autres_controles:
+      - {ou: {d: 4.25}, valeur: 550000, tolerance: 0.01, parametre: communications.debit_proxima}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["18-liaisons-et-vaisseaux-annexes.md#combien-dinformation-passe"]
+    note: "Avec 1 MW et un récepteur d'un hectare. À l'arrivée, le débit d'un vieux modem rapide."
+
+  - id: delai_des_messages
+    nom: {fr: "Délai des messages", en: "Message delay"}
+    resume: {fr: "Le temps que met une nouvelle de la Terre pour atteindre l'arche.", en: "How long news from Earth takes to reach the Ark."}
+    grandeur: "durée de transmission"
+    unite: an
+    support: espace
+    variables:
+      - {id: d, nom: "distance à la Terre", unite: al, de: 0.1, a: "{trajet.distance}"}
+    expression: "d / c"
+    parametres:
+      - communications.delai_aller
+      - communications.delai_aller_proxima
+      - trajet.distance
+    condition: ""
+    echelle: {min: 0, max: 10.5, forme: sequentielle}
+    controle: {ou: {d: 10.5}, valeur: 10.5, tolerance: 0.01, parametre: communications.delai_aller}
+    autres_controles:
+      - {ou: {d: 4.25}, valeur: 4.25, tolerance: 0.01, parametre: communications.delai_aller_proxima}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["18-liaisons-et-vaisseaux-annexes.md#le-présent-différé"]
+    note: "Aller simple ; doubler pour une réponse. Se lit aussi sur la frise, avec la distance au Soleil."
+
+  - id: eclairement_du_laser
+    nom: {fr: "Force du signal reçu", en: "Strength of the received signal"}
+    resume: {fr: "La puissance du laser de l'arche à son arrivée près de la Terre.", en: "The power of the Ark's laser when it reaches Earth."}
+    grandeur: "éclairement au centre du faisceau"
+    unite: "W/m²"
+    support: espace
+    variables:
+      - {id: d, nom: "distance à la Terre", unite: al, de: 0.1, a: "{trajet.distance}"}
+    expression: "2 * {communications.puissance} / (pi * ({communications.divergence} * d)**2)"
+    parametres:
+      - communications.divergence
+      - communications.eclairement_1al
+      - communications.puissance
+      - trajet.distance
+    condition: ""
+    echelle: {min: 5.0e-16, max: 1.0e-11, forme: sequentielle, graduation: logarithmique}
+    controle: {ou: {d: 1}, valeur: 7.0e-14, tolerance: 0.03, parametre: communications.eclairement_1al}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["18-liaisons-et-vaisseaux-annexes.md#combien-dinformation-passe"]
+    note: ""
+
+  - id: faisceau_laser
+    nom: {fr: "Largeur du faisceau laser", en: "Width of the laser beam"}
+    resume: {fr: "Le faisceau parti d'un miroir de deux mètres s'étale sur des millions de kilomètres.", en: "The beam leaves a two-metre mirror and spreads over millions of kilometres."}
+    grandeur: "rayon du faisceau"
+    unite: km
+    support: espace
+    rendu: marques
+    variables:
+      - {id: d, nom: "distance à la Terre", unite: al, de: 0.1, a: "{trajet.distance}"}
+    expression: "{communications.divergence} * d"
+    parametres:
+      - communications.divergence
+      - communications.rayon_faisceau_10al
+      - trajet.distance
+    condition: ""
+    echelle: {min: 0, max: 32000000.0, forme: sequentielle}
+    controle: {ou: {d: 10}, valeur: 30000000.0, tolerance: 0.02, parametre: communications.rayon_faisceau_10al}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["18-liaisons-et-vaisseaux-annexes.md#le-faisceau-laser"]
+    note: "Hors échelle à l'écran. Il reste plus étroit que l'orbite de la Terre."
+
+  - id: loupe_du_soleil
+    nom: {fr: "Le Soleil comme loupe", en: "The Sun as a magnifying glass"}
+    resume: {fr: "Les points, loin derrière le Soleil, où sa gravité concentre les signaux de l'arche.", en: "The points far beyond the Sun where its gravity focuses signals from the Ark."}
+    grandeur: "distance au Soleil"
+    unite: "UA"
+    support: espace
+    rendu: marques
+    valeurs:
+      - {id: minimum, nom: {fr: "Début de la zone utile", en: "Start of the useful zone"}, expression: "{lentille.distance_min}", controle: {ou: {}, valeur: 550, tolerance: 0.01, parametre: lentille.distance_min}}
+      - {id: relais, nom: {fr: "Station d'écoute", en: "Listening station"}, expression: "{lentille.distance_relais}", controle: {ou: {}, valeur: 700, tolerance: 0.01, parametre: lentille.distance_relais}}
+    parametres:
+      - lentille.distance_min
+      - lentille.distance_relais
+    condition: ""
+    echelle: {min: 0, max: 700, forme: sequentielle}
+    confiance: source
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["18-liaisons-et-vaisseaux-annexes.md#le-soleil-comme-antenne"]
+    note: "Au stade d'idée chez l'auteur : lentille.distance_min, lentille.distance_relais."
+
+  - id: rideau_de_sondes
+    nom: {fr: "Sondes éclaireuses", en: "Scout probes"}
+    resume: {fr: "Le rideau de sondes qui précède l'arche, loin devant, pour guetter les obstacles.", en: "The screen of probes flying far ahead of the Ark to watch for obstacles."}
+    grandeur: distance
+    unite: km
+    support: espace
+    rendu: marques
+    valeurs:
+      - {id: avance, nom: {fr: "Avance sur l'arche", en: "Lead over the Ark"}, expression: "{cone_danger.longueur_vol_libre}", controle: {ou: {}, valeur: 67000000.0, tolerance: 0.01, parametre: cone_danger.longueur_vol_libre}}
+      - {id: rayon_rideau, nom: {fr: "Rayon du rideau", en: "Radius of the screen"}, expression: "{cone_danger.vitesse_transverse} * {evitement.duree_vol_libre}", controle: {ou: {}, valeur: 446000, tolerance: 0.01}}
+      - {id: portee, nom: {fr: "Portée d'une sonde", en: "Range of one probe"}, expression: "{sonde.eclaireuse_portee}", controle: {ou: {}, valeur: 2800, tolerance: 0.01, parametre: sonde.eclaireuse_portee}}
+    parametres:
+      - cone_danger.longueur_vol_libre
+      - cone_danger.vitesse_transverse
+      - evitement.duree_vol_libre
+      - sonde.eclaireuse_nombre
+      - sonde.eclaireuse_nombre_actuel
+      - sonde.eclaireuse_portee
+    condition: "B"
+    echelle: {min: 2000, max: 70000000.0, forme: sequentielle, graduation: logarithmique}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["18-liaisons-et-vaisseaux-annexes.md#les-sondes-éclaireuses"]
+    note: "Hors échelle. Il en faudrait environ 25 000 avec l'arche actuelle ; l'auteur en comptait 220 avec une poussée plus forte (liaisons-c07)."
+
+  - id: trajet_des_navettes
+    nom: {fr: "Trajet des navettes de service", en: "Service shuttle route"}
+    resume: {fr: "Les étapes d'une navette entre le corps, le bord du bouclier d'eau et le Moyeu.", en: "A shuttle's stages between the body, the rim of the water shield and the hub."}
+    grandeur: "longueur de l'étape"
+    unite: m
+    support: piece
+    valeurs:
+      - {id: bouclier, nom: {fr: "Le long de la jupe du bouclier", en: "Along the skirt of the shield"}, expression: "{navette.trajet_bouclier}", controle: {ou: {}, valeur: 2580, tolerance: 0.01, parametre: navette.trajet_bouclier}}
+      - {id: mat, nom: {fr: "Dans un tube du mât", en: "Inside a mast tube"}, expression: "{navette.trajet_mat}", controle: {ou: {}, valeur: 5000, tolerance: 0.01, parametre: navette.trajet_mat}}
+    parametres:
+      - navette.lignes_mat
+      - navette.quai_depart
+      - navette.quai_haut
+      - navette.sas_mat
+      - navette.trajet_bouclier
+      - navette.trajet_mat
+    condition: ""
+    echelle: {min: 0, max: 5000, forme: sequentielle}
+    confiance: deduit
+    etat: partiel
+    manque: "La longueur et le tracé entre la station du haut, la corolle et le mât (liaisons-q03)."
+    priorite: 2
+    documents: ["18-liaisons-et-vaisseaux-annexes.md#le-trajet-du-quai-au-moyeu"]
+    note: "D'après un récit de l'auteur, reporté sur le bouclier actuel."

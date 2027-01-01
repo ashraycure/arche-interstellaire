@@ -1,0 +1,47 @@
+id: soleil_vu_du_sol
+nom: {fr: "Le soleil intérieur vu d'en bas", en: "The inner sun seen from below"}
+question: {fr: "De quoi le soleil de l'arche a-t-il l'air, debout sur le sol ?", en: "What does the Ark's sun look like from the ground?"}
+resume: {fr: "Au zénith, une barre de lumière allongée du nord au sud. Plus elle est grande dans le ciel, moins elle éblouit.", en: "Overhead, a bar of light stretching north to south. The larger it is in the sky, the less it dazzles."}
+domaine: climat
+entrees:
+  - {id: source_lumineuse.longueur, min: 200, max: 9000, unite: "m", pas: 100}
+  - {id: source_lumineuse.rayon, min: 50, max: 1400, unite: "m", pas: 10}
+  - {id: corps.rayon, min: 1500, max: 10000, unite: "m", pas: 100}
+intermediaires: []
+sorties:
+  - id: largeur_apparente
+    nom: {fr: "Largeur apparente", en: "Apparent width"}
+    unite: "°"
+    expression: "2 * asin({source_lumineuse.rayon} / {corps.rayon})"
+    parametre: source_lumineuse.largeur_apparente
+    controle: {valeur: 11, tolerance: 0.05, origine: parametre}
+    confiance: deduit
+  - id: longueur_apparente
+    nom: {fr: "Longueur apparente", en: "Apparent length"}
+    unite: "°"
+    expression: "2 * atan({source_lumineuse.longueur} / 2 / ({corps.rayon} - {source_lumineuse.rayon}))"
+    parametre: source_lumineuse.longueur_apparente
+    controle: {valeur: 35, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: etendue
+    nom: {fr: "Nombre de fois plus étendu que le Soleil", en: "Times larger in the sky than the Sun"}
+    unite: ""
+    expression: "largeur_apparente * longueur_apparente / (pi * 0.00465**2)"
+    parametre: source_lumineuse.rapport_luminance_soleil
+    controle: {valeur: 1800, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+controles:
+  - attendu:
+      longueur_apparente: {valeur: 15, tolerance: 0.02}
+      etendue: {valeur: 740, tolerance: 0.06}
+    entrees: {source_lumineuse.longueur: 1200}
+effets_visibles:
+  - {fr: "Le soleil intérieur s'allonge ou grossit au zénith ; les ombres deviennent plus ou moins floues.", en: "The inner sun grows longer or thicker overhead; shadows get softer or sharper."}
+calques_lies: [taille_du_soleil]
+limites: {fr: "Vu de l'équateur, sans compter le renflement du milieu.", en: "Seen from the equator, ignoring the bulge in the middle."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["06-soleil-interieur.md#5-ce-quon-voit-du-sol"]
+note: "Avec l'ancienne longueur de 1200 m, on retrouve les 15° et les 740 fois de l'auteur."

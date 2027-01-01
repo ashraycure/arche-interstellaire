@@ -1,0 +1,79 @@
+id: essaimage
+nom: {fr: "Une arche en fait d'autres", en: "One ark makes more"}
+question: {fr: "Combien d'arches après mille ans, ou dix mille ?", en: "How many arks after a thousand years, or ten thousand?"}
+resume: {fr: "Une arche arrivée en construit une autre, puis chacune recommence. Leur nombre double à chaque génération.", en: "An ark that has arrived builds another, then each starts again. Their number doubles with each generation."}
+domaine: arrivee
+entrees:
+  - {id: arrivee.temps_generation, min: 50, max: 10000, unite: "an", pas: 10}
+  - {id: population.effectif, min: 1000, max: 1000000, unite: "hab", pas: 1000}
+  - {id: arche.masse_depart, min: 20, max: 1000, unite: "Gt", pas: 1}
+variables:
+  - id: duree
+    nom: {fr: "temps écoulé depuis l'arrivée", en: "time since arrival"}
+    unite: "an"
+    min: 0
+    max: 40000
+    defaut: 1660
+    origine: choix
+intermediaires: []
+sorties:
+  - id: nombre
+    nom: {fr: "Nombre d'arches", en: "Number of arks"}
+    unite: ""
+    expression: "2**(duree / {arrivee.temps_generation})"
+    controle: {valeur: 10, tolerance: 0.01, origine: documentation, lieu: "16, 1660 ans"}
+    confiance: deduit
+  - id: habitants
+    nom: {fr: "Habitants de toutes les arches", en: "Inhabitants of all the arks"}
+    unite: "hab"
+    expression: "nombre * {population.effectif}"
+    controle: {valeur: 499300, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: duree_pour_dix
+    nom: {fr: "Temps pour en avoir dix", en: "Time to have ten"}
+    unite: "an"
+    expression: "{arrivee.temps_generation} * log(10) / log(2)"
+    parametre: arrivee.essaim_production
+    controle: {valeur: 1660, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: duree_pour_million
+    nom: {fr: "Temps pour en avoir un million", en: "Time to have a million"}
+    unite: "an"
+    expression: "{arrivee.temps_generation} * log(1e6) / log(2)"
+    controle: {valeur: 9966, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: glace_consommee
+    nom: {fr: "Glace prise aux petits corps", en: "Ice taken from small bodies"}
+    unite: "Gt"
+    expression: "(nombre - 1) * {arche.masse_depart}"
+    controle: {valeur: 3595, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: corps_epuises
+    nom: {fr: "Petits corps de 100 km épuisés", en: "Small 100 km bodies used up"}
+    unite: ""
+    expression: "glace_consommee / (pi / 6 * {arrivee.corps_glace_diametre}**3 * 1000)"
+    controle: {valeur: 0.006865, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+controles:
+  - attendu:
+      nombre: {valeur: 1000000, tolerance: 0.06}
+    entrees: {arrivee.temps_generation: 300}
+    variables: {duree: 6000}
+  - attendu:
+      nombre: {valeur: 1000000, tolerance: 0.06}
+    entrees: {arrivee.temps_generation: 1500}
+    variables: {duree: 30000}
+  - attendu:
+      nombre: {valeur: 9000000000, tolerance: 0.06}
+    entrees: {arrivee.temps_generation: 1000}
+    variables: {duree: 33000}
+effets_visibles:
+  - {fr: "Les arches se multiplient autour de l'étoile.", en: "Arks multiply around the star."}
+calques_lies: []
+limites: {fr: "Toutes les arches se reproduisent, sans perte et sans compter les trajets. Un système finit par manquer de glace.", en: "All arks reproduce, with no losses and travel time not counted. A system eventually runs out of ice."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["16-arrivee.md#le-rythme", "16-arrivee.md#combien-darches-et-quand"]
+note: ""

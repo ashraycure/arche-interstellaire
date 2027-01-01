@@ -1,0 +1,54 @@
+id: carburant_du_freinage
+nom: {fr: "Fabriquer le carburant du freinage", en: "Making the braking fuel"}
+question: {fr: "Les neutrons de l'accélération peuvent-ils préparer le freinage ?", en: "Can the neutrons from speeding up prepare the braking?"}
+resume: {fr: "L'idée : capturer les neutrons dans du bore pour en faire le carburant propre du freinage. Il faudrait en capturer plus de huit sur dix.", en: "The idea: catch the neutrons in boron to turn it into clean braking fuel. More than eight in ten would have to be caught."}
+domaine: carburant
+entrees:
+  - {id: fusion.neutrons_acceleration, min: 1.0e+36, max: 1.0e+40, unite: "", pas: 1.0e+36}
+  - {id: freinage.duree, min: 10, max: 3000, unite: "an", pas: 10}
+  - {id: moteur.puissance, min: 0.1, max: 1000, unite: "PW", pas: 0.1}
+variables:
+  - id: part_capturee
+    nom: {fr: "part des neutrons capturés en bore 11", en: "share of neutrons caught as boron-11"}
+    unite: "%"
+    min: 0
+    max: 100
+    defaut: 100
+    origine: source
+intermediaires: []
+sorties:
+  - id: bore_produit
+    nom: {fr: "Bore 11 produit", en: "Boron-11 produced"}
+    unite: "Gt"
+    expression: "{fusion.neutrons_acceleration} * part_capturee * 11.00931 * 1.66054e-27"
+    parametre: fusion.masse_bore_11_surgenere
+    controle: {valeur: 3.2, tolerance: 0.03, origine: parametre}
+    confiance: source
+  - id: bore_necessaire
+    nom: {fr: "Bore 11 nécessaire pour freiner", en: "Boron-11 needed to brake"}
+    unite: "Gt"
+    expression: "{moteur.puissance} * {freinage.duree} / 7.6e13"
+    parametre: fusion.masse_bore_11_freinage
+    controle: {valeur: 2.6, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: bilan
+    nom: {fr: "Bore en trop, ou manquant si négatif", en: "Boron to spare, or missing if negative"}
+    unite: "Gt"
+    expression: "bore_produit - bore_necessaire"
+    controle: {valeur: 0.4919, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: capture_minimale
+    nom: {fr: "Part des neutrons à capturer au moins", en: "Share of neutrons that must be caught"}
+    unite: "%"
+    expression: "bore_necessaire / ({fusion.neutrons_acceleration} * 11.00931 * 1.66054e-27)"
+    controle: {valeur: 84.17, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+effets_visibles: []
+calques_lies: []
+limites: {fr: "Piste récente de l'auteur. Le projet signale qu'un noyau de bore 10 touché par un neutron lent donne presque toujours du lithium, et non du bore 11. Au-delà de 100 % de neutrons à capturer, il n'y en a pas assez : c'est impossible.", en: "A recent idea of the author. This project points out that boron-10 hit by a slow neutron almost always gives lithium, not boron-11. Above 100% of neutrons to be caught, there are not enough of them: it is impossible."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 3
+documents: ["10-masses-et-carburant.md#au-freinage--le-bore-11"]
+note: "Objection : question carburant-q01."

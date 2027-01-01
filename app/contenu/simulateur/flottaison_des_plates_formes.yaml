@@ -1,0 +1,63 @@
+id: flottaison_des_plates_formes
+nom: {fr: "Ce que peut porter un hexagone", en: "What a hexagon can carry"}
+question: {fr: "Combien de terre peut-on poser sur une plate-forme flottante ?", en: "How much soil can a floating platform hold?"}
+resume: {fr: "Un hexagone porte exactement le poids de l'eau qu'il déplace. Plus il s'enfonce, plus il porte, mais moins il reste d'eau dessous.", en: "A hexagon carries exactly the weight of the water it displaces. The deeper it sits the more it carries, but the less water is left below."}
+domaine: sol
+entrees:
+  - {id: plateforme.tirant_eau, min: 2, max: 60, unite: "m", pas: 1}
+  - {id: ocean.profondeur, min: 5, max: 80, unite: "m", pas: 1}
+  - {id: sol_naturel.epaisseur, min: 0, max: 20, unite: "m", pas: 0.5}
+  - {id: sol_naturel.densite, min: 500, max: 3000, unite: "kg/m³", pas: 50}
+  - {id: plateforme.largeur, min: 100, max: 3000, unite: "m", pas: 10}
+intermediaires: []
+sorties:
+  - id: charge_max
+    nom: {fr: "Charge maximale par mètre carré", en: "Maximum load per square metre"}
+    unite: "t/m²"
+    expression: "1000 * {plateforme.tirant_eau}"
+    parametre: plateforme.charge_max
+    controle: {valeur: 20, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: part_terre
+    nom: {fr: "Part prise par la terre", en: "Share taken by the soil"}
+    unite: "%"
+    expression: "{sol_naturel.epaisseur} * {sol_naturel.densite} / charge_max"
+    parametre: sol_naturel.part_charge
+    controle: {valeur: 25, tolerance: 0.11, origine: parametre}
+    confiance: deduit
+  - id: reste
+    nom: {fr: "Charge restante pour la structure, les arbres et le bâti", en: "Load left for structure, trees and buildings"}
+    unite: "t/m²"
+    expression: "charge_max - {sol_naturel.epaisseur} * {sol_naturel.densite}"
+    controle: {valeur: 15.5, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: eau_dessous
+    nom: {fr: "Hauteur d'eau sous la plate-forme", en: "Depth of water below the platform"}
+    unite: "m"
+    expression: "{ocean.profondeur} - {plateforme.tirant_eau}"
+    parametre: ocean.hauteur_sous_plateforme
+    controle: {valeur: 5, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: pression_caisson
+    nom: {fr: "Pression de l'air dans le caisson, au-dessus de l'atmosphère", en: "Air pressure in the caisson, above atmospheric"}
+    unite: "bar"
+    expression: "1000 * g0 * {plateforme.tirant_eau}"
+    parametre: ballast.pression
+    controle: {valeur: 2, tolerance: 0.03, origine: parametre}
+    confiance: source
+  - id: masse_hexagone
+    nom: {fr: "Masse totale d'un hexagone chargé au maximum", en: "Total mass of a fully loaded hexagon"}
+    unite: "Mt"
+    expression: "charge_max * 3 * sqrt(3) / 8 * {plateforme.largeur}**2"
+    controle: {valeur: 11.97, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+effets_visibles:
+  - {fr: "L'hexagone s'enfonce ou remonte sur la coupe ; la couche de terre s'épaissit.", en: "The hexagon sinks or rises in the cutaway; the soil layer thickens."}
+calques_lies: [charge_des_plateformes, coupe_sous_les_pieds]
+limites: {fr: "Eau à 1000 kg/m³, comme chez l'auteur ; l'eau de mer porterait 2 à 3 % de plus. Au-delà de 100 %, ou si le reste est négatif, la terre pèse trop : l'hexagone coule. Une hauteur d'eau négative veut dire qu'il touche le fond.", en: "Water at 1000 kg/m³, as the author assumes; sea water would carry 2 to 3% more. Above 100%, or if the remainder is negative, the soil is too heavy: the hexagon sinks. A negative water depth means it touches the bottom."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["04-sol-et-ocean.md#flotter", "04-sol-et-ocean.md#la-terre"]
+note: "Quand la hauteur d'eau devient négative, la plate-forme touche le fond. L'auteur garde 5 m pour la faune et la sécurité."

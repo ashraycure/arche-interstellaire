@@ -538,16 +538,16 @@ parametres:
     historique:
       - {valeur: "gravité seule, l'eau salée étant plus dense", unite: "", date: "2005-07 à 2007-02", sources: [sp-ce228-010]}
   - id: evacuation_chaleur.capacite_calorifique
-    nom: "capacité calorifique de l'arche"
+    nom: "capacité calorifique de l'arche : énergie qui l'échauffe d'un kelvin"
     element: evacuation_chaleur
-    valeur: "5e16 J/K"
-    unite: ""
+    valeur: 5.0e+16
+    unite: "J"
     precision: ordre_de_grandeur
     confiance: source
     etat: actuel
     date: "2015-09"
     sources: [t43299857-013]
-    note: "Parois à moitié eau, océan, sols et air."
+    note: "L'auteur écrit 5e16 J/K ; l'unité est ici le joule, pour un échauffement d'un kelvin. Parois à moitié eau, océan, sols et air."
   - id: evacuation_chaleur.duree_echauffement
     nom: "temps pour gagner un kelvin si le refroidissement s'arrête"
     element: evacuation_chaleur
@@ -558,7 +558,7 @@ parametres:
     etat: actuel
     date: "2015-09"
     sources: [t43299857-016]
-    formule: "5e16 / {corps.puissance_entretien}"
+    formule: "{evacuation_chaleur.capacite_calorifique} / {corps.puissance_entretien}"
     note: "Tout meurt de chaleur en moins de six mois (panne.refroidissement_survie)."
   - id: evacuation_chaleur.eau_condensee
     nom: "eau évaporée dans l'interparoi puis condensée en pluie"

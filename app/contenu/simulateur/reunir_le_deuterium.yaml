@@ -1,0 +1,73 @@
+id: reunir_le_deuterium
+nom: {fr: "Trouver le combustible", en: "Finding the fuel"}
+question: {fr: "Combien de glace faut-il traiter pour réunir le deutérium ?", en: "How much ice must be processed to gather the deuterium?"}
+resume: {fr: "Le deutérium fait avancer l'arche, mais la glace ordinaire n'en contient presque pas. Il faut l'enrichir près de trois cents fois.", en: "Deuterium drives the Ark, but ordinary ice contains almost none. It must be enriched nearly three hundred times."}
+domaine: carburant
+entrees:
+  - {id: moteur.puissance, min: 0.1, max: 1000, unite: "PW", pas: 0.1}
+  - {id: acceleration.duree, min: 10, max: 5000, unite: "an", pas: 10}
+  - {id: bouclier_carburant.masse, min: 1, max: 2000, unite: "Gt", pas: 1}
+  - {id: croissance.duree_schemas, min: 10, max: 2000, unite: "an", pas: 10}
+variables:
+  - id: teneur_naturelle
+    nom: {fr: "part de deutérium dans l'hydrogène de la glace", en: "share of deuterium in the hydrogen of the ice"}
+    unite: "%"
+    min: 0.001
+    max: 10
+    defaut: 0.01
+    origine: source
+intermediaires:
+  - id: neutrons
+    nom: {fr: "neutrons émis pendant l'accélération", en: "neutrons released during acceleration"}
+    unite: ""
+    expression: "{moteur.puissance} * {acceleration.duree} / (7.3 * 1.602e-13)"
+sorties:
+  - id: masse_deuterium
+    nom: {fr: "Deutérium à brûler", en: "Deuterium to burn"}
+    unite: "Gt"
+    expression: "4 * neutrons * 3.3436e-27"
+    parametre: fusion.masse_deuterium_acceleration
+    controle: {valeur: 2.3, tolerance: 0.07, origine: parametre}
+    confiance: deduit
+  - id: debit
+    nom: {fr: "Deutérium brûlé par seconde", en: "Deuterium burned per second"}
+    unite: "t/s"
+    expression: "{moteur.puissance} / (7.3 * 1.602e-13) * 4 * 3.3436e-27"
+    parametre: fusion.debit_deuterium
+    controle: {valeur: 0.11, tolerance: 0.05, origine: parametre}
+    confiance: deduit
+  - id: teneur
+    nom: {fr: "Teneur que la glace doit avoir", en: "Content the ice must have"}
+    unite: "%"
+    expression: "4 * neutrons / (2 * {bouclier_carburant.masse} * {bouclier_carburant.part_eau} / 0.018015 * 6.02214e23)"
+    parametre: bouclier_carburant.rapport_deuterium
+    controle: {valeur: 2.7, tolerance: 0.08, origine: parametre}
+    confiance: deduit
+  - id: enrichissement
+    nom: {fr: "Enrichissement par rapport à la glace ordinaire", en: "Enrichment compared with ordinary ice"}
+    unite: ""
+    expression: "teneur / teneur_naturelle"
+    controle: {valeur: 270, tolerance: 0.08, origine: documentation, lieu: "carburant-c07"}
+    confiance: deduit
+  - id: glace_a_traiter
+    nom: {fr: "Glace ordinaire à traiter", en: "Ordinary ice to process"}
+    unite: "Gt"
+    expression: "masse_deuterium / (2 * teneur_naturelle * 3.3436e-27 * 6.02214e23 / 0.018015)"
+    controle: {valeur: 100000, tolerance: 0.1, origine: documentation, lieu: "construction-c16"}
+    confiance: deduit
+  - id: debit_a_traiter
+    nom: {fr: "Glace à traiter par seconde pendant le chantier", en: "Ice to process per second during construction"}
+    unite: "t/s"
+    expression: "glace_a_traiter / {croissance.duree_schemas}"
+    controle: {valeur: 10000, tolerance: 0.16, origine: documentation, lieu: "construction-c16"}
+    confiance: deduit
+effets_visibles:
+  - {fr: "L'astéroïde du chantier se creuse à mesure.", en: "The construction asteroid is hollowed out accordingly."}
+calques_lies: []
+limites: {fr: "Tout le deutérium est extrait et brûle entièrement. La teneur visée par l'auteur n'est pas connue. Une teneur de plus de 100 % est impossible : il n'y a pas assez de glace.", en: "All the deuterium is extracted and burns completely. The content the author aims for is not known. A content above 100% is impossible: there is not enough ice."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["10-masses-et-carburant.md#à-laccélération--le-deutérium", "10-masses-et-carburant.md#la-teneur-en-deutérium-de-la-glace", "13-construction-et-croissance.md#réunir-le-deutérium"]
+note: "La durée des moteurs donne 1,8e38 neutrons ; l'auteur en écrit 1,7e38 (fusion.neutrons_acceleration), d'où un écart constant de 6 %."

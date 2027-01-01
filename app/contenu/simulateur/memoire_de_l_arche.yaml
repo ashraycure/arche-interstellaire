@@ -1,0 +1,46 @@
+id: memoire_de_l_arche
+nom: {fr: "Une bibliothèque dans la coque", en: "A library in the hull"}
+question: {fr: "Combien d'information tient dans les cellules de la paroi ?", en: "How much information fits in the cells of the wall?"}
+resume: {fr: "Écrite dans l'ADN des parois, toute la mémoire du monde tiendrait un milliard de fois. La transmettre par laser prendrait des millions d'années.", en: "Written in the DNA of the walls, the memory of the whole world would fit a billion times. Sending it by laser would take millions of years."}
+domaine: vie
+entrees:
+  - {id: paroi.nombre_cellules, min: 1.0e+18, max: 1.0e+26, unite: "", pas: 1.0e+18}
+  - {id: memoire.octets_par_cellule, min: 1, max: 1000000000, unite: "", pas: 1}
+  - {id: memoire.quantite, min: 1000000000000, max: 1.0e+27, unite: "", pas: 1000000000000}
+  - {id: memoire.exemplaires, min: 1, max: 1000000, unite: "", pas: 1}
+intermediaires: []
+sorties:
+  - id: capacite
+    nom: {fr: "Capacité, en octets", en: "Capacity, in bytes"}
+    unite: ""
+    expression: "{paroi.nombre_cellules} * {memoire.octets_par_cellule}"
+    parametre: memoire.capacite
+    controle: {valeur: 1.0e+30, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: part_occupee
+    nom: {fr: "Part de la coque occupée par toutes les copies", en: "Share of the hull used by all the copies"}
+    unite: "%"
+    expression: "{memoire.quantite} * {memoire.exemplaires} / capacite"
+    controle: {valeur: 0.0001, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: copies_possibles
+    nom: {fr: "Copies que la coque pourrait contenir", en: "Copies the hull could hold"}
+    unite: ""
+    expression: "capacite / {memoire.quantite}"
+    controle: {valeur: 1000000000, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: duree_transmission
+    nom: {fr: "Temps pour tout envoyer par laser, à une année-lumière", en: "Time to send it all by laser, at one light-year"}
+    unite: "an"
+    expression: "8 * {memoire.quantite} / {communications.debit_1al}"
+    controle: {valeur: 25350000, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+effets_visibles: []
+calques_lies: []
+limites: {fr: "Idée envisagée par l'auteur. L'écriture et la lecture dans des cellules vivantes ne sont pas décrites en détail. Au-delà de 100 %, les copies ne tiennent pas dans la coque.", en: "An idea the author is considering. Writing and reading in living cells is not described in detail. Above 100%, the copies do not fit in the hull."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 3
+documents: ["17-population-et-vie-a-bord.md#la-mémoire-de-larche"]
+note: ""

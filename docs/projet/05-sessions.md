@@ -25,7 +25,7 @@ Même phrase pour E2, E3 et E4, en changeant le numéro. Pour savoir où on en e
 
 ## Point de départ
 
-La phase 1 est faite : sources collectées (E1), lues (E2), transformées en faits (E3), arbitrées et rédigées (E4). La documentation est dans `docs/arche/`, à commencer par `README.md` et `01-vue-d-ensemble.md`. Le responsable du projet l'a validée le 2027-01-01 (décision D70). L'étape P1 est faite : l'application sera construite avec Babylon.js (décision D76, `techno.md`). La suite est l'étape P2.
+La phase 1 est faite : sources collectées (E1), lues (E2), transformées en faits (E3), arbitrées et rédigées (E4). La documentation est dans `docs/arche/`, à commencer par `README.md` et `01-vue-d-ensemble.md`. Le responsable du projet l'a validée le 2027-01-01 (décision D70). La phase 2 a commencé : Babylon.js est retenu (étape P1, décision D76), l'architecture est arrêtée et la maquette tourne (étape P2, `architecture.md`, `app/`). La suite est l'étape P3.
 
 ## Règles de la session d'étape
 
@@ -102,13 +102,27 @@ Fait quand : la documentation se suffit à elle-même, chaque fait renvoie à sa
 
 ## Phase 2 — Application 3D
 
-Même fonctionnement : un prompt par étape, « Exécute l'étape P1 de docs/projet/05-sessions.md ». Le découpage suit le plan (`02-plan.md`, étapes 2.1 à 2.9) ; seules les deux premières sont détaillées ici, les suivantes s'écrivent à la fin de P2, quand la technologie est connue.
+Même fonctionnement : un prompt par étape, « Exécute l'étape P3 de docs/projet/05-sessions.md ». Le découpage suit le plan (`02-plan.md`, étapes 2.1 à 2.9), revu à la fin de l'étape P2 pour le parcours guidé (décision D72) : chaque étape de détail écrit aussi les étapes du parcours qui montrent ce qu'elle construit.
 
-| Étape | Contenu | Plan | Dépend de |
-|---|---|---|---|
-| P1 | **Comparatif mesuré des technologies** : protocole, prototypes sur les points durs, recommandation. **Fait : Babylon.js** | 2.1 | validation de la documentation |
-| P2 | **Architecture et maquette**, avec Babylon.js, parcours guidé par défaut et vol libre en option (D72) : architecture de l'application, budget de performance, liste des calques de données et des modèles du simulateur tirée des paramètres et de leurs formules (cahier des charges, 3.5), maquette aux dimensions exactes en formes simples, générée depuis les paramètres | 2.2, 2.3 | P1, choix validé |
-| P3 et suite | extérieur, intérieur, interface, phases animées, fonctions complémentaires, optimisation | 2.4 à 2.9 | P2 |
+| Étape | Contenu | Plan | Modèle de la session | Dépend de |
+|---|---|---|---|---|
+| P1 | **Comparatif mesuré des technologies** : protocole, prototypes sur les points durs, recommandation. **Fait : Babylon.js** | 2.1 | Fable | validation de la documentation |
+| P2 | **Architecture et maquette** : architecture, budget de performance, catalogues des calques et du simulateur, maquette jouable aux cotes exactes. **Faite** | 2.2, 2.3 | Fable | P1 |
+| P3 | **Extérieur détaillé** : coque, corolle et moteurs, mât, câbles, boucliers, glace, sphère, radars, quais et navettes, ciel | 2.4 | Opus | P2 |
+| P4 | **Intérieur détaillé** : océan, plates-formes, reliefs, milieux et végétation, fleuve, ville, voiles, tente froide, soleil intérieur, jour et nuit | 2.5 | Opus | P3 |
+| P5 | **Interface et information** : fiches, « en savoir plus », frise, vol libre complet, manette, deux langues, accessibilité, mode photo | 2.6 | Opus | P4 |
+| P6 | **Construction et voyage** : croissance, Départ, phases, passage de la corolle à la proue, arrivée, deux destinations ; parcours guidé complet | 2.7 | Opus | P5 |
+| P7 | **Fonctions complémentaires** : éclatés et coupes, calques, simulateur, comparateur d'échelle, vue infrarouge | 2.8 | Opus | P6 |
+| P8 | **Optimisation et ouverture** : machines modestes, mobile si possible, mise en ligne, guide de contribution, contrôles automatiques | 2.9, 0.2 | Opus | P7 |
+
+Règles propres à la phase 2, en plus des neuf règles de la session d'étape :
+
+- **L'architecture fait foi** (`architecture.md`). Une étape qui doit s'en écarter l'écrit dans `03-decisions.md` et met le document à jour ; elle ne le contourne pas dans le code.
+- **Rien ne se clôt sans mesure ni captures.** Chaque étape rejoue les contrôles (`npm test`, `npm run controler-rendu`), mesure le parcours entier contre le budget (`npm run mesurer`, architecture 10.2 : trois passages, machine au repos) et relit une capture par étape du parcours. Un agent qui n'a rien produit regarde les images : à l'étape P1, une lumière fausse avait échappé à celui qui l'avait écrite.
+- **Chaque calcul de rendu nouveau a son contrôle chiffré**, ajouté à `controler-rendu`.
+- **Un navigateur piloté ne montre jamais de fenêtre.**
+- **Le contenu suit le code.** Une pièce nouvelle a sa présentation dans `app/contenu/elements/`, dans les deux langues, avec les termes du glossaire ; ce qu'une étape rend visible a ses étapes de parcours et ses points d'intérêt.
+- **Les images se montrent.** Le responsable du projet juge sur des captures et des chiffres, pas sur des choix techniques : chaque bilan d'étape lui montre ce qui a changé à l'écran.
 
 ### P1 — Comparatif des technologies
 
@@ -117,6 +131,65 @@ Même fonctionnement : un prompt par étape, « Exécute l'étape P1 de docs/pro
 3. Mesures sur la même machine, captures relues, recommandation dans `docs/projet/techno.md`.
 
 Fait quand : chaque candidat a ses mesures sur les mêmes scènes et le responsable du projet a choisi.
+
+### P2 — Architecture et maquette
+
+Briefs : `2.2-essai-materiaux.md`, `2.2-calques-et-modeles.md`, `2.3-maquette.md`. Résultat : `architecture.md`, `app/`, `mesures/`.
+
+### P3 — Extérieur détaillé
+
+Brief à écrire dans l'étape, d'après les documents 03 (coque, torons, épiderme), 08 et 09 (corolle, moteurs, mât, câbles, palier), 10 et 12 (glace, bouclier d'eau), 18 (radars, quais, navettes) et 14 (« Le ciel pendant le voyage »).
+
+0. D'abord la pire image en WebGL 2, restée hors budget à la fin de l'étape P2 (D86, `mesures/maquette.md`) : établir la cause, corriger, remesurer les deux modes avant d'ajouter du détail.
+1. Matières et détail de chaque pièce extérieure, du plus loin au plus près : ce qu'on voit à 45 km, à 5 km, à 50 m, au contact. Coque striée de loin, bourrelets réels de près ; corolle allumée et éteinte, jets ; glace ; ciel et étoiles vus de l'arche.
+2. Lumière du dehors : il n'y a pas de soleil proche pendant le voyage. Décider, images à l'appui, comment l'arche se voit (lueur de la corolle, étoiles, appoint), et le soumettre au responsable du projet.
+3. Chapitres du parcours sur l'extérieur ; points d'intérêt ; présentations des éléments.
+4. Première mesure sur une machine modeste, par le banc intégré (`?banc=1`, architecture 10.3).
+
+Fait quand : chaque pièce extérieure de la table de couverture a son niveau de détail proche ; le budget tient dans les deux modes de rendu ; les captures du parcours sont relues ; la mesure sur machine modeste est consignée, ou son absence dite.
+
+### P4 — Intérieur détaillé
+
+Brief à écrire dans l'étape, d'après les documents 04, 05, 06, 07 et 17, `docs/arche/carte/` et `docs/arche/milieux/`.
+
+0. Deux essais courts avant d'écrire : l'océan, puis une case d'arbres, en matériaux par nœuds (architecture, 12.1). Si l'un résiste, il s'écrit en programme complet, par décision écrite.
+1. Océan (vagues, rives, bordures des plates-formes), puis sol et reliefs.
+2. Milieux naturels et végétation en masse, case par case ; fleuve ; ville ; îlots ; cabines et leurs câbles.
+3. Soleil intérieur (mosaïque, éclat), voiles climatiques, tente froide, ciel intérieur : le sol d'en face, à dix kilomètres. Jour, aube, soir et nuit (`heure`).
+4. Chapitres du parcours sur l'intérieur ; points d'intérêt ; présentations.
+
+Fait quand : le monde intérieur se lit de 5 km comme du sol ; le budget tient avec toute la végétation ; ne sont repris ni les défauts relevés sur le prototype (`ETAT.md`), ni aucune image des sources.
+
+### P5 — Interface et information
+
+1. Fiches des éléments : ce que c'est d'abord, les chiffres ensuite, la source et la confiance derrière « en savoir plus » (cahier des charges, 3.3 ; architecture, 4.3 et 8). Passages cités tirés des références de la documentation.
+2. Frise complète ; désignation des éléments ; raccourcis vers les points d'intérêt.
+3. Vol libre complet : vaisseau dehors, drone dedans, clavier et manette, pilotage arcade et pilotage à physique réaliste.
+4. Deux langues partout ; accessibilité ; mode photo.
+
+Fait quand : chaque élément représenté a sa fiche dans les deux langues, et tout se fait au clavier comme à la manette.
+
+### P6 — Construction et voyage
+
+D'après les documents 13, 14, 16 et 09 (« Passer la corolle à la proue »).
+
+1. Variables d'état `croissance`, `date` et `destination` mises en œuvre : chantier, corps qui grandit, glace qui s'accumule puis fond, quatre phases, passage de la corolle (paires de pétales, reprise des haubans), arrivée.
+2. Les calculs pas à pas (croissance, usure de la glace, profil du voyage) programmés dans le modèle et contrôlés contre la documentation.
+3. Parcours guidé complet, de la construction à l'arrêt, pour les deux destinations ; frise du voyage.
+
+Fait quand : le parcours raconte l'arche d'un bout à l'autre sans coupure, et chaque état affiché retombe sur les valeurs de la documentation.
+
+### P7 — Fonctions complémentaires
+
+1. Calques : affichage des supports, d'abord les calques prêts de priorité 1 (`app/contenu/calques/`).
+2. Simulateur : les modèles prêts de priorité 1 d'abord (`app/contenu/simulateur/`), avec leurs effets visibles sur le modèle. La compilation gagne un contrôle aux bornes de chaque entrée (part au-delà de 100 %, vitesse au-delà de celle de la lumière, valeur négative ou non calculable) : la vérification de l'étape P2 a montré que les modèles, justes aux valeurs par défaut, peuvent déraper au bout des curseurs.
+3. Éclatés et coupes (`eclate`) ; comparateur d'échelle ; vue infrarouge (décision D71).
+
+Fait quand : chaque calque et chaque modèle affiché passe ses contrôles dans l'application, et ce qui n'est pas affiché est listé avec la raison.
+
+### P8 — Optimisation et ouverture
+
+Mesures sur machines modestes et sur mobile, corrections ; mise en ligne automatique depuis la branche principale ; puis l'étape 0.2 du plan (licences, guide pour débutant, guide de contribution, contrôles automatiques), sur décision d'ouvrir (D23).
 
 ### Ce que la phase 1 donne à l'application
 
@@ -135,3 +208,4 @@ Fait quand : chaque candidat a ses mesures sur les mêmes scènes et le responsa
 | E3 | **faite le 2026-12-31.** 20 267 faits tirés de 1 271 textes, toutes sources, en 241 lots ; chaque citation contrôlée par programme ; rapport dans `sources/faits/rapport-1.6.md`. Écarts : essai sur quatre lots et non trois (D52) ; brief révisé après l'essai, surtout pour les images (D53) ; pas de relecture complète des oublis, remplacée par un contrôle de couverture par programme, une relecture ciblée et des lots témoins (D55, D57) ; coût double de l'annonce, les descriptions d'images n'ayant pas été comptées (D56) ; une interruption par la limite d'usage, reprise sans perte. Reste : rien de bloquant ; nomenclature définitive, dédoublonnage et arbitrage des valeurs se font à l'étape E4. |
 | E4 | **faite le 2027-01-01.** Vingt documents, paramètres, registres et nomenclature définitive dans `docs/arche/` ; outillage dans `outils/documentation/`. Écarts : étape menée sous Opus (D60) ; un fichier de paramètres par domaine (D61) ; chaque document rédigé par l'agent qui avait arbitré le domaine (D62) ; coût d'environ 11 millions de jetons Opus, pour 4 à 5 annoncés. Ajouts demandés en cours d'étape : relevé des hexagones, milieux naturels, fonte de la glace, ciel vu de l'arche (D67). Documentation validée le même jour (D70). Reste : 61 questions prêtes pour l'auteur, qui n'est pas sollicité pour l'instant (D4). |
 | P1 | **faite le 2027-01-01.** Babylon.js retenu (D76) ; comparatif dans `techno.md`, protocole dans `briefs/2.1-comparatif-techno.md`, prototypes, banc et mesures dans `prototypes/`. Écarts (D77) : campagne réduite à quatre scènes et à des trajets de 8 secondes ; régime synchronisé sur l'écran abandonné ; navigateur sans fenêtre ; réglages d'image alignés après une première comparaison. Godot non mesuré (D73). Vérification indépendante revenue après le choix (D78) : la vitesse ne départage pas les moteurs, le motif de vitesse est retiré de la recommandation, le choix tient par ses autres motifs. Reste : aucune mesure sur machine modeste ni sur mobile ; pas de chiffres de référence à charge strictement égale (un passage par case, chaînes de halo différentes). |
+| P2 | **faite le 2027-01-01.** Architecture (`architecture.md`, D79), budget de performance (D80), matériaux par nœuds après essai de trois voies (D81), catalogues de 130 calques et 84 modèles (D82), maquette jouable dans `app/` (45 pièces aux cotes, parcours de 13 étapes, vol libre, deux langues), feuille de route P3 à P8 (D85). Deux vérifications indépendantes, corrigées. Écarts : écarts des catalogues portés à la documentation dans l'étape (D83) ; glossaire anglais unique (D84) ; une première campagne de mesure faussée par d'autres travaux sur le poste, refaite ; **un seuil de fluidité non tenu à la clôture** : en WebGL 2, pire image au-dessus du seuil dans trois passages sur six, cause non établie, budget non révisé (D86). Reste : cette pire image, en premier à l'étape P3 ; passage de la corolle à la proue à trancher (`propulsion-q11`) ; aucune mesure sur machine modeste ; mémoire de la carte graphique non mesurée ; océan et végétation non essayés en matériaux par nœuds. |

@@ -1,0 +1,102 @@
+id: breche_dans_la_coque
+nom: {fr: "Un trou dans la coque", en: "A hole in the hull"}
+question: {fr: "En combien de temps l'arche se viderait-elle de son air ?", en: "How long would it take for the Ark to lose its air?"}
+resume: {fr: "L'arche contient tant d'air qu'un trou de dix mètres met des mois à la vider. On a le temps de réparer.", en: "The Ark holds so much air that a ten-metre hole takes months to empty it. There is time for repairs."}
+domaine: protection
+entrees:
+  - {id: breche.diametre_reference, min: 0.1, max: 2000, unite: "m", pas: 0.1}
+  - {id: corps.volume, min: 1, max: 5000, unite: "km³", pas: 1}
+  - {id: ocean.profondeur, min: 0, max: 100, unite: "m", pas: 1}
+variables:
+  - id: vitesse_son
+    nom: {fr: "vitesse du son", en: "speed of sound"}
+    unite: "m/s"
+    min: 150
+    max: 400
+    defaut: 300
+    origine: source
+  - id: delai
+    nom: {fr: "délai", en: "time elapsed"}
+    unite: "h"
+    min: 0
+    max: 2000
+    defaut: 24
+    origine: choix
+intermediaires:
+  - id: aire
+    nom: {fr: "aire du trou", en: "area of the hole"}
+    unite: "m²"
+    expression: "pi * {breche.diametre_reference}**2 / 4"
+  - id: temps_caracteristique
+    nom: {fr: "temps caractéristique de la fuite", en: "characteristic leak time"}
+    unite: "j"
+    expression: "{corps.volume} / (vitesse_son * aire)"
+sorties:
+  - id: duree_dix_millieme
+    nom: {fr: "Temps pour perdre un dix-millième de l'air", en: "Time to lose one ten-thousandth of the air"}
+    unite: "min"
+    expression: "-log(0.9999) * temps_caracteristique"
+    parametre: breche.duree_seuil
+    controle: {valeur: 42, tolerance: 0.05, origine: parametre}
+    confiance: source
+  - id: duree_millieme
+    nom: {fr: "Temps pour perdre un millième", en: "Time to lose one thousandth"}
+    unite: "h"
+    expression: "-log(0.999) * temps_caracteristique"
+    parametre: breche.duree_millieme
+    controle: {valeur: 7, tolerance: 0.05, origine: parametre}
+    confiance: source
+  - id: duree_centieme
+    nom: {fr: "Temps pour perdre 1 %", en: "Time to lose 1%"}
+    unite: "j"
+    expression: "-log(0.99) * temps_caracteristique"
+    parametre: breche.duree_centieme
+    controle: {valeur: 3, tolerance: 0.05, origine: parametre}
+    confiance: source
+  - id: duree_moitie
+    nom: {fr: "Temps pour perdre la moitié", en: "Time to lose half"}
+    unite: "j"
+    expression: "-log(0.5) * temps_caracteristique"
+    parametre: breche.duree_moitie
+    controle: {valeur: 205, tolerance: 0.05, origine: parametre}
+    confiance: source
+  - id: duree_mortelle
+    nom: {fr: "Temps avant que le sang ne bouille (0,062 atmosphère)", en: "Time until blood boils (0.062 atmosphere)"}
+    unite: "j"
+    expression: "-log(0.062) * temps_caracteristique * 1.5"
+    parametre: breche.duree_armstrong
+    controle: {valeur: 1200, tolerance: 0.05, origine: parametre}
+    confiance: source
+  - id: pression_restante
+    nom: {fr: "Part de l'air restant après le délai choisi", en: "Share of air left after the chosen time"}
+    unite: "%"
+    expression: "exp(-delai / temps_caracteristique)"
+    controle: {valeur: 99.67, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: vitesse_eau
+    nom: {fr: "Vitesse de l'eau si le trou est sous l'océan", en: "Speed of the water if the hole is under the ocean"}
+    unite: "m/s"
+    expression: "sqrt(2 * (g0 * {ocean.profondeur} + 1e5 / 1000))"
+    parametre: breche.vitesse_eau
+    controle: {valeur: 30, tolerance: 0.15, origine: parametre}
+    confiance: deduit
+  - id: debit_eau
+    nom: {fr: "Débit d'eau perdu dans ce cas", en: "Water lost in that case"}
+    unite: "m³/s"
+    expression: "vitesse_eau * aire"
+    controle: {valeur: 2064, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+controles:
+  - attendu:
+      pression_restante: {valeur: 25, tolerance: 0.06}
+    entrees: {breche.diametre_reference: 200}
+effets_visibles:
+  - {fr: "Un jet de vapeur sort du trou ; la pression affichée baisse.", en: "A jet of vapour leaves the hole; the displayed pressure drops."}
+calques_lies: []
+limites: {fr: "Le trou reste ouvert et l'air garde sa température. L'eau sort à la pression du fond de l'océan.", en: "The hole stays open and the air keeps its temperature. Water leaves at the pressure of the ocean floor."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["12-protection-et-risques.md#lair-séchappe-lentement", "12-protection-et-risques.md#où-se-trouverait-le-trou"]
+note: "Le facteur 1,5 de la dernière durée d'air reprend le choix de l'auteur, une vitesse du son de 200 m/s au lieu de 300 quand l'air se raréfie. Pour un trou de 200 m, l'auteur dit l'arche vidée en un jour : sa loi en laisse un quart."

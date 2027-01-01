@@ -146,6 +146,15 @@ contradictions:
     retenu: "54 kt en tout"
     raison: "C'est la masse totale au départ du projet de la British Interplanetary Society, carburant compris. Donnée extérieure à l'arche."
     certitude: tranche
+  - id: variantes-c15
+    sujet: "Antimatière d'une fusée à 1 g vers Epsilon Eridani"
+    elements: [variantes_propulsion]
+    versions:
+      - {enonce: "151 kg par kilogramme de vaisseau, pour 4,92 ans à bord", date: "2007-10", sources: [sp-c19690-007, sp-c19690-003]}
+      - {enonce: "4,92 ans à 1 g en demandent 159", date: "2007-10, recalculé", sources: [sp-c19690-003]}
+    retenu: "151 kg, valeur de l'auteur ; écart signalé"
+    raison: "Exp(g T / c) - 1, la formule qui redonne ses valeurs pour Alpha du Centaure (37 pour 36) et pour la Galaxie, donne 158 à 160 kg selon l'arrondi des constantes. Écart de 5 %, sans effet sur la conclusion ; 151 kg correspondraient à 10,1 années-lumière et non 10,4."
+    certitude: tranche
 
 questions:
   - id: variantes-q01

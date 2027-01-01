@@ -1,0 +1,61 @@
+chapitre: {id: monde-interieur, titre: {fr: "Le monde intérieur", en: "The inner world"}}
+etapes:
+  - id: corps-ouvert
+    titre: {fr: "Ouvrons le corps", en: "Opening the body"}
+    texte:
+      fr: "On retire ici un secteur de la coque, pour voir : la vraie arche n'a pas d'ouverture. Le corps est un cylindre de dix kilomètres de long et autant de large, creusé à ses deux bouts jusqu'à un tunnel central. Un soleil artificiel entoure ce tunnel, et le sol tapisse la paroi. Le tunnel cache le Moyeu, où l'on travaille presque sans poids."
+      en: "A slice of the hull is removed here so that we can look in: the real Ark has no such opening. The body is a cylinder ten kilometres long and just as wide, hollowed at both ends down to a central tunnel. An artificial sun surrounds the tunnel, and the ground lines the wall. Hidden in the tunnel is the hub, where people work almost weightless."
+    element: corps
+    vue:
+      position: {polaire: [0, 40000, 60]}
+      cible: {polaire: [-4000, 0, 0]}
+      haut: axe
+      champ: 28
+      referentiel: corps
+    etat: {date: 0, ouverture: {longitude: 60, largeur: 110}}
+    transition: {duree: 9, trajet: tour}
+
+  - id: vu-de-haut
+    titre: {fr: "Un pays enroulé", en: "A land rolled up"}
+    texte:
+      fr: "Le sol fait le tour complet : trente et un kilomètres, sur dix de long. C'est d'abord un océan de vingt-cinq mètres de fond, où flottent environ 340 plates-formes hexagonales qui portent la terre et les forêts. De trois crêtes, dont deux se voient ici, montent de grands voiles, si transparents qu'on les devine à peine : ils séparent un climat humide, un climat tempéré et un climat sec."
+      en: "The ground goes all the way round: thirty-one kilometres, by ten long. It is first of all an ocean twenty-five metres deep, on which some 340 hexagonal platforms float, carrying soil and forests. From three ridges, two of them in view here, rise great veils, so transparent that they barely show: they keep a wet, a temperate and a dry climate apart."
+    element: sol
+    vue:
+      position: {polaire: [-2400, 3700, 60]}
+      cible: {polaire: [3000, 1300, 60]}
+      haut: interieur
+      champ: 88
+      referentiel: corps
+    etat: {date: 0}
+    transition: {duree: 11, trajet: tour}
+
+  - id: au-sol
+    titre: {fr: "À hauteur d'homme", en: "At eye level"}
+    texte:
+      fr: "Cette silhouette mesure un mètre soixante-quinze. Elle pèse ici son poids terrestre : le corps fait un tour en deux minutes et vingt-deux secondes, et la force centrifuge remplace la pesanteur. Il n'y a pas d'horizon. Le sol remonte devant et derrière, et passe au-dessus de la tête, à dix kilomètres."
+      en: "This figure is one metre seventy-five tall. It weighs what it would on Earth: the body makes one turn in two minutes and twenty-two seconds, and centrifugal force stands in for gravity. There is no horizon. The ground rises ahead and behind, and passes overhead, ten kilometres up."
+    element: population
+    vue:
+      position: {point: silhouette, decalage: [-5.5, 1.5, 2.2]}
+      cible: {point: silhouette, decalage: [0, 1.6, 0.4]}
+      haut: interieur
+      champ: 62
+      referentiel: corps
+    etat: {date: 0}
+    transition: {duree: 9, trajet: tour}
+
+  - id: soleil-interieur
+    titre: {fr: "Un soleil qui ne bouge pas", en: "A sun that never moves"}
+    texte:
+      fr: "Autour du tunnel central, un grand cylindre couvert de diodes éclaire tout le pays. Il reste au zénith : ni lever, ni coucher. La nuit vient partout à la fois, quand il s'éteint ; sa puissance passe alors dans les parois, pour nourrir le bois vivant de la coque."
+      en: "Around the central tunnel, a great cylinder covered with light-emitting diodes lights the whole land. It stays overhead: no sunrise, no sunset. Night falls everywhere at once, when it goes out; its power then goes into the walls, to feed the living wood of the hull."
+    element: source_lumineuse
+    vue:
+      position: {polaire: [-2350, 2500, 40]}
+      cible: {polaire: [0, 560, 62]}
+      haut: interieur
+      champ: 62
+      referentiel: corps
+    etat: {date: 0}
+    transition: {duree: 9, trajet: tour}

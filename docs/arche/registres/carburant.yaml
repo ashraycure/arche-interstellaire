@@ -144,6 +144,18 @@ contradictions:
     retenu: glace d'eau
     raison: "Le message de 2018 recopie l'article de 2007 (sp-article-fr-325). Les galeries, elles, sont redites pour la version eau et bore en 2013 (fs-4536149-028)."
     certitude: tranche
+  - id: carburant-c15
+    sujet: "Pertes d'eau : taux, durée du voyage et limite admise"
+    elements: [arche, paroi]
+    versions:
+      - {enonce: "les ennuis commencent vraiment quand un dixième de la masse est perdu ; 4 kg/m² par an au plus pour tenir mille ans", date: "2008-03", sources: [t14471860-004, t14471860-005, t14471860-006]}
+      - {enonce: "environ 1 % par siècle", date: "2012-06", sources: [t30749718-015]}
+      - {enonce: "les pertes militent pour des trajets qui n'excèdent pas un à deux millénaires", date: "2019-02", sources: [t55774363-011, t55774363-012]}
+      - {enonce: "l'arche ne peut pas se déshydrater au-delà de quelques pour cent", date: "2023-11", sources: [t69540632-009]}
+      - {enonce: "voyage de 380 + 290 + 420 + 630 ans, soit 1720 ans", date: "2026-05", sources: [t74653641-040, t74653641-052, t74653641-063, t74653641-068]}
+    retenu: "1 % par siècle et un seuil d'un dixième, seules valeurs chiffrées ; l'écart est affiché"
+    raison: "1 % de 20 Gt par siècle sur 498 km² font 4,0 kg/m² par an : le taux de 2012 est exactement la limite de 2008, et atteint le dixième en mille ans environ (an 1054 si la perte suit la masse restante). Il allait avec un voyage d'un millénaire. Sur les 1720 ans du profil actuel, la perte est de 16 %, soit 3,2 Gt, au-delà du seuil de 2008 et plus encore des « quelques pour cent » de 2023. Vers Proxima, en 937 ans (voyage recalculé par le projet), elle serait de 9 %. En 2019, l'auteur admet jusqu'à deux millénaires à cause de ces pertes, sans redonner de taux : il en suppose sans doute un plus bas ; la glace du bouclier peut servir de réserve."
+    certitude: provisoire
 
 questions:
   - id: carburant-q01
@@ -180,6 +192,20 @@ questions:
     sources: [t74556255-062, t74556255-064]
     reponse: "La face avant recule d'abord, le creux se vide ensuite."
     date_reponse: "2027-01-01"
+  - id: carburant-q06
+    question: "Quelle perte d'eau l'arche peut-elle supporter sur un voyage de 1720 ans, et à quel taux faut-il la tenir ?"
+    elements: [arche, paroi, bouclier_carburant]
+    pourquoi: "À 1 % par siècle, l'arche perdrait 16 % de sa masse vers Epsilon Eridani, plus que le dixième jugé dangereux en 2008 et que les « quelques pour cent » de 2023 (carburant-c15). Sans réponse, le simulateur montre le calcul avec ces valeurs et laisse le visiteur changer le taux."
+    pour: auteur
+    options: ["un taux plus bas, d'environ 0,2 % par siècle", "une perte compensée par la glace du bouclier", "un seuil plus élevé"]
+    sources: [t30749718-015, t14471860-004, t69540632-009, t55774363-017]
+  - id: carburant-q07
+    question: "Les 1,9 Gt d'« eau lumineuse » de 2012 sont-elles l'eau du canal central des torons ?"
+    elements: [toron, paroi]
+    pourquoi: "C'est la lecture du projet. Avec un canal de 1,5 m et 860 000 km de torons, longueur calculée par le projet, les canaux centraux contiennent 1,5 Gt ; les petits canaux, dont la taille n'est pas donnée, peuvent faire la différence. Sans réponse, on garde 1,9 Gt."
+    pour: auteur
+    options: ["le canal central seul", "tous les canaux du toron", "une autre eau"]
+    sources: [t31320566-052, t34629892-002]
 lacunes:
   - id: carburant-l01
     manque: "L'auteur ne dessine que le début et la fin de la fonte du bouclier pendant A1, et ne dit pas comment on retire la glace engagée dans le creux du corps."

@@ -1,0 +1,56 @@
+id: circuit_de_refroidissement
+nom: {fr: "L'eau qui porte la chaleur", en: "The water that carries the heat"}
+question: {fr: "L'eau des parois coule-t-elle assez vite ?", en: "Does the water in the walls flow fast enough?"}
+resume: {fr: "La chaleur descend vers la coque dans l'eau des torons. Au rythme annoncé, il en passe environ huit fois trop peu.", en: "Heat travels to the hull in the water of the ropes. At the stated pace, about eight times too little gets through."}
+domaine: energie
+entrees:
+  - {id: evacuation_chaleur.vitesse_eau, min: 0.001, max: 1, unite: "m/s", pas: 0.001}
+  - {id: evacuation_chaleur.temperature_entree, min: 5, max: 90, unite: "°C", pas: 1}
+  - {id: evacuation_chaleur.temperature_sortie, min: 0, max: 60, unite: "°C", pas: 1}
+  - {id: corps.puissance_rayonnee, min: 10, max: 1000, unite: "GW", pas: 5}
+  - {id: toron.diametre_canal, min: 0.2, max: 4, unite: "m", pas: 0.1}
+  - {id: evacuation_chaleur.longueur_circuit, min: 1, max: 200, unite: "km", pas: 1}
+intermediaires: []
+sorties:
+  - id: debit_necessaire
+    nom: {fr: "Débit d'eau nécessaire", en: "Water flow needed"}
+    unite: "m³/s"
+    expression: "{corps.puissance_rayonnee} / (1000 * 4180 * max(0.01, {evacuation_chaleur.temperature_entree} - {evacuation_chaleur.temperature_sortie}))"
+    parametre: evacuation_chaleur.debit_eau
+    controle: {valeur: 3000, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: debit_torons
+    nom: {fr: "Débit de tous les torons du cylindre", en: "Flow through all ropes of the cylinder"}
+    unite: "m³/s"
+    expression: "{paroi_perimetrique.nombre_rangs} * {toron.torons_par_rang} * pi / 4 * {toron.diametre_canal}**2 * {evacuation_chaleur.vitesse_eau}"
+    controle: {valeur: 390, tolerance: 0.02, origine: documentation, lieu: "energie-c04"}
+    confiance: deduit
+  - id: part_assuree
+    nom: {fr: "Part du besoin assurée", en: "Share of the need covered"}
+    unite: "%"
+    expression: "debit_torons / debit_necessaire"
+    controle: {valeur: 13.12, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: vitesse_necessaire
+    nom: {fr: "Vitesse qu'il faudrait", en: "Speed that would be needed"}
+    unite: "m/s"
+    expression: "{evacuation_chaleur.vitesse_eau} / part_assuree"
+    controle: {valeur: 0.07623, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: duree_trajet
+    nom: {fr: "Durée du trajet de l'eau", en: "Travel time of the water"}
+    unite: "j"
+    expression: "{evacuation_chaleur.longueur_circuit} / {evacuation_chaleur.vitesse_eau}"
+    parametre: evacuation_chaleur.duree_circuit
+    controle: {valeur: 38, tolerance: 0.1, origine: parametre}
+    confiance: deduit
+effets_visibles:
+  - {fr: "L'eau circule plus ou moins vite dans les torons de la coupe.", en: "Water flows faster or slower in the ropes of the cutaway."}
+calques_lies: [eau_de_refroidissement, voyage_de_l_eau_des_parois]
+limites: {fr: "Les dix rangs de torons du cylindre, tous en service. Pertes de charge et pompage non comptés. Au-delà de 100 %, l'eau porte plus de chaleur qu'il n'en faut.", en: "The ten rows of ropes in the cylinder, all in use. Friction and pumping are not included. Above 100%, the water carries more heat than needed."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["11-energie-et-chaleur.md#dans-les-parois", "11-energie-et-chaleur.md#le-bilan-ne-boucle-pas-encore"]
+note: "À 1 cm/s, les torons assurent 13 % du besoin (energie-c04). L'auteur a renoncé en 2015 à compter sur la paroi seule et ajouté des radiateurs."

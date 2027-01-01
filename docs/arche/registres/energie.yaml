@@ -120,6 +120,15 @@ contradictions:
     retenu: "Eau verte, chargée d'algues"
     raison: "Les deux premières versions viennent du même récit. Hors récit, la chemise est toujours une culture. On ne voit pas non plus l'espace depuis le Moyeu, logé dans le col du corps, sauf à ses bouts."
     certitude: provisoire
+  - id: energie-c13
+    sujet: "Trois centrales suffisent-elles ?"
+    elements: [centrale_fusion, source_lumineuse]
+    versions:
+      - {enonce: "3 centrales de 35 à 40 GW suffisent, soit 105 à 120 GW", date: "2012-06 et 2020-06", sources: [t30748051-007, t30748051-008, t60093774-003]}
+      - {enonce: "125 GW de lumière, divisés par un rendement de 99 %, et 0,5 GW pour les habitants font 127 GW : 3,2 à 3,6 centrales", date: "2011-02, recalculé", sources: [sn-anneau-solaire-004, sn-anneau-solaire-027, t20235579-008]}
+    retenu: "3 centrales en service, valeur de l'auteur"
+    raison: "Ce n'est pas une erreur : ses trois centrales vont avec les 100 GW qu'il emploie le plus souvent, et couvrent alors tout. L'écart vient du projet, qui retient 125 GW pour le fuseau (energie-c01, climat-c03) ; il faudrait alors une quatrième centrale à charge partielle, ou des centrales de 42 GW."
+    certitude: provisoire
 questions:
   - id: energie-q01
     question: "Les radiateurs couvrent-ils presque tout le cylindre, ou une partie seulement ? Et sont-ils les passerelles elles-mêmes, ou des panneaux posés entre elles ?"
@@ -208,3 +217,9 @@ lacunes:
     effet: genant
     proposition: "Colorer selon les températures connues la corolle allumée, le corps et le bouclier carburant ; laisser les autres pièces en gris neutre, avec la mention « température inconnue »."
     sources: [t56979229-009, t49830828-018]
+  - id: energie-l08
+    manque: "Le tracé des 30 km que parcourt l'eau des parois. L'auteur pose cette longueur comme hypothèse d'un calcul, sans la détailler."
+    elements: [evacuation_chaleur, toron]
+    effet: mineur
+    proposition: "Le trajet qu'il décrit, un fond, le cylindre, l'autre fond, fait 21,5 km sur le profil mesuré par le projet : 5750 + 10 000 + 5750 m. Un tour complet du cylindre ferait 31,4 km, mais ce n'est pas le trajet décrit. Garder 30 km pour la durée et la vitesse, et montrer le trajet décrit sans afficher sa longueur."
+    sources: [t34629892-014, t34655458-002, t16919731-014]

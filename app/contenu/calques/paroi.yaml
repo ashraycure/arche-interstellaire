@@ -1,0 +1,306 @@
+# Calques de données : domaine « paroi ». Format et conventions : LISEZMOI.md
+domaine: paroi
+calques:
+  - id: contrainte_fonds
+    nom: {fr: "Tension le long des fonds", en: "Stress along the end walls"}
+    resume: {fr: "Chaque corde de bois des fonds pend sous son propre poids : la tension grandit vers le centre.", en: "Each rope of wood in the end walls hangs under its own weight, so tension grows towards the centre."}
+    grandeur: "contrainte de traction"
+    unite: "MPa"
+    support: coque
+    variables:
+      - {id: r, nom: "distance à l'axe", unite: m, de: "{corps.rayon_col}", a: "{corps.rayon}"}
+    expression: "{paroi.densite} * {corps.vitesse_angulaire}**2 * ({corps.rayon}**2 - r**2) / 2"
+    parametres:
+      - corps.rayon
+      - corps.rayon_col
+      - corps.vitesse_angulaire
+      - paroi.densite
+      - paroi_radiale.contrainte
+    condition: ""
+    echelle: {min: 0, max: 20, forme: sequentielle}
+    controle: {ou: {r: 500}, valeur: 19, tolerance: 0.03, parametre: paroi_radiale.contrainte}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["03-paroi-et-structure.md#les-chiffres"]
+    note: "Toron radial pendu du col, sans appui au sol. Porté par les deux fonds seulement."
+
+  - id: contraintes_structure
+    nom: {fr: "Tension dans la structure", en: "Stress in the structure"}
+    resume: {fr: "La force supportée par chaque centimètre carré des grandes pièces qui portent l'arche.", en: "The load carried by every square centimetre of the parts that hold the Ark together."}
+    grandeur: "contrainte mécanique"
+    unite: "MPa"
+    support: piece
+    valeurs:
+      - {id: paroi_perimetrique, nom: {fr: "Paroi sous le sol", en: "Wall under the ground"}, expression: "{paroi_perimetrique.contrainte} + {paroi_perimetrique.contrainte_air}", controle: {ou: {}, valeur: 74, tolerance: 0.02}}
+      - {id: paroi_radiale, nom: {fr: "Haut des fonds", en: "Top of the end walls"}, expression: "{paroi_radiale.contrainte}", controle: {ou: {}, valeur: 19, tolerance: 0.02, parametre: paroi_radiale.contrainte}}
+      - {id: mat, nom: {fr: "Tubes du mât (compression)", en: "Mast tubes (compression)"}, expression: "{mat.poussee_par_poutre} / (pi / 4 * ({mat.diametre_poutre}**2 - {mat.diametre_interieur_poutre}**2))", controle: {ou: {}, valeur: 7.7, tolerance: 0.02}}
+      - {id: haubans_corolle, nom: {fr: "Haubans de la corolle", en: "Corolla stays"}, expression: "{cables.contrainte}", controle: {ou: {}, valeur: 600, tolerance: 0.01, parametre: cables.contrainte}}
+    parametres:
+      - cables.contrainte
+      - mat.diametre_interieur_poutre
+      - mat.diametre_poutre
+      - mat.poussee_par_poutre
+      - paroi_perimetrique.contrainte
+      - paroi_perimetrique.contrainte_air
+      - paroi_radiale.contrainte
+    condition: "A1 pour le mât et les haubans"
+    echelle: {min: 5, max: 600, forme: sequentielle, graduation: logarithmique}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["03-paroi-et-structure.md#les-chiffres", "09-corolle-mat-et-palier.md#les-câbles"]
+    note: "Paroi sous le sol : 64 MPa pour le poids et 10 MPa pour l'air. Torons comptés pleins : creux, ils porteraient 84 MPa pour le seul poids (paroi-c12). Les haubans sont à la contrainte choisie par l'auteur, qui fixe leur section."
+
+  - id: couches_fond
+    nom: {fr: "Couches des fonds", en: "End wall layers"}
+    resume: {fr: "Les deux parois de bois des bouts du corps et le vide qui les sépare.", en: "The two wooden walls closing each end of the body, and the gap between them."}
+    grandeur: "nature de la couche"
+    unite: ""
+    support: paroi_coupe
+    donnee: "épaisseurs ci-dessus, de l'espace vers l'intérieur"
+    categories:
+      - {id: epiderme, nom: {fr: "Épiderme de bitume", en: "Bitumen skin"}, epaisseur: "{epiderme.epaisseur}"}
+      - {id: epaisseur_externe, nom: {fr: "Paroi externe, deux rangs de torons", en: "Outer wall, two rows of ropes"}, epaisseur: "{paroi_radiale.epaisseur_unitaire}"}
+      - {id: interparoi, nom: {fr: "Vide partiel, vapeur d'eau", en: "Near-vacuum with water vapour"}, epaisseur: "{interparoi.largeur}"}
+      - {id: epaisseur_interne, nom: {fr: "Paroi interne, deux rangs de torons", en: "Inner wall, two rows of ropes"}, epaisseur: "{paroi_radiale.epaisseur_unitaire}"}
+      - {id: voile_du_ciel, nom: {fr: "Voile du ciel, bleu", en: "Sky veil, blue"}, epaisseur: "0"}
+    parametres:
+      - epiderme.epaisseur
+      - interparoi.largeur
+      - paroi_radiale.epaisseur_totale
+      - paroi_radiale.epaisseur_unitaire
+      - voile_ciel.aspect
+    condition: ""
+    echelle: {forme: categories}
+    controle: {somme: categories, valeur: 45, unite: m, tolerance: 0.05, parametre: paroi_radiale.epaisseur_totale}
+    confiance: source
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["03-paroi-et-structure.md#les-fonds-du-corps"]
+    note: "La somme fait 46,5 m avec l'épiderme, pour 45 m écrits par l'auteur. Le voile, dont l'épaisseur n'est pas donnée, compte pour zéro."
+
+  - id: couches_paroi_sol
+    nom: {fr: "Couches de la paroi, sous l'océan", en: "Wall layers, under the ocean"}
+    resume: {fr: "Ce que l'on traverse dans les 50 m de coque, de l'espace jusqu'à l'océan.", en: "What you cross in the 50 m of hull, from space to the ocean."}
+    grandeur: "nature de la couche"
+    unite: ""
+    support: paroi_coupe
+    donnee: "paroi_perimetrique.coupe_dessin, couples [couche, épaisseur en mètres], de l'espace vers l'océan"
+    categories:
+      - {id: epiderme, nom: {fr: "Épiderme de bitume", en: "Bitumen skin"}}
+      - {id: torons_perimetriques, nom: {fr: "Torons qui font le tour", en: "Ropes running around"}}
+      - {id: torons_radiaux, nom: {fr: "Torons venus des fonds", en: "Ropes from the end walls"}}
+    parametres:
+      - paroi_perimetrique.coupe_dessin
+      - paroi_perimetrique.epaisseur
+      - paroi_perimetrique.motif
+    condition: ""
+    echelle: {forme: categories}
+    controle: {somme: paroi_perimetrique.coupe_dessin, valeur: 50, unite: m, tolerance: 0.02, parametre: paroi_perimetrique.epaisseur}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["03-paroi-et-structure.md#la-paroi-sous-locéan"]
+    note: "Les épaisseurs et le motif sont de l'auteur, l'ordre des couches est un choix du projet (paroi-c02, paroi-c03)."
+
+  - id: direction_des_torons
+    nom: {fr: "Direction des cordes de bois", en: "Direction of the ropes of wood"}
+    resume: {fr: "Dans quel sens courent les cordes vivantes qui forment la coque.", en: "Which way the living ropes that make up the hull run."}
+    grandeur: "orientation des torons"
+    unite: ""
+    support: coque
+    donnee: "disposition décrite par les paramètres cités"
+    categories:
+      - {id: perimetrique, nom: {fr: "Autour du corps", en: "Around the body"}, pieces: [paroi_perimetrique]}
+      - {id: radiale, nom: {fr: "Du centre vers le bord", en: "From centre to rim"}, pieces: [paroi_radiale]}
+      - {id: axiale, nom: {fr: "Autour du tunnel", en: "Around the tunnel"}, pieces: [paroi_axiale]}
+    parametres:
+      - paroi_axiale.definition
+      - paroi_perimetrique.disposition
+      - paroi_radiale.disposition
+    condition: ""
+    echelle: {forme: categories}
+    confiance: source
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["03-paroi-et-structure.md#trois-parois"]
+    note: "Dans la paroi axiale, le sens vient du texte de la documentation, non d'un paramètre."
+
+  - id: marge_securite
+    nom: {fr: "Marge de sécurité", en: "Safety margin"}
+    resume: {fr: "Combien de fois chaque pièce pourrait porter plus que ce qu'elle porte.", en: "How many times more each part could carry than it actually does."}
+    grandeur: "résistance rapportée à la charge"
+    unite: ""
+    support: piece
+    valeurs:
+      - {id: paroi_perimetrique, nom: {fr: "Paroi sous le sol", en: "Wall under the ground"}, expression: "{toron.resistance_traction} / {paroi_perimetrique.contrainte}", controle: {ou: {}, valeur: 6, tolerance: 0.05, parametre: paroi_perimetrique.coefficient_securite}}
+      - {id: paroi_radiale, nom: {fr: "Haut des fonds", en: "Top of the end walls"}, expression: "{toron.resistance_traction} / {paroi_radiale.contrainte}", controle: {ou: {}, valeur: 21, tolerance: 0.02}}
+      - {id: mat, nom: {fr: "Tubes du mât, avant de plier", en: "Mast tubes, before buckling"}, expression: "{mat.resistance_poutre} / {mat.poussee_par_poutre}", controle: {ou: {}, valeur: 2.4, tolerance: 0.02}}
+      - {id: palier, nom: {fr: "Palier magnétique", en: "Magnetic bearing"}, expression: "({palier.champ} / {palier.champ_necessaire})**2", controle: {ou: {}, valeur: 2.7, tolerance: 0.02}}
+    parametres:
+      - mat.poussee_par_poutre
+      - mat.resistance_poutre
+      - palier.champ
+      - palier.champ_necessaire
+      - paroi_perimetrique.coefficient_securite
+      - paroi_perimetrique.contrainte
+      - paroi_radiale.contrainte
+      - toron.resistance_traction
+    condition: "A1 pour le mât et le palier"
+    echelle: {min: 1, max: 22, forme: sequentielle, graduation: logarithmique}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["03-paroi-et-structure.md#les-chiffres", "09-corolle-mat-et-palier.md#comment-il-résiste"]
+    note: "Suppose la plante à créer, quatre fois plus résistante que le bois. Avec les canaux creux et la pression de l'air, la marge de la paroi descend vers 4 (paroi-c12). Vers Proxima, la poussée est plus forte et les marges du mât et du palier plus faibles."
+
+  - id: materiaux
+    nom: {fr: "De quoi c'est fait", en: "What it is made of"}
+    resume: {fr: "La matière principale de chaque pièce : bois vivant, carbone, glace, eau ou métal.", en: "The main material of each part: living wood, carbon, ice, water or metal."}
+    grandeur: "matériau dominant"
+    unite: ""
+    support: piece
+    donnee: "paramètres de matériau cités"
+    categories:
+      - {id: bois_vivant, nom: {fr: "Bois vivant gorgé d'eau", en: "Living, water-soaked wood"}, pieces: [paroi_perimetrique, paroi_radiale, paroi_axiale]}
+      - {id: bitume, nom: {fr: "Bitume végétal", en: "Plant bitumen"}, pieces: [epiderme]}
+      - {id: carbone, nom: {fr: "Fibre de carbone", en: "Carbon fibre"}, pieces: [moyeu, mat, cables, cage_ecureuil, peigne, plateforme]}
+      - {id: carbone_et_metal, nom: {fr: "Carbone et métaux", en: "Carbon and metals"}, pieces: [corolle]}
+      - {id: aluminium, nom: {fr: "Aluminium", en: "Aluminium"}, pieces: [passerelle]}
+      - {id: glace, nom: {fr: "Glace d'eau", en: "Water ice"}, pieces: [bouclier_carburant]}
+      - {id: eau, nom: {fr: "Eau", en: "Water"}, pieces: [ocean, chemise_eau, bouclier_eau]}
+      - {id: plastique, nom: {fr: "Film plastique armé", en: "Reinforced plastic film"}, pieces: [voile_climatique]}
+      - {id: metal, nom: {fr: "Réserve de métaux", en: "Store of metals"}, pieces: [sphere_metaux]}
+    parametres:
+      - bouclier_carburant.composition
+      - bouclier_eau.composition
+      - cables.materiau
+      - cage_ecureuil.materiau
+      - corolle.materiau
+      - epiderme.materiau
+      - mat.materiau
+      - moyeu.materiau
+      - paroi.materiau
+      - passerelle.materiau
+      - plateforme.structure
+      - proue.sphere_role
+      - structure_carbone.materiau
+      - voile_climatique.materiau
+    condition: ""
+    echelle: {forme: categories}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["03-paroi-et-structure.md#tout-ce-qui-nest-pas-vivant-est-en-carbone", "01-vue-d-ensemble.md#à-quoi-elle-ressemble"]
+    note: "Au stade d'idée chez l'auteur : voile_climatique.materiau."
+
+  - id: pression_eau_torons
+    nom: {fr: "Pression de l'eau dans les parois", en: "Water pressure in the walls"}
+    resume: {fr: "La pression de la sève dans les cordes creuses : nulle près de l'axe, 250 fois celle de l'air au niveau du sol.", en: "Sap pressure inside the hollow ropes: zero near the axis, 250 times air pressure at ground level."}
+    grandeur: "pression hydrostatique"
+    unite: bar
+    support: coque
+    variables:
+      - {id: r, nom: "distance à l'axe", unite: m, de: "{corps.rayon_col}", a: "{corps.rayon}"}
+    expression: "1000 * {corps.vitesse_angulaire}**2 * r**2 / 2"
+    parametres:
+      - corps.rayon
+      - corps.rayon_col
+      - corps.vitesse_angulaire
+      - toron.pression_max
+    condition: ""
+    echelle: {min: 0, max: 250, forme: sequentielle}
+    controle: {ou: {r: 5000}, valeur: 250, tolerance: 0.05, parametre: toron.pression_max}
+    confiance: source
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["03-paroi-et-structure.md#leau-la-lumière-et-les-bêtes"]
+    note: "Colonne d'eau au repos depuis l'axe, comme dans le calcul de l'auteur ; la pression des pompes n'est pas comptée."
+
+  - id: pressions_a_travers_la_coque
+    nom: {fr: "Pressions, de l'air à l'espace", en: "Pressures, from air to space"}
+    resume: {fr: "La pression à chaque étage entre le paysage et le vide : air, caissons, océan, sève, vide partiel.", en: "Pressure at each level between the landscape and the vacuum: air, caissons, ocean, sap, near-vacuum."}
+    grandeur: "pression absolue"
+    unite: bar
+    support: paroi_coupe
+    valeurs:
+      - {id: air_sol, nom: {fr: "Air au niveau du sol", en: "Air at ground level"}, expression: "{atmosphere.pression_sol}", controle: {ou: {}, valeur: 1.013, tolerance: 0.01, parametre: atmosphere.pression_sol}}
+      - {id: ballast, nom: {fr: "Air des caissons", en: "Air in the caissons"}, expression: "{atmosphere.pression_sol} + {ballast.pression}", controle: {ou: {}, valeur: 3.0, tolerance: 0.02}}
+      - {id: bordure_plateforme, nom: {fr: "Boudin des plates-formes", en: "Platform rim tubes"}, expression: "{bordure_plateforme.pression}", controle: {ou: {}, valeur: 10, tolerance: 0.01, parametre: bordure_plateforme.pression}}
+      - {id: fond_ocean, nom: {fr: "Fond de l'océan", en: "Ocean floor"}, expression: "{atmosphere.pression_sol} + 1000 * g0 * {ocean.profondeur}", controle: {ou: {}, valeur: 3.5, tolerance: 0.02}}
+      - {id: toron, nom: {fr: "Sève des torons, au sol", en: "Sap in the ropes, at ground level"}, expression: "{toron.pression_max}", controle: {ou: {}, valeur: 250, tolerance: 0.01, parametre: toron.pression_max}}
+      - {id: interparoi, nom: {fr: "Entre les deux parois des fonds", en: "Between the two end walls"}, expression: "{interparoi.pression}", controle: {ou: {}, valeur: 0.02, tolerance: 0.01, parametre: interparoi.pression}}
+    parametres:
+      - atmosphere.pression_sol
+      - ballast.pression
+      - bordure_plateforme.pression
+      - breche.pression_sous_ocean
+      - interparoi.pression
+      - ocean.profondeur
+      - toron.pression_max
+    condition: ""
+    echelle: {min: 0.02, max: 250, forme: sequentielle, graduation: logarithmique}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["04-sol-et-ocean.md#niveaux-de-référence", "03-paroi-et-structure.md#lespace-entre-les-deux-épaisseurs"]
+    note: "Les 2 bars des caissons s'ajoutent à la pression de surface (sol-c09). Au fond de l'océan le calcul donne 3,5 bars ; l'auteur écrit « environ 4 ». Le vide spatial, nul, ne figure pas sur une graduation logarithmique."
+
+  - id: reseau_des_peignes
+    nom: {fr: "Peignes de carbone", en: "Carbon combs"}
+    resume: {fr: "Les murs creux où s'accrochent les cordes de bois, répartis tout autour du corps.", en: "The hollow walls the ropes of wood hook onto, spaced all around the body."}
+    grandeur: "longitude de chaque peigne"
+    unite: "°"
+    support: coque
+    rendu: marques
+    variables:
+      - {id: k, nom: "numéro du peigne", unite: "", de: 0, a: 143}
+    expression: "2 * pi * k / {peigne.nombre_perimetrique}"
+    parametres:
+      - peigne.espacement_perimetrique
+      - peigne.espacement_radial
+      - peigne.nombre_perimetrique
+      - peigne.nombre_radial
+    condition: ""
+    echelle: {min: 0, max: 360, forme: sequentielle}
+    controle: {ou: {k: 1}, valeur: 2.5, tolerance: 0.02}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["03-paroi-et-structure.md#des-segments-tendus-entre-des-peignes"]
+    note: "Le rang de départ, à 0° de longitude, est un choix du projet. Sur les fonds, 15 anneaux espacés de 375 m le long du profil corps.profil_fond."
+
+  - id: temperature_a_travers_la_paroi
+    nom: {fr: "Température dans la paroi", en: "Temperature through the wall"}
+    resume: {fr: "Comment la chaleur passe de l'intérieur tiède au vide glacé.", en: "How heat makes its way from the warm interior to the cold of space."}
+    grandeur: "température"
+    unite: "°C"
+    support: paroi_coupe
+    valeurs:
+      - {id: air, nom: {fr: "Air, en moyenne", en: "Air, on average"}, expression: "{atmosphere.temperature_reference}", controle: {ou: {}, valeur: 15, tolerance: 0.01, parametre: atmosphere.temperature_reference}}
+      - {id: interparoi, nom: {fr: "Entre les deux parois des fonds", en: "Between the two end walls"}, expression: "{interparoi.temperature}", controle: {ou: {}, valeur: 20, tolerance: 0.01, parametre: interparoi.temperature}}
+      - {id: epiderme, nom: {fr: "Épiderme", en: "Skin"}, expression: "{epiderme.temperature}", controle: {ou: {}, valeur: 15, tolerance: 0.01, parametre: epiderme.temperature}}
+    parametres:
+      - atmosphere.temperature_reference
+      - epiderme.temperature
+      - interparoi.temperature
+      - paroi_radiale.temperature_min
+    condition: ""
+    echelle: {min: 0, max: 25, forme: sequentielle}
+    confiance: source
+    etat: partiel
+    manque: "La conductivité du bois gorgé d'eau et du bitume, et la température de l'eau à chaque rang de torons : sans elles, pas de profil entre les points connus."
+    priorite: 2
+    documents: ["11-energie-et-chaleur.md#dans-les-parois", "03-paroi-et-structure.md#lépiderme"]
+    note: "Trois points connus seulement. L'eau doit amener sa chaleur à moins d'un mètre de l'épiderme."

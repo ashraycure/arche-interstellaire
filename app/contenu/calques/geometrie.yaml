@@ -1,0 +1,253 @@
+# Calques de données : domaine « geometrie ». Format et conventions : LISEZMOI.md
+domaine: geometrie
+calques:
+  - id: centre_de_masse
+    nom: {fr: "Centre de masse", en: "Centre of mass"}
+    resume: {fr: "Le point d'équilibre de toute l'arche : il recule à mesure que la glace est consommée.", en: "The balance point of the whole Ark, which moves back as the ice is used up."}
+    grandeur: "position sur l'axe"
+    unite: m
+    support: axe
+    rendu: marques
+    moments:
+      - {id: depart, nom: {fr: "Départ", en: "Departure"}, expression: "{arche.position_centre_masse_a1}", controle: {ou: {}, valeur: 6300, tolerance: 0.01, parametre: arche.position_centre_masse_a1}}
+      - {id: debut_a2, nom: {fr: "Début de A2", en: "Start of A2"}, expression: "({arche.masse_fin_a1} - {arche.masse_corps}) / {arche.masse_fin_a1} * ({corps.longueur} + {bouclier_carburant.epaisseur_a2}) / 2", controle: {ou: {}, valeur: 4100, tolerance: 0.03, parametre: arche.position_centre_masse_a2}}
+      - {id: vol_libre, nom: {fr: "Vol libre", en: "Coasting"}, expression: "({arche.masse_vol_libre} - {arche.masse_corps}) / {arche.masse_vol_libre} * ({corps.longueur} + {bouclier_carburant.epaisseur_vol_libre}) / 2", controle: {ou: {}, valeur: 2400, tolerance: 0.03, parametre: arche.position_centre_masse_b}}
+      - {id: debut_a3, nom: {fr: "Début du freinage", en: "Start of braking"}, expression: "-{arche.position_centre_masse_b}", controle: {ou: {}, valeur: -2400, tolerance: 0.03}}
+    parametres:
+      - arche.masse_corps
+      - arche.masse_fin_a1
+      - arche.masse_vol_libre
+      - arche.position_centre_masse_a1
+      - arche.position_centre_masse_a2
+      - arche.position_centre_masse_b
+      - arche.position_palier
+      - bouclier_carburant.epaisseur_a2
+      - bouclier_carburant.epaisseur_vol_libre
+      - corps.longueur
+    condition: ""
+    echelle: {min: -6500, max: 6500, forme: divergente, centre: 0}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["02-geometrie-et-rotation.md#larche-est-un-gyroscope"]
+    note: "À montrer avec le palier, au milieu du corps, où passe la poussée : l'écart entre les deux points est une question ouverte (propulsion-c13). Masses de la corolle, du mât et du bouclier d'eau négligées."
+
+  - id: decalage_de_chute
+    nom: {fr: "Décalage en tombant", en: "Sideways drift when falling"}
+    resume: {fr: "La distance entre le point visé, juste au-dessous, et le point où tombe un objet lâché sans élan.", en: "How far from the spot directly below a dropped object lands."}
+    grandeur: "écart au sol dû à la rotation"
+    unite: m
+    support: volume_interieur
+    variables:
+      - {id: z, nom: "hauteur de chute", unite: m, de: 0, a: 500}
+    expression: "{corps.rayon} * (sqrt({corps.rayon}**2 - ({corps.rayon} - z)**2) / ({corps.rayon} - z) - atan(sqrt({corps.rayon}**2 - ({corps.rayon} - z)**2) / ({corps.rayon} - z)))"
+    parametres:
+      - corps.rayon
+    condition: ""
+    echelle: {min: 0, max: 170, forme: sequentielle}
+    controle: {ou: {z: 5}, valeur: 0.15, tolerance: 0.05}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["02-geometrie-et-rotation.md#coriolis"]
+    note: "Calcul du projet, sans frottement de l'air, d'où la limite à 500 m. L'objet garde sa vitesse de rotation et va tout droit pendant que le sol tourne. L'auteur trouvait 40 microns pour 5 m, par une division en trop : écart déjà relevé (geometrie-c09)."
+
+  - id: distance_du_regard
+    nom: {fr: "À quelle distance est-ce ?", en: "How far away is it?"}
+    resume: {fr: "La distance en ligne droite entre l'observateur et chaque point du sol, jusqu'à l'autre côté du monde.", en: "Straight-line distance from the observer to every point of the ground, up to the far side of the world."}
+    grandeur: "distance à vol de regard"
+    unite: km
+    support: sol
+    variables:
+      - {id: ecart, nom: "écart de longitude avec l'observateur", unite: "°", de: -180, a: 180}
+      - {id: dx, nom: "écart nord-sud avec l'observateur", unite: m, de: -10000, a: 10000}
+    expression: "sqrt((2 * {corps.rayon} * sin(ecart / 2))**2 + dx**2)"
+    parametres:
+      - arche.horizon_visuel
+      - corps.distance_antipode
+      - corps.rayon
+    condition: ""
+    echelle: {min: 0, max: 14.5, forme: sequentielle}
+    controle: {ou: {ecart: 180, dx: 0}, valeur: 10, tolerance: 0.02, parametre: corps.distance_antipode}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["02-geometrie-et-rotation.md#pourquoi-cette-forme-et-cette-taille"]
+    note: "L'observateur est la position de la caméra au sol. La dizaine de kilomètres est le critère qui fixe la taille de l'arche. Le col et le soleil cachent une partie du sol opposé."
+
+  - id: origine_des_formes
+    nom: {fr: "Ce qui vient de l'auteur", en: "What comes from the author"}
+    resume: {fr: "Pour chaque pièce, ce que Gilgamesh d'Uruk a donné, ce qui en est déduit et ce que le projet a choisi.", en: "For each part, what Gilgamesh d'Uruk specified, what was worked out from it and what this project chose."}
+    grandeur: "niveau de confiance de la représentation"
+    unite: ""
+    support: piece
+    donnee: "docs/arche/parametres/*.yaml : pour chaque champ element, la plus faible valeur du champ confiance parmi les paramètres dont visuel vaut true"
+    categories:
+      - {id: source, nom: {fr: "Donné par l'auteur", en: "Given by the author"}}
+      - {id: deduit, nom: {fr: "Déduit de ses données", en: "Worked out from his data"}}
+      - {id: extrapole, nom: {fr: "Choisi par le projet", en: "Chosen by this project"}}
+    parametres: []
+    condition: ""
+    echelle: {forme: categories}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["README.md#ce-que-valent-les-informations"]
+    note: "Ce n'est pas une grandeur physique : ce calque répond à l'exigence de signaler ce que le projet a choisi. La règle du plus faible est sévère ; on peut aussi afficher la part de chaque niveau."
+
+  - id: parties_tournantes
+    nom: {fr: "Ce qui tourne, ce qui est fixe", en: "What spins, what stays still"}
+    resume: {fr: "Les pièces qui tournent avec le corps et celles que porte le mât immobile.", en: "Which parts spin with the body and which are held by the motionless mast."}
+    grandeur: "état de rotation"
+    unite: ""
+    support: piece
+    donnee: "docs/arche/parametres, champs cités ; pièces de docs/arche/nomenclature.yaml"
+    categories:
+      - {id: tourne, nom: {fr: "Tourne avec le corps", en: "Spins with the body"}, pieces: [corps, moyeu, cage_ecureuil, source_lumineuse, voile_climatique, ocean, passerelle, centrale_fusion]}
+      - {id: fixe, nom: {fr: "Ne tourne pas", en: "Does not spin"}, pieces: [mat, corolle, bouclier_eau, bouclier_carburant, sphere_metaux, proue]}
+      - {id: palier, nom: {fr: "Relie les deux", en: "Joins the two"}, pieces: [palier]}
+    parametres:
+      - bouclier_eau.rotation
+      - cage_ecureuil.definition
+      - corolle.rotation
+      - corps.periode_rotation
+      - mat.rotation
+      - moyeu.rotation
+      - palier.principe
+    condition: ""
+    echelle: {forme: categories}
+    confiance: source
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["02-geometrie-et-rotation.md#ce-qui-tourne-et-ce-qui-ne-tourne-pas"]
+    note: ""
+
+  - id: pesanteur_apparente
+    nom: {fr: "Pesanteur apparente", en: "Apparent gravity"}
+    resume: {fr: "Le poids que l'on ressent selon la distance à l'axe : nul au centre, terrestre au sol.", en: "How heavy you feel at each distance from the axis: weightless at the centre, Earth-like on the ground."}
+    grandeur: "accélération centrifuge"
+    unite: g0
+    support: volume_interieur
+    variables:
+      - {id: r, nom: "distance à l'axe", unite: m, de: 0, a: "{corps.rayon}"}
+    expression: "{corps.vitesse_angulaire}**2 * r"
+    parametres:
+      - corps.pesanteur_sol
+      - corps.rayon
+      - corps.vitesse_angulaire
+      - moyeu.pesanteur_max
+      - moyeu.pesanteur_min
+    condition: ""
+    echelle: {min: 0, max: 1, forme: sequentielle}
+    controle: {ou: {r: 5000}, valeur: 1.0, tolerance: 0.02, parametre: corps.pesanteur_sol}
+    autres_controles:
+      - {ou: {r: 450}, valeur: 0.09, tolerance: 0.05, parametre: moyeu.pesanteur_max}
+      - {ou: {r: 250}, valeur: 0.05, tolerance: 0.05, parametre: moyeu.pesanteur_min}
+    confiance: source
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["02-geometrie-et-rotation.md#vitesse-et-pesanteur"]
+    note: "Vaut aussi pour les niveaux du Moyeu, qui tourne avec le corps. Le résultat est en m/s² ; l'unité g0 s'affiche « g »."
+
+  - id: pesanteur_propre
+    nom: {fr: "Attraction de l'arche", en: "The Ark's own pull"}
+    resume: {fr: "L'attraction que l'arche exerce autour d'elle par sa seule masse, au moins des dizaines de milliers de fois plus faible que celle de la Terre.", en: "The pull the Ark exerts around itself through its mass alone, at least tens of thousands of times weaker than Earth's."}
+    grandeur: "accélération de la pesanteur"
+    unite: g0
+    support: espace
+    variables:
+      - {id: d, nom: "distance au centre de masse", unite: km, de: 10, a: 200}
+    moments:
+      - {id: depart, nom: {fr: "Départ", en: "Departure"}, expression: "G * {arche.masse_depart} / d**2", controle: {ou: {d: 10}, valeur: 2.7e-05, tolerance: 0.03}}
+      - {id: arrivee, nom: {fr: "Arrivée", en: "Arrival"}, expression: "G * {arche.masse_finale} / d**2", controle: {ou: {d: 10}, valeur: 1.0e-06, tolerance: 0.4, parametre: arche.pesanteur_propre}}
+    parametres:
+      - arche.masse_depart
+      - arche.masse_finale
+      - arche.pesanteur_propre
+    condition: ""
+    echelle: {min: 1.0e-09, max: 3.0e-05, forme: sequentielle, graduation: logarithmique}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["02-geometrie-et-rotation.md#ce-qui-tourne-et-ce-qui-ne-tourne-pas"]
+    note: "Arche réduite à un point. L'ordre de grandeur de l'auteur, un millionième de g, convient à l'arche vide ; au départ on trouve 27 fois plus (geometrie-c10)."
+
+  - id: vitesse_entrainement
+    nom: {fr: "Vitesse due à la rotation", en: "Speed from rotation"}
+    resume: {fr: "La vitesse à laquelle chaque point du corps tourne autour de l'axe.", en: "How fast each point of the body moves around the axis."}
+    grandeur: "vitesse tangentielle"
+    unite: "km/h"
+    support: volume_interieur
+    variables:
+      - {id: r, nom: "distance à l'axe", unite: m, de: 0, a: "{corps.rayon}"}
+    expression: "{corps.vitesse_angulaire} * r"
+    parametres:
+      - corps.rayon
+      - corps.vitesse_angulaire
+      - corps.vitesse_tangentielle
+    condition: ""
+    echelle: {min: 0, max: 800, forme: sequentielle}
+    controle: {ou: {r: 5000}, valeur: 792, tolerance: 0.03, parametre: corps.vitesse_tangentielle}
+    confiance: source
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["02-geometrie-et-rotation.md#vitesse-et-pesanteur"]
+    note: "Un objet qui s'élève sans être entraîné par l'air prend du retard sur le sol, de 0,16 km/h par mètre."
+
+  - id: vitesse_limite_chute
+    nom: {fr: "Vitesse de chute libre", en: "Free-fall speed"}
+    resume: {fr: "La vitesse que l'air laisse prendre à une personne en chute, selon la hauteur.", en: "The speed a falling person settles at, depending on height."}
+    grandeur: "vitesse limite de chute"
+    unite: "km/h"
+    support: volume_interieur
+    variables:
+      - {id: z, nom: "hauteur au-dessus du sol", unite: m, de: 0, a: "{corps.hauteur_moyeu}"}
+    expression: "sqrt(2 * 80 * {corps.vitesse_angulaire}**2 * ({corps.rayon} - z) / ({atmosphere.masse_volumique_sol} * exp(-0.0289644 * g0 / (8.314462 * {atmosphere.temperature_reference}) * z * (1 - z / (2 * {corps.rayon}))) * 1.07))"
+    parametres:
+      - atmosphere.masse_volumique_sol
+      - atmosphere.temperature_reference
+      - corps.hauteur_moyeu
+      - corps.rayon
+      - corps.vitesse_angulaire
+      - corps.vitesse_impact
+    condition: ""
+    echelle: {min: 0, max: 130, forme: sequentielle}
+    controle: {ou: {z: 0}, valeur: 126, tolerance: 0.03, parametre: corps.vitesse_impact}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["02-geometrie-et-rotation.md#voler-et-tomber"]
+    note: "Hypothèses de l'auteur, écrites dans la note de corps.duree_chute : 80 kg, surface de 1,07 m², coefficient de traînée 1. C'est la vitesse d'équilibre ; le sauteur parti du Moyeu met du temps à l'atteindre."
+
+  - id: vitesse_satellisation
+    nom: {fr: "Vitesse pour tourner autour de l'arche", en: "Speed to orbit the Ark"}
+    resume: {fr: "La vitesse d'un petit vaisseau en orbite autour de l'arche, selon la distance : celle d'un marcheur.", en: "The speed of a small craft orbiting the Ark at each distance: walking pace."}
+    grandeur: "vitesse orbitale"
+    unite: "km/h"
+    support: espace
+    variables:
+      - {id: d, nom: "distance au centre de masse", unite: km, de: 13, a: 200}
+    moments:
+      - {id: depart, nom: {fr: "Départ", en: "Departure"}, expression: "sqrt(G * {arche.masse_depart} / d)", controle: {ou: {d: 15}, valeur: 4.8, tolerance: 0.02}}
+      - {id: arrivee, nom: {fr: "Arrivée", en: "Arrival"}, expression: "sqrt(G * {arche.masse_finale} / d)", controle: {ou: {d: 15}, valeur: 1.07, tolerance: 0.02}}
+    parametres:
+      - arche.masse_depart
+      - arche.masse_finale
+      - arche.vitesse_satellisation
+    condition: ""
+    echelle: {min: 0, max: 6, forme: sequentielle}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["02-geometrie-et-rotation.md#ce-qui-tourne-et-ce-qui-ne-tourne-pas"]
+    note: "Arche réduite à un point. L'auteur écrit 20 km/h ; le calcul en donne 6 au plus (geometrie-c10), son chiffre ne sert donc pas de contrôle."

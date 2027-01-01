@@ -1,0 +1,144 @@
+id: choc
+nom: {fr: "Un caillou sur la route", en: "A pebble in the way"}
+question: {fr: "Que fait un grain de poussière à un centième de la vitesse de la lumière ?", en: "What does a grain of dust do at one hundredth of light speed?"}
+resume: {fr: "À cette vitesse, une bille de glace d'un centimètre frappe comme une demi-tonne d'explosif. La glace de proue encaisse, tant qu'il en reste.", en: "At that speed, a one-centimetre ice marble hits like half a tonne of explosive. The ice at the bow takes the blow, as long as some is left."}
+domaine: protection
+entrees:
+  - {id: trajet.vitesse_pointe, min: 10, max: 100000, unite: "km/s", pas: 10}
+variables:
+  - id: taille
+    nom: {fr: "taille du projectile", en: "size of the projectile"}
+    unite: "m"
+    min: 1.0e-06
+    max: 200
+    defaut: 0.01
+    origine: choix
+  - id: densite
+    nom: {fr: "masse volumique du projectile", en: "density of the projectile"}
+    unite: "kg/m³"
+    min: 100
+    max: 20000
+    defaut: 1000
+    origine: extrapole
+  - id: energie_liaison
+    nom: {fr: "énergie pour creuser un mètre cube de glace", en: "energy to dig out one cubic metre of ice"}
+    unite: "GJ"
+    min: 0.01
+    max: 100
+    defaut: 1
+    origine: source
+  - id: epaisseur_glace
+    nom: {fr: "épaisseur de glace devant l'arche", en: "ice thickness ahead of the Ark"}
+    unite: "m"
+    min: 0
+    max: 8200
+    defaut: "{bouclier_carburant.epaisseur_vol_libre}"
+    origine: choix
+choix:
+  - id: moment
+    nom: {fr: "moment du voyage", en: "stage of the voyage"}
+    defaut: vol_libre
+    options:
+      - id: depart
+        nom: {fr: "départ, glace complète", en: "departure, full ice"}
+        parametres: {}
+        variables: {epaisseur_glace: "{bouclier_carburant.longueur}"}
+      - id: debut_a2
+        nom: {fr: "début de la phase A2", en: "start of phase A2"}
+        parametres: {}
+        variables: {epaisseur_glace: "{bouclier_carburant.epaisseur_a2}"}
+      - id: vol_libre
+        nom: {fr: "vol libre", en: "coasting"}
+        parametres: {}
+      - id: freinage
+        nom: {fr: "freinage, rien devant", en: "braking, nothing ahead"}
+        parametres: {}
+        variables: {epaisseur_glace: 0}
+  - id: matiere
+    nom: {fr: "matière du projectile", en: "material of the projectile"}
+    defaut: glace
+    options:
+      - id: glace
+        nom: {fr: "glace", en: "ice"}
+        parametres: {}
+      - id: fer
+        nom: {fr: "fer", en: "iron"}
+        parametres: {}
+        variables: {densite: 7870}
+intermediaires: []
+sorties:
+  - id: energie
+    nom: {fr: "Énergie du choc", en: "Impact energy"}
+    unite: "GJ"
+    expression: "densite * pi / 6 * taille**3 * {trajet.vitesse_pointe}**2 / 2"
+    parametre: impact.energie_1cm
+    controle: {valeur: 2.4, tolerance: 0.02, origine: parametre}
+    confiance: extrapole
+  - id: tonnes_tnt
+    nom: {fr: "Énergie en tonnes de TNT", en: "Energy in tonnes of TNT"}
+    unite: ""
+    expression: "energie / 4.184e9"
+    controle: {valeur: 0.5631, tolerance: 0.001, origine: calcul}
+    confiance: extrapole
+  - id: cratere
+    nom: {fr: "Profondeur du cratère dans la glace", en: "Depth of the crater in the ice"}
+    unite: "m"
+    expression: "rapport_cratere * taille"
+    controle: {valeur: 1.7, tolerance: 0.03, origine: documentation, lieu: "12"}
+    confiance: extrapole
+  - id: cratere_prudent
+    nom: {fr: "Profondeur selon la règle prudente de l'auteur", en: "Depth by the author's cautious rule"}
+    unite: "m"
+    expression: "{impact.rapport_cratere} * taille"
+    controle: {valeur: 5, tolerance: 0.01, origine: documentation, lieu: "12"}
+    confiance: deduit
+  - id: rapport_cratere
+    nom: {fr: "Cratère rapporté à la taille du projectile", en: "Crater compared with the projectile size"}
+    unite: ""
+    expression: "(densite * {trajet.vitesse_pointe}**2 / 2 / energie_liaison)**(1/3)"
+    parametre: impact.rapport_cratere_recalcule
+    controle: {valeur: 165, tolerance: 0.01, origine: parametre}
+    confiance: extrapole
+  - id: glace_intacte
+    nom: {fr: "Glace intacte derrière le cratère", en: "Intact ice behind the crater"}
+    unite: "m"
+    expression: "epaisseur_glace - cratere_prudent"
+    controle: {valeur: 235, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: taille_arretee
+    nom: {fr: "Plus gros projectile arrêté, règle prudente", en: "Largest projectile stopped, cautious rule"}
+    unite: "m"
+    expression: "epaisseur_glace / {impact.rapport_cratere}"
+    parametre: impact.taille_arretee_b
+    controle: {valeur: 0.5, tolerance: 0.05, origine: parametre}
+    confiance: deduit
+controles:
+  - attendu:
+      taille_arretee: {valeur: 16, tolerance: 0.03, parametre: impact.taille_arretee_a1}
+    choix: {moment: "depart"}
+  - attendu:
+      taille_arretee: {valeur: 1.7, tolerance: 0.02, parametre: impact.taille_arretee_a2}
+    choix: {moment: "debut_a2"}
+  - attendu:
+      energie: {valeur: 2400000, tolerance: 0.02, parametre: impact.energie_1m}
+      cratere: {valeur: 165, tolerance: 0.01}
+    variables: {taille: 1}
+  - attendu:
+      energie: {valeur: 2400000000, tolerance: 0.02, parametre: impact.energie_10m}
+    variables: {taille: 10}
+  - attendu:
+      rapport_cratere: {valeur: 330, tolerance: 0.01}
+    choix: {matiere: "fer"}
+  - attendu:
+      rapport_cratere: {valeur: 216, tolerance: 0.01}
+    entrees: {trajet.vitesse_pointe: 4500}
+effets_visibles:
+  - {fr: "Un éclair et un cratère apparaissent sur la face avant de la glace.", en: "A flash and a crater appear on the front face of the ice."}
+calques_lies: [energie_d_un_gravier, projectile_arrete]
+limites: {fr: "Choc de face, près de l'axe. Toute l'énergie creuse un trou aussi large que profond : c'est un ordre de grandeur. Une épaisseur intacte négative veut dire que le projectile traverse la glace, ou qu'il n'y en a plus devant.", en: "Head-on impact, near the axis. All the energy digs a hole as wide as it is deep: an order of magnitude only. A negative intact thickness means the projectile goes through the ice, or that none is left ahead."}
+confiance: extrapole
+etat: pret
+manque: ""
+priorite: 1
+documents: ["12-protection-et-risques.md#pourquoi-la-vitesse-change-tout", "12-protection-et-risques.md#ce-que-fait-la-glace"]
+note: "L'auteur donne 500 fois la taille, pour 3000 comme pour 4500 km/s ; son calcul donne 165 pour de la glace et 330 pour du fer (protection-c03). Seuils de gravité : 1 cm sérieux, 1 m critique, 10 m destruction. Le moment du voyage ne change que l'épaisseur de glace ; la vitesse reste celle de l'entrée, même au départ."

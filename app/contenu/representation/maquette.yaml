@@ -1,0 +1,26 @@
+# Choix de dessin de la maquette, en mètres sauf mention. Ce ne sont pas des données de l'arche : quand la documentation
+# donne une cote, le modèle la lit dans les paramètres ; ne restent ici que les traits dont elle ne dit pas l'épaisseur.
+
+# Jeu entre les pièces fixes et le corps qui tourne : « Règle pour le modèle », docs/arche/02-geometrie-et-rotation.md.
+recul_corolle: 200        # corolle et bouclier d'eau, vers la poupe (vers la proue une fois la corolle passée devant)
+avance_glace: 150         # glace, vers la proue (vers la poupe une fois la glace passée derrière)
+
+ouverture: {longitude: 60, largeur: 60}   # secteur ouvert par défaut, en degrés
+silhouette_case: CH-06-04                  # la silhouette humaine est au centre de cette case
+silhouette_taille: 1.75
+
+rayon_tige_cage: 2        # tiges de la cage d'écureuil
+rayon_anneau_cage: 4      # anneaux de la cage
+rayon_bague_palier: 2     # bagues de part et d'autre du palier
+rayon_ligne_cabines: 0.15 # un seul trait par voie, au lieu de trois câbles
+
+cellule_bordure: 10       # bord d'un grand hexagone de pétale
+cellule_enfoncement: 30   # enfoncement des cellules dans le pétale
+petale_fond: 40           # fond sombre du pétale, sous les cellules
+
+relief_terrasses: 9       # terrasses par versant
+miroir_creux: 0.08        # creux des miroirs et des paraboles, en part du diamètre
+
+ville: {trame: 46, cotes: [18, 36], etage: 3, rayon: 370, couleurs: ["#d9d2c4", "#c8bfae", "#b9c2c9", "#e2ddd2"]}
+couleurs_natures: {eau_douce: "#1f7f8f", ilot: "#7c9a55", ville: "#9a958c"}
+couleur_roche: "#8b867c"

@@ -1,0 +1,26 @@
+id: cycles_de_la_matiere
+nom: {fr: "Ne rien perdre", en: "Losing nothing"}
+question: {fr: "Combien de temps peut-on vivre en recyclant presque tout ?", en: "How long can people live by recycling almost everything?"}
+resume: {fr: "L'arche vise à recycler 99,99 % de sa matière. Ce que pèse le peu qui se perd, sur mille ans, reste à calculer.", en: "The Ark aims to recycle 99.99% of its matter. How much the little that is lost adds up to over a thousand years is still to be worked out."}
+domaine: vie
+entrees:
+  - {id: recyclage.taux, min: 90, max: 100, unite: "%", pas: 0.001}
+  - {id: trajet.duree, min: 10, max: 20000, unite: "an", pas: 10}
+intermediaires: []
+sorties:
+  - id: part_restante
+    nom: {fr: "Part de la réserve encore disponible à l'arrivée", en: "Share of the reserve still available on arrival"}
+    unite: "%"
+    expression: ""
+    confiance: deduit
+calcul: |
+  Part restante = taux ** (nombre de cycles pendant le trajet).
+effets_visibles: []
+calques_lies: []
+limites: {fr: "Rien n'est calculable aujourd'hui avec la seule documentation.", en: "Nothing can be computed today from the documentation alone."}
+confiance: deduit
+etat: a_modeliser
+manque: "La durée d'un cycle, c'est-à-dire le temps au bout duquel une matière repasse par le recyclage, et les quantités qui circulent."
+priorite: 3
+documents: ["17-population-et-vie-a-bord.md#les-matières"]
+note: ""

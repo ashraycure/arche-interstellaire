@@ -1,0 +1,84 @@
+id: oxygene_d_une_planete
+nom: {fr: "Rendre l'air respirable", en: "Making the air breathable"}
+question: {fr: "Combien de temps pour donner de l'oxygène à une planète ?", en: "How long does it take to give a planet oxygen?"}
+resume: {fr: "Semer des algues sur un centième d'une planète ne suffit pas à changer son air avant des dizaines de milliers d'années.", en: "Seeding algae on a hundredth of a planet will not change its air for tens of thousands of years."}
+domaine: arrivee
+entrees: []
+variables:
+  - id: pression
+    nom: {fr: "pression d'oxygène voulue", en: "oxygen pressure wanted"}
+    unite: "hPa"
+    min: 1
+    max: 1000
+    defaut: 100
+    origine: source
+  - id: surface
+    nom: {fr: "surface de la planète", en: "area of the planet"}
+    unite: "km²"
+    min: 10000000
+    max: 10000000000
+    defaut: 500000000
+    origine: source
+  - id: pesanteur
+    nom: {fr: "pesanteur de la planète", en: "gravity of the planet"}
+    unite: "m/s²"
+    min: 1
+    max: 30
+    defaut: 10
+    origine: source
+  - id: part_cultivee
+    nom: {fr: "part de la planète ensemencée", en: "share of the planet seeded"}
+    unite: "%"
+    min: 0.01
+    max: 100
+    defaut: 1
+    origine: source
+  - id: flux
+    nom: {fr: "lumière reçue de l'étoile", en: "light received from the star"}
+    unite: "W/m²"
+    min: 1
+    max: 2000
+    defaut: 350
+    origine: source
+  - id: rendement
+    nom: {fr: "rendement de la photosynthèse", en: "efficiency of photosynthesis"}
+    unite: "%"
+    min: 0.01
+    max: 10
+    defaut: 0.5
+    origine: source
+  - id: energie_mole
+    nom: {fr: "énergie pour produire une mole d'oxygène", en: "energy to produce one mole of oxygen"}
+    unite: "kJ"
+    min: 1
+    max: 2000
+    defaut: 470
+    origine: deduit
+intermediaires: []
+sorties:
+  - id: oxygene
+    nom: {fr: "Masse d'oxygène à produire", en: "Mass of oxygen to produce"}
+    unite: "Tt"
+    expression: "pression * surface / pesanteur"
+    controle: {valeur: 500, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: duree
+    nom: {fr: "Temps nécessaire", en: "Time needed"}
+    unite: "an"
+    expression: "oxygene / 0.032 * energie_mole / (flux * rendement * part_cultivee * surface)"
+    controle: {valeur: 27000, tolerance: 0.03, origine: documentation, lieu: "arrivee-c05"}
+    confiance: deduit
+controles:
+  - attendu:
+      duree: {valeur: 96, tolerance: 0.03}
+    variables: {energie_mole: 1.7}
+effets_visibles:
+  - {fr: "La planète verdit, son ciel change de couleur.", en: "The planet turns green and its sky changes colour."}
+calques_lies: []
+limites: {fr: "Tout l'oxygène reste dans l'air : en réalité les roches et l'océan en prendraient d'abord beaucoup.", en: "All the oxygen stays in the air: in reality rocks and ocean would first take up a great deal."}
+confiance: deduit
+etat: partiel
+manque: "Aucune de ces grandeurs n'est un paramètre : elles viennent d'un calcul de 2007 cité dans le registre (arrivee-c05)."
+priorite: 3
+documents: ["16-arrivee.md#transformer-une-planète"]
+note: "L'auteur trouvait 50 ans en comptant 1,7 kJ par mole d'oxygène ; la photosynthèse en demande environ 470 (donnée usuelle). Sujet optionnel, hors du programme de l'arche."

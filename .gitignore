@@ -37,3 +37,9 @@ sources/arbitrage/dossiers/
 
 # Prototypes du comparatif des technologies : captures reconstructibles par prototypes/commun/mesurer.mjs
 prototypes/mesures/captures/
+
+# Données compilées de l'application, reconstructibles par app/outils/compiler-donnees.mjs
+app/genere/
+
+# Captures du parcours, reconstructibles par app/outils/capturer.mjs
+app/captures/

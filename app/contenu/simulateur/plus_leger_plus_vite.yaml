@@ -1,0 +1,89 @@
+id: plus_leger_plus_vite
+nom: {fr: "Plus léger, plus vite", en: "Lighter, faster"}
+question: {fr: "À énergie égale, que gagne-t-on à partir plus petit ?", en: "For the same energy, what is gained by leaving smaller?"}
+resume: {fr: "Un vaisseau cent fois plus léger va dix fois plus vite pour la même énergie. Mais il n'emporte plus un monde.", en: "A ship a hundred times lighter goes ten times faster for the same energy. But it no longer carries a world."}
+domaine: variantes
+comparaison: true
+entrees:
+  - {id: arche.masse_corps, min: 0.5, max: 50, unite: "Gt", pas: 0.5}
+  - {id: trajet.vitesse_pointe, min: 100, max: 9000, unite: "km/s", pas: 10}
+  - {id: proxima.distance, min: 1, max: 100, unite: "al", pas: 0.05}
+variables:
+  - id: masse_vaisseau
+    nom: {fr: "masse du vaisseau", en: "mass of the ship"}
+    unite: "Gt"
+    min: 0.05
+    max: 50
+    defaut: "{arche.masse_moyeu}"
+    origine: choix
+choix:
+  - id: vaisseau
+    nom: {fr: "vaisseau", en: "ship"}
+    defaut: moyeu
+    options:
+      - id: moyeu
+        nom: {fr: "le Moyeu seul", en: "the hub alone"}
+        parametres: {}
+      - id: arche_legere
+        nom: {fr: "une arche de 1 Gt", en: "a 1 Gt ark"}
+        parametres: {}
+        variables: {masse_vaisseau: "{arche_1_gt.masse}"}
+      - id: vaisseau_rapide
+        nom: {fr: "un vaisseau de 0,1 Gt", en: "a 0.1 Gt ship"}
+        parametres: {}
+        variables: {masse_vaisseau: "{vaisseau_dixieme_c.masse}"}
+      - id: arche
+        nom: {fr: "l'arche", en: "the Ark"}
+        parametres: {}
+        variables: {masse_vaisseau: "{arche.masse_corps}"}
+intermediaires: []
+sorties:
+  - id: facteur_masse
+    nom: {fr: "Nombre de fois plus léger que l'arche", en: "Times lighter than the Ark"}
+    unite: ""
+    expression: "{arche.masse_corps} / masse_vaisseau"
+    controle: {valeur: 153.8, tolerance: 0.01, origine: calcul}
+    confiance: deduit
+  - id: facteur_vitesse
+    nom: {fr: "Nombre de fois plus vite, à énergie égale", en: "Times faster, at equal energy"}
+    unite: ""
+    expression: "sqrt(facteur_masse)"
+    controle: {valeur: 12, tolerance: 0.04, origine: documentation, lieu: "variantes-c10"}
+    confiance: deduit
+  - id: vitesse
+    nom: {fr: "Vitesse atteinte", en: "Speed reached"}
+    unite: "km/s"
+    expression: "{trajet.vitesse_pointe} * facteur_vitesse"
+    controle: {valeur: 37210, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: duree
+    nom: {fr: "Durée du trajet, sans compter l'accélération", en: "Travel time, ignoring acceleration"}
+    unite: "an"
+    expression: "{proxima.distance} / vitesse"
+    controle: {valeur: 34.24, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: energie
+    nom: {fr: "Énergie utile", en: "Useful energy"}
+    unite: "YJ"
+    expression: "masse_vaisseau * vitesse**2"
+    controle: {valeur: 180, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+controles:
+  - attendu:
+      facteur_masse: {valeur: 200, tolerance: 0.01}
+      vitesse: {valeur: 42426, tolerance: 0.01}
+      duree: {valeur: 30, tolerance: 0.02}
+    choix: {vaisseau: "vaisseau_rapide"}
+  - attendu:
+      facteur_vitesse: {valeur: 1, tolerance: 0.001}
+    choix: {vaisseau: "arche"}
+effets_visibles:
+  - {fr: "La silhouette du vaisseau apparaît à côté de l'arche, à la même échelle.", en: "The outline of the ship appears next to the Ark, at the same scale."}
+calques_lies: []
+limites: {fr: "Comparaison avec des idées que l'auteur n'a pas retenues. Rien ne dit que des gens pourraient vivre dans ces vaisseaux. Calcul sans relativité : au-delà du tiers de la vitesse de la lumière, la vitesse est surestimée.", en: "Comparison with ideas the author did not keep. Nothing says people could live in such ships. Computed without relativity: beyond a third of the speed of light, the speed is overestimated."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["19-variantes-etudiees.md#dix-fois-plus-vite-pour-la-même-énergie", "19-variantes-etudiees.md#le-moyeu-seul"]
+note: "L'auteur arrondit à 100 fois moins massif et 10 fois plus vite pour le Moyeu ; avec ses 130 Mt de 2019, on trouve 154 et 12 (variantes-c10). Plages choisies pour que la vitesse reste sous celle de la lumière, même avec les trois réglages à leur borne (285 000 km/s)."

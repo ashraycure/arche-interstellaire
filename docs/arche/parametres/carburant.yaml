@@ -137,6 +137,30 @@ parametres:
     historique:
       - {valeur: 42, unite: "%", date: "2009-08", sources: [fs-2502327-003]}
 
+  - id: arche.masse_perte_siecle
+    nom: part de la masse du corps perdue par siècle à travers les parois, surtout de l'eau
+    element: arche
+    valeur: 1
+    unite: "%"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30749718-015, t30749718-014, t30749718-016]
+    note: "Par siècle. L'auteur pense pouvoir fixer ce taux « très bas », sans calcul montré ; il ne peut pas être nul, les parois étant vivantes. Cela fait 4 kg par mètre carré de coque et par an, la limite qu'il calculait en 2008 pour tenir mille ans (t14471860-006). Sur les 1720 ans du voyage vers Epsilon Eridani : 16 % (carburant-c15)."
+
+  - id: arche.masse_perte_seuil
+    nom: part de la masse du corps perdue au-delà de laquelle la vie à bord est en danger
+    element: arche
+    valeur: 10
+    unite: "%"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2008-03"
+    sources: [t14471860-004, t14471860-006]
+    note: "« Environ 0,1 M » : c'est là que les ennuis commencent vraiment. Seule valeur chiffrée. En 2023, l'auteur est plus sévère, sans donner de nombre : l'arche « ne peut pas se déshydrater au-delà de quelques pour cent » (t69540632-009). Voir carburant-c15."
+
   - id: arche.masse_eau_corps
     nom: masse d'eau du corps (eau « de structure »)
     element: corps
@@ -169,7 +193,7 @@ parametres:
     etat: actuel
     date: "2012-08"
     sources: [t31320566-052]
-    note: "L'auteur écrit « eau lumineuse ». Lecture du projet : eau de la lumière centrale (le canal) des torons, et non du fuseau solaire ; c'est ce qui fait tomber juste la masse des parois. Avec les cotes des torons, le projet trouve plutôt 1,5 Gt de canaux pleins."
+    note: "L'auteur écrit « eau lumineuse ». Lecture du projet : eau de la lumière centrale (le canal) des torons, et non du fuseau solaire ; c'est ce qui fait tomber juste la masse des parois. Avec les cotes des torons, le projet trouve 1,5 Gt pour les seuls canaux centraux, sans les petits canaux (carburant-q07)."
 
   - id: arche.masse_eau_constitutive
     nom: masse d'eau constitutive des tissus végétaux
@@ -760,7 +784,7 @@ parametres:
       - [80, 235.2, 7340, 4540, 3100, bloc raccourci]
       - [100, 199, 6750, 4660, 3100, bloc raccourci]
       - [120, 162.8, 6180, 4770, 3100, bloc raccourci]
-      - [133, 139.3, 5840, 4840, 3100, bloc raccourci]
+      - [133, 139.3, 5840, 4840, 2630, creux en partie vidé]
       - [140, 126.6, 5840, 4840, 1520, creux en partie vidé]
       - [160, 90.4, 5840, 4840, 510, creux en partie vidé]
       - [176, 61.4, 5840, 4840, 40, disque]
@@ -785,7 +809,7 @@ parametres:
     etat: actuel
     condition: vers Proxima, avec vol libre ; phases A1 de 0 à 176, A2 jusqu'à 310, B jusqu'à 646, A3 jusqu'à 937
     visuel: true
-    note: "Mêmes conventions et même loi que bouclier_carburant.courbe_usure, avec les durées et les vitesses des paramètres proxima.*. La glace passe par les mêmes formes, environ deux fois plus vite."
+    note: "Mêmes conventions et même loi que bouclier_carburant.courbe_usure, avec les durées et les vitesses des paramètres proxima.*. La glace passe par les mêmes formes, environ deux fois plus vite. Le creux commence à se vider à 140,0 Gt, vers l'an 132,6 : à l'an 133, la loi donne déjà 2630 m de profondeur occupée, et non 3100 comme la table l'écrivait d'abord."
 
   - id: bouclier_carburant.position_freinage
     nom: place du bouclier pendant le freinage

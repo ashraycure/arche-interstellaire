@@ -1,0 +1,56 @@
+id: navette_vers_l_orbite
+nom: {fr: "Redécoller d'une planète", en: "Taking off from a planet"}
+question: {fr: "Quel moteur faut-il pour remonter à bord ?", en: "What engine does it take to get back on board?"}
+resume: {fr: "Avec un moteur nucléaire, un tiers de la masse en carburant suffit. Une fusée ordinaire en demande cinq fois sa masse.", en: "With a nuclear engine, a third of the mass in fuel is enough. An ordinary rocket needs five times its own mass."}
+domaine: liaisons
+entrees:
+  - {id: navette.debarquement_isp, min: 100, max: 10000, unite: "s", pas: 10}
+variables:
+  - id: vitesse_orbite
+    nom: {fr: "vitesse à atteindre", en: "speed to reach"}
+    unite: "km/s"
+    min: 0.5
+    max: 30
+    defaut: 7.88
+    origine: source
+choix:
+  - id: moteur
+    nom: {fr: "moteur", en: "engine"}
+    defaut: nucleaire
+    options:
+      - id: nucleaire
+        nom: {fr: "nucléaire à hydrogène", en: "nuclear, hydrogen"}
+        parametres: {}
+      - id: chimique
+        nom: {fr: "chimique, hydrogène et oxygène", en: "chemical, hydrogen and oxygen"}
+        parametres: {navette.debarquement_isp: 450}
+intermediaires: []
+sorties:
+  - id: rapport_masse
+    nom: {fr: "Masse avec carburant, rapportée à la masse sèche", en: "Mass with fuel compared with dry mass"}
+    unite: ""
+    expression: "exp(vitesse_orbite / ({navette.debarquement_isp} * g0))"
+    parametre: navette.debarquement_rapport_masse
+    controle: {valeur: 1.3, tolerance: 0.02, origine: parametre}
+    confiance: source
+  - id: carburant
+    nom: {fr: "Carburant par tonne de navette", en: "Fuel per tonne of shuttle"}
+    unite: "t"
+    expression: "1000 * (rapport_masse - 1)"
+    controle: {valeur: 0.3071, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: vitesse_jet
+    nom: {fr: "Vitesse du jet", en: "Exhaust velocity"}
+    unite: "km/s"
+    expression: "{navette.debarquement_isp} * g0"
+    controle: {valeur: 29.42, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+effets_visibles: []
+calques_lies: []
+limites: {fr: "Planète comme la Terre, sans frottement de l'air. Le décollage aérien réduit en réalité le besoin.", en: "An Earth-like planet, no air drag. Taking off like a plane really reduces the need."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 3
+documents: ["18-liaisons-et-vaisseaux-annexes.md#les-navettes-atmosphériques"]
+note: "450 s pour le moteur chimique : donnée usuelle, hors sources."

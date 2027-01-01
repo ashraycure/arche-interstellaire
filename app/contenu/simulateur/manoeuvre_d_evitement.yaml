@@ -1,0 +1,82 @@
+id: manoeuvre_d_evitement
+nom: {fr: "Éviter un obstacle", en: "Dodging an obstacle"}
+question: {fr: "Combien de temps faut-il à l'arche pour s'écarter ?", en: "How long does the Ark need to move aside?"}
+resume: {fr: "L'arche incline ses moteurs et glisse de côté, très lentement. Il faut donc voir venir le danger de très loin.", en: "The Ark tilts its engines and slides sideways, very slowly. Danger must therefore be seen from very far away."}
+domaine: protection
+entrees:
+  - {id: arche.masse_vol_libre, min: 1, max: 400, unite: "Gt", pas: 1}
+  - {id: moteur.poussee_a2_fin, min: 0.01, max: 20, unite: "Mtf", pas: 0.01}
+  - {id: mat.debattement, min: 0.5, max: 45, unite: "°", pas: 0.5}
+  - {id: trajet.vitesse_pointe, min: 10, max: 30000, unite: "km/s", pas: 10}
+  - {id: cone_danger.vitesse_transverse, min: 1, max: 100, unite: "km/s", pas: 1}
+  - {id: sonde.eclaireuse_portee, min: 100, max: 100000, unite: "km", pas: 100}
+variables:
+  - id: ecart
+    nom: {fr: "distance à s'écarter", en: "distance to move aside"}
+    unite: "m"
+    min: 100
+    max: 50000
+    defaut: "{arche.rayon_hors_tout}"
+    origine: choix
+intermediaires: []
+sorties:
+  - id: duree
+    nom: {fr: "Durée de la manœuvre", en: "Duration of the manoeuvre"}
+    unite: "h"
+    expression: "sqrt(2 * ecart * {arche.masse_vol_libre} / ({moteur.poussee_a2_fin} * sin({mat.debattement})))"
+    parametre: evitement.duree_vol_libre
+    controle: {valeur: 6.2, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: distance_parcourue
+    nom: {fr: "Chemin parcouru pendant ce temps", en: "Distance travelled meanwhile"}
+    unite: "km"
+    expression: "{trajet.vitesse_pointe} * duree"
+    parametre: cone_danger.longueur_vol_libre
+    controle: {valeur: 67000000, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: demi_angle
+    nom: {fr: "Ouverture du cône à surveiller", en: "Opening of the cone to watch"}
+    unite: "°"
+    expression: "atan({cone_danger.vitesse_transverse} / {trajet.vitesse_pointe})"
+    parametre: cone_danger.demi_angle
+    controle: {valeur: 0.38, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: nombre_sondes
+    nom: {fr: "Sondes éclaireuses nécessaires", en: "Scout probes needed"}
+    unite: ""
+    expression: "({cone_danger.vitesse_transverse} * duree)**2 / {sonde.eclaireuse_portee}**2"
+    parametre: sonde.eclaireuse_nombre_actuel
+    controle: {valeur: 25000, tolerance: 0.04, origine: parametre}
+    confiance: deduit
+  - id: preavis_radar
+    nom: {fr: "Préavis donné par le radar pour un corps d'un mètre", en: "Warning given by radar for a one-metre body"}
+    unite: "h"
+    expression: "{radar.portee_1m2} / {trajet.vitesse_pointe}"
+    controle: {valeur: 2.778, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: manque
+    nom: {fr: "Temps qui manque sans les sondes", en: "Time missing without the probes"}
+    unite: "h"
+    expression: "max(0, duree - preavis_radar)"
+    controle: {valeur: 3.446, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+controles:
+  - attendu:
+      duree: {valeur: 9, tolerance: 0.04}
+    entrees: {mat.debattement: 5}
+  - attendu:
+      duree: {valeur: 11, tolerance: 0.04}
+    entrees: {mat.debattement: 3}
+  - attendu:
+      duree: {valeur: 3.4, tolerance: 0.04}
+    entrees: {moteur.poussee_a2_fin: 2.4}
+effets_visibles:
+  - {fr: "L'arche glisse en crabe ; le cône de danger s'allonge ou s'ouvre.", en: "The Ark slides sideways; the danger cone gets longer or wider."}
+calques_lies: [cone_de_danger, rideau_de_sondes]
+limites: {fr: "Moteurs aussitôt à pleine puissance, en vol libre. La mise en route, quelques minutes, n'est pas comptée.", en: "Engines at full power at once, while coasting. Start-up, a few minutes, is not included."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["12-protection-et-risques.md#léviter", "12-protection-et-risques.md#le-cône-de-danger", "18-liaisons-et-vaisseaux-annexes.md#combien-"]
+note: "L'auteur donne 4000 s pour une arche plus légère et plus puissante ; son propre calcul donne 9700 s (protection-c04). Le mât actuel ne dispose que de 5° environ (propulsion-c12)."

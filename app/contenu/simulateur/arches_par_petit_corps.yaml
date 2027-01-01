@@ -1,0 +1,48 @@
+id: arches_par_petit_corps
+nom: {fr: "Une comète, combien d'arches ?", en: "One comet, how many arks?"}
+question: {fr: "Combien d'arches peut-on tirer d'un petit corps glacé ?", en: "How many arks can be made from one small icy body?"}
+resume: {fr: "Un bloc de glace de cent kilomètres suffit à un millier d'arches.", en: "A hundred-kilometre block of ice is enough for a thousand arks."}
+domaine: arrivee
+entrees:
+  - {id: arrivee.corps_glace_diametre, min: 1, max: 2000, unite: "km", pas: 1}
+  - {id: arche.masse_depart, min: 20, max: 1000, unite: "Gt", pas: 1}
+variables:
+  - id: densite
+    nom: {fr: "masse volumique du petit corps", en: "density of the small body"}
+    unite: "kg/m³"
+    min: 300
+    max: 3000
+    defaut: 1000
+    origine: extrapole
+  - id: part_utile
+    nom: {fr: "part de la matière employée", en: "share of the matter used"}
+    unite: "%"
+    min: 1
+    max: 100
+    defaut: 100
+    origine: choix
+intermediaires: []
+sorties:
+  - id: masse_corps_glace
+    nom: {fr: "Masse du petit corps", en: "Mass of the small body"}
+    unite: "Gt"
+    expression: "pi / 6 * {arrivee.corps_glace_diametre}**3 * densite"
+    controle: {valeur: 523600, tolerance: 0.001, origine: calcul}
+    confiance: extrapole
+  - id: nombre_arches
+    nom: {fr: "Nombre d'arches", en: "Number of arks"}
+    unite: ""
+    expression: "masse_corps_glace * part_utile / {arche.masse_depart}"
+    parametre: arrivee.arches_par_corps
+    controle: {valeur: 1000, tolerance: 0.35, origine: parametre}
+    confiance: extrapole
+effets_visibles:
+  - {fr: "Le petit corps grossit, entouré de ses arches.", en: "The small body grows, surrounded by its arks."}
+calques_lies: []
+limites: {fr: "Glace pure à 1000 kg/m³. L'azote, plus rare, pourrait manquer bien avant l'eau.", en: "Pure ice at 1000 kg/m³. Nitrogen, much rarer, could run out long before water."}
+confiance: extrapole
+etat: pret
+manque: ""
+priorite: 3
+documents: ["16-arrivee.md#le-programme-impératif"]
+note: "L'auteur arrondit à un millier, ce qui laisse 524 Gt par arche."

@@ -1,0 +1,91 @@
+id: bilan_thermique
+nom: {fr: "Se débarrasser de la chaleur", en: "Getting rid of the heat"}
+question: {fr: "L'arche peut-elle évacuer toute la chaleur qu'elle produit ?", en: "Can the Ark shed all the heat it produces?"}
+resume: {fr: "Dans le vide, la chaleur ne part que par rayonnement. À 15 °C, le cylindre seul n'en évacue qu'une partie : le compte ne tombe pas encore juste.", en: "In a vacuum heat can only leave as radiation. At 15 °C the cylinder alone sheds only part of it: the sums do not add up yet."}
+domaine: energie
+entrees:
+  - {id: corps.temperature_rayonnement, min: -100, max: 400, unite: "°C", pas: 1}
+  - {id: centrale_fusion.puissance_primaire, min: 10, max: 1000, unite: "GW", pas: 5}
+  - {id: evacuation_chaleur.surface_ciel, min: 1, max: 1000, unite: "km²", pas: 1}
+  - {id: epiderme.emissivite, min: 0.02, max: 1, unite: "", pas: 0.01}
+variables:
+  - id: part_couverte
+    nom: {fr: "part de la surface qui rayonne", en: "share of the area that radiates"}
+    unite: "%"
+    min: 1
+    max: 100
+    defaut: 100
+    origine: choix
+choix:
+  - id: surface
+    nom: {fr: "surface qui rayonne", en: "radiating area"}
+    defaut: cylindre
+    options:
+      - id: cylindre
+        nom: {fr: "le cylindre seul", en: "the cylinder alone"}
+        parametres: {}
+      - id: cylindre_et_fonds
+        nom: {fr: "le cylindre et les deux fonds", en: "the cylinder and both end walls"}
+        parametres: {evacuation_chaleur.surface_ciel: "{arche.surface_exterieure}"}
+      - id: radiateurs_2013
+        nom: {fr: "des radiateurs sur un dixième du cylindre", en: "radiators on a tenth of the cylinder"}
+        parametres: {}
+        variables: {part_couverte: 10}
+intermediaires: []
+sorties:
+  - id: chaleur_evacuee
+    nom: {fr: "Chaleur évacuée", en: "Heat shed"}
+    unite: "GW"
+    expression: "{epiderme.emissivite} * sigma * {corps.temperature_rayonnement}**4 * {evacuation_chaleur.surface_ciel} * part_couverte"
+    parametre: evacuation_chaleur.puissance_cylindre_15
+    controle: {valeur: 122, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: chaleur_manquante
+    nom: {fr: "Chaleur qui reste à évacuer", en: "Heat still to be shed"}
+    unite: "GW"
+    expression: "{centrale_fusion.puissance_primaire} - chaleur_evacuee"
+    controle: {valeur: 78, tolerance: 0.02, origine: documentation, lieu: "11, « Ce que l’application montre »"}
+    confiance: deduit
+  - id: temperature_necessaire
+    nom: {fr: "Température qu'il faudrait pour tout évacuer", en: "Temperature needed to shed it all"}
+    unite: "°C"
+    expression: "({centrale_fusion.puissance_primaire} / ({epiderme.emissivite} * sigma * {evacuation_chaleur.surface_ciel} * part_couverte))**0.25"
+    parametre: evacuation_chaleur.temperature_200_gw
+    controle: {valeur: 52, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: flux
+    nom: {fr: "Chaleur rayonnée par mètre carré", en: "Heat radiated per square metre"}
+    unite: "W/m²"
+    expression: "{epiderme.emissivite} * sigma * {corps.temperature_rayonnement}**4"
+    parametre: evacuation_chaleur.flux_corps
+    controle: {valeur: 390, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: echauffement_par_an
+    nom: {fr: "Échauffement de l'arche en un an si rien n'est changé", en: "Warming of the Ark in one year if nothing changes"}
+    unite: "K"
+    expression: "chaleur_manquante * an / {evacuation_chaleur.capacite_calorifique}"
+    controle: {valeur: 48.92, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+controles:
+  - attendu:
+      temperature_necessaire: {valeur: 17, tolerance: 0.05}
+      chaleur_evacuee: {valeur: 200, tolerance: 0.03, parametre: corps.puissance_rayonnee}
+    choix: {surface: "cylindre_et_fonds"}
+  - attendu:
+      chaleur_evacuee: {valeur: 12, tolerance: 0.03, parametre: passerelle.puissance_10_pour_cent}
+      temperature_necessaire: {valeur: 306, tolerance: 0.02}
+    choix: {surface: "radiateurs_2013"}
+  - attendu:
+      temperature_necessaire: {valeur: 1, tolerance: 1, parametre: evacuation_chaleur.temperature_100_gw}
+    entrees: {centrale_fusion.puissance_primaire: 100}
+effets_visibles:
+  - {fr: "La coque change de couleur dans la vue infrarouge.", en: "The hull changes colour in the infrared view."}
+  - {fr: "Une jauge montre la chaleur qui manque.", en: "A gauge shows the missing heat."}
+calques_lies: [chaleur_rayonnee, temperature_des_pieces, faces_qui_voient_le_ciel]
+limites: {fr: "Coque à une seule température, face au vide à 3 K. Ni le Soleil ni la corolle ne la chauffent. Une chaleur manquante négative veut dire que l'arche évacue plus qu'elle ne produit : elle se refroidirait.", en: "Hull at a single temperature, facing empty space at 3 K. Neither the Sun nor the corolla heats it. A negative shortfall means the Ark sheds more heat than it produces: it would cool down."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["11-energie-et-chaleur.md#le-bilan-ne-boucle-pas-encore", "11-energie-et-chaleur.md#deux-leviers-seulement"]
+note: "À 15 °C il manque 78 GW sur 200. L'auteur évacue 200 GW à cette température « au niveau du cylindre », mais le calcul ne tombe juste qu'en comptant aussi les fonds (energie-c02). L'échauffement par an est un nombre de kelvins : evacuation_chaleur.capacite_calorifique est l'énergie, en joules, qui échauffe l'arche d'un kelvin."

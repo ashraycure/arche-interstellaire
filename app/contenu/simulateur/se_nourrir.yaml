@@ -1,0 +1,76 @@
+id: se_nourrir
+nom: {fr: "Nourrir tout le monde", en: "Feeding everyone"}
+question: {fr: "Combien de personnes la chemise d'eau peut-elle nourrir ?", en: "How many people can the water jacket feed?"}
+resume: {fr: "Des algues cultivées autour du Moyeu donnent l'essentiel des repas. Elles suffisent largement à 50 000 habitants, pas à un million.", en: "Algae grown around the hub provide most of the food. That is plenty for 50,000 people, not for a million."}
+domaine: vie
+entrees:
+  - {id: population.effectif, min: 1000, max: 2000000, unite: "hab", pas: 1000}
+  - {id: alimentation.part_base, min: 0, max: 100, unite: "%", pas: 1}
+  - {id: alimentation.energie_journaliere, min: 5, max: 20, unite: "MJ", pas: 0.5}
+  - {id: alimentation.gain_rendement, min: 0.5, max: 40, unite: "", pas: 0.5}
+  - {id: moyeu.longueur, min: 500, max: 10000, unite: "m", pas: 100}
+  - {id: moyeu.rayon_exterieur, min: 50, max: 2000, unite: "m", pas: 10}
+variables:
+  - id: rendement_ble
+    nom: {fr: "production d'un bon champ de blé", en: "output of a good wheat field"}
+    unite: "W/m²"
+    min: 0.05
+    max: 2
+    defaut: 0.33
+    origine: extrapole
+intermediaires: []
+sorties:
+  - id: puissance_repas
+    nom: {fr: "Énergie des repas, en continu", en: "Energy of the meals, as steady power"}
+    unite: "MW"
+    expression: "{alimentation.energie_journaliere} / 86400 * {population.effectif}"
+    parametre: alimentation.puissance_totale
+    controle: {valeur: 5.8, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: surface_culture
+    nom: {fr: "Surface de culture", en: "Growing area"}
+    unite: "km²"
+    expression: "2 * pi * {moyeu.rayon_exterieur} * {moyeu.longueur}"
+    parametre: alimentation.surface_culture
+    controle: {valeur: 8.5, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: surface_par_habitant
+    nom: {fr: "Surface de culture par habitant", en: "Growing area per inhabitant"}
+    unite: "m²"
+    expression: "surface_culture / {population.effectif}"
+    parametre: alimentation.surface_par_habitant
+    controle: {valeur: 170, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: rendement_requis
+    nom: {fr: "Production nécessaire par mètre carré", en: "Production needed per square metre"}
+    unite: "W/m²"
+    expression: "{alimentation.part_base} * puissance_repas / surface_culture"
+    parametre: alimentation.rendement_requis
+    controle: {valeur: 0.61, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: fois_le_ble
+    nom: {fr: "Nombre de fois mieux qu'un bon champ de blé", en: "Times better than a good wheat field"}
+    unite: ""
+    expression: "rendement_requis / rendement_ble"
+    controle: {valeur: 2, tolerance: 0.1, origine: documentation, lieu: "17"}
+    confiance: extrapole
+  - id: habitants_nourris
+    nom: {fr: "Habitants que les algues peuvent nourrir", en: "Inhabitants the algae can feed"}
+    unite: "hab"
+    expression: "surface_culture * rendement_ble * {alimentation.gain_rendement} / (max({alimentation.part_base}, 0.001) * {alimentation.energie_journaliere} / 86400)"
+    controle: {valeur: 250000, tolerance: 0.05, origine: documentation, lieu: "alimentation.rendement_requis, note"}
+    confiance: extrapole
+controles:
+  - attendu:
+      fois_le_ble: {valeur: 37, tolerance: 0.02}
+    entrees: {population.effectif: 1000000}
+effets_visibles:
+  - {fr: "La chemise d'eau verdit plus ou moins ; une file d'habitants se remplit.", en: "The water jacket turns more or less green; a row of inhabitants fills up."}
+calques_lies: [origine_de_la_nourriture]
+limites: {fr: "Le gain de rendement de 8 à 10 est un espoir de l'auteur. L'éclairage de la chemise d'eau n'est pas compté.", en: "The 8- to 10-fold yield gain is a hope of the author. Lighting the water jacket is not included."}
+confiance: extrapole
+etat: pret
+manque: ""
+priorite: 1
+documents: ["17-population-et-vie-a-bord.md#est-ce-assez-", "17-population-et-vie-a-bord.md#des-algues-autour-du-moyeu"]
+note: ""

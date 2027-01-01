@@ -1,0 +1,264 @@
+id: en_route
+nom: {fr: "Où en est l'arche ?", en: "Where is the Ark?"}
+question: {fr: "Où est l'arche, et à quelle vitesse va-t-elle, en telle année du voyage ?", en: "Where is the Ark, and how fast is it going, in a given year of the voyage?"}
+resume: {fr: "Choisissez une année : le modèle donne la vitesse, le chemin parcouru et la masse restante.", en: "Pick a year: the model gives the speed, the distance covered and the remaining mass."}
+domaine: mission
+entrees:
+  - {id: trajet.distance, min: 0.1, max: 100, unite: "al", pas: 0.05}
+  - {id: trajet.vitesse_pointe, min: 100, max: 30000, unite: "km/s", pas: 10}
+  - {id: moteur.puissance, min: 0.1, max: 1000, unite: "PW", pas: 0.1}
+  - {id: arche.masse_finale, min: 0.1, max: 100, unite: "Gt", pas: 0.1}
+  - {id: trajet.rapport_vitesse_a1, min: 0.05, max: 1, unite: "", pas: 0.01}
+  - {id: moteur.rapport_ejection_a1, min: 0.2, max: 3, unite: "", pas: 0.01}
+  - {id: moteur.rapport_ejection_a3, min: 0.5, max: 10, unite: "", pas: 0.05}
+variables:
+  - id: annee
+    nom: {fr: "année du voyage", en: "year of the voyage"}
+    unite: "an"
+    min: 0
+    max: 5000
+    defaut: 500
+    origine: choix
+choix:
+  - id: destination
+    nom: {fr: "destination", en: "destination"}
+    defaut: epsilon_eridani
+    options:
+      - id: epsilon_eridani
+        nom: {fr: "Epsilon Eridani", en: "Epsilon Eridani"}
+        parametres: {}
+      - id: proxima
+        nom: {fr: "Proxima", en: "Proxima"}
+        parametres: {trajet.distance: "{proxima.distance}", trajet.vitesse_pointe: "{proxima.vitesse_pointe}"}
+intermediaires:
+  - id: v1
+    nom: {fr: "vitesse à la fin de A1", en: "speed at the end of A1"}
+    unite: "km/s"
+    expression: "{trajet.rapport_vitesse_a1} * {trajet.vitesse_pointe}"
+  - id: u1
+    nom: {fr: "vitesse du jet en A1", en: "exhaust velocity in A1"}
+    unite: "km/s"
+    expression: "{moteur.rapport_ejection_a1} * v1"
+  - id: u3
+    nom: {fr: "vitesse du jet au freinage", en: "exhaust velocity when braking"}
+    unite: "km/s"
+    expression: "{moteur.rapport_ejection_a3} * {trajet.vitesse_pointe}"
+  - id: masse_croisiere
+    nom: {fr: "masse en vol libre", en: "mass while coasting"}
+    unite: "Gt"
+    expression: "{arche.masse_finale} * exp({trajet.vitesse_pointe} / u3)"
+  - id: masse_fin_a1
+    nom: {fr: "masse à la fin de A1", en: "mass at the end of A1"}
+    unite: "Gt"
+    expression: "masse_croisiere * {trajet.vitesse_pointe} / v1"
+  - id: masse_initiale
+    nom: {fr: "masse au départ", en: "mass at departure"}
+    unite: "Gt"
+    expression: "masse_fin_a1 * exp(v1 / u1)"
+  - id: debit1
+    nom: {fr: "matière éjectée par seconde en A1", en: "matter ejected per second in A1"}
+    unite: "t/s"
+    expression: "2 * {moteur.puissance} / u1**2"
+  - id: debit3
+    nom: {fr: "matière éjectée par seconde au freinage", en: "matter ejected per second when braking"}
+    unite: "t/s"
+    expression: "2 * {moteur.puissance} / u3**2"
+  - id: a2
+    nom: {fr: "accélération en A2", en: "acceleration in A2"}
+    unite: "km/s/an"
+    expression: "2 * {moteur.puissance} / (masse_fin_a1 * v1)"
+  - id: t1
+    nom: {fr: "durée de A1", en: "duration of A1"}
+    unite: "an"
+    expression: "(masse_initiale - masse_fin_a1) / debit1"
+  - id: t2
+    nom: {fr: "durée de A2", en: "duration of A2"}
+    unite: "an"
+    expression: "({trajet.vitesse_pointe} - v1) / a2"
+  - id: t3
+    nom: {fr: "durée du freinage", en: "duration of braking"}
+    unite: "an"
+    expression: "(masse_croisiere - {arche.masse_finale}) / debit3"
+  - id: d1
+    nom: {fr: "distance de A1", en: "distance of A1"}
+    unite: "al"
+    expression: "u1 * t1 * (1 - (v1 / u1) / (masse_initiale / masse_fin_a1 - 1))"
+  - id: d2
+    nom: {fr: "distance de A2", en: "distance of A2"}
+    unite: "al"
+    expression: "(v1 + {trajet.vitesse_pointe}) / 2 * t2"
+  - id: d3
+    nom: {fr: "distance de freinage", en: "braking distance"}
+    unite: "al"
+    expression: "{trajet.vitesse_pointe} * t3 - u3 * t3 * (1 - ({trajet.vitesse_pointe} / u3) / (masse_croisiere / {arche.masse_finale} - 1))"
+  - id: tb
+    nom: {fr: "durée du vol libre", en: "duration of coasting"}
+    unite: "an"
+    expression: "({trajet.distance} - d1 - d2 - d3) / {trajet.vitesse_pointe}"
+  - id: s1
+    nom: {fr: "temps passé en A1", en: "time spent in A1"}
+    unite: "an"
+    expression: "min(annee, t1)"
+  - id: s2
+    nom: {fr: "temps passé en A2", en: "time spent in A2"}
+    unite: "an"
+    expression: "max(0, min(annee - t1, t2))"
+  - id: sb
+    nom: {fr: "temps passé en vol libre", en: "time spent coasting"}
+    unite: "an"
+    expression: "max(0, min(annee - t1 - t2, tb))"
+  - id: s3
+    nom: {fr: "temps passé à freiner", en: "time spent braking"}
+    unite: "an"
+    expression: "max(0, min(annee - t1 - t2 - tb, t3))"
+  - id: x1
+    nom: {fr: "chemin fait en A1", en: "distance covered in A1"}
+    unite: "al"
+    expression: "u1 * s1 - u1 * (masse_initiale / debit1 - s1) * log(masse_initiale / (masse_initiale - debit1 * s1))"
+  - id: x3
+    nom: {fr: "chemin fait en freinant", en: "distance covered while braking"}
+    unite: "al"
+    expression: "{trajet.vitesse_pointe} * s3 - u3 * s3 + u3 * (masse_croisiere / debit3 - s3) * log(masse_croisiere / (masse_croisiere - debit3 * s3))"
+sorties:
+  - id: vitesse
+    nom: {fr: "Vitesse", en: "Speed"}
+    unite: "km/s"
+    expression: "max(0, u1 * log(masse_initiale / (masse_initiale - debit1 * s1)) + a2 * s2 - u3 * log(masse_croisiere / (masse_croisiere - debit3 * s3)))"
+    controle: {valeur: 2050, tolerance: 0.02, origine: documentation, lieu: "trajet.courbe, an 500"}
+    confiance: deduit
+  - id: distance
+    nom: {fr: "Distance au Soleil", en: "Distance from the Sun"}
+    unite: "al"
+    expression: "x1 + v1 * s2 + a2 * s2**2 / 2 + {trajet.vitesse_pointe} * sb + x3"
+    controle: {valeur: 1.34, tolerance: 0.03, origine: documentation, lieu: "trajet.courbe, an 500"}
+    confiance: deduit
+  - id: distance_restante
+    nom: {fr: "Distance restante", en: "Distance left"}
+    unite: "al"
+    expression: "{trajet.distance} - distance"
+    controle: {valeur: 9.153, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: masse
+    nom: {fr: "Masse de l'arche", en: "Mass of the Ark"}
+    unite: "Gt"
+    expression: "(masse_initiale - debit1 * s1) * v1 / (v1 + a2 * s2) - debit3 * s3"
+    controle: {valeur: 55, tolerance: 0.02, origine: documentation, lieu: "trajet.courbe, an 500"}
+    confiance: deduit
+  - id: glace
+    nom: {fr: "Glace restante", en: "Ice left"}
+    unite: "Gt"
+    expression: "max(0, masse - {arche.masse_finale})"
+    controle: {valeur: 34.3, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: retard_messages
+    nom: {fr: "Temps que met un message de la Terre", en: "Time a message from Earth takes"}
+    unite: "an"
+    expression: "distance / c"
+    controle: {valeur: 1.347, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: fin_a1
+    nom: {fr: "Année où finit la première accélération", en: "Year the first acceleration ends"}
+    unite: "an"
+    expression: "t1"
+    parametre: acceleration.duree_a1
+    controle: {valeur: 380, tolerance: 0.03, origine: parametre}
+    confiance: deduit
+  - id: fin_a2
+    nom: {fr: "Année où les moteurs s'éteignent", en: "Year the engines stop"}
+    unite: "an"
+    expression: "t1 + t2"
+    parametre: acceleration.duree
+    controle: {valeur: 670, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: debut_freinage
+    nom: {fr: "Année où commence le freinage", en: "Year braking starts"}
+    unite: "an"
+    expression: "t1 + t2 + tb"
+    parametre: freinage.debut
+    controle: {valeur: 1090, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: annee_arrivee
+    nom: {fr: "Année de l'arrivée", en: "Year of arrival"}
+    unite: "an"
+    expression: "t1 + t2 + tb + t3"
+    parametre: trajet.duree
+    controle: {valeur: 1720, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+controles:
+  - attendu:
+      vitesse: {valeur: 204, tolerance: 0.02}
+      distance: {valeur: 0.03, tolerance: 0.2}
+      masse: {valeur: 316, tolerance: 0.02}
+    variables: {annee: 100}
+  - attendu:
+      vitesse: {valeur: 471, tolerance: 0.02}
+      distance: {valeur: 0.14, tolerance: 0.05}
+      masse: {valeur: 232, tolerance: 0.02}
+    variables: {annee: 200}
+  - attendu:
+      vitesse: {valeur: 859, tolerance: 0.02}
+      distance: {valeur: 0.36, tolerance: 0.03}
+      masse: {valeur: 149, tolerance: 0.02}
+    variables: {annee: 300}
+  - attendu:
+      vitesse: {valeur: 3000, tolerance: 0.01}
+      distance: {valeur: 6.07, tolerance: 0.02}
+      masse: {valeur: 37, tolerance: 0.02}
+    variables: {annee: 1000}
+  - attendu:
+      vitesse: {valeur: 2594, tolerance: 0.02}
+      distance: {valeur: 8, tolerance: 0.02}
+      masse: {valeur: 34, tolerance: 0.02}
+    variables: {annee: 1200}
+  - attendu:
+      vitesse: {valeur: 1754, tolerance: 0.02}
+      distance: {valeur: 9.46, tolerance: 0.01}
+      masse: {valeur: 29, tolerance: 0.02}
+    variables: {annee: 1400}
+  - attendu:
+      vitesse: {valeur: 735, tolerance: 0.05}
+      distance: {valeur: 10.3, tolerance: 0.01}
+      masse: {valeur: 23, tolerance: 0.02}
+    variables: {annee: 1600}
+  - attendu:
+      vitesse: {valeur: 358, tolerance: 0.02}
+      distance: {valeur: 0.05, tolerance: 0.1}
+      masse: {valeur: 218, tolerance: 0.02}
+    choix: {destination: "proxima"}
+    variables: {annee: 100}
+  - attendu:
+      vitesse: {valeur: 1144, tolerance: 0.02}
+      distance: {valeur: 0.29, tolerance: 0.03}
+      masse: {valeur: 67, tolerance: 0.02}
+    choix: {destination: "proxima"}
+    variables: {annee: 200}
+  - attendu:
+      vitesse: {valeur: 2040, tolerance: 0.02}
+      distance: {valeur: 2.17, tolerance: 0.01}
+      masse: {valeur: 37, tolerance: 0.02}
+    choix: {destination: "proxima"}
+    variables: {annee: 500}
+  - attendu:
+      vitesse: {valeur: 1734, tolerance: 0.02}
+      distance: {valeur: 3.5, tolerance: 0.01}
+      masse: {valeur: 34, tolerance: 0.02}
+    choix: {destination: "proxima"}
+    variables: {annee: 700}
+  - attendu:
+      vitesse: {valeur: 1110, tolerance: 0.02}
+      distance: {valeur: 3.98, tolerance: 0.01}
+      masse: {valeur: 28, tolerance: 0.02}
+    choix: {destination: "proxima"}
+    variables: {annee: 800}
+effets_visibles:
+  - {fr: "L'arche avance sur la carte du trajet ; sa configuration change de phase.", en: "The Ark moves along the route map; its configuration changes with the phase."}
+  - {fr: "Le bouclier de glace s'use.", en: "The ice shield wears away."}
+  - {fr: "La corolle est allumée, éteinte ou passée à la proue.", en: "The corolla is lit, dark or moved to the bow."}
+calques_lies: [vitesse_du_voyage, distance_au_soleil, masse_au_fil_du_voyage, regions_traversees]
+limites: {fr: "Mêmes hypothèses que le modèle du voyage. Après l'arrivée, l'arche reste immobile. Si la distance restante ou l'année du freinage est négative, le voyage est impossible à cette vitesse.", en: "Same assumptions as the voyage model. After arrival the Ark stays put. If the distance left or the year braking starts is negative, the voyage is impossible at that speed."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["14-mission-et-trajectoire.md#points-de-contrôle", "14-mission-et-trajectoire.md#les-lois-du-mouvement"]
+note: "Retrouve les tables trajet.courbe et proxima.courbe. La configuration à montrer se déduit en comparant l'année choisie aux quatre années de changement de phase."

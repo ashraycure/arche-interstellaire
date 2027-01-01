@@ -1,0 +1,58 @@
+id: pertes_d_eau
+nom: {fr: "L'arche se dessèche", en: "The Ark dries out"}
+question: {fr: "Combien de temps peut-on voyager avant de manquer d'eau ?", en: "How long can you travel before running out of water?"}
+resume: {fr: "La coque vivante laisse fuir un peu d'eau dans le vide. C'est elle, plus que l'énergie, qui limite la durée d'un voyage.", en: "The living hull lets a little water seep into space. This, more than energy, limits how long a voyage can last."}
+domaine: mission
+entrees:
+  - {id: trajet.duree, min: 10, max: 20000, unite: "an", pas: 10}
+  - {id: arche.masse_corps, min: 1, max: 100, unite: "Gt", pas: 1}
+  - {id: arche.surface_exterieure, min: 1, max: 2000, unite: "km²", pas: 1}
+  - {id: arche.masse_perte_siecle, min: 0.001, max: 20, unite: "%", pas: 0.001}
+  - {id: arche.masse_perte_seuil, min: 1, max: 50, unite: "%", pas: 1}
+choix:
+  - id: destination
+    nom: {fr: "destination", en: "destination"}
+    defaut: epsilon_eridani
+    options:
+      - id: epsilon_eridani
+        nom: {fr: "Epsilon Eridani", en: "Epsilon Eridani"}
+        parametres: {}
+      - id: proxima
+        nom: {fr: "Proxima", en: "Proxima"}
+        parametres: {trajet.duree: "{proxima.duree}"}
+intermediaires: []
+sorties:
+  - id: part_perdue
+    nom: {fr: "Part de la masse du corps perdue à l'arrivée", en: "Share of the body's mass lost on arrival"}
+    unite: "%"
+    expression: "1 - exp(-{arche.masse_perte_siecle} * {trajet.duree} / (100 * an))"
+    controle: {valeur: 15.8, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: masse_perdue
+    nom: {fr: "Matière perdue en route", en: "Matter lost along the way"}
+    unite: "Gt"
+    expression: "{arche.masse_corps} * part_perdue"
+    controle: {valeur: 3.16, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: fuite_par_m2
+    nom: {fr: "Fuite par mètre carré de coque et par an", en: "Leak per square metre of hull per year"}
+    unite: "kg/m²"
+    expression: "{arche.masse_corps} * {arche.masse_perte_siecle} / 100 / {arche.surface_exterieure}"
+    controle: {valeur: 4, tolerance: 0.02, origine: documentation, lieu: "10, calcul de 2008"}
+    confiance: deduit
+  - id: duree_max
+    nom: {fr: "Durée avant le seuil dangereux", en: "Time before the danger threshold"}
+    unite: "an"
+    expression: "-log(1 - {arche.masse_perte_seuil}) / {arche.masse_perte_siecle} * 100 * an"
+    controle: {valeur: 1054, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+effets_visibles:
+  - {fr: "Une jauge d'eau baisse le long de la frise.", en: "A water gauge drops along the timeline."}
+calques_lies: []
+limites: {fr: "Fuite régulière et jamais compensée. Le bouclier de glace peut servir de réserve, au prix d'un voyage plus long.", en: "Steady leak, never made up. The ice shield can serve as a reserve, at the cost of a longer voyage."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["10-masses-et-carburant.md#les-pertes-en-route", "14-mission-et-trajectoire.md#ce-qui-limite-la-durée"]
+note: "Écart : à 1 % par siècle, les 1720 ans du voyage vers Epsilon Eridani font perdre 16 %, au-delà du seuil d'un dixième que l'auteur fixe lui-même, atteint vers l'an 1050 ; il écrit en 2023 que l'arche ne peut pas se déshydrater au-delà de quelques pour cent (carburant-c15, carburant-q06). Le taux est en pour cent par siècle."

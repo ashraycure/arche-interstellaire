@@ -1,0 +1,96 @@
+id: centrales_de_bord
+nom: {fr: "Les centrales de bord", en: "The on-board power plants"}
+question: {fr: "Combien de centrales, et combien de carburant ?", en: "How many plants, and how much fuel?"}
+resume: {fr: "Quelques centrales à fusion suffisent, et il y en a quatre fois trop par sécurité. Elles brûlent quelques dizaines de tonnes par an.", en: "A few fusion plants are enough, and there are four times too many for safety. They burn a few dozen tonnes a year."}
+domaine: energie
+entrees:
+  - {id: centrale_fusion.nombre, min: 1, max: 48, unite: "", pas: 1}
+  - {id: centrale_fusion.puissance_unitaire, min: 1, max: 500, unite: "GW", pas: 0.5}
+  - {id: centrale_fusion.rendement, min: 5, max: 100, unite: "%", pas: 1}
+  - {id: source_lumineuse.puissance, min: 1, max: 1000, unite: "GW", pas: 5}
+variables:
+  - id: energie_massique
+    nom: {fr: "énergie d'un kilogramme de carburant, en joules", en: "energy in one kilogram of fuel, in joules"}
+    unite: "J"
+    min: 10000000000
+    max: 1000000000000000.0
+    defaut: 76000000000000
+    origine: deduit
+choix:
+  - id: carburant
+    nom: {fr: "carburant", en: "fuel"}
+    defaut: bore
+    options:
+      - id: bore
+        nom: {fr: "proton et bore 11", en: "proton and boron-11"}
+        parametres: {}
+      - id: deuterium
+        nom: {fr: "deutérium", en: "deuterium"}
+        parametres: {}
+        variables: {energie_massique: 87400000000000}
+intermediaires: []
+sorties:
+  - id: puissance_installee
+    nom: {fr: "Puissance installée", en: "Installed power"}
+    unite: "GW"
+    expression: "{centrale_fusion.nombre} * {centrale_fusion.puissance_unitaire}"
+    parametre: centrale_fusion.puissance_installee
+    controle: {valeur: 450, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: electricite
+    nom: {fr: "Électricité nécessaire", en: "Electricity needed"}
+    unite: "GW"
+    expression: "{source_lumineuse.puissance} / {source_lumineuse.rendement} + {population.puissance_totale}"
+    controle: {valeur: 126.8, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: centrales_en_service
+    nom: {fr: "Centrales à faire tourner", en: "Plants that must run"}
+    unite: ""
+    expression: "electricite / {centrale_fusion.puissance_unitaire}"
+    parametre: centrale_fusion.nombre_necessaires
+    controle: {valeur: 3, tolerance: 0.14, origine: parametre}
+    confiance: deduit
+  - id: puissance_fusion
+    nom: {fr: "Puissance de fusion", en: "Fusion power"}
+    unite: "GW"
+    expression: "electricite / {centrale_fusion.rendement}"
+    parametre: centrale_fusion.puissance_primaire
+    controle: {valeur: 200, tolerance: 0.06, origine: parametre}
+    confiance: deduit
+  - id: chaleur_perdue
+    nom: {fr: "Chaleur perdue à la conversion", en: "Heat lost in conversion"}
+    unite: "GW"
+    expression: "puissance_fusion - electricite"
+    parametre: centrale_fusion.puissance_residuelle
+    controle: {valeur: 66, tolerance: 0.06, origine: parametre}
+    confiance: deduit
+  - id: debit_carburant
+    nom: {fr: "Carburant brûlé", en: "Fuel burned"}
+    unite: "g/s"
+    expression: "puissance_fusion / energie_massique"
+    parametre: centrale_fusion.debit_bore_11
+    controle: {valeur: 2.6, tolerance: 0.06, origine: parametre}
+    confiance: deduit
+  - id: carburant_par_an
+    nom: {fr: "Carburant par an", en: "Fuel per year"}
+    unite: "t/an"
+    expression: "debit_carburant"
+    controle: {valeur: 78.56, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: part_habitants
+    nom: {fr: "Part prise par les habitants", en: "Share used by the inhabitants"}
+    unite: "%"
+    expression: "{population.puissance_totale} / electricite"
+    parametre: centrale_fusion.part_habitants
+    controle: {valeur: 0.5, tolerance: 0.25, origine: parametre}
+    confiance: deduit
+effets_visibles:
+  - {fr: "Les centrales en service s'allument autour de la cage d'écureuil.", en: "The running plants light up around the squirrel cage."}
+calques_lies: [etat_des_centrales, puissances_a_bord]
+limites: {fr: "Production constante. Le rendement de l'éclairage est celui de la documentation.", en: "Constant output. Lighting efficiency is the documented one."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["11-energie-et-chaleur.md#nombre-et-puissance", "11-energie-et-chaleur.md#ce-que-cela-coûte-en-carburant", "11-energie-et-chaleur.md#ce-que-prennent-les-habitants"]
+note: "Trois centrales de 35 à 40 GW donnent 105 à 120 GW, un peu moins que les 127 GW du compte détaillé de l'éclairage : il en faudrait 3,4. Les « trois suffisent » de l'auteur vont avec ses 100 GW (energie-c13). Il écrit 1 g/s et 30 t par an (energie-c05) ; au bore 11 on trouve 2,5 g/s et 79 t par an. Énergie du deutérium : 7,3 MeV pour quatre noyaux, comme dans fusion.debit_deuterium."

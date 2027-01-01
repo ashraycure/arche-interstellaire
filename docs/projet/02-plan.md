@@ -40,16 +40,16 @@ Structure arrêtée à l'étape E4 : vingt documents, listés dans `docs/arche/R
 | # | Étape | Livrable | Modèle |
 |---|---|---|---|
 | 2.1 | Comparatif des technologies : critères, prototypes mesurés sur les points durs, recommandation | `docs/projet/techno.md` + prototypes | Fable (protocole, conclusion), Opus (prototypes) |
-| 2.2 | Architecture de l'application, budget de performance, niveaux de qualité | document d'architecture | Fable |
-| 2.3 | Maquette aux dimensions exactes en formes simples, navigation, points d'intérêt | application jouable | Opus |
-| 2.4 | Extérieur détaillé | — | Opus |
-| 2.5 | Intérieur détaillé | — | Opus |
-| 2.6 | Interface : fiches, raccourcis, manette, bilingue | — | Opus |
-| 2.7 | Phases animées et frise | — | Opus |
-| 2.8 | Éclatés, calques, simulateur, visite guidée, comparateur d'échelle | — | Opus |
+| 2.2 | Architecture de l'application, budget de performance, niveaux de qualité, catalogues des calques et des modèles du simulateur | `docs/projet/architecture.md`, `app/contenu/calques/`, `app/contenu/simulateur/` | Fable (architecture), Opus (essai des matériaux, catalogues) |
+| 2.3 | Maquette aux dimensions exactes en formes simples : parcours guidé, vol libre, points d'intérêt | application jouable, `app/` | Opus |
+| 2.4 | Extérieur détaillé, et les chapitres du parcours qui le montrent | — | Opus |
+| 2.5 | Intérieur détaillé, et les chapitres du parcours qui le montrent | — | Opus |
+| 2.6 | Interface et information : fiches, frise, vol libre complet, manette, deux langues | — | Opus |
+| 2.7 | Construction et voyage : croissance, phases animées, parcours guidé complet | — | Opus |
+| 2.8 | Éclatés, calques, simulateur, comparateur d'échelle, vue infrarouge | — | Opus |
 | 2.9 | Optimisation, mobile si possible, mise en ligne | — | Opus |
 
-Depuis la décision D72, le parcours guidé est le mode par défaut et le vol libre une option : le découpage des étapes 2.3 à 2.8 sera revu en conséquence à la fin de l'étape P2 (`05-sessions.md`).
+Depuis la décision D72, le parcours guidé est le mode par défaut et le vol libre une option. Le découpage a été revu en conséquence à la fin de l'étape P2 : le parcours n'est pas une étape à part, chaque étape de détail (2.4, 2.5) écrit les passages qui montrent ce qu'elle construit, et l'étape 2.7 le complète de la construction à l'arrivée. Détail de chaque étape : `05-sessions.md`, étapes P3 à P8.
 
 Le choix de la technologie est arrêté depuis l'étape 2.1 : Babylon.js (décision D76, `techno.md`). Il a été fait sur la base de mesures et non d'a priori. La facilité de contribution est un critère du comparatif au même rang que le rendu et la fluidité : scènes et contenus en fichiers texte fusionnables, outils libres sans licence ni éditeur obligatoire, construction automatisable, hébergement statique gratuit (voir le cahier des charges, section 4). Points durs à tester : échelle (habitat d'une dizaine de kilomètres, structures de plusieurs centaines), éclairage d'un monde intérieur courbe, océan, végétation en masse, temps de chargement.
 

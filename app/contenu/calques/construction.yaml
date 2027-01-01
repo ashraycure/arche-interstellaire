@@ -1,0 +1,204 @@
+# Calques de données : domaine « construction ». Format et conventions : LISEZMOI.md
+domaine: construction
+calques:
+  - id: masse_en_croissance
+    nom: {fr: "Masse de bois et de glace", en: "Mass of wood and ice"}
+    resume: {fr: "Le poids du corps et de la réserve de glace pendant le chantier.", en: "The weight of the body and the ice reserve during construction."}
+    grandeur: masse
+    unite: "Gt"
+    support: temps
+    variables:
+      - {id: annee, nom: "années depuis le premier départ vers le chantier", unite: an, de: 200, a: 500}
+    table: {parametre: croissance.courbe_masse, entree: annee, colonne: 2, sortie: m, unite: "Gt", interpolation: lineaire}
+    valeurs:
+      - {id: corps, nom: {fr: "Corps", en: "Body"}, expression: m, controle: {ou: {annee: 500}, valeur: 20, tolerance: 0.01, parametre: arche.masse_corps}}
+      - {id: bouclier_carburant, nom: {fr: "Glace", en: "Ice"}, expression: m, table: {parametre: croissance.courbe_glace, entree: annee, colonne: 2, sortie: m, unite: "Gt", interpolation: lineaire}, controle: {ou: {annee: 500}, valeur: 380, tolerance: 0.01, parametre: bouclier_carburant.masse}}
+    parametres:
+      - arche.masse_corps
+      - bouclier_carburant.masse
+      - croissance.courbe_glace
+      - croissance.courbe_masse
+    condition: ""
+    echelle: {min: 0.02, max: 380, forme: sequentielle, graduation: logarithmique}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["13-construction-et-croissance.md#la-taille-tous-les-cinquante-ans"]
+    note: "Courbe choisie par le projet, calée sur les repères de l'auteur : un kilomètre de rayon à 250 ans, la taille adulte à 500 ans."
+
+  - id: ordre_de_construction
+    nom: {fr: "Ordre de construction", en: "Order of construction"}
+    resume: {fr: "Ce qui est bâti d'abord et ce qui vient en dernier.", en: "What is built first and what comes last."}
+    grandeur: "rang de construction"
+    unite: ""
+    support: piece
+    donnee: "chantier.ordre_construction, dans l'ordre"
+    categories:
+      - {id: e1, nom: {fr: "1. Moyeu", en: "1. Hub"}, pieces: [moyeu]}
+      - {id: e2, nom: {fr: "2. Corps vivant", en: "2. Living body"}, pieces: [corps]}
+      - {id: e3, nom: {fr: "3. Océan, terres et milieux", en: "3. Ocean, land and habitats"}, pieces: [ocean, plateforme, ecosysteme]}
+      - {id: e4, nom: {fr: "4. Bouclier de glace", en: "4. Ice shield"}, pieces: [bouclier_carburant]}
+      - {id: e5, nom: {fr: "5. Mât, corolle et moteurs", en: "5. Mast, corolla and engines"}, pieces: [mat, corolle, moteur]}
+    parametres:
+      - chantier.ordre_construction
+    condition: ""
+    echelle: {forme: categories}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["13-construction-et-croissance.md#les-étapes", "13-construction-et-croissance.md#le-mât-et-la-corolle"]
+    note: "Les étapes 2 à 4 se recouvrent largement. La corolle est montrée dans les cinquante dernières années, choix du projet."
+
+  - id: origine_des_matieres
+    nom: {fr: "D'où vient la matière", en: "Where the material comes from"}
+    resume: {fr: "Ce que l'on tire de l'astéroïde, ce qui pousse sur place et ce qui vient de la Terre.", en: "What is drawn from the asteroid, what grows on site and what comes from Earth."}
+    grandeur: "origine de la matière"
+    unite: ""
+    support: piece
+    donnee: "chantier.conduite_contenu, sol_naturel.origine, structure_carbone.materiau"
+    categories:
+      - {id: glace_asteroide, nom: {fr: "Glace de l'astéroïde", en: "Ice from the asteroid"}, pieces: [bouclier_carburant, ocean, bouclier_eau]}
+      - {id: croissance, nom: {fr: "Pousse sur place, à partir de l'eau et du gaz carbonique", en: "Grows on site from water and carbon dioxide"}, pieces: [paroi]}
+      - {id: methane, nom: {fr: "Carbone tiré du méthane de l'astéroïde", en: "Carbon from asteroid methane"}, pieces: [moyeu, mat, cables, plateforme]}
+      - {id: regolite, nom: {fr: "Poussière de l'astéroïde changée en terre", en: "Asteroid dust turned into soil"}, pieces: [sol_naturel]}
+      - {id: terre, nom: {fr: "Apporté de la Terre", en: "Brought from Earth"}, pieces: [ecosysteme, arche_de_noe]}
+    parametres:
+      - bouclier_carburant.composition
+      - chantier.conduite_contenu
+      - chantier.produits_extraits
+      - croissance.principe
+      - sol_naturel.origine
+      - structure_carbone.materiau
+    condition: ""
+    echelle: {forme: categories}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["13-construction-et-croissance.md#la-conduite"]
+    note: "Le rattachement de chaque pièce à une origine est fait par le projet."
+
+  - id: pesanteur_asteroide
+    nom: {fr: "Attraction de l'astéroïde", en: "The asteroid's pull"}
+    resume: {fr: "La faible attraction de l'astéroïde autour duquel l'arche est construite.", en: "The weak pull of the asteroid around which the Ark is built."}
+    grandeur: "accélération de la pesanteur"
+    unite: "m/s²"
+    support: espace
+    variables:
+      - {id: d, nom: "distance au centre de l'astéroïde", unite: km, de: "{chantier.asteroide_rayon}", a: 200}
+    expression: "G * {chantier.asteroide_masse} / d**2"
+    parametres:
+      - chantier.asteroide_masse
+      - chantier.asteroide_pesanteur
+      - chantier.asteroide_rayon
+      - chantier.orbite_demi_grand_axe
+    condition: croissance
+    echelle: {min: 0, max: 0.016, forme: sequentielle}
+    controle: {ou: {d: 65}, valeur: 0.0158, tolerance: 0.01, parametre: chantier.asteroide_pesanteur}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["13-construction-et-croissance.md#lorbite-de-larche"]
+    note: "À 100 km du centre, l'arche tourne en 6,6 heures, comme l'astéroïde."
+
+  - id: pesanteur_camp_de_base
+    nom: {fr: "Pesanteur au Camp de base", en: "Gravity at Base Camp"}
+    resume: {fr: "Le poids ressenti en descendant le long des câbles du Camp de base, jusqu'à la moitié de la pesanteur terrestre.", en: "The weight felt while sliding down the Base Camp cables, up to half of Earth gravity."}
+    grandeur: "accélération centrifuge"
+    unite: g0
+    support: piece
+    variables:
+      - {id: r, nom: "distance à l'axe de rotation", unite: m, de: 0, a: "{camp_de_base.rayon}"}
+    expression: "{camp_de_base.vitesse_angulaire}**2 * r"
+    parametres:
+      - camp_de_base.pesanteur
+      - camp_de_base.rayon
+      - camp_de_base.vitesse_angulaire
+    condition: "Camp de base"
+    echelle: {min: 0, max: 0.5, forme: sequentielle}
+    controle: {ou: {r: 250}, valeur: 0.5, tolerance: 0.01, parametre: camp_de_base.pesanteur}
+    confiance: source
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["13-construction-et-croissance.md#le-camp-de-base"]
+    note: ""
+
+  - id: pression_dans_la_conduite
+    nom: {fr: "Pression dans la conduite spatiale", en: "Pressure in the space pipeline"}
+    resume: {fr: "La pression qui pousse l'eau de l'astéroïde jusqu'à l'arche.", en: "The pressure that drives water from the asteroid up to the Ark."}
+    grandeur: pression
+    unite: bar
+    support: espace
+    variables:
+      - {id: d, nom: "distance au centre de l'astéroïde", unite: km, de: "{chantier.asteroide_rayon}", a: "{chantier.orbite_demi_grand_axe}"}
+    expression: "{chantier.conduite_pression} - 1000 * (G * {chantier.asteroide_masse} * (1 / {chantier.asteroide_rayon} - 1 / d) - G * {chantier.asteroide_masse} / {chantier.orbite_demi_grand_axe}**3 * (d**2 - {chantier.asteroide_rayon}**2) / 2)"
+    parametres:
+      - chantier.asteroide_masse
+      - chantier.asteroide_rayon
+      - chantier.conduite_pression
+      - chantier.conduite_pression_poids
+      - chantier.orbite_demi_grand_axe
+    condition: croissance
+    echelle: {min: 8, max: 10, forme: sequentielle}
+    controle: {ou: {d: 65}, valeur: 10, tolerance: 0.01, parametre: chantier.conduite_pression}
+    autres_controles:
+      - {ou: {d: 100}, valeur: 8.3, tolerance: 0.01}
+    confiance: deduit
+    etat: partiel
+    manque: "Le diamètre de la conduite, qui fixe les pertes par frottement."
+    priorite: 3
+    documents: ["13-construction-et-croissance.md#la-conduite"]
+    note: "Seul le poids de l'eau est compté : 1,7 bar sur les 10 du départ."
+
+  - id: rotation_en_croissance
+    nom: {fr: "Durée d'un tour, pendant la croissance", en: "Spin period during growth"}
+    resume: {fr: "Plus l'arche grandit, plus elle tourne lentement pour garder la même pesanteur.", en: "The larger the Ark grows, the slower it spins to keep the same gravity."}
+    grandeur: "durée d'un tour"
+    unite: s
+    support: temps
+    variables:
+      - {id: annee, nom: "années depuis le premier départ vers le chantier", unite: an, de: 150, a: 500}
+    table: {parametre: croissance.courbe_rotation, entree: annee, colonne: 2, sortie: t, unite: s, interpolation: lineaire}
+    expression: t
+    parametres:
+      - corps.periode_rotation
+      - croissance.courbe_rotation
+    condition: ""
+    echelle: {min: 45, max: 142, forme: sequentielle}
+    controle: {ou: {annee: 500}, valeur: 142, tolerance: 0.01, parametre: corps.periode_rotation}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["13-construction-et-croissance.md#la-taille-tous-les-cinquante-ans"]
+    note: "Courbe choisie par le projet, calée sur les repères de l'auteur : un kilomètre de rayon à 250 ans, la taille adulte à 500 ans."
+
+  - id: taille_en_croissance
+    nom: {fr: "Taille de l'arche qui pousse", en: "Size of the growing Ark"}
+    resume: {fr: "Le rayon du corps au fil des siècles, d'un manchon autour du Moyeu à cinq kilomètres.", en: "The body's radius through the centuries, from a sleeve around the hub to five kilometres."}
+    grandeur: "rayon du corps"
+    unite: m
+    support: temps
+    variables:
+      - {id: annee, nom: "années depuis le premier départ vers le chantier", unite: an, de: 150, a: 500}
+    table: {parametre: croissance.courbe_rayon, entree: annee, colonne: 2, sortie: r, unite: m, interpolation: lineaire}
+    expression: r
+    parametres:
+      - corps.rayon
+      - croissance.courbe_rayon
+      - croissance.rayon_habitable
+    condition: ""
+    echelle: {min: 500, max: 5000, forme: sequentielle}
+    controle: {ou: {annee: 250}, valeur: 1000, tolerance: 0.01, parametre: croissance.rayon_habitable}
+    autres_controles:
+      - {ou: {annee: 500}, valeur: 5000, tolerance: 0.01, parametre: corps.rayon}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["13-construction-et-croissance.md#la-taille-tous-les-cinquante-ans"]
+    note: "Courbe choisie par le projet, calée sur les repères de l'auteur : un kilomètre de rayon à 250 ans, la taille adulte à 500 ans."

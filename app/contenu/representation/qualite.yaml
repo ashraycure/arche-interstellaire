@@ -1,0 +1,8 @@
+# Niveaux de qualité (architecture, 6.5).
+niveaux:
+  bas: {echelle_rendu: [0.5, 0.85], anticrenelage: 1, ombres: 0, halo: false, finesse: 0.5}
+  moyen: {echelle_rendu: [0.7, 1], anticrenelage: 4, ombres: 1024, halo: true, finesse: 0.75}
+  haut: {echelle_rendu: [0.8, 1], anticrenelage: 4, ombres: 2048, halo: true, finesse: 1}
+# Tant que l'image médiane dépasse cette durée, on descend d'un niveau (premier lancement) ou on réduit l'échelle de rendu (ensuite).
+# Au-dessus des 16,7 ms d'un écran à 60 Hz, sinon tout le monde descendrait.
+automatique: {images: 40, image_lente_ms: 20}

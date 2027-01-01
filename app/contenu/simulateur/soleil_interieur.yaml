@@ -1,0 +1,72 @@
+id: soleil_interieur
+nom: {fr: "Éclairer le monde intérieur", en: "Lighting the inner world"}
+question: {fr: "Quelle puissance faut-il pour faire le jour dans l'arche ?", en: "How much power does it take to make daylight inside the Ark?"}
+resume: {fr: "Le soleil intérieur éclaire tout le sol depuis l'axe. La puissance à produire, et la chaleur à évacuer ensuite, suivent l'éclairement choisi.", en: "The inner sun lights the whole ground from the axis. The power to produce, and the heat to get rid of, follow from the chosen brightness."}
+domaine: climat
+entrees:
+  - {id: source_lumineuse.eclairement_jour, min: 10, max: 1400, unite: "W/m²", pas: 10}
+  - {id: corps.rayon, min: 500, max: 10000, unite: "m", pas: 100}
+  - {id: corps.longueur, min: 1000, max: 20000, unite: "m", pas: 100}
+  - {id: source_lumineuse.rendement, min: 5, max: 100, unite: "%", pas: 1}
+  - {id: centrale_fusion.rendement, min: 10, max: 100, unite: "%", pas: 1}
+intermediaires: []
+sorties:
+  - id: puissance_lumineuse
+    nom: {fr: "Puissance lumineuse", en: "Light power"}
+    unite: "GW"
+    expression: "{source_lumineuse.eclairement_jour} * 2 * pi * {corps.rayon} * {corps.longueur}"
+    parametre: source_lumineuse.puissance
+    controle: {valeur: 125, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: puissance_electrique
+    nom: {fr: "Électricité à produire", en: "Electricity to produce"}
+    unite: "GW"
+    expression: "puissance_lumineuse / {source_lumineuse.rendement}"
+    controle: {valeur: 126.9, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: puissance_fusion
+    nom: {fr: "Puissance de fusion, qui finit toute en chaleur", en: "Fusion power, all of which ends up as heat"}
+    unite: "GW"
+    expression: "puissance_electrique / {centrale_fusion.rendement}"
+    parametre: centrale_fusion.puissance_primaire
+    controle: {valeur: 200, tolerance: 0.06, origine: parametre}
+    confiance: deduit
+  - id: flux_fuseau
+    nom: {fr: "Lumière émise par mètre carré du soleil intérieur", en: "Light emitted per square metre of the inner sun"}
+    unite: "kW/m²"
+    expression: "puissance_lumineuse / {source_lumineuse.surface}"
+    parametre: source_lumineuse.puissance_surfacique
+    controle: {valeur: 12.5, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: moyenne_24h
+    nom: {fr: "Éclairement moyen sur vingt-quatre heures", en: "Average over twenty-four hours"}
+    unite: "W/m²"
+    expression: "{source_lumineuse.eclairement_jour} * {source_lumineuse.duree_jour} / {source_lumineuse.duree_cycle}"
+    parametre: source_lumineuse.eclairement_moyen
+    controle: {valeur: 200, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: energie_mille_ans
+    nom: {fr: "Énergie de mille ans de lumière", en: "Energy for a thousand years of light"}
+    unite: "ZJ"
+    expression: "puissance_lumineuse * 1000 * an"
+    parametre: centrale_fusion.energie_millenaire
+    controle: {valeur: 4, tolerance: 0.02, origine: parametre}
+    confiance: source
+  - id: temperature_coque
+    nom: {fr: "Température à laquelle le cylindre devrait rayonner cette chaleur", en: "Temperature at which the cylinder would have to radiate this heat"}
+    unite: "°C"
+    expression: "(puissance_fusion / (sigma * 2 * pi * {corps.rayon} * {corps.longueur}))**0.25"
+    controle: {valeur: 47.98, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+effets_visibles:
+  - {fr: "La lumière du soleil intérieur et celle du sol monte ou baisse.", en: "The light of the inner sun and on the ground goes up or down."}
+  - {fr: "La coque chauffe dans la vue infrarouge.", en: "The hull warms up in the infrared view."}
+calques_lies: [eclairement_du_sol, puissances_a_bord]
+references: [source_lumineuse.duree_jour]
+limites: {fr: "Éclairement moyen sur tout le sol ; il varie en réalité avec la longitude et près des fonds. La production est constante : la nuit, la lumière va dans les parois.", en: "Average over the whole ground; it really varies with longitude and near the end walls. Production is constant: at night the light goes into the walls."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["06-soleil-interieur.md#puissance-et-éclairement", "11-energie-et-chaleur.md#les-trois-chiffres-à-ne-pas-confondre"]
+note: "L'auteur arrondit à 200 GW la puissance de fusion ; la formule donne 190."

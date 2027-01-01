@@ -1,0 +1,46 @@
+id: relativite
+nom: {fr: "Ce que la vitesse change au temps", en: "What speed does to time"}
+question: {fr: "Vieillit-on moins vite à bord ?", en: "Do people on board age more slowly?"}
+resume: {fr: "À un centième de la vitesse de la lumière, les horloges de bord ne perdent que deux jours par siècle.", en: "At one hundredth of light speed, the clocks on board lose only two days per century."}
+domaine: mission
+entrees:
+  - {id: trajet.vitesse_pointe, min: 1, max: 299000, unite: "km/s", pas: 1}
+intermediaires: []
+sorties:
+  - id: facteur_lorentz
+    nom: {fr: "Facteur de Lorentz", en: "Lorentz factor"}
+    unite: ""
+    expression: "1 / sqrt(1 - ({trajet.vitesse_pointe} / c)**2)"
+    parametre: trajet.facteur_lorentz
+    controle: {valeur: 1, tolerance: 0.0001, origine: parametre}
+    confiance: deduit
+  - id: retard_par_siecle
+    nom: {fr: "Retard des horloges de bord par siècle", en: "Delay of on-board clocks per century"}
+    unite: "j"
+    expression: "100 * an * (1 - 1 / facteur_lorentz)"
+    controle: {valeur: 1.829, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: aberration
+    nom: {fr: "Déplacement apparent des étoiles", en: "Apparent shift of the stars"}
+    unite: "°"
+    expression: "asin({trajet.vitesse_pointe} / c)"
+    parametre: ciel.aberration_max
+    controle: {valeur: 0.57, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: decalage_couleurs
+    nom: {fr: "Décalage des couleurs", en: "Colour shift"}
+    unite: "%"
+    expression: "sqrt((1 + {trajet.vitesse_pointe} / c) / (1 - {trajet.vitesse_pointe} / c)) - 1"
+    parametre: ciel.doppler_max
+    controle: {valeur: 1, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+effets_visibles:
+  - {fr: "Les étoiles se resserrent vers l'avant et changent de couleur.", en: "The stars crowd towards the front and change colour."}
+calques_lies: [changement_de_couleur, deplacement_des_etoiles]
+limites: {fr: "Vitesse constante, en vol libre.", en: "Constant speed, while coasting."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["14-mission-et-trajectoire.md#ce-qui-limite-la-durée", "14-mission-et-trajectoire.md#ce-qui-change-et-ce-qui-ne-change-pas"]
+note: "La documentation écrit « moins de deux jours » de retard par siècle."

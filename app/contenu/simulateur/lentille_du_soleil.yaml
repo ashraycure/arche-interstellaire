@@ -1,0 +1,46 @@
+id: lentille_du_soleil
+nom: {fr: "Le Soleil comme loupe", en: "The Sun as a magnifying glass"}
+question: {fr: "Peut-on écouter l'arche à travers le Soleil ?", en: "Can we listen to the Ark through the Sun?"}
+resume: {fr: "La masse du Soleil courbe les ondes et les concentre loin derrière lui. Une antenne placée là entend des millions de fois mieux.", en: "The Sun's mass bends waves and focuses them far behind it. An antenna placed there hears millions of times better."}
+domaine: liaisons
+entrees:
+  - {id: lentille.frequence, min: 0.1, max: 1000000, unite: "GHz", pas: 1}
+  - {id: lentille.distance_relais, min: 550, max: 5000, unite: "UA", pas: 10}
+intermediaires: []
+sorties:
+  - id: distance_min
+    nom: {fr: "Distance minimale de l'antenne", en: "Minimum distance of the antenna"}
+    unite: "UA"
+    expression: "6.957e8**2 * c**2 / (4 * G * 1.989e30)"
+    parametre: lentille.distance_min
+    controle: {valeur: 550, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: gain
+    nom: {fr: "Gain apporté par le Soleil", en: "Gain provided by the Sun"}
+    unite: ""
+    expression: "8 * pi**2 * G * 1.989e30 / c**2 / (c / {lentille.frequence})"
+    parametre: lentille.gain
+    controle: {valeur: 12400000, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: hauteur_rayons
+    nom: {fr: "Distance des rayons au bord du Soleil", en: "Distance of the rays from the Sun's edge"}
+    unite: "km"
+    expression: "6.957e8 * (sqrt({lentille.distance_relais} / distance_min) - 1)"
+    controle: {valeur: 90880, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: fois_plus_loin
+    nom: {fr: "Nombre de fois plus loin que Neptune", en: "Times farther than Neptune"}
+    unite: ""
+    expression: "{lentille.distance_relais} / (30 * 1.495978707e11)"
+    controle: {valeur: 23.33, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+effets_visibles:
+  - {fr: "Les ondes se courbent autour du Soleil vers l'antenne.", en: "The waves bend around the Sun towards the antenna."}
+calques_lies: [loupe_du_soleil]
+limites: {fr: "Le voile de gaz du Soleil, qui brouille les ondes longues, n'est pas compté.", en: "The Sun's gas halo, which blurs long waves, is not included."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 3
+documents: ["18-liaisons-et-vaisseaux-annexes.md#le-soleil-comme-antenne"]
+note: ""

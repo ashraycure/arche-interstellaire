@@ -1,0 +1,57 @@
+id: palier_magnetique
+nom: {fr: "Pousser sans toucher", en: "Pushing without touching"}
+question: {fr: "Quel aimant faut-il pour transmettre la poussée à un corps qui tourne ?", en: "What magnet can pass the thrust to a spinning body?"}
+resume: {fr: "Deux aimants se repoussent au centre de l'arche : l'un tourne, l'autre non. Plus le champ est fort, plus le palier peut être petit.", en: "Two magnets repel each other at the centre of the Ark: one spins, the other does not. The stronger the field, the smaller the bearing can be."}
+domaine: propulsion
+entrees:
+  - {id: palier.champ, min: 0.1, max: 45, unite: "T", pas: 0.1}
+  - {id: palier.diametre, min: 1, max: 400, unite: "m", pas: 1}
+  - {id: moteur.poussee_a1, min: 0, max: 20, unite: "Mtf", pas: 0.01}
+intermediaires:
+  - id: pression
+    nom: {fr: "pression magnétique", en: "magnetic pressure"}
+    unite: "Pa"
+    expression: "{palier.champ}**2 / (2 * 4e-7 * pi)"
+sorties:
+  - id: poussee_max
+    nom: {fr: "Poussée que le palier peut transmettre", en: "Thrust the bearing can pass on"}
+    unite: "GN"
+    expression: "pression * pi / 4 * {palier.diametre}**2"
+    controle: {valeur: 63.28, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: marge
+    nom: {fr: "Marge sur la poussée actuelle", en: "Margin over the current thrust"}
+    unite: ""
+    expression: "poussee_max / max({moteur.poussee_a1}, 1)"
+    controle: {valeur: 2.689, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: champ_necessaire
+    nom: {fr: "Champ juste suffisant", en: "Field just sufficient"}
+    unite: "T"
+    expression: "sqrt(2 * 4e-7 * pi * {moteur.poussee_a1} / (pi / 4 * {palier.diametre}**2))"
+    parametre: palier.champ_necessaire
+    controle: {valeur: 11, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: pression_bar
+    nom: {fr: "Pression exercée par le champ", en: "Pressure exerted by the field"}
+    unite: "bar"
+    expression: "pression"
+    controle: {valeur: 1289, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: rayon_aimants_permanents
+    nom: {fr: "Rayon qu'il faudrait avec des aimants permanents (1 T)", en: "Radius needed with permanent magnets (1 T)"}
+    unite: "m"
+    expression: "sqrt({moteur.poussee_a1} * 2 * 4e-7 * pi / pi)"
+    parametre: palier.rayon_secours
+    controle: {valeur: 137, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+effets_visibles:
+  - {fr: "Le palier grossit ou rétrécit sur la coupe du Moyeu ; il se touche quand la marge passe sous 1.", en: "The bearing grows or shrinks in the hub cutaway; its faces touch when the margin drops below 1."}
+calques_lies: [champ_magnetique]
+limites: {fr: "Champ uniforme sur toute la surface, palier plat. L'alimentation et le refroidissement ne sont pas comptés.", en: "Uniform field over the whole area, flat bearing. Power supply and cooling are not included."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["09-corolle-mat-et-palier.md#un-palier-magnétique"]
+note: "Avec 18 T et 25 m de diamètre, la formule de l'auteur donne 63 GN, et non les 100 GN qu'il dit avoir pris pour dimensionner (palier.charge_dimensionnement) ; pour 100 GN il faudrait 31 m. Écart relevé dans propulsion-c14, sans conséquence pour la poussée actuelle de 23,5 GN."

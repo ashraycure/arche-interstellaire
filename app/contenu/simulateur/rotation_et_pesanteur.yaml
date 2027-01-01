@@ -1,0 +1,86 @@
+id: rotation_et_pesanteur
+nom: {fr: "Rotation et pesanteur", en: "Spin and gravity"}
+question: {fr: "Et si l'arche tournait plus vite, ou était plus large ?", en: "What if the Ark spun faster, or were wider?"}
+resume: {fr: "La pesanteur à bord vient de la rotation : le sol pousse sous les pieds des habitants. Elle dépend de la durée d'un tour et du rayon.", en: "Gravity on board comes from spin: the ground pushes up against the inhabitants' feet. It depends on the length of one turn and on the radius."}
+domaine: geometrie
+entrees:
+  - {id: corps.periode_rotation, min: 30, max: 600, unite: "s", pas: 1}
+  - {id: corps.rayon, min: 200, max: 20000, unite: "m", pas: 100}
+variables:
+  - id: taille
+    nom: {fr: "taille de la personne", en: "height of the person"}
+    unite: "m"
+    min: 0.5
+    max: 2.2
+    defaut: 1.75
+    origine: choix
+  - id: vitesse_marche
+    nom: {fr: "vitesse de la personne", en: "speed of the person"}
+    unite: "m/s"
+    min: 0.1
+    max: 10
+    defaut: 1
+    origine: choix
+intermediaires:
+  - id: omega
+    nom: {fr: "vitesse angulaire", en: "angular speed"}
+    unite: "rad/s"
+    expression: "2 * pi / {corps.periode_rotation}"
+sorties:
+  - id: pesanteur_sol
+    nom: {fr: "Pesanteur au sol", en: "Gravity at ground level"}
+    unite: "g0"
+    expression: "omega**2 * {corps.rayon}"
+    controle: {valeur: 1, tolerance: 0.01, origine: documentation, lieu: "02"}
+    confiance: deduit
+  - id: vitesse_angulaire
+    nom: {fr: "Vitesse angulaire", en: "Angular speed"}
+    unite: "rad/s"
+    expression: "omega"
+    parametre: corps.vitesse_angulaire
+    controle: {valeur: 0.044, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: tours_par_minute
+    nom: {fr: "Tours par minute", en: "Turns per minute"}
+    unite: "tr/min"
+    expression: "omega"
+    parametre: corps.frequence_rotation
+    controle: {valeur: 0.4, tolerance: 0.06, origine: parametre}
+    confiance: deduit
+  - id: vitesse_sol
+    nom: {fr: "Vitesse du sol", en: "Speed of the ground"}
+    unite: "km/h"
+    expression: "omega * {corps.rayon}"
+    controle: {valeur: 800, tolerance: 0.01, origine: documentation, lieu: "02"}
+    confiance: deduit
+  - id: pesanteur_moyeu
+    nom: {fr: "Pesanteur au dernier niveau du Moyeu", en: "Gravity on the outermost level of the hub"}
+    unite: "g0"
+    expression: "omega**2 * {moyeu.rayon_exterieur}"
+    parametre: moyeu.pesanteur_max
+    controle: {valeur: 0.09, tolerance: 0.03, origine: parametre}
+    confiance: source
+  - id: ecart_tete_pieds
+    nom: {fr: "Écart de pesanteur entre la tête et les pieds", en: "Gravity difference between head and feet"}
+    unite: "%"
+    expression: "taille / {corps.rayon}"
+    controle: {valeur: 0.035, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: coriolis_marche
+    nom: {fr: "Variation de poids en marchant autour de l'axe", en: "Change in weight when walking around the axis"}
+    unite: "%"
+    expression: "2 * omega * vitesse_marche / (omega**2 * {corps.rayon})"
+    controle: {valeur: 0.9, tolerance: 0.02, origine: documentation, lieu: "02, 0,09 m/s² à 1 m/s"}
+    confiance: deduit
+effets_visibles:
+  - {fr: "Le corps tourne plus ou moins vite.", en: "The body spins faster or slower."}
+  - {fr: "Le rayon du corps change.", en: "The radius of the body changes."}
+  - {fr: "Un objet lâché tombe plus ou moins vite.", en: "A dropped object falls faster or slower."}
+calques_lies: [pesanteur_apparente, vitesse_entrainement]
+limites: {fr: "Rotation régulière et corps rigide. Le modèle ne dit pas si la paroi tient : voir la résistance de la paroi. En marchant dans le sens de la rotation on pèse plus, en sens inverse moins ; le long de l'axe, rien ne change.", en: "Steady spin and a rigid body. The model does not say whether the wall holds: see wall strength. Walking with the spin makes you heavier, against it lighter; along the axis nothing changes."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["02-geometrie-et-rotation.md#vitesse-et-pesanteur", "02-geometrie-et-rotation.md#coriolis"]
+note: "L'auteur juge une vie normale inenvisageable au-delà de 2 g (02, section « Vitesse et pesanteur »). Variation de poids : terme de Coriolis seul, 2 ω v ; le terme en v²/R est négligé, ce qui vaut pour une personne bien plus lente que le sol."

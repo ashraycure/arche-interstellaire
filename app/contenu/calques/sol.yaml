@@ -1,0 +1,348 @@
+# Calques de données : domaine « sol ». Format et conventions : LISEZMOI.md
+domaine: sol
+calques:
+  - id: altitude_du_sol
+    nom: {fr: "Altitude du terrain", en: "Ground elevation"}
+    resume: {fr: "La hauteur du sol au-dessus de l'océan, des rivages aux crêtes de 600 m.", en: "Height of the ground above the ocean, from the shores to the 600 m ridges."}
+    grandeur: "hauteur au-dessus de l'océan"
+    unite: m
+    support: sol
+    variables:
+      - {id: d, nom: "distance à la crête de relief la plus proche", unite: m, de: 0, a: 5240}
+    expression: "max({plateforme.altitude_sol}, {relief.hauteur} * (1 - d / ({relief.largeur_base} / 2)))"
+    parametres:
+      - plateforme.altitude_sol
+      - relief.hauteur
+      - relief.largeur_base
+      - relief.longitudes
+      - relief.longueur_crete
+    condition: ""
+    echelle: {min: 0, max: 600, forme: sequentielle}
+    controle: {ou: {d: 0}, valeur: 600, tolerance: 0.01, parametre: relief.hauteur}
+    autres_controles:
+      - {ou: {d: 2000}, valeur: 3.2, tolerance: 0.01, parametre: plateforme.altitude_sol}
+    confiance: deduit
+    etat: partiel
+    manque: "Le modelé du terrain dans chaque hexagone et le profil des terrasses."
+    priorite: 2
+    documents: ["04-sol-et-ocean.md#les-reliefs", "04-sol-et-ocean.md#niveaux-de-référence"]
+    note: "Flanc compté comme une pente droite, sur la longueur de la crête. Les cases d'océan valent zéro."
+
+  - id: cases_mobiles
+    nom: {fr: "Ce qui se déplace", en: "What moves around"}
+    resume: {fr: "Les hexagones qui naviguent sur l'océan : les îlots et la ville.", en: "The hexagons that sail across the ocean: the islands and the town."}
+    grandeur: "mobilité habituelle"
+    unite: ""
+    support: hexagones
+    donnee: "docs/arche/carte/hexagones.csv, colonne nature"
+    categories:
+      - {id: mobile, nom: {fr: "Îlot mobile", en: "Mobile island"}, natures: [ilot]}
+      - {id: ville, nom: {fr: "Ville flottante", en: "Floating town"}, natures: [ville]}
+      - {id: amarre, nom: {fr: "Amarré, déplaçable au besoin", en: "Moored, can be moved if needed"}, natures: [terre, eau_douce]}
+      - {id: sans_objet, nom: {fr: "Relief ou océan", en: "Ridge or ocean"}, natures: [relief, ocean]}
+    parametres:
+      - plateforme.ilots_mobiles_nombre
+      - ville.nombre
+    condition: ""
+    echelle: {forme: categories}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["04-sol-et-ocean.md#bouger", "05-carte-interieure.md#les-îlots-mobiles"]
+    note: ""
+
+  - id: charge_des_plateformes
+    nom: {fr: "Poids porté par les plates-formes", en: "Load on the platforms"}
+    resume: {fr: "La charge de chaque hexagone, rapportée à ce qu'il peut porter sans couler.", en: "The load on each hexagon compared with what it can carry afloat."}
+    grandeur: "charge surfacique"
+    unite: "t/m²"
+    support: hexagones
+    valeurs:
+      - {id: sol_naturel, nom: {fr: "Terre seule", en: "Soil alone"}, expression: "{sol_naturel.epaisseur} * {sol_naturel.densite}", controle: {ou: {}, valeur: 4.5, tolerance: 0.01}}
+      - {id: maximum, nom: {fr: "Charge maximale", en: "Maximum load"}, expression: "{plateforme.charge_max}", controle: {ou: {}, valeur: 20, tolerance: 0.01, parametre: plateforme.charge_max}}
+    parametres:
+      - plateforme.charge_max
+      - sol_naturel.densite
+      - sol_naturel.epaisseur
+    condition: ""
+    echelle: {min: 0, max: 20, forme: sequentielle}
+    confiance: source
+    etat: partiel
+    manque: "La masse de la structure, de la végétation et des bâtiments de chaque case : seuls la terre et le maximum sont chiffrés."
+    priorite: 3
+    documents: ["04-sol-et-ocean.md#flotter"]
+    note: ""
+
+  - id: circuit_eau_douce
+    nom: {fr: "Circuit de l'eau douce", en: "Fresh water circuit"}
+    resume: {fr: "Le chemin de l'eau, du lac des pluies au lac final, en suivant l'Euphrate.", en: "The path of the water, from the rain-fed lake to the final lake, along the Euphrates."}
+    grandeur: "élément du circuit"
+    unite: ""
+    support: sol
+    donnee: "positions des paramètres cités, couples [longitude, distance à l'équateur]"
+    categories:
+      - {id: lac_emissaire, nom: {fr: "Lac des pluies, la source", en: "Rain-fed lake, the source"}, parametre: reseau_fluvial.lac_emissaire_cases}
+      - {id: fleuve, nom: {fr: "Euphrate", en: "Euphrates"}, parametre: reseau_fluvial.trace}
+      - {id: lacs_traverses, nom: {fr: "Lacs traversés", en: "Lakes along the way"}, parametre: reseau_fluvial.lacs_traverses}
+      - {id: lac_exutoire, nom: {fr: "Lac final, filtré puis recyclé", en: "Final lake, filtered then recycled"}, parametre: reseau_fluvial.lac_exutoire}
+    parametres:
+      - plateforme.pavage_decalage
+      - reseau_fluvial.lac_emissaire_cases
+      - reseau_fluvial.lac_exutoire
+      - reseau_fluvial.lacs_traverses
+      - reseau_fluvial.sens
+      - reseau_fluvial.trace
+    condition: ""
+    echelle: {forme: categories}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["05-carte-interieure.md#le-circuit-de-leau-douce"]
+    note: "Entre deux points du tracé, le lit suit les bords des hexagones. Positions à décaler avec plateforme.pavage_decalage."
+
+  - id: confiance_de_la_carte
+    nom: {fr: "Lu sur la carte, ou ajouté", en: "Read from the map, or added"}
+    resume: {fr: "Les hexagones relevés sur la carte de l'auteur et ceux que le projet a placés.", en: "Hexagons read from the author's map, and those placed by this project."}
+    grandeur: "niveau de confiance de la case"
+    unite: ""
+    support: hexagones
+    donnee: "docs/arche/carte/hexagones.csv, colonne confiance"
+    categories:
+      - {id: deduit, nom: {fr: "Lu sur la carte de l'auteur", en: "Read from the author's map"}}
+      - {id: extrapole, nom: {fr: "Placé par le projet", en: "Placed by this project"}}
+    parametres:
+      - plateforme.ilots_mobiles_positions_ajoutees
+    condition: ""
+    echelle: {forme: categories}
+    controle: {comptes: {deduit: 473, extrapole: 8}}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["05-carte-interieure.md#le-relevé-case-par-case"]
+    note: ""
+
+  - id: coupe_sous_les_pieds
+    nom: {fr: "Sous vos pieds", en: "Under your feet"}
+    resume: {fr: "Ce qui sépare un habitant de l'espace : terre, caisson d'air, océan, puis la coque.", en: "What lies between an inhabitant and space: soil, air caisson, ocean, then the hull."}
+    grandeur: "nature de la couche"
+    unite: ""
+    support: paroi_coupe
+    donnee: "épaisseurs ci-dessus, du sol vers l'espace"
+    categories:
+      - {id: terre, nom: {fr: "Terre", en: "Soil"}, epaisseur: "{sol_naturel.epaisseur}"}
+      - {id: filtre_et_dalle, nom: {fr: "Filtre et dalle", en: "Filter and slab"}, epaisseur: "{sol_naturel.milieu_filtrant}"}
+      - {id: air_du_caisson, nom: {fr: "Salle d'air du caisson", en: "Air-filled caisson"}, epaisseur: "{ballast.hauteur}"}
+      - {id: ocean, nom: {fr: "Océan", en: "Ocean"}, epaisseur: "{plateforme.altitude_sol} + {ocean.profondeur} - {sol_naturel.epaisseur} - {sol_naturel.milieu_filtrant} - {ballast.hauteur}"}
+      - {id: paroi, nom: {fr: "Paroi de bois vivant", en: "Living wood wall"}, epaisseur: "{paroi_perimetrique.epaisseur}"}
+    parametres:
+      - ballast.hauteur
+      - ocean.profondeur
+      - paroi_perimetrique.epaisseur
+      - plateforme.altitude_sol
+      - sol_naturel.epaisseur
+      - sol_naturel.milieu_filtrant
+    condition: ""
+    echelle: {forme: categories}
+    controle: {somme: categories, valeur: 78.2, unite: m, tolerance: 0.01}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["04-sol-et-ocean.md#le-monde-sous-le-sol", "04-sol-et-ocean.md#la-terre"]
+    note: "Au milieu d'une plate-forme chargée au maximum. L'eau compte celle qui entre par le bas du caisson."
+
+  - id: courants_marins
+    nom: {fr: "Courants marins", en: "Ocean currents"}
+    resume: {fr: "Le sens dans lequel circule l'eau de chaque bras d'océan.", en: "Which way the water flows in each arm of the ocean."}
+    grandeur: "vitesse du courant"
+    unite: "m/s"
+    support: sol
+    donnee: "ocean.bassins : emprise des bras d'océan"
+    parametres:
+      - ocean.bassins
+    condition: ""
+    echelle: {min: 0, max: 1, forme: sequentielle}
+    confiance: deduit
+    etat: a_modeliser
+    manque: "Le tracé et la vitesse des courants : un schéma montre seulement qu'ils vont au fond et reviennent."
+    priorite: 3
+    documents: ["04-sol-et-ocean.md#mouvements-de-leau"]
+    note: ""
+
+  - id: denivele_ocean
+    nom: {fr: "Pente de l'océan", en: "Tilt of the ocean"}
+    resume: {fr: "De combien l'eau monte à un bout de l'arche et baisse à l'autre quand les moteurs poussent.", en: "How much the water rises at one end and drops at the other when the engines push."}
+    grandeur: "écart au niveau de repos"
+    unite: cm
+    support: sol
+    variables:
+      - {id: x, nom: "distance à l'équateur, positive vers le nord (proue)", unite: m, de: -5000, a: 5000}
+    moments:
+      - {id: depart, nom: {fr: "Départ", en: "Departure"}, expression: "-{acceleration.acceleration_depart} * x / {corps.pesanteur_sol}", voyage: epsilon_eridani, controle: {ou: {x: -5000}, valeur: 2.9, tolerance: 0.03}}
+      - {id: fin_a1, nom: {fr: "Fin de A1, le maximum", en: "End of A1, the maximum"}, expression: "-{acceleration.acceleration_fin_a1_recalculee} * x / {corps.pesanteur_sol}", voyage: epsilon_eridani, controle: {ou: {x: -5000}, valeur: 14.4, tolerance: 0.03}}
+      - {id: a2, nom: {fr: "Pendant A2", en: "During A2"}, expression: "-{acceleration.acceleration_a2} * x / {corps.pesanteur_sol}", voyage: epsilon_eridani, controle: {ou: {x: -5000}, valeur: 9.2, tolerance: 0.03}}
+      - {id: vol_libre, nom: {fr: "Vol libre", en: "Coasting"}, expression: "0 * x", controle: {ou: {x: -5000}, valeur: 0, tolerance: 0.01}}
+      - {id: fin_a3, nom: {fr: "Fin du freinage", en: "End of braking"}, expression: "-{freinage.acceleration_fin} * x / {corps.pesanteur_sol}", voyage: epsilon_eridani, controle: {ou: {x: 5000}, valeur: 10.7, tolerance: 0.03}}
+      - {id: fin_a1_proxima, nom: {fr: "Fin de A1, vers Proxima", en: "End of A1, to Proxima"}, expression: "-{proxima.acceleration_fin_a1} * x / {corps.pesanteur_sol}", voyage: proxima, controle: {ou: {x: -5000}, valeur: 21.1, tolerance: 0.03}}
+      - {id: fin_a3_proxima, nom: {fr: "Fin du freinage, vers Proxima", en: "End of braking, to Proxima"}, expression: "-{proxima.acceleration_fin_a3} * x / {corps.pesanteur_sol}", voyage: proxima, controle: {ou: {x: 5000}, valeur: 15.7, tolerance: 0.03}}
+    parametres:
+      - acceleration.acceleration_a2
+      - acceleration.acceleration_depart
+      - acceleration.acceleration_fin_a1_recalculee
+      - corps.pesanteur_sol
+      - freinage.acceleration_fin
+      - ocean.denivele_max
+      - ocean.denivele_max_proxima
+      - proxima.acceleration_fin_a1
+      - proxima.acceleration_fin_a3
+      - sol.orientation_nord_sud
+    condition: ""
+    echelle: {min: -22, max: 22, forme: divergente, centre: 0}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["04-sol-et-ocean.md#mouvements-de-leau"]
+    note: "L'écart entre les deux bouts est le double : 29 cm vers Epsilon Eridani, 42 cm vers Proxima, comme dans les paramètres. À exagérer fortement à l'écran."
+
+  - id: duree_descente_fleuve
+    nom: {fr: "Voyage d'une goutte d'eau", en: "Journey of a drop of water"}
+    resume: {fr: "Le temps que met l'eau pour arriver à chaque point de l'Euphrate depuis sa source.", en: "How long the water takes to reach each point of the Euphrates from its source."}
+    grandeur: "durée depuis la source"
+    unite: h
+    support: sol
+    variables:
+      - {id: s, nom: "distance parcourue depuis la source", unite: km, de: 0, a: "{reseau_fluvial.longueur}"}
+    expression: "s / {reseau_fluvial.vitesse}"
+    parametres:
+      - reseau_fluvial.debit
+      - reseau_fluvial.longueur
+      - reseau_fluvial.trace
+      - reseau_fluvial.vitesse
+    condition: ""
+    echelle: {min: 0, max: 14, forme: sequentielle}
+    controle: {ou: {s: 29}, valeur: 13.4, tolerance: 0.02}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["05-carte-interieure.md#le-lit-du-fleuve"]
+    note: "La distance se compte le long de reseau_fluvial.trace. Durée minimale : le lit réel est plus long, et l'eau s'attarde dans les lacs."
+
+  - id: hauteur_eau_salee
+    nom: {fr: "Hauteur d'eau de mer", en: "Depth of sea water"}
+    resume: {fr: "L'épaisseur d'eau de mer sous chaque hexagone, du grand large au passage sous les terres.", en: "The thickness of sea water under each hexagon, from open sea to the gap beneath the land."}
+    grandeur: "hauteur d'eau salée"
+    unite: m
+    support: hexagones
+    donnee: "docs/arche/carte/hexagones.csv, colonne nature : l'identifiant de chaque valeur est une nature de case"
+    valeurs:
+      - {id: ocean, nom: {fr: "Océan libre", en: "Open ocean"}, expression: "{ocean.profondeur}", controle: {ou: {}, valeur: 25, tolerance: 0.01, parametre: ocean.profondeur}}
+      - {id: terre, nom: {fr: "Sous les terres", en: "Under the land"}, expression: "{ocean.profondeur} - {plateforme.tirant_eau}", controle: {ou: {}, valeur: 5, tolerance: 0.01, parametre: ocean.hauteur_sous_plateforme}}
+      - {id: ilot, nom: {fr: "Sous les îlots", en: "Under the islands"}, expression: "{ocean.hauteur_sous_plateforme}", controle: {ou: {}, valeur: 5, tolerance: 0.01}}
+      - {id: ville, nom: {fr: "Sous la ville", en: "Under the town"}, expression: "{ocean.profondeur} - {ville.profondeur}", controle: {ou: {}, valeur: 5, tolerance: 0.01}}
+    parametres:
+      - ocean.hauteur_sous_plateforme
+      - ocean.profondeur
+      - plateforme.tirant_eau
+      - ville.profondeur
+    condition: ""
+    echelle: {min: 0, max: 25, forme: sequentielle}
+    confiance: deduit
+    etat: partiel
+    manque: "La profondeur des lacs, dont le fond est fait d'hexagones noyés, et l'eau sous les reliefs."
+    priorite: 2
+    documents: ["04-sol-et-ocean.md#dimensions-et-composition"]
+    note: "Hauteur libre sous la structure, pour des plates-formes chargées au maximum. Au stade d'idée chez l'auteur : ville.profondeur."
+
+  - id: maree_artificielle
+    nom: {fr: "Marée artificielle", en: "Artificial tide"}
+    resume: {fr: "L'onde de deux mètres qui fait monter et descendre les terres d'est en ouest.", en: "The two-metre wave that raises and lowers the land from east to west."}
+    grandeur: "hauteur de l'onde"
+    unite: m
+    support: sol
+    donnee: "ballast.onde_altitude : amplitude seule"
+    parametres:
+      - ballast.onde_altitude
+    condition: ""
+    echelle: {min: -2, max: 2, forme: divergente, centre: 0}
+    confiance: source
+    etat: partiel
+    manque: "La période et la longueur de l'onde ; le projet propose deux cycles par jour (sol-l10), sans paramètre."
+    priorite: 2
+    documents: ["04-sol-et-ocean.md#mouvements-de-leau"]
+    note: ""
+
+  - id: nature_des_cases
+    nom: {fr: "Terres et eaux", en: "Land and water"}
+    resume: {fr: "Ce qu'est chaque hexagone du sol : terre, lac, océan, relief, îlot ou ville.", en: "What each ground hexagon is: land, lake, ocean, ridge, island or town."}
+    grandeur: "nature de la case"
+    unite: ""
+    support: hexagones
+    donnee: "docs/arche/carte/hexagones.csv, colonne nature"
+    categories:
+      - {id: terre, nom: {fr: "Terre", en: "Land"}}
+      - {id: relief, nom: {fr: "Flanc de relief", en: "Ridge flank"}}
+      - {id: eau_douce, nom: {fr: "Eau douce", en: "Fresh water"}}
+      - {id: ocean, nom: {fr: "Océan", en: "Ocean"}}
+      - {id: ilot, nom: {fr: "Îlot mobile", en: "Mobile island"}}
+      - {id: ville, nom: {fr: "Ville", en: "Town"}}
+    parametres:
+      - plateforme.nombre_carte
+    condition: ""
+    echelle: {forme: categories}
+    controle: {comptes: {terre: 245, relief: 63, eau_douce: 22, ocean: 129, ilot: 21, ville: 1}}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["05-carte-interieure.md#le-relevé-case-par-case"]
+    note: "Huit îlots sur vingt et un sont placés par le projet ; tout le reste est lu sur la carte de l'auteur."
+
+  - id: pression_dans_l_ocean
+    nom: {fr: "Pression en plongeant", en: "Pressure when diving"}
+    resume: {fr: "La pression de l'eau selon la profondeur, de la surface au fond de l'océan.", en: "Water pressure at each depth, from the surface to the ocean floor."}
+    grandeur: "pression absolue"
+    unite: bar
+    support: paroi_coupe
+    variables:
+      - {id: z, nom: "profondeur sous la surface", unite: m, de: 0, a: "{ocean.profondeur}"}
+    expression: "{atmosphere.pression_sol} + 1000 * g0 * z"
+    parametres:
+      - atmosphere.pression_sol
+      - ocean.pression_fond
+      - ocean.profondeur
+    condition: ""
+    echelle: {min: 1, max: 3.5, forme: sequentielle}
+    controle: {ou: {z: 25}, valeur: 3.5, tolerance: 0.02, parametre: ocean.pression_fond}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["04-sol-et-ocean.md#dimensions-et-composition"]
+    note: "3,5 bars au fond des 25 m actuels, air compris. Les « environ 4 bars » de l'auteur (breche.pression_sous_ocean) valent pour l'océan de 30 m de 2006."
+
+  - id: salinite
+    nom: {fr: "Eau douce, eau salée", en: "Fresh water, salt water"}
+    resume: {fr: "La quantité de sel dans les eaux de l'arche : océan, fleuve et sève des parois.", en: "How much salt the Ark's waters hold: ocean, river and wall sap."}
+    grandeur: "masse de sel par volume"
+    unite: "kg/m³"
+    support: piece
+    valeurs:
+      - {id: ocean, nom: {fr: "Océan", en: "Ocean"}, expression: "{ocean.salinite}", controle: {ou: {}, valeur: 35, tolerance: 0.01, parametre: ocean.salinite}}
+      - {id: toron, nom: {fr: "Sève des parois", en: "Wall sap"}, expression: "{toron.sels_nutritifs}", controle: {ou: {}, valeur: 2, tolerance: 0.01, parametre: toron.sels_nutritifs}}
+      - {id: reseau_fluvial, nom: {fr: "Fleuve et lacs", en: "River and lakes"}, expression: "0", controle: {ou: {}, valeur: 0, tolerance: 0.01}}
+    parametres:
+      - ocean.salinite
+      - toron.sels_nutritifs
+    condition: ""
+    echelle: {min: 0, max: 35, forme: sequentielle}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["04-sol-et-ocean.md#dimensions-et-composition"]
+    note: "Un kilogramme par mètre cube vaut un gramme par litre. L'eau du fleuve, dite douce, est comptée sans sel. La salinité de l'océan peut être abaissée par compartiment, sans valeur donnée."

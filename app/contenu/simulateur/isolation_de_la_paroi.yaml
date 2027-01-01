@@ -1,0 +1,33 @@
+id: isolation_de_la_paroi
+nom: {fr: "Une paroi trop isolante", en: "A wall that insulates too well"}
+question: {fr: "La chaleur pourrait-elle traverser la coque toute seule ?", en: "Could the heat cross the hull by itself?"}
+resume: {fr: "Cinquante mètres de bois arrêtent la chaleur. Sans eau pour la porter, l'intérieur deviendrait un four.", en: "Fifty metres of wood stop heat. Without water to carry it, the inside would turn into an oven."}
+domaine: paroi
+entrees:
+  - {id: paroi_perimetrique.epaisseur, min: 0.1, max: 150, unite: "m", pas: 0.5}
+  - {id: corps.puissance_rayonnee, min: 1, max: 1000, unite: "GW", pas: 5}
+variables:
+  - id: conductivite
+    nom: {fr: "conductivité de la paroi, en watts par mètre et par kelvin", en: "conductivity of the wall, in watts per metre and per kelvin"}
+    unite: ""
+    min: 0.02
+    max: 400
+    defaut: 0.3
+    origine: extrapole
+intermediaires: []
+sorties:
+  - id: ecart_temperature
+    nom: {fr: "Écart de température entre les deux faces", en: "Temperature difference between the two faces"}
+    unite: "K"
+    expression: "{corps.puissance_rayonnee} / {evacuation_chaleur.surface_ciel} * {paroi_perimetrique.epaisseur} / conductivite"
+    controle: {valeur: 106200, tolerance: 0.001, origine: calcul}
+    confiance: extrapole
+effets_visibles: []
+calques_lies: [temperature_a_travers_la_paroi]
+limites: {fr: "Paroi pleine, sans circulation d'eau.", en: "Solid wall with no water flow."}
+confiance: extrapole
+etat: partiel
+manque: "La conductivité thermique de la paroi n'est pas donnée ; 0,3 W par mètre et par kelvin est un ordre de grandeur usuel pour un bois humide."
+priorite: 3
+documents: ["11-energie-et-chaleur.md#deux-leviers-seulement"]
+note: "L'auteur écrit seulement que l'intérieur devrait dépasser la température où le bois brûle ; le résultat, plus de cent mille kelvins, va dans ce sens."

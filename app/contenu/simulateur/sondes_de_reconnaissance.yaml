@@ -1,0 +1,54 @@
+id: sondes_de_reconnaissance
+nom: {fr: "Envoyer des éclaireurs", en: "Sending scouts"}
+question: {fr: "Combien de temps attendre avant de savoir où l'on va ?", en: "How long to wait before knowing where you are going?"}
+resume: {fr: "De minuscules sondes, dix fois plus rapides que l'arche, partent reconnaître la cible. Leur réponse revient à la vitesse de la lumière.", en: "Tiny probes, ten times faster than the Ark, leave to scout the target. Their reply comes back at the speed of light."}
+domaine: liaisons
+entrees:
+  - {id: sonde.reconnaissance_vitesse, min: 0.005, max: 0.9, unite: "c", pas: 0.005}
+  - {id: trajet.distance, min: 0.5, max: 1000, unite: "al", pas: 0.05}
+  - {id: trajet.duree, min: 10, max: 20000, unite: "an", pas: 10}
+choix:
+  - id: destination
+    nom: {fr: "destination", en: "destination"}
+    defaut: epsilon_eridani
+    options:
+      - id: epsilon_eridani
+        nom: {fr: "Epsilon Eridani", en: "Epsilon Eridani"}
+        parametres: {}
+      - id: proxima
+        nom: {fr: "Proxima", en: "Proxima"}
+        parametres: {trajet.distance: "{proxima.distance}", trajet.duree: "{proxima.duree}"}
+intermediaires: []
+sorties:
+  - id: delai
+    nom: {fr: "Attente avant les premiers résultats", en: "Wait before the first results"}
+    unite: "an"
+    expression: "{trajet.distance} / {sonde.reconnaissance_vitesse} + {trajet.distance} / c"
+    controle: {valeur: 115.5, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: avance
+    nom: {fr: "Avance des sondes sur l'arche, parties ensemble", en: "Head start of the probes over the Ark, if launched together"}
+    unite: "an"
+    expression: "{trajet.duree} - {trajet.distance} / {sonde.reconnaissance_vitesse}"
+    controle: {valeur: 1615, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: energie_par_gramme
+    nom: {fr: "Énergie pour lancer un gramme", en: "Energy to launch one gram"}
+    unite: "GJ"
+    expression: "0.001 * {sonde.reconnaissance_vitesse}**2 / 2"
+    controle: {valeur: 449.4, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+controles:
+  - attendu:
+      delai: {valeur: 110, tolerance: 0.01, parametre: sonde.reconnaissance_delai}
+    entrees: {trajet.distance: 10}
+effets_visibles:
+  - {fr: "Un nuage de points précède l'arche sur la carte du trajet.", en: "A cloud of dots runs ahead of the Ark on the route map."}
+calques_lies: []
+limites: {fr: "Vitesse constante, sans freinage à l'arrivée. L'énergie est comptée sans relativité. Une avance négative veut dire que les résultats arrivent après l'arche, ou trop tard pour elle.", en: "Constant speed, no braking on arrival. Energy is computed without relativity. A negative head start means the results come too late for the Ark."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["18-liaisons-et-vaisseaux-annexes.md#ne-pas-partir-vers-linconnu"]
+note: ""

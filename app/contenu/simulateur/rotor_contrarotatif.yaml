@@ -1,0 +1,47 @@
+id: rotor_contrarotatif
+nom: {fr: "Annuler l'effet de toupie", en: "Cancelling the spinning-top effect"}
+question: {fr: "Des masses tournant à l'envers rendraient-elles l'arche plus maniable ?", en: "Would masses spinning the other way make the Ark easier to steer?"}
+resume: {fr: "Vingt-quatre masses d'un million de tonnes, sur un cercle de cent kilomètres, tourneraient en sens inverse du corps. Leurs câbles seraient énormes.", en: "Twenty-four masses of a million tonnes, on a hundred-kilometre circle, would spin opposite to the body. Their cables would be enormous."}
+domaine: geometrie
+entrees:
+  - {id: rotor_contrarotatif.masse_masselotte, min: 0.01, max: 100, unite: "Mt", pas: 0.01}
+  - {id: rotor_contrarotatif.nombre_masselottes, min: 2, max: 96, unite: "", pas: 1}
+  - {id: rotor_contrarotatif.rayon, min: 10, max: 500, unite: "km", pas: 5}
+  - {id: corps.vitesse_angulaire, min: 0.005, max: 0.1, unite: "rad/s", pas: 0.001}
+intermediaires: []
+sorties:
+  - id: moment_rotor
+    nom: {fr: "Moment d'inertie des masses", en: "Moment of inertia of the masses"}
+    unite: "kg·m²"
+    expression: "{rotor_contrarotatif.nombre_masselottes} * {rotor_contrarotatif.masse_masselotte} * {rotor_contrarotatif.rayon}**2"
+    controle: {valeur: 2.5e+20, tolerance: 0.05, origine: documentation, lieu: "rotor_contrarotatif.rayon"}
+    confiance: deduit
+  - id: part_compensee
+    nom: {fr: "Part de l'effet du corps annulée", en: "Share of the body's effect cancelled"}
+    unite: "%"
+    expression: "moment_rotor / {corps.moment_inertie}"
+    controle: {valeur: 68.57, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: tension
+    nom: {fr: "Traction dans chaque câble", en: "Pull in each cable"}
+    unite: "GN"
+    expression: "{rotor_contrarotatif.masse_masselotte} * {corps.vitesse_angulaire}**2 * {rotor_contrarotatif.rayon}"
+    parametre: rotor_contrarotatif.tension_cable
+    controle: {valeur: 200, tolerance: 0.04, origine: parametre}
+    confiance: source
+  - id: diametre_cable
+    nom: {fr: "Diamètre de câble avec le carbone de l'arche (600 MPa)", en: "Cable diameter with the Ark's carbon fibre (600 MPa)"}
+    unite: "m"
+    expression: "sqrt(4 / pi * tension / {cables.contrainte})"
+    controle: {valeur: 20.27, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+effets_visibles:
+  - {fr: "Une couronne de masses tourne à contresens autour de l'arche.", en: "A ring of masses spins the other way around the Ark."}
+calques_lies: []
+limites: {fr: "Piste de 2012, sur aucun plan. L'auteur doutait qu'elle en vaille la peine. Au-delà de 100 %, les masses font plus qu'annuler l'effet du corps.", en: "A 2012 idea, on no plan. The author doubted it was worth it. Above 100%, the masses more than cancel the body's effect."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 3
+documents: ["02-geometrie-et-rotation.md#annuler-leffet-gyroscopique--une-piste"]
+note: "L'auteur prenait alors 2,5e20 kg·m² pour le corps ; avec les 3,5e20 de corps.moment_inertie, l'effet n'est annulé qu'à 70 %. L'auteur comptait sur des câbles en nanotubes de 1,6 m."

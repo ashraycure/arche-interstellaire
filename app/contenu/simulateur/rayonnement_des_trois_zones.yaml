@@ -1,0 +1,55 @@
+id: rayonnement_des_trois_zones
+nom: {fr: "Chaud, tiède, froid", en: "Hot, warm, cold"}
+question: {fr: "De quelle couleur brille chaque partie de l'arche ?", en: "What colour does each part of the Ark glow?"}
+resume: {fr: "Tout corps rayonne selon sa température. La corolle éblouit, le corps et la glace ne brillent que dans l'infrarouge.", en: "Everything glows according to its temperature. The corolla dazzles; the body and the ice glow only in infrared."}
+domaine: energie
+entrees:
+  - {id: corps.temperature_rayonnement, min: 3, max: 10000, unite: "K", pas: 1}
+choix:
+  - id: zone
+    nom: {fr: "partie de l'arche", en: "part of the Ark"}
+    defaut: corps
+    options:
+      - id: corps
+        nom: {fr: "le corps", en: "the body"}
+        parametres: {}
+      - id: glace
+        nom: {fr: "la glace", en: "the ice"}
+        parametres: {corps.temperature_rayonnement: "{bouclier_carburant.temperature_max}"}
+      - id: corolle
+        nom: {fr: "la corolle allumée", en: "the firing corolla"}
+        parametres: {corps.temperature_rayonnement: "{corolle.temperature}"}
+intermediaires: []
+sorties:
+  - id: longueur_onde
+    nom: {fr: "Longueur d'onde la plus émise", en: "Wavelength most emitted"}
+    unite: "µm"
+    expression: "2.898e-3 / {corps.temperature_rayonnement}"
+    parametre: evacuation_chaleur.longueur_onde
+    controle: {valeur: 10, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: flux
+    nom: {fr: "Puissance rayonnée par mètre carré", en: "Power radiated per square metre"}
+    unite: "W/m²"
+    expression: "sigma * {corps.temperature_rayonnement}**4"
+    parametre: evacuation_chaleur.flux_corps
+    controle: {valeur: 390, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+controles:
+  - attendu:
+      longueur_onde: {valeur: 13.6, tolerance: 0.01, parametre: evacuation_chaleur.longueur_onde_glace}
+      flux: {valeur: 117, tolerance: 0.01, parametre: evacuation_chaleur.flux_glace}
+    choix: {zone: "glace"}
+  - attendu:
+      longueur_onde: {valeur: 0.48, tolerance: 0.01, parametre: evacuation_chaleur.longueur_onde_corolle}
+    choix: {zone: "corolle"}
+effets_visibles:
+  - {fr: "La pièce choisie prend sa couleur réelle ou infrarouge.", en: "The chosen part takes its true or infrared colour."}
+calques_lies: [couleur_du_rayonnement, chaleur_rayonnee, temperature_des_pieces]
+limites: {fr: "Surface parfaitement noire, à une seule température.", en: "A perfectly black surface at a single temperature."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["11-energie-et-chaleur.md#la-chaleur-de-la-propulsion", "11-energie-et-chaleur.md#ce-que-lapplication-montre"]
+note: ""

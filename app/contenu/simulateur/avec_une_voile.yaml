@@ -1,0 +1,101 @@
+id: avec_une_voile
+nom: {fr: "Et avec une voile ?", en: "What about a sail?"}
+question: {fr: "La lumière pourrait-elle pousser l'arche ?", en: "Could light push the Ark?"}
+resume: {fr: "Une voile géante n'a pas besoin de carburant. Mais la lumière pousse si peu qu'il faudrait une voile plus grande qu'une planète.", en: "A giant sail needs no fuel. But light pushes so weakly that the sail would have to be larger than a planet."}
+domaine: variantes
+comparaison: true
+entrees:
+  - {id: voile_solaire.diametre, min: 1, max: 100000, unite: "km", pas: 1}
+  - {id: voile_solaire.masse_surfacique, min: 1.0e-05, max: 0.01, unite: "kg/m²", pas: 1.0e-05}
+  - {id: arche.masse_finale, min: 1.0e-06, max: 400, unite: "Gt", pas: 0.1}
+variables:
+  - id: eclairement
+    nom: {fr: "éclairement de la voile, en W/m² à 1 UA", en: "light on the sail, in W/m² at 1 AU"}
+    unite: "W/m²"
+    min: 1
+    max: 100000000
+    defaut: 1500
+    origine: source
+  - id: distance_soleil
+    nom: {fr: "distance au Soleil, en UA", en: "distance from the Sun, in AU"}
+    unite: ""
+    min: 0.1
+    max: 1000
+    defaut: 1
+    origine: choix
+choix:
+  - id: source
+    nom: {fr: "source de lumière", en: "light source"}
+    defaut: soleil
+    options:
+      - id: soleil
+        nom: {fr: "le Soleil", en: "the Sun"}
+        parametres: {}
+      - id: laser
+        nom: {fr: "un laser géant, 10 MW/m²", en: "a giant laser, 10 MW/m²"}
+        parametres: {voile_solaire.diametre: 419}
+        variables: {eclairement: 10000000}
+intermediaires: []
+sorties:
+  - id: surface
+    nom: {fr: "Surface de la voile", en: "Area of the sail"}
+    unite: "km²"
+    expression: "pi * {voile_solaire.diametre}**2 / 4"
+    parametre: voile_solaire.surface
+    controle: {valeur: 125000, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: masse_voile
+    nom: {fr: "Masse de la voile", en: "Mass of the sail"}
+    unite: "t"
+    expression: "surface * {voile_solaire.masse_surfacique}"
+    parametre: voile_solaire.masse
+    controle: {valeur: 25000, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: poussee
+    nom: {fr: "Poussée de la lumière", en: "Push of the light"}
+    unite: "MN"
+    expression: "surface * eclairement / distance_soleil**2 * 6.7e-9"
+    parametre: voile_solaire.poussee
+    controle: {valeur: 1.3, tolerance: 0.04, origine: parametre}
+    confiance: source
+  - id: part_moteurs
+    nom: {fr: "Poussée rapportée à celle des moteurs", en: "Push compared with the engines"}
+    unite: "%"
+    expression: "poussee / {moteur.poussee_a1}"
+    controle: {valeur: 0.005366, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: acceleration
+    nom: {fr: "Accélération de l'arche", en: "Acceleration of the Ark"}
+    unite: "m/s²"
+    expression: "poussee / ({arche.masse_finale} + masse_voile)"
+    controle: {valeur: 6.315e-08, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: diametre_utile
+    nom: {fr: "Diamètre de voile pour 1 mm/s²", en: "Sail diameter for 1 mm/s²"}
+    unite: "km"
+    expression: "2 * sqrt({arche.masse_finale} * 1e-3 / (eclairement / distance_soleil**2 * 6.7e-9) / pi)"
+    parametre: voile_solaire.diametre_1_mm_s2
+    controle: {valeur: 52000, tolerance: 0.05, origine: parametre}
+    confiance: deduit
+  - id: puissance_recue
+    nom: {fr: "Puissance lumineuse reçue", en: "Light power received"}
+    unite: "EW"
+    expression: "surface * eclairement / distance_soleil**2"
+    controle: {valeur: 0.0001885, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+controles:
+  - attendu:
+      acceleration: {valeur: 0.00046, tolerance: 0.02, parametre: voile_laser.acceleration}
+      puissance_recue: {valeur: 1.4, tolerance: 0.02}
+      surface: {valeur: 138000, tolerance: 0.01, parametre: voile_laser.surface}
+    choix: {source: "laser"}
+effets_visibles:
+  - {fr: "La voile se déploie devant l'arche, à l'échelle.", en: "The sail unfolds in front of the Ark, to scale."}
+calques_lies: []
+limites: {fr: "Comparaison avec une solution abandonnée. Voile face à la lumière, sans attraction du Soleil ; son poids compte dans l'accélération seulement.", en: "Comparison with an abandoned solution. Sail facing the light, ignoring the Sun's gravity; its weight counts only in the acceleration."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["19-variantes-etudiees.md#la-voile-au-soleil", "19-variantes-etudiees.md#la-voile-éclairée-par-laser"]
+note: "6,7 newtons par gigawatt : rendement écrit par l'auteur. Le diamètre de 419 km du cas laser donne la surface d'un quart de la France."

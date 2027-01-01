@@ -1,0 +1,84 @@
+id: rythme_des_tirs
+nom: {fr: "Le rythme des explosions", en: "The rhythm of the explosions"}
+question: {fr: "Des éclairs isolés ou un scintillement continu ?", en: "Separate flashes or a steady shimmer?"}
+resume: {fr: "L'arche avance par explosions successives, au cœur de boules de neige. Plus la boule est petite, plus les tirs se suivent.", en: "The Ark moves by successive explosions inside snowballs. The smaller the ball, the faster the shots follow."}
+domaine: propulsion
+entrees:
+  - {id: moteur.boule_diametre, min: 0.02, max: 50, unite: "m", pas: 0.01}
+  - {id: moteur.vitesse_ejection_a1, min: 100, max: 10000, unite: "km/s", pas: 1}
+choix:
+  - id: phase
+    nom: {fr: "phase du voyage", en: "phase of the voyage"}
+    defaut: a1
+    options:
+      - id: a1
+        nom: {fr: "A1", en: "A1"}
+        parametres: {}
+      - id: a2_debut
+        nom: {fr: "A2, début", en: "A2, start"}
+        parametres: {moteur.vitesse_ejection_a1: "{moteur.vitesse_ejection_a2_debut}"}
+      - id: a2_fin
+        nom: {fr: "A2, fin", en: "A2, end"}
+        parametres: {moteur.vitesse_ejection_a1: "{moteur.vitesse_ejection_a2_fin}"}
+intermediaires:
+  - id: debit
+    nom: {fr: "matière éjectée par seconde", en: "matter ejected per second"}
+    unite: "t/s"
+    expression: "2 * {moteur.puissance} / {moteur.vitesse_ejection_a1}**2"
+sorties:
+  - id: masse_boule
+    nom: {fr: "Masse d'une boule de neige", en: "Mass of a snowball"}
+    unite: "t"
+    expression: "917 * pi / 6 * {moteur.boule_diametre}**3"
+    parametre: moteur.boule_masse
+    controle: {valeur: 480, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: intervalle
+    nom: {fr: "Temps entre deux tirs, pour toute la corolle", en: "Time between two shots, whole corolla"}
+    unite: "s"
+    expression: "masse_boule / debit"
+    parametre: moteur.intervalle_tirs_a1
+    controle: {valeur: 18, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: tirs_par_seconde
+    nom: {fr: "Tirs par seconde", en: "Shots per second"}
+    unite: ""
+    expression: "debit / masse_boule"
+    controle: {valeur: 0.05541, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: intervalle_par_moteur
+    nom: {fr: "Temps entre deux tirs d'un même moteur", en: "Time between two shots of the same engine"}
+    unite: "j"
+    expression: "intervalle * {moteur.nombre}"
+    controle: {valeur: 19.49, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: energie_tir
+    nom: {fr: "Énergie d'un tir", en: "Energy of a shot"}
+    unite: "PJ"
+    expression: "masse_boule * {moteur.vitesse_ejection_a1}**2 / 2"
+    parametre: moteur.energie_tir_a1
+    controle: {valeur: 180, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: megatonnes
+    nom: {fr: "Énergie d'un tir, en mégatonnes de TNT", en: "Energy of a shot, in megatons of TNT"}
+    unite: ""
+    expression: "energie_tir / 4.184e15"
+    controle: {valeur: 43, tolerance: 0.02, origine: documentation, lieu: "08"}
+    confiance: deduit
+controles:
+  - attendu:
+      intervalle: {valeur: 46, tolerance: 0.02}
+    choix: {phase: "a2_debut"}
+  - attendu:
+      intervalle: {valeur: 216, tolerance: 0.02}
+    choix: {phase: "a2_fin"}
+effets_visibles:
+  - {fr: "La corolle clignote au rythme calculé.", en: "The corolla flashes at the computed rate."}
+calques_lies: [rythme_des_tirs]
+limites: {fr: "Glace pleine à 917 kg/m³, puissance de 10 PW. L'auteur parle aussi, en 2026, de quelques centimètres d'eau et d'un rythme élevé, sans le chiffrer.", en: "Solid ice at 917 kg/m³, 10 PW of power. In 2026 the author also mentions a few centimetres of water and a high rate, without figures."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["08-propulsion.md#à-quel-rythme-", "08-propulsion.md#un-tir-pas-à-pas"]
+note: "La taille de 10 m est une piste (propulsion-c01). Le modèle ne vaut pas au freinage, où il n'y a pas de boule de neige."

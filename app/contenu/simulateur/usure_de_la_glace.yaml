@@ -1,0 +1,86 @@
+id: usure_de_la_glace
+nom: {fr: "La montagne de glace s'use", en: "The ice mountain wears away"}
+question: {fr: "À quoi ressemble le bouclier de glace au fil du voyage ?", en: "What does the ice shield look like along the way?"}
+resume: {fr: "Le bouclier de glace recule, se creuse, puis n'est plus qu'un disque mince. Sa forme ne dépend que de la glace qui reste.", en: "The ice shield recedes, hollows out, then is only a thin disc. Its shape depends only on how much ice is left."}
+domaine: carburant
+entrees:
+  - {id: bouclier_carburant.masse, min: 50, max: 1000, unite: "Gt", pas: 1}
+  - {id: bouclier_carburant.rayon_avant, min: 1000, max: 5000, unite: "m", pas: 50}
+  - {id: bouclier_carburant.longueur_exterieure, min: 500, max: 12000, unite: "m", pas: 50}
+  - {id: bouclier_carburant.epaisseur_a2, min: 100, max: 3000, unite: "m", pas: 10}
+variables:
+  - id: glace_restante
+    nom: {fr: "glace restante", en: "ice left"}
+    unite: "Gt"
+    min: 0
+    max: 380
+    defaut: 296.2
+    origine: choix
+intermediaires: []
+sorties:
+  - id: epaisseur_devant
+    nom: {fr: "Épaisseur de glace devant le corps", en: "Ice thickness in front of the body"}
+    unite: "m"
+    expression: ""
+    controle: {valeur: 3420, tolerance: 0.01, origine: documentation, lieu: "bouclier_carburant.courbe_usure, an 100"}
+    confiance: extrapole
+  - id: rayon_face
+    nom: {fr: "Rayon de la face libre", en: "Radius of the free face"}
+    unite: "m"
+    expression: ""
+    controle: {valeur: 4330, tolerance: 0.01, origine: documentation, lieu: "bouclier_carburant.courbe_usure, an 100"}
+    confiance: extrapole
+  - id: profondeur_creux
+    nom: {fr: "Profondeur encore remplie dans le creux du corps", en: "Depth still filled in the hollow of the body"}
+    unite: "m"
+    expression: ""
+    controle: {valeur: 3100, tolerance: 0.01, origine: documentation, lieu: "bouclier_carburant.courbe_usure, an 100"}
+    confiance: extrapole
+calcul: |
+  Loi bouclier_carburant.loi_usure. R = {bouclier_carburant.rayon_base}, Rav = {bouclier_carburant.rayon_avant}, Rpb = {bouclier_carburant.rayon_petit_bout}, D = {bouclier_carburant.diametre_evidement}, Le = {bouclier_carburant.longueur_exterieure}, Ll = {bouclier_carburant.longueur_logee}, t2 = {bouclier_carburant.epaisseur_a2}, sans dépasser Le.
+  Volume devant le corps sur une épaisseur t : Vd(t) = pi t / 3 * (R² + R r + r²) - pi / 4 * D² t, avec r = R - t (R - Rav) / Le.
+  Volume dans le creux sur une profondeur p : Vc(p) = pi p / 3 * (R² + R s + s²) - pi / 4 * D² p, avec s = R - p (R - Rpb) / Ll.
+  Masse volumique : rho = {bouclier_carburant.masse} / (Vd(Le) + Vc(Ll)).
+  m = glace_restante, sans dépasser {bouclier_carburant.masse}. Si m > rho (Vd(t2) + Vc(Ll)) : p = Ll et t résout rho Vd(t) = m - rho Vc(Ll). Sinon, si m > rho Vd(t2) : t = t2 et p résout rho Vc(p) = m - rho Vd(t2). Sinon : p = 0 et t résout rho Vd(t) = m. Dichotomie, Vd et Vc étant croissants.
+  Sorties : epaisseur_devant = t, rayon_face = r(t), profondeur_creux = p. L'année se relie à la masse par le modèle en_route. En A3 le disque est à la poupe.
+controles:
+  - attendu:
+      epaisseur_devant: {valeur: 5100, tolerance: 0.01}
+      rayon_face: {valeur: 4000, tolerance: 0.01}
+      profondeur_creux: {valeur: 3100, tolerance: 0.01}
+    variables: {glace_restante: 380}
+  - attendu:
+      epaisseur_devant: {valeur: 1960, tolerance: 0.01}
+      rayon_face: {valeur: 4610, tolerance: 0.01}
+      profondeur_creux: {valeur: 3100, tolerance: 0.01}
+    variables: {glace_restante: 212.3}
+  - attendu:
+      epaisseur_devant: {valeur: 840, tolerance: 0.01}
+      rayon_face: {valeur: 4840, tolerance: 0.01}
+      profondeur_creux: {valeur: 1610, tolerance: 0.01}
+    variables: {glace_restante: 128.5}
+  - attendu:
+      epaisseur_devant: {valeur: 840, tolerance: 0.01}
+      rayon_face: {valeur: 4840, tolerance: 0.01}
+      profondeur_creux: {valeur: 600, tolerance: 0.02}
+    variables: {glace_restante: 95}
+  - attendu:
+      epaisseur_devant: {valeur: 490, tolerance: 0.02}
+      rayon_face: {valeur: 4900, tolerance: 0.01}
+      profondeur_creux: {valeur: 0, tolerance: 0.01}
+    variables: {glace_restante: 34.8}
+  - attendu:
+      epaisseur_devant: {valeur: 240, tolerance: 0.03}
+      rayon_face: {valeur: 4950, tolerance: 0.01}
+      profondeur_creux: {valeur: 0, tolerance: 0.01}
+    variables: {glace_restante: 17.4}
+effets_visibles:
+  - {fr: "Le bouclier de glace prend la forme calculée.", en: "The ice shield takes the computed shape."}
+calques_lies: [glace_restante, glace_le_long_de_l_axe]
+limites: {fr: "L'ordre d'usure est un choix du projet ; les masses suivent les débits des moteurs. La glace restante ne peut pas dépasser la glace du départ.", en: "The order of wear is a choice by this project; the masses follow the engine flow. The ice left cannot exceed the ice at departure."}
+confiance: extrapole
+etat: pret
+manque: ""
+priorite: 1
+documents: ["10-masses-et-carburant.md#comment-la-glace-suse"]
+note: "Toute la table bouclier_carburant.courbe_usure a été retrouvée à 10 m près, celle de Proxima aussi, une fois sa ligne de l'an 133 corrigée (voir LISEZMOI)."

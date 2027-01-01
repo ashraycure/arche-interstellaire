@@ -1,0 +1,11 @@
+# Nom court et phrase de présentation des éléments représentés, dans les deux langues. Un fichier par partie de l'arche.
+# Dire d'abord ce que la chose est ; pas de source dans le texte. « parametres » : valeurs à montrer d'abord dans la fiche.
+elements:
+  - id: arche
+    nom: {fr: "L'arche", en: "The Ark"}
+    resume: {fr: "Un vaisseau de vingt-cinq kilomètres, fait pour emporter un monde vivant vers une autre étoile.", en: "A ship twenty-five kilometres long, built to carry a living world to another star."}
+    parametres: [arche.longueur_tracee, arche.rayon_hors_tout, arche.masse_depart]
+  - id: population
+    nom: {fr: "Les habitants", en: "The inhabitants"}
+    resume: {fr: "Cinquante mille personnes vivent à bord. La silhouette donne l'échelle.", en: "Fifty thousand people live on board. The figure gives the scale."}
+    parametres: [population.effectif, population.densite]

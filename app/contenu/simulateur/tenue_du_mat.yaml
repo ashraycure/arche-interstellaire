@@ -1,0 +1,119 @@
+id: tenue_du_mat
+nom: {fr: "Le mât tient-il ?", en: "Does the mast hold?"}
+question: {fr: "Jusqu'à quelle poussée le mât résiste-t-il sans plier ?", en: "How much thrust can the mast take before it buckles?"}
+resume: {fr: "Le mât est la seule pièce comprimée de l'arche. Trop long ou trop mince, il plierait d'un coup sur le côté.", en: "The mast is the only part of the Ark under compression. Too long or too thin, it would suddenly bend sideways."}
+domaine: propulsion
+entrees:
+  - {id: moteur.poussee_a1, min: 0, max: 20, unite: "Mtf", pas: 0.01}
+  - {id: mat.nombre_poutres, min: 1, max: 36, unite: "", pas: 1}
+  - {id: mat.diametre_poutre, min: 5, max: 60, unite: "m", pas: 1}
+  - {id: mat.diametre_interieur_poutre, min: 0, max: 58, unite: "m", pas: 1}
+  - {id: mat.longueur_fuseau, min: 2000, max: 40000, unite: "m", pas: 100}
+variables:
+  - id: module
+    nom: {fr: "raideur du matériau (module d'Young)", en: "stiffness of the material (Young's modulus)"}
+    unite: "GPa"
+    min: 10
+    max: 1000
+    defaut: 200
+    origine: source
+  - id: densite
+    nom: {fr: "masse volumique du matériau", en: "density of the material"}
+    unite: "kg/m³"
+    min: 500
+    max: 8000
+    defaut: 1700
+    origine: source
+  - id: segments
+    nom: {fr: "segments tenus par les câbles sur un fuseau", en: "segments held by the cables along a spindle"}
+    unite: ""
+    min: 1
+    max: 24
+    defaut: 2
+    origine: source
+choix:
+  - id: voyage
+    nom: {fr: "voyage", en: "voyage"}
+    defaut: epsilon_eridani
+    options:
+      - id: epsilon_eridani
+        nom: {fr: "Epsilon Eridani", en: "Epsilon Eridani"}
+        parametres: {}
+      - id: proxima
+        nom: {fr: "Proxima", en: "Proxima"}
+        parametres: {moteur.poussee_a1: "{proxima.poussee_a1}"}
+intermediaires:
+  - id: diametre_interieur
+    nom: {fr: "diamètre intérieur retenu", en: "inner diameter used"}
+    unite: "m"
+    expression: "min({mat.diametre_interieur_poutre}, 0.99 * {mat.diametre_poutre})"
+  - id: moment
+    nom: {fr: "moment d'inertie de la section, en m⁴", en: "second moment of area, in m⁴"}
+    unite: ""
+    expression: "pi / 64 * ({mat.diametre_poutre}**4 - diametre_interieur**4)"
+  - id: section
+    nom: {fr: "section de matière d'un tube", en: "material cross-section of a tube"}
+    unite: "m²"
+    expression: "pi / 4 * ({mat.diametre_poutre}**2 - diametre_interieur**2)"
+  - id: longueur_libre
+    nom: {fr: "longueur libre de flambage", en: "free buckling length"}
+    unite: "m"
+    expression: "{mat.longueur_fuseau} / segments / 2"
+sorties:
+  - id: resistance
+    nom: {fr: "Poussée qu'un tube supporte avant de plier", en: "Thrust one tube can take before buckling"}
+    unite: "GN"
+    expression: "pi**2 * module * moment / longueur_libre**2"
+    parametre: mat.resistance_poutre
+    controle: {valeur: 4.7, tolerance: 0.03, origine: parametre}
+    confiance: deduit
+  - id: charge
+    nom: {fr: "Poussée portée par chaque tube", en: "Thrust carried by each tube"}
+    unite: "GN"
+    expression: "{moteur.poussee_a1} / {mat.nombre_poutres}"
+    parametre: mat.poussee_par_poutre
+    controle: {valeur: 1.96, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: marge
+    nom: {fr: "Marge", en: "Margin"}
+    unite: ""
+    expression: "resistance / max(charge, 1)"
+    controle: {valeur: 2.4, tolerance: 0.03, origine: documentation, lieu: "14"}
+    confiance: deduit
+  - id: tubes_perdus
+    nom: {fr: "Tubes qui peuvent rompre sans danger", en: "Tubes that can fail safely"}
+    unite: ""
+    expression: "max(0, {mat.nombre_poutres} - {moteur.poussee_a1} / resistance)"
+    controle: {valeur: 7.119, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: masse_mat
+    nom: {fr: "Masse des deux fuseaux", en: "Mass of both spindles"}
+    unite: "Gt"
+    expression: "{mat.nombre_fuseaux} * {mat.nombre_poutres} * section * {mat.longueur_fuseau} * densite"
+    parametre: mat.masse
+    controle: {valeur: 0.13, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: compression
+    nom: {fr: "Contrainte dans la paroi d'un tube", en: "Stress in the wall of a tube"}
+    unite: "MPa"
+    expression: "charge / section"
+    controle: {valeur: 7.708, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+controles:
+  - attendu:
+      charge: {valeur: 2.83, tolerance: 0.01, parametre: mat.poussee_par_poutre_proxima}
+      marge: {valeur: 1.7, tolerance: 0.02}
+    choix: {voyage: "proxima"}
+  - attendu:
+      charge: {valeur: 6.5, tolerance: 0.02}
+    entrees: {moteur.poussee_a1: 8.06}
+effets_visibles:
+  - {fr: "Les tubes se courbent, puis cèdent quand la marge passe sous 1.", en: "The tubes bend, then fail when the margin drops below 1."}
+calques_lies: [compression_du_mat, marge_securite]
+limites: {fr: "Flambage d'Euler, tubes encastrés aux deux bouts. Ni vibrations, ni choc à l'allumage, ni inclinaison de la poussée. Le creux d'un tube ne dépasse jamais 99 % de son diamètre.", en: "Euler buckling, tubes fixed at both ends. No vibration, ignition shock or tilted thrust. The hollow of a tube never exceeds 99% of its diameter."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["09-corolle-mat-et-palier.md#comment-il-résiste", "14-mission-et-trajectoire.md#autant-de-glace-moins-dénergie"]
+note: "Module, masse volumique, encastrement et coupure en deux segments sont les hypothèses de l'auteur ; il trouve 10 GN par tube en divisant par 32 au lieu de 64 (propulsion-c15). La longueur libre suit ici le fuseau dessiné (3100 m) et non ses 12 500 m (3125 m). Avec les 6,5 GN par tube de 2013, la marge tombe à 0,7."

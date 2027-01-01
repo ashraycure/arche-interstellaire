@@ -1,0 +1,272 @@
+# Calques de données : domaine « propulsion ». Format et conventions : LISEZMOI.md
+domaine: propulsion
+calques:
+  - id: champ_magnetique
+    nom: {fr: "Champs magnétiques", en: "Magnetic fields"}
+    resume: {fr: "Les aimants géants qui guident le jet des moteurs et tiennent le mât sans le toucher.", en: "The giant magnets that steer the exhaust and hold the mast without touching it."}
+    grandeur: "champ magnétique"
+    unite: "T"
+    support: espace
+    valeurs:
+      - {id: palier, nom: {fr: "Palier central", en: "Central bearing"}, expression: "{palier.champ}", controle: {ou: {}, valeur: 18, tolerance: 0.01, parametre: palier.champ}}
+    parametres:
+      - moteur.champ_magnetique
+      - palier.champ
+    condition: ""
+    echelle: {min: 0, max: 18, forme: sequentielle}
+    confiance: source
+    etat: partiel
+    manque: "Le champ des tuyères magnétiques de la corolle, jamais chiffré pour le moteur pulsé."
+    priorite: 3
+    documents: ["08-propulsion.md#la-tuyère-magnétique", "09-corolle-mat-et-palier.md#un-palier-magnétique"]
+    note: ""
+
+  - id: chemin_de_la_poussee
+    nom: {fr: "Chemin de la poussée", en: "Path of the thrust"}
+    resume: {fr: "Les pièces que traverse la force des moteurs, l'une après l'autre, jusqu'au corps habité.", en: "The parts the engines' force passes through, one after another, to reach the inhabited body."}
+    grandeur: "rang sur le chemin de la poussée"
+    unite: ""
+    support: piece
+    donnee: "cables.chemin_poussee, dans l'ordre"
+    categories:
+      - {id: e1, nom: {fr: "1. Moteurs", en: "1. Engines"}, pieces: [moteur]}
+      - {id: e2, nom: {fr: "2. Filet du pétale", en: "2. Petal net"}, pieces: [petale]}
+      - {id: e3, nom: {fr: "3. Haubans", en: "3. Stays"}, pieces: [cables]}
+      - {id: e4, nom: {fr: "4. Pointe arrière du mât", en: "4. Stern tip of the mast"}, pieces: [mat]}
+      - {id: e5, nom: {fr: "5. Tubes du mât", en: "5. Mast tubes"}, pieces: [mat]}
+      - {id: e6, nom: {fr: "6. Palier central", en: "6. Central bearing"}, pieces: [palier]}
+      - {id: e7, nom: {fr: "7. Câbles du palier", en: "7. Bearing cables"}, pieces: [cables]}
+      - {id: e8, nom: {fr: "8. Anneaux de la cage", en: "8. Cage rings"}, pieces: [cage_ecureuil]}
+      - {id: e9, nom: {fr: "9. Brides de paroi", en: "9. Wall ties"}, pieces: [cables]}
+      - {id: e10, nom: {fr: "10. Paroi du corps", en: "10. Wall of the body"}, pieces: [corps]}
+    parametres:
+      - cables.chemin_poussee
+    condition: "A1 et A2"
+    echelle: {forme: categories}
+    confiance: source
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["09-corolle-mat-et-palier.md#le-chemin-de-la-poussée"]
+    note: "S'anime en faisant avancer la couleur d'une pièce à la suivante."
+
+  - id: compression_du_mat
+    nom: {fr: "Compression du mât", en: "Compression of the mast"}
+    resume: {fr: "La charge de chaque tube du mât, comparée à celle qui le ferait plier.", en: "The load on each mast tube, compared with the load that would buckle it."}
+    grandeur: "charge rapportée à la charge de flambage"
+    unite: "%"
+    support: piece
+    valeurs:
+      - {id: poupe, nom: {fr: "Mât arrière, départ", en: "Stern mast, departure"}, expression: "{mat.poussee_par_poutre} / {mat.resistance_poutre}", controle: {ou: {}, valeur: 41.7, tolerance: 0.01}}
+      - {id: proue, nom: {fr: "Mât avant, départ", en: "Bow mast, departure"}, expression: "{cables.haubans_proue_traction} / {mat.nombre_poutres} / {mat.resistance_poutre}", controle: {ou: {}, valeur: 38.3, tolerance: 0.01}}
+      - {id: poupe_proxima, nom: {fr: "Mât arrière, vers Proxima", en: "Stern mast, to Proxima"}, expression: "{mat.poussee_par_poutre_proxima} / {mat.resistance_poutre}", controle: {ou: {}, valeur: 60.2, tolerance: 0.01}}
+    parametres:
+      - cables.haubans_proue_traction
+      - mat.nombre_poutres
+      - mat.poussee_par_poutre
+      - mat.poussee_par_poutre_proxima
+      - mat.resistance_poutre
+    condition: ""
+    echelle: {min: 0, max: 100, forme: sequentielle}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["09-corolle-mat-et-palier.md#comment-il-résiste"]
+    note: "Le mât avant porte la glace, que ses haubans tirent vers l'arrière ; sa charge baisse à mesure que la glace est consommée. Calcul de flambage sur 3125 m, longueur libre de l'auteur."
+
+  - id: debattement_du_mat
+    nom: {fr: "Débattement du mât", en: "Swing of the mast"}
+    resume: {fr: "L'espace que balaie le mât quand on l'incline pour diriger la poussée.", en: "The space swept by the mast when it is tilted to steer the thrust."}
+    grandeur: "écart à l'axe"
+    unite: m
+    support: axe
+    rendu: marques
+    variables:
+      - {id: x, nom: "distance au palier", unite: m, de: 0, a: "{mat.longueur_fuseau}"}
+    expression: "x * tan({mat.debattement})"
+    parametres:
+      - bouclier_carburant.diametre_evidement
+      - mat.debattement
+      - mat.longueur_fuseau
+      - moyeu.rayon_interieur
+    condition: ""
+    echelle: {min: 0, max: 2200, forme: sequentielle}
+    controle: {ou: {x: 12400}, valeur: 2186, tolerance: 0.01}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["09-corolle-mat-et-palier.md#diriger-la-poussée"]
+    note: "Pour les 10° annoncés. L'ouverture du Moyeu n'en laisse pas 5, et celle de la glace environ 2 au départ (propulsion-c12) : à superposer aux pièces pour le voir."
+
+  - id: densite_du_jet
+    nom: {fr: "Densité du jet", en: "Density of the jet"}
+    resume: {fr: "Le gaz rejeté par les moteurs est si ténu qu'il ressemble au vide.", en: "The exhaust gas is so thin that it is close to a vacuum."}
+    grandeur: "masse volumique du jet à la sortie"
+    unite: "kg/m³"
+    support: espace
+    moments:
+      - {id: a1, nom: {fr: "A1", en: "A1"}, expression: "{moteur.debit_a1} / ({moteur.vitesse_ejection_a1} * {corolle.surface})", controle: {ou: {}, valeur: 1.5e-10, tolerance: 0.03}}
+      - {id: fin_a2, nom: {fr: "Fin de A2", en: "End of A2"}, expression: "{moteur.debit_a2_fin} / ({moteur.vitesse_ejection_a2_fin} * {corolle.surface})", controle: {ou: {}, valeur: 3.6e-12, tolerance: 0.03}}
+      - {id: a3, nom: {fr: "Freinage", en: "Braking"}, expression: "{moteur.debit_a3} / ({moteur.vitesse_ejection_a3} * {corolle.surface})", controle: {ou: {}, valeur: 9.0e-13, tolerance: 0.03}}
+    parametres:
+      - corolle.surface
+      - moteur.debit_a1
+      - moteur.debit_a2_fin
+      - moteur.debit_a3
+      - moteur.jet_trace
+      - moteur.vitesse_ejection_a1
+      - moteur.vitesse_ejection_a2_fin
+      - moteur.vitesse_ejection_a3
+    condition: ""
+    echelle: {min: 5.0e-13, max: 2.0e-10, forme: sequentielle, graduation: logarithmique}
+    confiance: deduit
+    etat: partiel
+    manque: "L'ouverture du jet, que l'auteur n'a pas su évaluer : sans elle, la densité n'est connue qu'à la sortie des moteurs."
+    priorite: 3
+    documents: ["08-propulsion.md#ce-que-lon-voit"]
+    note: ""
+
+  - id: efforts_de_la_poussee
+    nom: {fr: "Forces dans les pièces de poussée", en: "Forces in the thrust structure"}
+    resume: {fr: "La force que porte chaque pièce entre les moteurs et le corps, au départ.", en: "The force carried by each part between the engines and the body, at departure."}
+    grandeur: effort
+    unite: "GN"
+    support: piece
+    valeurs:
+      - {id: haubans_corolle, nom: {fr: "Un faisceau de haubans", en: "One bundle of stays"}, expression: "{cables.haubans_corolle_tension} / {cables.haubans_corolle_nombre}", controle: {ou: {}, valeur: 3.3, tolerance: 0.02}}
+      - {id: tube_mat, nom: {fr: "Un tube du mât", en: "One mast tube"}, expression: "{mat.poussee_par_poutre}", controle: {ou: {}, valeur: 1.96, tolerance: 0.01, parametre: mat.poussee_par_poutre}}
+      - {id: palier, nom: {fr: "Palier central", en: "Central bearing"}, expression: "{moteur.poussee_a1}", controle: {ou: {}, valeur: 23.5, tolerance: 0.02, parametre: moteur.poussee_a1}}
+      - {id: haubans_proue, nom: {fr: "Haubans de la glace, ensemble", en: "Ice stays, all together"}, expression: "{cables.haubans_proue_traction}", controle: {ou: {}, valeur: 21.6, tolerance: 0.02, parametre: cables.haubans_proue_traction}}
+    parametres:
+      - cables.haubans_corolle_nombre
+      - cables.haubans_corolle_tension
+      - cables.haubans_proue_traction
+      - mat.poussee_par_poutre
+      - moteur.poussee_a1
+    condition: "A1, début, voyage vers Epsilon Eridani"
+    echelle: {min: 1, max: 25, forme: sequentielle, graduation: logarithmique}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["09-corolle-mat-et-palier.md#les-haubans-de-la-corolle", "09-corolle-mat-et-palier.md#comment-il-résiste"]
+    note: "Chaque valeur est un total pour la pièce nommée. Les brides de paroi et les câbles du palier ne sont pas chiffrés."
+
+  - id: poussee_par_petale
+    nom: {fr: "Poussée de chaque pétale", en: "Thrust of each petal"}
+    resume: {fr: "La force exercée par chacun des douze pétales de la corolle selon la phase du voyage.", en: "The force produced by each of the corolla's twelve petals in each phase of the voyage."}
+    grandeur: "poussée"
+    unite: "GN"
+    support: piece
+    moments:
+      - {id: a1, nom: {fr: "A1, accélération", en: "A1, acceleration"}, expression: "{moteur.poussee_a1} / {corolle.nombre_petales}", voyage: epsilon_eridani, controle: {ou: {}, valeur: 1.96, tolerance: 0.01, parametre: mat.poussee_par_poutre}}
+      - {id: debut_a2, nom: {fr: "Début de A2", en: "Start of A2"}, expression: "{moteur.poussee_a2_debut} / {corolle.nombre_petales}", voyage: epsilon_eridani, controle: {ou: {}, valeur: 1.23, tolerance: 0.01}}
+      - {id: fin_a2, nom: {fr: "Fin de A2", en: "End of A2"}, expression: "{moteur.poussee_a2_fin} / {corolle.nombre_petales}", voyage: epsilon_eridani, controle: {ou: {}, valeur: 0.572, tolerance: 0.01}}
+      - {id: vol_libre, nom: {fr: "Vol libre", en: "Coasting"}, expression: "0", controle: {ou: {}, valeur: 0, tolerance: 0.01}}
+      - {id: a3, nom: {fr: "Freinage", en: "Braking"}, expression: "{moteur.poussee_a3} / {corolle.nombre_petales}", voyage: epsilon_eridani, controle: {ou: {}, valeur: 0.327, tolerance: 0.01}}
+      - {id: a1_proxima, nom: {fr: "A1, vers Proxima", en: "A1, to Proxima"}, expression: "{proxima.poussee_a1} / {corolle.nombre_petales}", voyage: proxima, controle: {ou: {}, valeur: 2.83, tolerance: 0.01, parametre: mat.poussee_par_poutre_proxima}}
+      - {id: a3_proxima, nom: {fr: "Freinage, vers Proxima", en: "Braking, to Proxima"}, expression: "{proxima.poussee_a3} / {corolle.nombre_petales}", voyage: proxima, controle: {ou: {}, valeur: 0.511, tolerance: 0.01}}
+    parametres:
+      - corolle.nombre_petales
+      - mat.poussee_par_poutre
+      - mat.poussee_par_poutre_proxima
+      - moteur.poussee_a1
+      - moteur.poussee_a2_debut
+      - moteur.poussee_a2_fin
+      - moteur.poussee_a3
+      - proxima.poussee_a1
+      - proxima.poussee_a3
+    condition: ""
+    echelle: {min: 0, max: 3, forme: sequentielle}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["08-propulsion.md#les-chiffres-par-phase"]
+    note: "Poussée partagée également entre les pétales. Pour se diriger, l'arche la module d'un point à l'autre, sans valeur donnée. Un giganewton vaut le poids de cent mille tonnes."
+
+  - id: rythme_des_tirs
+    nom: {fr: "Rythme des tirs", en: "Firing rate"}
+    resume: {fr: "Le temps moyen entre deux tirs d'un même moteur, si les boules de neige font dix mètres.", en: "Average time between two shots from the same engine, if the snowballs are ten metres wide."}
+    grandeur: "intervalle entre deux tirs d'un moteur"
+    unite: j
+    support: piece
+    moments:
+      - {id: a1, nom: {fr: "A1", en: "A1"}, expression: "{moteur.boule_masse} / {moteur.debit_a1} * {moteur.nombre}", controle: {ou: {}, valeur: 19.2, tolerance: 0.02}}
+      - {id: debut_a2, nom: {fr: "Début de A2", en: "Start of A2"}, expression: "{moteur.boule_masse} / {moteur.debit_a2_debut} * {moteur.nombre}", controle: {ou: {}, valeur: 49.4, tolerance: 0.02}}
+      - {id: fin_a2, nom: {fr: "Fin de A2", en: "End of A2"}, expression: "{moteur.boule_masse} / {moteur.debit_a2_fin} * {moteur.nombre}", controle: {ou: {}, valeur: 236, tolerance: 0.02}}
+    parametres:
+      - moteur.boule_masse
+      - moteur.debit_a1
+      - moteur.debit_a2_debut
+      - moteur.debit_a2_fin
+      - moteur.intervalle_tirs_a1
+      - moteur.intervalle_tirs_a2
+      - moteur.nombre
+    condition: ""
+    echelle: {min: 10, max: 300, forme: sequentielle, graduation: logarithmique}
+    confiance: deduit
+    etat: partiel
+    manque: "La taille actuelle des boules de neige et l'ordre des tirs : l'auteur parle en 2026 d'un « rythme élevé », qui suppose des boules bien plus petites (propulsion-c01). Le nombre de moteurs est douteux aussi pour des tirs séparés (propulsion-c10)."
+    priorite: 2
+    documents: ["08-propulsion.md#à-quel-rythme-"]
+    note: "Avec 93 312 moteurs, nombre compté pour des moteurs continus et douteux pour des tirs séparés : l'auteur envisage en 2019 « plusieurs milliers » d'alvéoles, et l'intervalle serait alors bien plus court (propulsion-c10). Pour toute la corolle, un tir toutes les 18 s en A1. Au stade d'idée chez l'auteur : moteur.boule_masse, moteur.intervalle_tirs_a1, moteur.intervalle_tirs_a2."
+
+  - id: traction_ou_compression
+    nom: {fr: "Tiré ou poussé", en: "Pulled or pushed"}
+    resume: {fr: "Les pièces tendues comme des câbles et la seule qui travaille comprimée, le mât.", en: "The parts stretched like cables, and the only one that is squeezed: the mast."}
+    grandeur: "façon de travailler"
+    unite: ""
+    support: piece
+    donnee: "paramètres cités"
+    categories:
+      - {id: traction, nom: {fr: "Tendu", en: "Stretched"}, pieces: [paroi_perimetrique, paroi_radiale, paroi_axiale, petale, cables, voile_climatique]}
+      - {id: compression, nom: {fr: "Comprimé", en: "Squeezed"}, pieces: [mat]}
+      - {id: champ, nom: {fr: "Tenu par un champ magnétique", en: "Held by a magnetic field"}, pieces: [palier]}
+      - {id: gonfle, nom: {fr: "Gonflé", en: "Inflated"}, pieces: [bordure_plateforme]}
+      - {id: flottant, nom: {fr: "Flotte", en: "Afloat"}, pieces: [plateforme]}
+    parametres:
+      - bordure_plateforme.pression
+      - corolle.structure
+      - mat.travail
+      - palier.principe
+      - paroi.principe_structure
+      - plateforme.structure
+      - voile_climatique.forme
+    condition: ""
+    echelle: {forme: categories}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["09-corolle-mat-et-palier.md#comment-il-résiste", "03-paroi-et-structure.md#tout-en-tension"]
+    note: ""
+
+  - id: vitesse_du_gaz
+    nom: {fr: "Le jet vu du point de départ", en: "The jet seen from the starting point"}
+    resume: {fr: "La vitesse du gaz rejeté pour quelqu'un resté sur place : nulle quand tout l'effort va au vaisseau.", en: "The speed of the exhaust for someone who stayed behind: zero when all the effort goes to the ship."}
+    grandeur: "vitesse du gaz dans le repère de départ"
+    unite: "km/s"
+    support: espace
+    moments:
+      - {id: depart, nom: {fr: "Départ", en: "Departure"}, expression: "-{moteur.vitesse_ejection_a1}", controle: {ou: {}, valeur: -867, tolerance: 0.01}}
+      - {id: fin_a1, nom: {fr: "Fin de A1", en: "End of A1"}, expression: "{acceleration.vitesse_fin_a1} - {moteur.vitesse_ejection_a1}", controle: {ou: {}, valeur: 513, tolerance: 0.01}}
+      - {id: a2, nom: {fr: "Pendant A2 : immobile", en: "During A2: motionless"}, expression: "{trajet.vitesse_pointe} - {moteur.vitesse_ejection_a2_fin}", controle: {ou: {}, valeur: 0, tolerance: 0.01}}
+      - {id: debut_a3, nom: {fr: "Début du freinage", en: "Start of braking"}, expression: "{trajet.vitesse_pointe} + {moteur.vitesse_ejection_a3}", controle: {ou: {}, valeur: 7800, tolerance: 0.01}}
+      - {id: fin_a3, nom: {fr: "Fin du freinage", en: "End of braking"}, expression: "{moteur.vitesse_ejection_a3}", controle: {ou: {}, valeur: 4800, tolerance: 0.01}}
+    parametres:
+      - acceleration.vitesse_fin_a1
+      - moteur.vitesse_ejection_a1
+      - moteur.vitesse_ejection_a2_fin
+      - moteur.vitesse_ejection_a3
+      - trajet.vitesse_pointe
+    condition: "voyage vers Epsilon Eridani"
+    echelle: {min: -8000, max: 8000, forme: divergente, centre: 0}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["08-propulsion.md#le-jet-immobile"]
+    note: "Positive dans le sens du voyage. Les vitesses par rapport à l'arche sont 867, 1380 à 3000, puis 4800 km/s."

@@ -730,6 +730,28 @@ parametres:
     sources: [t58557802-008, t58557802-009]
     formule: "{transports_internes.distance_max} / {transports_internes.vitesse_max}"
     note: "Neuf minutes, à vitesse constante."
+  - id: transports_internes.pesanteur_vers_est
+    nom: "pesanteur ressentie dans une cabine lancée à pleine vitesse vers l'est, dans le sens de la rotation"
+    element: transports_internes
+    valeur: 1.27
+    unite: g0
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58557802-009]
+    formule: "(sqrt(g0 * {corps.rayon}) + {transports_internes.vitesse_max})**2 / {corps.rayon}"
+    note: "La vitesse de la cabine s'ajoute aux 221 m/s du sol : 27 % de poids en plus. Calcul du projet ; l'auteur ne parle pas de cet effet. Rien ne change le long de l'axe, du nord au sud."
+  - id: transports_internes.pesanteur_vers_ouest
+    nom: "pesanteur ressentie dans une cabine lancée à pleine vitesse vers l'ouest, contre la rotation"
+    element: transports_internes
+    valeur: 0.76
+    unite: g0
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58557802-009]
+    formule: "(sqrt(g0 * {corps.rayon}) - {transports_internes.vitesse_max})**2 / {corps.rayon}"
+    note: "24 % de poids en moins. Même calcul que transports_internes.pesanteur_vers_est."
   - id: transports_internes.cables_par_voie
     nom: "nombre de câbles par voie"
     element: transports_internes

@@ -72,12 +72,15 @@ Entre les étoiles, des particules très rapides traversent l'espace en permanen
 | Direction | Écran | Masse traversée |
 |---|---|---|
 | Vers le sol, à travers le cylindre | 50 m de paroi [S paroi_perimetrique.epaisseur] et 25 m d'océan [S ocean.profondeur] | 65 t/m² [D rayonnement.ecran_radial] |
+| À travers un fond | deux épaisseurs de torons de 8 m [S paroi_radiale.nombre_epaisseurs, paroi_radiale.epaisseur_unitaire] | 13 t/m² [D rayonnement.ecran_fonds] |
 | Vers l'avant, au départ | plusieurs kilomètres de glace [S fs-5752025-004] | jusqu'à 7600 t/m², pour 8200 m de glace [D bouclier_carburant.longueur, bouclier_carburant.masse_volumique] |
 | Vers l'avant, en vol libre | environ 240 m de glace [D bouclier_carburant.epaisseur_vol_libre] | 220 t/m² [D rayonnement.ecran_avant_vol_libre] |
 | Autour du Moyeu, s'il part seul | 10 m d'eau [S chemise_eau.epaisseur] | 10 t/m² [D rayonnement.ecran_moyeu] |
 | Sur Terre, pour comparer | l'atmosphère | environ 10 t/m² [D rayonnement.ecran_radial] |
 
 Les habitants sont donc mieux protégés que sur Terre [S t17487022-007, fs-3596452-004]. La dose annuelle serait de 1 à 5 mSv, comme au niveau de la mer [S rayonnement.dose]. En 2022, l'auteur la voit même plus faible qu'à la surface de la Terre [S t66225992-005]. Ce sont des estimations : il ne publie pas de calcul. La sortie de l'héliosphère, la zone que protège le Soleil, resterait sans conséquence à bord [S fs-3596739-004].
+
+**Les fonds sont le côté mince.** Ils arrêtent cinq fois moins de rayonnement que le sol : 13 t/m² contre 65, à peine plus que l'atmosphère terrestre [D rayonnement.ecran_fonds, rayonnement.ecran_radial]. La glace couvre le fond avant jusqu'à la fin du vol libre, mais elle passe en poupe pour le freinage [S bouclier_carburant.position_freinage]. C'est un calcul du projet ; l'auteur ne chiffre pas les fonds à part [E protection-q08].
 
 L'eau protège aussi bien liquide que gelée, puisque seule compte la masse des noyaux rencontrés [S fs-5752025-005]. Les rayons cosmiques n'entrent que d'un mètre environ dans la paroi, et les ultraviolets d'un demi-centimètre [S t7651479-003, t7651479-002]. L'eau qui circule juste sous l'épiderme forme une première ligne, mince mais importante, que l'auteur compare à l'atmosphère terrestre [S cs-40134-052, t7651479-005]. La paroi entière arrêterait totalement des particules de 10 à 100 GeV [S fs-3596739-003].
 
@@ -171,7 +174,7 @@ L'arche porte à l'avant de très grandes paraboles radar, posées sur le boucli
 | Portée pour une cible de 1 cm² | 3 millions de km [S radar.portee_1cm2] |
 | Portée pour une cible de 1 m² | 30 millions de km [S radar.portee_1m2] |
 
-Ces portées supposent des conditions idéales, sans atmosphère, sans sol et sans parasites, et un récepteur sensible à 10⁻¹⁵ W [S sp-911-074, sp-911-080].
+Ces portées supposent des conditions idéales, sans atmosphère, sans sol et sans parasites, et un récepteur sensible à 10⁻¹⁵ W [S sp-911-074, sp-911-080]. Le recalcul donne un peu plus de la moitié : 1,7 et 17 millions de km [D protection-c11].
 
 Ce radar suffit tout juste pour les corps d'un mètre, les plus dangereux [S sp-911-084]. Il ne verrait à cette distance ni une bille de glace ni une boule de neige [S t17527282-083]. D'où les sondes, placées à quelques dizaines de millions de kilomètres en avant [S sp-911-085].
 
@@ -250,7 +253,7 @@ Un grand trou serait presque à coup sûr dans le fond avant, face à la route :
 
 La paroi étant résistante et souple, le trou n'est guère plus large que le projectile [S t8785463-008].
 
-Sous l'océan, la situation est différente. L'eau jaillirait à environ 30 m/s [S breche.vitesse_eau], trop vite pour qu'un bouchon de glace la retienne [S t9842698-014]. Il faut donc un moyen mécanique [S t9842698-015]. La pression à contenir reste modérée, environ 4 bars [S breche.pression_sous_ocean].
+Sous l'océan, la situation est différente. L'eau jaillirait à environ 30 m/s [S breche.vitesse_eau], trop vite pour qu'un bouchon de glace la retienne [S t9842698-014]. Il faut donc un moyen mécanique [S t9842698-015]. La pression à contenir reste modérée, environ 4 bars [S breche.pression_sous_ocean]. Ce chiffre date d'un océan de 30 m [S t9842698-008] ; avec les 25 m actuels, c'est 3,5 bars [D ocean.pression_fond].
 
 ### Reboucher
 
@@ -382,6 +385,7 @@ L'auteur n'a pas commenté le retournement de la jupe, survenu entre mai et sept
 | Évitement avec un mât limité à 3° | environ 3 jours [S fs-4597112-003] | calcul non montré ; avec les données de juin 2013, le projet trouve environ 5 h [D protection-c04] |
 | Profondeur des cratères | 500 fois la taille, à 3000 comme à 4500 km/s [S fs-416673-012, t17527282-016] | dépend de la densité, que l'auteur ne donne pas : 165 et 216 fois pour de l'eau, environ 330 et 430 pour du fer [D protection-c03] |
 | Détection de 2006 | 200 jours, soit 0,2 année-lumière [S t8785463-027] | 0,008 année-lumière [D protection-c07] |
+| Portée du radar, 2009 | 3 millions de km pour 1 cm², avec un gain de 10¹⁸ [S radar.portee_1cm2, radar.gain] | 1,7 million de km : sa formule donne un gain de 4 × 10¹⁷ [D protection-c11] |
 | Neutrons reçus en 2008 | 1 GW/m² [S cs-112268-010] | 0,12 MW/m² pour le flux écrit [D protection-c09] |
 | Surface de la collerette | 206 km² [S cs-112268-024] | 201 km² [D protection-c08] |
 
@@ -394,6 +398,7 @@ Les écarts sur les cratères et sur le mât à 3° tiennent à des données que
 - Reste-t-il un disque contre la face arrière du corps ? [E protection-q03]
 - Que placer devant l'arche au freinage, si elle voyage seule ? [E protection-q04]
 - Comment éviter un obstacle avec la poussée actuelle ? [E protection-q05]
+- Les fonds du corps protègent-ils assez du rayonnement cosmique ? [E protection-q08]
 - Quelle dose reçoivent les équipes qui travaillent près de la corolle ? En 2017, l'auteur y voyait « sans doute » un milieu radioactif, alors que la fusion prévue, au bore et au lithium, ne produisait presque pas de neutrons [S t49830828-015]. Le deutérium, retenu depuis, en produit bien davantage [S fusion.neutrons_acceleration]. La corolle aurait plus de trois siècles pour refroidir en vol libre, mais seulement vers Epsilon Eridani [S t49830828-018].
 
 Le détail est dans les vues [questions](vues/questions.md), [contradictions](vues/contradictions.md) et [lacunes](vues/lacunes.md).

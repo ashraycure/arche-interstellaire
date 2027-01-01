@@ -1,0 +1,237 @@
+# Calques de données : domaine « energie ». Format et conventions : LISEZMOI.md
+domaine: energie
+calques:
+  - id: chaleur_rayonnee
+    nom: {fr: "Chaleur rayonnée", en: "Heat given off"}
+    resume: {fr: "La chaleur que chaque mètre carré envoie vers l'espace ou vers le sol.", en: "The heat or light each square metre sends out."}
+    grandeur: "flux émis"
+    unite: "W/m²"
+    support: piece
+    valeurs:
+      - {id: corolle, nom: {fr: "Corolle allumée, au plus", en: "Corolla, engines on, at most"}, expression: "{moteur.puissance} / {corolle.surface}", condition: "A1, A2 et A3", controle: {ou: {}, valeur: 49000000.0, tolerance: 0.01, parametre: corolle.densite_puissance}}
+      - {id: source_lumineuse, nom: {fr: "Soleil intérieur (lumière)", en: "Inner sun (light)"}, expression: "{source_lumineuse.puissance} / {source_lumineuse.surface}", condition: jour, controle: {ou: {}, valeur: 12500, tolerance: 0.01, parametre: source_lumineuse.puissance_surfacique}}
+      - {id: corps, nom: {fr: "Corps", en: "Body"}, expression: "sigma * {epiderme.temperature}**4", controle: {ou: {}, valeur: 390, tolerance: 0.01, parametre: evacuation_chaleur.flux_corps}}
+      - {id: bouclier_carburant, nom: {fr: "Glace, au plus", en: "Ice, at most"}, expression: "sigma * {bouclier_carburant.temperature_max}**4", controle: {ou: {}, valeur: 117, tolerance: 0.01, parametre: evacuation_chaleur.flux_glace}}
+    parametres:
+      - bouclier_carburant.temperature_max
+      - corolle.densite_puissance
+      - corolle.surface
+      - epiderme.temperature
+      - evacuation_chaleur.flux_corps
+      - evacuation_chaleur.flux_glace
+      - moteur.puissance
+      - source_lumineuse.puissance
+      - source_lumineuse.puissance_surfacique
+      - source_lumineuse.surface
+    condition: ""
+    echelle: {min: 100, max: 50000000.0, forme: sequentielle, graduation: logarithmique}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["11-energie-et-chaleur.md#rayonner-vers-lespace", "11-energie-et-chaleur.md#la-chaleur-de-la-propulsion"]
+    note: "Corolle : toute la puissance des moteurs comptée comme perdue, ce qui est un maximum."
+
+  - id: couleur_du_rayonnement
+    nom: {fr: "Couleur du rayonnement", en: "Colour of the glow"}
+    resume: {fr: "La couleur, visible ou non, dans laquelle chaque partie rayonne le plus.", en: "The colour, visible or not, in which each part glows most."}
+    grandeur: "longueur d'onde du maximum"
+    unite: "µm"
+    support: piece
+    valeurs:
+      - {id: corolle, nom: {fr: "Corolle allumée : lumière visible", en: "Corolla, engines on: visible light"}, expression: "2.898e-3 / {corolle.temperature}", condition: "A1, A2 et A3", controle: {ou: {}, valeur: 0.48, tolerance: 0.02, parametre: evacuation_chaleur.longueur_onde_corolle}}
+      - {id: corps, nom: {fr: "Corps : infrarouge", en: "Body: infrared"}, expression: "2.898e-3 / {epiderme.temperature}", controle: {ou: {}, valeur: 10, tolerance: 0.02, parametre: evacuation_chaleur.longueur_onde}}
+      - {id: bouclier_carburant, nom: {fr: "Glace : infrarouge lointain", en: "Ice: far infrared"}, expression: "2.898e-3 / {bouclier_carburant.temperature_max}", controle: {ou: {}, valeur: 13.6, tolerance: 0.01, parametre: evacuation_chaleur.longueur_onde_glace}}
+    parametres:
+      - bouclier_carburant.temperature_max
+      - corolle.temperature
+      - epiderme.temperature
+      - evacuation_chaleur.longueur_onde
+      - evacuation_chaleur.longueur_onde_corolle
+      - evacuation_chaleur.longueur_onde_glace
+    condition: ""
+    echelle: {min: 0.4, max: 15, forme: sequentielle, graduation: logarithmique}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["11-energie-et-chaleur.md#la-chaleur-de-la-propulsion"]
+    note: ""
+
+  - id: eau_de_refroidissement
+    nom: {fr: "Refroidissement de l'eau des parois", en: "Cooling of the wall water"}
+    resume: {fr: "L'eau des parois part à 20 °C et se refroidit lentement en faisant le tour de la coque.", en: "Wall water starts out at 20 °C and slowly cools as it travels around the hull."}
+    grandeur: "température de l'eau"
+    unite: "°C"
+    support: coque
+    variables:
+      - {id: s, nom: "distance parcourue depuis le Moyeu", unite: km, de: 0, a: "{evacuation_chaleur.longueur_circuit}"}
+    expression: "{evacuation_chaleur.temperature_entree} - ({evacuation_chaleur.temperature_entree} - {evacuation_chaleur.temperature_sortie}) * s / {evacuation_chaleur.longueur_circuit}"
+    parametres:
+      - evacuation_chaleur.longueur_circuit
+      - evacuation_chaleur.temperature_entree
+      - evacuation_chaleur.temperature_sortie
+    condition: ""
+    echelle: {min: 4, max: 20, forme: sequentielle}
+    controle: {ou: {s: 30}, valeur: 4, tolerance: 0.01, parametre: evacuation_chaleur.temperature_sortie}
+    confiance: extrapole
+    etat: partiel
+    manque: "Le tracé exact des 30 km : un fond, le cylindre et l'autre fond n'en font que 21,5."
+    priorite: 2
+    documents: ["11-energie-et-chaleur.md#dans-les-parois"]
+    note: "Baisse régulière supposée par le projet. L'eau descend par un fond et remonte par l'autre : un texte de 2008 dit la paroi chaude côté poupe et froide côté proue. Les 30 km sont une hypothèse de calcul de l'auteur ; le trajet décrit en fait 21,5 (energie-l08)."
+
+  - id: etat_des_centrales
+    nom: {fr: "Centrales en service et en réserve", en: "Power plants running and on standby"}
+    resume: {fr: "Sur douze centrales, trois suffisent : les neuf autres attendent, se relaient ou sont en révision.", en: "Three of the twelve plants are enough; the other nine stand by, take over or undergo maintenance."}
+    grandeur: "rôle de chaque centrale"
+    unite: ""
+    support: piece
+    donnee: "redondance.roles, réparti sur centrale_fusion.nombre"
+    categories:
+      - {id: service, nom: {fr: "En service", en: "Running"}, nombre: 3}
+      - {id: jumeau, nom: {fr: "Prête à prendre le relais", en: "Ready to take over"}, nombre: 3}
+      - {id: maintenance, nom: {fr: "Démontée pour révision", en: "Taken apart for maintenance"}, nombre: 3}
+      - {id: reserve, nom: {fr: "Hors tension, en réserve", en: "Powered down, in reserve"}, nombre: 3}
+    parametres:
+      - centrale_fusion.disposition
+      - centrale_fusion.nombre
+      - centrale_fusion.nombre_necessaires
+      - centrale_fusion.redondance
+      - redondance.roles
+    condition: ""
+    echelle: {forme: categories}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["11-energie-et-chaleur.md#nombre-et-puissance"]
+    note: "Les rôles et les nombres sont de l'auteur ; dire quelle centrale tient quel rôle est un choix du projet."
+
+  - id: faces_qui_voient_le_ciel
+    nom: {fr: "Faces tournées vers le ciel", en: "Faces open to the sky"}
+    resume: {fr: "Les parties de la coque qui peuvent rayonner librement vers l'espace, et celles que d'autres pièces masquent.", en: "Which parts of the hull can radiate freely into space, and which are blocked by other parts."}
+    grandeur: "vue sur le ciel"
+    unite: ""
+    support: coque
+    donnee: "evacuation_chaleur.surface_ciel et position des pièces"
+    categories:
+      - {id: libre, nom: {fr: "Cylindre : voit le ciel", en: "Cylinder: sees the sky"}, pieces: [paroi_perimetrique]}
+      - {id: masquee_glace, nom: {fr: "Fond avant : face à la glace", en: "Forward end wall: faces the ice"}}
+      - {id: masquee_bouclier, nom: {fr: "Fond arrière : face au bouclier d'eau", en: "Stern end wall: faces the water shield"}}
+    parametres:
+      - arche.surface_exterieure
+      - evacuation_chaleur.puissance_cylindre_15
+      - evacuation_chaleur.surface_ciel
+    condition: "A1, A2 et B"
+    echelle: {forme: categories}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["11-energie-et-chaleur.md#le-bilan-ne-boucle-pas-encore"]
+    note: "Explique pourquoi les 200 GW à évacuer ne sont pas encore couverts : le cylindre seul n'en rayonne que 122 à 15 °C."
+
+  - id: passerelles_radiantes
+    nom: {fr: "Passerelles radiantes", en: "Radiating walkways"}
+    resume: {fr: "Les cent anneaux d'aluminium où l'eau vient céder sa chaleur à l'espace.", en: "The hundred aluminium rings where water gives up its heat to space."}
+    grandeur: "position sur l'axe"
+    unite: m
+    support: coque
+    rendu: marques
+    variables:
+      - {id: k, nom: "numéro de la passerelle", unite: "", de: 1, a: 100}
+    expression: "-{corps.longueur} / 2 + (k - 0.5) * {passerelle.espacement}"
+    parametres:
+      - corps.longueur
+      - passerelle.espacement
+      - passerelle.nombre
+      - passerelle.part_surface
+    condition: ""
+    echelle: {min: -5000, max: 5000, forme: divergente, centre: 0}
+    controle: {ou: {k: 1}, valeur: -4950, tolerance: 0.01}
+    autres_controles:
+      - {ou: {k: 100}, valeur: 4950, tolerance: 0.01}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["11-energie-et-chaleur.md#les-passerelles-extérieures"]
+    note: "L'écart est de l'auteur ; centrer les anneaux sur la longueur du corps est un choix du projet. La part de la coque couverte par les radiateurs n'est plus connue. Au stade d'idée chez l'auteur : passerelle.part_surface."
+
+  - id: puissances_a_bord
+    nom: {fr: "Où passe l'énergie", en: "Where the energy goes"}
+    resume: {fr: "La puissance en jeu dans chaque partie de l'arche, des moteurs aux habitants.", en: "The power at work in each part of the Ark, from engines to inhabitants."}
+    grandeur: puissance
+    unite: "GW"
+    support: piece
+    valeurs:
+      - {id: corolle, nom: {fr: "Moteurs", en: "Engines"}, expression: "{moteur.puissance}", condition: "A1, A2 et A3", controle: {ou: {}, valeur: 10000000.0, tolerance: 0.01, parametre: moteur.puissance}}
+      - {id: centrale_fusion, nom: {fr: "Centrales à fusion, chaleur comprise", en: "Fusion plants, including heat"}, expression: "{centrale_fusion.puissance_primaire}", controle: {ou: {}, valeur: 200, tolerance: 0.01, parametre: centrale_fusion.puissance_primaire}}
+      - {id: source_lumineuse, nom: {fr: "Lumière", en: "Light"}, expression: "{source_lumineuse.puissance}", controle: {ou: {}, valeur: 125, tolerance: 0.01, parametre: source_lumineuse.puissance}}
+      - {id: population, nom: {fr: "Habitants, industrie, transports", en: "People, industry, transport"}, expression: "{population.puissance_totale}", controle: {ou: {}, valeur: 0.5, tolerance: 0.01, parametre: population.puissance_totale}}
+      - {id: communications, nom: {fr: "Laser vers la Terre", en: "Laser to Earth"}, expression: "{communications.puissance}", controle: {ou: {}, valeur: 0.001, tolerance: 0.01, parametre: communications.puissance}}
+      - {id: radar, nom: {fr: "Radar de proue", en: "Bow radar"}, expression: "{radar.puissance}", controle: {ou: {}, valeur: 0.001, tolerance: 0.01, parametre: radar.puissance}}
+    parametres:
+      - centrale_fusion.puissance_primaire
+      - communications.puissance
+      - moteur.puissance
+      - population.puissance_totale
+      - radar.puissance
+      - source_lumineuse.puissance
+    condition: ""
+    echelle: {min: 0.001, max: 10000000.0, forme: sequentielle, graduation: logarithmique}
+    confiance: source
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["11-energie-et-chaleur.md#combien-dénergie"]
+    note: "Les moteurs demandent cinquante mille fois plus de puissance que tout le reste."
+
+  - id: temperature_des_pieces
+    nom: {fr: "Vue infrarouge", en: "Infrared view"}
+    resume: {fr: "La température de chaque partie vue de l'espace : moteurs brûlants, coque tiède, glace froide.", en: "The temperature of each part seen from space: blazing engines, mild hull, frozen ice."}
+    grandeur: "température de surface"
+    unite: "K"
+    support: piece
+    valeurs:
+      - {id: corolle, nom: {fr: "Corolle allumée", en: "Corolla, engines on"}, expression: "{corolle.temperature}", condition: "A1, A2 et A3", controle: {ou: {}, valeur: 6000, tolerance: 0.01, parametre: corolle.temperature}}
+      - {id: corps, nom: {fr: "Corps", en: "Body"}, expression: "{epiderme.temperature}", controle: {ou: {}, valeur: 288, tolerance: 0.01, parametre: corps.temperature_rayonnement}}
+      - {id: bouclier_carburant, nom: {fr: "Glace, au plus", en: "Ice, at most"}, expression: "{bouclier_carburant.temperature_max}", controle: {ou: {}, valeur: 213, tolerance: 0.01, parametre: bouclier_carburant.temperature_max}}
+    parametres:
+      - bouclier_carburant.temperature_max
+      - corolle.temperature
+      - corps.temperature_rayonnement
+      - epiderme.temperature
+      - evacuation_chaleur.temperature_affichee
+    condition: ""
+    echelle: {min: 200, max: 6000, forme: sequentielle, graduation: logarithmique}
+    confiance: deduit
+    etat: partiel
+    manque: "La température du bouclier d'eau, du mât, des bouts du Moyeu, des fonds du corps, et celle de la corolle en vol libre (energie-l07)."
+    priorite: 1
+    documents: ["11-energie-et-chaleur.md#ce-que-lapplication-montre", "11-energie-et-chaleur.md#la-chaleur-de-la-propulsion"]
+    note: "Bouclier d'eau, mât, bouts du Moyeu, fonds et corolle éteinte : température inconnue, gris neutre (energie-l07). Le recalcul donne 5400 K pour la corolle. Afficher aussi en °C : 15 pour le corps, -60 pour la glace."
+
+  - id: voyage_de_l_eau_des_parois
+    nom: {fr: "Voyage de l'eau dans les parois", en: "Journey of the wall water"}
+    resume: {fr: "Le temps écoulé depuis que l'eau a quitté le Moyeu : plus d'un mois pour un tour.", en: "Time since the water left the hub: more than a month for one circuit."}
+    grandeur: "durée depuis le départ"
+    unite: j
+    support: coque
+    variables:
+      - {id: s, nom: "distance parcourue depuis le Moyeu", unite: km, de: 0, a: "{evacuation_chaleur.longueur_circuit}"}
+    expression: "s * {evacuation_chaleur.duree_circuit} / {evacuation_chaleur.longueur_circuit}"
+    parametres:
+      - evacuation_chaleur.duree_circuit
+      - evacuation_chaleur.longueur_circuit
+      - evacuation_chaleur.vitesse_eau
+    condition: ""
+    echelle: {min: 0, max: 38, forme: sequentielle}
+    controle: {ou: {s: 30}, valeur: 38, tolerance: 0.01, parametre: evacuation_chaleur.duree_circuit}
+    confiance: deduit
+    etat: partiel
+    manque: "Le tracé exact des 30 km, comme pour le calque eau_de_refroidissement."
+    priorite: 3
+    documents: ["11-energie-et-chaleur.md#dans-les-parois"]
+    note: "Vitesse moyenne de 0,9 cm/s ; l'auteur arrondit à 1."

@@ -202,6 +202,8 @@ Près de la vitesse de la lumière, le temps passe moins vite à bord. Une fusé
 | Epsilon Eridani, 10,4 al | 4,92 ans [S fusee_1g.duree_epsilon_eridani] | 151 kg d'antimatière [S fusee_1g.antimatiere_epsilon_eridani] |
 | 100 000 al, l'autre bout de la Galaxie | 22,4 ans [S fusee_1g.duree_galaxie] | 10 millions de tonnes [S fusee_1g.carburant_galaxie] |
 
+Pour Epsilon Eridani, la durée de 4,92 ans donnerait plutôt 159 kg : un écart de 5 %, sans conséquence [D variantes-c15].
+
 Sans s'arrêter, la traversée de la Galaxie prendrait 12 ans à bord, et 113 243 ans pour ceux qui sont restés [S t10312270-004].
 
 Ces quantités sont le minimum absolu. Elles supposent que tout le carburant se change en lumière, rassemblée en un faisceau parfait derrière le vaisseau [S t73105002-002, sp-article-fr-011]. Rien de cela n'est à notre portée [S sn-arche-interstellaire-article-009]. La stratégie courte est donc réaliste pour le temps, mais cesse vite de l'être pour l'énergie [S t73105002-010]. L'auteur la traite comme un cas limite, que personne n'envisage sérieusement [S sn-arche-interstellaire-article-016]. Il y voit aussi un réflexe de terriens, qui pensent le voyage comme une traversée en mer [S fs-299666-005].

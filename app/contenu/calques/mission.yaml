@@ -1,0 +1,241 @@
+# Calques de données : domaine « mission ». Format et conventions : LISEZMOI.md
+domaine: mission
+calques:
+  - id: acceleration_du_voyage
+    nom: {fr: "Accélération ressentie", en: "Acceleration felt on board"}
+    resume: {fr: "La poussée que subissent les habitants : des dizaines de milliers de fois plus faible que leur poids.", en: "The push the inhabitants feel: tens of thousands of times weaker than their weight."}
+    grandeur: "accélération le long de l'axe"
+    unite: "mm/s²"
+    support: temps
+    moments:
+      - {id: depart, nom: {fr: "Départ", en: "Departure"}, expression: "{acceleration.acceleration_depart}", voyage: epsilon_eridani, controle: {ou: {}, valeur: 0.057, tolerance: 0.01, parametre: acceleration.acceleration_depart}}
+      - {id: fin_a1, nom: {fr: "Fin de A1, le maximum", en: "End of A1, the maximum"}, expression: "{moteur.poussee_a1} / {arche.masse_fin_a1}", voyage: epsilon_eridani, controle: {ou: {}, valeur: 0.282, tolerance: 0.03, parametre: acceleration.acceleration_fin_a1_recalculee}}
+      - {id: a2, nom: {fr: "Pendant A2", en: "During A2"}, expression: "{acceleration.acceleration_a2}", voyage: epsilon_eridani, controle: {ou: {}, valeur: 0.181, tolerance: 0.01, parametre: acceleration.acceleration_a2}}
+      - {id: vol_libre, nom: {fr: "Vol libre", en: "Coasting"}, expression: "0", controle: {ou: {}, valeur: 0, tolerance: 0.01}}
+      - {id: debut_a3, nom: {fr: "Début du freinage", en: "Start of braking"}, expression: "{freinage.acceleration_debut}", voyage: epsilon_eridani, controle: {ou: {}, valeur: -0.111, tolerance: 0.01, parametre: freinage.acceleration_debut}}
+      - {id: fin_a3, nom: {fr: "Fin du freinage", en: "End of braking"}, expression: "{freinage.acceleration_fin}", voyage: epsilon_eridani, controle: {ou: {}, valeur: -0.209, tolerance: 0.01, parametre: freinage.acceleration_fin}}
+      - {id: fin_a1_proxima, nom: {fr: "Fin de A1, vers Proxima", en: "End of A1, to Proxima"}, expression: "{proxima.acceleration_fin_a1}", voyage: proxima, controle: {ou: {}, valeur: 0.415, tolerance: 0.01, parametre: proxima.acceleration_fin_a1}}
+      - {id: fin_a3_proxima, nom: {fr: "Fin du freinage, vers Proxima", en: "End of braking, to Proxima"}, expression: "{proxima.acceleration_fin_a3}", voyage: proxima, controle: {ou: {}, valeur: -0.307, tolerance: 0.01, parametre: proxima.acceleration_fin_a3}}
+    parametres:
+      - acceleration.acceleration_a2
+      - acceleration.acceleration_depart
+      - acceleration.acceleration_fin_a1_recalculee
+      - acceleration.loi_a1
+      - arche.masse_fin_a1
+      - freinage.acceleration_debut
+      - freinage.acceleration_fin
+      - moteur.poussee_a1
+      - proxima.acceleration_fin_a1
+      - proxima.acceleration_fin_a3
+    condition: ""
+    echelle: {min: -0.45, max: 0.45, forme: divergente, centre: 0}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["14-mission-et-trajectoire.md#une-accélération-quon-ne-sent-pas"]
+    note: "Entre deux moments, suivre la loi du mouvement. À la fin de A1, le schéma de l'auteur écrit 2,3 km/s par an ; sa poussée et sa masse en donnent 8,9, soit 0,28 mm/s² (mission-c05)."
+
+  - id: changement_de_couleur
+    nom: {fr: "Changement de couleur des étoiles", en: "Colour shift of the stars"}
+    resume: {fr: "Les étoiles de l'avant bleuissent et celles de l'arrière rougissent, d'un centième.", en: "Stars ahead turn slightly bluer and those behind slightly redder, by one per cent."}
+    grandeur: "décalage relatif de fréquence"
+    unite: "%"
+    support: espace
+    variables:
+      - {id: angle, nom: "angle avec la direction du voyage", unite: "°", de: 0, a: 180}
+    expression: "{trajet.vitesse_pointe} / c * cos(angle)"
+    parametres:
+      - ciel.doppler_max
+      - trajet.vitesse_pointe
+    condition: "B, à 3000 km/s"
+    echelle: {min: -1, max: 1, forme: divergente, centre: 0}
+    controle: {ou: {angle: 0}, valeur: 1, tolerance: 0.01, parametre: ciel.doppler_max}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["14-mission-et-trajectoire.md#ce-qui-change-et-ce-qui-ne-change-pas"]
+    note: "Vaut aussi pour le fond radio cosmologique, que l'arche emploie comme repère de vitesse."
+
+  - id: deplacement_des_etoiles
+    nom: {fr: "Déplacement des étoiles dû à la vitesse", en: "Shift of the stars due to speed"}
+    resume: {fr: "La vitesse resserre les étoiles vers l'avant, trop peu pour que l'œil le voie.", en: "Speed bunches the stars towards the front, too slightly for the eye to notice."}
+    grandeur: aberration
+    unite: "°"
+    support: espace
+    variables:
+      - {id: angle, nom: "angle avec la direction du voyage", unite: "°", de: 0, a: 180}
+    expression: "{trajet.vitesse_pointe} / c * sin(angle)"
+    parametres:
+      - ciel.aberration_max
+      - trajet.vitesse_pointe
+    condition: "B, à 3000 km/s"
+    echelle: {min: 0, max: 0.58, forme: sequentielle}
+    controle: {ou: {angle: 90}, valeur: 0.57, tolerance: 0.01, parametre: ciel.aberration_max}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["14-mission-et-trajectoire.md#ce-qui-change-et-ce-qui-ne-change-pas"]
+    note: ""
+
+  - id: distance_au_soleil
+    nom: {fr: "Distance au Soleil", en: "Distance from the Sun"}
+    resume: {fr: "Le chemin parcouru depuis le départ, en années-lumière.", en: "How far the Ark has travelled since departure, in light-years."}
+    grandeur: "distance parcourue"
+    unite: al
+    support: temps
+    variables:
+      - {id: annee, nom: "années depuis l'allumage des moteurs", unite: an, de: 0, a: "{trajet.duree}"}
+    table: {parametre: trajet.courbe, entree: annee, colonne: 3, sortie: d, unite: al, interpolation: lineaire}
+    moments:
+      - {id: epsilon_eridani, nom: {fr: "Vers Epsilon Eridani", en: "To Epsilon Eridani"}, expression: d, voyage: epsilon_eridani, controle: {ou: {annee: 1720}, valeur: 10.5, tolerance: 0.01, parametre: trajet.distance}}
+      - {id: proxima, nom: {fr: "Vers Proxima", en: "To Proxima"}, expression: d, voyage: proxima, table: {parametre: proxima.courbe, entree: annee, colonne: 3, sortie: d, unite: al, interpolation: lineaire}, controle: {ou: {annee: 937}, valeur: 4.25, tolerance: 0.01, parametre: proxima.distance}}
+    parametres:
+      - proxima.courbe
+      - proxima.distance
+      - trajet.courbe
+      - trajet.distance
+      - trajet.duree
+    condition: ""
+    echelle: {min: 0, max: 10.5, forme: sequentielle}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["14-mission-et-trajectoire.md#points-de-contrôle"]
+    note: "Table de contrôle ; l'application recalcule avec les lois du mouvement. Le voyage vers Proxima s'arrête à l'an 937. Total de 10,45 années-lumière vers Epsilon Eridani."
+
+  - id: eclat_des_etoiles_epsilon_eridani
+    nom: {fr: "Éclat du Soleil et d'Epsilon Eridani", en: "Brightness of the Sun and Epsilon Eridani"}
+    resume: {fr: "Le Soleil pâlit, l'étoile visée grandit : les deux se croisent peu avant le freinage.", en: "The Sun fades as the target star brightens; they match shortly before braking begins."}
+    grandeur: "magnitude apparente"
+    unite: ""
+    support: temps
+    variables:
+      - {id: annee, nom: "années depuis l'allumage des moteurs", unite: an, de: 120, a: 1700}
+    table: {parametre: ciel.eri_eclats, entree: annee, colonne: 3, sortie: m, unite: "", interpolation: lineaire}
+    valeurs:
+      - {id: soleil, nom: {fr: "Soleil", en: "Sun"}, expression: m, colonne: 3, controle: {ou: {annee: 670}, valeur: -0.5, tolerance: 0.01}}
+      - {id: epsilon_eridani, nom: {fr: "Epsilon Eridani", en: "Epsilon Eridani"}, expression: m, colonne: 4, controle: {ou: {annee: 1430}, valeur: -1.8, tolerance: 0.01}}
+      - {id: sirius, nom: {fr: "Sirius, pour comparer", en: "Sirius, for comparison"}, expression: m, colonne: 5, controle: {ou: {annee: 120}, valeur: -1.5, tolerance: 0.01}}
+    parametres:
+      - ciel.eri_eclats
+      - ciel.etoiles
+    condition: "voyage vers Epsilon Eridani"
+    echelle: {min: -14, max: 6, forme: divergente, centre: 0}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["14-mission-et-trajectoire.md#léclat-du-soleil-et-de-létoile-visée"]
+    note: "Plus la magnitude est petite, plus l'astre brille ; l'œil nu s'arrête vers 6. Calcul du projet."
+
+  - id: eclat_des_etoiles_proxima
+    nom: {fr: "Éclat du Soleil et de Proxima", en: "Brightness of the Sun and Proxima"}
+    resume: {fr: "Proxima reste invisible à l'œil nu pendant presque tout le voyage.", en: "Proxima stays invisible to the naked eye for almost the whole voyage."}
+    grandeur: "magnitude apparente"
+    unite: ""
+    support: temps
+    variables:
+      - {id: annee, nom: "années depuis l'allumage des moteurs", unite: an, de: 95, a: 929}
+    table: {parametre: ciel.proxima_eclats, entree: annee, colonne: 3, sortie: m, unite: "", interpolation: lineaire}
+    valeurs:
+      - {id: soleil, nom: {fr: "Soleil", en: "Sun"}, expression: m, colonne: 3, controle: {ou: {annee: 310}, valeur: -3.0, tolerance: 0.01}}
+      - {id: proxima, nom: {fr: "Proxima", en: "Proxima"}, expression: m, colonne: 4, controle: {ou: {annee: 768}, valeur: 6, tolerance: 0.01}}
+      - {id: alpha_centauri, nom: {fr: "Alpha du Centaure", en: "Alpha Centauri"}, expression: m, colonne: 5, controle: {ou: {annee: 449}, valeur: -1.4, tolerance: 0.01}}
+      - {id: sirius, nom: {fr: "Sirius, pour comparer", en: "Sirius, for comparison"}, expression: m, colonne: 6, controle: {ou: {annee: 929}, valeur: -1.3, tolerance: 0.01}}
+    parametres:
+      - ciel.etoiles
+      - ciel.proxima_eclats
+    condition: "voyage vers Proxima"
+    echelle: {min: -10, max: 12, forme: divergente, centre: 0}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["14-mission-et-trajectoire.md#léclat-du-soleil-et-de-létoile-visée"]
+    note: "Plus la magnitude est petite, plus l'astre brille ; l'œil nu s'arrête vers 6. Calcul du projet."
+
+  - id: energie_par_phase
+    nom: {fr: "Énergie dépensée par phase", en: "Energy spent in each phase"}
+    resume: {fr: "La moitié de l'énergie du voyage sert à freiner.", en: "Half of the energy for the voyage goes into braking."}
+    grandeur: "part de l'énergie du voyage"
+    unite: "%"
+    support: temps
+    moments:
+      - {id: a1, nom: {fr: "A1, accélération", en: "A1, acceleration"}, expression: "{acceleration.duree_a1} / {trajet.duree_propulsee}", controle: {ou: {}, valeur: 29, tolerance: 0.02, parametre: acceleration.part_energie_a1}}
+      - {id: a2, nom: {fr: "A2, accélération", en: "A2, acceleration"}, expression: "{acceleration.duree_a2} / {trajet.duree_propulsee}", controle: {ou: {}, valeur: 22, tolerance: 0.02, parametre: acceleration.part_energie_a2}}
+      - {id: vol_libre, nom: {fr: "Vol libre", en: "Coasting"}, expression: "0", controle: {ou: {}, valeur: 0, tolerance: 0.01}}
+      - {id: a3, nom: {fr: "Freinage", en: "Braking"}, expression: "{freinage.duree} / {trajet.duree_propulsee}", controle: {ou: {}, valeur: 49, tolerance: 0.02, parametre: freinage.part_energie}}
+    parametres:
+      - acceleration.duree_a1
+      - acceleration.duree_a2
+      - acceleration.part_energie_a1
+      - acceleration.part_energie_a2
+      - freinage.duree
+      - freinage.part_energie
+      - trajet.duree_propulsee
+    condition: "voyage vers Epsilon Eridani"
+    echelle: {min: 0, max: 50, forme: sequentielle}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["14-mission-et-trajectoire.md#la-frise"]
+    note: ""
+
+  - id: regions_traversees
+    nom: {fr: "Régions traversées", en: "Regions crossed"}
+    resume: {fr: "Ce que l'arche traverse : planètes, comètes, vide interstellaire, puis les comètes de l'étoile visée.", en: "What the Ark crosses: planets, comets, interstellar space, then the comets of the target star."}
+    grandeur: "région de l'espace"
+    unite: ""
+    support: temps
+    donnee: "trajet.jalons et proxima.jalons"
+    categories:
+      - {id: planetes, nom: {fr: "Parmi les planètes", en: "Among the planets"}, annees: {epsilon_eridani: [0, 18], proxima: [0, 15]}}
+      - {id: kuiper, nom: {fr: "Ceinture de Kuiper", en: "Kuiper belt"}, annees: {epsilon_eridani: [18, 24], proxima: [15, 20]}}
+      - {id: heliosphere_passee, nom: {fr: "Hors du souffle du Soleil", en: "Beyond the solar wind"}, annees: {epsilon_eridani: [24, 120], proxima: [20, 95]}}
+      - {id: oort, nom: {fr: "Nuage de comètes du Soleil", en: "The Sun's comet cloud"}, annees: {epsilon_eridani: [120, 447], proxima: [95, 328]}}
+      - {id: interstellaire, nom: {fr: "Espace entre les étoiles", en: "Space between the stars"}, annees: {epsilon_eridani: [447, 1399], proxima: [328, 659]}}
+      - {id: oort_cible, nom: {fr: "Nuage de comètes de l'étoile visée, supposé", en: "Comet cloud of the target star, assumed"}, annees: {epsilon_eridani: [1399, 1653], proxima: [659, 881]}}
+      - {id: approche, nom: {fr: "Approche de l'étoile", en: "Approaching the star"}, annees: {epsilon_eridani: [1653, 1720], proxima: [881, 937]}}
+    parametres:
+      - proxima.jalons
+      - trajet.jalons
+    condition: ""
+    echelle: {forme: categories}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["14-mission-et-trajectoire.md#points-de-contrôle", "14-mission-et-trajectoire.md#ce-que-ce-voyage-a-de-particulier"]
+    note: "Bornes de 65, 115 et 3000 UA, puis une année-lumière. Le nuage de l'étoile d'arrivée est prêté par l'auteur, à l'image de celui du Soleil."
+
+  - id: vitesse_du_voyage
+    nom: {fr: "Vitesse de l'arche", en: "Speed of the Ark"}
+    resume: {fr: "La vitesse au fil des siècles : montée, longue croisière, freinage.", en: "Speed through the centuries: speeding up, a long cruise, slowing down."}
+    grandeur: "vitesse par rapport au Soleil"
+    unite: "km/s"
+    support: temps
+    variables:
+      - {id: annee, nom: "années depuis l'allumage des moteurs", unite: an, de: 0, a: "{trajet.duree}"}
+    table: {parametre: trajet.courbe, entree: annee, colonne: 2, sortie: v, unite: "km/s", interpolation: lineaire}
+    moments:
+      - {id: epsilon_eridani, nom: {fr: "Vers Epsilon Eridani", en: "To Epsilon Eridani"}, expression: v, voyage: epsilon_eridani, controle: {ou: {annee: 670}, valeur: 3000, tolerance: 0.01, parametre: trajet.vitesse_pointe}}
+      - {id: proxima, nom: {fr: "Vers Proxima", en: "To Proxima"}, expression: v, voyage: proxima, table: {parametre: proxima.courbe, entree: annee, colonne: 2, sortie: v, unite: "km/s", interpolation: lineaire}, controle: {ou: {annee: 310}, valeur: 2040, tolerance: 0.01, parametre: proxima.vitesse_pointe}}
+    parametres:
+      - proxima.courbe
+      - proxima.vitesse_pointe
+      - trajet.courbe
+      - trajet.duree
+      - trajet.vitesse_pointe
+    condition: ""
+    echelle: {min: 0, max: 3000, forme: sequentielle}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["14-mission-et-trajectoire.md#points-de-contrôle"]
+    note: "Table de contrôle ; l'application recalcule avec les lois du mouvement. Le voyage vers Proxima s'arrête à l'an 937."

@@ -1,0 +1,57 @@
+id: generations_du_voyage
+nom: {fr: "Combien de vies pour un voyage ?", en: "How many lives for one voyage?"}
+question: {fr: "Combien de générations verront passer le voyage ?", en: "How many generations will live through the voyage?"}
+resume: {fr: "Presque personne à bord ne connaîtra le départ ni l'arrivée. L'arche est un monde où l'on naît, pas un moyen de transport.", en: "Hardly anyone on board will see the departure or the arrival. The Ark is a world to be born in, not a means of transport."}
+domaine: vie
+entrees:
+  - {id: trajet.duree, min: 10, max: 20000, unite: "an", pas: 10}
+  - {id: population.duree_generation, min: 18, max: 45, unite: "an", pas: 0.5}
+  - {id: population.esperance_vie, min: 40, max: 200, unite: "an", pas: 1}
+  - {id: population.effectif, min: 1000, max: 1000000, unite: "hab", pas: 1000}
+choix:
+  - id: destination
+    nom: {fr: "destination", en: "destination"}
+    defaut: epsilon_eridani
+    options:
+      - id: epsilon_eridani
+        nom: {fr: "Epsilon Eridani", en: "Epsilon Eridani"}
+        parametres: {}
+      - id: proxima
+        nom: {fr: "Proxima", en: "Proxima"}
+        parametres: {trajet.duree: "{proxima.duree}"}
+intermediaires: []
+sorties:
+  - id: generations
+    nom: {fr: "Générations", en: "Generations"}
+    unite: ""
+    expression: "{trajet.duree} / {population.duree_generation}"
+    parametre: trajet.generations
+    controle: {valeur: 63, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: habitants_total
+    nom: {fr: "Personnes ayant vécu à bord", en: "People who will have lived on board"}
+    unite: "hab"
+    expression: "{population.effectif} * {trajet.duree} / {population.esperance_vie}"
+    parametre: population.total_trajet
+    controle: {valeur: 960000, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: vies_bout_a_bout
+    nom: {fr: "Vies mises bout à bout", en: "Lives laid end to end"}
+    unite: ""
+    expression: "{trajet.duree} / {population.esperance_vie}"
+    controle: {valeur: 19.11, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+controles:
+  - attendu:
+      generations: {valeur: 34, tolerance: 0.01, parametre: proxima.generations}
+    choix: {destination: "proxima"}
+effets_visibles:
+  - {fr: "La frise se remplit de silhouettes, une par génération.", en: "The timeline fills with figures, one per generation."}
+calques_lies: [generations]
+limites: {fr: "Population constante pendant tout le voyage.", en: "Constant population throughout the voyage."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["17-population-et-vie-a-bord.md#les-générations-du-voyage"]
+note: ""

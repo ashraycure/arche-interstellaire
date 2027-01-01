@@ -1,0 +1,46 @@
+id: frequence_des_chocs
+nom: {fr: "À quelle fréquence est-on touché ?", en: "How often does something hit?"}
+question: {fr: "Combien de fois l'arche rencontre-t-elle un caillou ?", en: "How often does the Ark meet a pebble?"}
+resume: {fr: "Dans le Système solaire, des poussières par centaines de milliers chaque jour, une brique tous les dix mille ans. Entre les étoiles, presque rien.", en: "In the Solar System, hundreds of thousands of specks a day, a brick every ten thousand years. Between the stars, almost nothing."}
+domaine: protection
+entrees:
+  - {id: corps.rayon, min: 100, max: 20000, unite: "m", pas: 100}
+  - {id: corps.longueur, min: 1000, max: 30000, unite: "m", pas: 100}
+  - {id: trajet.vitesse_pointe, min: 10, max: 30000, unite: "km/s", pas: 10}
+  - {id: cone_danger.vitesse_transverse, min: 1, max: 100, unite: "km/s", pas: 1}
+intermediaires: []
+sorties:
+  - id: poussieres_par_jour
+    nom: {fr: "Poussières reçues par jour, dans le Système solaire", en: "Specks of dust per day, in the Solar System"}
+    unite: ""
+    expression: "1e12 * ({corps.rayon} / 6.4e6)**2"
+    parametre: impact.micro_impacts
+    controle: {valeur: 500000, tolerance: 0.25, origine: parametre}
+    confiance: deduit
+  - id: intervalle_brique
+    nom: {fr: "Temps entre deux corps de la taille d'une brique", en: "Time between two brick-sized bodies"}
+    unite: "an"
+    expression: "an * (1e6 / (2 * {corps.rayon}))**2"
+    parametre: impact.intervalle_brique
+    controle: {valeur: 10000, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: part_flancs
+    nom: {fr: "Part des chocs qui touchent les flancs", en: "Share of hits on the sides"}
+    unite: "%"
+    expression: "{corps.longueur} / (2 * {corps.rayon}) * {cone_danger.vitesse_transverse} / {trajet.vitesse_pointe}"
+    controle: {valeur: 0.7, tolerance: 0.06, origine: documentation, lieu: "12"}
+    confiance: deduit
+controles:
+  - attendu:
+      part_flancs: {valeur: 0.4, tolerance: 0.15, parametre: impact.part_flancs}
+    entrees: {trajet.vitesse_pointe: 4500}
+effets_visibles:
+  - {fr: "De petits éclairs parsèment la coque au rythme calculé.", en: "Small flashes dot the hull at the computed rate."}
+calques_lies: [exposition_aux_chocs]
+limites: {fr: "Valable dans le Système solaire, à faible vitesse, pour les deux premières lignes.", en: "The first two lines hold inside the Solar System, at low speed."}
+confiance: deduit
+etat: partiel
+manque: "La quantité de poussières et de petits corps entre les étoiles et dans les nuages de comètes : sans elle, pas de probabilité de choc sur tout le voyage (lacune protection-l04)."
+priorite: 2
+documents: ["12-protection-et-risques.md#très-improbable-jamais-accepté", "12-protection-et-risques.md#les-poussières"]
+note: ""

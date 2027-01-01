@@ -1,0 +1,21 @@
+# Nombre de mailles des formes, en qualité « haut » ; qualite.yaml donne le facteur des autres niveaux.
+pas_tour: 1            # degrés le long du tour, pour toutes les surfaces de révolution
+coque_axe: 20
+fond_anneaux: 32
+colonne_axe: 8
+soleil_axe: 16
+glace_axe: 2          # profils droits : plus de mailles ne changent rien à l'image, et la glace se refait en mouvement
+sphere_tour: 64
+mat_cotes: 12
+mat_axe: 48
+cable_cotes: 8
+plateforme: 8          # anneaux du centre au bord d'une plate-forme
+relief_axe: 160
+relief_travers: 54
+ocean_axe: 24
+voile_hauteur: 24
+voile_largeur: 12
+tente_travers: 24
+tente_axe: 32
+miroir_anneaux: 6
+miroir_cotes: 32

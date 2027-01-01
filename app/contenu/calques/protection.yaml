@@ -1,0 +1,307 @@
+# Calques de données : domaine « protection ». Format et conventions : LISEZMOI.md
+domaine: protection
+calques:
+  - id: blindage
+    nom: {fr: "Protection contre le rayonnement", en: "Shielding against radiation"}
+    resume: {fr: "La masse de matière entre les habitants et l'espace, comparée à l'atmosphère de la Terre, 10 tonnes par mètre carré.", en: "How much matter lies between the inhabitants and space; Earth's atmosphere is worth 10 tonnes per square metre."}
+    grandeur: "masse traversée"
+    unite: "t/m²"
+    support: piece
+    valeurs:
+      - {id: sol, nom: {fr: "Vers le sol", en: "Through the ground"}, expression: "{paroi.densite} * {paroi_perimetrique.epaisseur} + 1000 * {ocean.profondeur}", controle: {ou: {}, valeur: 65, tolerance: 0.01, parametre: rayonnement.ecran_radial}}
+      - {id: fonds, nom: {fr: "À travers un fond", en: "Through an end wall"}, expression: "{paroi.densite} * {paroi_radiale.nombre_epaisseurs} * {paroi_radiale.epaisseur_unitaire}", controle: {ou: {}, valeur: 12.8, tolerance: 0.01}}
+      - {id: avant_depart, nom: {fr: "Vers l'avant, au départ", en: "Forward, at departure"}, expression: "{bouclier_carburant.longueur} * {bouclier_carburant.masse_volumique}", condition: "A1, début", controle: {ou: {}, valeur: 7600, tolerance: 0.01}}
+      - {id: avant_vol_libre, nom: {fr: "Vers l'avant, en vol libre", en: "Forward, when coasting"}, expression: "{bouclier_carburant.epaisseur_vol_libre} * {bouclier_carburant.masse_volumique}", condition: "B", controle: {ou: {}, valeur: 220, tolerance: 0.02, parametre: rayonnement.ecran_avant_vol_libre}}
+      - {id: moyeu, nom: {fr: "Autour du Moyeu, parti seul", en: "Around the hub, on its own"}, expression: "1000 * {chemise_eau.epaisseur}", controle: {ou: {}, valeur: 10, tolerance: 0.01, parametre: rayonnement.ecran_moyeu}}
+    parametres:
+      - bouclier_carburant.epaisseur_vol_libre
+      - bouclier_carburant.longueur
+      - bouclier_carburant.masse_volumique
+      - chemise_eau.epaisseur
+      - ocean.profondeur
+      - paroi.densite
+      - paroi_perimetrique.epaisseur
+      - paroi_radiale.epaisseur_unitaire
+      - paroi_radiale.nombre_epaisseurs
+      - rayonnement.dose
+      - rayonnement.ecran_avant_vol_libre
+      - rayonnement.ecran_moyeu
+      - rayonnement.ecran_radial
+    condition: ""
+    echelle: {min: 1, max: 7600, forme: sequentielle, graduation: logarithmique}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["12-protection-et-risques.md#le-rayonnement-cosmique"]
+    note: "La valeur à travers un fond est calculée par le projet, sans l'épiderme ni les pièces placées devant. C'est le côté le moins épais, encore équivalent à l'atmosphère terrestre (protection-q08)."
+
+  - id: chaleur_du_bouclier_eau
+    nom: {fr: "Chaleur reçue par le bouclier d'eau", en: "Heat absorbed by the water shield"}
+    resume: {fr: "Ce que chauffent les neutrons arrêtés dans le bouclier d'eau, dans le pire des cas.", en: "How much the neutrons stopped in the water shield would heat it, at worst."}
+    grandeur: "flux de chaleur"
+    unite: "MW/m²"
+    support: piece
+    valeurs:
+      - {id: bouclier_eau, nom: {fr: "Bouclier d'eau, au plus", en: "Water shield, at most"}, expression: "{fusion.neutrons_acceleration} / {acceleration.duree} * 2.8 * 1.602176634e-13 / {bouclier_eau.surface}", controle: {ou: {}, valeur: 14, tolerance: 0.05}}
+    parametres:
+      - acceleration.duree
+      - bouclier_eau.surface
+      - fusion.neutrons_acceleration
+    condition: "A1 et A2"
+    echelle: {min: 0, max: 15, forme: sequentielle}
+    confiance: deduit
+    etat: partiel
+    manque: "La part des neutrons qui atteint le bouclier et son refroidissement (protection-q02)."
+    priorite: 3
+    documents: ["12-protection-et-risques.md#leau-et-le-bore"]
+    note: "2,8 MeV par capture, si tous les neutrons y finissaient : un mètre d'eau bouillirait en moins d'une minute."
+
+  - id: cone_de_danger
+    nom: {fr: "Cône de danger", en: "Danger cone"}
+    resume: {fr: "La zone à surveiller devant l'arche : un petit corps qui s'y trouve peut encore croiser sa route.", en: "The region to watch ahead of the Ark: any small body inside it could still cross its path."}
+    grandeur: "rayon de la zone"
+    unite: km
+    support: espace
+    rendu: marques
+    variables:
+      - {id: d, nom: "distance devant l'arche", unite: km, de: 0, a: "{cone_danger.longueur_vol_libre}"}
+    expression: "d * tan({cone_danger.demi_angle})"
+    parametres:
+      - cone_danger.demi_angle
+      - cone_danger.longueur_vol_libre
+      - cone_danger.vitesse_transverse
+      - evitement.duree_vol_libre
+    condition: "B"
+    echelle: {min: 0, max: 450000, forme: sequentielle}
+    controle: {ou: {d: 67000000.0}, valeur: 446000, tolerance: 0.02}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["12-protection-et-risques.md#le-cône-de-danger"]
+    note: "Longueur recalculée pour l'arche actuelle : 67 millions de km, contre 18 pour l'auteur en 2013 avec une poussée bien plus forte."
+
+  - id: cone_ombre
+    nom: {fr: "Cône d'ombre", en: "Shadow cone"}
+    resume: {fr: "La limite de l'ombre qui protège le corps et la glace de la chaleur des moteurs.", en: "The edge of the shadow that shields the body and the ice from the engines' heat."}
+    grandeur: "rayon de la zone d'ombre"
+    unite: m
+    support: espace
+    rendu: marques
+    variables:
+      - {id: x, nom: "position sur l'axe", unite: m, de: "{arche.position_bord_corolle}", a: 12500}
+    expression: "{arche.rayon_hors_tout} - tan({arche.angle_cone_ombre}) * (x - {arche.position_bord_corolle})"
+    parametres:
+      - arche.angle_cone_ombre
+      - arche.position_bord_corolle
+      - arche.rayon_bord_jupe
+      - arche.rayon_hors_tout
+      - bouclier_carburant.rayon_avant
+      - corps.rayon
+    condition: "A1, A2 et B ; en A3, symétrique par rapport au milieu du corps"
+    echelle: {min: 3500, max: 8000, forme: sequentielle}
+    controle: {ou: {x: 5000}, valeur: 5000, tolerance: 0.02, parametre: corps.rayon}
+    autres_controles:
+      - {ou: {x: 10100}, valeur: 4000, tolerance: 0.02, parametre: bouclier_carburant.rayon_avant}
+      - {ou: {x: -6290}, valeur: 7230, tolerance: 0.01, parametre: arche.rayon_bord_jupe}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["12-protection-et-risques.md#le-cône-dombre", "02-geometrie-et-rotation.md#la-ligne-qui-fixe-la-silhouette"]
+    note: "Une seule droite touche la corolle, la jupe, le corps et la glace. Tout ce qui dépasse serait brûlé."
+
+  - id: dose_de_rayonnement
+    nom: {fr: "Dose de rayonnement", en: "Radiation dose"}
+    resume: {fr: "Ce qu'un habitant recevrait comme rayonnement en un an, selon l'endroit.", en: "How much radiation a person would receive in a year, depending on where they are."}
+    grandeur: "dose annuelle"
+    unite: "mSv/an"
+    support: volume_interieur
+    donnee: "rayonnement.dose : une seule estimation pour toute l'arche"
+    parametres:
+      - rayonnement.dose
+    condition: ""
+    echelle: {min: 0, max: 5, forme: sequentielle}
+    confiance: source
+    etat: a_modeliser
+    manque: "Le flux de rayons cosmiques entre les étoiles et sa loi d'affaiblissement dans le bois et l'eau ; l'auteur donne 1 à 5 mSv par an sans calcul."
+    priorite: 2
+    documents: ["12-protection-et-risques.md#le-rayonnement-cosmique"]
+    note: ""
+
+  - id: dose_pres_de_la_corolle
+    nom: {fr: "Danger près des moteurs", en: "Danger near the engines"}
+    resume: {fr: "Les zones où le rayonnement des moteurs interdit de rester.", en: "Where radiation from the engines makes it unsafe to stay."}
+    grandeur: "dose reçue"
+    unite: "mSv/an"
+    support: espace
+    donnee: "aucune ; nature des rayonnements dans moteur.rayonnement_jet"
+    parametres:
+      - bouclier_eau.role
+      - moteur.rayonnement_jet
+    condition: "A1, A2 et A3"
+    echelle: {min: 1, max: 1000000.0, forme: sequentielle, graduation: logarithmique}
+    confiance: source
+    etat: a_modeliser
+    manque: "La part des neutrons et des rayons gamma qui sort des boules de neige, et la radioactivité laissée dans la corolle."
+    priorite: 2
+    documents: ["12-protection-et-risques.md#ce-qui-reste-ouvert", "09-corolle-mat-et-palier.md#y-vivre-et-y-travailler"]
+    note: ""
+
+  - id: energie_d_un_gravier
+    nom: {fr: "Énergie d'un gravier", en: "Energy of a pebble"}
+    resume: {fr: "La force d'un choc avec un grain d'un centimètre, qui grandit avec la vitesse de l'arche.", en: "The punch of a one-centimetre pebble, which grows with the Ark's speed."}
+    grandeur: "énergie cinétique"
+    unite: "GJ"
+    support: temps
+    variables:
+      - {id: annee, nom: "années depuis l'allumage des moteurs", unite: an, de: 0, a: "{trajet.duree}"}
+    table: {parametre: trajet.courbe, entree: annee, colonne: 2, sortie: v, unite: "km/s", interpolation: lineaire}
+    expression: "0.5 * 1000 * pi / 6 * {impact.seuil_serieux}**3 * v**2"
+    parametres:
+      - impact.energie_1cm
+      - impact.seuil_serieux
+      - trajet.courbe
+      - trajet.duree
+    condition: "voyage vers Epsilon Eridani"
+    echelle: {min: 0, max: 2.4, forme: sequentielle}
+    controle: {ou: {annee: 800}, valeur: 2.4, tolerance: 0.03, parametre: impact.energie_1cm}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["12-protection-et-risques.md#pourquoi-la-vitesse-change-tout"]
+    note: "Grain de la densité de l'eau, choix du projet. Pour Proxima, remplacer la table par proxima.courbe. 2,4 GJ valent une demi-tonne d'explosif."
+
+  - id: exposition_aux_chocs
+    nom: {fr: "Où frappent les chocs", en: "Where impacts strike"}
+    resume: {fr: "Presque tous les chocs viennent de face, tant l'arche va vite.", en: "Almost all impacts come from ahead, because the Ark is so fast."}
+    grandeur: "part des chocs"
+    unite: "%"
+    support: coque
+    valeurs:
+      - {id: avant, nom: {fr: "Face avant", en: "Front face"}, expression: "1 - {corps.longueur} / (2 * {corps.rayon}) * {cone_danger.vitesse_transverse} / {trajet.vitesse_pointe}", controle: {ou: {}, valeur: 99.3, tolerance: 0.01}}
+      - {id: flancs, nom: {fr: "Flancs", en: "Sides"}, expression: "{corps.longueur} / (2 * {corps.rayon}) * {cone_danger.vitesse_transverse} / {trajet.vitesse_pointe}", controle: {ou: {}, valeur: 0.67, tolerance: 0.02}}
+    parametres:
+      - cone_danger.vitesse_transverse
+      - corps.longueur
+      - corps.rayon
+      - impact.part_flancs
+      - trajet.vitesse_pointe
+    condition: "B"
+    echelle: {min: 0.1, max: 100, forme: sequentielle, graduation: logarithmique}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["12-protection-et-risques.md#très-improbable-jamais-accepté"]
+    note: "Règle de l'auteur, qui trouvait 0,4 % sur les flancs à 4500 km/s ; à 3000 km/s, elle donne 0,7 %. Moins l'arche va vite, plus les flancs sont exposés."
+
+  - id: flux_de_neutrons
+    nom: {fr: "Neutrons des moteurs", en: "Neutrons from the engines"}
+    resume: {fr: "Le flot de neutrons produit par les moteurs, que la neige puis le bouclier d'eau doivent arrêter.", en: "The flood of neutrons from the engines, which the snowballs and then the water shield must stop."}
+    grandeur: "flux moyen de neutrons"
+    unite: "neutrons/(m²·s)"
+    support: espace
+    valeurs:
+      - {id: corolle, nom: {fr: "Produits par la corolle", en: "Produced by the corolla"}, expression: "{fusion.neutrons_acceleration} / {acceleration.duree} / {corolle.surface}", controle: {ou: {}, valeur: 3.94e+19, tolerance: 0.01}}
+      - {id: bouclier_eau, nom: {fr: "Reçus par le bouclier d'eau, au plus", en: "Reaching the water shield, at most"}, expression: "{fusion.neutrons_acceleration} / {acceleration.duree} / {bouclier_eau.surface}", controle: {ou: {}, valeur: 3.2e+19, tolerance: 0.01}}
+    parametres:
+      - acceleration.duree
+      - bouclier_eau.surface
+      - corolle.surface
+      - fusion.neutrons_acceleration
+    condition: "A1 et A2"
+    echelle: {min: 1.0e+19, max: 5.0e+19, forme: sequentielle}
+    confiance: deduit
+    etat: partiel
+    manque: "La part des neutrons arrêtée dans la boule de neige, et leur répartition autour de la corolle."
+    priorite: 2
+    documents: ["12-protection-et-risques.md#leau-et-le-bore"]
+    note: "Moyennes sur les 670 ans d'accélération. Derrière le bouclier, l'auteur compte sur un arrêt presque total."
+
+  - id: matiere_traversee
+    nom: {fr: "Matière traversée, de l'espace à l'air", en: "Matter crossed, from space to air"}
+    resume: {fr: "La protection s'épaissit à chaque mètre, de l'épiderme à la surface de l'océan.", en: "Protection builds up with every metre, from the skin to the ocean surface."}
+    grandeur: "masse cumulée"
+    unite: "t/m²"
+    support: paroi_coupe
+    variables:
+      - {id: e, nom: "profondeur depuis l'espace", unite: m, de: 0, a: 75}
+    expression: "{paroi.densite} * min(e, {paroi_perimetrique.epaisseur}) + 1000 * max(0, e - {paroi_perimetrique.epaisseur})"
+    parametres:
+      - paroi.densite
+      - paroi.masse_surfacique
+      - paroi_perimetrique.epaisseur
+      - rayonnement.ecran_radial
+    condition: ""
+    echelle: {min: 0, max: 65, forme: sequentielle}
+    controle: {ou: {e: 75}, valeur: 65, tolerance: 0.01, parametre: rayonnement.ecran_radial}
+    autres_controles:
+      - {ou: {e: 50}, valeur: 40, tolerance: 0.01, parametre: paroi.masse_surfacique}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["12-protection-et-risques.md#le-rayonnement-cosmique"]
+    note: "L'équivalent de l'atmosphère terrestre, 10 t/m², est atteint après 12,5 m de paroi."
+
+  - id: portee_du_radar
+    nom: {fr: "Portée du radar", en: "Radar range"}
+    resume: {fr: "La distance à laquelle le radar de proue voit venir un obstacle, selon sa taille.", en: "How far ahead the bow radar spots an obstacle, depending on its size."}
+    grandeur: "distance de détection"
+    unite: km
+    support: espace
+    rendu: marques
+    valeurs:
+      - {id: cible_1cm2, nom: {fr: "Objet de 1 cm²", en: "Object of 1 cm²"}, expression: "{radar.portee_1cm2}", controle: {ou: {}, valeur: 3000000.0, tolerance: 0.01, parametre: radar.portee_1cm2}}
+      - {id: cible_1m2, nom: {fr: "Objet de 1 m²", en: "Object of 1 m²"}, expression: "{radar.portee_1m2}", controle: {ou: {}, valeur: 30000000.0, tolerance: 0.01, parametre: radar.portee_1m2}}
+      - {id: distance_necessaire, nom: {fr: "Distance qu'il faudrait pour s'écarter", en: "Distance needed to steer clear"}, expression: "{cone_danger.longueur_vol_libre}", controle: {ou: {}, valeur: 67000000.0, tolerance: 0.01, parametre: cone_danger.longueur_vol_libre}}
+    parametres:
+      - cone_danger.longueur_vol_libre
+      - radar.portee_1cm2
+      - radar.portee_1m2
+    condition: ""
+    echelle: {min: 2000000.0, max: 100000000.0, forme: sequentielle, graduation: logarithmique}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["12-protection-et-risques.md#le-radar-de-proue"]
+    note: "Conditions idéales. La distance nécessaire dépasse la portée : il faut des sondes en avant. La formule de l'auteur donne un peu plus de la moitié des portées qu'il écrit (protection-c11)."
+
+  - id: projectile_arrete
+    nom: {fr: "Taille des chocs arrêtés", en: "Size of impacts stopped"}
+    resume: {fr: "Le plus gros bloc que la glace peut encaisser de face, selon l'endroit et le moment.", en: "The largest boulder the ice can take head-on, depending on place and time."}
+    grandeur: "diamètre du projectile"
+    unite: m
+    support: piece
+    variables:
+      - {id: r, nom: "distance à l'axe", unite: m, de: "{bouclier_carburant.rayon_petit_bout}", a: "{bouclier_carburant.rayon_base}"}
+    moments:
+      - {id: depart, nom: {fr: "Départ", en: "Departure"}, expression: "(min({bouclier_carburant.longueur_exterieure}, {bouclier_carburant.longueur_exterieure} * ({bouclier_carburant.rayon_base} - r) / ({bouclier_carburant.rayon_base} - {bouclier_carburant.rayon_avant})) + {bouclier_carburant.longueur_logee} * ({bouclier_carburant.rayon_base} - r) / ({bouclier_carburant.rayon_base} - {bouclier_carburant.rayon_petit_bout})) / {impact.rapport_cratere}", controle: {ou: {r: 500}, valeur: 16, tolerance: 0.03, parametre: impact.taille_arretee_a1}}
+      - {id: debut_a2, nom: {fr: "Début de A2", en: "Start of A2"}, expression: "{bouclier_carburant.epaisseur_a2} / {impact.rapport_cratere}", controle: {ou: {r: 500}, valeur: 1.7, tolerance: 0.02, parametre: impact.taille_arretee_a2}}
+      - {id: vol_libre, nom: {fr: "Vol libre", en: "Coasting"}, expression: "{bouclier_carburant.epaisseur_vol_libre} / {impact.rapport_cratere}", controle: {ou: {r: 500}, valeur: 0.5, tolerance: 0.05, parametre: impact.taille_arretee_b}}
+      - {id: a3, nom: {fr: "Freinage : aucune protection", en: "Braking: no protection"}, expression: "0", controle: {ou: {r: 500}, valeur: 0, tolerance: 0.01}}
+    parametres:
+      - bouclier_carburant.epaisseur_a2
+      - bouclier_carburant.epaisseur_vol_libre
+      - bouclier_carburant.longueur_exterieure
+      - bouclier_carburant.longueur_logee
+      - bouclier_carburant.rayon_avant
+      - bouclier_carburant.rayon_base
+      - bouclier_carburant.rayon_petit_bout
+      - impact.rapport_cratere
+      - impact.rapport_cratere_recalcule
+      - impact.taille_arretee_a1
+      - impact.taille_arretee_a2
+      - impact.taille_arretee_b
+    condition: ""
+    echelle: {min: 0, max: 16.5, forme: sequentielle}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["12-protection-et-risques.md#ce-que-fait-la-glace"]
+    note: "Règle de l'auteur : cratère 500 fois plus profond que le projectile. Pour de la glace, le recalcul donne 165 et des blocs trois fois plus gros seraient arrêtés (protection-c03). Le bord du bouclier est le moins protégé."

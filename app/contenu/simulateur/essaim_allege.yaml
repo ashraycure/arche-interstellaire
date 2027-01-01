@@ -1,0 +1,55 @@
+id: essaim_allege
+nom: {fr: "Abandonner des arches pour freiner les autres", en: "Leaving arks behind to slow the others"}
+question: {fr: "Que gagne-t-on à arriver moins nombreux ?", en: "What is gained by arriving in fewer arks?"}
+resume: {fr: "Freiner coûte très cher. Si plusieurs arches partent et que les équipages se regroupent avant de freiner, il faut moins de carburant par arche.", en: "Braking is very expensive. If several arks leave and the crews regroup before braking, less fuel is needed per ark."}
+domaine: liaisons
+entrees:
+  - {id: trajet.vitesse_pointe, min: 100, max: 30000, unite: "km/s", pas: 10}
+variables:
+  - id: vitesse_jet
+    nom: {fr: "vitesse du jet", en: "exhaust velocity"}
+    unite: "km/s"
+    min: 100
+    max: 30000
+    defaut: 4800
+    origine: choix
+  - id: facteur_reduction
+    nom: {fr: "arches parties pour une arche qui freine", en: "arks launched for each ark that brakes"}
+    unite: ""
+    min: 1
+    max: 20
+    defaut: 2
+    origine: choix
+intermediaires: []
+sorties:
+  - id: rapport_masse
+    nom: {fr: "Masse de départ rapportée à la masse utile, par arche partie", en: "Departure mass compared with useful mass, per ark launched"}
+    unite: ""
+    expression: "(1 + (exp({trajet.vitesse_pointe} / vitesse_jet) - 1) / facteur_reduction) * exp({trajet.vitesse_pointe} / vitesse_jet)"
+    controle: {valeur: 2.679, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: rapport_seule
+    nom: {fr: "Le même, pour une arche seule", en: "The same, for a single ark"}
+    unite: ""
+    expression: "exp(2 * {trajet.vitesse_pointe} / vitesse_jet)"
+    controle: {valeur: 3.49, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: economie
+    nom: {fr: "Masse économisée au départ", en: "Mass saved at departure"}
+    unite: "%"
+    expression: "1 - rapport_masse / rapport_seule"
+    controle: {valeur: 23.24, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+controles:
+  - attendu:
+      economie: {valeur: 0, tolerance: 0.001}
+    variables: {facteur_reduction: 1}
+effets_visibles: []
+calques_lies: []
+limites: {fr: "Fusée simple, à jet constant. Ne se combine pas avec le profil en quatre phases.", en: "A simple rocket with a constant jet. Cannot be combined with the four-phase profile."}
+confiance: deduit
+etat: partiel
+manque: "L'auteur ne définit pas la masse M de sa formule ; celle-ci est le bilan refait par le projet, avec 1/n à la place de N/n (mission-c18)."
+priorite: 3
+documents: ["14-mission-et-trajectoire.md#freiner-autrement", "18-liaisons-et-vaisseaux-annexes.md#voyager-en-essaim"]
+note: "Idée d'avril 2026."

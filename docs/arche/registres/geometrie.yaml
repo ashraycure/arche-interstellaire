@@ -225,3 +225,9 @@ lacunes:
     effet: mineur
     proposition: L'ignorer dans la représentation ; l'accélération ne dépasse plus 0,28 mm/s², quatorze fois moins qu'alors.
     sources: [fs-4537064-057, fs-4598135-052, fs-4598135-053]
+  - id: geometrie-l07
+    manque: "Le point de départ et la méthode de la chute simulée depuis le Moyeu : l'auteur donne le résultat, 250 s jusqu'à 500 m du sol et 35 m/s à l'arrivée."
+    elements: [corps, atmosphere]
+    effet: mineur
+    proposition: "En partant de la paroi du Moyeu, à 450 m de l'axe, avec son corps de 80 kg et un air qui tourne, le projet trouve 225 s, 18 s pour les 100 premiers mètres et 34 m/s. Ses 250 s se retrouvent en partant à 320 m de l'axe environ, ou à 50 m dans un calcul purement radial, qui donne 43 s pour les 100 premiers mètres, près de sa « minute ». Le départ à 450 m est une hypothèse du projet : pas d'erreur à lui reprocher. Le simulateur laisse choisir le départ."
+    sources: [t33711467-008, t33711467-015, t10120651-003, t10108701-001]

@@ -183,6 +183,15 @@ contradictions:
     retenu: Multiplication sans fleur ni graine, à partir de plusieurs souches
     raison: En 2014, l'auteur parle du mode de reproduction, pour dire qu'une mutation ne se répand pas. Il ne revient pas sur la diversité voulue en 2007, seule réponse argumentée à la question.
     certitude: provisoire
+  - id: paroi-c20
+    sujet: "Teneur en eau de la paroi : 50 % ou 42 %"
+    elements: [paroi, toron]
+    versions:
+      - {enonce: "parois avec une teneur en eau de 50 %, hypothèse d'un calcul de capacité calorifique", date: "2015-09", sources: [t43299857-014]}
+      - {enonce: "1,9 et 2,8 Gt d'eau dans 11,3 Gt de parois, soit 42 %", date: "2012-08 à 2013-04, recalculé", sources: [t31320566-052, t31320566-053, fs-4477172-036]}
+    retenu: "50 % pour refaire le calcul de 2015 ; 42 % d'après les masses"
+    raison: "Chiffre rond pris pour un ordre de grandeur, et non une erreur. Les 42 % supposent que l'« eau lumineuse » est dans les torons, ce qui est une lecture du projet (carburant-q07). Les 50 % de 2005 (fs-313833-005) sont une porosité, donc une part du volume."
+    certitude: provisoire
 questions:
   - id: paroi-q01
     question: Comment sont rangées les couches de la paroi sous l'océan ? Combien de rangs de torons périmétriques, et où passent les torons radiaux ?

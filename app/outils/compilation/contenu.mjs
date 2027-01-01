@@ -1,0 +1,93 @@
+// Contenu écrit à la main : validation, traduction des champs, références croisées.
+import { parseFormula, evaluateFormula } from '../../src/data/formula.ts';
+import { nominalValue, parameterScope } from './parametres.mjs';
+import { elementsFile, interfaceFile, pointsFile, representationFiles, tourFile } from './schemas-contenu.mjs';
+
+const LINK_TOLERANCE = 0.01;
+
+export function compileContent(folders, { table, nomenclature, cells, errors, mismatches }) {
+  const elements = new Map(nomenclature.map((e) => [e.id, e])), cellIds = new Set(cells.map((c) => c.id));
+  const needElement = (id, where) => { if (id && !elements.has(id)) errors.push(`${where} : élément absent de la nomenclature « ${id} »`); };
+  const unique = (kind) => {
+    const seen = new Map();
+    return (id, where) => { if (seen.has(id)) errors.push(`${where} : ${kind} « ${id} » déjà employé dans ${seen.get(id)}`); else seen.set(id, where); };
+  };
+  const checkView = (view, where) => {
+    for (const key of ['position', 'target']) if (view?.[key]?.cell && !cellIds.has(view[key].cell)) errors.push(`${where} : case inconnue « ${view[key].cell} »`);
+  };
+
+  // Parcours : ordre des fichiers, puis des étapes.
+  const chapters = [], steps = [], newChapter = unique('chapitre'), newStep = unique('étape');
+  for (const { label, data } of folders.parcours) {
+    const { chapter, steps: list = [] } = tourFile(data, label, errors);
+    if (!chapter) continue;
+    newChapter(chapter.id, label);
+    chapters.push(chapter);
+    for (const step of list) {
+      const where = `${label}, ${step.id}`;
+      newStep(step.id, where); needElement(step.element, where); checkView(step.view, where);
+      for (const point of step.transition?.through ?? []) if (point.cell && !cellIds.has(point.cell)) errors.push(`${where} : case inconnue « ${point.cell} »`);
+      steps.push({ ...step, chapter: chapter.id });
+    }
+  }
+
+  const pointsOfInterest = [], newPoint = unique("point d'intérêt");
+  for (const { label, data } of folders.points) {
+    const { zone, points = [] } = pointsFile(data, label, errors);
+    for (const point of points) {
+      const where = `${label}, ${point.id}`;
+      newPoint(point.id, where); needElement(point.element, where); checkView(point.view, where);
+      pointsOfInterest.push({ ...point, zone });
+    }
+  }
+
+  const texts = {}, newElement = unique('élément');
+  for (const { label, data } of folders.elements) {
+    for (const item of elementsFile(data, label, errors).elements ?? []) {
+      const where = `${label}, ${item.id}`;
+      newElement(item.id, where); needElement(item.id, where);
+      for (const id of item.parameters) if (!table[id]) errors.push(`${where} : paramètre inconnu « ${id} »`);
+      texts[item.id] = item;
+    }
+  }
+
+  // Interface : un fichier par langue, mêmes clés.
+  const languages = Object.fromEntries(folders.interface.map(({ name, label, data }) => [name, interfaceFile(data, label, errors)]));
+  for (const language of ['fr', 'en']) if (!languages[language]) errors.push(`contenu/interface/${language}.yaml : fichier absent`);
+  const { fr = {}, en = {} } = languages, labels = {};
+  for (const key of new Set([...Object.keys(fr), ...Object.keys(en)])) {
+    if (fr[key] === undefined || en[key] === undefined) errors.push(`contenu/interface : « ${key} » manque en ${fr[key] === undefined ? 'français' : 'anglais'}`);
+    labels[key] = { fr: fr[key], en: en[key] };
+  }
+
+  return { chapters, steps, pointsOfInterest, elements: texts, interface: labels, representation: compileRepresentation(folders.representation, { table, elements, cellIds, errors, mismatches }) };
+}
+
+function compileRepresentation(files, { table, elements, cellIds, errors, mismatches }) {
+  const out = {};
+  for (const { name, label, data } of files) {
+    if (!representationFiles[name]) { errors.push(`${label} : fichier sans schéma`); continue; }
+    const [key, schema] = representationFiles[name];
+    out[key] = schema(data, label, errors);
+  }
+  for (const [name, [key]] of Object.entries(representationFiles)) if (!out[key]) errors.push(`contenu/representation/${name}.yaml : fichier absent`);
+  const materials = out.materials?.materials ?? [], seen = new Set();
+  for (const { id } of materials) { if (seen.has(id)) errors.push(`matieres.yaml : matière répétée « ${id} »`); seen.add(id); }
+  for (const [name, span] of Object.entries(out.flip ?? {})) if (Array.isArray(span) && span[0] >= span[1]) errors.push(`bascule.yaml, ${name} : intervalle vide ou inversé`);
+  if (out.model && !cellIds.has(out.model.silhouetteCell)) errors.push(`maquette.yaml : case inconnue « ${out.model.silhouetteCell} »`);
+
+  // Une formule de rechange redonne la valeur de la documentation, et ne double pas une formule existante.
+  const links = out.links?.links ?? {};
+  for (const [id, formula] of Object.entries(links)) {
+    const where = `liaisons.yaml, ${id}`, expected = nominalValue(table[id]);
+    if (expected === null) { errors.push(`${where} : paramètre inconnu ou non numérique`); continue; }
+    if (table[id].formula) errors.push(`${where} : ce paramètre a déjà une formule dans la documentation`);
+    try {
+      const result = evaluateFormula(parseFormula(formula), parameterScope(table));
+      if (Math.abs(result - expected) > LINK_TOLERANCE * Math.abs(expected)) mismatches.push(`${where} : donne ${result}, la documentation dit ${expected}`);
+    } catch (problem) { errors.push(`${where} : ${problem.message}`); }
+  }
+  const absent = out.absent?.absent ?? [];
+  for (const { element } of absent) if (elements.get(element)?.status !== 'actuel') errors.push(`couverture.yaml : « ${element} » n'est pas un élément actuel de la nomenclature`);
+  return { ...out, materials, links, absent };
+}

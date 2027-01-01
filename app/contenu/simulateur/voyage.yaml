@@ -1,0 +1,251 @@
+id: voyage
+nom: {fr: "Le voyage, phase par phase", en: "The voyage, phase by phase"}
+question: {fr: "Et si l'arche allait plus vite, ou avait des moteurs plus puissants ?", en: "What if the Ark went faster, or had more powerful engines?"}
+resume: {fr: "L'arche accélère pendant des siècles, file moteurs éteints, puis freine pendant des siècles. Vitesse, puissance et distance fixent la durée et la glace à emporter.", en: "The Ark speeds up for centuries, coasts with engines off, then brakes for centuries. Speed, power and distance set the duration and the ice to carry."}
+domaine: mission
+entrees:
+  - {id: trajet.distance, min: 0.1, max: 100, unite: "al", pas: 0.05}
+  - {id: trajet.vitesse_pointe, min: 100, max: 30000, unite: "km/s", pas: 10}
+  - {id: moteur.puissance, min: 0.1, max: 1000, unite: "PW", pas: 0.1}
+  - {id: arche.masse_finale, min: 0.1, max: 100, unite: "Gt", pas: 0.1}
+  - {id: trajet.rapport_vitesse_a1, min: 0.05, max: 1, unite: "", pas: 0.01}
+  - {id: moteur.rapport_ejection_a1, min: 0.2, max: 3, unite: "", pas: 0.01}
+  - {id: moteur.rapport_ejection_a3, min: 0.5, max: 10, unite: "", pas: 0.05}
+choix:
+  - id: destination
+    nom: {fr: "destination", en: "destination"}
+    defaut: epsilon_eridani
+    options:
+      - id: epsilon_eridani
+        nom: {fr: "Epsilon Eridani", en: "Epsilon Eridani"}
+        parametres: {}
+      - id: proxima
+        nom: {fr: "Proxima", en: "Proxima"}
+        parametres: {trajet.distance: "{proxima.distance}", trajet.vitesse_pointe: "{proxima.vitesse_pointe}"}
+intermediaires:
+  - id: v1
+    nom: {fr: "vitesse à la fin de A1", en: "speed at the end of A1"}
+    unite: "km/s"
+    expression: "{trajet.rapport_vitesse_a1} * {trajet.vitesse_pointe}"
+  - id: u1
+    nom: {fr: "vitesse du jet en A1", en: "exhaust velocity in A1"}
+    unite: "km/s"
+    expression: "{moteur.rapport_ejection_a1} * v1"
+  - id: u3
+    nom: {fr: "vitesse du jet au freinage", en: "exhaust velocity when braking"}
+    unite: "km/s"
+    expression: "{moteur.rapport_ejection_a3} * {trajet.vitesse_pointe}"
+  - id: masse_croisiere
+    nom: {fr: "masse en vol libre", en: "mass while coasting"}
+    unite: "Gt"
+    expression: "{arche.masse_finale} * exp({trajet.vitesse_pointe} / u3)"
+  - id: masse_fin_a1
+    nom: {fr: "masse à la fin de A1", en: "mass at the end of A1"}
+    unite: "Gt"
+    expression: "masse_croisiere * {trajet.vitesse_pointe} / v1"
+  - id: masse_initiale
+    nom: {fr: "masse au départ", en: "mass at departure"}
+    unite: "Gt"
+    expression: "masse_fin_a1 * exp(v1 / u1)"
+  - id: debit1
+    nom: {fr: "matière éjectée par seconde en A1", en: "matter ejected per second in A1"}
+    unite: "t/s"
+    expression: "2 * {moteur.puissance} / u1**2"
+  - id: debit3
+    nom: {fr: "matière éjectée par seconde au freinage", en: "matter ejected per second when braking"}
+    unite: "t/s"
+    expression: "2 * {moteur.puissance} / u3**2"
+  - id: a2
+    nom: {fr: "accélération en A2", en: "acceleration in A2"}
+    unite: "km/s/an"
+    expression: "2 * {moteur.puissance} / (masse_fin_a1 * v1)"
+  - id: t1
+    nom: {fr: "durée de A1", en: "duration of A1"}
+    unite: "an"
+    expression: "(masse_initiale - masse_fin_a1) / debit1"
+  - id: t2
+    nom: {fr: "durée de A2", en: "duration of A2"}
+    unite: "an"
+    expression: "({trajet.vitesse_pointe} - v1) / a2"
+  - id: t3
+    nom: {fr: "durée du freinage", en: "duration of braking"}
+    unite: "an"
+    expression: "(masse_croisiere - {arche.masse_finale}) / debit3"
+  - id: d1
+    nom: {fr: "distance de A1", en: "distance of A1"}
+    unite: "al"
+    expression: "u1 * t1 * (1 - (v1 / u1) / (masse_initiale / masse_fin_a1 - 1))"
+  - id: d2
+    nom: {fr: "distance de A2", en: "distance of A2"}
+    unite: "al"
+    expression: "(v1 + {trajet.vitesse_pointe}) / 2 * t2"
+  - id: d3
+    nom: {fr: "distance de freinage", en: "braking distance"}
+    unite: "al"
+    expression: "{trajet.vitesse_pointe} * t3 - u3 * t3 * (1 - ({trajet.vitesse_pointe} / u3) / (masse_croisiere / {arche.masse_finale} - 1))"
+  - id: temps_reduit
+    nom: {fr: "durée moteurs allumés, divisée par le carré de la vitesse de pointe", en: "engine-on time divided by the square of top speed"}
+    unite: ""
+    expression: "(t1 + t2 + t3) / {trajet.vitesse_pointe}**2"
+  - id: distance_reduite
+    nom: {fr: "distance moteurs allumés, divisée par le cube de la vitesse de pointe", en: "engine-on distance divided by the cube of top speed"}
+    unite: ""
+    expression: "(d1 + d2 + d3) / {trajet.vitesse_pointe}**3"
+sorties:
+  - id: duree
+    nom: {fr: "Durée du voyage", en: "Length of the voyage"}
+    unite: "an"
+    expression: "t1 + t2 + duree_vol_libre + t3"
+    parametre: trajet.duree
+    controle: {valeur: 1720, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: duree_a1
+    nom: {fr: "Première accélération (A1)", en: "First acceleration (A1)"}
+    unite: "an"
+    expression: "t1"
+    parametre: acceleration.duree_a1
+    controle: {valeur: 380, tolerance: 0.03, origine: parametre}
+    confiance: deduit
+  - id: duree_a2
+    nom: {fr: "Seconde accélération (A2)", en: "Second acceleration (A2)"}
+    unite: "an"
+    expression: "t2"
+    parametre: acceleration.duree_a2
+    controle: {valeur: 290, tolerance: 0.03, origine: parametre}
+    confiance: deduit
+  - id: duree_vol_libre
+    nom: {fr: "Vol libre, moteurs éteints", en: "Coasting, engines off"}
+    unite: "an"
+    expression: "distance_vol_libre / {trajet.vitesse_pointe}"
+    parametre: vol_libre.duree
+    controle: {valeur: 420, tolerance: 0.03, origine: parametre}
+    confiance: deduit
+  - id: duree_freinage
+    nom: {fr: "Freinage (A3)", en: "Braking (A3)"}
+    unite: "an"
+    expression: "t3"
+    parametre: freinage.duree
+    controle: {valeur: 630, tolerance: 0.03, origine: parametre}
+    confiance: source
+  - id: distance_acceleration
+    nom: {fr: "Distance pour accélérer", en: "Distance to speed up"}
+    unite: "al"
+    expression: "d1 + d2"
+    parametre: acceleration.distance
+    controle: {valeur: 2.75, tolerance: 0.03, origine: parametre}
+    confiance: deduit
+  - id: distance_vol_libre
+    nom: {fr: "Distance en vol libre", en: "Distance covered while coasting"}
+    unite: "al"
+    expression: "{trajet.distance} - d1 - d2 - d3"
+    parametre: vol_libre.distance_recalculee
+    controle: {valeur: 4.2, tolerance: 0.03, origine: parametre}
+    confiance: deduit
+  - id: distance_freinage
+    nom: {fr: "Distance pour freiner", en: "Distance to brake"}
+    unite: "al"
+    expression: "d3"
+    parametre: freinage.distance
+    controle: {valeur: 3.5, tolerance: 0.03, origine: parametre}
+    confiance: source
+  - id: masse_depart
+    nom: {fr: "Masse au départ", en: "Mass at departure"}
+    unite: "Gt"
+    expression: "masse_initiale"
+    parametre: arche.masse_depart
+    controle: {valeur: 400, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: masse_glace
+    nom: {fr: "Glace à emporter", en: "Ice to carry"}
+    unite: "Gt"
+    expression: "masse_initiale - {arche.masse_finale}"
+    parametre: bouclier_carburant.masse
+    controle: {valeur: 380, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: energie
+    nom: {fr: "Énergie fournie par les moteurs", en: "Energy supplied by the engines"}
+    unite: "YJ"
+    expression: "{moteur.puissance} * (t1 + t2 + t3)"
+    parametre: trajet.energie
+    controle: {valeur: 400, tolerance: 0.04, origine: parametre}
+    confiance: deduit
+  - id: acceleration_max
+    nom: {fr: "Plus forte accélération", en: "Strongest acceleration"}
+    unite: "km/s/an"
+    expression: "max(2 * {moteur.puissance} / u1 / masse_fin_a1, a2 * min(1, t2), 2 * {moteur.puissance} / u3 / {arche.masse_finale})"
+    parametre: acceleration.acceleration_fin_a1_recalculee
+    controle: {valeur: 8.9, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: poussee_max
+    nom: {fr: "Plus forte poussée", en: "Strongest thrust"}
+    unite: "Mtf"
+    expression: "max(2 * {moteur.puissance} / u1, 2 * {moteur.puissance} / v1 * min(1, t2), 2 * {moteur.puissance} / u3)"
+    parametre: moteur.poussee_a1
+    controle: {valeur: 2.4, tolerance: 0.03, origine: parametre}
+    confiance: deduit
+  - id: marge_mat
+    nom: {fr: "Marge du mât", en: "Margin of the mast"}
+    unite: ""
+    expression: "{mat.resistance_poutre} * {mat.nombre_poutres} / poussee_max"
+    controle: {valeur: 2.4, tolerance: 0.02, origine: documentation, lieu: "14"}
+    confiance: deduit
+  - id: generations
+    nom: {fr: "Générations à bord", en: "Generations on board"}
+    unite: ""
+    expression: "duree / {population.duree_generation}"
+    parametre: trajet.generations
+    controle: {valeur: 63, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: vitesse_optimale
+    nom: {fr: "Vitesse de pointe qui rend le voyage le plus court", en: "Top speed that makes the voyage shortest"}
+    unite: "km/s"
+    expression: "({trajet.distance} / (2 * (temps_reduit - distance_reduite)))**(1/3)"
+    controle: {valeur: 2758, tolerance: 0.005, origine: calcul}
+    confiance: deduit
+  - id: duree_minimale
+    nom: {fr: "Durée du voyage à cette vitesse", en: "Length of the voyage at that speed"}
+    unite: "an"
+    expression: "{trajet.distance} / vitesse_optimale + (temps_reduit - distance_reduite) * vitesse_optimale**2"
+    controle: {valeur: 1712, tolerance: 0.005, origine: calcul}
+    confiance: deduit
+  - id: vitesse_sans_vol_libre
+    nom: {fr: "Vitesse de pointe si les moteurs ne s'arrêtent jamais", en: "Top speed if the engines never stop"}
+    unite: "km/s"
+    expression: "({trajet.distance} / distance_reduite)**(1/3)"
+    controle: {valeur: 3566, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: duree_sans_vol_libre
+    nom: {fr: "Durée du voyage dans ce cas", en: "Length of the voyage in that case"}
+    unite: "an"
+    expression: "temps_reduit * vitesse_sans_vol_libre**2"
+    controle: {valeur: 1837, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+controles:
+  - attendu:
+      duree: {valeur: 937, tolerance: 0.01, parametre: proxima.duree}
+      duree_a1: {valeur: 176, tolerance: 0.02, parametre: proxima.duree_a1}
+      duree_a2: {valeur: 134, tolerance: 0.02, parametre: proxima.duree_a2}
+      duree_vol_libre: {valeur: 336, tolerance: 0.02, parametre: proxima.duree_b}
+      duree_freinage: {valeur: 291, tolerance: 0.02, parametre: proxima.duree_a3}
+      masse_depart: {valeur: 400, tolerance: 0.01, parametre: proxima.masse_depart}
+      energie: {valeur: 190, tolerance: 0.02, parametre: proxima.energie}
+      poussee_max: {valeur: 3.46, tolerance: 0.01, parametre: proxima.poussee_a1}
+      acceleration_max: {valeur: 13.1, tolerance: 0.01, parametre: proxima.acceleration_fin_a1}
+      marge_mat: {valeur: 1.7, tolerance: 0.03}
+      vitesse_optimale: {valeur: 2040, tolerance: 0.01, parametre: proxima.vitesse_pointe}
+      duree_minimale: {valeur: 937, tolerance: 0.01, parametre: proxima.duree}
+      vitesse_sans_vol_libre: {valeur: 2640, tolerance: 0.01, parametre: proxima_continu.vitesse_pointe}
+      duree_sans_vol_libre: {valeur: 1005, tolerance: 0.01, parametre: proxima_continu.duree}
+    choix: {destination: "proxima"}
+effets_visibles:
+  - {fr: "La frise du voyage s'étire ou se resserre ; ses quatre phases changent de longueur.", en: "The voyage timeline stretches or shrinks; its four phases change length."}
+  - {fr: "Le bouclier de glace du départ change de taille.", en: "The ice shield at departure changes size."}
+  - {fr: "Le mât plie si sa marge passe sous 1.", en: "The mast bends if its margin drops below 1."}
+calques_lies: [vitesse_du_voyage, distance_au_soleil, masse_au_fil_du_voyage, acceleration_du_voyage]
+limites: {fr: "Moteurs toujours à pleine puissance, sans pertes. Quand la durée de vol libre est négative, l'arche n'a pas la place d'accélérer puis de freiner : le voyage est impossible à cette vitesse.", en: "Engines always at full power, with no losses. When the coasting time is negative, the Ark has no room to speed up and then brake: the voyage is impossible at that speed."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["14-mission-et-trajectoire.md#le-voyage-vers-epsilon-eridani", "14-mission-et-trajectoire.md#le-voyage-vers-proxima", "14-mission-et-trajectoire.md#les-lois-du-mouvement", "08-propulsion.md#les-chiffres-par-phase"]
+note: "Durée admise par l'auteur : mille à deux mille ans, et une dizaine d'années-lumière. Le voyage vers Proxima est un recalcul du projet, avec un vol libre choisi par lui ; l'auteur donnait 980 ans et 2200 km/s sans vol libre. Vers Epsilon Eridani, 2760 km/s suffiraient pour arriver un peu plus tôt (1712 ans au lieu de 1720) en dépensant 15 % d'énergie de moins : calcul du projet. Plus forte poussée et plus forte accélération : la plus grande des trois phases. Celle de A1 l'emporte tant que moteur.rapport_ejection_a1 est sous 1 ; au-delà, c'est le début de A2, où le jet va à la vitesse de l'arche. Le facteur min(1, t2) écarte A2 quand sa durée est nulle."

@@ -1,0 +1,82 @@
+id: tenue_de_la_paroi
+nom: {fr: "Résistance de la paroi", en: "Strength of the wall"}
+question: {fr: "La coque vivante peut-elle porter son océan ?", en: "Can the living hull carry its ocean?"}
+resume: {fr: "La rotation donne du poids à la paroi et à l'océan, et ce poids tend la coque comme un cerceau. Le coefficient de sécurité dit combien de fois elle est plus solide que nécessaire.", en: "Spin gives weight to the wall and the ocean, and that weight stretches the hull like a hoop. The safety factor tells how many times stronger than needed it is."}
+domaine: paroi
+entrees:
+  - {id: paroi_perimetrique.epaisseur, min: 5, max: 150, unite: "m", pas: 1}
+  - {id: ocean.profondeur, min: 0, max: 100, unite: "m", pas: 1}
+  - {id: corps.rayon, min: 500, max: 20000, unite: "m", pas: 100}
+  - {id: corps.pesanteur_sol, min: 1, max: 25, unite: "m/s²", pas: 0.1}
+  - {id: paroi.densite, min: 300, max: 2000, unite: "kg/m³", pas: 10}
+  - {id: paroi.surpression, min: 0, max: 3, unite: "bar", pas: 0.1}
+  - {id: toron.resistance_traction, min: 50, max: 5000, unite: "MPa", pas: 10}
+intermediaires:
+  - id: part_bois
+    nom: {fr: "part de la paroi en bois plein", en: "share of solid wood in the wall"}
+    unite: ""
+    expression: "{paroi_perimetrique.nombre_rangs} * pi / 4 * ({toron.diametre}**2 - {toron.diametre_canal}**2) / {toron.diametre} / 50"
+  - id: part_canaux
+    nom: {fr: "part de la paroi en canaux pleins d'eau", en: "share of water-filled channels in the wall"}
+    unite: ""
+    expression: "{paroi_perimetrique.nombre_rangs} * pi / 4 * {toron.diametre_canal}**2 / {toron.diametre} / 50"
+  - id: epaisseur_bois
+    nom: {fr: "épaisseur de bois plein équivalente", en: "equivalent thickness of solid wood"}
+    unite: "m"
+    expression: "part_bois * {paroi_perimetrique.epaisseur}"
+  - id: contrainte_bois
+    nom: {fr: "traction dans le bois, torons creux", en: "tension in the wood, hollow ropes"}
+    unite: "MPa"
+    expression: "{corps.pesanteur_sol} * ({paroi.densite} * epaisseur_bois + 1000 * part_canaux * {paroi_perimetrique.epaisseur} + 1000 * {ocean.profondeur}) * {corps.rayon} / epaisseur_bois"
+sorties:
+  - id: masse_surfacique
+    nom: {fr: "Masse de paroi par mètre carré de sol", en: "Wall mass per square metre of ground"}
+    unite: "t/m²"
+    expression: "{paroi.densite} * {paroi_perimetrique.epaisseur}"
+    parametre: paroi.masse_surfacique
+    controle: {valeur: 40, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: contrainte_poids
+    nom: {fr: "Traction due au poids de la paroi et de l'océan", en: "Tension due to the weight of wall and ocean"}
+    unite: "MPa"
+    expression: "{corps.pesanteur_sol} * (masse_surfacique + 1000 * {ocean.profondeur}) * {corps.rayon} / {paroi_perimetrique.epaisseur}"
+    parametre: paroi_perimetrique.contrainte
+    controle: {valeur: 64, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: contrainte_air
+    nom: {fr: "Traction due à la pression de l'air", en: "Tension due to air pressure"}
+    unite: "MPa"
+    expression: "{paroi.surpression} * {corps.rayon} / {paroi_perimetrique.epaisseur}"
+    parametre: paroi_perimetrique.contrainte_air
+    controle: {valeur: 10, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: coefficient_securite
+    nom: {fr: "Coefficient de sécurité, air non compté", en: "Safety factor, air not counted"}
+    unite: ""
+    expression: "{toron.resistance_traction} / contrainte_poids"
+    parametre: paroi_perimetrique.coefficient_securite
+    controle: {valeur: 6, tolerance: 0.06, origine: parametre}
+    confiance: source
+  - id: coefficient_reel
+    nom: {fr: "Coefficient de sécurité, torons creux et air comptés", en: "Safety factor, hollow ropes and air counted"}
+    unite: ""
+    expression: "{toron.resistance_traction} / (contrainte_bois + {paroi.surpression} * {corps.rayon} / epaisseur_bois)"
+    controle: {valeur: 4, tolerance: 0.02, origine: documentation, lieu: "paroi-c12"}
+    confiance: deduit
+  - id: rayon_rupture
+    nom: {fr: "Rayon auquel la paroi céderait", en: "Radius at which the wall would fail"}
+    unite: "km"
+    expression: "{toron.resistance_traction} * {paroi_perimetrique.epaisseur} / ({corps.pesanteur_sol} * (masse_surfacique + 1000 * {ocean.profondeur}) + {paroi.surpression})"
+    controle: {valeur: 27.11, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+effets_visibles:
+  - {fr: "La paroi s'épaissit ou s'amincit sur la coupe.", en: "The wall gets thicker or thinner in the cutaway."}
+  - {fr: "La couleur de contrainte change ; la coque vire au rouge quand le coefficient passe sous 1.", en: "The stress colour changes; the hull turns red when the factor drops below 1."}
+calques_lies: [contraintes_structure, marge_securite]
+limites: {fr: "La contrainte est supposée la même dans toute l'épaisseur. Ni fluage, ni vibrations, ni défauts.", en: "Stress is assumed uniform through the thickness. No creep, vibration or defects."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["03-paroi-et-structure.md#les-chiffres"]
+note: "L'auteur demande un coefficient de 6 ; ses données donnent 6,3. Il ne compte ni l'air ni le vide des canaux : en les comptant, on tombe à 4 (paroi-c12). Le 50 des intermédiaires est l'épaisseur de référence en mètres, à laquelle répondent les dix rangs."

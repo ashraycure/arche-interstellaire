@@ -1,0 +1,41 @@
+id: travail_commun
+nom: {fr: "Faire tourner l'arche", en: "Keeping the Ark running"}
+question: {fr: "Combien faut-il de bras pour entretenir un monde ?", en: "How many hands does it take to maintain a world?"}
+resume: {fr: "Le travail d'entretien ne dépend pas du nombre d'habitants. Moins ils sont nombreux, moins il reste de temps à chacun.", en: "Maintenance work does not depend on the number of inhabitants. The fewer there are, the less time is left for each."}
+domaine: vie
+entrees:
+  - {id: population.effectif, min: 5000, max: 1000000, unite: "hab", pas: 1000}
+  - {id: population.part_actifs, min: 20, max: 90, unite: "%", pas: 1}
+  - {id: population.compartiment_effectif, min: 100, max: 20000, unite: "hab", pas: 100}
+  - {id: population.compartiments_nombre, min: 1, max: 12, unite: "", pas: 1}
+intermediaires: []
+sorties:
+  - id: charge
+    nom: {fr: "Personnes nécessaires à plein temps", en: "Full-time people needed"}
+    unite: "hab"
+    expression: "{population.compartiments_nombre} * {population.compartiment_effectif}"
+    parametre: population.charge_travail
+    controle: {valeur: 15000, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: part_commune
+    nom: {fr: "Part du travail des actifs qui y passe", en: "Share of the workers' time it takes"}
+    unite: "%"
+    expression: "charge / ({population.part_actifs} * {population.effectif})"
+    parametre: population.part_travail_communautaire
+    controle: {valeur: 45, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: effectif_limite
+    nom: {fr: "Population au-dessous de laquelle tous les actifs y passent", en: "Population below which all workers are needed"}
+    unite: "hab"
+    expression: "charge / {population.part_actifs}"
+    controle: {valeur: 22390, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+effets_visibles: []
+calques_lies: []
+limites: {fr: "Charge de travail fixée par l'auteur en 2021, sans compter les phases où les moteurs tournent. Au-delà de 100 %, il n'y a pas assez d'actifs.", en: "Workload set by the author in 2021, not counting the phases when the engines run. Above 100%, there are not enough workers."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 3
+documents: ["17-population-et-vie-a-bord.md#la-charge-commune"]
+note: "L'auteur fixe à 25 000 la population minimale de fonctionnement pour 10 000 temps pleins (vie-c02)."

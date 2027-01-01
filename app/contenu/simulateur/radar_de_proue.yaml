@@ -1,0 +1,60 @@
+id: radar_de_proue
+nom: {fr: "Voir venir", en: "Seeing it coming"}
+question: {fr: "De quelle distance le radar repère-t-il un obstacle ?", en: "From how far does the radar spot an obstacle?"}
+resume: {fr: "Un radar d'un mégawatt voit un corps d'un mètre à plus de quinze millions de kilomètres. L'arche les parcourt en une heure et demie.", en: "A one-megawatt radar sees a one-metre body more than fifteen million kilometres away. The Ark covers that in an hour and a half."}
+domaine: protection
+entrees:
+  - {id: radar.puissance, min: 0.001, max: 10000, unite: "MW", pas: 0.1}
+  - {id: radar.diametre, min: 1, max: 5000, unite: "m", pas: 1}
+  - {id: radar.longueur_onde, min: 0.1, max: 100000, unite: "µm", pas: 0.1}
+  - {id: trajet.vitesse_pointe, min: 10, max: 30000, unite: "km/s", pas: 10}
+variables:
+  - id: surface_cible
+    nom: {fr: "surface de la cible", en: "area of the target"}
+    unite: "cm²"
+    min: 0.0001
+    max: 100000000
+    defaut: 1
+    origine: choix
+  - id: signal_minimal
+    nom: {fr: "plus faible signal perçu", en: "weakest signal detected"}
+    unite: "W"
+    min: 1.0e-24
+    max: 1.0e-09
+    defaut: 1.0e-15
+    origine: source
+intermediaires: []
+sorties:
+  - id: gain
+    nom: {fr: "Gain de l'antenne", en: "Antenna gain"}
+    unite: ""
+    expression: "(pi * {radar.diametre} / {radar.longueur_onde})**2"
+    controle: {valeur: 3.948e+17, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: portee
+    nom: {fr: "Distance de détection", en: "Detection range"}
+    unite: "km"
+    expression: "({radar.puissance} * gain**2 * {radar.longueur_onde}**2 * surface_cible / (signal_minimal * (4*pi)**3))**0.25"
+    parametre: radar.portee_1cm2
+    controle: {valeur: 3000000, tolerance: 0.45, origine: parametre}
+    confiance: deduit
+  - id: preavis
+    nom: {fr: "Temps avant le choc", en: "Time before impact"}
+    unite: "h"
+    expression: "portee / {trajet.vitesse_pointe}"
+    controle: {valeur: 0.155, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+controles:
+  - attendu:
+      portee: {valeur: 30000000, tolerance: 0.45, parametre: radar.portee_1m2}
+    variables: {surface_cible: 10000}
+effets_visibles:
+  - {fr: "Le faisceau du radar s'allonge devant la proue, hors échelle.", en: "The radar beam stretches ahead of the bow, not to scale."}
+calques_lies: [portee_du_radar]
+limites: {fr: "Conditions idéales : vide, aucun parasite, cible qui renvoie tout.", en: "Ideal conditions: vacuum, no noise, a target that reflects everything."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["12-protection-et-risques.md#le-radar-de-proue"]
+note: "L'auteur arrondit le gain à 1e18 alors que sa formule donne 4e17 ; la portée calculée est donc de 1,7 million de km pour 1 cm², au lieu des 3 qu'il écrit. Écart relevé dans protection-c11."

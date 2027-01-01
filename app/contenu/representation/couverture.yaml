@@ -1,0 +1,34 @@
+# Éléments actuels de la nomenclature que la maquette ne montre pas, et pourquoi. La compilation vérifie qu'un élément actuel
+# est soit représenté par une pièce (ou par ses parties), soit dans cette liste, jamais les deux.
+# raison : non_materiel | sans_cote (place ou taille inconnue) | cache (à l'intérieur d'une autre pièce : étape des coupes)
+#          | trop_petit (texture ou détail) | confondu (même surface qu'une autre pièce) | plus_tard (cotes connues, hors des formes simples)
+absents:
+  - {element: fusion, raison: non_materiel, texte: "réaction, pas un objet"}
+  - {element: evacuation_chaleur, raison: non_materiel, texte: "bilan et dispositif d'ensemble ; les passerelles en montrent la part visible"}
+  - {element: toron, raison: trop_petit, texte: "4,5 m de diamètre : rendu par les bourrelets de la matière de la coque"}
+  - {element: epiderme, raison: confondu, texte: "couche de 0,5 m, même surface que la face externe de la paroi"}
+  - {element: interparoi, raison: cache, texte: "vide entre les deux épaisseurs d'un fond, dans la tranche de la coupe"}
+  - {element: structure_carbone, raison: sans_cote, texte: "nappes dans l'épaisseur de la paroi, place non donnée"}
+  - {element: peigne, raison: cache, texte: "murs dans l'épaisseur de la paroi ; cotes connues, à montrer avec les coupes"}
+  - {element: cavalier, raison: trop_petit, texte: "dent d'un peigne"}
+  - {element: bots_arachneens, raison: trop_petit, texte: "robots de 10 kg, taille non donnée"}
+  - {element: sas, raison: sans_cote, texte: "ni dimension ni place précise"}
+  - {element: ballast, raison: cache, texte: "volume d'air sous la dalle d'une plate-forme ; hauteur connue, à montrer en coupe"}
+  - {element: compartiment_climatique, raison: non_materiel, texte: "région du volume, bornée par les voiles climatiques"}
+  - {element: atmosphere, raison: non_materiel, texte: "air du corps : rendu par le voile d'air, non par une pièce"}
+  - {element: centrale_fusion, raison: sans_cote, texte: "douze cylindres de 100 m sur 25, mais leur place le long de l'axe n'est pas donnée"}
+  - {element: arche_de_noe, raison: sans_cote, texte: "dans le Moyeu, sans plan"}
+  - {element: locaux_moyeu, raison: sans_cote, texte: "dans le Moyeu, sans plan"}
+  - {element: industrie, raison: sans_cote, texte: "dans le Moyeu, sans plan"}
+  - {element: alimentation, raison: non_materiel, texte: "culture d'algues dans la chemise d'eau, qui est représentée"}
+  - {element: recyclage, raison: sans_cote, texte: "dans le Moyeu, sans plan"}
+  - {element: memoire, raison: sans_cote, texte: "ni forme ni place"}
+  - {element: tuyere_magnetique, raison: sans_cote, texte: "forme et taille non données ; comprise dans l'alvéole du moteur"}
+  - {element: cone_danger, raison: non_materiel, texte: "région de l'espace devant l'arche"}
+  - {element: cone_ombre, raison: non_materiel, texte: "volume protégé du rayonnement ; candidat à un calque"}
+  - {element: risques, raison: non_materiel, texte: "sujet, pas un objet"}
+  - {element: poupe, raison: non_materiel, texte: "région arrière de l'arche"}
+  - {element: navette, raison: sans_cote, texte: "longueurs connues, mais ni quai ni place sur le mât ne sont cotés"}
+  - {element: sonde, raison: plus_tard, texte: "objets de 10 m, à des milliers de kilomètres de l'arche"}
+  - {element: communications, raison: sans_cote, texte: "émetteur à la pointe arrière du mât, taille non donnée"}
+  - {element: pilotage, raison: non_materiel, texte: "fonction ; la salle de commande n'a ni cote ni place"}

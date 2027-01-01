@@ -1,0 +1,93 @@
+id: energie_du_voyage_et_de_la_vie
+nom: {fr: "Voyager ou vivre", en: "Travelling or living"}
+question: {fr: "Qu'est-ce qui coûte le plus : bouger ou vivre ?", en: "What costs more: moving or living?"}
+resume: {fr: "Lancer et arrêter l'arche demande cent mille fois plus d'énergie que mille ans de vie à bord.", en: "Launching and stopping the Ark takes a hundred thousand times more energy than a thousand years of life on board."}
+domaine: energie
+entrees:
+  - {id: moteur.puissance, min: 0.01, max: 1000, unite: "PW", pas: 0.1}
+  - {id: trajet.duree_propulsee, min: 10, max: 10000, unite: "an", pas: 10}
+  - {id: source_lumineuse.puissance, min: 1, max: 1000, unite: "GW", pas: 5}
+  - {id: centrale_fusion.debit_carburant, min: 0.1, max: 10, unite: "g/s", pas: 0.1}
+  - {id: fusion.masse_deuterium_acceleration, min: 0.1, max: 20, unite: "Gt", pas: 0.1}
+choix:
+  - id: destination
+    nom: {fr: "destination", en: "destination"}
+    defaut: epsilon_eridani
+    options:
+      - id: epsilon_eridani
+        nom: {fr: "Epsilon Eridani", en: "Epsilon Eridani"}
+        parametres: {}
+      - id: proxima
+        nom: {fr: "Proxima", en: "Proxima"}
+        parametres: {trajet.duree_propulsee: "{proxima.duree_propulsee}"}
+intermediaires: []
+sorties:
+  - id: energie_moteurs
+    nom: {fr: "Énergie des moteurs pour tout le voyage", en: "Engine energy for the whole voyage"}
+    unite: "YJ"
+    expression: "{moteur.puissance} * {trajet.duree_propulsee}"
+    parametre: trajet.energie
+    controle: {valeur: 400, tolerance: 0.04, origine: parametre}
+    confiance: deduit
+  - id: energie_vie
+    nom: {fr: "Énergie de mille ans de vie à bord", en: "Energy for a thousand years of life on board"}
+    unite: "ZJ"
+    expression: "{source_lumineuse.puissance} * 1000 * an"
+    parametre: centrale_fusion.energie_millenaire
+    controle: {valeur: 4, tolerance: 0.02, origine: parametre}
+    confiance: source
+  - id: rapport
+    nom: {fr: "Nombre de fois plus pour voyager", en: "Times more for travelling"}
+    unite: ""
+    expression: "energie_moteurs / energie_vie"
+    parametre: centrale_fusion.rapport_propulsion
+    controle: {valeur: 100000, tolerance: 0.05, origine: parametre}
+    confiance: deduit
+  - id: secondes_de_soleil
+    nom: {fr: "Temps que met le Soleil à rayonner l'énergie du voyage", en: "Time the Sun takes to radiate the voyage's energy"}
+    unite: "s"
+    expression: "energie_moteurs / 3.828e26"
+    controle: {valeur: 1, tolerance: 0.1, origine: documentation, lieu: "14"}
+    confiance: deduit
+  - id: duree_de_vie_a_bord
+    nom: {fr: "Durée de vie à bord avec cette énergie", en: "Life on board with that energy"}
+    unite: "an"
+    expression: "energie_moteurs / {source_lumineuse.puissance} * {centrale_fusion.rendement}"
+    controle: {valeur: 69680000, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: carburant_par_an
+    nom: {fr: "Carburant brûlé par an pour la vie à bord", en: "Fuel burned per year for life on board"}
+    unite: "t/an"
+    expression: "{centrale_fusion.debit_carburant}"
+    parametre: centrale_fusion.consommation_annuelle
+    controle: {valeur: 30, tolerance: 0.06, origine: parametre}
+    confiance: deduit
+  - id: carburant_mille_ans
+    nom: {fr: "Carburant brûlé en mille ans", en: "Fuel burned in a thousand years"}
+    unite: "kt"
+    expression: "{centrale_fusion.debit_carburant} * 1000 * an"
+    parametre: centrale_fusion.consommation_millenaire
+    controle: {valeur: 30, tolerance: 0.06, origine: parametre}
+    confiance: deduit
+  - id: autonomie
+    nom: {fr: "Durée de vie à bord sur un centième du carburant des moteurs", en: "Life on board on one hundredth of the engines' fuel"}
+    unite: "an"
+    expression: "0.01 * {fusion.masse_deuterium_acceleration} / {centrale_fusion.debit_carburant}"
+    controle: {valeur: 700000, tolerance: 0.06, origine: documentation, lieu: "centrale_fusion.autonomie_marge, note"}
+    confiance: deduit
+controles:
+  - attendu:
+      autonomie: {valeur: 5000000, tolerance: 0.06, parametre: centrale_fusion.autonomie_marge}
+    entrees: {fusion.masse_deuterium_acceleration: 15}
+  - attendu:
+      energie_moteurs: {valeur: 190, tolerance: 0.01, parametre: proxima.energie}
+    choix: {destination: "proxima"}
+effets_visibles: []
+calques_lies: [energie_par_phase]
+limites: {fr: "Les centrales de bord perdent un tiers de l'énergie, compté seulement dans la durée de vie tirée de l'énergie du voyage. Le carburant brûlé ne suit pas la lumière choisie : il se règle à part.", en: "The on-board plants waste a third of the energy, counted only in the time of life drawn from the voyage's energy. The fuel burned does not follow the chosen light: it is set separately."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["11-energie-et-chaleur.md#ce-que-cela-coûte-en-carburant", "11-energie-et-chaleur.md#comparé-au-voyage", "14-mission-et-trajectoire.md#ce-que-coûte-la-vitesse"]
+note: "Puissance du Soleil, 3,828e26 W : donnée usuelle, hors sources. Un gramme par seconde fait 31,6 t par an, que l'auteur arrondit à 30. Il comptait 5 millions d'années en 2012, avec 15 Gt de carburant de fusion ; les 2,3 Gt de deutérium de 2026 en donnent 0,7."

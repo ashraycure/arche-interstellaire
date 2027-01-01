@@ -1,0 +1,54 @@
+id: pluie_et_fleuve
+nom: {fr: "La pluie et le fleuve", en: "Rain and river"}
+question: {fr: "Combien doit-il pleuvoir pour alimenter l'Euphrate ?", en: "How much must it rain to feed the Euphrates?"}
+resume: {fr: "Toute l'eau du fleuve est tombée en pluie. Évaporer cette eau consomme une bonne part de la lumière reçue.", en: "All the water in the river fell as rain. Evaporating it takes a good share of the incoming light."}
+domaine: climat
+entrees:
+  - {id: reseau_fluvial.debit, min: 0.5, max: 200, unite: "m³/s", pas: 0.5}
+  - {id: corps.rayon, min: 500, max: 10000, unite: "m", pas: 100}
+  - {id: corps.longueur, min: 1000, max: 20000, unite: "m", pas: 100}
+intermediaires: []
+sorties:
+  - id: pluie_moyenne
+    nom: {fr: "Pluie moyenne par an", en: "Average rainfall per year"}
+    unite: "m"
+    expression: "{reseau_fluvial.debit} * an / (2 * pi * {corps.rayon} * {corps.longueur})"
+    parametre: atmosphere.precipitations_moyennes
+    controle: {valeur: 2, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: pluie_max
+    nom: {fr: "Pluie par an au plus humide, à l'est du voile de 0°", en: "Yearly rainfall at the wettest place, east of the 0° veil"}
+    unite: "m"
+    expression: "pluie_moyenne / 0.414"
+    parametre: atmosphere.precipitations_max
+    controle: {valeur: 4.8, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: puissance_evaporation
+    nom: {fr: "Puissance prise par l'évaporation", en: "Power taken by evaporation"}
+    unite: "GW"
+    expression: "{reseau_fluvial.debit} * 1000 * 2.45e6"
+    controle: {valeur: 49, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: part_lumiere
+    nom: {fr: "Part de la puissance lumineuse", en: "Share of the light power"}
+    unite: "%"
+    expression: "puissance_evaporation / {source_lumineuse.puissance}"
+    controle: {valeur: 39.2, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: renouvellement_ocean
+    nom: {fr: "Temps pour faire passer tout l'océan par le fleuve", en: "Time for the whole ocean to pass through the river"}
+    unite: "an"
+    expression: "{arche.masse_eau_oceanique} / (1000 * {reseau_fluvial.debit})"
+    controle: {valeur: 5.545, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+effets_visibles:
+  - {fr: "La pluie et le débit du fleuve augmentent ou diminuent.", en: "Rain and river flow increase or decrease."}
+calques_lies: [pluie, pluie_du_schema]
+references: [source_lumineuse.puissance]
+limites: {fr: "Suppose que toute la pluie rejoint le fleuve. Le mécanisme de la pluie n'est pas arrêté par l'auteur. Au-delà de 100 %, la lumière ne suffit pas à évaporer l'eau : c'est impossible.", en: "Assumes all rain ends up in the river. The author has not settled how the rain is made. Above 100%, there is not enough light to evaporate the water: it is impossible."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 3
+documents: ["07-climat-et-vivant.md#7-la-pluie", "05-carte-interieure.md#leuphrate"]
+note: "0,414 est la moyenne du profil de pluie par longitude (compartiment_climatique.profil_precipitations). 2,45 MJ par kilogramme évaporé : donnée usuelle, hors sources."

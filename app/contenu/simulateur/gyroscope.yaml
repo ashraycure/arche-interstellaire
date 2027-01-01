@@ -1,0 +1,65 @@
+id: gyroscope
+nom: {fr: "Pousser une arche qui tourne", en: "Pushing a spinning ark"}
+question: {fr: "Que se passe-t-il si la poussée est mal placée ?", en: "What happens if the thrust is off-centre?"}
+resume: {fr: "Le corps est un énorme gyroscope. Une poussée inclinée, appliquée loin du centre de masse, fait tourner lentement son axe comme celui d'une toupie.", en: "The body is a huge gyroscope. A tilted thrust, applied away from the centre of mass, slowly swings its axis like a spinning top."}
+domaine: geometrie
+entrees:
+  - {id: moteur.poussee_a1, min: 0, max: 20, unite: "Mtf", pas: 0.1}
+  - {id: arche.position_centre_masse_a1, min: 0, max: 10000, unite: "m", pas: 100}
+  - {id: corps.vitesse_angulaire, min: 0.005, max: 0.2, unite: "rad/s", pas: 0.001}
+  - {id: corps.moment_inertie, min: 1.0e+19, max: 2.0e+21, unite: "kg·m²"}
+variables:
+  - id: inclinaison
+    nom: {fr: "inclinaison de la poussée", en: "tilt of the thrust"}
+    unite: "°"
+    min: 0
+    max: 10
+    defaut: 1
+    origine: choix
+  - id: decalage
+    nom: {fr: "décalage de la poussée par rapport à l'axe", en: "offset of the thrust from the axis"}
+    unite: "m"
+    min: 0
+    max: 500
+    defaut: 0
+    origine: choix
+intermediaires:
+  - id: moment_cinetique
+    nom: {fr: "moment cinétique", en: "angular momentum"}
+    unite: ""
+    expression: "{corps.moment_inertie} * {corps.vitesse_angulaire}"
+sorties:
+  - id: moment
+    nom: {fr: "Moment de la poussée, en newtons-mètres", en: "Torque from the thrust, in newton-metres"}
+    unite: ""
+    expression: "{moteur.poussee_a1} * ({arche.position_centre_masse_a1} * sin(inclinaison) + decalage * cos(inclinaison))"
+    controle: {valeur: 2588000000000, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: precession_par_jour
+    nom: {fr: "Dérive de l'axe par jour", en: "Axis drift per day"}
+    unite: "°"
+    expression: "moment / moment_cinetique * 86400"
+    controle: {valeur: 0.8318, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: tour_precession
+    nom: {fr: "Durée d'un tour complet de l'axe", en: "Time for the axis to sweep a full circle"}
+    unite: "j"
+    expression: "2 * pi * moment_cinetique / max(moment, 1)"
+    controle: {valeur: 432.8, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: energie_rotation
+    nom: {fr: "Énergie de la rotation", en: "Energy stored in the spin"}
+    unite: "EJ"
+    expression: "{corps.moment_inertie} * {corps.vitesse_angulaire}**2 / 2"
+    controle: {valeur: 0.3388, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+effets_visibles:
+  - {fr: "L'axe de l'arche décrit un cône.", en: "The axis of the Ark traces a cone."}
+calques_lies: [centre_de_masse]
+limites: {fr: "Corps rigide, poussée transmise en un point au centre du corps. Les jets de correction ne sont pas comptés.", en: "Rigid body, thrust passed on at one point at the centre of the body. Correction jets are not included."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["02-geometrie-et-rotation.md#larche-est-un-gyroscope", "09-corolle-mat-et-palier.md#diriger-la-poussée"]
+note: "L'auteur décrit l'effet sans le chiffrer ; les sorties sont calculées par le projet."

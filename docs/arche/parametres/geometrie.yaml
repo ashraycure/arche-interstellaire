@@ -640,8 +640,8 @@ parametres:
   - id: corps.moment_inertie
     nom: "moment d'inertie du corps"
     element: corps
-    valeur: "3,5e20 kg·m²"
-    unite: ""
+    valeur: 3.5e+20
+    unite: "kg·m²"
     precision: ordre_de_grandeur
     confiance: source
     etat: actuel
@@ -649,8 +649,8 @@ parametres:
     sources: [t49830828-003]
     note: "Pour comparaison, M R² = 5e20 et ½ M R² = 2,5e20 kg·m² pour 20 Gt."
     historique:
-      - {valeur: "3,9e20", unite: "", date: "2006-06", sources: [t8818961-017], note: "assimilé à un cylindre et deux disques ; 16 % de celui de la corolle"}
-      - {valeur: "2,5e20", unite: "", date: "2012-02", sources: [fs-3927736-004], note: "½ M r² avec 20 Gt et 5000 m, unité mal écrite"}
+      - {valeur: 3.9e+20, unite: "kg·m²", date: "2006-06", sources: [t8818961-017], note: "assimilé à un cylindre et deux disques ; 16 % de celui de la corolle"}
+      - {valeur: 2.5e+20, unite: "kg·m²", date: "2012-02", sources: [fs-3927736-004], note: "½ M r² avec 20 Gt et 5000 m, unité mal écrite"}
   - id: corps.duree_chute
     nom: "durée d'une chute libre, du centre jusqu'à l'ouverture du parachute à 500 m"
     element: corps

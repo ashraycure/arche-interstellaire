@@ -105,6 +105,17 @@ parametres:
       - {valeur: 60, unite: m, date: "2006-02 à 2006-08", sources: [t7764496-002, fs-671026-006], note: "compatible avec la plongée humaine"}
       - {valeur: 30, unite: m, date: "2006-08 à 2007-08", sources: [cs-22002-004, sp-article-fr-308, sp-c10918-006]}
       - {valeur: 24, unite: m, date: "2016-11 à 2017-05", sources: [fs-5749767-006, t49828372-003], note: "donnée comme version actuelle ; la coupe republiée en 2020 porte 25 m"}
+  - id: ocean.pression_fond
+    nom: pression au fond de l'océan, air compris
+    element: ocean
+    valeur: 3.5
+    unite: bar
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-015]
+    formule: "{atmosphere.pression_sol} + 1000 * g0 * {ocean.profondeur}"
+    note: "Les 4 bars de breche.pression_sous_ocean datent d'un océan de 30 m (t9842698-008), pour lequel ils sont justes."
   - id: ocean.rayon_surface
     nom: distance de l'axe à la surface de l'océan
     element: ocean

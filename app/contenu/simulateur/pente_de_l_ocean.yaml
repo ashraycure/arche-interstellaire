@@ -1,0 +1,77 @@
+id: pente_de_l_ocean
+nom: {fr: "L'océan penche", en: "The ocean tilts"}
+question: {fr: "Jusqu'où peut-on accélérer avant que les plates-formes ne touchent le fond ?", en: "How hard can the Ark accelerate before the platforms touch the bottom?"}
+resume: {fr: "Quand les moteurs poussent, l'eau monte à l'arrière et baisse à l'avant. Les hexagones flottants suivent la pente.", en: "When the engines push, water rises at the stern and drops at the bow. The floating hexagons follow the slope."}
+domaine: sol
+entrees:
+  - {id: acceleration.acceleration_fin_a1_recalculee, min: 0, max: 2000, unite: "km/s/an", pas: 0.1}
+  - {id: corps.longueur, min: 1000, max: 30000, unite: "m", pas: 100}
+  - {id: corps.pesanteur_sol, min: 1, max: 20, unite: "m/s²", pas: 0.1}
+  - {id: ocean.profondeur, min: 5, max: 100, unite: "m", pas: 1}
+  - {id: plateforme.tirant_eau, min: 1, max: 50, unite: "m", pas: 1}
+choix:
+  - id: voyage
+    nom: {fr: "voyage", en: "voyage"}
+    defaut: epsilon_eridani
+    options:
+      - id: epsilon_eridani
+        nom: {fr: "Epsilon Eridani", en: "Epsilon Eridani"}
+        parametres: {}
+      - id: proxima
+        nom: {fr: "Proxima", en: "Proxima"}
+        parametres: {acceleration.acceleration_fin_a1_recalculee: "{proxima.acceleration_fin_a1}"}
+intermediaires:
+  - id: pente
+    nom: {fr: "pente de l'eau", en: "slope of the water"}
+    unite: ""
+    expression: "{acceleration.acceleration_fin_a1_recalculee} / {corps.pesanteur_sol}"
+sorties:
+  - id: denivele
+    nom: {fr: "Écart de niveau entre les deux bouts", en: "Level difference between the two ends"}
+    unite: "m"
+    expression: "pente * {corps.longueur}"
+    parametre: ocean.denivele_max
+    controle: {valeur: 0.29, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: angle
+    nom: {fr: "Inclinaison de l'eau", en: "Tilt of the water"}
+    unite: "°"
+    expression: "atan(pente)"
+    controle: {valeur: 0.001647, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: acceleration_echouage
+    nom: {fr: "Accélération qui ferait racler les plates-formes", en: "Acceleration that would ground the platforms"}
+    unite: "m/s²"
+    expression: "2 * {corps.pesanteur_sol} * ({ocean.profondeur} - {plateforme.tirant_eau}) / {corps.longueur}"
+    parametre: ocean.acceleration_echouage
+    controle: {valeur: 0.0098, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: acceleration_fond_nu
+    nom: {fr: "Accélération qui découvrirait le fond", en: "Acceleration that would bare the ocean floor"}
+    unite: "m/s²"
+    expression: "2 * {corps.pesanteur_sol} * {ocean.profondeur} / {corps.longueur}"
+    parametre: ocean.acceleration_max_recalculee
+    controle: {valeur: 0.049, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: marge
+    nom: {fr: "Marge avant échouage", en: "Margin before grounding"}
+    unite: ""
+    expression: "acceleration_echouage / max({acceleration.acceleration_fin_a1_recalculee}, 1e-12)"
+    controle: {valeur: 34.78, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+controles:
+  - attendu:
+      denivele: {valeur: 0.42, tolerance: 0.02, parametre: ocean.denivele_max_proxima}
+      marge: {valeur: 23, tolerance: 0.03}
+    choix: {voyage: "proxima"}
+effets_visibles:
+  - {fr: "La surface de l'océan s'incline, grossie pour être visible.", en: "The ocean surface tilts, exaggerated to be visible."}
+  - {fr: "Les hexagones de proue touchent le fond au-delà de la limite.", en: "The bow hexagons touch the bottom beyond the limit."}
+calques_lies: [denivele_ocean]
+limites: {fr: "Eau au repos : ni vagues, ni temps de mise en équilibre. Le fond est supposé plat d'un bout à l'autre. Une accélération d'échouage négative veut dire que les plates-formes touchent le fond même à l'arrêt.", en: "Still water: no waves and no settling time. The bottom is taken as level from end to end. A negative grounding acceleration means the platforms touch the bottom even at rest."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["04-sol-et-ocean.md#mouvements-de-leau"]
+note: "L'auteur avait calculé 4 et 9 m de dénivelé en 2014, pour des accélérations dix à quarante fois plus fortes (sol-c07)."

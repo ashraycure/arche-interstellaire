@@ -1,0 +1,44 @@
+id: evacuer_l_arche
+nom: {fr: "Évacuer l'arche", en: "Evacuating the Ark"}
+question: {fr: "En combien de temps toute la population peut-elle descendre ?", en: "How long would it take for everyone to get off?"}
+resume: {fr: "Une douzaine de navettes et des centaines de trajets par an : il faut des mois pour débarquer une ville entière.", en: "A dozen shuttles and hundreds of trips a year: landing a whole town takes months."}
+domaine: liaisons
+entrees:
+  - {id: navette.debarquement_nombre, min: 1, max: 200, unite: "", pas: 1}
+  - {id: navette.debarquement_capacite, min: 1, max: 1000, unite: "", pas: 1}
+  - {id: navette.rotations, min: 1, max: 2000, unite: "", pas: 1}
+  - {id: population.effectif, min: 1000, max: 1000000, unite: "hab", pas: 1000}
+intermediaires: []
+sorties:
+  - id: duree
+    nom: {fr: "Durée de l'évacuation", en: "Duration of the evacuation"}
+    unite: "an"
+    expression: "{population.effectif} / ({navette.debarquement_nombre} * {navette.debarquement_capacite} * {navette.rotations}) * an"
+    controle: {valeur: 0.2083, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: voyageurs_par_jour
+    nom: {fr: "Personnes transportées par jour", en: "People carried per day"}
+    unite: "hab"
+    expression: "{navette.debarquement_nombre} * {navette.debarquement_capacite} * {navette.rotations} / 365.25"
+    controle: {valeur: 657.1, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: trajets
+    nom: {fr: "Nombre total de trajets", en: "Total number of trips"}
+    unite: ""
+    expression: "{population.effectif} / {navette.debarquement_capacite}"
+    controle: {valeur: 500, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+controles:
+  - attendu:
+      duree: {valeur: 1, tolerance: 0.2, parametre: repli.evacuation_navettes}
+    entrees: {navette.debarquement_capacite: 25}
+effets_visibles:
+  - {fr: "Le ballet des navettes s'accélère autour du mât.", en: "The dance of the shuttles around the mast speeds up."}
+calques_lies: []
+limites: {fr: "Toutes les navettes servent sans panne, et remontent à vide.", en: "All shuttles work without a breakdown, and return empty."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["18-liaisons-et-vaisseaux-annexes.md#les-navettes-atmosphériques", "16-arrivee.md#le-débarquement"]
+note: "L'auteur compte un an avec 25 personnes par navette ; avec la centaine de places écrite plus tard, deux mois et demi. Il annonce 3 à 5 ans pour que tous aient posé le pied sur la planète."

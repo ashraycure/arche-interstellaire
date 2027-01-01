@@ -1,0 +1,46 @@
+id: taille_de_l_essaim
+nom: {fr: "Partir à plusieurs", en: "Leaving together"}
+question: {fr: "Combien d'arches faut-il pour qu'une au moins arrive ?", en: "How many arks are needed for at least one to arrive?"}
+resume: {fr: "L'auteur compte une arche par siècle de voyage : les accidents finissent toujours par arriver.", en: "The author counts one ark per century of travel: accidents always happen in the end."}
+domaine: liaisons
+entrees:
+  - {id: flottille.ratio_alpha, min: 0.1, max: 10, unite: "", pas: 0.1}
+  - {id: trajet.duree, min: 10, max: 20000, unite: "an", pas: 10}
+  - {id: freinage.duree, min: 10, max: 5000, unite: "an", pas: 10}
+choix:
+  - id: destination
+    nom: {fr: "destination", en: "destination"}
+    defaut: epsilon_eridani
+    options:
+      - id: epsilon_eridani
+        nom: {fr: "Epsilon Eridani", en: "Epsilon Eridani"}
+        parametres: {}
+      - id: proxima
+        nom: {fr: "Proxima", en: "Proxima"}
+        parametres: {trajet.duree: "{proxima.duree}", freinage.duree: "{proxima.duree_a3}"}
+intermediaires: []
+sorties:
+  - id: nombre_depart
+    nom: {fr: "Arches au départ", en: "Arks at departure"}
+    unite: ""
+    expression: "{flottille.ratio_alpha} * {trajet.duree} / (100 * an)"
+    parametre: flottille.nombre_trajet_type
+    controle: {valeur: 18, tolerance: 0.05, origine: parametre}
+    confiance: deduit
+  - id: nombre_freinage
+    nom: {fr: "Arches gardées pour freiner", en: "Arks kept for braking"}
+    unite: ""
+    expression: "{flottille.ratio_alpha} * {freinage.duree} / (100 * an)"
+    parametre: flottille.nombre_freinage
+    controle: {valeur: 7, tolerance: 0.11, origine: parametre}
+    confiance: deduit
+effets_visibles:
+  - {fr: "Plusieurs arches volent côte à côte.", en: "Several arks fly side by side."}
+calques_lies: []
+limites: {fr: "Règle d'expérience, pas un calcul de probabilité. Arrondir au-dessus.", en: "A rule of thumb, not a probability calculation. Round up."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 3
+documents: ["18-liaisons-et-vaisseaux-annexes.md#voyager-en-essaim"]
+note: "La règle donne 17,2 et 6,3 ; l'auteur et la documentation arrondissent au-dessus, 18 et 7. L'application ne montre qu'une arche par défaut (flottille.representation)."

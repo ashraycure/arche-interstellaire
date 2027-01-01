@@ -1,0 +1,31 @@
+chapitre: {id: freinage, titre: {fr: "Freiner", en: "Braking"}}
+etapes:
+  - id: bascule
+    titre: {fr: "La corolle passe à l'avant", en: "The corolla moves to the bow"}
+    texte:
+      fr: "Pour freiner, il faut pousser vers l'avant. L'arche ne se retourne pas : vingt milliards de tonnes qui tournent sur elles-mêmes résistent à tout basculement. C'est donc la corolle qui change de bout, et la glace qui passe derrière. Le mouvement montré ici, celui d'un parapluie qui se retourne, et sa date, juste avant le freinage, sont des propositions de ce projet."
+      en: "To brake, the Ark must push forwards. It does not turn round: twenty billion tonnes of spinning body resist any tilting. So it is the corolla that changes ends, while the ice goes to the back. The movement shown here, like an umbrella turning inside out, and its date, just before braking, are this project's own suggestions."
+    element: corolle
+    vue:
+      position: {polaire: [3000, 47000, 80]}
+      cible: {polaire: [-6600, 0, 0]}
+      haut: axe
+      champ: 38
+      referentiel: fixe
+    etat: {date: 1090, moteurs: 0}
+    transition: {duree: 18, trajet: tour}
+
+  - id: freinage
+    titre: {fr: "Six siècles pour s'arrêter", en: "Six centuries to stop"}
+    texte:
+      fr: "An 1090 : la corolle se rallume, tournée vers l'étoile. Le freinage dure 630 ans et prend à lui seul la moitié de l'énergie du voyage. L'arche s'arrêtera quand la dernière glace sera partie. Elle ne se posera jamais : elle restera en orbite, et l'on continuera d'y vivre."
+      en: "Year 1090: the corolla lights up again, facing the star. Braking lasts 630 years and takes half the energy of the whole voyage. The Ark will stop when the last of the ice is gone. It will never land: it will stay in orbit, and people will go on living in it."
+    element: moteur
+    vue:
+      position: {polaire: [26500, 16500, 62]}
+      cible: {polaire: [-1400, 1800, -118]}
+      haut: axe
+      champ: 48
+      referentiel: fixe
+    etat: {date: 1090}
+    transition: {duree: 9, trajet: tour}

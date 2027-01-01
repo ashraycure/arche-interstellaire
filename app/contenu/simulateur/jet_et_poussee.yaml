@@ -1,0 +1,113 @@
+id: jet_et_poussee
+nom: {fr: "Vitesse du jet et poussée", en: "Exhaust velocity and thrust"}
+question: {fr: "Et si le jet était plus rapide ?", en: "What if the jet were faster?"}
+resume: {fr: "À puissance égale, un jet rapide consomme peu de matière mais pousse faiblement. Un jet lent pousse fort et vide les réserves.", en: "At equal power, a fast jet uses little matter but pushes weakly. A slow jet pushes hard and drains the reserves."}
+domaine: propulsion
+entrees:
+  - {id: moteur.vitesse_ejection_a1, min: 3, max: 100000, unite: "km/s", pas: 1}
+  - {id: moteur.puissance, min: 0.01, max: 1000, unite: "PW", pas: 0.1}
+  - {id: arche.masse_depart, min: 1, max: 1000, unite: "Gt", pas: 1}
+variables:
+  - id: vitesse_arche
+    nom: {fr: "vitesse de l'arche", en: "speed of the Ark"}
+    unite: "km/s"
+    min: 0
+    max: 5000
+    defaut: 0
+    origine: choix
+choix:
+  - id: phase
+    nom: {fr: "phase du voyage", en: "phase of the voyage"}
+    defaut: a1_debut
+    options:
+      - id: a1_debut
+        nom: {fr: "A1, départ", en: "A1, departure"}
+        parametres: {}
+      - id: a2_debut
+        nom: {fr: "A2, début", en: "A2, start"}
+        parametres: {moteur.vitesse_ejection_a1: "{moteur.vitesse_ejection_a2_debut}", arche.masse_depart: "{arche.masse_fin_a1}"}
+        variables: {vitesse_arche: "{acceleration.vitesse_fin_a1}"}
+      - id: a2_fin
+        nom: {fr: "A2, fin", en: "A2, end"}
+        parametres: {moteur.vitesse_ejection_a1: "{moteur.vitesse_ejection_a2_fin}", arche.masse_depart: "{arche.masse_vol_libre}"}
+        variables: {vitesse_arche: "{trajet.vitesse_pointe}"}
+      - id: a3_debut
+        nom: {fr: "A3, début du freinage", en: "A3, start of braking"}
+        parametres: {moteur.vitesse_ejection_a1: "{moteur.vitesse_ejection_a3}", arche.masse_depart: "{arche.masse_vol_libre}"}
+        variables: {vitesse_arche: -3000}
+intermediaires: []
+sorties:
+  - id: debit
+    nom: {fr: "Matière éjectée par seconde", en: "Matter ejected per second"}
+    unite: "t/s"
+    expression: "2 * {moteur.puissance} / {moteur.vitesse_ejection_a1}**2"
+    parametre: moteur.debit_a1
+    controle: {valeur: 27, tolerance: 0.02, origine: parametre}
+    confiance: source
+  - id: poussee
+    nom: {fr: "Poussée", en: "Thrust"}
+    unite: "Mtf"
+    expression: "2 * {moteur.puissance} / {moteur.vitesse_ejection_a1}"
+    parametre: moteur.poussee_a1
+    controle: {valeur: 2.4, tolerance: 0.03, origine: parametre}
+    confiance: source
+  - id: acceleration
+    nom: {fr: "Accélération de l'arche", en: "Acceleration of the Ark"}
+    unite: "km/s/an"
+    expression: "poussee / {arche.masse_depart}"
+    parametre: acceleration.acceleration_depart
+    controle: {valeur: 1.8, tolerance: 0.02, origine: parametre}
+    confiance: source
+  - id: matiere_par_an
+    nom: {fr: "Matière éjectée par an", en: "Matter ejected per year"}
+    unite: "Gt"
+    expression: "debit * an"
+    controle: {valeur: 0.8396, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: part_perdue
+    nom: {fr: "Part de l'énergie emportée par le jet", en: "Share of the energy carried off by the jet"}
+    unite: "%"
+    expression: "(1 - vitesse_arche / {moteur.vitesse_ejection_a1})**2"
+    controle: {valeur: 100, tolerance: 0.01, origine: calcul}
+    confiance: deduit
+  - id: puissance_par_moteur
+    nom: {fr: "Puissance de chaque moteur", en: "Power of each engine"}
+    unite: "GW"
+    expression: "{moteur.puissance} / {moteur.nombre}"
+    parametre: moteur.puissance_unitaire
+    controle: {valeur: 107, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: puissance_surfacique
+    nom: {fr: "Puissance par mètre carré de corolle", en: "Power per square metre of corolla"}
+    unite: "MW/m²"
+    expression: "{moteur.puissance} / {corolle.surface}"
+    parametre: corolle.densite_puissance
+    controle: {valeur: 49, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+controles:
+  - attendu:
+      debit: {valeur: 10.5, tolerance: 0.02, parametre: moteur.debit_a2_debut}
+      poussee: {valeur: 1.5, tolerance: 0.03, parametre: moteur.poussee_a2_debut}
+      acceleration: {valeur: 5.7, tolerance: 0.02, parametre: acceleration.acceleration_a2}
+      part_perdue: {valeur: 0, tolerance: 0.001}
+    choix: {phase: "a2_debut"}
+  - attendu:
+      debit: {valeur: 2.2, tolerance: 0.02, parametre: moteur.debit_a2_fin}
+      poussee: {valeur: 0.7, tolerance: 0.04, parametre: moteur.poussee_a2_fin}
+    choix: {phase: "a2_fin"}
+  - attendu:
+      debit: {valeur: 0.9, tolerance: 0.05, parametre: moteur.debit_a3}
+      poussee: {valeur: 0.4, tolerance: 0.08, parametre: moteur.poussee_a3}
+      acceleration: {valeur: 3.5, tolerance: 0.05, parametre: freinage.acceleration_debut}
+    choix: {phase: "a3_debut"}
+effets_visibles:
+  - {fr: "La longueur et la densité du jet changent.", en: "The length and density of the jet change."}
+  - {fr: "L'arche accélère plus ou moins vite.", en: "The Ark speeds up faster or slower."}
+calques_lies: [vitesse_du_gaz, densite_du_jet, poussee_par_petale]
+limites: {fr: "Toute la puissance passe dans le jet, sans perte en chaleur. Un moteur chimique donne 3 à 10 km/s, la fusion pure plus de 10 000. Au-delà de 100 %, le jet emporte aussi l'énergie que le carburant avait déjà en voyageant avec l'arche.", en: "All power goes into the jet, with no heat loss. A chemical engine gives 3 to 10 km/s, pure fusion more than 10,000. Above 100%, the jet also carries off the energy the fuel already had from travelling with the Ark."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["08-propulsion.md#les-chiffres-par-phase", "08-propulsion.md#un-jet-ralenti-exprès", "08-propulsion.md#pourquoi-éjecter-de-la-matière"]
+note: "Au freinage le jet part dans le sens de la marche : la vitesse de l'arche compte négativement dans la part d'énergie perdue, qui dépasse alors 100 %, parce que le jet emporte aussi l'énergie du carburant déjà lancé. L'accélération de freinage est donnée en valeur absolue."

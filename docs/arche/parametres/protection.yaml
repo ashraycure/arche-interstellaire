@@ -876,6 +876,17 @@ parametres:
     sources: [fs-5749767-006, fs-5752025-003, fs-1010703-023]
     formule: "{paroi.masse_surfacique} + 1000 * {ocean.profondeur}"
     note: "Six fois l'atmosphère terrestre, qui équivaut à 10 m d'eau, soit 10 t/m²."
+  - id: rayonnement.ecran_fonds
+    nom: "masse de matière entre l'espace et l'air, à travers un fond du corps"
+    element: risques
+    valeur: 13
+    unite: "t/m²"
+    confiance: deduit
+    etat: actuel
+    date: "2015-04"
+    sources: [sp-1316-049, sp-1316-052, t41618608-009]
+    formule: "{paroi.densite} * {paroi_radiale.nombre_epaisseurs} * {paroi_radiale.epaisseur_unitaire}"
+    note: "Traversée perpendiculaire, sans l'épiderme ni les pièces placées devant (glace, bouclier d'eau). Cinq fois moins que vers le sol, un peu plus que les 10 t/m² de l'atmosphère terrestre. Voir protection-q08."
   - id: rayonnement.ecran_moyeu
     nom: "masse de matière autour du Moyeu une fois séparé du corps"
     element: risques

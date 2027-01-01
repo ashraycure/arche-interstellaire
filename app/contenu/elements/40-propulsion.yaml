@@ -1,0 +1,54 @@
+# Le mât et tout ce qu'il porte : propulsion, boucliers, proue.
+elements:
+  - id: mat
+    nom: {fr: "Le mât", en: "The mast"}
+    resume: {fr: "Deux fuseaux de tubes de carbone, bout à bout sur l'axe. Il ne tourne pas, et porte la corolle et la glace.", en: "Two spindles of carbon tubes, end to end along the axis. It does not spin, and carries the corolla and the ice."}
+    parametres: [mat.longueur_fuseau, mat.nombre_poutres, mat.diametre_poutre]
+  - id: palier
+    nom: {fr: "Le palier", en: "The bearing"}
+    resume: {fr: "La pièce magnétique où le mât fixe pousse le corps qui tourne, sans le toucher.", en: "The magnetic joint where the fixed mast pushes the spinning body without touching it."}
+    parametres: [palier.diametre, palier.champ]
+  - id: cables
+    nom: {fr: "Les haubans", en: "The stays"}
+    resume: {fr: "Les câbles qui tiennent la corolle et la glace aux pointes du mât, comme le gréement d'un voilier.", en: "The cables holding the corolla and the ice to the tips of the mast, like the rigging of a sailing ship."}
+    parametres: [cables.haubans_corolle_nombre, cables.haubans_corolle_diametre_proxima, cables.contrainte]
+  - id: corolle
+    nom: {fr: "La corolle", en: "The corolla"}
+    resume: {fr: "L'ensemble des moteurs : douze pétales plats, évasés autour de l'axe.", en: "The whole set of engines: twelve flat petals flaring around the axis."}
+    parametres: [corolle.nombre_petales, corolle.surface, corolle.angle_axe]
+  - id: petale
+    nom: {fr: "Les pétales", en: "The petals"}
+    resume: {fr: "Des filets de câbles de six kilomètres, avec un moteur à chaque nœud.", en: "Nets of cable six kilometres long, with an engine at every knot."}
+    parametres: [petale.longueur, petale.petit_cote, petale.grand_cote, petale.nombre_hexagones]
+  - id: moteur
+    nom: {fr: "Les moteurs", en: "The engines"}
+    resume: {fr: "Près de cent mille alvéoles où des charges de fusion explosent une à une.", en: "Nearly a hundred thousand cells in which fusion charges explode one by one."}
+    parametres: [moteur.nombre, moteur.ouverture, moteur.puissance]
+  - id: bouclier_eau
+    nom: {fr: "Le bouclier d'eau", en: "The water shield"}
+    resume: {fr: "Une mince coque d'eau entre la corolle et le corps, qui arrête le rayonnement des moteurs.", en: "A thin shell of water between the corolla and the body, stopping the radiation from the engines."}
+    parametres: [bouclier_eau.epaisseur, bouclier_eau.surface]
+  - id: jupe
+    nom: {fr: "La jupe du bouclier d'eau", en: "The water shield skirt"}
+    resume: {fr: "La partie évasée du bouclier d'eau, autour de l'attache des pétales.", en: "The flared part of the water shield, around the base of the petals."}
+    parametres: [arche.rayon_bord_jupe, bouclier_eau.inclinaison_jupe]
+  - id: cone_arriere
+    nom: {fr: "Le cône du bouclier d'eau", en: "The water shield cone"}
+    resume: {fr: "La partie du bouclier d'eau qui se resserre sous les pétales.", en: "The part of the water shield that narrows beneath the petals."}
+    parametres: [bouclier_eau.surface_cone, bouclier_eau.inclinaison_cone]
+  - id: bouclier_carburant
+    nom: {fr: "Le bouclier de glace", en: "The ice shield"}
+    resume: {fr: "Une montagne de glace à l'avant : le carburant de tout le voyage, et une protection contre les poussières.", en: "A mountain of ice at the bow: the fuel for the whole voyage, and a shield against dust."}
+    parametres: [bouclier_carburant.masse, bouclier_carburant.longueur, bouclier_carburant.rayon_base]
+  - id: proue
+    nom: {fr: "Les télescopes de proue", en: "The bow telescopes"}
+    resume: {fr: "Douze grands miroirs posés sur la glace, tournés vers l'étoile visée.", en: "Twelve large mirrors resting on the ice, turned towards the target star."}
+    parametres: [proue.telescopes_nombre, proue.telescopes_diametre_trace]
+  - id: radar
+    nom: {fr: "Les radars de proue", en: "The bow radars"}
+    resume: {fr: "Des paraboles de deux cents mètres qui guettent les débris sur la route.", en: "Two-hundred-metre dishes watching for debris ahead."}
+    parametres: [radar.diametre, radar.nombre_dessine]
+  - id: sphere_metaux
+    nom: {fr: "La sphère des métaux", en: "The metals sphere"}
+    resume: {fr: "La réserve de métaux de l'arche, à la pointe du mât.", en: "The Ark's store of metals, at the tip of the mast."}
+    parametres: [arche.masse_sphere_metaux, proue.sphere_rayon]

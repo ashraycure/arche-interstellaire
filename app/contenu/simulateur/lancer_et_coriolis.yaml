@@ -1,0 +1,74 @@
+id: lancer_et_coriolis
+nom: {fr: "Lancer un ballon dans l'arche", en: "Throwing a ball inside the Ark"}
+question: {fr: "Un ballon file-t-il droit dans un monde qui tourne ?", en: "Does a ball fly straight in a spinning world?"}
+resume: {fr: "Tout ce qui bouge autour de l'axe est dévié, vers le haut ou vers le bas selon le sens. Le long de l'axe, rien ne se passe.", en: "Anything moving around the axis is deflected, up or down depending on its direction. Along the axis nothing happens."}
+domaine: geometrie
+entrees:
+  - {id: corps.periode_rotation, min: 30, max: 600, unite: "s", pas: 1}
+  - {id: corps.rayon, min: 200, max: 20000, unite: "m", pas: 100}
+variables:
+  - id: vitesse
+    nom: {fr: "vitesse du ballon", en: "speed of the ball"}
+    unite: "m/s"
+    min: 1
+    max: 100
+    defaut: 20
+    origine: choix
+  - id: distance
+    nom: {fr: "distance du tir", en: "distance of the throw"}
+    unite: "m"
+    min: 1
+    max: 300
+    defaut: 30
+    origine: choix
+  - id: hauteur
+    nom: {fr: "hauteur de lâcher", en: "drop height"}
+    unite: "m"
+    min: 0.5
+    max: 150
+    defaut: 5
+    origine: choix
+intermediaires:
+  - id: omega
+    nom: {fr: "vitesse angulaire", en: "angular speed"}
+    unite: "rad/s"
+    expression: "2 * pi / {corps.periode_rotation}"
+  - id: rayon_lacher
+    nom: {fr: "distance à l'axe au moment du lâcher", en: "distance from the axis at release"}
+    unite: "m"
+    expression: "{corps.rayon} - hauteur"
+sorties:
+  - id: acceleration_coriolis
+    nom: {fr: "Accélération de Coriolis", en: "Coriolis acceleration"}
+    unite: "m/s²"
+    expression: "2 * omega * vitesse"
+    controle: {valeur: 1.8, tolerance: 0.03, origine: documentation, lieu: "geometrie-c13"}
+    confiance: deduit
+  - id: part_pesanteur
+    nom: {fr: "Rapportée à la pesanteur du sol", en: "Compared with ground gravity"}
+    unite: "%"
+    expression: "acceleration_coriolis / (omega**2 * {corps.rayon})"
+    controle: {valeur: 18, tolerance: 0.03, origine: documentation, lieu: "geometrie-c13"}
+    confiance: deduit
+  - id: deviation_tir
+    nom: {fr: "Déviation en hauteur du tir", en: "Vertical deflection of the throw"}
+    unite: "m"
+    expression: "acceleration_coriolis * (distance / vitesse)**2 / 2"
+    controle: {valeur: 2, tolerance: 0.03, origine: documentation, lieu: "geometrie-c13"}
+    confiance: deduit
+  - id: decalage_chute
+    nom: {fr: "Décalage au sol d'un objet lâché", en: "Sideways shift of a dropped object"}
+    unite: "m"
+    expression: "{corps.rayon} * (sqrt({corps.rayon}**2 - rayon_lacher**2) / rayon_lacher - atan(sqrt({corps.rayon}**2 - rayon_lacher**2) / rayon_lacher))"
+    controle: {valeur: 0.15, tolerance: 0.05, origine: documentation, lieu: "geometrie-c09"}
+    confiance: deduit
+effets_visibles:
+  - {fr: "La trajectoire du ballon se courbe dans la vue intérieure.", en: "The path of the ball bends in the interior view."}
+calques_lies: [decalage_de_chute, vent_allege_ou_alourdi]
+limites: {fr: "Sans frottement de l'air, et pour un tir court devant le rayon et vif, de quelques secondes au plus. Un tir lent tourne avec le monde : sa déviation affichée est fausse.", en: "No air drag, and for throws that are short compared with the radius and fast, lasting a few seconds at most. For a slow throw the deflection shown is wrong."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["02-geometrie-et-rotation.md#coriolis"]
+note: "L'auteur écrit quelques millimètres pour le tir et 40 microns pour la chute ; ses propres données donnent 2 m et 15 cm (geometrie-c09, geometrie-c13). Le contrôle de la chute est le milieu de l'intervalle 0,1 à 0,2 m du registre."

@@ -1,0 +1,105 @@
+id: une_arche_plus_petite
+nom: {fr: "Changer la taille de l'arche", en: "Changing the size of the Ark"}
+question: {fr: "Et si l'arche était plus petite, ou plus grande ?", en: "What if the Ark were smaller, or larger?"}
+resume: {fr: "Chaque mètre de paroi, de terre et d'océan pèse. Le modèle redimensionne l'arche à pesanteur égale et recalcule l'épaisseur de coque et la masse.", en: "Every metre of wall, soil and ocean adds weight. The model resizes the Ark at equal gravity and recomputes hull thickness and mass."}
+domaine: geometrie
+entrees:
+  - {id: corps.rayon, min: 500, max: 7800, unite: "m", pas: 100}
+  - {id: corps.longueur, min: 1000, max: 30000, unite: "m", pas: 100}
+  - {id: paroi_perimetrique.coefficient_securite, min: 1.5, max: 10, unite: "", pas: 0.1}
+  - {id: arche.masse_rapport, min: 2, max: 100, unite: "", pas: 1}
+intermediaires:
+  - id: tension_admise
+    nom: {fr: "contrainte admise dans la paroi", en: "allowed stress in the wall"}
+    unite: "MPa"
+    expression: "{toron.resistance_traction} / {paroi_perimetrique.coefficient_securite}"
+  - id: rayon_reference
+    nom: {fr: "rayon de l'arche de la documentation", en: "radius of the documented Ark"}
+    unite: "m"
+    expression: "{corps.circonference} / (2 * pi)"
+  - id: epaisseur_pour_rayon
+    nom: {fr: "épaisseur pour ce rayon", en: "thickness for this radius"}
+    unite: "m"
+    expression: "g0 * 1000 * {ocean.profondeur} * {corps.rayon} / (tension_admise - g0 * {paroi.densite} * {corps.rayon})"
+  - id: epaisseur_reference
+    nom: {fr: "épaisseur pour le rayon de la documentation, au coefficient 6 de l'auteur", en: "thickness for the documented radius, with the author's safety factor of 6"}
+    unite: "m"
+    expression: "g0 * 1000 * {ocean.profondeur} * rayon_reference / ({toron.resistance_traction} / 6 - g0 * {paroi.densite} * rayon_reference)"
+  - id: rapport_surface
+    nom: {fr: "surface de coque rapportée à celle de la documentation", en: "hull area compared with the documented one"}
+    unite: ""
+    expression: "(2 * pi * {corps.rayon} * {corps.longueur} + 2 * {paroi_radiale.surface} * ({corps.rayon} / rayon_reference)**2) / {arche.surface_exterieure}"
+  - id: masse_parois
+    nom: {fr: "masse des parois", en: "mass of the walls"}
+    unite: "Gt"
+    expression: "{arche.masse_parois} * rapport_surface * epaisseur_pour_rayon / epaisseur_reference"
+  - id: masse_ocean
+    nom: {fr: "masse de l'océan et de ce qu'il porte", en: "mass of the ocean and its load"}
+    unite: "Gt"
+    expression: "{arche.masse_ocean} * 2 * pi * {corps.rayon} * {corps.longueur} / {corps.surface_sol}"
+  - id: masse_air
+    nom: {fr: "masse de l'air", en: "mass of the air"}
+    unite: "Gt"
+    expression: "{arche.masse_atmosphere} * {corps.rayon}**2 * {corps.longueur} / (rayon_reference * {corps.surface_sol} / (2 * pi))"
+sorties:
+  - id: horizon
+    nom: {fr: "Distance jusqu'au sol d'en face", en: "Distance to the ground overhead"}
+    unite: "km"
+    expression: "2 * {corps.rayon}"
+    parametre: corps.distance_antipode
+    controle: {valeur: 10, tolerance: 0.01, origine: parametre}
+    confiance: extrapole
+  - id: surface_sol
+    nom: {fr: "Surface du sol", en: "Ground area"}
+    unite: "km²"
+    expression: "2 * pi * {corps.rayon} * {corps.longueur}"
+    parametre: corps.surface_sol
+    controle: {valeur: 314, tolerance: 0.01, origine: parametre}
+    confiance: extrapole
+  - id: periode
+    nom: {fr: "Durée d'un tour pour garder 1 g", en: "Length of a turn to keep 1 g"}
+    unite: "s"
+    expression: "2 * pi * sqrt({corps.rayon} / g0)"
+    parametre: corps.periode_rotation
+    controle: {valeur: 142, tolerance: 0.01, origine: parametre}
+    confiance: extrapole
+  - id: epaisseur_paroi
+    nom: {fr: "Épaisseur de paroi nécessaire", en: "Wall thickness needed"}
+    unite: "m"
+    expression: "epaisseur_pour_rayon"
+    parametre: paroi_perimetrique.epaisseur
+    controle: {valeur: 50, tolerance: 0.12, origine: parametre}
+    confiance: extrapole
+  - id: masse_corps
+    nom: {fr: "Masse du corps", en: "Mass of the body"}
+    unite: "Gt"
+    expression: "masse_parois + masse_ocean + masse_air + {arche.masse_moyeu}"
+    parametre: arche.masse_corps
+    controle: {valeur: 20, tolerance: 0.02, origine: parametre}
+    confiance: extrapole
+  - id: masse_depart
+    nom: {fr: "Masse au départ", en: "Mass at departure"}
+    unite: "Gt"
+    expression: "masse_corps * {arche.masse_rapport}"
+    parametre: arche.masse_depart
+    controle: {valeur: 400, tolerance: 0.02, origine: parametre}
+    confiance: extrapole
+  - id: habitants
+    nom: {fr: "Habitants, à densité égale", en: "Inhabitants at the same density"}
+    unite: "hab"
+    expression: "{population.densite} * surface_sol"
+    parametre: population.effectif
+    controle: {valeur: 50000, tolerance: 0.01, origine: parametre}
+    confiance: extrapole
+effets_visibles:
+  - {fr: "Le corps change de taille et tourne plus ou moins vite.", en: "The body changes size and spins faster or slower."}
+  - {fr: "Le bouclier de glace grossit ou rétrécit.", en: "The ice shield grows or shrinks."}
+calques_lies: [distance_du_regard, contraintes_structure, masse_des_pieces]
+references: [corps.circonference, arche.surface_exterieure, paroi_radiale.surface, corps.surface_sol, population.densite]
+limites: {fr: "Règle d'échelle du projet, pas un calcul de l'auteur. L'océan garde 25 m de profondeur. Le Moyeu garde sa masse. La paroi est comptée comme du bois plein et la pression de l'air est ignorée : la marge réelle est plus faible. Une épaisseur ou une masse négative veut dire que la paroi ne peut plus se porter.", en: "A scaling rule by this project, not by the author. The ocean stays 25 m deep. The hub keeps its mass. The wall is treated as solid wood and air pressure is ignored: the real margin is smaller. A negative thickness or mass means the wall can no longer carry itself."}
+confiance: extrapole
+etat: pret
+manque: ""
+priorite: 1
+documents: ["02-geometrie-et-rotation.md#pourquoi-cette-forme-et-cette-taille", "10-masses-et-carburant.md#pourquoi-pas-une-arche-plus-légère", "15-principes-de-conception.md#trouver-la-bonne-taille"]
+note: "Avec le coefficient de sécurité 6 de l'auteur, la formule donne 45 m de paroi et non 50 : ses 50 m correspondent à un coefficient de 6,3 (03, « La résistance »). Au-delà d'environ 8,5 km de rayon, la paroi ne porte plus son propre poids avec ce coefficient : l'épaisseur calculée devient infinie puis négative, à afficher comme « impossible ». L'auteur a examiné un rayon de 1 km et l'a jugé insuffisant. Torons creux et pression de l'air : paroi-c12."

@@ -205,6 +205,8 @@ On se déplace vite, et l'on transporte les charges, dans des cabines suspendues
 
 Une quinzaine de kilomètres, c'est la moitié du tour de l'arche, qui en fait 31,4 [S corps.circonference].
 
+**On ne pèse pas le même poids dans les deux sens.** Le sol tourne déjà à environ 220 m/s [S corps.vitesse_tangentielle]. Une cabine lancée à 100 km/h vers l'est, avec la rotation, ajoute sa vitesse, et l'on y pèse 27 % de plus. Vers l'ouest, on pèse 24 % de moins [D transports_internes.pesanteur_vers_est, transports_internes.pesanteur_vers_ouest]. Du nord au sud, rien ne change. C'est un calcul du projet, l'auteur n'en parle pas.
+
 Les cabines peuvent s'accrocher en trains et changer de voie sans s'arrêter [S fs-4556507-030, t27342949-010]. Pour voyager, on prend une cabine au garage d'une station et on indique sa destination ; le système ramène ensuite la cabine vide [S transports_internes.usage]. Le système est rapide, ne prend pas de place au sol et évite les collisions [S t27342949-006].
 
 ### Le tracé

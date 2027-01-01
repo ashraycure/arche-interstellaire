@@ -1,0 +1,64 @@
+id: se_deplacer
+nom: {fr: "Traverser le monde", en: "Crossing the world"}
+question: {fr: "Combien de temps pour aller au bout de l'arche ?", en: "How long to reach the far end of the Ark?"}
+resume: {fr: "Des cabines suspendues mènent partout en moins d'un quart d'heure. Il n'y a pas de route.", en: "Hanging cabins reach everywhere in under a quarter of an hour. There are no roads."}
+domaine: vie
+entrees:
+  - {id: transports_internes.vitesse_max, min: 5, max: 1000, unite: "km/h", pas: 5}
+  - {id: corps.rayon, min: 500, max: 10000, unite: "m", pas: 100}
+  - {id: corps.longueur, min: 1000, max: 20000, unite: "m", pas: 100}
+  - {id: corps.rayon_col, min: 50, max: 2000, unite: "m", pas: 10}
+variables:
+  - id: vitesse_pieton
+    nom: {fr: "vitesse d'un marcheur", en: "walking speed"}
+    unite: "km/h"
+    min: 1
+    max: 12
+    defaut: 5
+    origine: choix
+intermediaires: []
+sorties:
+  - id: distance_demi_tour
+    nom: {fr: "Distance jusqu'à l'antipode, par le sol", en: "Distance to the antipode, along the ground"}
+    unite: "km"
+    expression: "pi * {corps.rayon}"
+    parametre: transports_internes.distance_max
+    controle: {valeur: 15, tolerance: 0.05, origine: parametre}
+    confiance: source
+  - id: duree_demi_tour
+    nom: {fr: "Temps pour l'atteindre en cabine", en: "Time to reach it by cabin"}
+    unite: "min"
+    expression: "distance_demi_tour / {transports_internes.vitesse_max}"
+    parametre: transports_internes.duree_max
+    controle: {valeur: 9, tolerance: 0.05, origine: parametre}
+    confiance: deduit
+  - id: duree_diagonale
+    nom: {fr: "Temps pour le trajet le plus long, en diagonale", en: "Time for the longest trip, diagonally"}
+    unite: "min"
+    expression: "sqrt(distance_demi_tour**2 + {corps.longueur}**2) / {transports_internes.vitesse_max}"
+    controle: {valeur: 11.17, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: distance_moyeu
+    nom: {fr: "Longueur de câble du sol au Moyeu", en: "Cable length from the ground to the hub"}
+    unite: "m"
+    expression: "sqrt(({corps.rayon} - {corps.rayon_col})**2 + {corps.profondeur_fond}**2)"
+    parametre: transports_internes.longueur_moyeu
+    controle: {valeur: 5460, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: duree_a_pied
+    nom: {fr: "Temps pour aller à l'antipode à pied", en: "Time to walk to the antipode"}
+    unite: "h"
+    expression: "distance_demi_tour / vitesse_pieton"
+    controle: {valeur: 3.142, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+effets_visibles:
+  - {fr: "Une cabine file le long du trajet choisi.", en: "A cabin glides along the chosen route."}
+calques_lies: [temps_de_trajet, reseau_de_cabines]
+references: [corps.profondeur_fond]
+limites: {fr: "Vitesse maximale du départ à l'arrivée, sans arrêt.", en: "Top speed from start to finish, with no stops."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["17-population-et-vie-a-bord.md#les-cabines", "17-population-et-vie-a-bord.md#monter-au-moyeu-en-redescendre"]
+note: ""

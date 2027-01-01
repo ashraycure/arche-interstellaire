@@ -1,0 +1,82 @@
+id: air_et_altitude
+nom: {fr: "L'air, du sol au Moyeu", en: "The air, from ground to hub"}
+question: {fr: "Respire-t-on encore bien tout en haut ?", en: "Can you still breathe easily at the top?"}
+resume: {fr: "La pression baisse en montant, mais moins vite que sur Terre, car la pesanteur faiblit elle aussi.", en: "Pressure falls as you climb, but more slowly than on Earth, because gravity fades too."}
+domaine: climat
+entrees:
+  - {id: corps.rayon, min: 1000, max: 50000, unite: "m", pas: 100}
+  - {id: corps.pesanteur_sol, min: 1, max: 20, unite: "m/s²", pas: 0.1}
+  - {id: atmosphere.pression_sol, min: 100, max: 5000, unite: "hPa", pas: 10}
+  - {id: atmosphere.temperature_reference, min: -50, max: 60, unite: "°C", pas: 1}
+variables:
+  - id: altitude
+    nom: {fr: "altitude", en: "altitude"}
+    unite: "m"
+    min: 0
+    max: 5000
+    defaut: "{corps.hauteur_moyeu}"
+    origine: choix
+intermediaires:
+  - id: hauteur
+    nom: {fr: "altitude retenue, au plus celle de l'axe", en: "altitude used, no higher than the axis"}
+    unite: "m"
+    expression: "min(altitude, {corps.rayon})"
+  - id: altitude_equivalente
+    nom: {fr: "altitude corrigée de la baisse de pesanteur", en: "altitude corrected for fading gravity"}
+    unite: "m"
+    expression: "hauteur * (1 - hauteur / (2 * {corps.rayon}))"
+sorties:
+  - id: pression
+    nom: {fr: "Pression à cette altitude", en: "Pressure at this altitude"}
+    unite: "hPa"
+    expression: "{atmosphere.pression_sol} * exp(-0.0289644 * {corps.pesanteur_sol} * altitude_equivalente / (8.314462 * {atmosphere.temperature_reference}))"
+    parametre: atmosphere.pression_moyeu
+    controle: {valeur: 755, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: baisse
+    nom: {fr: "Baisse depuis le sol", en: "Drop from ground level"}
+    unite: "%"
+    expression: "1 - pression / {atmosphere.pression_sol}"
+    parametre: atmosphere.baisse_pression
+    controle: {valeur: 25, tolerance: 0.03, origine: parametre}
+    confiance: source
+  - id: altitude_terrestre
+    nom: {fr: "Altitude terrestre de même pression", en: "Earth altitude with the same pressure"}
+    unite: "m"
+    expression: "altitude_equivalente * {corps.pesanteur_sol} / g0"
+    parametre: atmosphere.altitude_equivalente
+    controle: {valeur: 2500, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: pesanteur
+    nom: {fr: "Pesanteur à cette altitude", en: "Gravity at this altitude"}
+    unite: "g0"
+    expression: "{corps.pesanteur_sol} * (1 - hauteur / {corps.rayon})"
+    controle: {valeur: 0.09003, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: masse_volumique_sol
+    nom: {fr: "Masse volumique de l'air au sol", en: "Air density at ground level"}
+    unite: "kg/m³"
+    expression: "{atmosphere.pression_sol} * 0.0289644 / (8.314462 * {atmosphere.temperature_reference})"
+    parametre: atmosphere.masse_volumique_sol
+    controle: {valeur: 1.225, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+controles:
+  - attendu:
+      pression: {valeur: 910, tolerance: 0.01}
+    variables: {altitude: 1000}
+  - attendu:
+      pression: {valeur: 838, tolerance: 0.01}
+    variables: {altitude: 2000}
+  - attendu:
+      pression: {valeur: 790, tolerance: 0.01}
+    variables: {altitude: 3000}
+effets_visibles:
+  - {fr: "Un repère monte du sol vers le Moyeu ; la brume s'éclaircit.", en: "A marker climbs from the ground to the hub; the haze thins out."}
+calques_lies: [pression_de_l_air, densite_de_l_air, altitude_equivalente]
+limites: {fr: "Température supposée constante du sol au centre. Une altitude plus grande que le rayon est ramenée à l'axe.", en: "Temperature assumed constant from ground to centre. An altitude greater than the radius is brought back to the axis."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["07-climat-et-vivant.md#pression"]
+note: "corps.hauteur_moyeu (4550 m) sert de valeur par défaut à l'altitude et ne suit pas le rayon choisi."

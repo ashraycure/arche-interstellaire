@@ -1,0 +1,66 @@
+id: camp_de_base
+nom: {fr: "Un petit monde qui tourne", en: "A small spinning world"}
+question: {fr: "Peut-on vivre dans une station de 250 mètres de rayon ?", en: "Can people live in a station 250 metres in radius?"}
+resume: {fr: "Avant l'arche, le Camp de base apprend à vivre en tournant. Plus il est petit, plus il doit tourner vite, et plus la tête tourne aussi.", en: "Before the Ark, Base Camp teaches people to live while spinning. The smaller it is, the faster it must turn, and the dizzier it gets."}
+domaine: construction
+entrees:
+  - {id: camp_de_base.rayon, min: 3, max: 2000, unite: "m", pas: 1}
+  - {id: camp_de_base.pesanteur, min: 0.05, max: 2, unite: "g0", pas: 0.05}
+intermediaires: []
+sorties:
+  - id: vitesse_angulaire
+    nom: {fr: "Vitesse angulaire", en: "Angular speed"}
+    unite: "rad/s"
+    expression: "sqrt({camp_de_base.pesanteur} / {camp_de_base.rayon})"
+    parametre: camp_de_base.vitesse_angulaire
+    controle: {valeur: 0.14, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: tours_par_minute
+    nom: {fr: "Tours par minute", en: "Turns per minute"}
+    unite: "tr/min"
+    expression: "vitesse_angulaire"
+    parametre: camp_de_base.frequence_rotation
+    controle: {valeur: 1.33, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: periode
+    nom: {fr: "Durée d'un tour", en: "Length of a turn"}
+    unite: "s"
+    expression: "2 * pi / vitesse_angulaire"
+    parametre: camp_de_base.periode_rotation
+    controle: {valeur: 45, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: vitesse_modules
+    nom: {fr: "Vitesse des modules", en: "Speed of the modules"}
+    unite: "m/s"
+    expression: "vitesse_angulaire * {camp_de_base.rayon}"
+    parametre: camp_de_base.vitesse_tangentielle
+    controle: {valeur: 35, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: ecart_tete_pieds
+    nom: {fr: "Écart de pesanteur entre la tête et les pieds", en: "Gravity difference between head and feet"}
+    unite: "%"
+    expression: "1.75 / {camp_de_base.rayon}"
+    controle: {valeur: 0.7, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: coriolis_marche
+    nom: {fr: "Variation de poids en marchant à 1 m/s autour de l'axe", en: "Change in weight when walking at 1 m/s around the axis"}
+    unite: "%"
+    expression: "2 * vitesse_angulaire / {camp_de_base.pesanteur}"
+    controle: {valeur: 5.712, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: fois_plus_que_arche
+    nom: {fr: "Nombre de fois plus fort que dans l'arche", en: "Times stronger than in the Ark"}
+    unite: ""
+    expression: "coriolis_marche / (2 * {corps.vitesse_angulaire} / {corps.pesanteur_sol})"
+    controle: {valeur: 6.368, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+effets_visibles:
+  - {fr: "Les deux modules tournent plus ou moins vite au bout de leurs câbles.", en: "The two modules spin faster or slower at the ends of their cables."}
+calques_lies: [pesanteur_camp_de_base]
+limites: {fr: "Deux modules égaux, reliés par des câbles rigides. En marchant dans le sens de la rotation on pèse plus, en sens inverse moins ; le long de l'axe, rien ne change.", en: "Two equal modules linked by rigid cables. Walking with the spin makes you heavier, against it lighter; along the axis nothing changes."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["13-construction-et-croissance.md#le-camp-de-base"]
+note: "Variation de poids : terme de Coriolis seul, 2 ω v ; le terme en v²/R est négligé, ce qui vaut pour une personne bien plus lente que le sol."

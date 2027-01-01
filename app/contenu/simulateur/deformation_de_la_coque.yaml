@@ -1,0 +1,26 @@
+id: deformation_de_la_coque
+nom: {fr: "La coque s'étire", en: "The hull stretches"}
+question: {fr: "De combien la coque se déforme-t-elle quand les moteurs poussent ?", en: "How much does the hull deform when the engines push?"}
+resume: {fr: "La coque est souple et tendue, comme un caoutchouc. L'auteur a parlé de dizaines de mètres, puis de quelques mètres, sans calcul ; le sol flotte, sans lien rigide avec elle.", en: "The hull is supple and taut, like rubber. The author spoke of tens of metres, then of a few metres, without a calculation; the ground floats, with no rigid link to it."}
+domaine: paroi
+entrees:
+  - {id: moteur.poussee_a1, min: 0, max: 20, unite: "Mtf", pas: 0.1}
+  - {id: paroi_perimetrique.epaisseur, min: 5, max: 150, unite: "m", pas: 1}
+intermediaires: []
+sorties:
+  - id: deplacement_moyeu
+    nom: {fr: "Déplacement de l'attache du Moyeu", en: "Movement of the hub attachment"}
+    unite: "m"
+    expression: ""
+    confiance: deduit
+calcul: |
+  Membrane tendue par son poids, poussée en un anneau au milieu de chaque fond. Déplacement = effort / raideur, la raideur venant de la tension existante et de l'élasticité des torons.
+effets_visibles: []
+calques_lies: []
+limites: {fr: "Estimations de 2013, faites pour une accélération quatorze fois plus forte.", en: "2013 estimates, made for an acceleration fourteen times stronger."}
+confiance: deduit
+etat: a_modeliser
+manque: "La raideur des torons (module d'élasticité du bois vivant tendu) et celle des brides qui lient la cage à la paroi."
+priorite: 3
+documents: ["03-paroi-et-structure.md#une-structure-souple"]
+note: ""

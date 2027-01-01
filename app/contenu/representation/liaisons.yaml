@@ -1,0 +1,19 @@
+# Formules de rechange du recalcul. Elles ne servent que si une valeur de l'arche est modifiée, par le simulateur ou un essai :
+# des cotes égales ou liées à d'autres par construction n'ont pas de « formule » dans docs/arche/parametres, et resteraient
+# en arrière quand le corps change de taille. Chacune redonne la valeur de la documentation, à 1 % près : la compilation le vérifie.
+# Choix du projet, pas de l'auteur. Même syntaxe que les formules des paramètres.
+liaisons:
+  # Attaches au bord du corps ou au col
+  corolle.rayon_interieur: "{corps.rayon}"
+  bouclier_carburant.rayon_base: "{corps.rayon}"
+  bouclier_carburant.rayon_petit_bout: "{corps.rayon_col}"
+  bouclier_carburant.longueur_logee: "{corps.profondeur_fond}"
+  # Ce qui dépasse aux deux bouts garde sa distance à la face du corps
+  arche.position_pointe_poupe: "-({corps.longueur} / 2 + 7400)"
+  arche.position_cone_arriere: "-({corps.longueur} / 2 + 7000)"
+  arche.position_sphere_metaux: "{corps.longueur} / 2 + 7500"
+  # Monde intérieur : la crête s'arrête à la même distance des parois, la tente garde ses biseaux
+  relief.longueur_crete: "{corps.longueur} - 2100"
+  tente_froide.faitage: "{corps.longueur} - 2900"
+  # Le petit bord des pétales passe à la même distance de la coque pendant la bascule
+  corolle.bascule_rayon_bord: "{corps.rayon} + 200"

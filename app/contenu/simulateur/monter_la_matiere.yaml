@@ -1,0 +1,57 @@
+id: monter_la_matiere
+nom: {fr: "Une conduite vers le ciel", en: "A pipeline to the sky"}
+question: {fr: "Combien de temps pour remplir l'arche ?", en: "How long does it take to fill the Ark?"}
+resume: {fr: "Quarante tonnes par seconde montent de l'astéroïde. Le corps est vite nourri ; c'est la glace du carburant qui prend trois siècles.", en: "Forty tonnes a second rise from the asteroid. The body is soon fed; it is the fuel ice that takes three centuries."}
+domaine: construction
+entrees:
+  - {id: chantier.conduite_debit, min: 0.1, max: 2000, unite: "t/s", pas: 1}
+  - {id: arche.masse_depart, min: 1, max: 2000, unite: "Gt", pas: 1}
+  - {id: arche.masse_corps, min: 1, max: 100, unite: "Gt", pas: 1}
+  - {id: chantier.asteroide_masse, min: 1000000000000000.0, max: 1.0e+21, unite: "kg", pas: 1000000000000000.0}
+intermediaires: []
+sorties:
+  - id: duree_totale
+    nom: {fr: "Temps pour monter toute la masse", en: "Time to lift the whole mass"}
+    unite: "an"
+    expression: "{arche.masse_depart} / {chantier.conduite_debit}"
+    parametre: chantier.duree_remplissage
+    controle: {valeur: 317, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: duree_corps
+    nom: {fr: "Temps pour la matière du corps seul", en: "Time for the matter of the body alone"}
+    unite: "an"
+    expression: "{arche.masse_corps} / {chantier.conduite_debit}"
+    parametre: chantier.duree_matiere_corps
+    controle: {valeur: 16, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: puissance
+    nom: {fr: "Puissance pour vaporiser la glace", en: "Power to vaporise the ice"}
+    unite: "GW"
+    expression: "{chantier.conduite_debit} / 0.018 * 50000"
+    parametre: chantier.puissance_extraction
+    controle: {valeur: 110, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: energie
+    nom: {fr: "Énergie pour toute l'arche", en: "Energy for the whole Ark"}
+    unite: "ZJ"
+    expression: "{arche.masse_depart} / 0.018 * 50000"
+    parametre: chantier.energie_extraction_totale
+    controle: {valeur: 1.1, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: arches_par_asteroide
+    nom: {fr: "Arches que contient la masse de l'astéroïde", en: "Arks contained in the mass of the asteroid"}
+    unite: ""
+    expression: "{chantier.asteroide_masse} / {arche.masse_depart}"
+    parametre: chantier.nombre_arches_asteroide
+    controle: {valeur: 2500, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+effets_visibles:
+  - {fr: "Le flux dans la conduite s'accélère ; l'astéroïde se creuse.", en: "The flow in the pipeline speeds up; the asteroid is hollowed out."}
+calques_lies: [pression_dans_la_conduite]
+limites: {fr: "Toute la glace est vaporisée puis recondensée. Rien n'est perdu ni trié.", en: "All the ice is vaporised and condensed again. Nothing is lost or sorted."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["13-construction-et-croissance.md#la-conduite", "13-construction-et-croissance.md#ce-que-tout-cela-coûte"]
+note: "Les schémas de l'auteur arrondissent à 300 ans."

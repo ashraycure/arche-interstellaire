@@ -1,0 +1,63 @@
+# Points d'intérêt du dehors. Mêmes vues que dans le parcours (voir parcours/10-ensemble.yaml).
+# Un « etat » avec une date remet l'arche dans sa configuration de cette date : la glace et la corolle sont alors où la vue les attend.
+zone: exterieur
+points:
+  - id: pointe-poupe
+    nom: {fr: "La pointe arrière du mât", en: "The stern tip of the mast"}
+    resume: {fr: "Tous les haubans de la corolle partent de ce nœud : douze faisceaux, un par vide entre deux pétales.", en: "All the stays of the corolla start from this knot: twelve bundles, one for each gap between two petals."}
+    element: cables
+    vue: {position: {polaire: [-14400, 900, 75]}, cible: {polaire: [-11000, 300, 100]}, haut: axe, champ: 60, referentiel: fixe}
+    etat: {date: 0}
+  - id: bord-petale
+    nom: {fr: "Le bord d'un pétale", en: "The edge of a petal"}
+    resume: {fr: "Le grand côté d'un pétale mesure 3900 mètres ; ses cellules portent les moteurs.", en: "The long side of a petal measures 3,900 metres; its cells carry the engines."}
+    element: petale
+    vue: {position: {point: bord_petale, decalage: [900, 1100, 1300]}, cible: {point: bord_petale, decalage: [-300, -1500, 0]}, haut: axe, champ: 55, referentiel: fixe}
+    etat: {date: 0}
+  - id: moteurs
+    nom: {fr: "Les moteurs de près", en: "The engines up close"}
+    resume: {fr: "Des alvéoles de trente mètres d'ouverture, où des charges de fusion explosent une à une.", en: "Cells with thirty-metre openings, in which fusion charges explode one by one."}
+    element: moteur
+    vue: {position: {point: milieu_petale, decalage: [260, -420, 420]}, cible: {point: milieu_petale, decalage: [-40, 60, 0]}, haut: axe, champ: 55, referentiel: fixe}
+    etat: {date: 0}
+  - id: bouclier-eau
+    nom: {fr: "Le bouclier d'eau", en: "The water shield"}
+    resume: {fr: "Entre les moteurs et le corps, un cône et une jupe d'eau mince arrêtent le rayonnement.", en: "Between the engines and the body, a thin cone and skirt of water stop the radiation."}
+    element: bouclier_eau
+    vue: {position: {polaire: [-14200, 5200, 75]}, cible: {polaire: [-7200, 4200, 75]}, haut: axe, champ: 62, referentiel: fixe}
+    etat: {date: 0}
+  - id: passerelles
+    nom: {fr: "Les passerelles de la coque", en: "The hull walkways"}
+    resume: {fr: "On y marche la tête vers la coque, au-dessus du vide.", en: "People walk on them with their heads towards the hull, above the void."}
+    element: passerelle
+    vue: {position: {polaire: [32, 5012, 118]}, cible: {polaire: [70, 5002, 118.6]}, haut: interieur, champ: 65, referentiel: corps}
+  - id: bord-du-corps
+    nom: {fr: "Le bord du corps", en: "The rim of the body"}
+    resume: {fr: "La coque et le fond avant se rejoignent ici, contre la glace.", en: "The hull and the forward end wall meet here, against the ice."}
+    element: corps
+    vue: {position: {polaire: [7600, 6900, 80]}, cible: {polaire: [4600, 4900, 72]}, haut: axe, champ: 55, referentiel: fixe}
+    etat: {date: 0}
+  - id: creux-avant
+    nom: {fr: "Le creux avant", en: "The forward hollow"}
+    resume: {fr: "En coupe, pendant le vol libre : la glace qui s'y logeait est partie, sauf un disque devant le corps. Le mât traverse le creux et entre dans le tunnel central.", en: "Cut open, while the Ark coasts: the ice once lodged here is gone, except for a disc in front of the body. The mast crosses the hollow and enters the central tunnel."}
+    element: paroi_radiale
+    vue: {position: {polaire: [4600, 14500, 75]}, cible: {polaire: [3000, 800, 75]}, haut: axe, champ: 45, referentiel: corps}
+    etat: {date: 670, ouverture: {longitude: 75, largeur: 130}}
+  - id: telescopes
+    nom: {fr: "Les télescopes de proue", en: "The bow telescopes"}
+    resume: {fr: "Douze grands miroirs sur la face avant de la glace, tournés vers l'étoile visée, et les radars autour.", en: "Twelve large mirrors on the front face of the ice, turned towards the target star, with the radars around them."}
+    element: proue
+    vue: {position: {polaire: [13300, 4300, 75]}, cible: {polaire: [10300, 1500, 95]}, haut: axe, champ: 58, referentiel: fixe}
+    etat: {date: 0}
+  - id: radar
+    nom: {fr: "Un radar de proue", en: "A bow radar"}
+    resume: {fr: "Une parabole de deux cents mètres, toujours en éveil, qui guette les débris sur la route.", en: "A two-hundred-metre dish, always on watch for debris along the way."}
+    element: radar
+    vue: {position: {polaire: [10800, 3330, 79]}, cible: {polaire: [10270, 2960, 73.5]}, haut: axe, champ: 50, referentiel: fixe}
+    etat: {date: 0}
+  - id: sphere-metaux
+    nom: {fr: "La sphère des métaux", en: "The metals sphere"}
+    resume: {fr: "Cinq millions de tonnes de métaux en réserve, à la pointe avant du mât.", en: "Five million tonnes of metals in store, at the bow tip of the mast."}
+    element: sphere_metaux
+    vue: {position: {polaire: [12950, 330, 70]}, cible: {point: sphere_metaux, decalage: [-60, 0, 0]}, haut: axe, champ: 50, referentiel: fixe}
+    etat: {date: 0}

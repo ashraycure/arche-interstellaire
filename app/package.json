@@ -1,0 +1,32 @@
+{
+  "name": "arche",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "L'arche interstellaire de Gilgamesh d'Uruk (alias Gilga), en 3D dans le navigateur",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "compiler": "node outils/compiler-donnees.mjs",
+    "types": "tsc --noEmit",
+    "test": "npm run compiler -- --strict && npm run types && vitest run",
+    "controler-rendu": "node outils/controler-rendu.mjs",
+    "capturer": "node outils/capturer.mjs",
+    "mesurer": "node outils/mesurer.mjs"
+  },
+  "dependencies": {
+    "@babylonjs/core": "9.40.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "puppeteer-core": "26.3.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  }
+}

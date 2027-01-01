@@ -1,0 +1,25 @@
+# Calques de données : domaine « arrivee ». Format et conventions : LISEZMOI.md
+domaine: arrivee
+calques:
+  - id: vitesses_autour_de_l_etoile
+    nom: {fr: "Vitesses autour d'Epsilon Eridani", en: "Speeds around Epsilon Eridani"}
+    resume: {fr: "La vitesse à garder pour tourner autour de l'étoile, et celle d'une chute libre.", en: "The speed needed to orbit the star, and that of a free fall."}
+    grandeur: vitesse
+    unite: "km/s"
+    support: espace
+    variables:
+      - {id: d, nom: "distance à l'étoile", unite: "UA", de: 0.3, a: 10}
+    valeurs:
+      - {id: orbite, nom: {fr: "En orbite circulaire", en: "In circular orbit"}, expression: "sqrt(G * 0.82 * 1.989e30 / d)", controle: {ou: {d: 1}, valeur: 30, tolerance: 0.12, parametre: arrivee.vitesse_orbite}}
+      - {id: chute, nom: {fr: "En chute libre", en: "In free fall"}, expression: "sqrt(2 * G * 0.82 * 1.989e30 / d)", controle: {ou: {d: 1}, valeur: 38, tolerance: 0.01, parametre: arrivee.vitesse_liberation}}
+    parametres:
+      - arrivee.vitesse_liberation
+      - arrivee.vitesse_orbite
+    condition: "arrivée, Epsilon Eridani"
+    echelle: {min: 5, max: 70, forme: sequentielle, graduation: logarithmique}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["16-arrivee.md#la-mise-en-orbite"]
+    note: "Étoile de 0,82 masse solaire. L'auteur garde « environ 30 km/s » en orbite à 1 UA ; sa propre vitesse de chute divisée par racine de 2 en donne 27."

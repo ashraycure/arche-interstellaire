@@ -1,0 +1,307 @@
+# Architecture de l'application
+
+Étape P2, 2027-01-01. Technologie : Babylon.js, WebGPU d'abord, WebGL 2 en repli (décision D76, `techno.md`). Ce document fixe comment l'application est construite, ce qu'elle doit tenir en performance et comment on le contrôle. Il fait foi pour les étapes P3 et suivantes ; on le modifie par une décision datée dans `03-decisions.md`, pas au fil du code.
+
+Exigences d'origine : `01-cahier-des-charges.md`, sections 3 et 4. Acquis de l'étape P1 : `techno.md`, `prototypes/commun/CONTRAT.md`, `prototypes/babylon/NOTES.md`.
+
+## 1. Principes
+
+1. **L'arche est calculée, jamais dessinée.** Aucune cote n'est écrite dans le code : toute dimension se lit dans `docs/arche/parametres/` par son identifiant. Changer une valeur dans un fichier de paramètres change l'arche affichée.
+2. **Le modèle ne connaît pas le moteur.** Le code qui transforme les paramètres en formes, repères et positions n'importe rien de Babylon.js et tourne aussi sous `node`. Le moteur ne fait qu'afficher ce que le modèle décrit.
+3. **Le contenu est hors du code.** Étapes du parcours, points d'intérêt, noms, textes, calques, modèles du simulateur, réglages de représentation : des fichiers YAML courts, dans `app/contenu/`.
+4. **Un réglage de représentation n'est pas une donnée de l'arche.** Couleurs, finesse des maillages, exposition, densité des arbres vivent à part (`app/contenu/representation/`), et ne sont jamais montrés au visiteur comme venant de l'auteur.
+5. **Tout calcul propre au projet a son contrôle chiffré.** Un calcul de rendu se compare à sa formule de référence, une forme à ses cotes, une formule à sa valeur. Un contrôle qui n'existe pas est une faute silencieuse en attente (leçon de l'étape P1).
+6. **La fluidité se mesure à chaque étape**, contre le budget de la section 10, avant de clore.
+
+## 2. Vue d'ensemble
+
+```
+docs/arche/parametres/*.yaml ─┐
+docs/arche/nomenclature.yaml ─┤
+docs/arche/carte, milieux    ─┼─► compilation (node) ─► app/genere/*.json ─┬─► modèle (sans moteur)
+app/contenu/**/*.yaml        ─┘    validation, SI,        (non versionné)  │     formes, repères, état
+                                   formules recalculées                    │        │
+                                                                           │        ▼
+                                                                           ├─► rendu (Babylon.js)
+                                                                           ├─► parcours guidé, vol libre
+                                                                           └─► interface (HTML), fiches,
+                                                                               calques, simulateur
+```
+
+La compilation est le seul point d'entrée des données. Elle valide tout, convertit les valeurs en unités SI, recalcule chaque formule et refuse de produire quoi que ce soit s'il reste une erreur. Elle tourne au lancement, à la construction, et de nouveau dès qu'un fichier source change pendant le développement : corriger une valeur recharge l'arche.
+
+## 3. Arborescence
+
+```
+app/
+  package.json  package-lock.json  vite.config.ts  tsconfig.json  index.html
+  LISEZMOI.md            lancer, construire, contrôler, mesurer ; où modifier quoi
+  contenu/               écrit à la main, YAML, champs en français
+    parcours/            étapes du parcours guidé, un fichier par chapitre, préfixe numérique pour l'ordre
+    points/              points d'intérêt, par zone
+    elements/            nom court et phrase de présentation de chaque élément, en deux langues
+    interface/           fr.yaml, en.yaml : textes de l'interface
+    calques/             définition des calques, par domaine
+    simulateur/          un modèle par fichier
+    representation/      couleurs, matières, finesse, lumière d'appoint, niveaux de qualité
+  genere/                produit par la compilation, non versionné
+  outils/                scripts node : compiler-donnees.mjs, mesurer.mjs, capturer.mjs, controler-rendu.mjs…
+  src/
+    data/                accès typé aux données compilées ; évaluateur de formules
+    model/               l'arche : repères, état, pièces, maillages, points nommés. Aucun import du moteur
+    render/              Babylon.js : moteur, passes, matériaux, application des pièces et de l'état, qualité
+    tour/                parcours guidé : séquenceur, trajets de caméra (logique pure, sans moteur)
+    flight/              vol libre
+    ui/                  interface HTML et CSS, langues
+    app/                 contrats entre modules, assemblage, crochets du banc
+    main.ts
+  tests/                 contrôles sous node (Vitest)
+```
+
+Code : TypeScript strict, modules ES, construit par Vite. Les types complets du moteur sont ce qui attrape les erreurs d'interface que les agents de l'étape P1 ont commises ; `tsc --noEmit` fait partie des contrôles. Pas de bibliothèque d'interface : l'interface est du HTML et du CSS, assez petite pour s'en passer, et cela fait une dépendance de moins à suivre. Dépendances d'exécution : `@babylonjs/core` seul. Versions figées, `package-lock.json` versionné.
+
+Langues du code, règle 7 de `CLAUDE.md` : identifiants, modules et dossiers de `src/` en anglais ; commentaires et messages en français ; noms de fichiers des outils, options de commande et champs des fichiers de contenu en français, comme dans le reste du dépôt.
+
+Les prototypes (`prototypes/`) restent jetables : l'application reprend leur code utile en le portant, elle n'en dépend pas.
+
+## 4. Données
+
+### 4.1 Paramètres
+
+Source unique : `docs/arche/parametres/*.yaml` (format : `briefs/1.7-arbitrage.md`). La compilation en tire :
+
+- `genere/parametres.json` : pour chaque identifiant, la valeur **en SI** (ou telle quelle si elle n'est pas un nombre : liste, table, texte), l'unité d'affichage, la confiance, la condition, la formule. C'est ce que le modèle et le simulateur chargent au démarrage.
+- `genere/details/<domaine>.json` : nom, note, sources, historique ; chargé à la demande, quand une fiche s'ouvre.
+- `genere/carte.json`, `milieux.json`, `nomenclature.json` : cases du sol recalées sur le pavage, milieux naturels, éléments.
+
+Le modèle lit une cote par `param('corps.rayon')` ; un identifiant inconnu est une erreur à la compilation, jamais une valeur par défaut.
+
+### 4.2 Formules
+
+Le champ `formule` des paramètres, les expressions des calques et celles du simulateur partagent une seule syntaxe (`briefs/1.7-arbitrage.md`, `briefs/2.2-calques-et-modeles.md`) et **un seul évaluateur**, `src/data/formula.ts` : un analyseur écrit pour le projet, sans `eval`, qui rend aussi la liste des identifiants dont une expression dépend. Il sert trois fois :
+
+- à la compilation, pour recalculer toutes les formules des paramètres et les comparer aux valeurs, avec la même tolérance que `outils/documentation/valider_registres.py` : les deux outils doivent être d'accord ;
+- dans le simulateur, pour recalculer les sorties quand le visiteur change une entrée. Un modèle se suffit : ses expressions recalculent elles-mêmes tout ce qui dépend de ses entrées, et un `{id}` qui n'est pas une entrée vaut toujours la valeur de la documentation. On ne propage donc rien en silence d'un paramètre déduit à l'autre ;
+- dans les calques, pour évaluer une grandeur en un point.
+
+Une valeur sourcée qui porte une formule reste la valeur de l'auteur tant que personne ne touche à ses entrées : on ne corrige pas l'auteur. Dès qu'une entrée est modifiée par le simulateur, la valeur affichée est celle de la formule, et l'interface le dit.
+
+### 4.3 Contenu
+
+Chaque dossier de `app/contenu/` a son schéma, vérifié à la compilation : champs obligatoires, identifiants uniques, éléments présents dans la nomenclature, paramètres cités existants, textes dans les deux langues. Les textes destinés au visiteur sont portés par le fichier qui les emploie, sous la forme `{fr: "…", en: "…"}` : on voit d'un coup d'œil une traduction manquante. Seuls les textes de l'interface elle-même (boutons, menus) sont groupés par langue.
+
+Règles d'écriture du contenu public (cahier des charges, 3.3) : dire d'abord ce que la chose est ; pas de marque de source dans le texte ; la source et la confiance restent accessibles derrière « en savoir plus », tirées des paramètres et non recopiées ; ce que le projet a choisi lui-même est signalé par l'interface à partir du champ `confiance`.
+
+## 5. Modèle de l'arche
+
+`src/model/` est le successeur du socle commun de l'étape P1 (`prototypes/commun/ark.mjs`, `meshes.mjs`, `math.mjs`, `views.mjs`), porté en TypeScript et réorganisé autour de l'état.
+
+### 5.1 Repères
+
+Ceux de `prototypes/commun/CONTRAT.md`, inchangés : mètres, repère main droite, x le long de l'axe vers la proue, origine au centre du corps ; à la longitude λ et au rayon r, `y = -r cos λ`, `z = r sin λ` ; au sol, haut × est = nord. Vu de la poupe en regardant la proue, l'est est à droite au sol.
+
+**Deux référentiels.** Le corps, le Moyeu, le soleil intérieur et tout le monde intérieur tournent ensemble ; le mât, la corolle, les deux boucliers et la sphère des métaux sont fixes. Chaque pièce déclare son référentiel, `body` ou `fixed`. Les pièces du corps pendent à un nœud racine que le rendu fait tourner autour de x ; le modèle, lui, décrit toujours le corps dans son propre repère, et la lumière intérieure se calcule dans ce repère. La caméra suit l'un ou l'autre : à l'intérieur, celui du corps (le sol est immobile, les étoiles défilent) ; dehors, le fixe (le corps tourne sous les yeux). Le passage de l'un à l'autre est une transition comme une autre, où la vitesse angulaire de la caméra passe continûment de l'une à l'autre.
+
+### 5.2 État
+
+L'arche affichée est une fonction des paramètres **et d'un état** : un petit nombre de variables nommées, toutes continues sauf mention, que le parcours guidé, la frise et le simulateur font varier.
+
+| Variable | Sens | Plage |
+|---|---|---|
+| `date` | années depuis le Départ ; négative pendant le chantier | −500 à la fin du voyage |
+| `destination` | voyage montré (discrète) | `epsilon_eridani`, `proxima` |
+| `glace` | part de la glace déjà consommée | 0 à 1 |
+| `bascule` | avancement du passage de la corolle à la proue | 0 à 1 |
+| `moteurs` | corolle éteinte ou allumée | 0 à 1 |
+| `croissance` | taille du corps pendant le chantier | 0 à 1 |
+| `ouverture` | secteur ouvert dans le corps, pour voir dedans : longitude du milieu et largeur | largeur 0 à 180° |
+| `eclate` | écartement des pièces ou des couches, pour les éclatés | 0 à 1 |
+| `heure` | heure du jour intérieur | 0 à 24 |
+| `rotation` | angle du corps ; avance seul, à la vitesse des paramètres | — |
+
+`stateAt(date, destination)` donne la valeur que la documentation fixe pour les variables qui dépendent du temps (`croissance`, `glace`, `bascule`, `moteurs`) ; une étape du parcours peut donner une date, ou fixer une variable à la main. Passer d'une étape à l'autre, c'est interpoler l'état : c'est ainsi que les pièces se construisent, que la glace fond et que la corolle bascule pendant que la caméra se déplace, sans code d'animation propre à chaque étape.
+
+### 5.3 Pièces
+
+Le modèle rend une liste de pièces. Une pièce porte : son identifiant, l'élément de la nomenclature qu'elle représente (pour les fiches et la désignation à la souris), son référentiel, sa matière (un identifiant de `representation/`), ses maillages par niveau de détail, ses instances (ancres en double précision, rotations, échelles, couleurs), les variables d'état dont dépendent sa forme d'une part, la place de ses instances d'autre part, et si elle est coupée par le secteur ouvert.
+
+Trois sortes de changement, du moins cher au plus cher :
+
+- **placement** : seules les matrices des instances changent (un pétale qui bascule) ; elles se recalculent à chaque image ;
+- **matière** : un paramètre de matériau change (moteurs qui s'allument, secteur qui s'ouvre, calque) ; aucun maillage n'est touché ;
+- **forme** : le maillage est refait (la glace qui fond, le corps qui grandit) ; le modèle refait la seule pièce concernée, à une cadence bornée, et le rendu remplace ses tampons.
+
+Le secteur ouvert est une affaire de matière : les fragments des pièces coupées sont écartés selon leur longitude, ce qui permet d'ouvrir et de refermer le corps en continu. Le modèle fournit les tranches qui ferment la coupe.
+
+Toute génération est déterministe (mêmes paramètres, même état, mêmes octets) et sans accès au document : elle peut passer dans un fil de calcul séparé dès qu'elle dépasse le budget d'une image.
+
+### 5.4 Points nommés et vues
+
+Un point se donne dans le repère de l'arche, jamais en coordonnées brutes d'écran ou de moteur : `polaire` (x, r, longitude), `sol` (longitude, x, altitude au-dessus de l'océan), `case` et `ecart` (est, nord, altitude depuis une case du sol), `point` (un point nommé que le modèle calcule : bord d'un pétale, pointe du mât, centre de la ville…). Une vue est une position, une cible, un « haut » (`axe`, `interieur`, `exterieur`), un champ et un référentiel. Les points suivent les paramètres et l'état : si le corps grandit, la vue « au bord du pétale » reste au bord du pétale.
+
+### 5.5 Couverture
+
+La maquette représente chaque élément `actuel` de la nomenclature dont les paramètres suffisent à fixer la place et la taille. Un contrôle dresse la table élément → pièces, et la liste de ceux qui ne sont pas représentés avec la raison (pas de cote, élément non matériel, trop petit pour une forme simple). Cette table est la mesure de l'avancement des étapes de détail.
+
+## 6. Rendu
+
+### 6.1 Moteur et échelle
+
+Réglages éprouvés à l'étape P1 (`prototypes/babylon/NOTES.md`) : repère main droite, faces en sens direct, matrices en double précision avec origine à la caméra (`useLargeWorldRendering`), profondeur inversée en flottants, plans fixes à 0,1 m et 1000 km. WebGPU est demandé d'abord ; si le navigateur ne l'a pas, WebGL 2, avec un message seulement si aucun des deux ne marche. Le mode obtenu est affiché dans le panneau de diagnostic.
+
+Une seule scène contient l'extérieur et l'intérieur : la caméra passe de l'un à l'autre sans rechargement.
+
+### 6.2 Passes
+
+Ombres, opaques, transparents (eau, voiles climatiques), halo, courbe de tons, anticrénelage. L'exposition est étalonnée sur un blanc de référence : un blanc diffus en pleine lumière du soleil intérieur, sans ambiante ni air, sort à 232 ± 6 sur 255.
+
+### 6.3 Matériaux
+
+Un matériau de l'application est défini une fois, dans `src/render/materials/`, et paramétré par `representation/`. Les calculs propres au projet sont : la lumière du soleil intérieur (segment lumineux, profil par longitude, dans le repère du corps), le voile d'air, le secteur ouvert, les motifs de coque, puis, aux étapes de détail, l'océan, la végétation et les calques.
+
+**Voie d'écriture : matériaux par nœuds, construits par du code** (`NodeMaterial`, jamais l'éditeur en ligne ni un fichier sorti de cet éditeur). Chaque calcul est écrit une fois, pour les deux modes de rendu, dans un petit vocabulaire de fonctions (`mul`, `smoothstep`…) qui se lit comme un programme de rendu. Repli admis, calcul par calcul et par décision écrite : un programme complet en deux langages. L'essai et ses chiffres : section 12.
+
+Deux règles, quelle que soit la voie : rien ne dépend du texte interne d'un programme du moteur, et chaque calcul a son contrôle chiffré, rejoué sur les deux modes de rendu, avec une faute volontaire qui prouve que le contrôle détecte.
+
+### 6.4 Application de l'état
+
+`src/render/` tient la correspondance pièce → objets du moteur, et applique les trois sortes de changement de la section 5.3. Il ne contient aucune règle sur l'arche : il ne sait pas ce qu'est un pétale.
+
+### 6.5 Niveaux de qualité
+
+Trois niveaux, `bas`, `moyen`, `haut`, définis dans `representation/qualite.yaml` : échelle de rendu, anticrénelage, ombres, halo, finesse des maillages, puis distances de détail de la végétation et de l'océan quand ils existeront. Au premier lancement, l'application mesure quelques dizaines d'images et choisit ; ensuite elle n'ajuste en continu que l'échelle de rendu, entre deux bornes, et ne change de niveau qu'entre deux étapes du parcours, jamais en plein mouvement. Le visiteur peut fixer le niveau à la main ; son choix est gardé.
+
+## 7. Parcours guidé et vol libre
+
+### 7.1 Étapes
+
+Le parcours guidé est le mode par défaut (décision D72). Une étape est du contenu :
+
+```yaml
+# app/contenu/parcours/20-vue-d-ensemble.yaml
+chapitre: {id: ensemble, titre: {fr: "Vue d'ensemble", en: "Overview"}}
+etapes:
+  - id: arche-entiere
+    titre: {fr: "Vingt-cinq kilomètres", en: "Twenty-five kilometres"}
+    texte: {fr: "Un texte court sur ce qu'on voit.", en: "…"}
+    element: arche                 # fiche ouverte par « en savoir plus »
+    vue:
+      position: {polaire: [-22800, 38800, -66]}
+      cible: {point: centre_corps}
+      haut: axe
+      champ: 45
+      referentiel: fixe            # fixe | corps
+    etat: {date: 0, ouverture: {largeur: 0}}
+    transition: {duree: 6, trajet: tour}   # direct | tour | axe ; points de passage facultatifs
+```
+
+L'ordre est celui des fichiers, puis des étapes dans le fichier. Les chapitres sont les repères de la frise.
+
+### 7.2 Séquenceur
+
+`src/tour/` est de la logique pure : il reçoit les étapes, rend à chaque instant une vue et un état. Une transition a une durée et une loi d'aisance ; l'état s'interpole variable par variable ; la caméra se déplace **en coordonnées de l'arche** (x, r, longitude), ce qui l'empêche de traverser l'axe ou la coque par une ligne droite : `tour` contourne l'axe à rayon croissant ou décroissant, `axe` emprunte le tunnel, `direct` vaut pour deux vues proches. Le regard et le champ s'interpolent de même. On ne coupe jamais : Suivant, Précédent et un saut par la frise déclenchent tous une transition, plus courte pour un saut lointain. Pour qui a demandé moins d'animations à son système, la transition devient un fondu.
+
+Le séquenceur est rejouable : à un instant donné du parcours correspond toujours la même image. C'est ce qui permet au banc de mesurer le parcours entier et aux captures de se comparer d'une étape à l'autre. L'étape courante est dans l'adresse de la page, pour partager un lien vers un passage.
+
+### 7.3 Vol libre
+
+En option, depuis n'importe quelle étape. Un seul pilote en mode arcade, dont la vitesse suit la distance au plus proche obstacle ; dehors le « haut » est l'axe, dedans il pointe vers l'axe. Le clavier d'abord ; la manette, le pilotage à physique réaliste (inertie, pesanteur centrifuge, Coriolis) et les deux engins (vaisseau, drone) viennent à l'étape d'interface. « Aller à » un point d'intérêt est une transition du séquenceur. Revenir au parcours reprend l'étape quittée.
+
+## 8. Interface
+
+HTML et CSS par-dessus le canevas ; aucun texte n'est dessiné dans la scène 3D. Au démarrage : le titre, le crédit « une arche imaginée par Gilgamesh d'Uruk (alias Gilga) » avec le lien vers son fil, visible dès le premier écran et rappelé dans le panneau d'information ; le texte de l'étape ; Suivant et Précédent ; la frise des chapitres ; le choix de la langue ; l'entrée en vol libre ; la liste des points d'intérêt. Un élément désigné à la souris montre son nom ; « en savoir plus » ouvre sa fiche.
+
+Tout se fait au clavier ; les contrastes et les tailles de texte suivent les recommandations d'accessibilité usuelles. Langue : celle du navigateur si c'est le français, l'anglais sinon ; le choix du visiteur est gardé.
+
+## 9. Calques et simulateur
+
+Définis comme du contenu (`briefs/2.2-calques-et-modeles.md`) : un calque nomme une grandeur, son support et son expression ; un modèle nomme ses entrées, ses sorties et leurs expressions. L'application n'a donc pas un code par calque : `src/render/` sait colorer un support selon une expression évaluée par l'évaluateur commun (sur la carte graphique quand l'expression s'y prête, par sommet sinon), et le simulateur sait recalculer un graphe de formules puis pousser les entrées qui changent la forme de l'arche dans les paramètres du modèle. Ce qui demande un calcul pas à pas (profil de poussée, fonte de la glace, croissance) est programmé une fois dans `src/model/` et contrôlé contre les valeurs de la documentation.
+
+Les catalogues sont établis à l'étape P2 ; l'affichage vient à l'étape des fonctions complémentaires.
+
+## 10. Budget de performance
+
+### 10.1 Cibles
+
+| Machine | Cible |
+|---|---|
+| Ordinateur de bureau avec une carte graphique dédiée de milieu de gamme de cinq ans d'âge, 1920×1080 | 60 images par seconde en qualité `haut`, sans à-coup |
+| Ordinateur portable à carte graphique intégrée de cinq ans d'âge, 1920×1080 | 30 images par seconde au moins en qualité `bas`, parcours guidé entier |
+| Téléphone | souhaité ; abandonné s'il impose de dégrader la version ordinateur |
+
+### 10.2 Seuils mesurés à chaque étape
+
+La machine de mesure du projet est très au-dessus de ces cibles (`techno.md`). On tient donc des seuils qui s'en approchent, mesurés sur **le parcours guidé entier rejoué par le banc**, dans les deux modes de rendu :
+
+| Régime | Réglage | Seuil |
+|---|---|---|
+| `4k` | 3840×2160, qualité `haut`, cadence débridée | ≥ 120 images par seconde en moyenne ; aucune image au-delà de 25 ms |
+| `cpu4` | 1280×720, qualité `haut`, processeur ralenti quatre fois | ≥ 90 images par seconde en moyenne ; aucune image au-delà de 33 ms |
+| `1080` | 1920×1080, qualité `haut` | travail de la page ≤ 3 ms par image en moyenne ; aucune tâche de plus de 50 ms pendant une transition |
+
+Le régime `4k` tient lieu d'une carte quatre fois moins puissante en 1920×1080 ; le régime `cpu4`, d'un processeur modeste. C'est au processeur ralenti que le prototype Babylon.js de l'étape P1 avait le moins de marge (5 à 7 ms de travail de page par image sur la scène extérieure) : ce régime est celui à surveiller.
+
+Règles de mesure tirées de la vérification du comparatif (décision D78) : la moyenne et non la médiane, trois passages par régime, machine au repos ; on retient le moins bon des trois. D'un passage à l'autre, la même mesure varie de 20 % : un écart plus petit ne prouve rien.
+
+| Ressource | Plafond |
+|---|---|
+| Appels de dessin par image | 400 |
+| Triangles dessinés par image | 3 millions en `haut`, 1 million en `bas` |
+| Mémoire du script | 400 Mo |
+| Mémoire de la carte graphique (tampons et textures) | 1 Go en `haut`, 300 Mo en `bas` |
+| Téléchargé avant la première image, compressé | 1,5 Mo, moteur compris |
+| Première image complète, serveur local, à froid | 3 s |
+| Site entier | 30 Mo |
+
+Une étape de code qui dépasse un seuil ne se clôt pas : on corrige, ou on baisse ce que dessine le niveau `haut`, ou on révise le budget par une décision écrite.
+
+### 10.3 Mesure sur une machine modeste
+
+Aucune machine modeste n'a encore servi à mesurer. L'application porte donc son propre banc : ouverte avec `?banc=1`, elle rejoue le parcours, mesure les intervalles entre images et affiche un résultat court à recopier (machine déclarée par le navigateur, mode de rendu, niveau de qualité, médiane, pire image). N'importe qui peut ainsi mesurer depuis la page en ligne, sans rien installer. La première mesure sur une machine modeste est due à la fin de l'étape P3 (extérieur détaillé), puis à chaque étape qui ajoute une charge lourde (océan, végétation) ; ses résultats vont dans `docs/projet/mesures/`. Tant qu'elle manque, le budget repose sur les régimes `4k` et `cpu4`, et `ETAT.md` le dit.
+
+## 11. Contrôles
+
+| Contrôle | Garantit | Commande |
+|---|---|---|
+| Compilation des données | formats, identifiants, deux langues, paramètres cités existants | `npm run compiler` |
+| Formules | toutes les formules des paramètres redonnent leur valeur ; accord avec l'outil de la documentation | `npm test` |
+| Cotes | les bornes de chaque pièce retombent sur les paramètres ; une cote modifiée déplace la pièce | `npm test` |
+| Maillages | sens des faces, normales, indices, déterminisme | `npm test` |
+| Indépendance | aucun import du moteur dans `src/model/`, `src/tour/`, `src/data/` ; aucune cote en dur dans `src/model/` hors d'une liste d'exceptions justifiées | `npm test` |
+| Couverture | table élément → pièces | `npm test` |
+| Types | `tsc --noEmit` | `npm test` |
+| Rendu | éclairement aux points de référence, voile d'air, blanc de référence, égalité des deux modes de rendu | `npm run controler-rendu` |
+| Captures | une image par étape du parcours, à relire | `npm run capturer` |
+| Fluidité | seuils de la section 10.2 | `npm run mesurer` |
+
+Les contrôles sous `node` durent quelques secondes et tourneront sur chaque proposition de modification (cahier des charges, 4.4). Ceux qui demandent un navigateur le pilotent sans fenêtre, sur la carte graphique réelle.
+
+## 12. Points arrêtés pendant l'étape P2
+
+### 12.1 Voie d'écriture des matériaux
+
+Essai : `briefs/2.2-essai-materiaux.md` ; prototype et notes : `prototypes/babylon-materiaux/`. Trois voies ont rendu les mêmes cinq calculs (lumière du soleil intérieur dans le repère du corps tournant, ombre reçue, voile d'air, secteur ouvert animé, bourrelets de la coque), sur les deux modes de rendu.
+
+| | Nœuds par le code | Greffon sur le matériau du moteur | Programme complet |
+|---|---|---|---|
+| Éclairement aux sept points de référence, pire écart sur 255 | 0,53 | 0,53 | 0,53 |
+| WebGL 2 contre WebGPU, pixels au-delà de 8/255, pire vue | 0 | 28 | 0 |
+| Images par seconde, 1920×1080, WebGL 2 / WebGPU | 1132 / 939 | 1106 / 913 | 1214 / 930 |
+| Lignes écrites deux fois (GLSL et WGSL) | aucune | environ 80 | environ 130 |
+| Dépendance à l'intérieur du moteur | aucune dans les calculs | cinq points d'insertion, neuf variables | convention de profondeur des ombres |
+
+Ni la justesse ni la cadence ne départagent les voies (à 1 % près en 3840×2160). Les nœuds sont retenus parce qu'ils s'écrivent une fois : un contributeur n'a souvent qu'un des deux modes sous les yeux, et deux textes à tenir égaux finissent par diverger. Six pièges du moteur sont consignés dans les notes de l'essai ; quatre fautes volontaires sont toutes détectées par les contrôles.
+
+Réserves : l'océan et la végétation n'ont pas été essayés. La végétation est le point incertain (lecture de textures texel par texel dans le programme de sommets, qu'aucun bloc ne fournit). Un essai court de chacun précède leur écriture, à l'étape de l'intérieur détaillé.
+
+### 12.2 Ce que le socle a fixé
+
+- **Changer une cote.** La compilation refuse une documentation incohérente : si l'on change une cote dont d'autres valeurs découlent par formule, elle nomme les valeurs à mettre à jour. C'est la règle de la documentation elle-même (`outils/documentation/LISEZMOI.md`). Le simulateur, lui, recalcule en mémoire sans toucher aux fichiers.
+- **Liaisons de représentation.** Quelques cotes sans formule dans la documentation suivent une autre cote quand le simulateur la change (par exemple le rayon d'attache de la corolle suit celui du corps). Ces liaisons sont des choix du projet ; elles vivent dans `app/contenu/representation/liaisons.yaml` et ne servent qu'au recalcul.
+- **Passage de la corolle à la proue.** Le pivot de 120° décrit par la documentation laisse la face des moteurs tournée vers l'arrière. La maquette y ajoute un demi-tour de chaque pétale sur sa longueur, et vide le bouclier d'eau pendant le passage. Point ouvert, soumis au responsable du projet.
+
+### 12.3 Mesure de la maquette
+
+Campagne finale : `mesures/maquette.md`. WebGPU tient tous les seuils de la section 10.2. WebGL 2 tient les moyennes et les plafonds, mais sa pire image dépasse le seuil dans trois passages sur six (33,2 et 52,4 ms pour 25 en `4k`, 37,2 ms pour 33 en `cpu4`). L'étape s'est close sans révision du budget, par la décision D86 : la cause est à établir en premier à l'étape suivante.
+
+Ce que la mesure a appris : les moyennes ont une marge de trois à huit fois ; seules les images isolées menacent le budget. Elles viennent du ramasse-miettes (rien ne s'alloue par image dans la boucle), des pièces dessinées sans être visibles, et de la mise en page du texte au changement d'étape.

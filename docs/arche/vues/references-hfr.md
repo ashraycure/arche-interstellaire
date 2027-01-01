@@ -838,6 +838,7 @@ Passages exacts de l'auteur sur lesquels s'appuie la documentation. « image » 
 - **t9842698-002** : « si on imagine que le projectile évapore un tube d'eau de diamètre égal à son diamètre d'entrée »
 - **t9842698-004** : « Y'a près de 4 ordres de grandeur entre les deux pour un projectile de 1 m de diamètre »
 - **t9842698-006** : « Un projectile qui garderait sa cohésion pourrait percer l'Arche de part en part (2x50 m de paroi + 2x30 m d'océan) à partir d'un diamètre de 2-3 mètres »
+- **t9842698-008** : « 2x30 m d'océan »
 - **t9842698-009** : « pour une densité de 2 »
 - **t9842698-010** : « une vitesse relative d'impact de 10 km/s »
 - **t9842698-013** : « Ce qui donne des vitesses de l'ordre de 30 m/s »
@@ -1233,6 +1234,7 @@ Passages exacts de l'auteur sur lesquels s'appuie la documentation. « image » 
 
 - **t14471860-003** : « de surface extérieure grosso modo 500 km² »
 - **t14471860-004** : « Disons que les ennuis commence *vraiment* quand environ quand 0,1M se sont échappé dans l'espace. »
+- **t14471860-005** : « Soit une durée de 1000 ans, représentant le laps de temps durant lequel l'arche n'a aucun moyen de se réapprovisionner. »
 - **t14471860-006** : « il faut s'assurer que la densité de flux moyen vers l'espace ne dépasse pas 4 kg/m²/an durant cette durée »
 - **t14471860-007** : « On n'est nullement contraint à l'homéostasie absolue. »
 - **t14471860-008** : « on se fixe des bornes, plus drastiques que celles qu'a dépassé la terre au cours des âges récent. On n'a pas envie que tout se transforme en toundra ou en désert. »
@@ -1703,6 +1705,7 @@ Passages exacts de l'auteur sur lesquels s'appuie la documentation. « image » 
 - **t17527282-075** : « prendre lambda = 1 micron »
 - **t17527282-076** : « une très grande parabole de proue de 200 m de diamètre »
 - **t17527282-077** : « soit G ~ 10-18 »
+- **t17527282-079** : « On passe à -120 dBM, soit un signal minimal de 10-15 W. »
 - **t17527282-081** : « R = 3e9 m (3 millions de km) »
 - **t17527282-082** : « C’est déjà pas mal, mais il s’en faut encore d’un ordre de grandeur. »
 - **t17527282-083** : « on peut détecter un corps de 1 m² à 30 millions de km mais pas une bille de glace ni même une boule de neige »
@@ -4849,6 +4852,7 @@ Passages exacts de l'auteur sur lesquels s'appuie la documentation. « image » 
 
 - **t66225992-002** : « la paroi représente une épaisseur d'environ 50 m de tissu organique et d'eau »
 - **t66225992-003** : « de tissu organique et d'eau »
+- **t66225992-004** : « La question ne se pose pas pour l'Arche qui est plus lente (0,01 c) et dont la paroi représente une épaisseur d'environ 50 m »
 - **t66225992-005** : « Le taux d'exposition dans l'Arche devrait être inférieur à celui mesurable à la surface de la Terre »
 
 ## [t66377001](https://forum.hardware.fr/hfr/Discussions/Sciences/interstellaire-arrieres-enfants-sujet_55411_102.htm#t66377001) — 2022-07-19

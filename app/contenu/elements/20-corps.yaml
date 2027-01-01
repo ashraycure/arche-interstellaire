@@ -1,0 +1,42 @@
+# Le corps, sa paroi, et la région de l'axe.
+elements:
+  - id: corps
+    nom: {fr: "Le corps", en: "The body"}
+    resume: {fr: "Le grand cylindre habité. Il tourne sur lui-même pour recréer la pesanteur à l'intérieur.", en: "The large inhabited cylinder. It spins to recreate gravity inside."}
+    parametres: [corps.longueur, corps.rayon, corps.periode_rotation, corps.pesanteur_sol]
+  - id: paroi
+    nom: {fr: "La paroi", en: "The wall"}
+    resume: {fr: "L'enveloppe vivante du corps : des cordes de bois gorgées d'eau, sur un squelette de carbone.", en: "The living envelope of the body: ropes of water-filled wood on a carbon skeleton."}
+    parametres: [paroi_perimetrique.epaisseur, paroi_radiale.epaisseur_totale]
+  - id: paroi_perimetrique
+    nom: {fr: "La coque", en: "The hull"}
+    resume: {fr: "La paroi cylindrique, noire et grenue vue du dehors. Elle porte l'océan et tout ce qui flotte dessus.", en: "The cylindrical wall, black and grainy from outside. It carries the ocean and everything afloat on it."}
+    parametres: [paroi_perimetrique.epaisseur, corps.rayon, epiderme.couleur]
+  - id: paroi_radiale
+    nom: {fr: "Les fonds", en: "The end walls"}
+    resume: {fr: "Les deux bouts du corps, creusés vers l'intérieur jusqu'au tunnel central.", en: "The two ends of the body, hollowed inwards down to the central tunnel."}
+    parametres: [corps.profondeur_fond, paroi_radiale.epaisseur_totale]
+  - id: paroi_axiale
+    nom: {fr: "La paroi du col", en: "The neck wall"}
+    resume: {fr: "Le tube qui entoure le tunnel central, vu du monde habité.", en: "The tube around the central tunnel, seen from the inhabited world."}
+    parametres: [corps.rayon_col_face_air, paroi_axiale.epaisseur]
+  - id: col
+    nom: {fr: "Le col", en: "The neck"}
+    resume: {fr: "Le tunnel qui traverse le corps le long de l'axe. Le Moyeu et le mât s'y logent, dans le vide.", en: "The tunnel running through the body along its axis. The hub and the mast sit inside it, in vacuum."}
+    parametres: [corps.longueur_col, corps.rayon_col]
+  - id: passerelle
+    nom: {fr: "Les passerelles", en: "The walkways"}
+    resume: {fr: "Cent anneaux accrochés sous la coque, pour l'inspecter et pour rayonner la chaleur vers l'espace.", en: "A hundred rings hung beneath the hull, used to inspect it and to radiate heat into space."}
+    parametres: [passerelle.nombre, passerelle.espacement, passerelle.largeur]
+  - id: moyeu
+    nom: {fr: "Le Moyeu", en: "The hub"}
+    resume: {fr: "Un tube plein d'air, en faible pesanteur, au cœur du corps : on y travaille, on n'y vit pas.", en: "An air-filled, low-gravity tube at the heart of the body: a place to work, not to live."}
+    parametres: [moyeu.longueur, moyeu.rayon_exterieur, moyeu.rayon_interieur, moyeu.pesanteur_max]
+  - id: chemise_eau
+    nom: {fr: "La chemise d'eau", en: "The water jacket"}
+    resume: {fr: "Dix mètres d'eau autour du Moyeu, où poussent les algues qui nourrissent l'arche.", en: "Ten metres of water around the hub, where the algae that feed the Ark are grown."}
+    parametres: [chemise_eau.epaisseur, chemise_eau.masse]
+  - id: cage_ecureuil
+    nom: {fr: "La cage d'écureuil", en: "The squirrel cage"}
+    resume: {fr: "Une cage de tiges autour du mât. Elle tourne avec le corps et lui transmet la poussée.", en: "A cage of rods around the mast. It spins with the body and passes the thrust on to it."}
+    parametres: [cage_ecureuil.rayon, cage_ecureuil.longueur, cage_ecureuil.nombre_tiges]

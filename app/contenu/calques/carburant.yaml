@@ -1,0 +1,154 @@
+# Calques de données : domaine « carburant ». Format et conventions : LISEZMOI.md
+domaine: carburant
+calques:
+  - id: glace_le_long_de_l_axe
+    nom: {fr: "Masse de glace le long de l'axe", en: "Ice mass along the axis"}
+    resume: {fr: "La glace que contient chaque mètre du bouclier, du creux du corps à la face avant.", en: "How much ice each metre of the shield holds, from the body's hollow to the front face."}
+    grandeur: "masse par mètre"
+    unite: "t/m"
+    support: axe
+    variables:
+      - {id: x, nom: "position sur l'axe", unite: m, de: "{arche.position_fond_bouclier}", a: "{arche.position_avant_bouclier_a1}"}
+    expression: "{bouclier_carburant.masse_volumique} * pi * (min({bouclier_carburant.rayon_petit_bout} + ({bouclier_carburant.rayon_base} - {bouclier_carburant.rayon_petit_bout}) * (x - {arche.position_fond_bouclier}) / {bouclier_carburant.longueur_logee}, {bouclier_carburant.rayon_base} - ({bouclier_carburant.rayon_base} - {bouclier_carburant.rayon_avant}) * (x - {corps.longueur} / 2) / {bouclier_carburant.longueur_exterieure})**2 - ({bouclier_carburant.diametre_evidement} / 2)**2)"
+    parametres:
+      - arche.position_avant_bouclier_a1
+      - arche.position_fond_bouclier
+      - bouclier_carburant.diametre_evidement
+      - bouclier_carburant.longueur_exterieure
+      - bouclier_carburant.longueur_logee
+      - bouclier_carburant.masse_volumique
+      - bouclier_carburant.rayon_avant
+      - bouclier_carburant.rayon_base
+      - bouclier_carburant.rayon_petit_bout
+      - corps.longueur
+    condition: "A1, début"
+    echelle: {min: 0, max: 73000000.0, forme: sequentielle}
+    controle: {ou: {x: 5000}, valeur: 72000000.0, tolerance: 0.01}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["10-masses-et-carburant.md#forme-et-dimensions"]
+    note: "La somme sur toute la longueur redonne les 380 Gt à 1 % près."
+
+  - id: glace_restante
+    nom: {fr: "Glace restante", en: "Ice left"}
+    resume: {fr: "La réserve de glace qui s'épuise au fil du voyage, de 380 milliards de tonnes à rien.", en: "The ice reserve dwindling along the voyage, from 380 billion tonnes to nothing."}
+    grandeur: "masse de glace"
+    unite: "Gt"
+    support: temps
+    variables:
+      - {id: annee, nom: "années depuis l'allumage des moteurs", unite: an, de: 0, a: "{trajet.duree}"}
+    table: {parametre: bouclier_carburant.courbe_usure, entree: annee, colonne: 2, sortie: m, unite: "Gt", interpolation: lineaire}
+    moments:
+      - {id: epsilon_eridani, nom: {fr: "Vers Epsilon Eridani", en: "To Epsilon Eridani"}, expression: m, voyage: epsilon_eridani, controle: {ou: {annee: 380}, valeur: 61.4, tolerance: 0.01, parametre: bouclier_carburant.masse_fin_a1}}
+      - {id: proxima, nom: {fr: "Vers Proxima", en: "To Proxima"}, expression: m, voyage: proxima, table: {parametre: bouclier_carburant.proxima_courbe_usure, entree: annee, colonne: 2, sortie: m, unite: "Gt", interpolation: lineaire}, controle: {ou: {annee: 310}, valeur: 17.4, tolerance: 0.01, parametre: bouclier_carburant.masse_vol_libre}}
+    parametres:
+      - bouclier_carburant.courbe_usure
+      - bouclier_carburant.loi_usure
+      - bouclier_carburant.masse_fin_a1
+      - bouclier_carburant.masse_vol_libre
+      - bouclier_carburant.proxima_courbe_usure
+      - trajet.duree
+    condition: ""
+    echelle: {min: 0, max: 380, forme: sequentielle}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["10-masses-et-carburant.md#comment-la-glace-suse"]
+    note: "L'application recalcule avec la loi d'usure ; la table sert de contrôle. Les masses sont déduites, l'ordre de consommation est un choix du projet. Le voyage vers Proxima s'arrête à l'an 937."
+
+  - id: masse_au_fil_du_voyage
+    nom: {fr: "Masse de l'arche", en: "Mass of the Ark"}
+    resume: {fr: "L'arche s'allège en chemin : vingt fois plus lourde au départ qu'à l'arrivée.", en: "The Ark gets lighter on the way: twenty times heavier at departure than at arrival."}
+    grandeur: masse
+    unite: "Gt"
+    support: temps
+    variables:
+      - {id: annee, nom: "années depuis l'allumage des moteurs", unite: an, de: 0, a: "{trajet.duree}"}
+    table: {parametre: trajet.courbe, entree: annee, colonne: 4, sortie: m, unite: "Gt", interpolation: lineaire}
+    moments:
+      - {id: epsilon_eridani, nom: {fr: "Vers Epsilon Eridani", en: "To Epsilon Eridani"}, expression: m, voyage: epsilon_eridani, controle: {ou: {annee: 0}, valeur: 400, tolerance: 0.01, parametre: arche.masse_depart}}
+      - {id: proxima, nom: {fr: "Vers Proxima", en: "To Proxima"}, expression: m, voyage: proxima, table: {parametre: proxima.courbe, entree: annee, colonne: 4, sortie: m, unite: "Gt", interpolation: lineaire}, controle: {ou: {annee: 937}, valeur: 20, tolerance: 0.01, parametre: proxima.masse_finale}}
+    parametres:
+      - arche.masse_depart
+      - proxima.courbe
+      - proxima.masse_finale
+      - trajet.courbe
+      - trajet.duree
+    condition: ""
+    echelle: {min: 20, max: 400, forme: sequentielle}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["10-masses-et-carburant.md#départ-vol-arrivée"]
+    note: "Table de contrôle ; l'application recalcule avec les lois du mouvement."
+
+  - id: masse_des_pieces
+    nom: {fr: "Masse des grandes pièces", en: "Mass of the main parts"}
+    resume: {fr: "Ce que pèse chaque partie de l'arche : la glace, et de loin, au départ.", en: "What each part of the Ark weighs: at departure, ice by far."}
+    grandeur: masse
+    unite: "Gt"
+    support: piece
+    valeurs:
+      - {id: bouclier_carburant, nom: {fr: "Bouclier de glace", en: "Ice shield"}, expression: "{bouclier_carburant.masse}", controle: {ou: {}, valeur: 380, tolerance: 0.01, parametre: bouclier_carburant.masse}}
+      - {id: paroi, nom: {fr: "Parois du corps", en: "Walls of the body"}, expression: "{arche.masse_parois}", controle: {ou: {}, valeur: 11.3, tolerance: 0.01, parametre: arche.masse_parois}}
+      - {id: ocean, nom: {fr: "Océan et terres flottantes", en: "Ocean and floating land"}, expression: "{arche.masse_ocean}", controle: {ou: {}, valeur: 8, tolerance: 0.01, parametre: arche.masse_ocean}}
+      - {id: atmosphere, nom: {fr: "Air", en: "Air"}, expression: "{arche.masse_atmosphere}", controle: {ou: {}, valeur: 0.7, tolerance: 0.01, parametre: arche.masse_atmosphere}}
+      - {id: bouclier_eau, nom: {fr: "Bouclier d'eau, hors bore", en: "Water shield, without boron"}, expression: "{bouclier_eau.masse_eau}", controle: {ou: {}, valeur: 0.19, tolerance: 0.02}}
+      - {id: moyeu, nom: {fr: "Moyeu", en: "Hub"}, expression: "{arche.masse_moyeu}", controle: {ou: {}, valeur: 0.13, tolerance: 0.01, parametre: arche.masse_moyeu}}
+      - {id: mat, nom: {fr: "Mât", en: "Mast"}, expression: "{mat.masse}", controle: {ou: {}, valeur: 0.13, tolerance: 0.01, parametre: mat.masse}}
+      - {id: sphere_metaux, nom: {fr: "Sphère des métaux", en: "Metals sphere"}, expression: "{arche.masse_sphere_metaux}", controle: {ou: {}, valeur: 0.005, tolerance: 0.01, parametre: arche.masse_sphere_metaux}}
+      - {id: voile_climatique, nom: {fr: "Un voile climatique", en: "One climate veil"}, expression: "{voile_climatique.masse}", controle: {ou: {}, valeur: 2.0e-05, tolerance: 0.01, parametre: voile_climatique.masse}}
+    parametres:
+      - arche.masse_atmosphere
+      - arche.masse_moyeu
+      - arche.masse_ocean
+      - arche.masse_parois
+      - arche.masse_sphere_metaux
+      - bouclier_carburant.masse
+      - bouclier_eau.masse_eau
+      - mat.masse
+      - voile_climatique.masse
+    condition: "au départ"
+    echelle: {min: 1.0e-05, max: 400, forme: sequentielle, graduation: logarithmique}
+    confiance: deduit
+    etat: partiel
+    manque: "La masse de la corolle et de ses moteurs, que l'auteur ne donne pas (carburant-q04)."
+    priorite: 1
+    documents: ["10-masses-et-carburant.md#départ-vol-arrivée", "10-masses-et-carburant.md#de-quoi-sont-faites-les-20-gt-du-corps"]
+    note: "Le mât est aussi compté par l'auteur dans le bâti, donc dans la masse de l'océan et des terres."
+
+  - id: part_d_eau
+    nom: {fr: "Où est l'eau ?", en: "Where is the water?"}
+    resume: {fr: "La part d'eau dans la masse de chaque partie : 96 % pour l'arche entière au départ.", en: "The share of water in the mass of each part: 96% for the whole Ark at departure."}
+    grandeur: "part d'eau en masse"
+    unite: "%"
+    support: piece
+    valeurs:
+      - {id: bouclier_carburant, nom: {fr: "Bouclier de glace", en: "Ice shield"}, expression: "{bouclier_carburant.part_eau}", controle: {ou: {}, valeur: 99, tolerance: 0.01, parametre: bouclier_carburant.part_eau}}
+      - {id: paroi, nom: {fr: "Parois du corps", en: "Walls of the body"}, expression: "({arche.masse_eau_constitutive} + {arche.masse_eau_lumieres}) / {arche.masse_parois}", controle: {ou: {}, valeur: 41.6, tolerance: 0.01}}
+      - {id: ocean, nom: {fr: "Océan et terres flottantes", en: "Ocean and floating land"}, expression: "{arche.masse_eau_oceanique} / {arche.masse_ocean}", controle: {ou: {}, valeur: 43.8, tolerance: 0.01}}
+      - {id: corps, nom: {fr: "Corps habité entier", en: "Whole inhabited body"}, expression: "{arche.masse_eau_corps} / {arche.masse_corps}", controle: {ou: {}, valeur: 40, tolerance: 0.05, parametre: arche.masse_part_eau_corps}}
+    parametres:
+      - arche.masse_corps
+      - arche.masse_eau_constitutive
+      - arche.masse_eau_corps
+      - arche.masse_eau_lumieres
+      - arche.masse_eau_oceanique
+      - arche.masse_ocean
+      - arche.masse_parois
+      - arche.masse_part_eau
+      - arche.masse_part_eau_corps
+      - bouclier_carburant.part_eau
+      - paroi.part_eau
+    condition: ""
+    echelle: {min: 0, max: 100, forme: sequentielle}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["10-masses-et-carburant.md#de-quoi-sont-faites-les-20-gt-du-corps"]
+    note: "Pour la paroi, l'auteur emploie aussi 50 % dans un calcul de chaleur ; les masses donnent 42 % (paroi-c20)."

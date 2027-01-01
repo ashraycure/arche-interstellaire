@@ -1,0 +1,119 @@
+id: eclat_des_etoiles
+nom: {fr: "Le Soleil devient une étoile", en: "The Sun becomes a star"}
+question: {fr: "Quand le Soleil cesse-t-il d'être l'étoile la plus brillante ?", en: "When does the Sun stop being the brightest star?"}
+resume: {fr: "À mesure que l'arche s'éloigne, le Soleil pâlit et l'étoile visée s'allume. Plus la magnitude est petite, plus l'astre brille.", en: "As the Ark moves away the Sun fades and the target star lights up. The smaller the magnitude, the brighter the star."}
+domaine: mission
+entrees:
+  - {id: trajet.distance, min: 1, max: 50, unite: "al", pas: 0.05}
+variables:
+  - id: distance
+    nom: {fr: "distance au Soleil", en: "distance from the Sun"}
+    unite: "al"
+    min: 0.0001
+    max: 50
+    defaut: 5.25
+    origine: choix
+  - id: magnitude_absolue
+    nom: {fr: "éclat propre de l'étoile visée (magnitude absolue)", en: "intrinsic brightness of the target star (absolute magnitude)"}
+    unite: ""
+    min: -10
+    max: 20
+    defaut: 6.19
+    origine: deduit
+  - id: angle_sirius
+    nom: {fr: "angle entre Sirius et la route", en: "angle between Sirius and the route"}
+    unite: "°"
+    min: 0
+    max: 180
+    defaut: 47.26
+    origine: deduit
+choix:
+  - id: destination
+    nom: {fr: "destination", en: "destination"}
+    defaut: epsilon_eridani
+    options:
+      - id: epsilon_eridani
+        nom: {fr: "Epsilon Eridani", en: "Epsilon Eridani"}
+        parametres: {}
+      - id: proxima
+        nom: {fr: "Proxima", en: "Proxima"}
+        parametres: {trajet.distance: "{proxima.distance}"}
+        variables: {distance: 2.1, magnitude_absolue: 15.56, angle_sirius: 86.44}
+intermediaires:
+  - id: annee_lumiere
+    nom: {fr: "une année-lumière", en: "one light-year"}
+    unite: "m"
+    expression: "c * an"
+  - id: dix_parsecs
+    nom: {fr: "dix parsecs, distance de référence des magnitudes", en: "ten parsecs, reference distance for magnitudes"}
+    unite: "al"
+    expression: "3.0857e17"
+sorties:
+  - id: magnitude_soleil
+    nom: {fr: "Éclat du Soleil (magnitude)", en: "Brightness of the Sun (magnitude)"}
+    unite: ""
+    expression: "4.83 + 5 * log(max(distance, 1.5e11) / dix_parsecs) / log(10)"
+    controle: {valeur: 0.9, tolerance: 0.05, origine: documentation, lieu: "ciel.eri_eclats, an 915"}
+    confiance: deduit
+  - id: magnitude_cible
+    nom: {fr: "Éclat de l'étoile visée (magnitude)", en: "Brightness of the target star (magnitude)"}
+    unite: ""
+    expression: "magnitude_absolue + 5 * log(max({trajet.distance} - distance, 1.5e11) / dix_parsecs) / log(10)"
+    controle: {valeur: 2.2, tolerance: 0.03, origine: documentation, lieu: "ciel.eri_eclats, an 915"}
+    confiance: deduit
+  - id: magnitude_sirius
+    nom: {fr: "Éclat de Sirius (magnitude)", en: "Brightness of Sirius (magnitude)"}
+    unite: ""
+    expression: "1.43 + 5 * log(sqrt(distance**2 + 8.6**2 * annee_lumiere**2 - 2 * distance * 8.6 * annee_lumiere * cos(angle_sirius)) / dix_parsecs) / log(10)"
+    controle: {valeur: -2.1, tolerance: 0.03, origine: documentation, lieu: "ciel.eri_eclats, an 915"}
+    confiance: deduit
+  - id: distance_oeil_nu
+    nom: {fr: "Distance jusqu'où l'étoile visée se voit à l'œil nu", en: "Distance from which the target star is visible to the naked eye"}
+    unite: "al"
+    expression: "dix_parsecs * 10**((6 - magnitude_absolue) / 5)"
+    controle: {valeur: 29.88, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: magnitude_soleil_arrivee
+    nom: {fr: "Éclat du Soleil vu de l'arrivée", en: "Brightness of the Sun seen from the destination"}
+    unite: ""
+    expression: "4.83 + 5 * log({trajet.distance} / dix_parsecs) / log(10)"
+    parametre: ciel.eri_soleil_arrivee
+    controle: {valeur: 2.4, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+controles:
+  - attendu:
+      magnitude_soleil: {valeur: -9.3, tolerance: 0.03}
+      magnitude_cible: {valeur: 3.7, tolerance: 0.02}
+      magnitude_sirius: {valeur: -1.5, tolerance: 0.04}
+    variables: {distance: 0.05}
+  - attendu:
+      magnitude_soleil: {valeur: -1.7, tolerance: 0.03}
+      magnitude_cible: {valeur: 3.4, tolerance: 0.03}
+      magnitude_sirius: {valeur: -1.7, tolerance: 0.04}
+    variables: {distance: 1.6}
+  - attendu:
+      magnitude_soleil: {valeur: 1.5, tolerance: 0.03}
+      magnitude_cible: {valeur: 1.3, tolerance: 0.04}
+      magnitude_sirius: {valeur: -2.1, tolerance: 0.04}
+    variables: {distance: 7}
+  - attendu:
+      magnitude_soleil: {valeur: 2.2, tolerance: 0.03}
+      magnitude_cible: {valeur: -1.8, tolerance: 0.04}
+      magnitude_sirius: {valeur: -1.8, tolerance: 0.04}
+    variables: {distance: 9.7}
+  - attendu:
+      magnitude_soleil: {valeur: -1.1, tolerance: 0.05}
+      magnitude_cible: {valeur: 9.6, tolerance: 0.01}
+      magnitude_soleil_arrivee: {valeur: 0.4, tolerance: 0.1, parametre: ciel.proxima_soleil_arrivee}
+      distance_oeil_nu: {valeur: 0.4, tolerance: 0.01}
+    choix: {destination: "proxima"}
+effets_visibles:
+  - {fr: "Le Soleil et l'étoile visée changent d'éclat dans le ciel, du dehors.", en: "The Sun and the target star change brightness in the sky, seen from outside."}
+calques_lies: [eclat_des_etoiles_epsilon_eridani, eclat_des_etoiles_proxima]
+limites: {fr: "Étoiles supposées immobiles. Vers Proxima, Alpha du Centaure, non comptée ici, devient l'astre le plus brillant dès l'an 449. L'œil nu voit jusqu'à 6 environ.", en: "Stars assumed fixed. Towards Proxima, Alpha Centauri, not counted here, becomes the brightest star from year 449. The naked eye sees down to about 6."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["14-mission-et-trajectoire.md#léclat-du-soleil-et-de-létoile-visée"]
+note: "Magnitudes absolues et angles tirés de ciel.etoiles, qui est une table : ils ne peuvent pas être cités comme des valeurs simples et sont recopiés ici. Données usuelles, hors sources."

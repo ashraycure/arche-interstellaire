@@ -1,0 +1,83 @@
+id: chute_depuis_le_moyeu
+nom: {fr: "Sauter du Moyeu", en: "Jumping from the hub"}
+question: {fr: "Combien de temps tombe-t-on du centre de l'arche jusqu'au sol ?", en: "How long does it take to fall from the centre of the Ark to the ground?"}
+resume: {fr: "Près de l'axe on flotte presque. C'est l'air, en tournant, qui entraîne peu à peu le sauteur vers le sol.", en: "Near the axis you almost float. It is the spinning air that slowly carries the jumper to the ground."}
+domaine: geometrie
+entrees:
+  - {id: corps.periode_rotation, min: 60, max: 600, unite: "s", pas: 1}
+  - {id: corps.rayon, min: 2000, max: 10000, unite: "m", pas: 100}
+  - {id: atmosphere.pression_sol, min: 100, max: 2000, unite: "hPa", pas: 10}
+  - {id: atmosphere.temperature_reference, min: -20, max: 40, unite: "°C", pas: 1}
+variables:
+  - id: masse
+    nom: {fr: "masse du sauteur", en: "mass of the jumper"}
+    unite: "kg"
+    min: 1
+    max: 300
+    defaut: 80
+    origine: source
+  - id: surface
+    nom: {fr: "surface offerte à l'air", en: "area facing the air"}
+    unite: "m²"
+    min: 0.05
+    max: 40
+    defaut: 1.07
+    origine: source
+  - id: trainee
+    nom: {fr: "coefficient de traînée", en: "drag coefficient"}
+    unite: ""
+    min: 0.05
+    max: 2
+    defaut: 1
+    origine: source
+  - id: rayon_depart
+    nom: {fr: "distance à l'axe au départ", en: "starting distance from the axis"}
+    unite: "m"
+    min: 50
+    max: 1500
+    defaut: 450
+    origine: choix
+intermediaires: []
+sorties:
+  - id: duree_500
+    nom: {fr: "Durée jusqu'à 500 m du sol", en: "Time to reach 500 m above ground"}
+    unite: "s"
+    expression: ""
+    parametre: corps.duree_chute
+    controle: {valeur: 250, tolerance: 0.12, origine: parametre}
+    confiance: deduit
+  - id: vitesse_sol
+    nom: {fr: "Vitesse à l'arrivée au sol, sans parachute", en: "Speed on reaching the ground, no parachute"}
+    unite: "m/s"
+    expression: ""
+    parametre: corps.vitesse_impact
+    controle: {valeur: 35, tolerance: 0.05, origine: parametre}
+    confiance: source
+  - id: duree_100
+    nom: {fr: "Durée des 100 premiers mètres", en: "Time for the first 100 metres"}
+    unite: "s"
+    expression: ""
+    controle: {valeur: 17.7, tolerance: 0.02, origine: calcul}
+    confiance: deduit
+  - id: duree_totale
+    nom: {fr: "Durée totale de la chute", en: "Total fall time"}
+    unite: "s"
+    expression: ""
+    controle: {valeur: 241, tolerance: 0.01, origine: calcul}
+    confiance: deduit
+calcul: |
+  Repère fixe (non tournant), dans le plan perpendiculaire à l'axe. w = 2 pi / {corps.periode_rotation}, R = {corps.rayon}.
+  Départ : position (rayon_depart, 0), vitesse (0, w * rayon_depart), c'est-à-dire immobile pour un habitant du Moyeu.
+  À chaque pas : r = distance à l'axe ; z = R - r ; pression P = {atmosphere.pression_sol} * exp(-0.0289644 * g / (8.314462 * T) * z * (1 - z / (2 R))) avec g = w**2 * R et T = {atmosphere.temperature_reference} en kelvins ; masse volumique rho = P * 0.0289644 / (8.314462 * T).
+  Vitesse de l'air au point (x, y) : (-w y, w x). Vitesse relative U = vitesse du corps - vitesse de l'air. Accélération = -0.5 * rho * trainee * surface * |U| * U / masse. Aucune autre force.
+  Intégrer par Runge-Kutta d'ordre 4, pas de 0,02 s, jusqu'à r = R. duree_100 : instant où r = rayon_depart + 100 m. duree_500 : instant où r = R - 500 m. vitesse_sol : |U| à r = R.
+effets_visibles:
+  - {fr: "Le sauteur décrit une spirale et tombe du côté opposé à la rotation.", en: "The jumper follows a spiral and lands on the side opposite to the spin."}
+calques_lies: [vitesse_limite_chute, densite_de_l_air]
+limites: {fr: "Corps rigide qui tombe sans piloter, dans un air qui tourne avec l'arche, sans vent.", en: "A rigid body falling without steering, in air that turns with the Ark, with no wind."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["02-geometrie-et-rotation.md#voler-et-tomber", "07-climat-et-vivant.md#pression"]
+note: "Masse, surface et coefficient de traînée sont les hypothèses de l'auteur, écrites dans la note de corps.duree_chute. Départ à 450 m de l'axe : 225 s au lieu de 250, 33,7 m/s au lieu de 35. Les chiffres de l'auteur (250 s, 35 m/s, près d'une minute pour les 100 premiers mètres) se retrouvent avec une chute purement radiale depuis 50 m de l'axe : 253 s, 34,5 m/s, 43 s ; il a sans doute négligé la rotation propre de l'air et du corps (geometrie-l07)."

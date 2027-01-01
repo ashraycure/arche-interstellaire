@@ -1,0 +1,646 @@
+# Calques de données : domaine « climat ». Format et conventions : LISEZMOI.md
+domaine: climat
+calques:
+  - id: altitude_equivalente
+    nom: {fr: "À quelle altitude sur Terre ?", en: "What altitude on Earth?"}
+    resume: {fr: "L'altitude terrestre où l'air est aussi rare qu'à cette hauteur dans l'arche.", en: "The altitude on Earth where the air is as thin as at this height in the Ark."}
+    grandeur: "altitude terrestre de même pression"
+    unite: m
+    support: volume_interieur
+    variables:
+      - {id: z, nom: "hauteur au-dessus du sol", unite: m, de: 0, a: "{corps.rayon}"}
+    expression: "z * (1 - z / (2 * {corps.rayon}))"
+    parametres:
+      - atmosphere.altitude_equivalente
+      - corps.rayon
+    condition: ""
+    echelle: {min: 0, max: 2500, forme: sequentielle}
+    controle: {ou: {z: 5000}, valeur: 2500, tolerance: 0.01, parametre: atmosphere.altitude_equivalente}
+    confiance: source
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["07-climat-et-vivant.md#pression"]
+    note: ""
+
+  - id: boucles_d_air
+    nom: {fr: "Boucles d'air", en: "Air loops"}
+    resume: {fr: "Le grand tour que fait l'air dans chaque compartiment, entre le sol et le soleil.", en: "The great loop the air follows in each compartment, between the ground and the sun."}
+    grandeur: "circulation de l'air"
+    unite: "m/s"
+    support: volume_interieur
+    donnee: "compartiment_climatique.circulation (sens) et compartiment_climatique.diametre_cellule (taille)"
+    parametres:
+      - compartiment_climatique.circulation
+      - compartiment_climatique.diametre_cellule
+    condition: ""
+    echelle: {min: 0, max: 10, forme: sequentielle}
+    confiance: deduit
+    etat: partiel
+    manque: "La vitesse de l'air en altitude : le sens et la taille des boucles permettent des flèches, sans couleur."
+    priorite: 2
+    documents: ["07-climat-et-vivant.md#vent"]
+    note: ""
+
+  - id: compartiments_climatiques
+    nom: {fr: "Compartiments climatiques", en: "Climate compartments"}
+    resume: {fr: "Les trois climats que séparent les grands voiles, et la tente froide.", en: "The three climates separated by the great veils, plus the cold tent."}
+    grandeur: "compartiment climatique"
+    unite: ""
+    support: sol
+    donnee: "intervalles de longitude des paramètres cités ; la tente l'emporte sur le tempéré ; par case : docs/arche/carte/hexagones.csv, colonne compartiment"
+    categories:
+      - {id: chaud_humide, nom: {fr: "Chaud et humide", en: "Warm wet"}, parametre: compartiment_climatique.chaud_humide}
+      - {id: tempere, nom: {fr: "Tempéré", en: "Temperate"}, parametre: compartiment_climatique.tempere}
+      - {id: tente_froide, nom: {fr: "Froid, sous la tente", en: "Cold, under the tent"}, parametre: tente_froide.longitudes}
+      - {id: chaud_sec, nom: {fr: "Chaud et sec", en: "Warm dry"}, parametre: compartiment_climatique.chaud_sec}
+    parametres:
+      - compartiment_climatique.chaud_humide
+      - compartiment_climatique.chaud_sec
+      - compartiment_climatique.tempere
+      - tente_froide.longitudes
+      - voile_climatique.longitudes
+    condition: ""
+    echelle: {forme: categories}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["07-climat-et-vivant.md#2-trois-compartiments"]
+    note: "Une longitude au-delà de 180° se lit à l'ouest : 189° vaut 171° ouest."
+
+  - id: couvert_des_arbres
+    nom: {fr: "Ombre des arbres", en: "Tree cover"}
+    resume: {fr: "La part du sol cachée par les arbres dans chaque milieu.", en: "How much of the ground is hidden by trees in each habitat."}
+    grandeur: "couvert arboré"
+    unite: "%"
+    support: hexagones
+    variables:
+      - {id: biome, nom: "milieu naturel de la case", unite: "", valeurs: "docs/arche/carte/hexagones.csv, colonne biome"}
+    donnee: "docs/arche/milieux/milieux.yaml, aspect.couvert_arbore"
+    table: {fichier: "docs/arche/milieux/milieux.yaml", champ: aspect.couvert_arbore, entree: biome, sortie: part, unite: "%", interpolation: aucune}
+    expression: part
+    parametres: []
+    condition: ""
+    echelle: {min: 0, max: 100, forme: sequentielle}
+    controle: {ou: {biome: mangrove}, valeur: 80, tolerance: 0.01}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["07-climat-et-vivant.md#ce-qui-pousse-et-ce-qui-vit-dans-chaque-milieu"]
+    note: "Choix du projet. Les cases sans milieu (océan, lacs, îlots, ville) restent en gris."
+
+  - id: densite_de_l_air
+    nom: {fr: "Densité de l'air", en: "Air density"}
+    resume: {fr: "Ce que pèse un mètre cube d'air selon la hauteur.", en: "What a cubic metre of air weighs at each height."}
+    grandeur: "masse volumique de l'air"
+    unite: "kg/m³"
+    support: volume_interieur
+    variables:
+      - {id: z, nom: "hauteur au-dessus du sol", unite: m, de: 0, a: "{corps.hauteur_moyeu}"}
+    expression: "{atmosphere.pression_sol} * 0.0289644 / (8.314462 * {atmosphere.temperature_reference}) * exp(-0.0289644 * g0 / (8.314462 * {atmosphere.temperature_reference}) * z * (1 - z / (2 * {corps.rayon})))"
+    parametres:
+      - atmosphere.masse_volumique_sol
+      - atmosphere.pression_sol
+      - atmosphere.temperature_reference
+      - corps.hauteur_moyeu
+      - corps.rayon
+    condition: ""
+    echelle: {min: 0.9, max: 1.23, forme: sequentielle}
+    controle: {ou: {z: 0}, valeur: 1.225, tolerance: 0.01, parametre: atmosphere.masse_volumique_sol}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["07-climat-et-vivant.md#pression"]
+    note: "Même loi que la pression. Sert aussi au vol réaliste du drone."
+
+  - id: eau_sur_les_voiles
+    nom: {fr: "Eau qui traverse les voiles", en: "Water crossing the veils"}
+    resume: {fr: "L'eau que les voiles froids condensent et font passer du côté humide.", en: "The water the cold veils condense and pass through to the wet side."}
+    grandeur: "débit d'eau par mètre carré"
+    unite: "mm/an"
+    support: piece
+    donnee: "voile_climatique.passage_eau : sens du passage"
+    parametres:
+      - voile_climatique.passage_eau
+      - voile_climatique.surface
+    condition: ""
+    echelle: {min: 0, max: 10000, forme: sequentielle}
+    confiance: source
+    etat: a_modeliser
+    manque: "Le débit d'eau condensée et la température des voiles ; le bilan de l'Euphrate montre seulement qu'il doit être grand (climat-c14)."
+    priorite: 3
+    documents: ["07-climat-et-vivant.md#ce-quils-font"]
+    note: ""
+
+  - id: eclairement_du_sol
+    nom: {fr: "Lumière reçue par le sol", en: "Light reaching the ground"}
+    resume: {fr: "La force du soleil intérieur d'ouest en est : forte au pied du voile chaud, presque nulle au froid.", en: "How strong the inner sun is from west to east: intense by the warm veil, almost nil in the cold zone."}
+    grandeur: "éclairement de jour"
+    unite: "W/m²"
+    support: sol
+    variables:
+      - {id: longitude, nom: longitude, unite: "°", de: -62, a: 298}
+    table: {parametre: source_lumineuse.profil_eclairement, entree: longitude, colonne: 2, sortie: profil, unite: "", interpolation: lineaire}
+    expression: "{source_lumineuse.eclairement_velum_chaud} * profil"
+    parametres:
+      - source_lumineuse.eclairement_jour
+      - source_lumineuse.eclairement_velum_chaud
+      - source_lumineuse.profil_eclairement
+    condition: "jour, si le schéma climatique se lit en valeurs"
+    echelle: {min: 0, max: 1000, forme: sequentielle}
+    controle: {ou: {longitude: 0}, valeur: 920, tolerance: 0.02, parametre: source_lumineuse.eclairement_velum_chaud}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["06-soleil-interieur.md#douest-en-est"]
+    note: "Ajouter 360° aux longitudes inférieures à -62°. Le schéma de l'auteur est montré tel quel ; il laisserait la forêt tempérée presque dans le noir, et le rendu du paysage est donc adouci."
+
+  - id: eclairement_en_montant
+    nom: {fr: "Lumière en montant vers le soleil", en: "Light as you rise towards the sun"}
+    resume: {fr: "L'intensité de la lumière selon l'altitude, à mi-longueur de l'arche.", en: "How strong the light gets with altitude, halfway along the Ark."}
+    grandeur: "éclairement face au fuseau"
+    unite: "kW/m²"
+    support: volume_interieur
+    variables:
+      - {id: r, nom: "distance à l'axe", unite: m, de: "{source_lumineuse.rayon_max}", a: "{corps.rayon}"}
+    expression: "{source_lumineuse.puissance} / {source_lumineuse.longueur} / (pi**2 * r) * (atan({source_lumineuse.longueur} / (2 * r)) + sin(2 * atan({source_lumineuse.longueur} / (2 * r))) / 2)"
+    parametres:
+      - corps.rayon
+      - source_lumineuse.longueur
+      - source_lumineuse.puissance
+      - source_lumineuse.puissance_surfacique
+      - source_lumineuse.rayon_max
+    condition: jour
+    echelle: {min: 0.4, max: 12.5, forme: sequentielle, graduation: logarithmique}
+    controle: {ou: {r: 620}, valeur: 12.5, tolerance: 0.15, parametre: source_lumineuse.puissance_surfacique}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["06-soleil-interieur.md#5-ce-quon-voit-du-sol"]
+    note: "Modèle du projet : cylindre mince, lumière égale tout autour. Au ras du fuseau il donne 11 kW/m² pour 12,5 émis ; au sol, 480 W/m² à l'équateur pour 400 en moyenne. Il ignore les différences d'un climat à l'autre."
+
+  - id: eclairement_nord_sud
+    nom: {fr: "Lumière, du centre aux bords", en: "Light, from equator to edges"}
+    resume: {fr: "L'équateur, face au soleil, est mieux éclairé que les bords nord et sud.", en: "The equator, facing the sun, is brighter than the north and south edges."}
+    grandeur: "éclairement rapporté à celui de l'équateur"
+    unite: "%"
+    support: sol
+    variables:
+      - {id: x, nom: "distance à l'équateur", unite: m, de: -5000, a: 5000}
+    expression: "((atan((x + {source_lumineuse.longueur} / 2) / {corps.rayon}) + sin(2 * atan((x + {source_lumineuse.longueur} / 2) / {corps.rayon})) / 2) - (atan((x - {source_lumineuse.longueur} / 2) / {corps.rayon}) + sin(2 * atan((x - {source_lumineuse.longueur} / 2) / {corps.rayon})) / 2)) / (2 * atan({source_lumineuse.longueur} / 2 / {corps.rayon}) + sin(2 * atan({source_lumineuse.longueur} / 2 / {corps.rayon})))"
+    parametres:
+      - corps.rayon
+      - source_lumineuse.longueur
+    condition: ""
+    echelle: {min: 0, max: 100, forme: sequentielle}
+    controle: {ou: {x: 0}, valeur: 100, tolerance: 0.01}
+    confiance: extrapole
+    etat: partiel
+    manque: "Le réglage des tubes et l'effet du renflement, qui servent justement à compenser cette baisse."
+    priorite: 3
+    documents: ["06-soleil-interieur.md#du-nord-au-sud"]
+    note: "Modèle du projet : cylindre mince dont la surface diffuse la lumière : chaque point éclaire surtout droit devant lui, et de moins en moins de biais (loi du cosinus). La documentation ne dit rien de cette répartition. À combiner avec le calque soleil_visible."
+
+  - id: grands_animaux
+    nom: {fr: "Grands animaux", en: "Large animals"}
+    resume: {fr: "Le nombre d'espèces citées par l'auteur que l'on peut croiser dans chaque milieu.", en: "How many of the species named by the author can be met in each habitat."}
+    grandeur: "nombre d'espèces citées"
+    unite: ""
+    support: hexagones
+    variables:
+      - {id: biome, nom: "milieu naturel de la case", unite: "", valeurs: "docs/arche/carte/hexagones.csv, colonne biome"}
+    donnee: "docs/arche/milieux/milieux.yaml, nombre de lignes de animaux_cites"
+    table: {fichier: "docs/arche/milieux/milieux.yaml", champ: "animaux_cites, nombre", entree: biome, sortie: "n", unite: "", interpolation: aucune}
+    expression: "n"
+    parametres:
+      - ecosysteme.grands_animaux
+    condition: ""
+    echelle: {min: 0, max: 16, forme: sequentielle}
+    controle: {ou: {biome: savane_tropicale}, valeur: 16, tolerance: 0.01}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["07-climat-et-vivant.md#les-animaux"]
+    note: "Les animaux sont cités par l'auteur, leur répartition est du projet. Les cases sans milieu (océan, lacs, îlots, ville) restent en gris."
+
+  - id: hauteur_de_la_vegetation
+    nom: {fr: "Hauteur de la végétation", en: "Height of the vegetation"}
+    resume: {fr: "La hauteur courante des arbres ou des herbes, du tapis de la toundra aux séquoias.", en: "Usual height of trees or grasses, from tundra carpet to redwoods."}
+    grandeur: "hauteur du couvert"
+    unite: m
+    support: hexagones
+    variables:
+      - {id: biome, nom: "milieu naturel de la case", unite: "", valeurs: "docs/arche/carte/hexagones.csv, colonne biome"}
+    donnee: "docs/arche/milieux/milieux.yaml, aspect.hauteur_couvert, seconde valeur (la plus haute)"
+    table: {fichier: "docs/arche/milieux/milieux.yaml", champ: "aspect.hauteur_couvert[1]", entree: biome, sortie: h, unite: m, interpolation: aucune}
+    expression: h
+    parametres: []
+    condition: ""
+    echelle: {min: 0, max: 60, forme: sequentielle}
+    controle: {ou: {biome: foret_temperee_coniferes}, valeur: 60, tolerance: 0.01}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["07-climat-et-vivant.md#ce-qui-pousse-et-ce-qui-vit-dans-chaque-milieu"]
+    note: "Choix du projet. Les cases sans milieu (océan, lacs, îlots, ville) restent en gris."
+
+  - id: humidite
+    nom: {fr: "Humidité de l'air", en: "Air humidity"}
+    resume: {fr: "L'humidité de l'air au sol, du désert sec à la forêt ruisselante.", en: "Humidity at ground level, from dry desert to dripping forest."}
+    grandeur: "humidité relative"
+    unite: "%"
+    support: hexagones
+    variables:
+      - {id: biome, nom: "milieu naturel de la case", unite: "", valeurs: "docs/arche/carte/hexagones.csv, colonne biome"}
+    donnee: "docs/arche/carte/hexagones.csv, colonne biome, puis la ligne du même milieu dans la table"
+    table: {parametre: ecosysteme.humidite, entree: biome, colonne: 2, sortie: h, unite: "%", interpolation: aucune}
+    moments:
+      - {id: jour, nom: {fr: "Jour", en: "Day"}, expression: h, colonne: 2, controle: {ou: {biome: desert}, valeur: 15, tolerance: 0.01}}
+      - {id: nuit, nom: {fr: "Nuit", en: "Night"}, expression: h, colonne: 3, controle: {ou: {biome: foret_tropicale_humide}, valeur: 95, tolerance: 0.01}}
+    parametres:
+      - ecosysteme.humidite
+    condition: ""
+    echelle: {min: 0, max: 100, forme: sequentielle}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["07-climat-et-vivant.md#le-temps-quil-fait"]
+    note: "Choix du projet, d'après les mots de la carte. Les cases sans milieu (océan, lacs, îlots, ville) restent en gris."
+
+  - id: journee
+    nom: {fr: "La lumière au fil de la journée", en: "Light through the day"}
+    resume: {fr: "L'éclat du soleil intérieur de l'aube au soir, au pied du voile chaud.", en: "How bright the inner sun is from dawn to dusk, at the foot of the warm veil."}
+    grandeur: "éclairement affiché"
+    unite: "W/m²"
+    support: temps
+    variables:
+      - {id: t, nom: "temps écoulé depuis l'aube", unite: h, de: 0, a: "{source_lumineuse.duree_jour}"}
+    expression: "{source_lumineuse.rendu_midi} * sin(pi * t / {source_lumineuse.duree_jour})"
+    parametres:
+      - source_lumineuse.duree_jour
+      - source_lumineuse.duree_jour_saisons
+      - source_lumineuse.rendu_loi_jour
+      - source_lumineuse.rendu_midi
+      - source_lumineuse.simultaneite
+    condition: ""
+    echelle: {min: 0, max: 1050, forme: sequentielle}
+    controle: {ou: {t: 6}, valeur: 1040, tolerance: 0.01, parametre: source_lumineuse.rendu_midi}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["06-soleil-interieur.md#6-jours-nuits-et-saisons"]
+    note: "Courbe choisie par le projet, sur une journée de 24 h et non sur le voyage. Jour moyen de 12 h ; 15 h en été, 9 h en hiver."
+
+  - id: lumiere_jour_et_nuit
+    nom: {fr: "Où va la lumière, jour et nuit", en: "Where the light goes, day and night"}
+    resume: {fr: "Le jour, la lumière éclaire le paysage ; la nuit, la même puissance nourrit les parois vivantes.", en: "By day the light falls on the landscape; by night the same power feeds the living walls."}
+    grandeur: "puissance lumineuse par mètre carré"
+    unite: "W/m²"
+    support: piece
+    moments:
+      - {id: jour, nom: {fr: "Jour : le sol", en: "Day: the ground"}, expression: "{source_lumineuse.puissance} / {corps.surface_sol}", pieces: [sol], controle: {ou: {}, valeur: 400, tolerance: 0.02, parametre: source_lumineuse.eclairement_jour}}
+      - {id: nuit, nom: {fr: "Nuit : les parois", en: "Night: the walls"}, expression: "{source_lumineuse.puissance} / {arche.surface_exterieure}", pieces: [paroi_perimetrique, paroi_radiale], controle: {ou: {}, valeur: 251, tolerance: 0.02}}
+    parametres:
+      - arche.surface_exterieure
+      - corps.surface_sol
+      - source_lumineuse.eclairement_jour
+      - source_lumineuse.puissance
+      - source_lumineuse.usage_nuit
+    condition: ""
+    echelle: {min: 0, max: 400, forme: sequentielle}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["06-soleil-interieur.md#6-jours-nuits-et-saisons", "11-energie-et-chaleur.md#à-quoi-sert-lélectricité"]
+    note: "La nuit, puissance répartie également sur toutes les parois, faute de détail. Jour et nuit sont les mêmes partout à bord."
+
+  - id: milieux_naturels
+    nom: {fr: "Milieux naturels", en: "Natural habitats"}
+    resume: {fr: "La forêt, la savane, le désert ou la glace de chaque hexagone.", en: "The forest, savanna, desert or ice found on each hexagon."}
+    grandeur: "milieu naturel"
+    unite: ""
+    support: hexagones
+    donnee: "docs/arche/carte/hexagones.csv, colonne biome ; couleurs : docs/arche/milieux/milieux.yaml, aspect.couleur_ete"
+    categories:
+      - {id: foret_tropicale_humide, nom: {fr: "Forêt tropicale humide", en: "Tropical rainforest"}}
+      - {id: mangrove, nom: {fr: "Mangrove", en: "Mangrove"}}
+      - {id: savane_tropicale, nom: {fr: "Savane tropicale", en: "Tropical savanna"}}
+      - {id: savane_inondee, nom: {fr: "Savane inondée", en: "Flooded savanna"}}
+      - {id: coniferes_tropicaux, nom: {fr: "Forêt tropicale de conifères", en: "Tropical conifer forest"}}
+      - {id: foret_tropicale_seche, nom: {fr: "Forêt tropicale sèche", en: "Tropical dry forest"}}
+      - {id: foret_temperee_feuillue, nom: {fr: "Forêt tempérée de feuillus", en: "Temperate broadleaf forest"}}
+      - {id: foret_temperee_coniferes, nom: {fr: "Forêt tempérée de conifères", en: "Temperate conifer forest"}}
+      - {id: prairie_montagne, nom: {fr: "Prairie de montagne", en: "Mountain grassland"}}
+      - {id: toundra, nom: {fr: "Toundra", en: "Tundra"}}
+      - {id: glace, nom: {fr: "Champ de glace", en: "Ice field"}}
+      - {id: taiga, nom: {fr: "Taïga", en: "Taiga"}}
+      - {id: prairie_temperee, nom: {fr: "Prairie tempérée", en: "Temperate grassland"}}
+      - {id: mediterraneen, nom: {fr: "Maquis méditerranéen", en: "Mediterranean scrub"}}
+      - {id: desert, nom: {fr: "Désert", en: "Desert"}}
+    parametres:
+      - ecosysteme.flancs_reliefs
+      - ecosysteme.nombre_biomes
+    condition: ""
+    echelle: {forme: categories}
+    controle: {comptes: {foret_tropicale_humide: 59, foret_temperee_feuillue: 46, desert: 41, mediterraneen: 29, prairie_temperee: 21, mangrove: 20, savane_tropicale: 18, toundra: 17, foret_temperee_coniferes: 14, taiga: 13, prairie_montagne: 10, coniferes_tropicaux: 7, savane_inondee: 6, foret_tropicale_seche: 5, glace: 2}}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["07-climat-et-vivant.md#les-biomes"]
+    note: "Les couleurs sont un choix du projet. Les cases sans milieu (océan, lacs, îlots, ville) restent en gris."
+
+  - id: nuages
+    nom: {fr: "Nuages et pluie", en: "Clouds and rain"}
+    resume: {fr: "L'endroit où se forment les nuages, au-dessus de la forêt humide.", en: "Where clouds form, above the rainforest."}
+    grandeur: "zone nuageuse"
+    unite: m
+    support: volume_interieur
+    donnee: "atmosphere.nuages_altitude : base et sommet du seul nuage dessiné"
+    parametres:
+      - atmosphere.nuages_altitude
+    condition: ""
+    echelle: {min: 1300, max: 3500, forme: sequentielle}
+    confiance: deduit
+    etat: partiel
+    manque: "L'étendue et la fréquence des nuages hors de la forêt humide (climat-l02)."
+    priorite: 2
+    documents: ["07-climat-et-vivant.md#7-la-pluie"]
+    note: ""
+
+  - id: pluie
+    nom: {fr: "Pluie par an", en: "Yearly rainfall"}
+    resume: {fr: "La hauteur d'eau qui tombe chaque année sur chaque milieu.", en: "How much rain falls on each habitat every year."}
+    grandeur: "hauteur de pluie par an"
+    unite: "mm/an"
+    support: hexagones
+    variables:
+      - {id: biome, nom: "milieu naturel de la case", unite: "", valeurs: "docs/arche/carte/hexagones.csv, colonne biome"}
+    donnee: "docs/arche/carte/hexagones.csv, colonne biome, puis la ligne du même milieu dans la table"
+    table: {parametre: ecosysteme.pluie, entree: biome, colonne: 2, sortie: p, unite: "mm/an", interpolation: aucune}
+    expression: p
+    parametres:
+      - atmosphere.precipitations_moyennes
+      - ecosysteme.pluie
+    condition: ""
+    echelle: {min: 100, max: 4000, forme: sequentielle, graduation: logarithmique}
+    controle: {ou: {biome: foret_tropicale_humide}, valeur: 4000, tolerance: 0.01}
+    autres_controles:
+      - {ou: {biome: desert}, valeur: 120, tolerance: 0.01}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["07-climat-et-vivant.md#7-la-pluie"]
+    note: "Choix du projet. L'auteur n'a pas calculé la pluie et se demande si elle peut se former seule. La troisième colonne de la table donne la saison. Les cases sans milieu (océan, lacs, îlots, ville) restent en gris."
+
+  - id: pluie_du_schema
+    nom: {fr: "Pluie, selon le schéma climatique", en: "Rainfall, from the climate diagram"}
+    resume: {fr: "La pluie dessinée par l'auteur : maximale juste à l'est du voile chaud, nulle avant lui.", en: "Rainfall as drawn by the author: heaviest just east of the warm veil, none before it."}
+    grandeur: "hauteur de pluie par an"
+    unite: "mm/an"
+    support: sol
+    variables:
+      - {id: longitude, nom: longitude, unite: "°", de: -62, a: 298}
+    table: {parametre: compartiment_climatique.profil_precipitations, entree: longitude, colonne: 2, sortie: profil, unite: "", interpolation: lineaire}
+    expression: "{atmosphere.precipitations_max} * profil / an"
+    parametres:
+      - atmosphere.precipitations_max
+      - compartiment_climatique.profil_precipitations
+    condition: "si le schéma climatique se lit en valeurs"
+    echelle: {min: 0, max: 4800, forme: sequentielle}
+    controle: {ou: {longitude: 0}, valeur: 4800, tolerance: 0.01}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["07-climat-et-vivant.md#7-la-pluie"]
+    note: "Suppose que toute la pluie rejoint l'Euphrate. Antérieur au partage en trois compartiments : le calque pluie, par milieu, l'emporte pour le décor."
+
+  - id: pression_de_l_air
+    nom: {fr: "Pression de l'air", en: "Air pressure"}
+    resume: {fr: "La pression de l'air selon la hauteur : on respire jusqu'au centre de l'arche.", en: "Air pressure at each height: you can breathe all the way to the centre of the Ark."}
+    grandeur: "pression atmosphérique"
+    unite: "hPa"
+    support: volume_interieur
+    variables:
+      - {id: z, nom: "hauteur au-dessus du sol", unite: m, de: 0, a: "{corps.hauteur_moyeu}"}
+    expression: "{atmosphere.pression_sol} * exp(-0.0289644 * g0 / (8.314462 * {atmosphere.temperature_reference}) * z * (1 - z / (2 * {corps.rayon})))"
+    parametres:
+      - atmosphere.loi_pression
+      - atmosphere.pression_moyeu
+      - atmosphere.pression_sol
+      - atmosphere.temperature_reference
+      - corps.hauteur_moyeu
+      - corps.rayon
+    condition: ""
+    echelle: {min: 750, max: 1013, forme: sequentielle}
+    controle: {ou: {z: 4550}, valeur: 755, tolerance: 0.01, parametre: atmosphere.pression_moyeu}
+    autres_controles:
+      - {ou: {z: 1000}, valeur: 910, tolerance: 0.01}
+      - {ou: {z: 3000}, valeur: 790, tolerance: 0.01}
+    confiance: source
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["07-climat-et-vivant.md#pression"]
+    note: "Loi de l'auteur, à température constante de 15 °C."
+
+  - id: soleil_visible
+    nom: {fr: "Part du soleil visible", en: "How much of the sun is visible"}
+    resume: {fr: "Près des bords nord et sud, les fonds cachent peu à peu le soleil : c'est la bande de pénombre.", en: "Near the north and south edges the end walls gradually hide the sun, creating a band of half-shade."}
+    grandeur: "part du fuseau visible"
+    unite: "%"
+    support: sol
+    variables:
+      - {id: x, nom: "distance à l'équateur", unite: m, de: -5000, a: 5000}
+    expression: "1 - min(1, max(0, (abs(x) - ({source_lumineuse.bande_penombre} - 550)) / 1100))**1.65"
+    parametres:
+      - source_lumineuse.bande_penombre
+    condition: ""
+    echelle: {min: 0, max: 100, forme: sequentielle}
+    controle: {ou: {x: 4500}, valeur: 59, tolerance: 0.03}
+    autres_controles:
+      - {ou: {x: 4800}, valeur: 21, tolerance: 0.05}
+      - {ou: {x: 3850}, valeur: 100, tolerance: 0.01}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["06-soleil-interieur.md#du-nord-au-sud"]
+    note: "Courbe ajustée par le projet sur les quatre points calculés dans source_lumineuse.bande_penombre : 100 % à 3850 m, 59 % à 4500, 21 % à 4800, rien à 4950. Un paramètre en intervalle vaut son milieu, 4400 m, d'où les 550 et 1100 m."
+
+  - id: taille_du_soleil
+    nom: {fr: "Taille du soleil dans le ciel", en: "Size of the sun in the sky"}
+    resume: {fr: "La largeur apparente du soleil intérieur selon l'altitude.", en: "How wide the inner sun looks at each altitude."}
+    grandeur: "largeur apparente"
+    unite: "°"
+    support: volume_interieur
+    variables:
+      - {id: r, nom: "distance à l'axe", unite: m, de: 700, a: "{corps.rayon}"}
+    expression: "2 * asin({source_lumineuse.rayon} / r)"
+    parametres:
+      - corps.rayon
+      - source_lumineuse.largeur_apparente
+      - source_lumineuse.rayon
+    condition: ""
+    echelle: {min: 10, max: 95, forme: sequentielle}
+    controle: {ou: {r: 5000}, valeur: 11, tolerance: 0.05, parametre: source_lumineuse.largeur_apparente}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["06-soleil-interieur.md#5-ce-quon-voit-du-sol"]
+    note: "Largeur aux extrémités du fuseau. Vu de la Terre, le Soleil fait un demi-degré."
+
+  - id: temperature_de_l_air
+    nom: {fr: "Température de l'air", en: "Air temperature"}
+    resume: {fr: "La température au sol dans chaque milieu, été comme hiver, jour et nuit.", en: "Ground-level temperature in each habitat, summer and winter, day and night."}
+    grandeur: "température"
+    unite: "°C"
+    support: hexagones
+    variables:
+      - {id: biome, nom: "milieu naturel de la case", unite: "", valeurs: "docs/arche/carte/hexagones.csv, colonne biome"}
+    donnee: "docs/arche/carte/hexagones.csv, colonne biome, puis la ligne du même milieu dans la table"
+    table: {parametre: ecosysteme.temperatures, entree: biome, colonne: 2, sortie: t, unite: "°C", interpolation: aucune}
+    moments:
+      - {id: ete_jour, nom: {fr: "Jour d'été", en: "Summer day"}, expression: t, colonne: 2, controle: {ou: {biome: desert}, valeur: 38, tolerance: 0.01}}
+      - {id: ete_nuit, nom: {fr: "Nuit d'été", en: "Summer night"}, expression: t, colonne: 3, controle: {ou: {biome: toundra}, valeur: -1, tolerance: 0.01}}
+      - {id: hiver_jour, nom: {fr: "Jour d'hiver", en: "Winter day"}, expression: t, colonne: 4, controle: {ou: {biome: taiga}, valeur: -21, tolerance: 0.01}}
+      - {id: hiver_nuit, nom: {fr: "Nuit d'hiver", en: "Winter night"}, expression: t, colonne: 5, controle: {ou: {biome: glace}, valeur: -29, tolerance: 0.01}}
+    parametres:
+      - ecosysteme.temperatures
+    condition: ""
+    echelle: {min: -30, max: 40, forme: divergente, centre: 0}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 1
+    documents: ["07-climat-et-vivant.md#le-temps-quil-fait"]
+    note: "Choix du projet, d'après les mêmes milieux sur Terre et les quelques valeurs de l'auteur. Les cases sans milieu (océan, lacs, îlots, ville) restent en gris."
+
+  - id: temperature_de_l_ocean
+    nom: {fr: "Température de l'eau", en: "Water temperature"}
+    resume: {fr: "La chaleur de l'océan et des lacs, des tropiques à la banquise.", en: "How warm the ocean and lakes are, from the tropics to the ice."}
+    grandeur: "température"
+    unite: "°C"
+    support: hexagones
+    donnee: "aucune table ; un maximum de 30 °C dans le texte"
+    parametres: []
+    condition: ""
+    echelle: {min: -2, max: 30, forme: sequentielle}
+    confiance: source
+    etat: a_modeliser
+    manque: "Une température d'eau par bassin : seul un maximum de 30 °C est écrit, et il n'est pas un paramètre."
+    priorite: 3
+    documents: ["07-climat-et-vivant.md#2-trois-compartiments"]
+    note: ""
+
+  - id: temperature_des_zones
+    nom: {fr: "Température des grandes zones", en: "Temperature of the main zones"}
+    resume: {fr: "Les températures visées par l'auteur pour les zones chaude, tempérée et froide.", en: "The temperatures the author aims for in the warm, temperate and cold zones."}
+    grandeur: "température moyenne"
+    unite: "°C"
+    support: sol
+    valeurs:
+      - {id: chaud, nom: {fr: "Zones chaudes", en: "Warm zones"}, expression: "{compartiment_climatique.temperature_chaud}", controle: {ou: {}, valeur: 30, tolerance: 0.01, parametre: compartiment_climatique.temperature_chaud}}
+      - {id: tempere, nom: {fr: "Zone tempérée", en: "Temperate zone"}, expression: "{compartiment_climatique.temperature_tempere}", controle: {ou: {}, valeur: 10, tolerance: 0.01, parametre: compartiment_climatique.temperature_tempere}}
+      - {id: tente_froide, nom: {fr: "Sous la tente froide", en: "Under the cold tent"}, expression: "{compartiment_climatique.temperature_froid}", controle: {ou: {}, valeur: -10, tolerance: 0.01, parametre: compartiment_climatique.temperature_froid}}
+    parametres:
+      - compartiment_climatique.ecart_temperature
+      - compartiment_climatique.temperature_chaud
+      - compartiment_climatique.temperature_froid
+      - compartiment_climatique.temperature_tempere
+      - tente_froide.longitudes
+    condition: ""
+    echelle: {min: -10, max: 30, forme: divergente, centre: 10}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["07-climat-et-vivant.md#2-trois-compartiments"]
+    note: "Valeurs de 2008, antérieures aux voiles ; leur report sur les trois compartiments est du projet. Au stade d'idée chez l'auteur : compartiment_climatique.temperature_chaud, compartiment_climatique.temperature_froid, compartiment_climatique.temperature_tempere."
+
+  - id: temperature_en_altitude
+    nom: {fr: "Température en altitude", en: "Temperature aloft"}
+    resume: {fr: "L'air se refroidit en montant, deux fois moins vite que sur Terre.", en: "Air cools as you climb, half as fast as on Earth."}
+    grandeur: "température"
+    unite: "°C"
+    support: volume_interieur
+    variables:
+      - {id: z, nom: "hauteur au-dessus du sol", unite: m, de: 0, a: "{corps.hauteur_moyeu}"}
+    expression: "{atmosphere.temperature_reference} - ({atmosphere.temperature_reference} - {atmosphere.temperature_altitude}) * z / {corps.hauteur_moyeu}"
+    parametres:
+      - atmosphere.temperature_altitude
+      - atmosphere.temperature_reference
+      - corps.hauteur_moyeu
+    condition: ""
+    echelle: {min: 0, max: 15, forme: sequentielle}
+    controle: {ou: {z: 4550}, valeur: 0, tolerance: 0.1, parametre: atmosphere.temperature_altitude}
+    autres_controles:
+      - {ou: {z: 0}, valeur: 15, tolerance: 0.01, parametre: atmosphere.temperature_reference}
+    confiance: deduit
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["07-climat-et-vivant.md#température-en-altitude"]
+    note: "Droite tracée par le projet entre les deux valeurs de l'auteur, pour l'arche moyenne ; partir de la température du milieu survolé donnerait un profil par climat. Au stade d'idée chez l'auteur : atmosphere.temperature_altitude."
+
+  - id: vent
+    nom: {fr: "Vent au sol", en: "Wind at ground level"}
+    resume: {fr: "La force du vent dans chaque milieu, plus douce la nuit.", en: "Wind strength in each habitat, gentler at night."}
+    grandeur: "vitesse du vent"
+    unite: "m/s"
+    support: hexagones
+    variables:
+      - {id: biome, nom: "milieu naturel de la case", unite: "", valeurs: "docs/arche/carte/hexagones.csv, colonne biome"}
+    donnee: "docs/arche/carte/hexagones.csv, colonne biome, puis la ligne du même milieu dans la table"
+    table: {parametre: ecosysteme.vent, entree: biome, colonne: 2, sortie: v, unite: "m/s", interpolation: aucune}
+    moments:
+      - {id: jour, nom: {fr: "Jour", en: "Day"}, expression: v, colonne: 2, controle: {ou: {biome: prairie_montagne}, valeur: 6, tolerance: 0.01}}
+      - {id: nuit, nom: {fr: "Nuit", en: "Night"}, expression: v, colonne: 3, controle: {ou: {biome: desert}, valeur: 2.5, tolerance: 0.01}}
+    parametres:
+      - compartiment_climatique.circulation
+      - ecosysteme.vent
+    condition: ""
+    echelle: {min: 0, max: 6, forme: sequentielle}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 2
+    documents: ["07-climat-et-vivant.md#vent"]
+    note: "Choix du projet. Flèches vers l'ouest, variables sous la tente ; doubler à moins d'un kilomètre d'un voile. Les cases sans milieu (océan, lacs, îlots, ville) restent en gris."
+
+  - id: vent_allege_ou_alourdi
+    nom: {fr: "Ce que la rotation fait au vent", en: "What the spin does to the wind"}
+    resume: {fr: "Le vent qui souffle autour de l'arche est poussé vers le haut ou vers le bas, pas de côté comme sur Terre.", en: "Wind blowing around the Ark is pushed up or down, not sideways as on Earth."}
+    grandeur: "accélération de Coriolis"
+    unite: g0
+    support: hexagones
+    variables:
+      - {id: biome, nom: "milieu naturel de la case", unite: "", valeurs: "docs/arche/carte/hexagones.csv, colonne biome"}
+    donnee: "docs/arche/carte/hexagones.csv, colonne biome, puis la ligne du même milieu dans la table"
+    table: {parametre: ecosysteme.vent, entree: biome, colonne: 2, sortie: v, unite: "m/s", interpolation: aucune}
+    expression: "2 * {corps.vitesse_angulaire} * v"
+    parametres:
+      - corps.vitesse_angulaire
+      - ecosysteme.vent
+    condition: ""
+    echelle: {min: 0, max: 0.06, forme: sequentielle}
+    controle: {ou: {biome: foret_tropicale_humide}, valeur: 0.009, tolerance: 0.01}
+    confiance: extrapole
+    etat: pret
+    manque: ""
+    priorite: 3
+    documents: ["02-geometrie-et-rotation.md#coriolis"]
+    note: "Vent de jour supposé est-ouest. Un vent vers l'ouest, contre la rotation, est allégé. L'auteur donne 0,09 m/s², un centième de la pesanteur, pour 1 m/s. Les cases sans milieu (océan, lacs, îlots, ville) restent en gris."

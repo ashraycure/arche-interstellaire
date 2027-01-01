@@ -1,0 +1,26 @@
+id: marees_artificielles
+nom: {fr: "Fabriquer des marées", en: "Making tides"}
+question: {fr: "Peut-on faire monter et descendre la mer ?", en: "Can the sea be made to rise and fall?"}
+resume: {fr: "En soufflant de l'air d'un caisson à l'autre, on fait courir une onde de deux mètres autour de l'arche.", en: "By blowing air from one caisson to the next, a two-metre wave is sent around the Ark."}
+domaine: sol
+entrees:
+  - {id: ballast.onde_altitude, min: 0, max: 5, unite: "m", pas: 0.1}
+  - {id: plateforme.tirant_eau, min: 2, max: 60, unite: "m", pas: 1}
+intermediaires: []
+sorties:
+  - id: debit_air
+    nom: {fr: "Air à déplacer par seconde", en: "Air to move per second"}
+    unite: "m³/s"
+    expression: ""
+    confiance: deduit
+calcul: |
+  Onde sinusoïdale d'amplitude {ballast.onde_altitude} le long du tour ; volume d'air d'un caisson = surface de l'hexagone x variation de hauteur ; débit = volume x vitesse de l'onde / largeur d'un hexagone.
+effets_visibles: []
+calques_lies: [maree_artificielle]
+limites: {fr: "Le projet propose deux marées par jour, comme sur Terre.", en: "This project suggests two tides a day, as on Earth."}
+confiance: deduit
+etat: a_modeliser
+manque: "La période et la longueur de l'onde, la part du volume de caisson qui change et le sens de circulation de l'air (lacune sol-l10)."
+priorite: 3
+documents: ["04-sol-et-ocean.md#mouvements-de-leau"]
+note: ""

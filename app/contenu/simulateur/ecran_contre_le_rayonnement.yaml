@@ -1,0 +1,74 @@
+id: ecran_contre_le_rayonnement
+nom: {fr: "À l'abri des rayons cosmiques", en: "Sheltered from cosmic rays"}
+question: {fr: "Est-on mieux protégé dans l'arche que sur Terre ?", en: "Are you better protected in the Ark than on Earth?"}
+resume: {fr: "Seule compte la masse de matière traversée. La paroi et l'océan arrêtent mieux les rayons cosmiques que toute l'atmosphère terrestre.", en: "Only the mass of matter crossed matters. The wall and the ocean stop cosmic rays better than the whole of Earth's atmosphere."}
+domaine: protection
+entrees:
+  - {id: paroi_perimetrique.epaisseur, min: 0, max: 150, unite: "m", pas: 1}
+  - {id: paroi.densite, min: 300, max: 8000, unite: "kg/m³", pas: 10}
+  - {id: ocean.profondeur, min: 0, max: 100, unite: "m", pas: 1}
+  - {id: bouclier_carburant.epaisseur_vol_libre, min: 0, max: 8200, unite: "m", pas: 10}
+  - {id: chemise_eau.epaisseur, min: 0, max: 50, unite: "m", pas: 0.5}
+choix:
+  - id: moment
+    nom: {fr: "moment du voyage", en: "stage of the voyage"}
+    defaut: vol_libre
+    options:
+      - id: depart
+        nom: {fr: "départ", en: "departure"}
+        parametres: {bouclier_carburant.epaisseur_vol_libre: "{bouclier_carburant.longueur}"}
+      - id: vol_libre
+        nom: {fr: "vol libre", en: "coasting"}
+        parametres: {}
+      - id: freinage
+        nom: {fr: "freinage", en: "braking"}
+        parametres: {bouclier_carburant.epaisseur_vol_libre: 0}
+intermediaires: []
+sorties:
+  - id: ecran_sol
+    nom: {fr: "Matière sous les pieds des habitants", en: "Matter below the inhabitants' feet"}
+    unite: "t/m²"
+    expression: "{paroi.densite} * {paroi_perimetrique.epaisseur} + 1000 * {ocean.profondeur}"
+    parametre: rayonnement.ecran_radial
+    controle: {valeur: 65, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: ecran_avant
+    nom: {fr: "Matière devant l'arche, près de l'axe", en: "Matter ahead of the Ark, near the axis"}
+    unite: "t/m²"
+    expression: "{bouclier_carburant.epaisseur_vol_libre} * {bouclier_carburant.masse_volumique}"
+    parametre: rayonnement.ecran_avant_vol_libre
+    controle: {valeur: 220, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: ecran_moyeu
+    nom: {fr: "Matière autour du Moyeu, s'il part seul", en: "Matter around the hub, if it leaves alone"}
+    unite: "t/m²"
+    expression: "1000 * {chemise_eau.epaisseur}"
+    parametre: rayonnement.ecran_moyeu
+    controle: {valeur: 10, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: atmospheres_sol
+    nom: {fr: "Nombre d'atmosphères terrestres, côté sol", en: "Number of Earth atmospheres, on the ground side"}
+    unite: ""
+    expression: "ecran_sol / 10330"
+    controle: {valeur: 6.292, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: atmospheres_avant
+    nom: {fr: "Nombre d'atmosphères terrestres, côté proue", en: "Number of Earth atmospheres, on the bow side"}
+    unite: ""
+    expression: "ecran_avant / 10330"
+    controle: {valeur: 21.54, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+controles:
+  - attendu:
+      ecran_avant: {valeur: 7600, tolerance: 0.01}
+    choix: {moment: "depart"}
+effets_visibles:
+  - {fr: "Des particules traversent ou s'arrêtent dans la coupe de la paroi.", en: "Particles cross or stop inside the wall cutaway."}
+calques_lies: [matiere_traversee, blindage]
+limites: {fr: "Le modèle compare des masses traversées, pas des doses reçues. L'auteur annonce 1 à 5 mSv par an, sans calcul.", en: "The model compares the mass crossed, not the dose received. The author states 1 to 5 mSv per year, without a calculation."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 1
+documents: ["12-protection-et-risques.md#le-rayonnement-cosmique"]
+note: "Une atmosphère terrestre pèse 10,3 t par mètre carré (donnée usuelle). La dose fait l'objet d'un modèle à part, dose_de_rayonnement."

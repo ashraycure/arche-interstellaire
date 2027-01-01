@@ -1,0 +1,51 @@
+id: lumiere_pour_grandir
+nom: {fr: "Nourrir la coque de lumière", en: "Feeding the hull with light"}
+question: {fr: "Combien de lumière faut-il pour faire pousser l'arche ?", en: "How much light does it take to grow the Ark?"}
+resume: {fr: "Huit milliards de tonnes de bois et de terre à fabriquer par photosynthèse. Plus les plantes sont efficaces, moins il faut de lumière.", en: "Eight billion tonnes of wood and soil to make by photosynthesis. The more efficient the plants, the less light is needed."}
+domaine: construction
+entrees:
+  - {id: croissance.rendement_biomasse, min: 0.1, max: 20, unite: "%", pas: 0.1}
+  - {id: arche.masse_seche_croissance, min: 0.1, max: 50, unite: "Gt", pas: 0.1}
+  - {id: croissance.duree_min, min: 20, max: 2000, unite: "an", pas: 10}
+  - {id: croissance.absorption, min: 5, max: 100, unite: "%", pas: 1}
+  - {id: croissance.rendement_quantique, min: 0.01, max: 0.125, unite: "", pas: 0.005}
+  - {id: croissance.longueur_onde, min: 400, max: 700, unite: "nm", pas: 5}
+intermediaires: []
+sorties:
+  - id: energie
+    nom: {fr: "Énergie lumineuse nécessaire", en: "Light energy needed"}
+    unite: "ZJ"
+    expression: "{arche.masse_seche_croissance} * 1e7 / {croissance.rendement_biomasse}"
+    parametre: croissance.energie_lumineuse
+    controle: {valeur: 2, tolerance: 0.01, origine: parametre}
+    confiance: source
+  - id: puissance
+    nom: {fr: "Puissance lumineuse moyenne", en: "Average light power"}
+    unite: "GW"
+    expression: "energie / {croissance.duree_min}"
+    parametre: croissance.puissance_lumineuse
+    controle: {valeur: 180, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: surface_eclairee
+    nom: {fr: "Surface à éclairer dans les fibres", en: "Area to light inside the fibres"}
+    unite: "km²"
+    expression: "puissance / {croissance.eclairement}"
+    controle: {valeur: 603.6, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: rendement_ideal
+    nom: {fr: "Rendement dans les meilleures conditions", en: "Efficiency in the best conditions"}
+    unite: "%"
+    expression: "{croissance.absorption} * {croissance.rendement_quantique} * 465000 * {croissance.longueur_onde} / (6.626e-34 * c * 6.022e23)"
+    parametre: croissance.rendement_simulation
+    controle: {valeur: 17, tolerance: 0.05, origine: parametre}
+    confiance: deduit
+effets_visibles:
+  - {fr: "L'intérieur des torons s'éclaire plus ou moins fort.", en: "The inside of the ropes glows more or less brightly."}
+calques_lies: []
+limites: {fr: "Puissance moyenne : la demande réelle suit la courbe de croissance. Dix mégajoules par kilogramme de matière sèche.", en: "Average power: the real demand follows the growth curve. Ten megajoules per kilogram of dry matter."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["13-construction-et-croissance.md#leau-la-nourriture-la-lumière", "13-construction-et-croissance.md#la-simulation-de-2016"]
+note: "Deux rendements de l'auteur : 4 % dans le bilan de 2014, 17 % dans la simulation de 2016 (construction-c08)."

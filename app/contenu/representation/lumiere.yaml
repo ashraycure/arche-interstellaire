@@ -1,0 +1,19 @@
+# Lumière et air, en unités de rendu. Valeurs du banc d'essai de l'étape P1. Couleurs en RVB linéaire.
+# La répartition de la lumière selon la longitude n'est pas ici : c'est une donnée de l'arche (source_lumineuse.profil_eclairement).
+air_extinction: 0.00004                 # par mètre : ce qui reste à la distance d vaut exp(-d × extinction)
+air_couleur: [0.55, 0.70, 0.95]
+interieur_intensite: 3.14159265         # un blanc diffus en pleine lumière renvoie alors une radiance de 1
+interieur_couleur: [1.0, 0.975, 0.95]   # proche de 6000 K
+interieur_ambiante: 0.9
+interieur_ambiante_couleur: [0.55, 0.70, 0.95]
+exterieur_direction: [-0.35, 0.45, 0.82]    # vers la lumière, repère fixe : du côté d'où l'on voit la proue à droite
+exterieur_intensite: 1.2
+exterieur_ambiante: 0.35     # pleine face au regard, moindre de biais : le côté nuit garde son relief
+exposition: 0.9
+halo_seuil: 1.0
+halo_force: 0.35
+ombre_largeur: 600                      # m, sous la caméra
+ombre_profondeur: 1400                  # m, le long de la lumière
+# Fond d'étoiles : points tirés au hasard, toujours les mêmes, pour que les mouvements se lisent. Ce n'est pas le ciel vu de l'arche.
+etoiles_nombre: 5000
+etoiles_eclat: 1

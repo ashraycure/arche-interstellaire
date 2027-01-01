@@ -1,0 +1,61 @@
+id: bulle_d_etoiles
+nom: {fr: "Une nation d'étoiles", en: "A nation of stars"}
+question: {fr: "Jusqu'où une civilisation d'arches peut-elle rester unie ?", en: "How far can a civilisation of arks stay united?"}
+resume: {fr: "Les messages ne vont pas plus vite que la lumière. Au-delà d'une centaine d'années-lumière, une vie ne suffit plus pour se répondre.", en: "Messages travel no faster than light. Beyond about a hundred light-years, a lifetime is too short for a conversation."}
+domaine: arrivee
+entrees:
+  - {id: arrivee.bulle_diametre, min: 5, max: 2000, unite: "al", pas: 5}
+  - {id: arrivee.arches_par_nation, min: 1, max: 1000000000, unite: "", pas: 1}
+  - {id: arrivee.vitesse_front, min: 0.0001, max: 0.5, unite: "c", pas: 0.0005}
+  - {id: arrivee.filament_espacement, min: 0.01, max: 10000, unite: "UA", pas: 0.01}
+intermediaires: []
+sorties:
+  - id: etoiles
+    nom: {fr: "Étoiles dans la bulle", en: "Stars in the bubble"}
+    unite: ""
+    expression: "0.017 * ({arrivee.bulle_diametre} / 2 / 9.4607304725808e15)**3"
+    parametre: arrivee.bulle_etoiles
+    controle: {valeur: 2000, tolerance: 0.07, origine: parametre}
+    confiance: deduit
+  - id: arches_par_etoile
+    nom: {fr: "Arches par étoile", en: "Arks per star"}
+    unite: ""
+    expression: "{arrivee.arches_par_nation} / etoiles"
+    controle: {valeur: 470.6, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: delai_message
+    nom: {fr: "Temps pour qu'un message traverse la bulle", en: "Time for a message to cross the bubble"}
+    unite: "an"
+    expression: "{arrivee.bulle_diametre} / c"
+    controle: {valeur: 100, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: duree_expansion
+    nom: {fr: "Temps pour occuper la bulle depuis son centre", en: "Time to fill the bubble from its centre"}
+    unite: "an"
+    expression: "{arrivee.bulle_diametre} / 2 / {arrivee.vitesse_front}"
+    controle: {valeur: 5000, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: arches_par_annee_lumiere
+    nom: {fr: "Arches d'un filament, par année-lumière", en: "Arks in a filament, per light-year"}
+    unite: ""
+    expression: "9.4607304725808e15 / {arrivee.filament_espacement}"
+    parametre: arrivee.filament_densite
+    controle: {valeur: 60000, tolerance: 0.06, origine: parametre}
+    confiance: deduit
+  - id: arches_galaxie
+    nom: {fr: "Arches pour un filament à travers la Galaxie", en: "Arks for a filament across the Galaxy"}
+    unite: ""
+    expression: "100000 * arches_par_annee_lumiere"
+    parametre: arrivee.filament_galaxie
+    controle: {valeur: 6000000000, tolerance: 0.06, origine: parametre}
+    confiance: deduit
+effets_visibles:
+  - {fr: "La bulle grandit sur la carte des étoiles proches.", en: "The bubble grows on the map of nearby stars."}
+calques_lies: []
+limites: {fr: "Étoiles réparties également. Le front avance au mieux à la vitesse de l'arche.", en: "Stars evenly spread. The front moves at best as fast as the Ark."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["16-arrivee.md#trois-stades", "16-arrivee.md#combien-darches-et-quand"]
+note: "Le nombre d'étoiles est 0,017 fois le cube du rayon en années-lumière (arrivee-c08). Le filament est l'idée d'un participant du fil, que l'auteur trouve « à explorer »."

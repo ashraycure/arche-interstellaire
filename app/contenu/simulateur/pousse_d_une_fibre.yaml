@@ -1,0 +1,30 @@
+id: pousse_d_une_fibre
+nom: {fr: "Comment pousse une fibre", en: "How a fibre grows"}
+question: {fr: "Combien de temps met un toron à atteindre sa taille ?", en: "How long does a rope take to reach full size?"}
+resume: {fr: "Le canal s'élargit, la paroi s'épaissit, le tube s'allonge. Plus il est large, plus il capte de lumière, et plus il pousse vite.", en: "The channel widens, the wall thickens, the tube lengthens. The wider it is, the more light it catches and the faster it grows."}
+domaine: construction
+entrees:
+  - {id: croissance.eclairement, min: 10, max: 2000, unite: "W/m²", pas: 10}
+  - {id: croissance.absorption, min: 5, max: 100, unite: "%", pas: 1}
+  - {id: croissance.rendement_quantique, min: 0.01, max: 0.125, unite: "", pas: 0.005}
+  - {id: croissance.fibre_canal_max, min: 5, max: 200, unite: "cm", pas: 5}
+  - {id: croissance.fibre_diametre_max, min: 0.1, max: 10, unite: "m", pas: 0.1}
+  - {id: croissance.fibre_longueur_max, min: 1, max: 500, unite: "m", pas: 1}
+intermediaires: []
+sorties:
+  - id: duree
+    nom: {fr: "Temps pour atteindre la taille adulte", en: "Time to reach adult size"}
+    unite: "an"
+    expression: ""
+    confiance: deduit
+calcul: |
+  À chaque pas : lumière captée = {croissance.eclairement} * surface du canal * {croissance.absorption} ; dioxyde de carbone fixé = {croissance.rendement_quantique} par photon ; masse ajoutée, répartie entre élargissement, épaississement et allongement selon l'étape (croissance.etapes_fibre). Départ : {croissance.fibre_diametre_initial} de diamètre, {croissance.fibre_longueur_initiale} de long. Arrêt aux trois dimensions maximales. Résultat annoncé : de quelques dizaines de tonnes à 20 Gt en un peu moins de 300 ans.
+effets_visibles: []
+calques_lies: []
+limites: {fr: "Repose sur un programme de l'auteur, non publié.", en: "Relies on a program written by the author, not published."}
+confiance: deduit
+etat: a_modeliser
+manque: "Le passage d'une étape à l'autre, la répartition de la matière entre elles, le nombre de fibres au départ et la façon dont elles se multiplient."
+priorite: 3
+documents: ["13-construction-et-croissance.md#la-simulation-de-2016"]
+note: ""

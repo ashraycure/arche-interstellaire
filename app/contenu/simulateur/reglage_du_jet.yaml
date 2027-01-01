@@ -1,0 +1,99 @@
+id: reglage_du_jet
+nom: {fr: "Le meilleur réglage du jet", en: "The best jet setting"}
+question: {fr: "Vaut-il mieux emporter beaucoup de glace ou dépenser plus d'énergie ?", en: "Is it better to carry lots of ice or to spend more energy?"}
+resume: {fr: "L'auteur ralentit exprès le jet avec de l'eau. On économise de l'énergie, qui est rare, en emportant plus de glace, qui ne l'est pas.", en: "The author slows the jet on purpose with water. This saves energy, which is scarce, by carrying more ice, which is not."}
+domaine: mission
+entrees:
+  - {id: trajet.rapport_vitesse_a1, min: 0.05, max: 1, unite: "", pas: 0.01}
+  - {id: moteur.rapport_ejection_a1, min: 0.1, max: 5, unite: "", pas: 0.01}
+  - {id: moteur.rapport_ejection_a3, min: 0.3, max: 10, unite: "", pas: 0.05}
+intermediaires:
+  - id: masse_croisiere
+    nom: {fr: "masse en vol libre, rapportée à la masse d'arrivée", en: "mass while coasting compared with arrival mass"}
+    unite: ""
+    expression: "exp(1 / {moteur.rapport_ejection_a3})"
+  - id: masse_fin_a1
+    nom: {fr: "masse à la fin de A1, rapportée à la masse d'arrivée", en: "mass at the end of A1 compared with arrival mass"}
+    unite: ""
+    expression: "masse_croisiere / {trajet.rapport_vitesse_a1}"
+  - id: energie_a1
+    nom: {fr: "énergie de la phase A1", en: "energy of phase A1"}
+    unite: ""
+    expression: "masse_fin_a1 * (exp(1 / {moteur.rapport_ejection_a1}) - 1) * ({moteur.rapport_ejection_a1} * {trajet.rapport_vitesse_a1})**2 / 2"
+  - id: energie_a2
+    nom: {fr: "énergie de la phase A2", en: "energy of phase A2"}
+    unite: ""
+    expression: "masse_croisiere * (1 - {trajet.rapport_vitesse_a1}) / 2"
+  - id: energie_a3
+    nom: {fr: "énergie du freinage", en: "energy of braking"}
+    unite: ""
+    expression: "(masse_croisiere - 1) * {moteur.rapport_ejection_a3}**2 / 2"
+  - id: energie_simple
+    nom: {fr: "énergie sans la phase A2", en: "energy without phase A2"}
+    unite: ""
+    expression: "masse_croisiere * (exp(1 / {moteur.rapport_ejection_a1}) - 1) * {moteur.rapport_ejection_a1}**2 / 2 + energie_a3"
+sorties:
+  - id: rapport_masse
+    nom: {fr: "Masse au départ rapportée à la masse d'arrivée", en: "Departure mass compared with arrival mass"}
+    unite: ""
+    expression: "masse_fin_a1 * exp(1 / {moteur.rapport_ejection_a1})"
+    parametre: arche.masse_rapport
+    controle: {valeur: 20, tolerance: 0.01, origine: parametre}
+    confiance: deduit
+  - id: energie
+    nom: {fr: "Énergie dépensée, en multiples de l'énergie utile", en: "Energy spent, in multiples of the useful energy"}
+    unite: ""
+    expression: "energie_a1 + energie_a2 + energie_a3"
+    controle: {valeur: 2.279, tolerance: 0.001, origine: calcul}
+    confiance: deduit
+  - id: rendement
+    nom: {fr: "Rendement", en: "Efficiency"}
+    unite: ""
+    expression: "1 / energie"
+    parametre: trajet.rendement_propulsif
+    controle: {valeur: 0.44, tolerance: 0.02, origine: parametre}
+    confiance: deduit
+  - id: economie
+    nom: {fr: "Énergie économisée par rapport au réglage le plus simple", en: "Energy saved compared with the simplest setting"}
+    unite: "%"
+    expression: "1 - energie / energie_simple"
+    parametre: fusion.economie_energie
+    controle: {valeur: 10, tolerance: 0.08, origine: parametre}
+    confiance: deduit
+  - id: part_acceleration
+    nom: {fr: "Part de l'énergie dépensée à accélérer", en: "Share of the energy spent speeding up"}
+    unite: "%"
+    expression: "(energie_a1 + energie_a2) / energie"
+    controle: {valeur: 51, tolerance: 0.02, origine: documentation, lieu: "14, 29 % et 22 %"}
+    confiance: deduit
+controles:
+  - attendu:
+      rapport_masse: {valeur: 95.4, tolerance: 0.04}
+      energie: {valeur: 2.09, tolerance: 0.01}
+    entrees: {trajet.rapport_vitesse_a1: 0.1}
+  - attendu:
+      rapport_masse: {valeur: 37.5, tolerance: 0.04}
+      energie: {valeur: 2.17, tolerance: 0.01}
+    entrees: {trajet.rapport_vitesse_a1: 0.25}
+  - attendu:
+      rapport_masse: {valeur: 18.3, tolerance: 0.04}
+      energie: {valeur: 2.3, tolerance: 0.01}
+    entrees: {trajet.rapport_vitesse_a1: 0.5}
+  - attendu:
+      rapport_masse: {valeur: 11.9, tolerance: 0.04}
+      energie: {valeur: 2.42, tolerance: 0.01}
+    entrees: {trajet.rapport_vitesse_a1: 0.75}
+  - attendu:
+      rapport_masse: {valeur: 8.9, tolerance: 0.04}
+      energie: {valeur: 2.54, tolerance: 0.01}
+    entrees: {trajet.rapport_vitesse_a1: 1}
+effets_visibles:
+  - {fr: "Le bouclier de glace du départ grossit ou rétrécit.", en: "The ice shield at departure grows or shrinks."}
+calques_lies: [energie_par_phase]
+limites: {fr: "L'énergie utile est celle qu'il faut pour lancer puis arrêter la seule arche arrivée. Pertes des moteurs non comptées.", en: "Useful energy is what it takes to launch and then stop only the Ark that arrives. Engine losses are not included."}
+confiance: deduit
+etat: pret
+manque: ""
+priorite: 2
+documents: ["14-mission-et-trajectoire.md#le-réglage-choisi", "10-masses-et-carburant.md#pourquoi-emporter-vingt-fois-sa-masse", "08-propulsion.md#trois-régimes"]
+note: "Retrouve la table de l'exposé de 2015 : l'énergie à 1 % près, le rapport de masse à 4 % près (l'auteur n'écrit que « environ 1,6 » pour le freinage)."
