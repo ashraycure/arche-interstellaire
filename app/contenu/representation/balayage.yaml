@@ -60,6 +60,7 @@ constructions:
   - {piece: mast-bands, avec: [mast-collars, mast-tip-collars], raison: "les nappes de câbles traversent les colliers"}
   - {piece: mast-clevises, avec: [mast-nodes, corolla-stays], raison: "chapes prises dans la boule, où s'attachent les haubans"}
   - {piece: mast-nodes, avec: [corolla-stays], raison: "haubans noués à la pointe"}
+  - {piece: bearing-tie-cores, avec: [bearing-tie-cores, bearing-ties, bearing-rotors, bearing-rings, cage-rings], raison: "l'âme de chaque câble, dans le câble"}
   - {piece: bearing-ties, avec: [bearing-ties, bearing-rotors, bearing-rings, cage-rings], raison: "câbles pris dans les disques tournants, les selles des bagues et les anneaux de la cage"}
   - {piece: bearing-rings, avec: [bearing-rotors], raison: "selles posées sur les bagues"}
   - {piece: wall-bridles, avec: [wall-bridles, cage-rings, cage-rods, bridle-plates, neck], raison: "brides nouées aux anneaux, prises dans les plaques et dans la paroi, racines côte à côte"}

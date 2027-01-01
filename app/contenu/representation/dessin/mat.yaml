@@ -15,6 +15,8 @@ collier_jour: 2.5           # m, entre deux colliers voisins au pied de la point
 cerclage_nappes: 6          # nappes de câbles entre deux colliers, comptées sur le même rendu
 cerclage_cables: 3          # câbles d'une nappe : les groupes de trois du texte
 cerclage_etendue: 0.57      # longueur de mât que couvrent les nappes, en part de celle du collier : 17 m pour 30
+ame_rayon: 0.95             # âme opaque d'un câble vu de près, en part de son rayon
+ame_portee: 0.25            # elle sert tant qu'un câble couvre environ six pixels de l'image de référence
 chape_longueur: 0.5         # saillie d'une chape hors de la boule, en part du rayon de celle-ci
 
 # Palier
@@ -31,7 +33,7 @@ bride_contrainte: 1.0e+8    # Pa, bois ordinaire : c'est la référence que l'au
 bride_inclinaison: 45       # degrés avec l'axe, entre les 40 et 50 de l'auteur
 bride_racine: 2.6           # grosseur à l'ancrage, en part de celle de la bride
 bride_cotes: 10             # mailles autour
-bride_anneaux: 14           # mailles le long
+bride_anneaux: 10           # mailles le long
 plaque_largeur: 5           # largeur d'une plaque en lentille, en diamètres de bride
 plaque_epaisseur: 1.2       # saillie dans le tunnel, en diamètres de bride
 paroi_marge: 15             # m, entre un ancrage et le Moyeu ou la lèvre du col

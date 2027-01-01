@@ -7,5 +7,5 @@ matieres:
   - {id: mast-cable, couleur: "#3a3d43", rugosite: 0.6, metal: 0.1, eclairage: exterieur}
   - {id: bearing, couleur: "#8f93b8", rugosite: 0.35, metal: 0.6, eclairage: exterieur}
   - {id: bearing-rotor, couleur: "#a9c4d2", rugosite: 0.4, metal: 0.5, eclairage: exterieur}
-  - {id: bridle, couleur: "#a88c62", rugosite: 0.9, metal: 0, eclairage: exterieur, motif: {type: grain, taille: 3, octaves: 6, contraste: 0.45, volume: true}}
-  - {id: metal, couleur: "#97979a", rugosite: 0.4, metal: 0.55, eclairage: exterieur, motif: {type: grain, taille: 3, octaves: 6, contraste: 0.45, volume: true}}
+  - {id: bridle, couleur: "#a88c62", rugosite: 0.9, metal: 0, eclairage: exterieur, motif: {type: stries, largeur: 0.5, longueur: 4, contraste: 0.35, gercures: 0.55, relief: 0.05}}
+  - {id: metal, couleur: "#97979a", rugosite: 0.4, metal: 0.55, eclairage: exterieur, motif: {type: stries, largeur: 0.12, longueur: 2.5, contraste: 0.14, relief: 0.004}}
