@@ -51,8 +51,8 @@ describe.each(both)('surface du corps, %s', (_, from) => {
     const { anchors, count } = partOf('walkways', from).placement(start);
     for (let k = 0; k < count; k++) { const phase = (anchors[3 * k] + size.halfLength) / skin.period; near(phase - Math.floor(phase), 0.5, 'crête', 1e-6); }
   });
-  it.each([['hull-near', 1000, 20], ['hull-near-end', -4900, 20]])('%s : crêtes à la cote, creux au fond des sillons, en phase avec le motif', (id, x, above) => {
-    const at = id === 'hull-near' ? x : -(size.halfLength - 100), eye = polarPoint(at, size.radius + above, 33), points = placedVertices(partOf(id, from), start, 'haut', eye).filter((p) => Math.abs(p.x - at) < 40);
+  it.each([['hull-near', 1000, 20], ['hull-near-aft', -4900, 20], ['hull-near-fore', 4900, 20]])('%s : crêtes à la cote, creux au fond des sillons, en phase avec le motif', (id, x, above) => {
+    const at = id === 'hull-near' ? x : Math.sign(x) * (size.halfLength - 100), eye = polarPoint(at, size.radius + above, 33), points = placedVertices(partOf(id, from), start, 'haut', eye).filter((p) => Math.abs(p.x - at) < 40);
     expect(points.length).toBeGreaterThan(100);
     near(Math.max(...points.map((p) => p.r)), size.radius, 'crête', 0.05); near(Math.min(...points.map((p) => p.r)), size.radius - skin.groove, 'sillon', 0.05);
     for (const p of points) if (p.r > size.radius + 0.025) { const phase = (p.x + size.halfLength) / skin.period; near(phase - Math.floor(phase), 0.5, 'crête en phase', 2e-3); }

@@ -4,7 +4,9 @@ matieres:
   # retenue (décision D108). Le gris sombre relevé de la maquette était "#32343a". Cette ligne règle toute la peau du corps.
   - id: hull
     couleur: &peau "#1c1c1e"
-    rugosite: &mat 0.95
+    # Le noir ne renvoie presque rien : de près, c'est le satiné de la peau qui montre ses bourrelets. De loin, leurs flancs dispersent ce reflet et
+    # le corps est mat (`rugosite_loin`).
+    rugosite: &mat 0.8
     metal: 0
     eclairage: exterieur
     motif:
@@ -19,12 +21,15 @@ matieres:
       marqueterie: &ecart 0.11
       marqueterie_des: &des ["250 * {toron.diametre}", "700 * {toron.diametre}"]
       brillance_sillon: &brillance 0.25
+      rugosite_loin: &loin 0.95
+      # En vol libre, aucune source n'a de direction : seule la clarté montre encore les bourrelets et les craquelures.
+      creux: &creux 0.75
   - id: hull-cap
     couleur: *peau
     rugosite: *mat
     metal: 0
     eclairage: exterieur
-    motif: {type: bourrelets, axe: u, periode: {taille: "{toron.diametre}", etendue: "2 * pi * {corps.rayon}"}, rayon: *rayon, peigne_periode: *peignes, peigne_largeur: *peigne, peigne_epaulement: *epaulement, marqueterie: *ecart, marqueterie_des: *des, brillance_sillon: *brillance}
+    motif: {type: bourrelets, axe: u, periode: {taille: "{toron.diametre}", etendue: "2 * pi * {corps.rayon}"}, rayon: *rayon, peigne_periode: *peignes, peigne_largeur: *peigne, peigne_epaulement: *epaulement, marqueterie: *ecart, marqueterie_des: *des, brillance_sillon: *brillance, rugosite_loin: *loin, creux: *creux}
   # Le vrai relief, près de la caméra : coque, fonds et col. `repetition` : torons au bout desquels le grain se répète ; le morceau avance d'autant.
   - id: hull-near
     couleur: *peau
@@ -39,6 +44,8 @@ matieres:
       peigne_largeur: *peigne
       peigne_epaulement: *epaulement
       brillance_sillon: *brillance
+      rugosite_loin: *loin
+      creux: *creux
       repetition: 32
       grain: 0.015
       craquelure: 0.02

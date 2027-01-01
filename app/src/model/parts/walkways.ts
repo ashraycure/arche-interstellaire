@@ -19,49 +19,55 @@ export function walkwayParts(skin: HullSurface, { size, parameters }: Geometry, 
   const rings = Array.from({ length: Math.round(2 * L / pitch) }, (_, k) => nearestCrest(-L + (k + 0.5) * pitch)).filter((x) => Math.abs(x) + period < ledgeX);
   const posts = Math.max(1, Math.round(combPitch / draw('montant_pas'))), postStep = combPitch / posts, postRadius = draw('montant_rayon'), railRadius = draw('lisse_rayon'), railHeight = draw('lisse_hauteur');
 
-  /** Une travée, centrée sur un peigne. Origine : le plancher, sous la crête. `up` : vers la coque, `a` : mètres le long du tour. */
-  function bay(b: Builder): void {
+  /**
+   * Le plancher est fait de mailles droites : entre deux de leurs bouts, il passe un peu au-dessus du cercle. Ce qui s'y appuie suit la même corde,
+   * à tous les niveaux de qualité. `a` : mètres le long du tour, depuis un peigne.
+   */
+  const turns = (d: Detail): number => d.scaled(draw('plancher_tours'), 1);
+  const chordLift = (d: Detail, a: number): number => { const c = combPitch / turns(d), u = (a + combPitch / 2) % c; return u * (c - u) / 2 / R; };
+
+  /** Une travée, centrée sur un peigne. Origine : le plancher, sous la crête. `up` : vers la coque, depuis le cercle que suit le plancher. */
+  function bay(b: Builder, d: Detail): void {
+    const sides = d.scaled(6, 3);
     const at = (x: number, up: number, a: number): Vec3 => { const t = a / R, r = floor - up; return [x, floor - r * Math.cos(t), r * Math.sin(t)]; };
     const bar = (x0: number, up0: number, a0: number, x1: number, up1: number, a1: number, radius: number, sides: number): void => b.tube(at(x0, up0, a0), at(x1, up1, a1), radius, radius, sides);
-    const anchored = drop + groove, rail = 4, half = combPitch / 2;
+    const anchored = drop + groove, rail = Math.max(4, Math.round(8 / turns(d))), half = combPitch / 2;
     for (const side of [-1, 1]) {
       const x = side * period / 2;
-      for (let k = 0; k < posts; k++) bar(x, 0, -half + (k + 0.5) * postStep, x, anchored, -half + (k + 0.5) * postStep, postRadius, 6);
-      for (let k = 0; k < posts; k += rail) { const end = Math.min(posts, k + rail); for (const up of [railHeight, railHeight / 2]) bar(x, up, -half + k * postStep, x, up, -half + end * postStep, railRadius, 4); }
+      for (let k = 0; k < posts; k++) { const a = -half + (k + 0.5) * postStep; bar(x, chordLift(d, a), a, x, anchored, a, postRadius, sides); }
+      for (let k = 0; k < posts; k += rail) { const a = -half + k * postStep, end = -half + Math.min(posts, k + rail) * postStep - 1e-6; for (const up of [railHeight, railHeight / 2]) bar(x, up + chordLift(d, a), a, x, up + chordLift(d, end), end, railRadius, Math.min(sides, 4)); }
     }
     // L'accès, au droit du peigne : cadre et panneau de la trappe contre la coque, échelle, conduites.
     const long = draw('trappe_longueur') / 2, wide = draw('trappe_largeur') / 2, roof = drop + groove * (1 - draw('peigne_niveau')), frame = postRadius, lid = roof - frame;
     for (const s of [-1, 1]) { bar(-wide, lid, s * long, wide, lid, s * long, frame, 6); bar(s * wide, lid, -long, s * wide, lid, long, frame, 6); }
     b.polygon([at(-wide, lid, -long), at(wide, lid, -long), at(wide, lid, long), at(-wide, lid, long)], [0, -1, 0]);
-    const rung = draw('echelle_pas'), ladder = draw('echelle_largeur') / 2, count = Math.floor(lid / rung);
-    for (const s of [-1, 1]) bar(s * ladder, 0, long - rung, s * ladder, lid, long - rung, railRadius, 6);
-    for (let k = 1; k <= count; k++) bar(-ladder, k * rung, long - rung, ladder, k * rung, long - rung, railRadius / 2, 4);
+    const rung = draw('echelle_pas'), ladder = draw('echelle_largeur') / 2, foot = chordLift(d, long - rung), count = Math.floor((lid - foot) / rung);
+    for (const s of [-1, 1]) bar(s * ladder, foot, long - rung, s * ladder, lid, long - rung, railRadius, 6);
+    for (let k = 1; k <= count; k++) bar(-ladder, foot + k * rung, long - rung, ladder, foot + k * rung, long - rung, railRadius / 2, 4);
     const pipe = draw('conduite_rayon');
-    for (const s of [1, 2]) bar(-wide, 0, -long - 3 * s * pipe, -wide, roof, -long - 3 * s * pipe, pipe, 8);
+    for (const s of [1, 2]) bar(-wide, chordLift(d, -long - 3 * s * pipe), -long - 3 * s * pipe, -wide, roof, -long - 3 * s * pipe, pipe, 8);
   }
 
   /** En scaphandre, debout sur le plancher, la tête vers la coque : deux jambes, un torse, un sac dorsal, un casque, un bras sur la main courante. Origine aux pieds, x vers la rive, -y vers le vide. */
   const tall = draw('silhouette_taille');
   function suited(b: Builder, d: Detail): void {
-    const n = d.scaled(draw('silhouette_mailles'), 6), h = tall / 8, blob = (x: number, y: number, z: number, rx: number, ry: number, rz: number): void => b.ellipsoid([x * h, y * h, z * h], [rx * h, ry * h, rz * h], n, n);
-    for (const s of [-1, 1]) { b.tube([s * h / 2, 0, 0], [s * h / 2, 4 * h, 0], 0.4 * h, 0.5 * h, n); blob(s / 2, 0.2, 0.25, 0.4, 0.25, 0.75); }
+    const n = d.scaled(draw('silhouette_mailles'), 6), h = tall / 8, lift = chordLift(d, away), blob = (x: number, y: number, z: number, rx: number, ry: number, rz: number): void => b.ellipsoid([x * h, y * h + lift, z * h], [rx * h, ry * h, rz * h], n, n);
+    for (const s of [-1, 1]) { b.tube([s * h / 2, lift, 0], [s * h / 2, 4 * h + lift, 0], 0.4 * h, 0.5 * h, n); blob(s / 2, 0.2, 0.25, 0.4, 0.25, 0.75); }
     blob(0, 5, 0, 1.1, 1.7, 0.8); blob(0, 5.3, -0.95, 0.85, 1.2, 0.5); blob(0, 7.2, 0, 0.75, 0.8, 0.8);
-    b.tube([-h, 6 * h, 0], [-1.4 * h, 3.6 * h, 0.3 * h], 0.35 * h, 0.3 * h, n);
-    b.tube([h, 6 * h, 0], [1.7 * h, railHeight, 1.5 * h], 0.35 * h, 0.3 * h, n);
+    b.tube([-h, 6 * h + lift, 0], [-1.4 * h, 3.6 * h + lift, 0.3 * h], 0.35 * h, 0.3 * h, n);
+    b.tube([h, 6 * h + lift, 0], [1.7 * h, railHeight + lift, 1.5 * h], 0.35 * h, 0.3 * h, n);
   }
   const place = rings.length >> 1, away = draw('silhouette_ecart'), suitAt = (Math.floor(draw('silhouette_longitude') / combAngle) + 0.5) * combAngle + away / R / DEG;
-  // Le plancher est fait de mailles droites : entre deux de ses bords, il passe un peu au-dessus du cercle.
-  const chord = combPitch / draw('plancher_tours'), onFloor = floor - (away % chord) * (chord - away % chord) / 2 / R;
 
   return [
     make({
       id: 'walkway-suit', element: 'passerelle', frame: 'body', material: 'walkway-suit', cut: true, smallest: tall / 8, fades: true,
       // Le maillage a la tête en +y, comme la coque au droit de la longitude 0 : c'est « vers l'axe ».
-      shape: { fill: suited }, placement: { list: () => (rings.length ? [{ id: 'suit', anchor: polarPoint(rings[place] + period / 2 - tall / 4, onFloor, suitAt), quaternion: longitudeQuaternion(suitAt) }] : []) },
+      shape: { fill: suited }, placement: { list: () => (rings.length ? [{ id: 'suit', anchor: polarPoint(rings[place] + period / 2 - tall / 4, floor, suitAt), quaternion: longitudeQuaternion(suitAt) }] : []) },
     }),
     make({
       id: 'walkways', element: 'passerelle', frame: 'body', material: 'walkway', cut: true, band: width,
-      shape: { fill: (b, d) => b.lathe(straight(-width / 2, floor, width / 2, floor, 1, 0, 1), combCount * d.scaled(draw('plancher_tours'), 1), { uvRadius: R }) },
+      shape: { fill: (b, d) => b.lathe(straight(-width / 2, floor, width / 2, floor, 1, 0, 1), combCount * turns(d), { uvRadius: R }) },
       placement: { list: () => rings.map((x, k) => ({ id: `walkway-${k}`, anchor: [x, 0, 0] as Vec3 })) },
     }),
     make({
