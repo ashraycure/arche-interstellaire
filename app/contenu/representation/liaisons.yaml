@@ -31,3 +31,6 @@ liaisons:
   corolle.bascule_rayon_bord: "{corps.rayon} + 200"
   # Une navette de débarquement par secteur de l'arche
   navette.debarquement_nombre: "{arche.symetrie}"
+  # Mât et palier : un tube par rang de symétrie, et autant de segments au palier (douze partout chez l'auteur)
+  mat.nombre_poutres: "{arche.symetrie}"
+  palier.segments: "{arche.symetrie}"

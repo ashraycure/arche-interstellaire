@@ -11,6 +11,7 @@ import { panels } from './panels.ts';
 import { ridges } from './ridges.ts';
 import { veil } from './veil.ts';
 import { strands } from './strands.ts';
+import { winding } from './winding.ts';
 
 export const PATTERNS: readonly AnyPattern[] = [
   grain,
@@ -24,6 +25,7 @@ export const PATTERNS: readonly AnyPattern[] = [
   ridges,
   veil,
   strands,
+  winding,
 ];
 
 export const patternOf = (type: string): AnyPattern => {

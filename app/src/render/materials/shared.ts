@@ -5,7 +5,7 @@ import type { Opening, Vec3 } from '../../app/contracts.ts';
 import type { OutsideLight } from './exterior-light.ts';
 
 /** Fautes volontaires, pour prouver que les contrôles de rendu savent échouer (outils/controler-rendu.mjs --panne). Un motif peut avoir la sienne, à son nom. */
-export type Fault = 'corps' | 'profil' | 'air' | 'secteur' | 'moteurs' | 'cables' | 'voiles' | 'cadrage' | 'decoupe' | 'couture' | 'avant' | 'tons' | 'portee' | 'fondu' | 'suiveuse' | (string & {});
+export type Fault = 'corps' | 'profil' | 'air' | 'secteur' | 'moteurs' | 'cables' | 'voiles' | 'cadrage' | 'decoupe' | 'couture' | 'avant' | 'tons' | 'portee' | 'fondu' | 'suiveuse' | 'etoiles' | 'ombre-soleil' | 'lueur' | (string & {});
 
 /** g(longitude) : somme de rampes, à partir de la valeur à la longitude 0. */
 export interface Gain { readonly start: number; readonly ramps: readonly { readonly from: number; readonly slope: number; readonly rise: number }[] }

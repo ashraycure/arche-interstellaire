@@ -136,7 +136,7 @@ Dans l'adresse de la page :
 
 ## Contrôler le rendu
 
-`npm run controler-rendu` ouvre un navigateur sans fenêtre et lit l'écran : éclairement (corps arrêté et tourné), ombre, voile d'air, secteur ouvert, bourrelets, moteurs, haubans, toile des voiles, blanc de référence, courbe de tons, égalité des deux modes, console sans erreur. Il sort en erreur si un écart dépasse sa limite. `-- --panne corps` (ou `profil`, `air`, `bourrelets`, `secteur`, `moteurs`, `cables`, `voiles`, `tons`, `cadrage`, `decoupe`, `couture`, `avant`, `portee`, `fondu`, `suiveuse`, `grain`, `etoiles`, `ombre-soleil`, `lueur`) introduit une faute volontaire : le contrôle concerné doit alors échouer. Les contrôles sont dans `outils/rendu/controles/`, un fichier par groupe ; `-- --groupes corps,mat` n'en passe que certains, et `--rendu webgl2` qu'un mode.
+`npm run controler-rendu` ouvre un navigateur sans fenêtre et lit l'écran : éclairement (corps arrêté et tourné), ombre, voile d'air, secteur ouvert, bourrelets, moteurs, haubans, toile des voiles, blanc de référence, courbe de tons, égalité des deux modes, console sans erreur. Il sort en erreur si un écart dépasse sa limite. `-- --panne corps` (ou `profil`, `air`, `bourrelets`, `secteur`, `moteurs`, `cables`, `voiles`, `tons`, `cadrage`, `decoupe`, `couture`, `avant`, `portee`, `fondu`, `suiveuse`, `grain`, `etoiles`, `ombre-soleil`, `lueur`, `alveoles`, `caillebotis`, `torons`, `glace`, `segments`, `caissons`, `enroulement`) introduit une faute volontaire : le contrôle concerné doit alors échouer. Les contrôles sont dans `outils/rendu/controles/`, un fichier par groupe ; `-- --groupes corps,mat` n'en passe que certains, et `--rendu webgl2` qu'un mode.
 
 Pour regarder le rendu sans parcours ni interface : `npm run dev`, puis `/dev-rendu.html?vue=corolle` ou `/dev-rendu.html?piece=moteurs&distance=50m` (vues dans `src/render/dev/views/`, un fichier par groupe). `node outils/vues-rendu.mjs --dossier <dossier>` capture toutes les vues, avec leurs comptes. `&lumiere=oeil_nu` y montre un autre parti de lumière du dehors, et `node outils/planche-lumiere.mjs --dossier <dossier>` les mêmes vues sous chacun.
 
@@ -183,7 +183,7 @@ Après tout changement : `node outils/vues-rendu.mjs --dossier <dossier> --piece
 | `coupe` : paroi en coupe | `cutaway.ts`, `wall-layers.ts`, `wall-block.ts` | `cutaway.ts` | `patterns/strands.ts` |
 | `liaisons` : quais, navettes, station, émetteur | `links.ts` | `links.ts` | |
 | `propulsion` : corolle, moteurs, haubans | `propulsion.ts` | `propulsion.ts` | `src/model/petal-paving.ts`, `patterns/hexagons.ts` |
-| `mat` : mât, palier, sphère des métaux | `mast.ts` | `mast.ts` | |
+| `mat` : mât, palier, sphère des métaux | `mast.ts`, `mast-shapes.ts` | `mast.ts` | `patterns/winding.ts` |
 | `boucliers` : glace et ses câbles, bouclier d'eau, télescopes, radars | `shields.ts` | `shields.ts` | `src/model/ice.ts`, `ice-benches.ts`, `water-shield.ts`, `patterns/ice.ts`, `hex-grid.ts`, `hex-joints.ts`, `panels.ts`, `light-noise.ts` |
 | `ciel` : étoiles, lumière du dehors | | `sky.ts` | `src/model/sky.ts`, `exterior-light.ts`, `corolla-glow.ts`, `contenu/etoiles/`, `src/render/stars.ts`, `materials/stars.ts`, `materials/exterior-light.ts`, `contenu/representation/lumiere.yaml` |
 | `monde-interieur`, région de l'axe comprise | `world.ts`, `axis.ts` | `interior.ts` | |
