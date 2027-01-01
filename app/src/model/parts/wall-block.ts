@@ -83,10 +83,10 @@ export function blockParts({ geometry, drawing }: Workshop, make: PartMaker, lay
   const lobes = Math.round(TURN * R / fibre), lobe = TURN / lobes, pitch = draw('pas_helice') * diameter;
   /**
    * Surface d'un toron le long de Z (ou de X si `lengthwise`), entre deux angles comptés depuis l'axe transverse vers le haut. Ses fibres font
-   * des bourrelets en hélice ; `cells` : mailles par fibre, 0 pour un cylindre lisse.
+   * des bourrelets en hélice ; `cells` : mailles par fibre, 0 pour un cylindre lisse ; `perTurn` : tronçons par tour d'hélice.
    */
-  function rope(b: Builder, at: readonly [number, number], from: number, to: number, a0: number, a1: number, hand: 1 | -1, lengthwise: boolean, cells: number): void {
-    const rings = cells ? Math.max(1, Math.round((to - from) / pitch * draw('segments_helice'))) : 1, width = cells ? lobe / cells : lobe * 2, twist = cells ? hand * TURN / pitch : 0;
+  function rope(b: Builder, at: readonly [number, number], from: number, to: number, a0: number, a1: number, hand: 1 | -1, lengthwise: boolean, cells: number, perTurn: number): void {
+    const rings = cells ? Math.max(1, Math.round((to - from) / pitch * perTurn)) : 1, width = cells ? lobe / cells : lobe * 2, twist = cells ? hand * TURN / pitch : 0;
     for (let ring = 0; ring < rings; ring++) {
       const s0 = lerp(from, to, ring / rings), s1 = lerp(from, to, (ring + 1) / rings), start = b.count;
       // Mailles en suivant l'hélice, retenues aux deux bords : chaque tronçon a les siennes.
@@ -104,16 +104,16 @@ export function blockParts({ geometry, drawing }: Workshop, make: PartMaker, lay
   /** Angles où un toron centré en x reste entre les deux faces du bloc, moitié du haut. */
   const upper = (x: number): [number, number] => [x + R > X1 ? Math.acos(clamp((X1 - x) / R, -1, 1)) : 0, x - R < X0 ? Math.acos(clamp((X0 - x) / R, -1, 1)) : Math.PI];
   function strands(b: Builder, cells: number, withLoops: boolean, detail: Detail): void {
-    const hand = (row: number): 1 | -1 => (row & 1 ? -1 : 1);
+    const hand = (row: number): 1 | -1 => (row & 1 ? -1 : 1), perTurn = detail.scaled(draw('segments_helice'), 4);
     hull.forEach((l, k) => {
       if (l.kind === 'around' && k + 1 < hull.length) {
         const top = l.first + l.rows - 1, y = center(l, l.rows - 1);
-        for (const x of ropeCenters(top)) rope(b, [x, y], bared(k), edge[k], ...upper(x), hand(top), false, cells);
+        for (const x of ropeCenters(top)) rope(b, [x, y], bared(k), edge[k], ...upper(x), hand(top), false, cells, perTurn);
       }
       // La bande venue des fonds : son dernier toron, de flanc et de dessus.
-      if (l.kind === 'along') rope(b, [edge[k] - period / 2, center(l, l.rows - 1)], X0, X1, -Math.PI / 2, Math.PI, hand(l.first), true, cells);
+      if (l.kind === 'along') rope(b, [edge[k] - period / 2, center(l, l.rows - 1)], X0, X1, -Math.PI / 2, Math.PI, hand(l.first), true, cells, perTurn);
     });
-    for (const { x, y, z, length, row } of stubs) rope(b, [x, y], z, z + length, 0, TURN, hand(row), false, cells);
+    for (const { x, y, z, length, row } of stubs) rope(b, [x, y], z, z + length, 0, TURN, hand(row), false, cells, perTurn);
     if (withLoops) for (const pair of pairs) strap(b, pair, detail);
   }
 
@@ -150,7 +150,7 @@ export function blockParts({ geometry, drawing }: Workshop, make: PartMaker, lay
     return { middle: scale(add(from, to), 1 / 2), u, half, w: cross(u, [0, 0, 1]), ahead: [0, 0, side] as Vec3, seat: loop - saddle * 2 };
   };
   function strap(b: Builder, pair: Pair, detail: Detail): void {
-    const { middle, u, half, ahead, seat } = bend(pair), sides = Math.max(4, detail.scaled(6)), steps = Math.max(3, detail.scaled(5)), thin = saddle * 2 / 3, start = b.count;
+    const { middle, u, half, ahead, seat } = bend(pair), sides = Math.max(4, detail.scaled(6)), steps = detail.scaled(5, 2), thin = saddle * 2 / 3, start = b.count;
     // La fibre quitte le bois à son diamètre, puis s'affine pour tourner court.
     const path: { p: Vec3; d: Vec3; r: number }[] = [{ p: addScaled(middle, u, -half), d: ahead, r: fibre * 0.47 }];
     for (let k = 0; k <= steps; k++) { const a = Math.PI * k / steps, ρ = saddle + thin; path.push({ p: addScaled(addScaled(middle, u, -Math.cos(a) * ρ), ahead, seat + Math.sin(a) * ρ), d: addScaled(scale(ahead, Math.cos(a)), u, Math.sin(a)), r: thin }); }
@@ -160,12 +160,12 @@ export function blockParts({ geometry, drawing }: Workshop, make: PartMaker, lay
     b.grid(start, path.length - 1, sides);
   }
   function riders(b: Builder, detail: Detail): void {
-    const sides = Math.max(6, detail.scaled(8));
+    const sides = Math.max(4, detail.scaled(8));
     for (const pair of pairs) {
       const { middle, w, ahead, seat } = bend(pair), c = addScaled(middle, ahead, seat), ends = [-1, 1].map((s) => addScaled(c, w, s * fibre / 2));
       b.tube(ends[0], ends[1], saddle, saddle, sides);
       // Deux pieds la tiennent au mur, de part et d'autre de la fibre.
-      for (const e of ends) b.tube(e, addScaled(e, ahead, loop - seat), saddle / 2, saddle / 2, 4);
+      for (const e of ends) b.tube(e, addScaled(e, ahead, loop - seat), saddle / 2, saddle / 2, detail.scaled(4, 3));
     }
   }
 
@@ -203,7 +203,7 @@ export function blockParts({ geometry, drawing }: Workshop, make: PartMaker, lay
   /** Un niveau par rang de torons, pour que chacun ait sa fenêtre à hauteur d'homme : plancher, milieu du rang, sens des torons. */
   const levels = hull.flatMap((l) => Array.from({ length: l.rows }, (_, j) => { const half = (layers.rowStep * (l.to - l.from)) / (2 * diameter * (1 + (l.rows - 1) * ROW)), y = center(l, j); return { floor: y - half, axis: y, ceiling: y + half, row: l.first + j, around: l.kind === 'around' }; })).filter((l) => l.ceiling < combHeight);
   function comb(b: Builder, detail: Detail): void {
-    const sides = Math.max(5, detail.scaled(12)), slab = draw('plancher'), walls = [[comb0, comb0 + outerPlate], [hall0 - innerPlate, hall0], [hall1, hall1 + innerPlate], [comb1 - outerPlate, comb1]];
+    const sides = detail.scaled(10, 5), slab = draw('plancher'), walls = [[comb0, comb0 + outerPlate], [hall0 - innerPlate, hall0], [hall1, hall1 + innerPlate], [comb1 - outerPlate, comb1]];
     for (const [z0, z1] of walls) box(b, [X0, 0, z0], [X1, combHeight, z1]);
     for (const y of [...levels.map((l) => l.floor), combHeight]) box(b, [X0, y - slab, comb0 + outerPlate], [X1, y, comb1 - outerPlate]);
     box(b, [X0, skin, comb0 + outerPlate], [X1, skin + slab, comb1 - outerPlate]);
@@ -218,7 +218,7 @@ export function blockParts({ geometry, drawing }: Workshop, make: PartMaker, lay
   }
   /** Fenêtres rondes sur le canal des torons, et lampes de service au plafond. */
   function lights(b: Builder, detail: Detail): void {
-    const sides = Math.max(8, detail.scaled(20)), hole = parameters.number('toron.diametre_canal') / 2, lip = draw('tole_dedans') / 4, lamp = draw('conduite_optique');
+    const sides = detail.scaled(8 * 2, 8), hole = parameters.number('toron.diametre_canal') / 2, lip = draw('tole_dedans') / 4, lamp = draw('conduite_optique');
     for (const { axis, ceiling, row, around } of levels) {
       if (around) for (const x of ropeCenters(row).filter((c) => c + hole < X1 && c - hole > X0).slice(0, Math.round(draw('hublots_rangees')))) {
         for (const [z, n] of [[hall0, 1], [hall1, -1]]) b.polygon(Array.from({ length: sides }, (_, k) => [x + hole * Math.cos(TURN * k / sides), axis + hole * Math.sin(TURN * k / sides), z + n * lip]), [0, 0, n], null, SEA_LIGHT);

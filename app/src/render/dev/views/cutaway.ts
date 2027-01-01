@@ -31,6 +31,8 @@ export const cutawayViews: ViewGroup = {
       part: 'hull-slices', state: open(60, 60), up: 'inward', frame: 'body',
       target: ({ geometry: { size } }) => ({ polar: [-1000, (size.wallInnerRadius + size.radius) / 2, SLICE] }), from: ({ geometry: { size } }) => ({ polar: [-900, size.wallInnerRadius, SLICE + 20] }),
     },
+    'tranche-bord': { part: 'hull-slices', state: open(60, 60), up: 'inward', frame: 'body', distances: ['5km', '50m'], target: ({ geometry: { size } }) => ({ polar: [-size.halfLength + 30, size.radius - 27, SLICE] }), from: ({ geometry: { size } }) => ({ polar: [-size.halfLength + 30, size.radius * 0.98, SLICE + 20] }) },
+    'tranche-dehors': { part: 'hull-slices', state: open(60, 60), up: 'inward', frame: 'body', distances: ['5km', '50m'], target: ({ geometry: { size } }) => ({ polar: [-size.halfLength + 45, size.radius, SLICE] }), from: ({ geometry: { size } }) => ({ polar: [-size.halfLength - 1, size.radius + 50, SLICE + 0.5] }) },
     'tranche-fond': { part: 'gap-slices', state: open(60, 60), frame: 'body', target: (ark) => capMiddle(ark), from: ({ geometry: { size } }) => ({ polar: [size.halfLength / 2, size.radius, SLICE + 40] }) },
     bloc: { part: 'block-sections', state: open(60, 60), up: 'inward', frame: 'body', target: onBlock(2, 26, 14), from: onBlock(-50, 55, 75) },
     peigne: { part: 'block-comb', state: open(60, 60), up: 'inward', frame: 'body', distances: ['50m', 'contact'], target: onBlock(1.7, 26.5, 11.2), from: onBlock(-13, 27.5, 13) },
