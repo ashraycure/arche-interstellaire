@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { ArkState, Pose, Vec3 } from '../src/app/contracts.ts';
 import { add, convertPose, createRandom, cross, distance, dot, hashString, length, polarPoint, poseBasis, scale, sub, toPolar } from '../src/model/index.ts';
-import { countWords, createAutoplay, createOrbit, createPlayer, createRoom, createTimeline, createTransitions, destinationOf, DWELL, PACES, pointState, readingTime, stepWait, type PlaybackSettings, type Shot, type Transition } from '../src/tour/index.ts';
+import { changeOf, countWords, createAutoplay, createOrbit, createPlayer, createRoom, createTimeline, createTransitions, destinationOf, DWELL, PACES, pointState, readingTime, stepWait, type PlaybackSettings, type Shot, type Transition } from '../src/tour/index.ts';
 import { dragOf, gestureOf } from '../src/app/view-controls.ts';
 import { ark, dataset } from './outils.ts';
 
@@ -79,7 +79,8 @@ describe('parcours rejoué d\'une traite', () => {
   it('change de référentiel sans à-coup : la vitesse est continue au départ et à l\'arrivée', () => {
     const e = 1e-3, speed = (t: number): Vec3 => { const a = fixed(timeline.at(t - e)).position, b = fixed(timeline.at(t + e)).position; return [0, 1, 2].map((k) => (b[k] - a[k]) / (2 * e)) as unknown as Vec3; };
     timeline.steps.slice(1).forEach(({ id, time }, i) => {
-      for (const moment of [time, time - steps[i + 1].transition.duration]) {
+      const { duration, travel } = timeline.transition(i + 1) as Transition;
+      for (const moment of [time, time - duration + travel, time - duration]) {
         const before = speed(moment - 3 * e), after = speed(moment + 3 * e);
         expect(distance(before, after), id).toBeLessThan(0.02 * ark.obstacleDistance(timeline.at(moment).pose.position, timeline.at(moment).pose.frame, timeline.at(moment).state) + 4);
       }
@@ -98,6 +99,74 @@ describe('parcours rejoué d\'une traite', () => {
       expect(rest).toEqual(expected);
     });
     expect(timeline.duration).toBeCloseTo(timeline.steps[steps.length - 1].time + DWELL);
+  });
+});
+
+// ─── Ce que l'on voit d'une étape à la suivante ─────────────────────────────────────────────────────────────────
+describe('enchaînement des étapes', () => {
+  /** En chemin, creux admis de la vitesse : part de ce qu'elle était avant et de ce qu'elle redevient après. Et pas des mesures (s). */
+  const HOLLOW = 0.6, STEP = 0.1;
+  const moves = steps.slice(1).map((s, i) => [s.id, i + 1] as const);
+  it.each(moves)('%s : la caméra ne s\'arrête pas en route, et ne s\'approche pas pour s\'éloigner ensuite', (id, index) => {
+    const { at, travel } = timeline.transition(index) as Transition, count = Math.round(travel / STEP), places = Array.from({ length: count + 1 }, (_, k) => fixed(at(travel * k / count)).position);
+    const speeds = places.slice(1).map((p, k) => distance(p, places[k]) * count / travel), most = (v: readonly number[]): number => v.reduce((a, b) => Math.max(a, b), 0);
+    speeds.forEach((v, k) => expect(v, `${id} à ${(k * travel / count).toFixed(1)} s`).toBeGreaterThanOrEqual(HOLLOW * Math.min(most(speeds.slice(0, k)), most(speeds.slice(k + 1)))));
+    // Au plus un détour au départ, pour sortir ou contourner ; ensuite, la destination ne fait que se rapprocher.
+    const left = places.map((p) => distance(p, places[count])), farthest = left.indexOf(most(left));
+    for (let k = 1; k <= count; k++) expect((left[k] - left[k - 1]) * (k <= farthest ? -1 : 1), `${id} à ${(k * travel / count).toFixed(1)} s`).toBeLessThan(0.002 * left[farthest] + 1);
+  });
+  const KEYS_SEEN = ['ice', 'flip', 'engines'] as const, changing = moves.filter(([, i]) => changeOf(ark, steps, i));
+  it('joue sous les yeux la glace, la corolle et les moteurs : le changement ne se fait pas en chemin', () => {
+    expect(changing.length).toBeGreaterThanOrEqual(4);
+    for (const [id, index] of moves) {
+      const { at, travel, duration } = timeline.transition(index) as Transition, a = at(0).state, b = at(duration).state;
+      for (const key of KEYS_SEEN) if (a[key] !== b[key]) {
+        expect((at(travel * 0.7).state[key] - a[key]) / (b[key] - a[key]), `${id}, ${key}`).toBeLessThan(0.01);
+        expect((at(travel).state[key] - a[key]) / (b[key] - a[key]), `${id}, ${key}`).toBeLessThan(0.2);
+        expect(duration - travel, id).toBeGreaterThan(4);
+      }
+    }
+  });
+  it('à défaut d\'indication, attend l\'arrivée de la caméra ; sans rien à changer, n\'attend pas', () => {
+    const silent = steps.map((s) => ({ ...s, transition: { ...s.transition, change: null } }));
+    const at = steps.findIndex((s) => s.id === 'deuxieme-acceleration');
+    expect(changeOf(ark, silent, at)).toEqual({ start: steps[at].transition.duration, seconds: 6 });
+    expect(changeOf(ark, silent, steps.findIndex((s) => s.id === 'au-sol'))).toBeNull();
+  });
+  it('enchaîne quand on demande la suite en plein changement : rien ne revient en arrière, ni ne saute', () => {
+    for (const [id, index] of changing) for (const share of [0.2, 0.6, 0.9]) {
+      if (index + 1 >= steps.length) continue;
+      const player = playerAt(index - 1), { travel, duration } = timeline.transition(index) as Transition;
+      player.goToStep(index);
+      const shots = record(player, Math.round((Math.max(travel, 0.5 * duration) * (1 - share) + duration * share) / FRAME));
+      expect(player.moving, id).toBe(true);
+      player.goToStep(index + 1);
+      shots.push(...record(player).slice(1));
+      for (const key of ['date', 'ice', 'flip'] as const) expect(wavers(shots, key), `${id}, ${key}, ${share}`).toBe(0);
+      for (let k = 1; k < shots.length; k++) for (const key of KEYS_SEEN) expect(Math.abs(shots[k].state[key] - shots[k - 1].state[key]), `${id}, ${key}`).toBeLessThan(0.02);
+    }
+  });
+  it('laisse tourner autour du sujet pendant que l\'état change, et le changement va à son terme', () => {
+    const [, index] = changing.at(-1)!, player = playerAt(index - 1), { travel } = timeline.transition(index) as Transition;
+    player.goToStep(index); record(player, Math.ceil(travel / FRAME) + 20);
+    const before = player.frame();
+    for (let k = 0; k < 20; k++) { player.orbit({ yaw: 0.01, pitch: 0, zoom: 0 }); player.update(FRAME); }
+    expect(distance(fixed(before).position, fixed(player.frame()).position)).toBeGreaterThan(10);
+    expect(player.frame().adjusted).toBe(true);
+    player.recenter(); record(player);
+    expect(player.frame().state.engines).toBe(ark.resolveState(steps[index].state).engines);
+    expect(player.frame().adjusted).toBe(false);
+  });
+  it('arrêté en plein changement, le reprend d\'où il en était', () => {
+    const [id, index] = changing.find(([name]) => name === 'deuxieme-acceleration')!, player = playerAt(index - 1), { travel } = timeline.transition(index) as Transition;
+    player.goToStep(index); record(player, Math.round((travel + 3) / FRAME)); player.halt();
+    const { ice } = player.frame().state;
+    for (let k = 0; k < 30; k++) player.update(FRAME);
+    expect(player.frame().state.ice, id).toBe(ice);
+    player.goToStep(index);
+    const shots = record(player);
+    expect(wavers(shots, 'ice')).toBe(0);
+    expect(player.frame().state.ice).toBe(ark.resolveState(steps[index].state).ice);
   });
 });
 
@@ -654,7 +723,7 @@ describe('vitesse des animations', () => {
       const player = playerAt(index - 1), from = player.frame().state.rotation;
       player.pace = factor; player.goToStep(index);
       const shots = record(player), what = `${steps[index].id}, ${pace}`, seconds = (shots.length - 1) * FRAME;
-      expect(Math.abs(seconds - steps[index].transition.duration / factor), what).toBeLessThan(2 * FRAME);
+      expect(Math.abs(seconds - (timeline.transition(index) as Transition).duration / factor), what).toBeLessThan(2 * FRAME);
       expect(shots[shots.length - 1].state.rotation - from, what).toBeCloseTo(ark.degreesPerSecond * seconds, 3);
       for (const shot of shots) expect(fault(shot), what).toBeNull();
       expect(backtracks(shots), what).toEqual({ camera: [], gaze: [] });

@@ -4,6 +4,9 @@ import type {
 } from '../app/contracts.ts';
 import type { ParameterTable } from './parameters.ts';
 
+/** Le survol désigne-t-il cet élément à cette distance (m), ou n'est-ce là qu'un fond ? */
+export const isPointable = (element: ElementText | undefined, distance: number): boolean => !element?.hover || (distance >= element.hover.from && distance < (element.hover.to ?? Infinity));
+
 /** Case du sol, telle qu'elle est compilée : sa place sur le pavage du projet, sans cote en mètres. */
 export interface MapCell {
   /** `CH-03-07` : compartiment, colonne, rangée. Voir docs/arche/carte/LISEZMOI.md. */

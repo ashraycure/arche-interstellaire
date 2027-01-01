@@ -28,7 +28,7 @@ etapes:
       champ: 38
       referentiel: fixe
     etat: {date: 1090, moteurs: 0}
-    transition: {duree: 18, trajet: tour}
+    transition: {duree: 8, trajet: tour, changement: {debut: 0.7, duree: 14}}
 
   - id: freinage
     titre: {fr: "Six siècles pour s'arrêter", en: "Six centuries to stop"}
@@ -58,4 +58,4 @@ etapes:
       champ: 48
       referentiel: fixe
     etat: {date: 1090}
-    transition: {duree: 9, trajet: tour}
+    transition: {duree: 9, trajet: tour, changement: {debut: 1, duree: 5}}

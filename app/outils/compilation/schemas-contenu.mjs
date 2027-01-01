@@ -60,6 +60,7 @@ export const tourFile = object({
       duree: field('duration', number({ min: 0, max: 60 })),
       trajet: field('route', choice(['direct', 'tour', 'axe'])),
       passage: optional('through', list(point), []),
+      changement: optional('change', object({ debut: field('from', share), duree: field('duration', number({ min: 0.5, max: 60 })) }), null),
     })),
   }), { min: 1 })),
 });
@@ -82,6 +83,7 @@ export const elementsFile = object({
     nom: field('name', bilingual),
     resume: field('summary', bilingual),
     parametres: optional('parameters', list(text), []),
+    survol: optional('hover', object({ de: optional('from', positive, 0), a: optional('to', positive, null) }), null),
   }))),
 });
 

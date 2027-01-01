@@ -28,6 +28,8 @@ const SAMPLES = 160;
 const FAR = 2500;
 /** Vitesse en racine de la distance à l'obstacle : lent près d'une paroi, rapide au large. Décalage en mètres. */
 const SLOWEST = 6;
+/** En chemin, l'allure ne retombe pas sous cette part de ce qu'elle a été avant et de ce qu'elle redevient après : ni la porte ouverte, ni une pièce que l'on frôle n'arrêtent la caméra. */
+const STEADY = 0.85;
 /** Part du changement de longitude faite pendant les premier et dernier tronçons, près du sol. */
 const LOW_LEG_TURN = [0.3, 0.1, 0];
 /** Dedans : au plus court, sinon au-dessus des reliefs, en restant à cette part de la demi-longueur : jusqu'à l'aplomb de la porte, ou plus loin des fonds. */
@@ -130,12 +132,16 @@ export function createPlanner(ark: Ark) {
       return { first: pieces[k].first, weights: pieces[k].weights(pieces[k].length > 0 ? clamp(rest / pieces[k].length, 0, 1) : 0) };
     };
     // Temps passé : inverse de la vitesse, elle-même en racine de la distance à l'obstacle.
-    const slowness = Array.from({ length: SAMPLES + 1 }, (_, i) => {
+    const pace = Array.from({ length: SAMPLES + 1 }, (_, i) => {
       const b = blendAt(i / SAMPLES);
       let x = 0, r = 0, lon = 0;
       b.weights.forEach((w, j) => { const v = vertices[b.first + j]; x += w * v.at[0]; r += w * v.at[1]; lon += w * lonAt(v); });
-      return 1 / Math.sqrt(clearance([x, r], lon) + SLOWEST);
+      return Math.sqrt(clearance([x, r], lon) + SLOWEST);
     });
+    const ahead = [...pace];
+    for (let i = SAMPLES - 1; i >= 0; i--) ahead[i] = Math.max(pace[i], ahead[i + 1]);
+    let fastest = 0;
+    const slowness = pace.map((v, i) => { fastest = Math.max(fastest, v); return 1 / Math.max(v, STEADY * Math.min(fastest, ahead[i])); });
     const time = [0];
     for (let i = 0; i < SAMPLES; i++) time.push(time[i] + (slowness[i] + slowness[i + 1]) / 2);
     const whole = time[SAMPLES];

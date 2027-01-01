@@ -38,7 +38,8 @@ export interface Actions {
   setStill(still: boolean): void;
   setQuality(choice: QualityChoice): void;
   /** Mettre un élément en avant dans l'image. */
-  highlight(element: string | null): void;
+  /** `picked` : le seul exemplaire à montrer, et non tout l'élément. */
+  highlight(element: string | null, picked?: PickResult | null): void;
 }
 /** Réglages du visiteur, tels qu'au départ. */
 export interface Preferences { readonly pace: Pace; readonly rhythm: Pace; readonly auto: boolean; readonly still: boolean; readonly quality: QualityChoice }
@@ -99,7 +100,8 @@ export interface Interface {
   readonly clear: boolean;
   /** Ce que le pointeur désigne ; `null` : rien. */
   point(result: PickResult | null, x: number, y: number): void;
-  openElement(id: string): void;
+  /** `picked` : ce que le visiteur a cliqué, seul montré dans l'image. */
+  openElement(id: string, picked?: PickResult | null): void;
   /** Le visiteur lit le texte de l'étape : pointeur posé dessus, ou clavier dedans. */
   readonly reading: boolean;
   /** Ferme ce qui est ouvert par-dessus (menu, fiche, à propos), ou quitte la vue dégagée ; `false` s'il n'y avait rien. */
@@ -178,6 +180,8 @@ export function createInterface({ data, root, actions, qualities, start, prefere
 
   // ─── Mot, étiquette et pièce : mis en avant ensemble ──────────────────────────────────────────────────────────
   let leaving = 0;
+  /** Ce qui est sous le pointeur dans l'image, et ce que le visiteur y a cliqué pour ouvrir la fiche. */
+  let pointed: PickResult | null = null, opened: PickResult | null = null;
   /** Survol d'un mot, d'une étiquette ou d'une pièce : s'allume aussitôt, ne s'éteint qu'après un instant. */
   function hover(element: string | null): void {
     if (element === null) { leaving ||= window.setTimeout(() => { leaving = 0; setHot(null); }, LINGER); return; }
@@ -186,11 +190,15 @@ export function createInterface({ data, root, actions, qualities, start, prefere
   function setHot(element: string | null): void {
     if (element === hot) return;
     hot = element; labels.hot = element === sheet ? null : element;
-    for (const word of card.querySelectorAll<HTMLElement>('.word')) word.classList.toggle('hot', word.dataset['element'] === element);
-    lightUp(element);
+    lightWords(element); lightUp();
   }
-  /** Pièce mise en avant dans l'image : celle qu'on survole, sinon celle dont la fiche est ouverte. */
-  function lightUp(element: string | null): void { const of = element ?? sheet; actions.highlight(of === null ? null : anchorOf(of)); }
+  function lightWords(element: string | null): void { for (const word of card.querySelectorAll<HTMLElement>('.word')) word.classList.toggle('hot', word.dataset['element'] === element); }
+  /** Ce que l'image entoure : l'élément du mot survolé, sinon ce qui est sous le pointeur, sinon le sujet de la fiche ouverte. */
+  function lightUp(): void {
+    if (hot !== null) actions.highlight(anchorOf(hot));
+    else if (pointed) actions.highlight(pointed.element, pointed);
+    else actions.highlight(sheet === null ? null : anchorOf(sheet), opened);
+  }
   function linkedText(text: string): (Node | string)[] {
     return splitText(text, steps[shown.step].links, language.current).map(({ text: raw, element }) => {
       const part = typeset(raw, language.current);
@@ -214,7 +222,7 @@ export function createInterface({ data, root, actions, qualities, start, prefere
   const figureCells = (): HTMLElement[] => steps[shown.step].figures.map((figure) => { const [number, unit] = formatFigure(figure, data.parameters, language.current); return h('div', {}, h('dd', {}, h('span', {}, number), unit ? ' ' : null, unit ? h('small', {}, unit) : null), h('dt', {}, of(figure.name))); });
   function drawCard(): void {
     const step = steps[shown.step], chapter = chapters.find((c) => c.id === step.chapter), point = shown.mode === 'point' ? points.find((p) => p.id === shown.point) : null;
-    clearTimeout(leaving); leaving = 0; hot = null; lightUp(null);
+    clearTimeout(leaving); leaving = 0; hot = null; lightUp();
     card.dataset['mode'] = shown.mode;
     let title = of(step.title), numbers: Node[] = [];
     if (shown.mode === 'stroll' || shown.mode === 'ship') {
@@ -380,10 +388,10 @@ export function createInterface({ data, root, actions, qualities, start, prefere
   }
   /** La fenêtre se pose à l'image suivante, quand on sait où est la pièce. */
   function tieSheet(): void { if (sheet) unplaced = true; }
-  function openElement(id: string): void {
+  function openElement(id: string, picked: PickResult | null = null): void {
     const again = sheet !== null;
     if (!again) { shut(); remember(); }
-    actions.engage(); sheet = id; labels.hot = null; lightUp(null);
+    actions.engage(); sheet = id; opened = picked; hot = null; pointed = null; lightWords(null); labels.hot = null; lightUp();
     const anchor = anchorOf(id); ties = anchor ? [anchor] : [];
     drawSheet();
     details.node.focus({ preventScroll: true });
@@ -428,7 +436,7 @@ export function createInterface({ data, root, actions, qualities, start, prefere
   function shut(): boolean {
     const any = menu !== null || sheet !== null || about || reader;
     if (menu) { menu = null; drawMenu(); drawTop(); }
-    if (sheet) { sheet = null; lightUp(hot); details.hide(); }
+    if (sheet) { sheet = null; opened = null; lightUp(); details.hide(); }
     if (reader) { reader = false; volet.hidden = true; root.toggleAttribute('data-reading', false); card.querySelector('.more')?.setAttribute('aria-expanded', 'false'); aim(); }
     if (about) { about = false; aboutBox.hidden = true; root.toggleAttribute('data-about', false); }
     return any;
@@ -531,10 +539,10 @@ export function createInterface({ data, root, actions, qualities, start, prefere
     refresh() { drawReader(); drawSheet(); },
     track,
     point(result, x, y) {
-      const linked = result && shown.mode === 'tour' ? steps[shown.step].links.find(({ element }) => anchorOf(element) === result.element || element === result.element || element === parents.get(result.element))?.element ?? null : null;
-      if (linked !== null || result === null) { hover(linked); if (!pointer.hidden) { pointer.hidden = true; if (linked === null && hot === null) lightUp(null); } return; }
-      clearTimeout(leaving); leaving = 0; setHot(null);
-      actions.highlight(result.element);
+      if (!result) { hover(null); if (pointed) { pointed = null; pointer.hidden = true; if (hot === null) { lightWords(null); lightUp(); } } return; }
+      // Le mot du texte s'allume si c'est bien de cet élément qu'il parle, et non de l'ensemble dont il fait partie : la sphère n'est pas le mât.
+      const linked = shown.mode === 'tour' ? steps[shown.step].links.find(({ element }) => element === result.element || anchorOf(element) === result.element)?.element ?? null : null;
+      clearTimeout(leaving); leaving = 0; pointed = result; setHot(null); lightWords(linked); lightUp();
       pointer.hidden = false; setText(pointer, elementName(data, language, result.element)); track(x, y);
     },
     dispose() { stop.abort(); observer.disconnect(); clearTimeout(leaving); fold.remove(); layer.remove(); veil.remove(); },

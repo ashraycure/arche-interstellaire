@@ -30,10 +30,10 @@ import * as vocabulary from './vocabulary.ts';
 export const TINT = 'archeTint', SURFACE = 'archeSurface';
 /** Attribut d'exemplaire des seules pièces qui se fondent : leur portée (m). Un attribut, et non une constante : toutes partagent leur programme. */
 export const REACH = 'archeReach';
-/** Ajouté au métal (de 0 à 1) d'un exemplaire pour le mettre en avant. */
+/** Ajouté au métal (de 0 à 1) d'un exemplaire pour le mettre en avant : sa silhouette se dessine alors, et l'image finale en trace le contour. Sa couleur ne change pas. */
 export const MARK = 2;
-/** #ff8a3d, en linéaire ; part de la couleur remplacée ; clarté de l'orange, de l'ombre à la pleine lumière ; opacité au moins donnée à une toile. */
-const MARK_COLOR = [1, 0.2542, 0.0467] as const, MARK_SHARE = 0.85, MARK_DARK = 0.45, MARK_LIT = 0.55, MARK_OPACITY = 0.4;
+/** Au-dessus, un exemplaire est mis en avant. Seuil à mi-chemin : la valeur, interpolée d'un sommet à l'autre, n'est pas toujours exacte. */
+const MARKED = (1 + MARK) / 2;
 /** Un câble garde au moins ce rayon à l'écran, en pixels. Il est dessiné d'un demi-pixel plus large, et son bord s'y fond : ni trait haché, ni scintillement. */
 const MIN_CABLE_RADIUS = 0.75;
 const CABLE_EDGE = 0.5;
@@ -149,6 +149,7 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
     material.addOutputNode(discardBelow(kept, GONE));
   }
   if (recipe.mask) {
+    material.addOutputNode(discardBelow(surface.y, MARKED));
     const fragment = new FragmentOutputBlock('fragment');
     vec3(1, 1, 1).connectTo(fragment.rgb);
     material.addOutputNode(fragment);
@@ -167,8 +168,7 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
   if (pattern) seen = { ...seen, ...pattern.shade(vocabulary, seen, { uv: attribute('uv'), local: attribute('position'), ray, view }, recipe.pattern!) };
   const { base } = seen;
   n = seen.normal;
-  // Seuil à mi-chemin : la valeur, interpolée d'un sommet à l'autre, n'est pas toujours exacte.
-  const marked = step((1 + MARK) / 2, surface.y), metalness = sub(surface.y, mul(marked, MARK)), reflection: Surface = {
+  const metalness = sub(surface.y, mul(step(MARKED, surface.y), MARK)), reflection: Surface = {
     albedo: mul(base, sub(1, metalness)), f0: mix(vec3(0.04, 0.04, 0.04), base, metalness), roughness: seen.roughness, specular: plain ? 0 : 1,
   };
 
@@ -198,9 +198,6 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
     const travelled = airLength(eye, sub(point, eye), radius, uniform('archeAirHalf', 'Float', () => shared.airHalfLength));
     result = mix(constant3('archeAirColor', light.airColor), result, exp(mul(extinction, mul(travelled, -1))));
   }
-  // Élément mis en avant : orange, plus ou moins clair selon la lumière reçue, pour garder son relief. Après l'air : il ressort aussi de loin.
-  const mark = mul(marked, uniform('archeMark', 'Float', () => shared.markStrength)), luminance = clamp(dot(result, vec3(0.2126, 0.7152, 0.0722)), 0, 1);
-  result = mix(result, mul(constant3('archeMarkColor', MARK_COLOR), add(mul(luminance, MARK_LIT), MARK_DARK)), mul(mark, MARK_SHARE));
   const fragment = new FragmentOutputBlock('fragment');
   result.connectTo(fragment.rgb);
   if (recipe.blend) {
@@ -209,7 +206,6 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
     let alpha = mul(seen.opacity, resolved);
     // Une toile tendue, vue de biais, oppose au regard plus d'épaisseur : a / (a + (1 - a) |cos|), soit a de face et presque 1 en rasant.
     if (recipe.doubleSided) { const facing = mul(abs(dot(n, view)), uniform('archeFilm', 'Float', () => shared.filmTilt)); alpha = div(alpha, add(alpha, mul(sub(1, alpha), max(facing, 1e-3)))); }
-    alpha = max(alpha, mul(mark, MARK_OPACITY));
     if (kept) alpha = mul(alpha, kept);
     (cableAxis ? mul(alpha, cableCoverage(n, view, normalize(cableAxis), div(surface.w, mul(length(ray), cablePixel())))) : alpha).connectTo(fragment.a);
   }

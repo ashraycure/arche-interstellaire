@@ -255,6 +255,8 @@ export interface TransitionSpec {
   readonly route: Route;
   /** Points de passage facultatifs, dans l'ordre. */
   readonly through: readonly PointSpec[];
+  /** Quand l'état change : `from`, part du trajet faite quand le changement commence (1 : à l'arrivée) ; `duration`, sa durée en secondes. `null` : voir `changeOf`, src/tour/timeline.ts. */
+  readonly change: { readonly from: number; readonly duration: number } | null;
 }
 
 /** Expression du texte d'une étape, et l'élément qu'elle désigne. */
@@ -306,6 +308,8 @@ export interface ElementText {
   readonly summary: LocalizedText;
   /** Paramètres à montrer d'abord dans la fiche. */
   readonly parameters: readonly string[];
+  /** Distances (m) entre lesquelles le survol le désigne ; ailleurs c'est un fond, que seul un clic ouvre. `to` nul : sans limite. `null` : de partout. */
+  readonly hover: { readonly from: number; readonly to: number | null } | null;
 }
 
 /** Détail d'un paramètre, chargé à la demande quand une fiche s'ouvre. */
@@ -324,7 +328,7 @@ export interface TourFrame {
   readonly state: ArkState;
   /** Étape affichée, ou vers laquelle on va. */
   readonly step: string;
-  /** Avancement de la transition vers cette étape, 1 une fois arrivé. */
+  /** Avancement du trajet vers cette étape, 1 une fois la caméra arrivée ; l'état peut encore changer. */
   readonly progress: number;
 }
 
@@ -348,6 +352,8 @@ export interface PickResult {
   /** Point touché, dans le référentiel de la pièce. */
   readonly point: Vec3;
   readonly frame: Frame;
+  /** De la caméra à ce point, en mètres. */
+  readonly distance: number;
 }
 
 /** Marges de l'écran occupées par l'habillage, en pixels CSS. */
@@ -394,8 +400,8 @@ export interface Viewer {
   setSeam(seam: Seam): void;
   /** Ancrage de chaque élément demandé pour la dernière image dessinée ; `visible` faux s'il est caché ou hors champ. Remplit `out`, sans rien allouer. */
   anchors(elements: readonly string[], out: LabelPlacement[]): void;
-  /** Met un élément en avant dans l'image ; `null` pour aucun. */
-  highlight(element: string | null): void;
+  /** Entoure un élément d'un contour fin, ou, si `picked` est donné, le seul exemplaire désigné ; `null` pour aucun. */
+  highlight(element: string | null, picked?: Pick<PickResult, 'part' | 'instance'> | null): void;
   /** Comptes de la dernière image dessinée. */
   counters(): Counters;
   dispose(): void;

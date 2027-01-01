@@ -1,14 +1,21 @@
 // Ce que l'habillage demande au rendu. Commun à tous les groupes.
-import { addScaled, normalize, polarPoint, radial, sub } from '../../../src/model/index.ts';
-import { ark, gap, geometry, inward, LIMIT, linear, plate, poseAbove, report, size } from './commun.mjs';
+import { addScaled, convertPose, dot, normalize, polarPoint, poseBasis, radial, rotateByQuaternion, sub } from '../../../src/model/index.ts';
+import { ark, gap, geometry, inward, plate, poseAbove, report, size } from './commun.mjs';
 
 /** Vues comparées d'un mode à l'autre. */
 export const vues = [];
 
-/** #ff8a3d en linéaire : couleur d'un élément mis en avant. */
-const MARK = [1, 0.2542, 0.0467];
-/** Le même à l'écran, et sa part sur toute la silhouette. */
-const MARK_SCREEN = [255, 138, 61], veiled = (levels) => levels.map((v, i) => v * 0.7 + MARK_SCREEN[i] * 0.3);
+/** Part de l'écran que l'orange peut prendre, au survol et fiche ouverte : un contour, jamais un aplat. Le pire, pour une fiche : les 144 haubans de la corolle. */
+const HOVER_LIMIT = 0.01, SHEET_LIMIT = 0.07;
+/** Où tombe à l'écran, sans marges, un point d'un exemplaire : [x, y, profondeur]. `at` : dans le repère du maillage, échelle comprise. */
+function spotOf({ pose, state }, id, i, at, width, height) {
+  const part = ark.parts.find((p) => p.id === id), { anchors, quaternions, scales } = part.placement(state), three = (v, k = 3) => Array.from({ length: k }, (_, n) => v[k * i + n]);
+  const q = convertPose(pose, part.frame, state.rotation), { right, up, forward } = poseBasis(q), s = three(scales), d = sub(addScaled(three(anchors), rotateByQuaternion(at.map((v, k) => v * s[k]), three(quaternions, 4)), 1), q.position);
+  const depth = dot(d, forward), k = height / 2 / Math.tan(pose.fov * Math.PI / 360) / depth;
+  return [width / 2 + dot(d, right) * k, height / 2 - dot(d, up) * k, depth];
+}
+/** Ce que montre une étape du parcours. */
+function shotOf(id) { const step = ark.data.content.steps.find((s) => s.id === id), state = ark.resolveState(step.state); return { pose: ark.resolveView(step.view, state), state }; }
 
 /** Habillage : sujet au centre de la zone libre, rien d'autre que le ciel sous le panneau, désignation et ancrages d'accord, élément mis en avant. */
 export async function controler({ call, mode, fault }) {
@@ -75,40 +82,93 @@ export async function controler({ call, mode, fault }) {
   report('désignation, changements sous un pointeur immobile', still, 0);
   report(`désignation, changements en glissant sur la corolle, câbles à part (${sweep.join(' → ')})`, sweep.length - 1, 2);
 
-  // 4. Mise en avant : orange, selon la lumière reçue ; rien ne se recompile, et l'image revient à l'identique.
+  // 4. Mise en avant : un contour, la pièce garde sa couleur ; rien ne se recompile, et l'image revient à l'identique.
   await call('open', { mode, plain: true, fault, width, height });
   // La jupe se regarde au milieu d'un secteur : ses joints portent une nervure, qui est une autre pièce.
-  const between = ark.flip.petalLongitude(0), marks = [], flank = polarPoint(size.halfLength + 2500, 4600, 60), tile = geometry.cells.find((c) => c.tile && c.onGrid && c.id !== geometry.settings.silhouetteCell && c.x > 500), sea = geometry.cells.find((c) => c.nature === 'ocean' && !geometry.tileAt(c.lon, c.x));
+  const between = ark.flip.petalLongitude(0), flank = polarPoint(size.halfLength + 2500, 4600, 60), tile = geometry.cells.find((c) => c.tile && c.onGrid && c.id !== geometry.settings.silhouetteCell && c.x > 500), sea = geometry.cells.find((c) => c.nature === 'ocean' && !geometry.tileAt(c.lon, c.x));
   const shots = [['jupe', { position: polarPoint(-5600, 20000, between), target: polarPoint(-5600, 6000, between), up: [1, 0, 0], fov: 2, frame: 'fixed' }], ['bouclier_carburant', { position: addScaled(flank, radial(60), 3000), target: flank, up: [1, 0, 0], fov: 2, frame: 'fixed' }], ['plateforme', poseAbove(geometry.cellPoint(tile, 0, 0, 0), inward(tile.lon), 300, 2)], ['ocean', poseAbove(geometry.surfacePoint(sea.lon, sea.x, 0), inward(sea.lon), 300, 2)]];
   for (const [, p] of shots) await call('read', p, {});
-  const before = await call('programs');
-  let changed = 0;
+  const before = await call('programs'), around = [[0.5, 0.5], [0.49, 0.5], [0.51, 0.49], [0.5, 0.52], [0.505, 0.51]];
+  let filled = 0, changed = 0;
   for (const [element, p] of shots) {
-    const [plain] = await call('read', p, {});
+    const plain = await call('read', p, {}, around);
     await call('highlight', element);
-    const [marked, ...around] = await call('read', p, {}, [[0.5, 0.5], [0.49, 0.5], [0.51, 0.49], [0.5, 0.52], [0.505, 0.51]]);
-    for (const other of around) marks.push(gap(other, marked)); // un aplat, sans grain
+    (await call('read', p, {}, around)).forEach((levels, i) => { filled = Math.max(filled, gap(levels, plain[i])); });
     await call('highlight', null);
-    const [again] = await call('read', p, {});
-    const base = plain.map(light), glow = Math.min(1, 0.2126 * base[0] + 0.7152 * base[1] + 0.0722 * base[2]) * 0.55 + 0.45;
-    marks.push(gap(marked, veiled(linear(MARK.map((c, i) => base[i] * 0.15 + c * glow * 0.85)))));
-    changed = Math.max(changed, gap(again, plain));
+    (await call('read', p, {}, around)).forEach((levels, i) => { changed = Math.max(changed, gap(levels, plain[i])); });
   }
-  report('mise en avant, jupe, glace, plate-forme et océan', Math.max(...marks), LIMIT);
-  // Une pièce cachée : sa silhouette passe à travers, pâle au milieu et franche au bord ; et une pièce minuscule est entourée d'un cercle.
-  const whole = { position: [0, 0, 40000], target: [0, 0, 0], up: [0, 1, 0], fov: 20, frame: 'fixed' }, middle = [0.5, 0.5], [covered] = await call('read', whole, {}, [middle]);
+  report('mise en avant sans aplat : jupe, glace, plate-forme et océan, écart de couleur', filled, 0);
+  // Une pièce cachée : son contour se voit à travers ce qui la couvre ; et une pièce minuscule est entourée d'un cercle.
+  const whole = { position: [0, 0, 40000], target: [0, 0, 0], up: [0, 1, 0], fov: 20, frame: 'fixed' }, [covered] = await call('read', whole, {});
   await call('highlight', 'moyeu');
-  const [through] = await call('read', whole, {}, [middle]), edges = await call('orange');
-  report('silhouette du Moyeu à travers la coque fermée', gap(through, veiled(covered)), LIMIT);
+  const [through] = await call('read', whole, {}), edges = await call('orange', 245);
+  report('coque devant le Moyeu mis en avant, écart de couleur', gap(through, covered), 0);
   report('contour du Moyeu, pixels manquants', edges > 80 ? 0 : 80 - edges, 0, ` ; ${edges} pixels orange`);
   await call('highlight', 'population');
   await call('read', whole, {});
-  const circle = await call('orange');
-  report('cercle autour d\'une pièce minuscule, pixels manquants', circle > 150 ? 0 : 150 - circle, 0, ` ; ${circle} pixels orange`);
+  const circle = await call('orange', 245);
+  report('cercle autour d\'une pièce minuscule, pixels manquants', circle > 80 ? 0 : 80 - circle, 0, ` ; ${circle} pixels orange`);
   await call('highlight', null);
   await call('read', whole, {});
   report('orange restant ensuite', await call('orange'), 0);
   report('image d\'après la mise en avant', changed, 0);
   report('programmes compilés par la mise en avant', await call('programs') - before, 0);
+
+  // 5. Désigner sans envahir : où que soit le pointeur, l'orange ne prend qu'un filet de l'image ; les petites pièces se désignent elles-mêmes.
+  await call('open', { mode, fault, width, height });
+  const views = Object.fromEntries(['corolle', 'montagne-de-glace', 'vu-de-haut', 'arche-entiere', 'corps-ouvert'].map((id) => [id, shotOf(id)])), display = (view) => call('show', view.pose, view.state);
+  let most = 0, where = '', named = 0, tried = 0, open = 0, sheet = '';
+  for (const [id, view] of Object.entries(views)) {
+    await display(view);
+    const none = await call('orange');
+    for (let i = 0; i < 8; i++) for (let j = 0; j < 6; j++) {
+      const { element, part } = await call('hover', (i + 0.5) * width / 8, (j + 0.5) * height / 6), share = (await call('orange') - none) / width / height;
+      if (share > most) { most = share; where = `${id}, ${part}`; }
+      if (id === 'vu-de-haut') { tried++; if (element) named++; }
+    }
+    for (const element of ['moteur', 'corolle', 'bouclier_carburant', 'mat', 'cables', 'plateforme', 'ocean', 'paroi_perimetrique']) {
+      await call('highlight', element);
+      const share = (await call('orange') - none) / width / height;
+      if (share > open) { open = share; sheet = `${id}, ${element}`; }
+    }
+    await call('highlight', null);
+  }
+  report('part de l\'écran en orange au survol, au pire de 240 points', most, HOVER_LIMIT, ` ; ${where}`);
+  report('part de l\'écran en orange, fiche ouverte sur tout un élément', open, SHEET_LIMIT, ` ; ${sheet}`);
+  report('dans l\'arche vue de haut, part des points où le survol annonce quelque chose', named / tried, 0.25);
+
+  const metal = [...ark.parts.find((p) => p.id === 'metal-sphere').placement(views.corolle.state).anchors], ball = { state: views.corolle.state, pose: { position: [metal[0] + 900, 700, 500], target: metal, up: [0, 1, 0], fov: 40, frame: 'fixed' } };
+  /** Exemplaires à l'écran, dont celui-ci ; on pointe son milieu. Un câble peut en croiser un autre : seul l'élément compte. */
+  const aimed = [['sphere_metaux', ball, 'metal-sphere', [0, 0, 0]], ['sphere_metaux', views['montagne-de-glace'], 'metal-sphere', [0, 0, 0]], ['proue', views['montagne-de-glace'], 'telescopes', [0, 0, 0]], ['radar', views['montagne-de-glace'], 'radars', [0, 0, 0]], ['cables', views.corolle, 'corolla-stays', [0.5, 0, 0]], ['moteur', views.corolle, 'petal-cells', [0, 3000, 5]]], missed = [];
+  let pointed = 0;
+  for (const [element, view, part, at] of aimed) {
+    await display(view);
+    const { count } = ark.parts.find((p) => p.id === part).placement(view.state);
+    let good = 0, seen = 0;
+    for (let i = 0; i < count; i++) {
+      const [x, y, depth] = spotOf(view, part, i, at, width, height);
+      if (depth <= 0 || x < 5 || x > width - 5 || y < 5 || y > height - 5) continue;
+      seen++; await call('elementAt', 1, 1);
+      if ((await call('hover', x, y)).element === element) good++;
+    }
+    pointed += good;
+    // Un hauban, le mât ou la sphère passent devant quelques-uns : les deux tiers suffisent.
+    if (good < seen * 2 / 3 || !good) missed.push(`${element} (${good}/${seen})`);
+  }
+  report('sphère des métaux, télescopes, radars, haubans et moteurs se désignent eux-mêmes', missed.length, 0, ` ; ${pointed} exemplaires pointés${missed.length ? ` ; manqués : ${missed.join(', ')}` : ''}`);
+  // D'un moteur à ce qui l'entoure : ce que l'on vient de désigner ne retient pas le pointeur.
+  const view = views.corolle; await display(view);
+  let stuck = 0, others = 0;
+  for (let i = 0; i < size.petalCount; i++) {
+    const [x, y] = spotOf(view, 'petal-cells', i, [0, 3000, 5], width, height), [u, v] = spotOf(view, 'petal-cells', (i + 1) % size.petalCount, [0, 3000, 5], width, height);
+    for (let k = 0; k <= 40; k++) {
+      const px = x + (u - x) * k / 40, py = y + (v - y) * k / 40, free = (await call('elementAt', px, py))?.element ?? null;
+      if (free === null || free === 'moteur' || free === 'petale') continue;
+      others++; await call('hover', x, y);
+      if ((await call('hover', px, py)).part !== (await call('elementAt', px, py)).part) stuck++;
+    }
+  }
+  report('passer d\'un moteur à la pièce voisine, désignations retenues', others > 20 ? stuck : 99, 0, ` ; ${others} points entre les pétales`);
+  await call('highlight', null);
   await call('setInsets', none);
 }

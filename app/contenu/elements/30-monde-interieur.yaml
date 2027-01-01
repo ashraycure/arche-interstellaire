@@ -8,10 +8,12 @@ elements:
     nom: {fr: "L'océan", en: "The ocean"}
     resume: {fr: "Une nappe d'eau salée qui couvre toute la paroi. Les terres flottent dessus.", en: "A sheet of salt water covering the whole wall. The land floats on it."}
     parametres: [ocean.profondeur, ocean.part_surface]
+    survol: {a: 0}
   - id: plateforme
     nom: {fr: "Les plates-formes", en: "The platforms"}
     resume: {fr: "Des hexagones flottants de près d'un kilomètre, qui portent la terre et les forêts.", en: "Floating hexagons almost a kilometre across, carrying soil and forests."}
     parametres: [plateforme.largeur, plateforme.nombre, plateforme.surface]
+    survol: {a: 700}
   - id: bordure_plateforme
     nom: {fr: "Le bord des hexagones", en: "The hexagon rims"}
     resume: {fr: "Un boudin gonflé qui entoure chaque plate-forme et lui sert de digue.", en: "An inflated tube around each platform, which also serves as a dyke."}
@@ -28,22 +30,27 @@ elements:
     nom: {fr: "Les lacs et le fleuve", en: "The lakes and the river"}
     resume: {fr: "L'eau douce de l'arche : un grand lac, un fleuve, l'Euphrate, et les lacs qu'il traverse.", en: "The Ark's fresh water: a great lake, a river called the Euphrates, and the lakes it runs through."}
     parametres: [reseau_fluvial.longueur, reseau_fluvial.debit]
+    survol: {a: 700}
   - id: bordure
     nom: {fr: "Les bordures", en: "The borders"}
     resume: {fr: "Deux bandes de terre qui relient le sol au pied des fonds.", en: "Two strips of land joining the ground to the foot of the end walls."}
     parametres: [bordure.largeur]
+    survol: {a: 700}
   - id: relief
     nom: {fr: "Les reliefs", en: "The ridges"}
     resume: {fr: "Trois crêtes creuses, les seules montagnes de l'arche. Un voile climatique part de chacune.", en: "Three hollow ridges, the only mountains on the Ark. A climate veil rises from each."}
     parametres: [relief.nombre, relief.hauteur, relief.longueur_crete]
+    survol: {a: 2000}
   - id: ville
     nom: {fr: "Kaluga, la ville", en: "Kaluga, the town"}
     resume: {fr: "L'unique ville, flottante. L'auteur l'imagine presque tout entière sous l'eau : une dizaine de niveaux, dont un seul dépasse.", en: "The only town, afloat. The author pictures it almost entirely under water: some ten levels, only one of them above the surface."}
     parametres: [ville.nombre, ville.niveaux, ville.profondeur]
+    survol: {a: 3000}
   - id: transports_internes
     nom: {fr: "Les lignes de cabines", en: "The cabin lines"}
     resume: {fr: "Des câbles tendus au-dessus du sol, où circulent des cabines électriques. Il n'y a pas de route.", en: "Cables strung above the ground, along which electric cabins travel. There are no roads."}
     parametres: [transports_internes.hauteur_cabines, transports_internes.vitesse_max]
+    survol: {a: 700}
   - id: source_lumineuse
     nom: {fr: "Le soleil intérieur", en: "The inner sun"}
     resume: {fr: "Un grand cylindre de diodes qui entoure le tunnel central. Il éclaire tout le monde habité.", en: "A great cylinder of light-emitting diodes around the central tunnel. It lights the whole inhabited world."}
@@ -52,6 +59,7 @@ elements:
     nom: {fr: "Les voiles climatiques", en: "The climate veils"}
     resume: {fr: "Trois voiles transparents, tendus des crêtes au soleil intérieur, qui séparent trois climats.", en: "Three transparent veils stretched from the ridges to the inner sun, keeping three climates apart."}
     parametres: [voile_climatique.nombre, voile_climatique.surface, voile_climatique.epaisseur]
+    survol: {a: 0}
   - id: tente_froide
     nom: {fr: "La tente froide", en: "The cold tent"}
     resume: {fr: "Une toile tendue au-dessus de la région polaire, pour y garder le froid.", en: "A canopy stretched over the polar region to keep the cold in."}
@@ -59,3 +67,4 @@ elements:
   - id: voile_ciel
     nom: {fr: "Le voile du ciel", en: "The sky veil"}
     resume: {fr: "Un voile bleu tendu devant les fonds, qui donne au monde intérieur un ciel de Terre.", en: "A blue veil hung in front of the end walls, giving the inner world an Earth-like sky."}
+    survol: {a: 0}

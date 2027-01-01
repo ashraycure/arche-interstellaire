@@ -58,7 +58,7 @@ etapes:
       champ: 46
       referentiel: fixe
     etat: {date: 380}
-    transition: {duree: 9, trajet: tour}
+    transition: {duree: 9, trajet: tour, changement: {debut: 1, duree: 8}}
 
   - id: vol-libre
     titre: {fr: "Quatre siècles moteurs éteints", en: "Four centuries with the engines off"}
@@ -90,4 +90,4 @@ etapes:
       champ: 42
       referentiel: fixe
     etat: {date: 670}
-    transition: {duree: 9, trajet: tour}
+    transition: {duree: 9, trajet: tour, changement: {debut: 1, duree: 6}}
