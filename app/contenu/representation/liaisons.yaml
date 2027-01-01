@@ -10,6 +10,9 @@ liaisons:
   bouclier_carburant.longueur_logee: "{corps.profondeur_fond}"
   # L'arête avant de la glace touche la droite du cône d'ombre, qui va du bout de la corolle au bord avant du corps (3993 m pour 4000)
   bouclier_carburant.rayon_avant: "{bouclier_carburant.rayon_base} - {bouclier_carburant.longueur_exterieure} * ({arche.rayon_hors_tout} - {corps.rayon}) / ({corps.longueur} + {petale.longueur} * cos({corolle.angle_axe}))"
+  # Un télescope par secteur de symétrie, et un radar entre deux télescopes
+  proue.telescopes_nombre: "{arche.symetrie}"
+  radar.nombre_dessine: "{proue.telescopes_nombre}"
   # Ce qui dépasse aux deux bouts garde sa distance à la face du corps
   arche.position_pointe_poupe: "-({corps.longueur} / 2 + 7400)"
   arche.position_cone_arriere: "-({corps.longueur} / 2 + 7000)"

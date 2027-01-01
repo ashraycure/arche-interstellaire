@@ -35,7 +35,12 @@ constructions:
   - {piece: cage-rings, avec: [cage-rods], raison: "les anneaux tiennent les tiges"}
   - {piece: corolla-stays, avec: [corolla-stays, mast, petal-slab], raison: "haubans noués entre eux, à la pointe du mât et au bord des pétales"}
   - {piece: ice-stays, avec: [ice-stays, metal-sphere, ice-shield], raison: "haubans noués dans la sphère et au bord de la face avant de la glace"}
-  - {piece: telescopes, avec: [ice-shield], raison: "miroirs posés sur la glace"}
+  - {piece: telescopes, avec: [telescope-frames], raison: "le miroir est au ras de sa coque"}
+  - {piece: radars, avec: [radar-frames], raison: "de même"}
+  - {piece: ice-benches, avec: [ice-shield, ice-stays, telescope-frames, radar-frames], raison: "gradins posés sur la face ; câbles et pieds les traversent jusqu'à elle"}
+  - {piece: telescope-frames, avec: [ice-shield], raison: "pieds ancrés dans la glace"}
+  - {piece: radar-frames, avec: [ice-shield], raison: "de même"}
+  - {piece: water-shield-ribs, avec: [water-shield-ribs, rear-cone, skirt, water-shield-back], raison: "nervures qui bordent les deux faces du bouclier d'eau"}
   # Dedans
   - {piece: inner-sun, avec: [column-air], raison: "le soleil entoure la colonne"}
   - {piece: sky-veil, avec: [ocean, borders, relief-0, relief-1, relief-2, climate-veils, cold-tent], raison: "chacun entre un peu dans la face du fond, pour ne pas laisser de jour"}

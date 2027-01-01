@@ -1,5 +1,12 @@
 # Matières de la glace, du bouclier d'eau, et de ce que porte la proue. Format et règles : LISEZMOI.md de ce dossier.
 matieres:
-  - {id: water-shield, couleur: "#8d9196", rugosite: 0.7, metal: 0, eclairage: exterieur, double_face: true}
-  - {id: ice, couleur: "#cfe2ee", rugosite: 0.35, metal: 0, eclairage: exterieur}
-  - {id: mirror, couleur: "#f2f5f8", rugosite: 0.4, metal: 0, emission: 0.15, eclairage: exterieur, double_face: true}
+  # Bouclier d'eau : la face tournée vers les moteurs renvoie leur lumière, l'autre est en graphite. Caissons de cent mètres.
+  - {id: shield-mirror, couleur: "#dfe3e7", rugosite: 0.3, metal: 0.55, eclairage: exterieur, motif: {type: caissons, cote: 100, joint: 1.2, clarte_joint: 0.45, contraste: 0.07, grain: 60, contraste_grain: 0.05}}
+  - {id: shield-graphite, couleur: "#5d6166", rugosite: 0.8, metal: 0, eclairage: exterieur, motif: {type: caissons, cote: 100, joint: 1.2, clarte_joint: 0.45, contraste: 0.07, grain: 60, contraste_grain: 0.05}}
+  - {id: shield-rib, couleur: "#8b9096", rugosite: 0.6, metal: 0.2, eclairage: exterieur}
+  # Glace : blanc gris à peine bleuté. Pour la teinte des schémas de l'auteur, essayer "#9cc4e4". Les gradins se taillent aux mêmes cotes : le modèle lit ce motif.
+  - {id: ice, couleur: "#dbe3e8", rugosite: 0.6, metal: 0, eclairage: exterieur, motif: {type: glace, hexagone: "{petale.largeur_hexagone}", joint: 4, bloc: 50, intervalle: 0.5, couleur_joint: "#b2c5d3", contraste: 0.09, contraste_blocs: 0.05, contraste_grain: 0.2, clarte_flanc: 0.8, trait_de_scie: 0.6}}
+  # Miroirs : ils n'émettent rien. Segments hexagonaux, un quarantième du diamètre.
+  - {id: telescope-mirror, couleur: "#eef1f4", rugosite: 0.25, metal: 0.6, eclairage: exterieur, motif: {type: segments, largeur: 0.025, joint: 0.0004, clarte_joint: 0.3, contraste: 0.05}}
+  - {id: radar-mirror, couleur: "#e8c987", rugosite: 0.25, metal: 0.6, eclairage: exterieur, motif: {type: segments, largeur: 0.025, joint: 0.0004, clarte_joint: 0.3, contraste: 0.05}}
+  - {id: bow-structure, couleur: "#3b3f45", rugosite: 0.7, metal: 0.1, eclairage: exterieur}

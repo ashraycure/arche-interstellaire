@@ -7,8 +7,9 @@
 # famille : valeur_donnee | boucle | modele | deduite_ou_fichier, les quatre de l'étape P7 (docs/projet/05-sessions.md)
 ecarts:
   # ─── Extérieur : corolle et haubans ───
-  - {valeurs: [documentation], controle: traversee, sujets: [corolla-stays + rear-cone], sort: etape, raison: "les haubans traversent le cône du bouclier d'eau, sans ouverture dessinée"}
-  - {valeurs: [documentation], controle: traversee, sujets: [corolla-stays + ice-shield, corolla-stays + ice-stays, ice-shield + rear-cone], sort: etape, raison: "pendant le passage, la corolle se remonte à la proue avant que la glace en soit partie : ordre de bascule.yaml"}
+  - {valeurs: [documentation], controle: traversee, sujets: [corolla-stays + rear-cone, corolla-stays + water-shield-back, corolla-stays + water-shield-ribs], sort: etape, raison: "le premier brin court sous le cône du bouclier d'eau ; sa patte d'oie, large, ressort à travers lui avant le petit bord. Les autres passent par les fentes"}
+  - {valeurs: [documentation], controle: traversee, sujets: [corolla-stays + ice-shield, ice-shield + rear-cone, ice-shield + water-shield-back, ice-shield + water-shield-ribs], sort: etape, raison: "pendant le passage, la corolle se remonte à la proue avant que la glace en soit partie : ordre de bascule.yaml"}
+  - {valeurs: [arche.symetrie, cables.haubans_corolle_nombre, proue.telescopes_nombre], controle: traversee, sujets: [corolla-stays + ice-stays], sort: etape, raison: "de même : les deux jeux de haubans ne s'évitent pendant le passage que s'ils sont aussi nombreux"}
   - {valeurs: [documentation], controle: cone_ombre, sujets: [petal-slab, petal-cells, corolla-stays], sort: admis, raison: "la droite passe au milieu du grand bord, à 8000 m de l'axe ; un pétale est plat, ses coins sont plus loin (8234 m), et son dos aussi"}
   - {valeurs: [documentation], controle: encombrement, sujets: [rayon hors tout, rayon pendant le passage de la corolle], sort: admis, raison: "de même : la documentation mesure au milieu du grand bord"}
   - {valeurs: [petale.longueur, petale.surface, petale.nombre_hexagones, petale.largeur_hexagone, petale.grand_cote], controle: calcul, sujets: [modele], sort: etape, raison: "le pavage d'un pétale cherche un compte exact d'hexagones ; s'il ne le trouve pas, il rétrécit la maille sans fin"}
@@ -18,13 +19,11 @@ ecarts:
   - {valeurs: [petale.grand_cote], controle: encombrement, sujets: [rayon pendant le passage de la corolle], sort: admis, raison: "de même"}
   - {valeurs: [corolle.nombre_petales, cables.haubans_corolle_nombre, petale.decalage_angulaire], controle: traversee, sujets: [corolla-stays + petal-cells], sort: etape, raison: "les haubans sont placés dans les vides de douze pétales décalés d'un demi-pas ; ni leur nombre ni leur place ne suivent"}
   - {valeurs: [corolle.nombre_petales, cables.haubans_corolle_nombre, petale.decalage_angulaire], controle: cable_libre, sujets: [corolla-stays], sort: etape, raison: "de même : les pattes d'oie ne trouvent plus les pétales"}
-  - {valeurs: [arche.symetrie], controle: symetrie, sujets: [mast, bearing-rings, petal-slab, petal-cells, corolla-stays, telescopes, radars], sort: etape, raison: "les nombres de poutres, de pétales, de haubans, de télescopes et de radars ne sont pas reliés à l'ordre de symétrie ; les bagues ont 72 segments fixes"}
+  - {valeurs: [arche.symetrie], controle: symetrie, sujets: [mast, bearing-rings, petal-slab, petal-cells, corolla-stays, water-shield-ribs], sort: etape, raison: "les nombres de poutres, de pétales et de haubans, dont dépendent les secteurs du bouclier d'eau, ne sont pas reliés à l'ordre de symétrie ; les bagues ont 72 segments fixes"}
   # ─── Extérieur : glace, sphère, mât ───
-  - {valeurs: [bouclier_carburant.rayon_avant], controle: cone_ombre, sujets: [ice-shield, ice-stays], sort: admis, raison: "le rayon avant est lié à la droite du cône d'ombre (liaisons.yaml) : déplacé seul, il en sort par définition"}
+  - {valeurs: [bouclier_carburant.rayon_avant], controle: cone_ombre, sujets: [ice-shield, ice-stays, ice-benches], sort: admis, raison: "le rayon avant est lié à la droite du cône d'ombre (liaisons.yaml) : déplacé seul, il en sort par définition"}
+  - {valeurs: [documentation], controle: calcul, sujets: [ice-rails], sort: admis, raison: "pièce suiveuse : ses noms sont réservés d'avance, et le balayage, qui ne lui donne pas d'œil, en compte zéro exemplaire"}
   - {valeurs: [bouclier_carburant.rayon_avant], controle: silhouette, sujets: [ice-shield, ice-stays], sort: admis, raison: "de même, dans l'autre sens : l'arête rentre sous la droite"}
-  - {valeurs: [bouclier_carburant.longueur_logee], controle: traversee, sujets: [corps + ice-shield], sort: etape, raison: "plus longue que le creux, la glace entre dans le col : borne à poser"}
-  - {valeurs: [bouclier_carburant.longueur_logee], controle: jeu, sujets: [ice-shield + neck], sort: etape, raison: "de même"}
-  - {valeurs: [documentation], controle: traversee, sujets: [ice-stays + mast], sort: etape, raison: "les haubans de proue convergent vers la sphère et accrochent le bout du mât, 100 m avant elle"}
   - {valeurs: [documentation], controle: traversee, sujets: [mast + metal-sphere, bearing + metal-sphere, bearing-rings + metal-sphere], sort: etape, raison: "en passant à la poupe, la sphère de 70 m glisse sur l'axe à travers le palier et les bouts du mât, larges de 58 m"}
   - {valeurs: [moyeu.diametre_evidement], controle: traversee, sujets: [neck + water-jacket], sort: etape, raison: "le rayon du Moyeu n'est pas relié à celui du col où il est logé : à 450 m, les deux surfaces se confondent"}
   # ─── Intérieur ───

@@ -13,7 +13,7 @@ const REMEMBERED = 8;
 export function createIce(p: Parameters) {
   const mass = p.number('bouclier_carburant.masse'), base = p.number('bouclier_carburant.rayon_base');
   const front = p.number('bouclier_carburant.rayon_avant'), tip = p.number('bouclier_carburant.rayon_petit_bout');
-  const outside = p.number('bouclier_carburant.longueur_exterieure'), inside = p.number('bouclier_carburant.longueur_logee');
+  const outside = p.number('bouclier_carburant.longueur_exterieure'), inside = Math.min(p.number('bouclier_carburant.longueur_logee'), p.number('corps.profondeur_fond')); // pas plus longue que le creux où elle se loge
   const bore = p.number('bouclier_carburant.diametre_evidement') / 2, disc = p.number('bouclier_carburant.epaisseur_a2');
 
   /** Rayon de la face libre pour une épaisseur, et du petit bout pour une profondeur. */
@@ -61,6 +61,6 @@ export function createIce(p: Parameters) {
     }
     return volume ? moment / volume : 0;
   }
-  return { mass, base, bore, frontRadius, innerRadius, shape, discMass, centroid };
+  return { mass, base, bore, outside, disc, frontRadius, innerRadius, shape, discMass, centroid };
 }
 export type Ice = ReturnType<typeof createIce>;
