@@ -6,6 +6,9 @@ import { ark, gap, LIMIT, linear, plate, poseAbove, report, size } from './commu
 /** Vues comparées d'un mode à l'autre. */
 export const vues = ['profil-depart', 'ciel-proue-an-800'];
 
+/** Matière des plaques : du dehors, mate, sans métal ni motif, pour ne lire que la lumière reçue. Claire, et sombre là où la claire sature. */
+const BARE = 'walkway-suit', DARK = 'skin-cut';
+
 const outside = ark.outside(), { sky } = outside, { ceiling } = ark.light.settings.outside.stars;
 const catalogue = parseCatalogue(readFileSync(new URL('../../../contenu/etoiles/etoiles.csv', import.meta.url), 'utf8')), LUMINANCE = [0.2126, 0.7152, 0.0722];
 /** Repères autour de l'axe : vers la proue `along`, en s'éloignant de l'axe `out`. */
@@ -43,7 +46,7 @@ async function checkSun({ call, mode, fault }) {
     ...[-1500, -60, -6, -3, 0, 3, 6, 60, 1500].map((d) => [edge + d, clear, toward, 0, 1]), [0, clear, toward + 50, 0, 1], [0, clear, toward - 50, 0, 1], [4000, clear, toward + 80, 0, 1],
     [-10000, 2600, toward, -0.4, 1], [-9000, 3000, toward + 180, -0.4, 1], [-7000, 4300, toward + 10, -0.4, 1], [-7000, 4300, toward + 25, -0.4, 1], [6000, 2500, toward, -1, 0.2], [9000, 4800, toward, 0, 1],
   ]) points.push({ point: polarPoint(x, r, lon), normal: normalAt(lon, along, out) });
-  await call('open', { mode, plain: true, lighting: 'soleil', fault, width: 400, height: 300, state, plates: points.map(({ point, normal }, k) => plate(`p${k}`, point, normal, 1.5, 'water-shield')) });
+  await call('open', { mode, plain: true, lighting: 'soleil', fault, width: 400, height: 300, state, plates: points.map(({ point, normal }, k) => plate(`p${k}`, point, normal, 1.5, BARE)) });
   const values = outside.update('soleil', ark.resolveState(state)), gaps = [];
   for (const { point, normal } of points) {
     const expected = Math.max(0, dot(normal, values.direction)) * values.received[0] / Math.PI * outside.sunShare(point, values.direction, values.penumbra);
@@ -54,26 +57,29 @@ async function checkSun({ call, mode, fault }) {
 
 async function checkGlow({ call, mode, fault }) {
   const points = [], state = { date: 100 };
-  // Trois plaques au même point, tournées autrement, chacune devant son pétale.
-  for (const [x, r, along, out, petal = 0] of [[-5600, 4700, -0.5, 1], [-7500, 3800, -0.5, 1], [-10000, 2400, -0.5, 1], [-8000, 5000, -0.2, 1, 2], [-8000, 5000, 1, 0, 4], [-8000, 5000, 0, -1, 6], [-6000, 6700, -0.87, -0.5], [-6000, 7200, 0.87, 0.5], [-12300, 60, 0, 1], [-4000, 5003, 0, 1], [6000, 5003, 0, 1]]) {
+  // À vingt mètres au moins de toute pièce : un miroir au ras d'une plaque la cacherait. Trois plaques au même point, tournées autrement, chacune devant son pétale.
+  for (const [x, r, along, out, petal = 0] of [[-5600, 4700, -0.5, 1], [-7500, 3800, -0.5, 1], [-10000, 2400, -0.5, 1], [-8000, 5000, -0.2, 1, 2], [-8000, 5000, 1, 0, 4], [-8000, 5000, 0, -1, 6], [-6020, 6690, -0.87, -0.5], [-6000, 7200, 0.87, 0.5], [-12300, 130, 0, 1], [-4000, 5003, 0, 1], [6000, 5003, 0, 1]]) {
     const lon = ark.flip.petalLongitude(petal);
     points.push({ point: polarPoint(x, r, lon), normal: normalAt(lon, along, out) });
   }
-  const paint = ark.materials['water-shield'], tint = scale(paint.colorLinear, 1 - paint.metalness);
-  await call('open', { mode, toneMapping: false, lighting: 'corolle', fault, width: 400, height: 300, state, plates: points.map(({ point, normal }, k) => plate(`p${k}`, point, normal, 1.5, 'water-shield')) });
-  const values = outside.update('corolle', ark.resolveState(state)), gaps = [];
-  for (const { point, normal } of points) {
-    const expected = outside.radiance(values, point, normal).map((v, k) => v * tint[k]);
-    gaps.push(gap((await call('read', poseAbove(point, normal, 12, 3, 'fixed'), state))[0], linear(expected)));
+  const values = outside.update('corolle', ark.resolveState(state)), gaps = [], tintOf = (id) => scale(ark.materials[id].colorLinear, 1 - ark.materials[id].metalness);
+  for (const target of points) { target.radiance = outside.radiance(values, target.point, target.normal); target.material = Math.max(...target.radiance) < 1 ? BARE : DARK; }
+  await call('open', { mode, toneMapping: false, lighting: 'corolle', fault, width: 400, height: 300, state, plates: points.map(({ point, normal, material }, k) => plate(`p${k}`, point, normal, 1.5, material)) });
+  for (const { point, normal, radiance, material } of points) {
+    const tint = tintOf(material);
+    gaps.push(gap((await call('read', poseAbove(point, normal, 12, 3, 'fixed'), state))[0], linear(radiance.map((v, k) => v * tint[k]))));
   }
   report(`lueur de la corolle, ${points.length} points`, Math.max(...gaps), LIMIT);
-  // Sur le cône lui-même, dont les triangles font des kilomètres : un calcul fait aux sommets, au lieu de chaque pixel, ne se verrait pas sur des plaques.
+  // Une seule plaque d'un kilomètre et demi, posée sur le cône : un calcul fait aux sommets, au lieu de chaque pixel, ne se verrait pas sur les petites.
+  // Le cône lui-même ne sert pas : ses caissons ont chacun leur clarté.
   const attach = ark.flip.corolla(0).x, direct = [], across = ark.flip.petalLongitude(0) + 2, rise = size.corollaRadius - size.coneRadius, run = attach - size.coneX;
-  for (const t of [0.03, 0.1, 0.2, 0.45, 0.7]) {
-    const point = polarPoint(attach - t * run, size.corollaRadius - t * rise, across), normal = normalAt(across, -rise, run), [measured] = await call('read', poseAbove(point, normal, 30, 3, 'fixed'), state);
-    direct.push(gap(measured, linear(outside.radiance(values, point, normal).map((v, k) => v * tint[k]))));
+  const shade = tintOf(DARK), face = normalAt(across, -rise, run), slope = normalAt(across, run, rise), middle = addScaled(polarPoint(attach - 0.25 * run, size.corollaRadius - 0.25 * rise, across), face, 80);
+  await call('open', { mode, toneMapping: false, lighting: 'corolle', fault, width: 400, height: 300, state, plates: [plate('grande', middle, face, 1500, DARK)] });
+  for (const along of [-650, -300, 0, 350, 650]) {
+    const point = addScaled(middle, slope, along), [measured] = await call('read', poseAbove(point, face, 30, 3, 'fixed'), state);
+    direct.push(gap(measured, linear(outside.radiance(values, point, face).map((v, k) => v * shade[k]))));
   }
-  report('lueur de la corolle sur le cône', Math.max(...direct), LIMIT);
+  report('lueur de la corolle d\'un bout à l\'autre d\'une grande face, le long du cône', Math.max(...direct), LIMIT);
   const before = await call('programs');
   for (const scheme of await call('lightings')) { await call('setLighting', scheme); await call('showView', 'profil-allume'); }
   report('programmes compilés en changeant de parti', await call('programs') - before, 0);

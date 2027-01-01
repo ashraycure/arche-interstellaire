@@ -11,7 +11,7 @@ import {
 } from './link-forms.ts';
 import { cableBetween, unitCable, type Detail, type PartMaker, type Workshop } from './part.ts';
 
-export function linkParts({ geometry, flip, drawing }: Workshop, make: PartMaker): Part[] {
+export function linkParts({ geometry, flip, drawing, detailReach }: Workshop, make: PartMaker): Part[] {
   const { size, parameters, mastRadius } = geometry, n = (id: string): number => parameters.number(id), draw = drawing('liaisons');
   const light = draw('clair'), middle = draw('moyen'), dark = draw('sombre');
   const fine = (d: Detail): Grid => grid(d, draw('mailles_long'), draw('mailles_tour')), coarse = (d: Detail): Grid => grid(d, draw('mailles_long'), draw('mailles_tour'), true);
@@ -96,6 +96,9 @@ export function linkParts({ geometry, flip, drawing }: Workshop, make: PartMaker
   // Là où arriveraient les lignes venues du quai : entre le corps et le cône du bouclier d'eau.
   const eyeAt = clamp(size.halfLength + 5 * size.corollaClearance, 0, size.mastLength - eyeWidth);
 
+  /** Au-delà, aucun joint du vaisseau ne se voit : la portée d'un joint, et la longueur du vaisseau. */
+  const seamReach = detailReach(seam) + L;
+
   return [
     make({
       id: 'mast-landers', element: 'navette', frame: 'fixed', material: 'link-structure', smallest: LANDER_BACK * L, fades: true, placement: landerPlacement,
@@ -107,7 +110,7 @@ export function linkParts({ geometry, flip, drawing }: Workshop, make: PartMaker
       placement: { follow: { step: seam * 8, most: 1, place(out, eye) {
         let best = -1, least = Infinity;
         for (let k = 0; k < moored.length; k++) { const a = moored[k].anchor!, d = Math.hypot(eye[0] - a[0], eye[1] - a[1], eye[2] - a[2]); if (d < least) { least = d; best = k; } }
-        if (best < 0) return;
+        if (best < 0 || least > seamReach) return;
         const { anchor: a, quaternion: q } = moored[best];
         out.add(a![0], a![1], a![2], q![0], q![1], q![2], q![3]);
       } } },

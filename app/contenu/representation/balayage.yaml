@@ -56,7 +56,7 @@ constructions:
   - {piece: ice-benches, avec: [ice-shield, ice-stays, telescope-frames, radar-frames], raison: "gradins posés sur la face ; câbles et pieds les traversent jusqu'à elle"}
   - {piece: telescope-frames, avec: [ice-shield], raison: "pieds ancrés dans la glace"}
   - {piece: radar-frames, avec: [ice-shield], raison: "de même"}
-  - {piece: water-shield-ribs, avec: [water-shield-ribs, rear-cone, skirt, water-shield-back], raison: "nervures qui bordent les deux faces du bouclier d'eau"}
+  - {piece: water-shield-ribs, avec: [water-shield-ribs, rear-cone, skirt, rear-cone-back, skirt-back], raison: "nervures qui bordent les deux faces du bouclier d'eau"}
   - {piece: mast, avec: [mast, mast-collars, mast-tip-collars, mast-nodes, mast-clevises, bearing], raison: "tubes qui se touchent aux bouts, colliers qui les serrent, boule de la pointe et disque fixe où ils finissent"}
   - {piece: mast-bands, avec: [mast-collars, mast-tip-collars], raison: "les nappes de câbles traversent les colliers"}
   - {piece: mast-clevises, avec: [mast-nodes, corolla-stays], raison: "chapes prises dans la boule, où s'attachent les haubans"}

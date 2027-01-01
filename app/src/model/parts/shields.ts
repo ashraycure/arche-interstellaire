@@ -181,7 +181,9 @@ export function shieldParts({ geometry, ice, flip, representation, drawing, deta
     make({ id: 'ice-stays', element: 'cables', frame: 'fixed', material: 'cable', thin: { radius: bowStayRadius }, shape: { fill: unitCable }, placement: { on: ['ice', 'flip'], around: ring(stayCount, circles.map((_, c) => (k) => `ice-stay-${k}-${c}`)), list: bowStays } }),
     make({ id: 'rear-cone', element: 'cone_arriere', frame: 'fixed', material: 'shield-mirror', shape: face([rearCone], true) }),
     make({ id: 'skirt', element: 'jupe', frame: 'fixed', material: 'shield-mirror', shape: face([skirt], true) }),
-    make({ id: 'water-shield-back', element: 'bouclier_eau', frame: 'fixed', material: 'shield-graphite', shape: face([rearCone, skirt], false) }),
+    // L'autre face, une pièce par cône : désigner ou mettre en avant la jupe doit marcher des deux côtés.
+    make({ id: 'rear-cone-back', element: 'cone_arriere', frame: 'fixed', material: 'shield-graphite', shape: face([rearCone], false) }),
+    make({ id: 'skirt-back', element: 'jupe', frame: 'fixed', material: 'shield-graphite', shape: face([skirt], false) }),
     make({
       id: 'water-shield-ribs', element: 'bouclier_eau', frame: 'fixed', material: 'shield-rib', thin: { radius: ribRadius }, shape: { fill: unitCable },
       placement: { on: ['flip'], around: ring(sheet.sectors, ribNames), list: (state) => { const { side, extent } = flip.waterShield(state.flip); return ribsOf(side, extent); } },
