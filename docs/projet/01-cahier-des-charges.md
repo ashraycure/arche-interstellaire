@@ -87,6 +87,9 @@ Les différentes phases sont représentées (croissance, départ, accélération
 - **Frise chronologique** : elle sert de menu au parcours guidé (3.2) et déclenche l'affichage des phases (3.4).
 - **Calques de données** : liste à rendre aussi complète que possible. Chaque grandeur physique documentée en phase 1 est candidate (gravité locale, flux thermique, contraintes, éclairement, climat, rayonnement, etc.).
 - **Simulateur de paramètres** : large. Chaque modèle quantitatif de la documentation est candidat (équation de la fusée, durée du voyage, bilan thermique, rotation et gravité, masse des parois, etc.).
+  - **Essai de valeurs à l'écran.** Le visiteur change une valeur de l'arche (une dimension, par exemple) et voit l'arche se transformer sous ses yeux, par une transition animée, sans rechargement de la page.
+  - **Tout ce qui en dépend suit**, partout où une relation existe : agrandir le corps recalcule ses surfaces, ses masses, le carburant, le voyage. Une valeur qui ne suit pas alors qu'elle le devrait est un défaut.
+  - **L'essai est local.** Il ne vit que chez le visiteur, le temps de sa visite : les fichiers de l'arche ne sont jamais modifiés et gardent les valeurs de la documentation, auxquelles un bouton ramène.
 - **Visite guidée** : devenue le mode par défaut de l'application (3.2).
 - Mode photo, cycle jour/nuit.
 

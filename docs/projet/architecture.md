@@ -81,7 +81,7 @@ Le modèle lit une cote par `param('corps.rayon')` ; un identifiant inconnu est 
 Le champ `formule` des paramètres, les expressions des calques et celles du simulateur partagent une seule syntaxe (`briefs/1.7-arbitrage.md`, `briefs/2.2-calques-et-modeles.md`) et **un seul évaluateur**, `src/data/formula.ts` : un analyseur écrit pour le projet, sans `eval`, qui rend aussi la liste des identifiants dont une expression dépend. Il sert trois fois :
 
 - à la compilation, pour recalculer toutes les formules des paramètres et les comparer aux valeurs, avec la même tolérance que `outils/documentation/valider_registres.py` : les deux outils doivent être d'accord ;
-- dans le simulateur, pour recalculer les sorties quand le visiteur change une entrée. Un modèle se suffit : ses expressions recalculent elles-mêmes tout ce qui dépend de ses entrées, et un `{id}` qui n'est pas une entrée vaut toujours la valeur de la documentation. On ne propage donc rien en silence d'un paramètre déduit à l'autre ;
+- dans le simulateur, pour recalculer les sorties quand le visiteur change une entrée. Les modèles écrits à l'étape P2 se suffisent : leurs expressions recalculent elles-mêmes ce qui dépend de leurs entrées, et un `{id}` qui n'est pas une entrée vaut la valeur de la documentation. La décision D88 demande davantage, un essai de valeurs qui se propage à toute l'arche : section 12.4 ;
 - dans les calques, pour évaluer une grandeur en un point.
 
 Une valeur sourcée qui porte une formule reste la valeur de l'auteur tant que personne ne touche à ses entrées : on ne corrige pas l'auteur. Dès qu'une entrée est modifiée par le simulateur, la valeur affichée est celle de la formule, et l'interface le dit.
@@ -305,3 +305,21 @@ Réserves : l'océan et la végétation n'ont pas été essayés. La végétatio
 Campagne finale : `mesures/maquette.md`. WebGPU tient tous les seuils de la section 10.2. WebGL 2 tient les moyennes et les plafonds, mais sa pire image dépasse le seuil dans trois passages sur six (33,2 et 52,4 ms pour 25 en `4k`, 37,2 ms pour 33 en `cpu4`). L'étape s'est close sans révision du budget, par la décision D86 : la cause est à établir en premier à l'étape suivante.
 
 Ce que la mesure a appris : les moyennes ont une marge de trois à huit fois ; seules les images isolées menacent le budget. Elles viennent du ramasse-miettes (rien ne s'alloue par image dans la boucle), des pièces dessinées sans être visibles, et de la mise en page du texte au changement d'étape.
+
+### 12.4 Essai de valeurs : ce qui est demandé et ce qui manque
+
+Décision D88, cahier des charges 3.5 : le visiteur change une valeur, l'arche se transforme par une transition animée, tout ce qui en dépend suit, et rien n'est écrit dans les fichiers.
+
+**Ce qui existe.** `Parameters.with()` rend un nouveau jeu de valeurs en mémoire, où tout ce qui dépend des valeurs changées par une formule est recalculé ; `ark.withParameters()` refait l'arche depuis ce jeu ; le jeu d'origine n'est pas touché (contrôle « une cote modifiée »). Rien de cela n'écrit dans un fichier.
+
+**Ce que la mesure montre** (corps agrandi de 20 % en rayon et en longueur) : 112 valeurs suivent le rayon et 84 la longueur, surtout des cotes, des surfaces et des volumes. Les masses, le carburant, la population et le voyage ne suivent pas : l'auteur les donne comme des chiffres, sans formule qui les relie aux dimensions. Le recalcul partiel donne alors un résultat faux : le volume du bouclier de glace grandit, sa masse non, et sa masse volumique tombe de 927 à 670 kg/m³.
+
+**Ce qui est à faire, à l'étape P7 :**
+
+1. **Relier partout où une relation existe.** Domaine par domaine, chaque valeur sans formule est examinée : ou bien elle dépend d'autres valeurs et reçoit une liaison, ou bien elle est une donnée libre et reste une entrée. Les liaisons sont des choix du projet, jamais attribués à l'auteur : elles vivent dans `app/contenu/representation/liaisons.yaml`, redonnent la valeur de la documentation aux valeurs par défaut (la compilation le vérifie), et ne changent aucune valeur de `docs/arche/`.
+2. **Dire dans quel sens une relation se lit.** Si le corps grandit, ou bien le carburant grandit pour garder le même voyage, ou bien le carburant reste et le voyage s'allonge : chaque chaîne a une grandeur tenue fixe, choisie et affichée.
+3. **Contrôler la cohérence du recalcul.** À la compilation, chaque entrée est poussée à ses bornes, et des invariants sont vérifiés : masses volumiques des matières inchangées, parts dont la somme vaut un, aucune valeur négative ni impossible. Un invariant rompu désigne une liaison manquante.
+4. **Un seul jeu de valeurs modifiées** pour la visite : l'arche affichée, les calques et les modèles du simulateur le lisent tous. Les modèles de l'étape P2, qui se suffisent, sont alors comparés au recalcul général : ils doivent donner les mêmes résultats. L'interface liste ce qui a changé par rapport à la documentation, ce qui répond au motif de D82 (rien ne se propage en silence).
+5. **La transition animée.** D'un jeu de valeurs à l'autre, le modèle calcule des arches intermédiaires et ne refait que les pièces dont la forme change, à cadence bornée (section 5, changement de forme). Le coût de cette reconstruction entre dans le budget.
+
+**Ce qui vaut dès maintenant, pour les étapes P3 à P6 :** toute pièce ajoutée ou détaillée reste calculée depuis les paramètres et se refait en mémoire quand une valeur change. Pas de maillage, de texture ni de réglage construit pour une seule taille de l'arche ; une cote liée à une autre par construction reçoit sa liaison au moment où la pièce est écrite ; le contrôle « une cote modifiée » s'étend à chaque pièce nouvelle.

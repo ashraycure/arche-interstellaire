@@ -122,6 +122,7 @@ Règles propres à la phase 2, en plus des neuf règles de la session d'étape :
 - **Chaque calcul de rendu nouveau a son contrôle chiffré**, ajouté à `controler-rendu`.
 - **Un navigateur piloté ne montre jamais de fenêtre.**
 - **Le contenu suit le code.** Une pièce nouvelle a sa présentation dans `app/contenu/elements/`, dans les deux langues, avec les termes du glossaire ; ce qu'une étape rend visible a ses étapes de parcours et ses points d'intérêt.
+- **Toute pièce suit ses paramètres, en mémoire** (décision D88, architecture 12.4). Rien n'est construit pour une seule taille de l'arche : ni maillage, ni texture, ni réglage. Une cote liée à une autre par construction reçoit sa liaison (`representation/liaisons.yaml`) quand la pièce est écrite, et le contrôle « une cote modifiée » s'étend à chaque pièce nouvelle.
 - **Les images se montrent.** Le responsable du projet juge sur des captures et des chiffres, pas sur des choix techniques : chaque bilan d'étape lui montre ce qui a changé à l'écran.
 
 ### P1 — Comparatif des technologies
@@ -183,9 +184,10 @@ Fait quand : le parcours raconte l'arche d'un bout à l'autre sans coupure, et c
 
 1. Calques : affichage des supports, d'abord les calques prêts de priorité 1 (`app/contenu/calques/`).
 2. Simulateur : les modèles prêts de priorité 1 d'abord (`app/contenu/simulateur/`), avec leurs effets visibles sur le modèle. La compilation gagne un contrôle aux bornes de chaque entrée (part au-delà de 100 %, vitesse au-delà de celle de la lumière, valeur négative ou non calculable) : la vérification de l'étape P2 a montré que les modèles, justes aux valeurs par défaut, peuvent déraper au bout des curseurs.
-3. Éclatés et coupes (`eclate`) ; comparateur d'échelle ; vue infrarouge (décision D71).
+3. Essai de valeurs (décision D88, architecture 12.4) : relier chaque valeur à ce dont elle dépend, domaine par domaine, partout où une relation existe ; dire pour chaque chaîne ce qui est tenu fixe ; contrôle de cohérence du recalcul aux bornes ; un seul jeu de valeurs modifiées pour l'arche, les calques et les modèles ; transition animée d'une arche à l'autre ; bouton de retour aux valeurs de la documentation. Rien n'est écrit dans les fichiers de l'arche. Les sens de lecture des relations sont soumis au responsable du projet.
+4. Éclatés et coupes (`eclate`) ; comparateur d'échelle ; vue infrarouge (décision D71).
 
-Fait quand : chaque calque et chaque modèle affiché passe ses contrôles dans l'application, et ce qui n'est pas affiché est listé avec la raison.
+Fait quand : chaque calque et chaque modèle affiché passe ses contrôles dans l'application, et ce qui n'est pas affiché est listé avec la raison ; une valeur changée à l'écran transforme l'arche sans rechargement, aucun invariant du recalcul n'est rompu aux bornes, et les valeurs restées sans relation sont listées avec la raison.
 
 ### P8 — Optimisation et ouverture
 
