@@ -137,7 +137,6 @@ export interface ModelSettings {
   readonly cageRodRadius: number; readonly cageRingRadius: number; readonly bearingRingRadius: number; readonly cabinLineRadius: number;
   /** Segments droits d'un anneau de la cage ou du palier. */
   readonly ringSegments: number;
-  readonly cellRim: number; readonly cellDepth: number; readonly slabFloorDepth: number;
   readonly relief: ReliefSettings;
   /** Creux d'un miroir, en part de son diamètre. */
   readonly dishDepth: number;

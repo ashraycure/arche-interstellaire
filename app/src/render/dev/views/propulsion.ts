@@ -12,6 +12,11 @@ export const propulsionViews: ViewGroup = {
     'extinction-rouge': { view: { position: { polar: [-19000, 9500, 60] }, target: { polar: [-7500, 1500, 60] }, up: 'axis', fov: 50, frame: 'fixed' }, state: { date: 0, engines: 0.12 } },
     'corolle-eteinte': { view: { position: { polar: [-19000, 9500, 60] }, target: { polar: [-7500, 1500, 60] }, up: 'axis', fov: 50, frame: 'fixed' }, state: { date: 0, engines: 0 } },
     'puits-allumes': { view: { position: { named: 'milieu_petale', offset: [-60, 20, 70] }, target: { named: 'milieu_petale', offset: [10, 60, 0] }, up: 'axis', fov: 50, frame: 'fixed' }, state: { date: 0, engines: 1 } },
+    // Au bord de la portée des vrais puits : le passage des disques plats au relief ne doit pas se voir.
+    'puits-relais': { view: { position: { named: 'milieu_petale', offset: [0, 250, 150] }, target: { named: 'milieu_petale', offset: [0, 90, 0] }, up: 'axis', fov: 50, frame: 'fixed' }, state: { date: 0, engines: 0 } },
+    'puits-relais-allumes': { view: { position: { named: 'milieu_petale', offset: [0, 250, 150] }, target: { named: 'milieu_petale', offset: [0, 90, 0] }, up: 'axis', fov: 50, frame: 'fixed' }, state: { date: 0, engines: 0.3 } },
+    'pointe-du-mat': { view: { position: { polar: [-12470, 110, 75] }, target: { polar: [-12400, 0, 90] }, up: 'axis', fov: 50, frame: 'fixed' }, state: { date: 0, engines: 0 } },
+    'noeud-des-brins': { view: { position: { polar: [-10900, 2050, 84] }, target: { polar: [-10770, 1735, 90] }, up: 'axis', fov: 45, frame: 'fixed' }, state: { date: 0, engines: 0 } },
     'puits-de-l-arriere': { view: { position: { named: 'milieu_petale', offset: [-20, 110, 80] }, target: { named: 'milieu_petale', offset: [0, 0, 0] }, up: 'axis', fov: 50, frame: 'fixed' }, state: { date: 0, engines: 0 } },
     'petit-bord': { view: { position: { named: 'attache_petale', offset: [-1300, 500, 500] }, target: { named: 'attache_petale', offset: [-700, 100, 0] }, up: 'axis', fov: 50, frame: 'fixed' }, state: { date: 0, engines: 0 } },
     jonction: { view: { position: { polar: [-4300, 7600, 80] }, target: { polar: [-5000, 5000, 90] }, up: 'axis', fov: 50, frame: 'fixed' }, state: { date: 0 } },

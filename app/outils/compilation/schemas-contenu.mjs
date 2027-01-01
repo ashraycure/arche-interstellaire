@@ -185,7 +185,6 @@ export const representationFiles = {
     silhouette_case: field('silhouetteCell', text), silhouette_taille: field('silhouetteHeight', positive),
     rayon_tige_cage: field('cageRodRadius', positive), rayon_anneau_cage: field('cageRingRadius', positive), rayon_bague_palier: field('bearingRingRadius', positive), rayon_ligne_cabines: field('cabinLineRadius', positive),
     anneau_segments: field('ringSegments', count),
-    cellule_bordure: field('cellRim', positive), cellule_enfoncement: field('cellDepth', positive), petale_fond: field('slabFloorDepth', positive),
     relief: field('relief', object({
       terrasses: field('gentle', flank), abrupt: field('steep', flank), versants_abrupts: field('steepFlanks', list(steepFlank)),
       irregularite: field('ragged', share), cols: field('saddle', positive), facettes: field('facets', count), ravin: field('ravine', positive),
