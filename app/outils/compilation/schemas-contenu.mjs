@@ -198,7 +198,8 @@ export const representationFiles = {
   })],
   bascule: ['flip', object({
     bouclier_vidange: field('shieldDrain', span), ecartement: field('spread', span), glissement: field('glide', span), retournement: field('roll', span), pose: field('settle', span),
-    bouclier_remplissage: field('shieldFill', span), glace: field('ice', span), sphere: field('sphere', span), duree_ans: field('years', positive),
+    bouclier_remplissage: field('shieldFill', span), glace: field('ice', span), haubans_glace_detente: field('iceStaysSlacken', span), haubans_glace_tension: field('iceStaysTighten', span),
+    sphere: field('sphere', span), sphere_longitude: field('sphereLongitude', number({ min: -180, max: 180 })), duree_ans: field('years', positive),
   })],
   liaisons: ['links', object({ liaisons: field('links', table(text)) })],
   // Règles du balayage des valeurs, et liste de ce qui ne suit pas : tests/balayage/. L'application ne les charge pas.

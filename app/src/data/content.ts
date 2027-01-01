@@ -151,7 +151,9 @@ export type Span = readonly [number, number];
 /** Découpage du passage de la corolle à la proue (document 09, « Comment le projet l'anime »). */
 export interface FlipTimeline {
   readonly shieldDrain: Span; readonly spread: Span; readonly glide: Span; readonly roll: Span; readonly settle: Span;
-  readonly shieldFill: Span; readonly ice: Span; readonly sphere: Span;
+  readonly shieldFill: Span; readonly ice: Span; readonly iceStaysSlacken: Span; readonly iceStaysTighten: Span; readonly sphere: Span;
+  /** Longitude souhaitée (°) du passage de la sphère des métaux : elle prend le vide entre deux pétales le plus proche. */
+  readonly sphereLongitude: number;
   /** Durée du passage sur la frise, en années, juste avant le freinage. */
   readonly years: number;
 }

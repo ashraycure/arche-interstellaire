@@ -39,7 +39,7 @@ export interface SweepRules {
 export interface Fault { readonly control: Control; readonly subject: string; readonly text: string }
 
 export const pairName = (a: string, b: string): string => [a, b].sort().join(' + ');
-const joinedPairs = (rules: SweepRules): ReadonlySet<string> => new Set(rules.joined.flatMap(({ part, with: others }) => others.map((other) => pairName(part, other))));
+export const joinedPairs = (rules: SweepRules): ReadonlySet<string> => new Set(rules.joined.flatMap(({ part, with: others }) => others.map((other) => pairName(part, other))));
 const meters = (v: number): string => `${Number(v.toPrecision(3))} m`;
 const place = ({ x, r, lon }: Hit): string => `x ${Math.round(x)}, r ${Math.round(r)}${Number.isNaN(lon) ? '' : `, longitude ${Math.round(lon)}°`}`;
 
@@ -66,9 +66,10 @@ export class Survey {
   readonly shapes: readonly ReadonlyMap<string, Shape>[];
   /** Pièces dont la forme ou la place diffère de la référence, à un état au moins. */
   readonly changed: ReadonlySet<string>;
-  constructor(ark: Ark, reference: Survey | null, only: ReadonlySet<string> | null) {
+  /** `states` : ceux du balayage, sauf demande ; les mêmes que la référence, s'il y en a une. */
+  constructor(ark: Ark, reference: Survey | null, only: ReadonlySet<string> | null, states = sweepStates(ark)) {
     this.ark = ark;
-    this.states = sweepStates(ark);
+    this.states = states;
     const changed = new Set<string>(), latest = new Map<string, Shape>();
     this.shapes = this.states.map(([, state], k) => {
       const shapes = new Map<string, Shape>();
@@ -143,7 +144,7 @@ export function isOutside(ark: Ark, id: string): boolean {
   return known.has(id);
 }
 
-function crossingsOf(survey: Survey, changed: ReadonlySet<string> | null): Map<string, string> {
+export function crossingsOf(survey: Survey, changed: ReadonlySet<string> | null): Map<string, string> {
   const found = new Map<string, string>(), { ark } = survey;
   survey.shapes.forEach((shapes, k) => {
     const list = [...shapes.values()].filter((s) => s.placed.length && !s.part.dependsOn.placement.includes('opening'));
