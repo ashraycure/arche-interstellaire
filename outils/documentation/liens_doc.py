@@ -16,6 +16,7 @@ MARKER = "<!-- liens : écrits par outils/documentation/lier_documents.py, ne pa
 GENERATED = "<!-- généré"
 REGISTER_SECTIONS = ("contradictions", "questions", "lacunes")
 SPLIT_SOURCES = ("hfr", "futura")       # sources dont les références sont découpées par année
+SPLIT_REGISTERS = ("contradictions",)   # registres dont la vue est découpée par domaine
 
 TOKEN = r"(?<![\w.-])[a-z]\w*(?:(?:-+|\.)\w+)*"
 SPAN = re.compile("|".join((
@@ -56,7 +57,8 @@ class Catalogue:
             for section in REGISTER_SECTIONS:
                 for item in data.get(section) or []:
                     self.registers[item["id"]] = item
-                    self.targets[item["id"]] = f"{section}.md#{item['id']}"
+                    view = f"{section}-{path.stem}" if section in SPLIT_REGISTERS else section
+                    self.targets[item["id"]] = f"{view}.md#{item['id']}"
 
     def names_in(self, text):
         """Identifiants connus cités dans un texte, en mots entiers ; les adresses des liens ne comptent pas."""

@@ -400,11 +400,11 @@ Détail : [questions](vues/questions.md) et [lacunes](vues/lacunes.md).
 [sn-sol-de-l-arche-119]: vues/references-pages.md#sn-sol-de-l-arche-119
 [sn-sol-de-l-arche-123]: vues/references-pages.md#sn-sol-de-l-arche-123
 [sn-sol-de-l-arche-127]: vues/references-pages.md#sn-sol-de-l-arche-127
-[sol-c01]: vues/contradictions.md#sol-c01
-[sol-c02]: vues/contradictions.md#sol-c02
-[sol-c07]: vues/contradictions.md#sol-c07
-[sol-c09]: vues/contradictions.md#sol-c09
-[sol-c16]: vues/contradictions.md#sol-c16
+[sol-c01]: vues/contradictions-sol.md#sol-c01
+[sol-c02]: vues/contradictions-sol.md#sol-c02
+[sol-c07]: vues/contradictions-sol.md#sol-c07
+[sol-c09]: vues/contradictions-sol.md#sol-c09
+[sol-c16]: vues/contradictions-sol.md#sol-c16
 [sol-l02]: vues/lacunes.md#sol-l02
 [sol-l03]: vues/lacunes.md#sol-l03
 [sol-l04]: vues/lacunes.md#sol-l04

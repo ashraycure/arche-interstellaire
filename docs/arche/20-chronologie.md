@@ -352,10 +352,10 @@ Entre parenthèses, le lieu de publication. « HFR » désigne le fil du forum H
 [bouclier_carburant.longueur]: vues/parametres-carburant.md#bouclier_carburant.longueur
 [bouclier_eau.inclinaison_jupe]: vues/parametres-protection.md#bouclier_eau.inclinaison_jupe
 [bouclier_eau.sens_jupe]: vues/parametres-protection.md#bouclier_eau.sens_jupe
-[carburant-c01]: vues/contradictions.md#carburant-c01
-[carburant-c13]: vues/contradictions.md#carburant-c13
+[carburant-c01]: vues/contradictions-carburant.md#carburant-c01
+[carburant-c13]: vues/contradictions-carburant.md#carburant-c13
 [chantier.lieu]: vues/parametres-construction.md#chantier.lieu
-[climat-c01]: vues/contradictions.md#climat-c01
+[climat-c01]: vues/contradictions-climat.md#climat-c01
 [compartiment_climatique.nombre]: vues/parametres-climat.md#compartiment_climatique.nombre
 [corps.forme]: vues/parametres-geometrie.md#corps.forme
 [corps.longueur]: vues/parametres-geometrie.md#corps.longueur
@@ -470,8 +470,8 @@ Entre parenthèses, le lieu de publication. « HFR » désigne le fil du forum H
 [fs-670715-012]: vues/references-futura-2006.md#fs-670715-012
 [fs-670746-012]: vues/references-futura-2006.md#fs-670746-012
 [fs-671269-002]: vues/references-futura-2006.md#fs-671269-002
-[geometrie-c01]: vues/contradictions.md#geometrie-c01
-[geometrie-c05]: vues/contradictions.md#geometrie-c05
+[geometrie-c01]: vues/contradictions-geometrie.md#geometrie-c01
+[geometrie-c05]: vues/contradictions-geometrie.md#geometrie-c05
 [geometrie-l02]: vues/lacunes.md#geometrie-l02
 [mat.nombre_fuseaux]: vues/parametres-propulsion.md#mat.nombre_fuseaux
 [moteur.poussee_a1]: vues/parametres-propulsion.md#moteur.poussee_a1
@@ -512,10 +512,10 @@ Entre parenthèses, le lieu de publication. « HFR » désigne le fil du forum H
 [pdf-t43183187-01-211]: vues/references-pdf.md#pdf-t43183187-01-211
 [plateforme.nombre]: vues/parametres-sol.md#plateforme.nombre
 [population.effectif]: vues/parametres-vie.md#population.effectif
-[propulsion-c11]: vues/contradictions.md#propulsion-c11
-[propulsion-c13]: vues/contradictions.md#propulsion-c13
-[propulsion-c19]: vues/contradictions.md#propulsion-c19
-[protection-c01]: vues/contradictions.md#protection-c01
+[propulsion-c11]: vues/contradictions-propulsion.md#propulsion-c11
+[propulsion-c13]: vues/contradictions-propulsion.md#propulsion-c13
+[propulsion-c19]: vues/contradictions-propulsion.md#propulsion-c19
+[protection-c01]: vues/contradictions-protection.md#protection-c01
 [sn-anneau-solaire-009]: vues/references-pages.md#sn-anneau-solaire-009
 [sn-arche-de-gilgamesh-018]: vues/references-pages.md#sn-arche-de-gilgamesh-018
 [sn-arche-interstellaire-article-138]: vues/references-pages.md#sn-arche-interstellaire-article-138
@@ -758,6 +758,6 @@ Entre parenthèses, le lieu de publication. « HFR » désigne le fil du forum H
 [trajet.duree]: vues/parametres-mission.md#trajet.duree
 [trajet.duree_propulsee]: vues/parametres-mission.md#trajet.duree_propulsee
 [trajet.vitesse_pointe]: vues/parametres-mission.md#trajet.vitesse_pointe
-[vie-c01]: vues/contradictions.md#vie-c01
+[vie-c01]: vues/contradictions-vie.md#vie-c01
 [yt-XDW2i9t5ArA-001]: vues/references-pages.md#yt-XDW2i9t5ArA-001
 [yt-cZlJAk8DUvQ-001]: vues/references-pages.md#yt-cZlJAk8DUvQ-001

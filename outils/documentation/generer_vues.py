@@ -2,11 +2,11 @@
 
 Entrée : docs/arche/nomenclature.yaml, docs/arche/parametres/*.yaml, docs/arche/registres/*.yaml,
 docs/arche/*.md, sources/faits/faits.jsonl.
-Sortie, dans docs/arche/vues/ : glossaire.md, contradictions.md, questions.md, lacunes.md, parametres.md (sommaire)
-et parametres-<domaine>.md, references-<source>.md (chaque fait cité, avec sa date, sa citation et l'adresse du
+Sortie, dans docs/arche/vues/ : glossaire.md, questions.md, lacunes.md, parametres.md et contradictions.md (sommaires),
+parametres-<domaine>.md et contradictions-<domaine>.md, references-<source>.md (chaque fait cité, avec sa date, sa citation et l'adresse du
 message) ; pour HardWare.fr et Futura-Sciences, un sommaire et un fichier par année.
 Chaque entrée porte une ancre à son identifiant, et la liste des documents qui la citent. Une vue générée devenue
-inutile est supprimée. Erreur si une vue dépasse 400 Ko : GitHub n'affiche plus un fichier de plus de 512 Ko.
+inutile est supprimée. Erreur si une vue dépasse 160 Ko : GitHub n'affiche pas en rendu une page trop lourde (constaté à 214 Ko pour 1 400 liens).
 Avec --verifier, n'écrit rien et signale une vue qui n'est pas à jour.
 """
 
@@ -19,12 +19,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from commun_doc import DOCS, ROOT, format_number, load_domains, load_yaml
-from liens_doc import (REGISTER_SECTIONS, SPLIT_SOURCES, Catalogue, Linker, media_index, reference_view, relative_link,
+from liens_doc import (REGISTER_SECTIONS, SPLIT_REGISTERS, SPLIT_SOURCES, Catalogue, Linker, media_index, reference_view, relative_link,
                        split_definitions)
 
 VIEWS = DOCS / "vues"
 NOTICE = "<!-- généré par outils/documentation/generer_vues.py : ne pas modifier à la main -->\n\n"
-MAX_SIZE = 400 * 1024
+MAX_SIZE = 160 * 1024
 CONFIDENCE = {"source": "sourcé", "deduit": "déduit", "extrapole": "extrapolé"}
 SOURCES = {
     "hfr": "Fil du forum HardWare.fr", "futura": "Forum Futura-Sciences", "strangepaths": "strangepaths.com",
@@ -212,7 +212,12 @@ def view_registers(domains, section, catalogue, citations):
         "lacunes": ("Registre des lacunes", "Ce que les sources ne disent pas, et ce que cela empêche."),
     }
     title, intro = titles[section]
-    page = Page(catalogue, citations, title, intro + " Tiré de `docs/arche/registres/`. « Documents » : ceux qui citent l'entrée.")
+    intro += " Tiré de `docs/arche/registres/`. « Documents » : ceux qui citent l'entrée."
+    split = section in SPLIT_REGISTERS
+    page = Page(catalogue, citations, title, intro.split(" « Documents »")[0] + " Un fichier par domaine." if split else intro)
+    if split:
+        page.lines += ["| Domaine | Entrées |", "|---|---|"]
+    summary, views = page, {}
     lines, prose = page.lines, page.prose
     effects = {"bloquant": "bloquant pour la représentation", "genant": "gênant", "mineur": "mineur"}
 
@@ -230,7 +235,13 @@ def view_registers(domains, section, catalogue, citations):
         items = (load_yaml(path) or {}).get(section) or [] if path.exists() else []
         if not items:
             continue
-        lines += [f"## {domain['titre']}", ""]
+        if split:       # une page par domaine, et sa ligne au sommaire
+            name = f"{section}-{domain['id']}.md"
+            summary.lines.append(row(f"[{domain['titre']}]({name})", len(items)))
+            page = Page(catalogue, citations, f"{title} — {domain['titre']}", intro, parent=f"[Tous les domaines]({section}.md)")
+            lines, prose = page.lines, page.prose
+        else:
+            lines += [f"## {domain['titre']}", ""]
         for item in items:
             heading = f"### {anchor(item['id'])}{item['id']}"
             if section == "contradictions":
@@ -251,6 +262,8 @@ def view_registers(domains, section, catalogue, citations):
                 if item.get("proposition"):
                     lines += [f"**Proposition du projet :** {prose(item['proposition'])}", ""]
             lines += footer(item)
+        if split:
+            views[name] = page.text()
     if section == "questions":
         lines += ["## Tranchées par le projet", "",
                   "Choix de représentation du projet, faute d'indication de l'auteur. Ils ne l'engagent pas.", "",
@@ -261,7 +274,7 @@ def view_registers(domains, section, catalogue, citations):
                 if item.get("reponse"):
                     lines.append(row(f"{anchor(item['id'])}{item['id']} — {prose(item['question'])}", prose(item["reponse"]),
                                      item.get("date_reponse", ""), page.documents(item["id"])))
-    return page.text()
+    return {f"{section}.md": summary.text(), **views}
 
 
 def view_references(facts, addresses, source, catalogue, citations, medias):
@@ -317,8 +330,9 @@ def main():
     views = {
         "glossaire.md": view_glossary(load_yaml(DOCS / "nomenclature.yaml"), catalogue, citations),
         **view_parameters(domains, catalogue, citations),
-        **{f"{section}.md": view_registers(domains, section, catalogue, citations) for section in REGISTER_SECTIONS},
     }
+    for section in REGISTER_SECTIONS:
+        views.update(view_registers(domains, section, catalogue, citations))
     facts = [fact for fact in catalogue.facts.values() if fact["id"] in citations.facts]
     addresses, medias = message_addresses(), media_index()
     for source in SOURCES:

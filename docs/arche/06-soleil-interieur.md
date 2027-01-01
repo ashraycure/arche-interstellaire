@@ -197,12 +197,12 @@ En 2011, l'auteur s'est aussi intéressé à un éclairage par miroirs pendant q
 <!-- liens : écrits par outils/documentation/lier_documents.py, ne pas modifier à la main -->
 
 [centrale_fusion.rapport_propulsion]: vues/parametres-energie.md#centrale_fusion.rapport_propulsion
-[climat-c01]: vues/contradictions.md#climat-c01
-[climat-c02]: vues/contradictions.md#climat-c02
-[climat-c03]: vues/contradictions.md#climat-c03
-[climat-c04]: vues/contradictions.md#climat-c04
-[climat-c07]: vues/contradictions.md#climat-c07
-[climat-c17]: vues/contradictions.md#climat-c17
+[climat-c01]: vues/contradictions-climat.md#climat-c01
+[climat-c02]: vues/contradictions-climat.md#climat-c02
+[climat-c03]: vues/contradictions-climat.md#climat-c03
+[climat-c04]: vues/contradictions-climat.md#climat-c04
+[climat-c07]: vues/contradictions-climat.md#climat-c07
+[climat-c17]: vues/contradictions-climat.md#climat-c17
 [climat-l03]: vues/lacunes.md#climat-l03
 [climat-l06]: vues/lacunes.md#climat-l06
 [climat-q01]: vues/questions.md#climat-q01
@@ -211,7 +211,7 @@ En 2011, l'auteur s'est aussi intéressé à un éclairage par miroirs pendant q
 [climat-q07]: vues/questions.md#climat-q07
 [cs-109766-001]: vues/references-astronautique.md#cs-109766-001
 [cs-109766-002]: vues/references-astronautique.md#cs-109766-002
-[energie-c07]: vues/contradictions.md#energie-c07
+[energie-c07]: vues/contradictions-energie.md#energie-c07
 [fs-1445172-014]: vues/references-futura-2007.md#fs-1445172-014
 [fs-1798415-006]: vues/references-futura-2008.md#fs-1798415-006
 [fs-1802216-001]: vues/references-futura-2008.md#fs-1802216-001

@@ -345,7 +345,7 @@ Détail : [questions](vues/questions.md) et [lacunes](vues/lacunes.md).
 <!-- liens : écrits par outils/documentation/lier_documents.py, ne pas modifier à la main -->
 
 [bordure.largeur]: vues/parametres-sol.md#bordure.largeur
-[climat-c11]: vues/contradictions.md#climat-c11
+[climat-c11]: vues/contradictions-climat.md#climat-c11
 [climat-q04]: vues/questions.md#climat-q04
 [compartiment_climatique.chaud_humide]: vues/parametres-climat.md#compartiment_climatique.chaud_humide
 [compartiment_climatique.chaud_sec]: vues/parametres-climat.md#compartiment_climatique.chaud_sec
@@ -438,15 +438,15 @@ Détail : [questions](vues/questions.md) et [lacunes](vues/lacunes.md).
 [sn-sol-de-l-arche-168]: vues/references-pages.md#sn-sol-de-l-arche-168
 [sn-sol-de-l-arche-169]: vues/references-pages.md#sn-sol-de-l-arche-169
 [sn-sol-de-l-arche-197]: vues/references-pages.md#sn-sol-de-l-arche-197
-[sol-c03]: vues/contradictions.md#sol-c03
-[sol-c04]: vues/contradictions.md#sol-c04
-[sol-c05]: vues/contradictions.md#sol-c05
-[sol-c06]: vues/contradictions.md#sol-c06
-[sol-c10]: vues/contradictions.md#sol-c10
-[sol-c12]: vues/contradictions.md#sol-c12
-[sol-c13]: vues/contradictions.md#sol-c13
-[sol-c14]: vues/contradictions.md#sol-c14
-[sol-c15]: vues/contradictions.md#sol-c15
+[sol-c03]: vues/contradictions-sol.md#sol-c03
+[sol-c04]: vues/contradictions-sol.md#sol-c04
+[sol-c05]: vues/contradictions-sol.md#sol-c05
+[sol-c06]: vues/contradictions-sol.md#sol-c06
+[sol-c10]: vues/contradictions-sol.md#sol-c10
+[sol-c12]: vues/contradictions-sol.md#sol-c12
+[sol-c13]: vues/contradictions-sol.md#sol-c13
+[sol-c14]: vues/contradictions-sol.md#sol-c14
+[sol-c15]: vues/contradictions-sol.md#sol-c15
 [sol-l01]: vues/lacunes.md#sol-l01
 [sol-l06]: vues/lacunes.md#sol-l06
 [sol-l09]: vues/lacunes.md#sol-l09

@@ -466,12 +466,12 @@ Les tableaux complets sont dans [contradictions](vues/contradictions.md), [quest
 [lentille.puissance]: vues/parametres-liaisons.md#lentille.puissance
 [lentille.puissance_pont]: vues/parametres-liaisons.md#lentille.puissance_pont
 [lentille.sens]: vues/parametres-liaisons.md#lentille.sens
-[liaisons-c01]: vues/contradictions.md#liaisons-c01
-[liaisons-c04]: vues/contradictions.md#liaisons-c04
-[liaisons-c07]: vues/contradictions.md#liaisons-c07
-[liaisons-c08]: vues/contradictions.md#liaisons-c08
-[liaisons-c09]: vues/contradictions.md#liaisons-c09
-[liaisons-c13]: vues/contradictions.md#liaisons-c13
+[liaisons-c01]: vues/contradictions-liaisons.md#liaisons-c01
+[liaisons-c04]: vues/contradictions-liaisons.md#liaisons-c04
+[liaisons-c07]: vues/contradictions-liaisons.md#liaisons-c07
+[liaisons-c08]: vues/contradictions-liaisons.md#liaisons-c08
+[liaisons-c09]: vues/contradictions-liaisons.md#liaisons-c09
+[liaisons-c13]: vues/contradictions-liaisons.md#liaisons-c13
 [liaisons-l01]: vues/lacunes.md#liaisons-l01
 [liaisons-l02]: vues/lacunes.md#liaisons-l02
 [liaisons-l03]: vues/lacunes.md#liaisons-l03
@@ -488,7 +488,7 @@ Les tableaux complets sont dans [contradictions](vues/contradictions.md), [quest
 [liaisons-q05]: vues/questions.md#liaisons-q05
 [liaisons-q06]: vues/questions.md#liaisons-q06
 [mat.diametre_interieur_poutre]: vues/parametres-propulsion.md#mat.diametre_interieur_poutre
-[mission-c10]: vues/contradictions.md#mission-c10
+[mission-c10]: vues/contradictions-mission.md#mission-c10
 [navette.debarquement_capacite]: vues/parametres-liaisons.md#navette.debarquement_capacite
 [navette.debarquement_charge]: vues/parametres-liaisons.md#navette.debarquement_charge
 [navette.debarquement_isp]: vues/parametres-liaisons.md#navette.debarquement_isp

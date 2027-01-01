@@ -816,7 +816,7 @@ Choix de représentation du projet, faute d'indication de l'auteur. Ils ne l'eng
 | <a id="liaisons-q04"></a>liaisons-q04 — Peut-on dessiner quais, câbles et navettes de service d'après les récits, en l'indiquant ? | Oui, avec une mention visible « d'après un récit ». | 2027-01-01 | [18] |
 | <a id="liaisons-q05"></a>liaisons-q05 — Montrer une arche seule, ou un essaim ? | Une seule arche ; l'essaim est expliqué dans les textes. | 2027-01-01 | [18] |
 
-[carburant-c15]: contradictions.md#carburant-c15
+[carburant-c15]: contradictions-carburant.md#carburant-c15
 [cs-108134-003]: references-astronautique.md#cs-108134-003
 [cs-108134-005]: references-astronautique.md#cs-108134-005
 [cs-111968-044]: references-astronautique.md#cs-111968-044

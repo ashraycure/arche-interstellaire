@@ -596,10 +596,10 @@ La grande différence avec le profil actuel tient au vol libre. Il occupait 90 %
 [fusion.economie_energie]: vues/parametres-carburant.md#fusion.economie_energie
 [mat.poussee_par_poutre_proxima]: vues/parametres-propulsion.md#mat.poussee_par_poutre_proxima
 [mat.resistance_poutre]: vues/parametres-propulsion.md#mat.resistance_poutre
-[mission-c05]: vues/contradictions.md#mission-c05
-[mission-c06]: vues/contradictions.md#mission-c06
-[mission-c16]: vues/contradictions.md#mission-c16
-[mission-c18]: vues/contradictions.md#mission-c18
+[mission-c05]: vues/contradictions-mission.md#mission-c05
+[mission-c06]: vues/contradictions-mission.md#mission-c06
+[mission-c16]: vues/contradictions-mission.md#mission-c16
+[mission-c18]: vues/contradictions-mission.md#mission-c18
 [mission-l04]: vues/lacunes.md#mission-l04
 [mission-q01]: vues/questions.md#mission-q01
 [mission-q02]: vues/questions.md#mission-q02

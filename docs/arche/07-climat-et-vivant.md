@@ -381,9 +381,9 @@ La réserve sert aussi à amener les espèces depuis la Terre [S [t58497490-001]
 [atmosphere.temperature_reference]: vues/parametres-climat.md#atmosphere.temperature_reference
 [atmosphere.vitesse_colonne]: vues/parametres-climat.md#atmosphere.vitesse_colonne
 [atmosphere.vue]: vues/parametres-climat.md#atmosphere.vue
-[climat-c11]: vues/contradictions.md#climat-c11
-[climat-c13]: vues/contradictions.md#climat-c13
-[climat-c14]: vues/contradictions.md#climat-c14
+[climat-c11]: vues/contradictions-climat.md#climat-c11
+[climat-c13]: vues/contradictions-climat.md#climat-c13
+[climat-c14]: vues/contradictions-climat.md#climat-c14
 [climat-l01]: vues/lacunes.md#climat-l01
 [climat-l02]: vues/lacunes.md#climat-l02
 [climat-l04]: vues/lacunes.md#climat-l04
