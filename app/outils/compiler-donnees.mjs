@@ -62,7 +62,7 @@ const cells = buildCells(readFileSync(join(DOCS, 'carte', 'hexagones.csv'), 'utf
 const river = buildRiver(readFileSync(join(DOCS, 'carte', 'fleuve.csv'), 'utf8'), value, cells, errors, mismatches);
 
 // Contenu
-const folders = Object.fromEntries(['parcours', 'points', 'elements', 'interface', 'representation', 'calques', 'simulateur']
+const folders = Object.fromEntries(['parcours', 'points', 'elements', 'interface', 'representation', 'representation/matieres', 'representation/dessin', 'calques', 'simulateur']
   .map((name) => [name, readFolder(join(CONTENT, name), `contenu/${name}`)]));
 const content = compileContent(folders, { table, nomenclature, cells, errors, mismatches });
 const playback = playbackFile(readYaml(join(CONTENT, 'lecture.yaml'), 'contenu/lecture.yaml'), 'contenu/lecture.yaml', errors);

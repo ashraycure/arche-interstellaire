@@ -1,17 +1,22 @@
-// Matières : réglages de representation/matieres.yaml, complétés des cotes de l'arche que leurs motifs emploient.
-import type { Material, Materials, Pattern } from '../app/contracts.ts';
-import type { MaterialSettings } from '../data/content.ts';
-import type { Geometry } from './geometry.ts';
+// Matières : réglages de representation/matieres/, motifs complétés d'après les paramètres de l'arche.
+import type { Material, Materials, Pattern, PatternValue } from '../app/contracts.ts';
+import type { MaterialSettings, PatternSetting } from '../data/content.ts';
+import { evaluateFormula, parseFormula } from '../data/formula.ts';
+import type { Parameters } from '../data/parameters.ts';
 import { hexToLinear } from './math.ts';
 
-export function createMaterials(settings: readonly MaterialSettings[], { parameters, size }: Geometry): Materials {
-  const strand = parameters.number('toron.diametre');
-  const complete = (pattern: MaterialSettings['pattern']): Pattern | null => {
-    if (!pattern) return null;
-    if (pattern.type === 'hexagons') return { type: 'hexagons', width: parameters.number('moteur.largeur_alveole'), opening: parameters.number('moteur.ouverture') };
-    // Un nombre entier de torons : sur la longueur du corps, ou sur son tour pour que le motif s'y referme.
-    const extent = pattern.axis === 'v' ? 2 * size.halfLength : 2 * Math.PI * size.radius;
-    return { ...pattern, period: extent / Math.round(extent / strand) };
+/** Un motif ne connaît que des formules de paramètres : il suit ainsi l'arche quand une cote change. */
+export function createMaterials(settings: readonly MaterialSettings[], parameters: Parameters): Materials {
+  const value = (written: number | { readonly formula: string }): number => (typeof written === 'number' ? written : evaluateFormula(parseFormula(written.formula), { parameter: parameters.number }));
+  const resolve = (setting: PatternSetting): PatternValue => {
+    if (typeof setting !== 'object') return setting;
+    if ('formula' in setting) return value(setting);
+    if ('color' in setting) return hexToLinear(setting.color);
+    if (!('size' in setting)) return setting.map(value);
+    // Un nombre entier de périodes sur l'étendue : le motif s'y referme, ou finit au bord.
+    const extent = value(setting.extent);
+    return extent / Math.round(extent / value(setting.size));
   };
-  return Object.fromEntries(settings.map((m): [string, Material] => [m.id, { ...m, colorLinear: hexToLinear(m.color), pattern: complete(m.pattern) }]));
+  const complete = (pattern: NonNullable<MaterialSettings['pattern']>): Pattern => ({ type: pattern.type, ...Object.fromEntries(Object.entries(pattern.settings).map(([name, setting]) => [name, resolve(setting)])) });
+  return Object.fromEntries(settings.map((m): [string, Material] => [m.id, { ...m, colorLinear: hexToLinear(m.color), pattern: m.pattern && complete(m.pattern) }]));
 }

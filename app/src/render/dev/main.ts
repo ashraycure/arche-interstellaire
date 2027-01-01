@@ -1,6 +1,7 @@
 // Page de développement du rendu : montre les vues de contrôle sans parcours ni interface, et sert les contrôles chiffrés.
 //
-//   npm run dev, puis /dev-rendu.html?vue=corolle&rendu=webgl2&qualite=haut     vues : views.ts
+//   npm run dev, puis /dev-rendu.html?vue=corolle&rendu=webgl2&qualite=haut     vues : views/
+//   ou /dev-rendu.html?piece=coque&distance=50m                                 pièces et distances : views/, `closeUps`
 //   &tourne=1 : le corps tourne, cent fois plus vite qu'en vrai
 //
 // outils/controler-rendu.mjs et outils/vues-rendu.mjs s'en servent par window.__rendu. Cette page n'entre pas dans le site construit.
@@ -9,11 +10,12 @@ import { loadDataset } from '../../data/index.ts';
 import { createArk, type Ark } from '../../model/index.ts';
 import type { Fault } from '../materials/index.ts';
 import { createViewer, type BabylonViewer } from '../index.ts';
-import { DEV_VIEWS } from './views.ts';
+import { SAMPLE_MATERIALS, SAMPLES, sampleParts } from './samples.ts';
+import { CLOSE_UPS, closeUpView, DEV_VIEWS, DISTANCES, VIEW_GROUPS, type DistanceName } from './views/index.ts';
 
 /** Carré horizontal dans son repère : normale +Y, côté 1. Employé par les contrôles comme surface de position connue. */
 export interface Plate { readonly id: string; readonly material: string; readonly anchor: Vec3; readonly quaternion: readonly [number, number, number, number]; readonly size: number; readonly cut?: boolean }
-export interface OpenOptions { readonly mode?: 'webgpu' | 'webgl2' | null; readonly quality?: QualityLevel; readonly plain?: boolean; readonly toneMapping?: boolean; readonly fault?: Fault | null; readonly plates?: readonly Plate[]; readonly state?: StateSpec; readonly width?: number; readonly height?: number }
+export interface OpenOptions { readonly mode?: 'webgpu' | 'webgl2' | null; readonly quality?: QualityLevel; readonly plain?: boolean; readonly toneMapping?: boolean; readonly fault?: Fault | null; readonly plates?: readonly Plate[]; /** Ajoute les pièces d'essai (samples.ts), toutes ou certaines. */ readonly samples?: boolean | readonly string[]; readonly state?: StateSpec; readonly width?: number; readonly height?: number }
 
 const PLATE: Mesh = {
   positions: new Float32Array([-0.5, 0, -0.5, 0.5, 0, -0.5, 0.5, 0, 0.5, -0.5, 0, 0.5]), normals: new Float32Array([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0]), uvs: new Float32Array(8),
@@ -27,19 +29,31 @@ const platePart = ({ id, material, anchor, quaternion, size, cut = false }: Plat
   };
 };
 
-const ark: Ark = createArk(await loadDataset());
+const real = createArk(await loadDataset()), ark: Ark = { ...real, materials: { ...real.materials, ...SAMPLE_MATERIALS } };
 let canvas = document.querySelector<HTMLCanvasElement>('#view')!, viewer: BabylonViewer | null = null;
+/** Tampons créés et envoyés à la carte depuis l'ouverture. */
+const transfers = { created: 0, sent: 0 };
+function watchBuffers(engine: object): void {
+  const methods = engine as Record<string, (...args: unknown[]) => unknown>;
+  for (const [name, count] of [['createVertexBuffer', 'created'], ['createDynamicVertexBuffer', 'created'], ['createIndexBuffer', 'created'], ['updateDynamicVertexBuffer', 'sent'], ['updateDynamicIndexBuffer', 'sent']] as const) {
+    const original = methods[name];
+    methods[name] = function (...args) { transfers[count]++; return original.apply(this, args); };
+  }
+}
 
 const hooks = {
   status: 'loading' as 'loading' | 'ready' | 'error', error: null as string | null, info: null as ViewerInfo | null, views: Object.keys(DEV_VIEWS),
+  /** Pièces à regarder aux quatre distances : groupe, pièce, distances. */
+  closeUps: Object.entries(VIEW_GROUPS).flatMap(([group, { closeUps }]) => Object.entries(closeUps).map(([name, { part, distances }]) => ({ group, name, part, distances: distances ?? Object.keys(DISTANCES) }))),
   get viewer() { return viewer; }, ark,
   /** (Re)crée l'afficheur. Rend le délai jusqu'à la première image complète, en ms. */
-  async open({ mode = null, quality = 'haut', plain = false, toneMapping, fault = null, plates = [], state = {}, width, height }: OpenOptions): Promise<number> {
+  async open({ mode = null, quality = 'haut', plain = false, toneMapping, fault = null, plates = [], samples = false, state = {}, width, height }: OpenOptions): Promise<number> {
     const start = performance.now(), fresh = canvas.cloneNode() as HTMLCanvasElement;
     viewer?.dispose();
     canvas.replaceWith(fresh); // un canevas garde à vie le mode de rendu de son premier contexte
     canvas = fresh;
-    viewer = await createViewer({ canvas, ark, mode, quality, plain, toneMapping, fault, extraParts: plates.map(platePart), state: ark.resolveState(state) });
+    viewer = await createViewer({ canvas, ark, mode, quality, plain, toneMapping, fault, extraParts: [...plates.map(platePart), ...(samples ? sampleParts(ark).filter(({ id }) => samples === true || samples.includes(id)) : [])], state: ark.resolveState(state) });
+    watchBuffers((viewer as unknown as { engine: object }).engine);
     hooks.info = viewer.info;
     viewer.resize(width ?? innerWidth, height ?? innerHeight, 1);
     await viewer.ready;
@@ -57,6 +71,30 @@ const hooks = {
     if (!entry) throw new Error(`vue inconnue : ${name}`);
     const state = typeof entry.state === 'function' ? entry.state(ark) : ark.resolveState(entry.state);
     return hooks.show(ark.resolveView(entry.view, state), state);
+  },
+  /** Une pièce à l'une des quatre distances ; rend ses comptes, et si elle est dans l'image. */
+  async showCloseUp(name: string, distance: DistanceName) {
+    const entry = CLOSE_UPS[name];
+    if (!entry) throw new Error(`pièce sans vues de détail : ${name}`);
+    const { pose, state } = closeUpView(ark, entry, distance), counts = await hooks.show(pose, state), { drawn } = viewer as unknown as { drawn: { meshes: readonly { name: string }[] } };
+    return { ...counts, materials: viewer!.drawnMaterialCount, shown: drawn.meshes.some((mesh) => mesh.name === entry.part) };
+  },
+  transfers: () => ({ ...transfers }),
+  sampleSizes: () => SAMPLES, sampleMaterials: () => SAMPLE_MATERIALS,
+  /** Pièces de la dernière image, et triangles du niveau montré. */
+  drawnParts(): Record<string, number> {
+    const { drawn } = viewer as unknown as { drawn: { meshes: readonly { name: string; subMeshes: readonly { indexCount: number }[] }[] } };
+    return Object.fromEntries(drawn.meshes.map((mesh) => [mesh.name, mesh.subMeshes[0].indexCount / 3]));
+  },
+  /** Joue des images le long d'un segment, sans attendre : la caméra va de `from` à `to`, le corps tourne. */
+  glide(from: Pose, to: Pose, state: StateSpec, frames: number): void {
+    const start = ark.resolveState(state), between = (a: Vec3, b: Vec3, t: number): Vec3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+    for (let k = 0; k < frames; k++) {
+      const t = k / (frames - 1);
+      viewer!.setPose({ ...from, position: between(from.position, to.position, t), target: between(from.target, to.target, t) });
+      viewer!.setState(ark.advanceRotation(start, k / 60));
+      viewer!.render(0);
+    }
   },
   /** Dessine une pose et lit des points de l'image, en fractions de la largeur et de la hauteur. Niveaux de 0 à 255. */
   async read(pose: Pose, state: StateSpec, points: readonly (readonly [number, number])[] = [[0.5, 0.5]]): Promise<number[][]> {
@@ -147,7 +185,8 @@ const query = new URLSearchParams(location.search), name = query.get('vue');
 if (query.has('attendre')) hooks.status = 'ready'; // les outils ouvrent l'afficheur eux-mêmes
 else try {
   await hooks.open({ mode: query.get('rendu') as 'webgpu' | 'webgl2' | null, quality: (query.get('qualite') ?? 'haut') as QualityLevel });
-  await hooks.showView(name ?? 'ensemble');
+  const piece = query.get('piece');
+  if (piece) await hooks.showCloseUp(piece, (query.get('distance') ?? '50m') as DistanceName); else await hooks.showView(name ?? 'ensemble');
   hooks.status = 'ready';
   let last = performance.now();
   const loop = (now: number): void => {

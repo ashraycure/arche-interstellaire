@@ -2,7 +2,7 @@
 import { parseFormula, evaluateFormula } from '../../src/data/formula.ts';
 import { isKnownUnit } from '../../src/data/units.ts';
 import { nominalValue, parameterScope } from './parametres.mjs';
-import { elementsFile, interfaceFile, pointsFile, representationFiles, tourFile } from './schemas-contenu.mjs';
+import { drawingFile, elementsFile, interfaceFile, materialsFile, pointsFile, representationFiles, tourFile } from './schemas-contenu.mjs';
 
 const LINK_TOLERANCE = 0.01;
 
@@ -77,19 +77,27 @@ export function compileContent(folders, { table, nomenclature, cells, errors, mi
     labels[key] = { fr: fr[key], en: en[key] };
   }
 
-  return { chapters, steps, pointsOfInterest, elements: texts, interface: labels, representation: compileRepresentation(folders.representation, { table, elements, cellIds, errors, mismatches }) };
+  return { chapters, steps, pointsOfInterest, elements: texts, interface: labels, representation: compileRepresentation(folders, { table, elements, cellIds, errors, mismatches }) };
 }
 
-function compileRepresentation(files, { table, elements, cellIds, errors, mismatches }) {
+function compileRepresentation(folders, { table, elements, cellIds, errors, mismatches }) {
   const out = {};
-  for (const { name, label, data } of files) {
+  for (const { name, label, data } of folders.representation) {
     if (!representationFiles[name]) { errors.push(`${label} : fichier sans schéma`); continue; }
     const [key, schema] = representationFiles[name];
     out[key] = schema(data, label, errors);
   }
   for (const [name, [key]] of Object.entries(representationFiles)) if (!out[key]) errors.push(`contenu/representation/${name}.yaml : fichier absent`);
-  const materials = out.materials?.materials ?? [], seen = new Set();
-  for (const { id } of materials) { if (seen.has(id)) errors.push(`matieres.yaml : matière répétée « ${id} »`); seen.add(id); }
+  // Matières et réglages de dessin : un fichier par groupe de pièces, réunis ici.
+  const materials = [], seen = new Map();
+  for (const { label, data } of folders['representation/matieres']) for (const material of materialsFile(data, label, errors).materials ?? []) {
+    if (seen.has(material.id)) errors.push(`${label} : matière « ${material.id} » déjà donnée dans ${seen.get(material.id)}`); else seen.set(material.id, label);
+    for (const [setting, written] of Object.entries(material.pattern?.settings ?? {})) for (const { formula } of typeof written === 'object' ? [written, ...Object.values(written)] : []) if (formula) {
+      try { evaluateFormula(parseFormula(formula), parameterScope(table)); } catch (problem) { errors.push(`${label}, ${material.id}, motif, ${setting} : ${problem.message}`); }
+    }
+    materials.push(material);
+  }
+  const drawing = Object.fromEntries(folders['representation/dessin'].map(({ name, label, data }) => [name, drawingFile(data, label, errors)]));
   for (const [name, span] of Object.entries(out.flip ?? {})) if (Array.isArray(span) && span[0] >= span[1]) errors.push(`bascule.yaml, ${name} : intervalle vide ou inversé`);
   if (out.model && !cellIds.has(out.model.silhouetteCell)) errors.push(`maquette.yaml : case inconnue « ${out.model.silhouetteCell} »`);
 
@@ -106,5 +114,5 @@ function compileRepresentation(files, { table, elements, cellIds, errors, mismat
   }
   const absent = out.absent?.absent ?? [];
   for (const { element } of absent) if (elements.get(element)?.status !== 'actuel') errors.push(`couverture.yaml : « ${element} » n'est pas un élément actuel de la nomenclature`);
-  return { ...out, materials, links, absent };
+  return { ...out, materials, drawing, links, absent };
 }

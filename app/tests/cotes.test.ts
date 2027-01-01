@@ -2,12 +2,10 @@
 import { describe, expect, it } from 'vitest';
 import type { ArkState } from '../src/app/contracts.ts';
 import type { VoyageConfiguration } from '../src/model/index.ts';
-import { ark, documentTable, measure, numbers, partOf, placedVertices } from './outils.ts';
+import { ark, documentTable, measure, near, numbers, partOf, placedVertices, wider } from './outils.ts';
 
 /** Écart admis, en mètres. */
 const METER = 1;
-const near = (value: number, expected: number, what: string, tolerance = METER): void =>
-  expect(Math.abs(value - expected), `${what} : ${value} au lieu de ${expected}`).toBeLessThanOrEqual(tolerance);
 
 // Règle pour le modèle : la corolle et le bouclier d'eau reculent, la glace avance.
 const back = ark.geometry.size.corollaClearance, ahead = ark.geometry.size.iceClearance;
@@ -164,16 +162,8 @@ describe('le monde intérieur', () => {
   });
 });
 
+// Les pièces qu'une cote modifiée déplace se contrôlent groupe par groupe : tests/groupes/.
 describe('une cote modifiée', () => {
-  const wider = ark.withParameters({ 'corps.rayon': 5400, 'corps.longueur': 11000 });
-  it('déplace les pièces qui en dépendent', () => {
-    const state = wider.stateAt(0), m = (id: string) => measure(id, state, wider);
-    near(m('hull').maxR, 5400, 'coque'); near(m('hull').maxX, 5500, 'longueur'); near(m('caps-outer').outerAt(5500), 5400, 'fond'); near(m('neck').maxX, 1900, 'col');
-    near(m('ocean').maxR, 5325, 'océan'); near(m('rear-cone').maxX, -5500 - back, 'bouclier d\'eau'); near(m('ice-shield').maxR, 5400, 'glace'); near(m('ice-shield').minX, 1900 + ahead, 'glace dans le creux');
-    near(m('mast').maxX, 12900, 'mât'); near(m('borders').maxR, 5325 + 20, 'bordures');
-    const rim = wider.namedPoint('bord_petale', state).position;
-    near(rim[0], -5500 - back - 6000 * Math.cos(Math.PI / 6), 'bord des pétales'); near(Math.hypot(rim[1], rim[2]), 8400, 'rayon des pétales');
-    near(wider.parameters.number('arche.rayon_hors_tout'), 8400, 'rayon hors tout recalculé');
-  });
+  it('se propage aux valeurs qui en dépendent', () => near(wider.parameters.number('arche.rayon_hors_tout'), 8400, 'rayon hors tout recalculé'));
   it('laisse la première arche intacte', () => { near(measure('hull', start).maxR, 5000, 'coque'); expect(ark.parameters.changed.size).toBe(0); });
 });

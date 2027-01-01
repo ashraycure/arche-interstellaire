@@ -128,14 +128,29 @@ export interface FlipTimeline {
 export type AbsenceReason = 'non_materiel' | 'sans_cote' | 'cache' | 'trop_petit' | 'confondu' | 'plus_tard';
 export interface AbsentElement { readonly element: string; readonly reason: AbsenceReason; readonly text: string }
 
-/** Matière telle que réglée ; les longueurs d'un motif qui sont des cotes de l'arche sont ajoutées par le modèle. */
-export type MaterialSettings = Omit<Material, 'colorLinear' | 'pattern'> & {
-  readonly pattern: { readonly type: 'ridges'; readonly axis: 'u' | 'v'; readonly height: number; readonly fade: readonly [number, number] } | { readonly type: 'hexagons' } | null;
-};
+/** Nombre écrit, ou formule de paramètres que le modèle évalue. */
+export type FormulaNumber = number | { readonly formula: string };
+/** Réglage d'un motif tel que compilé. `size` et `extent` : période à ajuster pour que l'étendue en contienne un nombre entier. */
+export type PatternSetting = FormulaNumber | string | boolean | readonly FormulaNumber[] | { readonly color: string } | { readonly size: FormulaNumber; readonly extent: FormulaNumber };
+/** Matière telle que réglée ; le modèle évalue les formules de son motif. */
+export type MaterialSettings = Omit<Material, 'colorLinear' | 'pattern'> & { readonly pattern: { readonly type: string; readonly settings: Readonly<Record<string, PatternSetting>> } | null };
+
+/** Apparition et disparition des détails. */
+export interface DetailSettings {
+  /** Distance, par mètre de détail, à laquelle celui-ci passe sous le pixel. */
+  readonly reachPerSize: number;
+  /** Part de la portée à partir de laquelle une pièce se fond. */
+  readonly fadeFrom: number;
+  /** Marge, en part de la distance, avant de quitter un niveau ou de sortir de portée. */
+  readonly hysteresis: number;
+}
 
 export interface Representation {
   readonly materials: readonly MaterialSettings[];
   readonly tessellation: Tessellation;
+  readonly details: DetailSettings;
+  /** Réglages de dessin de chaque groupe de pièces : groupe → nom → nombre. Lus par `Workshop.drawing`. */
+  readonly drawing: Readonly<Record<string, Readonly<Record<string, number>>>>;
   readonly quality: {
     readonly levels: Readonly<Record<QualityLevel, QualitySettings>>;
     /** Choix automatique au premier lancement : images mesurées, et durée médiane (ms) au-delà de laquelle on descend d'un niveau. */

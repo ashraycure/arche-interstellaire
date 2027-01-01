@@ -1,0 +1,4 @@
+# Matières de la paroi en coupe. Format et règles : LISEZMOI.md de ce dossier.
+matieres:
+  - {id: hull-cut, couleur: "#8a5a1e", rugosite: 0.9, metal: 0, eclairage: exterieur}
+  - {id: water-cut, couleur: "#0f4c66", rugosite: 0.3, metal: 0, eclairage: exterieur}

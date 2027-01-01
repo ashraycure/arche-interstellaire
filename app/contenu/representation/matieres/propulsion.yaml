@@ -1,0 +1,6 @@
+# Matières de la corolle : pétales, moteurs, haubans. Format et règles : LISEZMOI.md de ce dossier.
+matieres:
+  # Du carbone serait presque noir : invisible sur le ciel. Éclairci pour que les haubans se lisent.
+  - {id: cable, couleur: "#a9afb7", rugosite: 0.7, metal: 0.2, eclairage: exterieur}
+  - {id: petal, couleur: "#b9bcc0", rugosite: 0.7, metal: 0.1, eclairage: exterieur}
+  - {id: petal-cell, couleur: "#dfe2e6", rugosite: 1, metal: 0, eclairage: exterieur, emission: 4, suit_moteurs: true, motif: {type: alveoles, largeur: "{moteur.largeur_alveole}", ouverture: "{moteur.ouverture}"}}

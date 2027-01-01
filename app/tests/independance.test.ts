@@ -23,7 +23,7 @@ describe('indépendance', () => {
 describe('aucune cote en dur dans le modèle', () => {
   // Nombres qui ne mesurent rien : petits entiers de la géométrie, parts, angles d'un tour et d'un hexagone, seuils numériques.
   const harmless = (n: number): boolean => n <= 8 || n === 30 || n === 60 || n === 90 || n === 180 || n === 360;
-  /** Exceptions, par fichier : valeur et raison. */
+  /** Exceptions, par fichier : valeur et raison. Une ligne par fichier, à compléter par le groupe qui le tient. */
   const exceptions: Record<string, Record<string, string>> = {
     'model/geometry.ts': { 400: 'points du profil d\'un fond : finesse du calcul' },
     'model/ice.ts': { 60: 'pas de dichotomie', 400: 'tranches de l\'intégrale du centre de masse' },
@@ -31,7 +31,7 @@ describe('aucune cote en dur dans le modèle', () => {
     'model/mesh.ts': { ...Object.fromEntries([9, 10, 11, 12, 13, 14, 15, 16].map((n) => [n, 'rangs d\'une matrice 4×4'])), 65535: 'plus grand indice sur 16 bits' },
     'model/petal-paving.ts': { 100: 'phases essayées pour le pavage' },
     'model/state.ts': { 12: 'midi, heure de départ' },
-    'model/parts/fixed.ts': { 12: 'facettes au moins d\'une sphère' },
+    'model/parts/mast.ts': { 12: 'facettes au moins d\'une sphère' },
     'model/parts/world.ts': { 10: 'facettes de la silhouette', 12: 'facettes de la silhouette', 14: 'facettes de la silhouette' },
   };
   // math.ts : constantes des générateurs pseudo-aléatoires et de la conversion des couleurs, sans rapport avec l'arche.

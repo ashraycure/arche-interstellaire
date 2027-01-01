@@ -1,5 +1,6 @@
 // Le matériau de l'application, écrit une seule fois en nœuds : lumière du soleil intérieur ou d'appoint, ombre reçue, voile d'air,
-// secteur ouvert, bourrelets de la coque, alvéoles des moteurs, épaisseur minimale des câbles.
+// secteur ouvert, épaisseur minimale des câbles, fondu des détails sous le pixel. Les motifs sont dans patterns/, la lumière du dehors dans
+// exterior-light.ts.
 // Référence des calculs : `ark.light` du modèle. Contrôle chiffré : outils/controler-rendu.mjs.
 import { NodeMaterial } from '@babylonjs/core/Materials/Node/nodeMaterial.js';
 import { InstancesBlock } from '@babylonjs/core/Materials/Node/Blocks/Vertex/instancesBlock.js';
@@ -14,13 +15,20 @@ import type { Scene } from '@babylonjs/core/scene.js';
 import type { Pattern, Vec3 } from '../../app/contracts.ts';
 import type { LightSettings } from '../../data/content.ts';
 import {
-  abs, add, atan2, attribute, clamp, cross, degrees, derivatives, discardBelow, div, dot, exp, fract, fwidth, length, max, min, mix, mul,
-  normalize, parameter, product, sign, smoothstep, split, sqrt, step, sub, sum, system, transform, uniform, vec3, vec4, wrap, type Node,
+  abs, add, atan2, attribute, clamp, degrees, discardBelow, div, dot, exp, fwidth, length, max, min, mix, mul,
+  normalize, parameter, product, smoothstep, split, sqrt, step, sub, sum, system, transform, uniform, vec3, vec4, wrap, type Node,
 } from './graph.ts';
+import { exteriorLight } from './exterior-light.ts';
+import { blurred } from './filters.ts';
+import { patternOf } from './patterns/index.ts';
+import type { PatternSurface } from './patterns/pattern.ts';
 import type { Gain, SharedValues } from './shared.ts';
+import * as vocabulary from './vocabulary.ts';
 
 /** Attributs d'exemplaire propres au projet : [r, g, b, opacité] et [rugosité, métal, émission, rayon réel d'un câble]. */
 export const TINT = 'archeTint', SURFACE = 'archeSurface';
+/** Attribut d'exemplaire des seules pièces qui se fondent : leur portée (m). Un attribut, et non une constante : toutes partagent leur programme. */
+export const REACH = 'archeReach';
 /** Ajouté au métal (de 0 à 1) d'un exemplaire pour le mettre en avant. */
 export const MARK = 2;
 /** #ff8a3d, en linéaire ; part de la couleur remplacée ; clarté de l'orange, de l'ombre à la pleine lumière ; opacité au moins donnée à une toile. */
@@ -30,13 +38,11 @@ const MIN_CABLE_RADIUS = 0.75;
 const CABLE_EDGE = 0.5;
 /** Opacité du câble le plus fin. Entre les deux, elle suit la largeur réelle : le trait pâlit de loin, au lieu de grossir. */
 const FAINTEST_CABLE = 0.5;
-/** Part de lumière que renvoie encore l'ouverture d'un moteur éteint. */
-const OPENING_ALBEDO = 0.06;
 
 /** Un détail en bande s'efface entre ces deux étendues d'un pixel, en parts de sa largeur. */
 const BAND_FADE = [0.35, 1.2] as const;
-/** Part de l'ambiante du dehors que garde une surface vue de biais. */
-const GRAZING_AMBIENT = 0.45;
+/** Opacité sous laquelle un point qui se fond est écarté : il ne cache alors rien de ce qui est derrière lui. */
+const GONE = 1 / 255;
 
 /** Ce qui distingue deux programmes. Couleur, rugosité, métal et émission sont des attributs : elles ne multiplient pas les matériaux. */
 export interface Recipe {
@@ -47,6 +53,9 @@ export interface Recipe {
   readonly thin: boolean;
   /** Largeur (m) d'un détail à effacer sous le pixel, ou null. */
   readonly band: number | null;
+  /** Se fond à l'approche de sa portée (attribut REACH) ; `solid` : opaque de près, et donc écrite dans la profondeur comme une pièce opaque. */
+  readonly fades: boolean;
+  readonly solid: boolean;
   readonly vertexColors: boolean;
   readonly shadows: boolean;
   readonly followsEngines: boolean;
@@ -91,32 +100,6 @@ function airLength(eye: Node, ray: Node, radius: Node, halfLength: Node): Node {
   return product(max(sub(t1, t0), 0), length(ray), step(0, disc));
 }
 
-/** Normale inclinée par des bourrelets en demi-ellipse, réguliers le long de s (m). */
-function ridges(n: Node, ray: Node, s: Node, { period, height, fade }: Extract<Pattern, { type: 'ridges' }>): Node {
-  const t = sub(mul(fract(div(s, period)), 2), 1), visible = sub(1, smoothstep(fade[0], fade[1], length(ray)));
-  const p = derivatives(ray), q = derivatives(s), footprint = add(abs(q.dx), abs(q.dy));
-  // Vus de biais, les bourrelets passent sous le pixel bien avant la distance d'estompage : ils s'effacent alors, au lieu de moirer.
-  const resolved = sub(1, smoothstep(0.2 * period, 0.6 * period, footprint));
-  const slope = product(div(mul(t, -height), sqrt(max(sub(1, mul(t, t)), 0.04))), 2 / period, visible, resolved), r1 = cross(p.dy, n), r2 = cross(n, p.dx), det = dot(p.dx, r1);
-  const gradient = mul(add(mul(r1, q.dx), mul(r2, q.dy)), mul(sign(det), slope));
-  return normalize(sub(mul(n, abs(det)), gradient));
-}
-
-/** Part d'un pixel couverte par l'ouverture d'un moteur : pavage hexagonal, filtré à la taille du pixel. */
-function hexagons(uv: Node, { width, opening }: Extract<Pattern, { type: 'hexagons' }>): Node {
-  const q = split(div(uv, width)), root3 = Math.sqrt(3);
-  const centered = (shift: number): { x: Node; y: Node; square: Node } => {
-    const x = sub(wrap(sub(q.x, shift / 2), 1), 0.5), y = sub(wrap(sub(q.y, shift * root3 / 2), root3), root3 / 2);
-    return { x: abs(x), y: abs(y), square: add(mul(x, x), mul(y, y)) };
-  };
-  const a = centered(0), b = centered(1), nearer = step(a.square, b.square); // 1 si a est le centre le plus proche
-  const x = mix(b.x, a.x, nearer), y = mix(b.y, a.y, nearer);
-  const edge = mul(max(x, add(mul(x, 0.5), mul(y, root3 / 2))), width * 2);
-  const size = split(fwidth(uv)), soft = add(max(size.x, size.y), 1e-3);
-  const coverage = sub(1, smoothstep(sub(opening, soft), add(opening, soft), edge));
-  return mix(coverage, (opening / width) ** 2, smoothstep(0.25 * width, width, soft));
-}
-
 /** Opacité d'un câble en ce point : bord fondu sur un pixel, et trait d'autant plus pâle que le câble réel est plus fin que son trait. `radius` : rayon réel, en pixels. */
 function cableCoverage(n: Node, view: Node, axis: Node, radius: Node): Node {
   const sideways = sub(view, mul(axis, dot(view, axis))), facing = div(abs(dot(n, sideways)), max(length(sideways), 1e-4));
@@ -138,6 +121,8 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
   // Échelles inégales : seuls des cubes et des cylindres droits en ont, et leurs normales suivent les axes de l'échelle.
   const normal4 = transform(placed, attribute('normal'), true).output;
   let ray4 = transform(placed, attribute('position')).output;
+  const pattern = recipe.pattern && patternOf(recipe.pattern.type), raised = pattern?.displace?.(vocabulary, { uv: attribute('uv'), local: attribute('position') }, recipe.pattern!) ?? null;
+  if (raised) ray4 = vec4(add(split(ray4).xyzOut, mul(normalize(split(normal4).xyzOut), raised)), 1);
   if (recipe.thin) {
     const ray = split(ray4).xyzOut, outward = normalize(split(normal4).xyzOut), pixel = mul(length(ray), cablePixel());
     const thickened = add(ray, mul(outward, sub(add(max(surface.w, mul(pixel, MIN_CABLE_RADIUS)), mul(pixel, CABLE_EDGE)), surface.w)));
@@ -155,6 +140,12 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
     const from = uniform('archeSectorFrom', 'Float', () => shared.sectorFrom), width = uniform('archeSectorWidth', 'Float', () => shared.sectorWidth);
     material.addOutputNode(discardBelow(longitude(place.y, place.z, from), width));
   }
+  let kept: Node | null = null;
+  if (recipe.fades) {
+    const reach = mul(attribute(REACH, 'Float'), uniform('archeFadeReach', 'Float', () => shared.fadeReach));
+    kept = sub(1, smoothstep(mul(reach, shared.fadeFrom), reach, length(ray)));
+    material.addOutputNode(discardBelow(kept, GONE));
+  }
   if (recipe.mask) {
     const fragment = new FragmentOutputBlock('fragment');
     vec3(1, 1, 1).connectTo(fragment.rgb);
@@ -168,23 +159,18 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
   let n = normalize(split(normal4).xyzOut);
   if (recipe.doubleSided) n = mul(n, sub(mul(step(0, dot(n, view)), 2), 1));
   const color = recipe.vertexColors ? mul(tint.xyzOut, split(attribute('color')).xyzOut) : tint.xyzOut;
-  let base = color, emission = mul(color, surface.z);
+  let emission = mul(color, surface.z);
   if (recipe.followsEngines) emission = mul(emission, uniform('archeEngines', 'Float', () => shared.engines));
-  if (recipe.pattern) {
-    const uv = attribute('uv');
-    if (recipe.pattern.type === 'ridges') n = ridges(n, ray, recipe.pattern.axis === 'u' ? split(uv).x : split(uv).y, recipe.pattern);
-    else {
-      const coverage = hexagons(uv, recipe.pattern);
-      emission = mul(emission, coverage);
-      base = mul(base, mix(1, OPENING_ALBEDO, coverage));
-    }
-  }
+  let seen: PatternSurface = { normal: n, base: color, emission, roughness: surface.x, opacity: tint.w };
+  if (pattern) seen = { ...seen, ...pattern.shade(vocabulary, seen, { uv: attribute('uv'), local: attribute('position'), ray, view }, recipe.pattern!) };
+  const { base } = seen;
+  n = seen.normal;
   // Seuil à mi-chemin : la valeur, interpolée d'un sommet à l'autre, n'est pas toujours exacte.
   const marked = step((1 + MARK) / 2, surface.y), metalness = sub(surface.y, mul(marked, MARK)), reflection: Surface = {
-    albedo: mul(base, sub(1, metalness)), f0: mix(vec3(0.04, 0.04, 0.04), base, metalness), roughness: surface.x, specular: plain ? 0 : 1,
+    albedo: mul(base, sub(1, metalness)), f0: mix(vec3(0.04, 0.04, 0.04), base, metalness), roughness: seen.roughness, specular: plain ? 0 : 1,
   };
 
-  let direction: Node, received: Node, turn = (v: Node): Node => v;
+  let direction: Node, received: Node, ambient: () => Node, turn = (v: Node): Node => v;
   if (interior) {
     direction = normalize(sub(vec3(clamp(place.x, -sourceHalf, sourceHalf), 0, 0), point));
     turn = (v) => { const block = transform(body, v, true); block.target = NodeMaterialBlockTargets.Fragment; return block.xyz; };
@@ -198,19 +184,11 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
       level = mul(level, mix(1, block.shadow, uniform('archeShadow', 'Float', () => shared.shadowStrength)));
     }
     received = mul(constant3('archeLight', light.interiorColor, light.interiorIntensity), level);
-  } else {
-    const d = new Vector3(...light.exteriorDirection).normalize();
-    direction = constant3('archeDirection', [d.x, d.y, d.z]);
-    received = constant3('archeLight', [1, 1, 1], light.exteriorIntensity);
-  }
-  let result = add(emission, reflect(turn(n), turn(view), direction, received, reflection));
-  if (!plain) {
-    let ambient = interior ? constant3('archeAmbient', light.interiorAmbientColor, light.interiorAmbient / Math.PI) : constant3('archeAmbient', [1, 1, 1], light.exteriorAmbient / Math.PI);
-    // Dehors, le côté nuit n'aurait aucun relief : l'ambiante faiblit quand la surface se présente de biais.
-    if (!interior) ambient = mul(ambient, mix(GRAZING_AMBIENT, 1, max(dot(n, view), 0)));
-    // Un métal nu n'a pas de diffus : sans reflet d'environnement, son ambiante vient de sa couleur propre.
-    result = sum(result, mul(ambient, base));
-  }
+    ambient = () => constant3('archeAmbient', light.interiorAmbientColor, light.interiorAmbient / Math.PI);
+  } else ({ direction, received, ambient } = exteriorLight({ normal: n, view, ray, point }, light, shared));
+  let result = add(seen.emission, reflect(turn(n), turn(view), direction, received, reflection));
+  // Un métal nu n'a pas de diffus : sans reflet d'environnement, son ambiante vient de sa couleur propre.
+  if (!plain) result = sum(result, mul(ambient(), base));
   if (interior) {
     const eye = uniform('archeEye', 'Vector3', () => shared.eye);
     const extinction = uniform('archeExtinction', 'Vector3', () => shared.airExtinction), radius = uniform('archeAirRadius', 'Float', () => shared.airRadius);
@@ -225,11 +203,12 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
   result.connectTo(fragment.rgb);
   if (recipe.blend) {
     // Étendue d'un pixel le long de la bande : de face comme de biais, le détail s'efface avant de passer entre les pixels.
-    const resolved = recipe.band === null ? 1 : sub(1, smoothstep(BAND_FADE[0] * recipe.band, BAND_FADE[1] * recipe.band, fwidth(split(attribute('uv')).y)));
-    let alpha = mul(tint.w, resolved);
+    const resolved = recipe.band === null ? 1 : sub(1, blurred(fwidth(split(attribute('uv')).y), recipe.band, BAND_FADE));
+    let alpha = mul(seen.opacity, resolved);
     // Une toile tendue, vue de biais, oppose au regard plus d'épaisseur : a / (a + (1 - a) |cos|), soit a de face et presque 1 en rasant.
     if (recipe.doubleSided) { const facing = mul(abs(dot(n, view)), uniform('archeFilm', 'Float', () => shared.filmTilt)); alpha = div(alpha, add(alpha, mul(sub(1, alpha), max(facing, 1e-3)))); }
     alpha = max(alpha, mul(mark, MARK_OPACITY));
+    if (kept) alpha = mul(alpha, kept);
     (cableAxis ? mul(alpha, cableCoverage(n, view, normalize(cableAxis), div(surface.w, mul(length(ray), cablePixel())))) : alpha).connectTo(fragment.a);
   }
   material.addOutputNode(fragment);
@@ -239,6 +218,7 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
   material.backFaceCulling = !recipe.doubleSided;
   material.maxSimultaneousLights = 1;
   if (recipe.blend) { material.forceAlphaBlending = true; material.transparencyMode = EngineMaterial.MATERIAL_ALPHABLEND; }
+  if (recipe.solid) material.forceDepthWrite = true;
   material.build();
   // Sans cette enveloppe, une pièce écartée par le secteur ouvert garderait son ombre.
   if (recipe.cut && recipe.shadows) {

@@ -25,6 +25,7 @@ Node 22.18 ou plus récent. Dans ce dossier :
 | `npm run capturer` | une image par étape du parcours, dans `captures/` (après `npm run build` ; options en tête de `outils/capturer.mjs`) |
 | `npm run mesurer` | rejoue le parcours et compare la fluidité au budget, sans fenêtre (après `npm run build`, machine au repos) |
 | `npm run controler-rendu` | compare l'image aux formules de référence, dans les deux modes de rendu, sans fenêtre (voir « Contrôler le rendu ») |
+| `node outils/vues-rendu.mjs --dossier <dossier> --detail` | chaque pièce du dehors à 45 km, 5 km, 50 m et au contact, avec ses comptes (voir « Détailler une pièce ») |
 | `npx vitest run tests/cotes.test.ts` | un seul fichier de contrôles, sur les données déjà compilées |
 
 La compilation dit ce qui ne va pas, fichier et champ, et n'écrit rien tant qu'il reste une erreur. Après un changement de cote, elle avertit de ce qui redit l'ancienne valeur (contrôles des calques et du simulateur, `liaisons.yaml`) sans s'arrêter ; `npm test` exige que tout soit remis d'accord.
@@ -41,7 +42,10 @@ La compilation dit ce qui ne va pas, fichier et champ, et n'écrit rien tant qu'
 | le rythme de la lecture automatique, les vitesses d'animation | `contenu/lecture.yaml` |
 | un texte de l'interface | `contenu/interface/fr.yaml` et `en.yaml`, mêmes clés |
 | un calque, un modèle du simulateur | `contenu/calques/`, `contenu/simulateur/` : voir leur `LISEZMOI.md` |
-| une couleur, une matière | `contenu/representation/matieres.yaml` |
+| une couleur, une matière | `contenu/representation/matieres/`, un fichier par groupe de pièces ; format dans son `LISEZMOI.md` |
+| un motif de matière (bourrelets, alvéoles…) | `src/render/materials/patterns/`, un fichier par motif |
+| la distance où les détails apparaissent | `contenu/representation/details.yaml` |
+| un nombre de dessin propre à un groupe de pièces | `contenu/representation/dessin/` ; format dans son `LISEZMOI.md` |
 | la finesse des formes, les niveaux de qualité | `contenu/representation/finesse.yaml`, `qualite.yaml` |
 | la lumière du dedans et du dehors, l'exposition, le voile d'air, le fond d'étoiles | `contenu/representation/lumiere.yaml` |
 | un choix de dessin (jeu entre pièces, silhouette, ville) | `contenu/representation/maquette.yaml` |
@@ -127,11 +131,63 @@ Dans l'adresse de la page :
 
 ## Contrôler le rendu
 
-`npm run controler-rendu` ouvre un navigateur sans fenêtre et lit l'écran : éclairement (corps arrêté et tourné), ombre, voile d'air, secteur ouvert, bourrelets, moteurs, haubans, toile des voiles, blanc de référence, courbe de tons, égalité des deux modes, console sans erreur. Il sort en erreur si un écart dépasse sa limite. `-- --panne corps` (ou `profil`, `air`, `bourrelets`, `secteur`, `moteurs`, `cables`, `voiles`, `tons`, `cadrage`, `decoupe`, `avant`) introduit une faute volontaire : le contrôle concerné doit alors échouer.
+`npm run controler-rendu` ouvre un navigateur sans fenêtre et lit l'écran : éclairement (corps arrêté et tourné), ombre, voile d'air, secteur ouvert, bourrelets, moteurs, haubans, toile des voiles, blanc de référence, courbe de tons, égalité des deux modes, console sans erreur. Il sort en erreur si un écart dépasse sa limite. `-- --panne corps` (ou `profil`, `air`, `bourrelets`, `secteur`, `moteurs`, `cables`, `voiles`, `tons`, `cadrage`, `decoupe`, `avant`, `portee`, `fondu`, `suiveuse`, `grain`) introduit une faute volontaire : le contrôle concerné doit alors échouer. Les contrôles sont dans `outils/rendu/controles/`, un fichier par groupe ; `-- --groupes corps,mat` n'en passe que certains, et `--rendu webgl2` qu'un mode.
 
-Pour regarder le rendu sans parcours ni interface : `npm run dev`, puis `/dev-rendu.html?vue=corolle` (vues dans `src/render/dev/views.ts`). `node outils/vues-rendu.mjs --dossier <dossier>` les capture toutes, avec leurs comptes.
+Pour regarder le rendu sans parcours ni interface : `npm run dev`, puis `/dev-rendu.html?vue=corolle` ou `/dev-rendu.html?piece=moteurs&distance=50m` (vues dans `src/render/dev/views/`, un fichier par groupe). `node outils/vues-rendu.mjs --dossier <dossier>` capture toutes les vues, avec leurs comptes.
 
-Règles des matériaux (`src/render/materials/`) : tout calcul s'écrit une fois, en nœuds, avec les fonctions de `graph.ts` ; ce qui ne varie que d'une pièce à l'autre (couleur, rugosité, métal, émission) passe par les exemplaires et n'ajoute pas de matériau ; un calcul nouveau a son contrôle chiffré.
+Règles des matériaux (`src/render/materials/`) : tout calcul s'écrit une fois, en nœuds, avec les fonctions de `graph.ts` ; ce qui ne varie que d'une pièce à l'autre (couleur, rugosité, métal, émission, opacité, portée d'un fondu) passe par les exemplaires et n'ajoute pas de matériau, et c'est le seul chemin : tout autre réglage, celui d'un motif compris, est une constante du programme, et chaque valeur différente en compile un ; un calcul nouveau a son contrôle chiffré.
+
+## Détailler une pièce
+
+Une pièce se regarde de 45 km comme au contact, sans que rien n'apparaisse d'un coup et sans rien coûter de loin. Trois moyens, du moins cher au plus cher.
+
+**Un motif de matière.** Un fichier dans `src/render/materials/patterns/`, une ligne dans son `index.ts`. Il déclare ses réglages, que la compilation vérifie, et rend ce qu'il change parmi la normale, la couleur, l'émission, la rugosité et l'opacité ; il peut aussi déplacer les sommets. Le vocabulaire lui est passé (`vocabulary.ts` : opérations, `blurred`, `covered`, `tilt`, `valueNoise`, `fractalNoise`, `cellHash`) : il n'importe pas le moteur. Modèle à suivre : `grain.ts`. Un motif répété doit se fondre en sa moyenne avant de passer sous le pixel.
+
+**Une pièce à portée.** Elle donne la taille de son plus petit détail, tirée des paramètres :
+
+```ts
+make({
+  id: 'walkway-rails', element: 'passerelle', frame: 'body', material: 'walkway', cut: true,
+  smallest: railDiameter, fades: true,       // dessinée à moins de 1800 fois cette taille, et fondue avant la fin
+  shape: { fill: fineRails, coarser: [{ loses: railDiameter * 2, fill: coarseRails }] },   // niveaux de détail, facultatifs
+  placement: { list: … },
+})
+```
+
+La distance se compte depuis la sphère qui entoure **tous** les exemplaires : une pièce répandue sur toute l'arche est donc toujours à portée. Dans ce cas, c'est une pièce suiveuse qu'il faut. `fades` rend la pièce transparente à l'approche de sa limite ; sans lui, choisir une taille honnête suffit.
+
+**Une pièce suiveuse.** Un morceau de vraie forme, le même maillage, que l'on replace près de la caméra :
+
+```ts
+placement: { follow: { step: pitch / 8, most: 3, place(out, eye) {
+  if (eyeRadius(eye) > radius + reach) return;                       // trop loin : aucun exemplaire
+  const x = snapToPeriod(eye[0], pitch, firstRidge, -L, L);          // saute d'une période entière : cela ne se voit pas
+  out.addAround(x, radius, snapToPeriod(eyeLongitude(eye), turn));
+} } }
+```
+
+`eye` est dans le référentiel de la pièce. `place` tourne à chaque image : ni tableau, ni objet, ni fonction créés dedans. Le maillage se dessine autour de son propre point d'attache, pas depuis l'axe de l'arche, pour rester exact au millimètre. Aides : `src/model/follow.ts` (`snapToPeriod`, `reliefShare`, `nearestInLattice`). Exemples complets et contrôlés : `src/render/dev/samples.ts`.
+
+Après tout changement : `node outils/vues-rendu.mjs --dossier <dossier> --pieces <groupe>`, et regarder les images.
+
+### Qui tient quels fichiers
+
+| Groupe | Modèle, `src/model/parts/` | Vues, `src/render/dev/views/` | Autres fichiers du groupe |
+|---|---|---|---|
+| `corps` : coque, fonds, col, paroi axiale, passerelles | `hull.ts` | `body.ts` | |
+| `coupe` : paroi en coupe | `cutaway.ts` | `cutaway.ts` | |
+| `liaisons` : quais, navettes, station, émetteur | `links.ts` | `links.ts` | |
+| `propulsion` : corolle, moteurs, haubans | `propulsion.ts` | `propulsion.ts` | `src/model/petal-paving.ts`, `patterns/hexagons.ts` |
+| `mat` : mât, palier, sphère des métaux | `mast.ts` | `mast.ts` | |
+| `boucliers` : glace et ses câbles, bouclier d'eau, télescopes, radars | `shields.ts` | `shields.ts` | `src/model/ice.ts` |
+| `ciel` : étoiles, lumière du dehors | | `sky.ts` | `src/render/stars.ts`, `materials/stars.ts`, `materials/exterior-light.ts`, `contenu/representation/lumiere.yaml` |
+| `monde-interieur`, région de l'axe comprise | `world.ts`, `axis.ts` | `interior.ts` | |
+
+Chaque groupe a aussi, à son nom : `contenu/representation/matieres/<groupe>.yaml` (sauf `ciel`), `contenu/representation/dessin/<groupe>.yaml` au besoin, `outils/rendu/controles/<groupe>.mjs`, `tests/groupes/<groupe>.test.ts`.
+
+**Communs, à ne toucher que pour ajouter une ligne** : `materials/patterns/index.ts` ; `contenu/representation/couverture.yaml` et `maquette.yaml` ; `tests/independance.test.ts` (nombres admis dans un fichier du modèle) ; `contenu/elements/`, où un groupe peut aussi créer son fichier.
+
+**Communs, à ne pas toucher sans le dire** : `src/app/contracts.ts`, `src/model/parts/part.ts`, `mesh.ts`, `follow.ts`, `index.ts`, `anchors.ts` ; `src/render/viewer.ts`, `part-object.ts`, `levels.ts`, `materials/` hors des fichiers ci-dessus ; `outils/compilation/` ; les fichiers `index` des vues et des contrôles, où chaque groupe est déjà inscrit ; `contenu/representation/details.yaml`, `finesse.yaml`, `qualite.yaml`.
 
 ## Arborescence
 

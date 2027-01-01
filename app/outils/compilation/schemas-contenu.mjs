@@ -1,4 +1,6 @@
 // Schémas de app/contenu/ : parcours, points d'intérêt, éléments, interface, représentation. Types rendus : src/data/content.ts.
+import { PATTERNS } from '../../src/render/materials/patterns/index.ts';
+import { parseFormula } from '../../src/data/formula.ts';
 import {
   bilingual, boolean, choice, color, field, identifier, list, number, object, optional, table, text, variant,
 } from './schema.mjs';
@@ -85,11 +87,29 @@ export const elementsFile = object({
 export const interfaceFile = table(text);
 
 // ─── Représentation : un schéma par fichier ───────────────────────────────────────────────────────────────────
-const pattern = (value, where, errors) => (value?.type === 'alveoles'
-  ? object({ type: field('type', choice({ alveoles: 'hexagons' })) })(value, where, errors)
-  : object({
-    type: field('type', choice({ bourrelets: 'ridges' })), axe: field('axis', choice(['u', 'v'])), hauteur: field('height', positive), estompe: field('fade', pair),
-  })(value, where, errors));
+// Motifs : chacun déclare ses réglages dans son fichier, src/render/materials/patterns/. Un nombre peut s'écrire en formule de paramètres ; que
+// ceux-ci existent se vérifie dans contenu.mjs.
+const formulaOr = (schema) => (value, where, errors) => {
+  if (typeof value !== 'string') return schema(value, where, errors);
+  try { parseFormula(value); } catch (problem) { errors.push(`${where} : ${problem.message}`); }
+  return { formula: value };
+};
+const settingKinds = {
+  number: formulaOr(any), share: formulaOr(share), pair: list(formulaOr(any), { size: 2 }), color: (...args) => ({ color: color(...args) }), boolean,
+  period: (value, where, errors) => (typeof value === 'object' && value !== null
+    ? object({ taille: field('size', formulaOr(positive)), etendue: field('extent', formulaOr(positive)) }) : formulaOr(positive))(value, where, errors),
+};
+const settingSchema = (kind) => (typeof kind === 'string' ? settingKinds[kind] : choice(kind.choice));
+const patternSchemas = Object.fromEntries(PATTERNS.map(({ type, label, fields }) => [label, { type, schema: object({
+  type: field('type', text),
+  ...Object.fromEntries(Object.entries(fields).map(([name, f]) => [name, f.fallback === undefined ? field(f.name, settingSchema(f.kind)) : optional(f.name, settingSchema(f.kind), f.fallback)])),
+}) }]));
+const pattern = (value, where, errors) => {
+  const known = patternSchemas[value?.type];
+  if (!known) { errors.push(`${where} : motif inconnu « ${value?.type} » ; connus : ${Object.keys(patternSchemas).join(', ')}`); return null; }
+  const { type: _, ...settings } = known.schema(value, where, errors);
+  return { type: known.type, settings };
+};
 
 const qualityLevel = object({
   echelle_rendu: field('renderScale', list(number({ min: 0.25, max: 2 }), { size: 2 })),
@@ -104,21 +124,26 @@ const flankSide = choice({ ouest: 'west', est: 'east' });
 /** [longitude du relief, versant] */
 const steepFlank = (value, where, errors) => { const { longitude, side } = object({ longitude: field('longitude', number({ min: -180, max: 180 })), versant: field('side', flankSide) })(value, where, errors) ?? {}; return [longitude, side]; };
 
+/** Un fichier de matieres/, par groupe de pièces. */
+export const materialsFile = object({
+  matieres: field('materials', list(object({
+    id: field('id', identifier),
+    couleur: field('color', color),
+    rugosite: field('roughness', share),
+    metal: field('metalness', share),
+    eclairage: field('lighting', choice({ interieur: 'interior', exterieur: 'exterior' })),
+    opacite: optional('opacity', share, 1),
+    emission: optional('emissive', positive, 0),
+    suit_moteurs: optional('followsEngines', boolean, false),
+    double_face: optional('doubleSided', boolean, false),
+    motif: optional('pattern', pattern, null),
+  }))),
+});
+/** Un fichier de dessin/ : des nombres nommés. */
+export const drawingFile = table(any);
+
 export const representationFiles = {
-  matieres: ['materials', object({
-    matieres: field('materials', list(object({
-      id: field('id', identifier),
-      couleur: field('color', color),
-      rugosite: field('roughness', share),
-      metal: field('metalness', share),
-      eclairage: field('lighting', choice({ interieur: 'interior', exterieur: 'exterior' })),
-      opacite: optional('opacity', share, 1),
-      emission: optional('emissive', positive, 0),
-      suit_moteurs: optional('followsEngines', boolean, false),
-      double_face: optional('doubleSided', boolean, false),
-      motif: optional('pattern', pattern, null),
-    }))),
-  })],
+  details: ['details', object({ portee_par_taille: field('reachPerSize', number({ min: 1 })), fondu: field('fadeFrom', number({ min: 0, max: 0.95 })), marge: field('hysteresis', number({ min: 0, max: 0.5 })) })],
   finesse: ['tessellation', object({
     pas_tour: field('aroundStep', number({ min: 0.25, max: 15 })),
     coque_axe: field('hullAlong', count), fond_anneaux: field('capRings', count), colonne_axe: field('columnAlong', count), soleil_axe: field('sourceAlong', count),

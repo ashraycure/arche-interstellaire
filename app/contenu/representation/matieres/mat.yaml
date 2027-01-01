@@ -1,0 +1,5 @@
+# Matières du mât, du palier et de la sphère des métaux. Format et règles : LISEZMOI.md de ce dossier.
+matieres:
+  - {id: mast, couleur: "#6d7076", rugosite: 0.6, metal: 0.2, eclairage: exterieur}
+  - {id: bearing, couleur: "#b8bcc2", rugosite: 0.35, metal: 0.8, eclairage: exterieur}
+  - {id: metal, couleur: "#a8a39a", rugosite: 0.35, metal: 0.9, eclairage: exterieur}

@@ -1,0 +1,7 @@
+# Matières du corps vu du dehors : coque, fonds, col, passerelles. Format et règles : LISEZMOI.md de ce dossier.
+matieres:
+  # La coque est noire ; relevée jusqu'au gris sombre, pour qu'on la distingue du ciel et qu'on voie ses bourrelets.
+  - {id: hull, couleur: "#32343a", rugosite: 0.95, metal: 0, eclairage: exterieur, motif: {type: bourrelets, axe: v, periode: {taille: "{toron.diametre}", etendue: "{corps.longueur}"}, hauteur: 0.9, estompe: [150, 1200]}}
+  - {id: hull-cap, couleur: "#35373d", rugosite: 0.95, metal: 0, eclairage: exterieur, motif: {type: bourrelets, axe: u, periode: {taille: "{toron.diametre}", etendue: "2 * pi * {corps.rayon}"}, hauteur: 0.9, estompe: [150, 1200]}}
+  - {id: walkway, couleur: "#8a8f96", rugosite: 0.7, metal: 0.2, eclairage: exterieur}
+  - {id: neck, couleur: "#2b2c30", rugosite: 0.8, metal: 0, eclairage: exterieur}

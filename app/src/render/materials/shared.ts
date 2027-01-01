@@ -3,8 +3,8 @@ import { Matrix, Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import type { Ark } from '../../model/index.ts';
 import type { Opening, Vec3 } from '../../app/contracts.ts';
 
-/** Fautes volontaires, pour prouver que les contrôles de rendu savent échouer (outils/controler-rendu.mjs --panne). */
-export type Fault = 'corps' | 'profil' | 'air' | 'bourrelets' | 'secteur' | 'moteurs' | 'cables' | 'voiles' | 'cadrage' | 'decoupe' | 'avant' | 'tons';
+/** Fautes volontaires, pour prouver que les contrôles de rendu savent échouer (outils/controler-rendu.mjs --panne). Un motif peut avoir la sienne, à son nom. */
+export type Fault = 'corps' | 'profil' | 'air' | 'secteur' | 'moteurs' | 'cables' | 'voiles' | 'cadrage' | 'decoupe' | 'avant' | 'tons' | 'portee' | 'fondu' | 'suiveuse' | (string & {});
 
 /** g(longitude) : somme de rampes, à partir de la valeur à la longitude 0. */
 export interface Gain { readonly start: number; readonly ramps: readonly { readonly from: number; readonly slope: number; readonly rise: number }[] }
@@ -23,6 +23,8 @@ export class SharedValues {
   readonly body = Matrix.Identity();
   /** Caméra dans le repère du corps. */
   readonly eye = new Vector3();
+  /** Caméra dans le référentiel fixe. */
+  readonly fixedEye = new Vector3();
   /** Secteur ouvert : longitude de départ et largeur, en degrés. Largeur nulle : rien n'est écarté. */
   sectorFrom = 0;
   sectorWidth = 0;
@@ -36,6 +38,9 @@ export class SharedValues {
   get markStrength(): number { return this.fault === 'avant' ? 0.7 : 1; }
   /** Correction de l'obliquité d'une toile : 1, sauf faute volontaire. */
   get filmTilt(): number { return this.fault === 'voiles' ? 0.7 : 1; }
+  /** Part de la portée où une pièce commence à se fondre, et erreur sur cette portée : 1, sauf faute volontaire. */
+  readonly fadeFrom: number;
+  get fadeReach(): number { return this.fault === 'fondu' ? 1.1 : 1; }
   get cablePixel(): number { return this.fault === 'cables' ? this.pixelAngle * 1.3 : this.pixelAngle; }
   /** Extinction de l'air, par mètre : rouge, vert, bleu. */
   readonly airExtinction = new Vector3();
@@ -49,6 +54,7 @@ export class SharedValues {
   constructor(ark: Ark, fault: Fault | null = null) {
     const { size } = ark.geometry, table = ark.light.gainTable;
     this.fault = fault;
+    this.fadeFrom = ark.data.content.representation.details.fadeFrom;
     this.airExtinction.set(...ark.light.settings.airExtinction);
     this.airRadius = size.seaRadius;
     this.airHalfLength = size.halfLength;
@@ -70,6 +76,7 @@ export class SharedValues {
   /** À appeler quand la caméra ou le corps a bougé. Tout est calculé en double précision ; seul le résultat part en simple. */
   place(eye: Vector3, bodyMatrix: Matrix): void {
     if (this.fault === 'corps') Matrix.IdentityToRef(this.inverse); else bodyMatrix.invertToRef(this.inverse);
+    this.fixedEye.copyFrom(eye);
     Matrix.TranslationToRef(eye.x, eye.y, eye.z, this.translation);
     this.translation.multiplyToRef(this.inverse, this.body);
     this.body.getTranslationToRef(this.eye);

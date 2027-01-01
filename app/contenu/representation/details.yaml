@@ -1,0 +1,10 @@
+# Apparition et disparition des détails.
+#
+# Un détail apparaît ou disparaît quand il mesure un pixel et demi de l'image de référence : 3840×2160, champ vertical de 45°.
+# Un pixel y couvre 2 tan(22,5°) / 2160 = 0,000384 radian. Un détail de taille s mesure un pixel et demi à la distance
+# s / (1,5 × 0,000384) = 1738 s, arrondie à 1800 s (1,45 pixel). Sur un écran moins fin, il est déjà plus petit qu'un pixel.
+portee_par_taille: 1800
+# Une pièce qui se fond garde sa pleine opacité jusqu'à cette part de sa portée ; elle est transparente au bout.
+fondu: 0.6
+# Marge avant de sortir de portée ou de prendre un niveau plus grossier : une caméra posée sur le seuil ne fait pas clignoter.
+marge: 0.05

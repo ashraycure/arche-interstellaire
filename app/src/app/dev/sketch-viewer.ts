@@ -79,7 +79,7 @@ export function createSketchViewer(ark: Ark, canvas: HTMLCanvasElement): Viewer 
       gl.depthMask(solid);
       for (const { part, vao, count, wide } of drawn) {
         const material = ark.materials[part.material];
-        if (!vao || !count || material.opacity >= 1 !== solid) continue;
+        if (!vao || !count || part.reach !== undefined || material.opacity >= 1 !== solid) continue;
         const placed = part.placement(state), base = axes(part.frame), eye = part.frame === 'body' ? eyeBody : view.position, back = [-forward[0], -forward[1], -forward[2]];
         gl.bindVertexArray(vao);
         gl.uniformMatrix4fv(u['view'], false, base.flatMap((axis) => [dot(axis, right), dot(axis, up), dot(axis, back), 0]).concat([0, 0, 0, 1]));

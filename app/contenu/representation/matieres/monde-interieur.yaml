@@ -1,0 +1,18 @@
+# Matières du monde intérieur et de la région de l'axe. Format et règles : LISEZMOI.md de ce dossier.
+matieres:
+  - {id: hub, couleur: "#55585e", rugosite: 0.6, metal: 0.3, eclairage: exterieur}
+  - {id: water-jacket, couleur: "#3f8f5a", rugosite: 0.3, metal: 0, eclairage: exterieur, emission: 0.15}
+  - {id: cage, couleur: "#8fb4cc", rugosite: 0.6, metal: 0.3, eclairage: exterieur}
+  - {id: sky-veil, couleur: "#8fb6dc", rugosite: 0.9, metal: 0, eclairage: interieur}
+  - {id: column-air, couleur: "#9fb4c8", rugosite: 0.9, metal: 0, eclairage: interieur}
+  - {id: inner-sun, couleur: "#fff6ea", rugosite: 1, metal: 0, eclairage: interieur, emission: 12}
+  - {id: ocean, couleur: "#0d5673", rugosite: 0.08, metal: 0, eclairage: interieur}
+  - {id: fresh-water, couleur: "#1f7f8f", rugosite: 0.08, metal: 0, eclairage: interieur}
+  - {id: ground, couleur: "#ffffff", rugosite: 0.95, metal: 0, eclairage: interieur}
+  - {id: border, couleur: "#6f8a45", rugosite: 0.95, metal: 0, eclairage: interieur}
+  - {id: building, couleur: "#ffffff", rugosite: 0.8, metal: 0, eclairage: interieur}
+  - {id: cabin-line, couleur: "#4a4d52", rugosite: 0.6, metal: 0.3, eclairage: interieur}
+  # Opacité de face ; de biais, la toile paraît plus dense. Transparente, pour laisser la vue libre, dit l'auteur : on la devine à peine.
+  - {id: climate-veil, couleur: "#dfeaf2", rugosite: 0.3, metal: 0, eclairage: interieur, opacite: 0.015, double_face: true}
+  - {id: cold-tent, couleur: "#cfe0ee", rugosite: 0.55, metal: 0, eclairage: interieur, opacite: 0.06, double_face: true}
+  - {id: person, couleur: "#b0432e", rugosite: 0.8, metal: 0, eclairage: interieur}

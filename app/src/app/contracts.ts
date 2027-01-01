@@ -108,7 +108,11 @@ export interface Instances {
 /** Niveau de qualité, qui règle aussi la finesse des maillages. */
 export type QualityLevel = 'bas' | 'moyen' | 'haut';
 
-/** Un maillage et la distance à partir de laquelle il sert (m). La maquette n'en donne qu'un par pièce, à partir de 0. */
+/**
+ * Un niveau de détail : un maillage, et la distance (m) à partir de laquelle il sert, comptée comme `Part.reach`. Une pièce les donne du plus
+ * fin (à partir de 0) au plus grossier, en même nombre à chaque appel, tous avec ou tous sans couleurs de sommet. Le rendu les prépare tous
+ * au chargement ; passer de l'un à l'autre ne crée ni n'envoie rien.
+ */
 export interface MeshLevel { readonly mesh: Mesh; readonly from: number }
 
 /**
@@ -137,6 +141,22 @@ export interface Part {
    * où il ne ferait que moirer. Absent : la pièce reste visible de toute distance.
    */
   readonly band?: number;
+  /**
+   * Pièce à portée : elle ne se dessine que si la caméra est à moins de tant de mètres de la sphère qui entoure tous ses exemplaires. C'est
+   * la distance où son plus petit détail passe sous le pixel (`ark.detailReach`). Absent : dessinée de toute distance.
+   */
+  readonly reach?: number;
+  /**
+   * La pièce se fond avant de sortir de portée : son opacité, pleine de près, est nulle à `reach` mètres de la caméra, point par point. Elle
+   * n'est donc jamais visible quand elle entre ou sort. Sans effet sans `reach`.
+   */
+  readonly fades?: boolean;
+  /**
+   * Pièce suiveuse : sa place dépend aussi de la caméra. Le rendu rappelle `placement` avec l'œil dès que celui-ci a bougé de plus de `step`
+   * mètres dans le référentiel de la pièce (0 : au moindre mouvement). Pour une pièce `body` vue d'une caméra fixe, l'œil tourne sans cesse
+   * autour d'elle : c'est alors à chaque image.
+   */
+  readonly follows?: { readonly step: number };
   /** Variables dont dépendent le maillage, la place des exemplaires, et la matière. Vide : jamais à refaire. */
   readonly dependsOn: {
     readonly shape: readonly StateVariable[];
@@ -146,20 +166,20 @@ export interface Part {
   /**
    * `reuse` : résultat précédent de la même pièce, dont l'appelant n'a plus besoin. Ses tableaux peuvent alors être réécrits et rendus,
    * pour ne rien laisser au ramasse-miettes quand une pièce change à chaque image. Le tableau d'indices n'est neuf que s'il diffère.
+   * `eye` : la caméra, [x, y, z] en mètres dans le référentiel de la pièce. Seule une pièce suiveuse le lit ; sans lui, elle n'a aucun
+   * exemplaire. Ses tableaux et ses noms ont la taille du plus grand nombre d'exemplaires ; `count` dit combien servent.
    */
-  shape(state: ArkState, quality: QualityLevel, reuse?: Mesh): readonly MeshLevel[];
-  placement(state: ArkState, reuse?: Instances): Instances;
+  shape(state: ArkState, quality: QualityLevel, reuse?: readonly MeshLevel[]): readonly MeshLevel[];
+  placement(state: ArkState, reuse?: Instances, eye?: ArrayLike<number>): Instances;
 }
 
 /** Ce qu'un changement d'état demande pour une pièce. */
 export interface PartChange { readonly part: Part; readonly shape: boolean; readonly placement: boolean; readonly material: boolean }
 
-/** Motif calculé par la matière. Longueurs en mètres ; `fade` : distances où le motif s'estompe puis disparaît. */
-export type Pattern =
-  /** Bourrelets parallèles, réguliers le long de l'uv `axis`. */
-  | { readonly type: 'ridges'; readonly axis: 'u' | 'v'; readonly period: number; readonly height: number; readonly fade: readonly [number, number] }
-  /** Moteurs hexagonaux ; uv en mètres depuis le centre du grand hexagone. */
-  | { readonly type: 'hexagons'; readonly width: number; readonly opening: number };
+/** Réglage d'un motif : nombre (mètres pour une longueur), couple, couleur en RVB linéaire, choix ou oui/non. */
+export type PatternValue = number | string | boolean | readonly number[];
+/** Motif calculé par la matière. Ses réglages sont ceux que déclare son fichier, `src/render/materials/patterns/<type>.ts`. */
+export interface Pattern { readonly type: string; readonly [setting: string]: PatternValue }
 
 /** Matière : réglage de représentation, jamais présenté comme une donnée de l'auteur. */
 export interface Material {
