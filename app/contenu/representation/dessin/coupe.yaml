@@ -3,6 +3,7 @@
 
 plan_de_coupe: 0.12            # écart du plan de coupe à l'axe des torons, en part de leur diamètre : tous les rangs montrent alors du bois, et un sur deux son canal
 pellicule: 0.15                # m, latex noir au fond de l'océan : « sans épaisseur » dans la documentation, un trait ici
+bord_mailles: 4                # découpes d'un demi-rang au bord du corps, où les couches suivent la marche et l'arrondi, en qualité « haut »
 
 # Le bloc à trois faces, posé contre la tranche ouest du secteur ouvert
 bloc_position: 0.2             # où, en part de la demi-longueur du corps vers la proue ; ramené au milieu de deux passerelles
@@ -16,7 +17,7 @@ depassement: 0.9               # part du recul qu'atteint le plus long des toron
 # Le toron
 pas_helice: 4                  # pas de la torsion, en diamètres : de 3 à 5 pour un câble ; sens inversé d'un rang à l'autre
 facettes_fibre: 3              # mailles en travers d'une fibre, en qualité « haut »
-segments_helice: 12            # segments par tour d'hélice
+segments_helice: 10            # segments par tour d'hélice
 
 # Le peigne : murs doubles, conduites entre les deux, galerie au milieu
 galerie: 2                     # m, largeur de la galerie (registre paroi-l04)

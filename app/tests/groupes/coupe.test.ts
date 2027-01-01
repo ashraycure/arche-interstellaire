@@ -1,6 +1,9 @@
 // Groupe « coupe » : paroi en coupe.
 import { describe, expect, it } from 'vitest';
 import type { ArkState } from '../../src/app/contracts.ts';
+import { createHullSurface } from '../../src/model/hull-surface.ts';
+import { createDrawing } from '../../src/model/parts/part.ts';
+import { createWallEdge } from '../../src/model/parts/wall-edge.ts';
 import { createWallLayers } from '../../src/model/parts/wall-layers.ts';
 import type { Ark } from '../../src/model/index.ts';
 import { ark, dataset, measure, near, partOf, wider } from '../outils.ts';
@@ -45,10 +48,29 @@ describe('une cote modifiée', () => {
     const wood = measure('block-sections', open, other), skin = measure('block-skin', open, other);
     near(wood.minR, size.wallInnerRadius + film, 'bloc, océan', 0.1); near(skin.maxR, size.radius, 'bloc, coque', 0.3); near(skin.minR, size.wallInnerRadius, 'bloc, pellicule', 0.1);
   });
-  it('donne aux fonds les peignes que dit leur nombre', () => {
-    for (const count of [15, 20]) { const other = ark.withParameters({ 'peigne.nombre_radial': count }); expect(partOf('comb-slices', other).shape(opened(other), 'haut')[0].mesh.triangleCount).toBe(2 * 2 * count); }
+  it('donne aux fonds les peignes que dit leur nombre, sauf le dernier, au col', () => {
+    for (const count of [15, 20]) { const other = ark.withParameters({ 'peigne.nombre_radial': count }); expect(partOf('comb-slices', other).shape(opened(other), 'haut')[0].mesh.triangleCount).toBe(2 * 2 * (count - 1)); }
   });
 });
+
+describe('bord du corps', () => {
+  const variants: [string, Record<string, number>][] = [['documentation', {}], ['plus large, plus long', { 'corps.rayon': 5400, 'corps.longueur': 11000 }], ['plus court', { 'corps.longueur': 9000 }], ['paroi épaisse', { 'paroi_perimetrique.epaisseur': 55 }], ['paroi mince', { 'paroi_perimetrique.epaisseur': 45 }], ['gros torons', { 'toron.diametre': 4.95 }], ['petits torons', { 'toron.diametre': 4.05 }], ['trois épaisseurs', { 'paroi_radiale.nombre_epaisseurs': 3 }], ['une épaisseur', { 'paroi_radiale.nombre_epaisseurs': 1 }], ['grand arrondi', { 'paroi_radiale.rayon_arrondi_externe': 44 }]];
+  it.each(variants)('%s : rien ne sort du profil du corps, et les couches le remplissent', (_, change) => {
+    const from = Object.keys(change).length ? ark.withParameters(change) : ark, state = opened(from), surface = createHullSurface(from.geometry, createDrawing(from.data.content.representation)('corps')), edge = createWallEdge(from.geometry, surface, layersOf(from));
+    let out = -Infinity, where = '';
+    const spans: { r: number; x: number }[] = [];
+    for (const id of ['hull-slices', 'skin-slices', 'gap-slices', 'comb-slices']) {
+      const { positions: p, indices } = partOf(id, from).shape(state, 'haut')[0].mesh;
+      for (let k = 0; k < p.length; k += 3) { const r = Math.hypot(p[k + 1]), over = Math.max(Math.abs(p[k]) - edge.edgeAt(r), r - from.geometry.size.radius); if (over > out) { out = over; where = `${id}, x ${p[k].toFixed(1)}, r ${r.toFixed(1)}`; } }
+      // Rayons sondés : jusqu'où va la matière.
+      if (id !== 'comb-slices') for (let t = 0; t < indices.length; t += 3) { const c = [0, 1, 2].map((i) => [p[3 * indices[t + i]], -p[3 * indices[t + i] + 1]]); if (c.every(([x]) => x > 0)) for (const r of probes(from)) for (let i = 0; i < 3; i++) { const [a, b] = [c[i], c[(i + 1) % 3]]; if ((a[1] - r) * (b[1] - r) <= 0 && a[1] !== b[1]) spans.push({ r, x: a[0] + (b[0] - a[0]) * (r - a[1]) / (b[1] - a[1]) }); } }
+    }
+    expect(out, where).toBeLessThan(0.3);
+    for (const r of probes(from)) near(Math.max(...spans.filter((s) => s.r === r).map((s) => s.x)), edge.edgeAt(r), `bord au rayon ${r.toFixed(1)}`, 0.5);
+  });
+});
+/** Rayons où l'assembleur a mesuré des écarts, et d'autres, ramenés au rayon du corps. */
+const probes = (from: Ark): number[] => [1, 3.1, 9.7, 15.3, 18.2, 30.4, 42.7, 49.1, 60.3, 103.7, 151.3, 400.3, 2000.7].map((d) => from.geometry.size.radius - d);
 
 describe('secteur ouvert', () => {
   it('ne montre rien corps fermé, ni le bloc tant qu\'il n\'a pas la place', () => {
@@ -65,8 +87,8 @@ describe('secteur ouvert', () => {
       }
     }
   });
-  it('tient le budget du lot : 150 000 triangles', () => {
+  it.each([['haut', 150000], ['bas', 50000]] as const)('tient le budget du lot en qualité %s : %d triangles', (level, most) => {
     const state = opened(ark);
-    expect(ark.parts.filter((p) => p.dependsOn.placement.includes('opening')).reduce((t, p) => t + p.placement(state).count * p.shape(state, 'haut')[0].mesh.triangleCount, 0)).toBeLessThan(150000);
+    expect(ark.parts.filter((p) => p.dependsOn.placement.includes('opening')).reduce((t, p) => t + p.placement(state).count * p.shape(state, level)[0].mesh.triangleCount, 0)).toBeLessThan(most);
   });
 });

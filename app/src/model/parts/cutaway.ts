@@ -6,13 +6,15 @@ import { longitudeQuaternion, polarPoint } from '../frames.ts';
 import type { Builder, InstanceSpec } from '../mesh.ts';
 import type { Detail, PartMaker, Workshop } from './part.ts';
 import { blockParts } from './wall-block.ts';
+import { createHullSurface } from '../hull-surface.ts';
+import { createWallEdge, type Ribbon } from './wall-edge.ts';
 import { createWallLayers, END_GRAIN, LONG_GRAIN, type Layer, type LayerKind } from './wall-layers.ts';
 
 /** Périodes d'un tronçon le long de l'axe : la coordonnée du motif repart de zéro à chacun, et garde sa précision au contact. */
 const CHUNK = 60;
 
 export function cutawayParts(workshop: Workshop, make: PartMaker): Part[] {
-  const { geometry } = workshop, { size, parameters, capOuter, capAir, capAirAt, capOuterAt } = geometry, draw = workshop.drawing('coupe');
+  const { geometry } = workshop, { size, capAirAt } = geometry, draw = workshop.drawing('coupe');
   const layers = createWallLayers(geometry, draw('pellicule')), { period, thickness } = layers;
   /** u du motif là où le plan de coupe passe près de l'axe des torons qu'il fend en long. */
   const split = (1 / 2 + draw('plan_de_coupe')) * period;
@@ -21,56 +23,98 @@ export function cutawayParts(workshop: Workshop, make: PartMaker): Part[] {
   const flat = (x: number, r: number): Vec3 => polarPoint(x, r, 0), EAST: Vec3 = [0, 0, 1];
   const slice = (b: Builder, points: readonly (readonly [number, number])[]): void => b.polygon(points.map(([x, r]) => flat(x, r)), EAST, points.map(([x, r]) => [x, r]));
   const wallX = capAirAt(size.wallInnerRadius).x, seaX = capAirAt(size.seaRadius).x;
+  const surface = createHullSurface(geometry, workshop.drawing('corps')), edge = createWallEdge(geometry, surface, layers);
   const wood = (kind: LayerKind): Vec3 => (kind === 'around' ? END_GRAIN : LONG_GRAIN);
 
-  /** La coque, d'une face du corps à l'autre : ses couches vont jusqu'à la face extérieure des fonds. Le raccord de l'angle n'est pas dessiné par l'auteur. */
-  function hullBand(b: Builder, from: number, to: number, u: (x: number) => number, v0: number, v1: number, color: Vec3 | null): void {
-    const r0 = size.radius - from, r1 = size.radius - to, end0 = capOuterAt(r0).x, end1 = capOuterAt(r1).x, step = CHUNK * period, count = Math.ceil(2 * size.halfLength / step);
+  type Corner = readonly [number, number, number, number];
+  /** Quadrilatère du plan de coupe et son symétrique, à l'autre bout du corps. Coins : x, r, et coordonnées du motif. */
+  function mirrored(b: Builder, corners: readonly Corner[], color: Vec3 | null): void {
+    for (const s of [1, -1]) b.polygon(corners.map(([x, r]) => flat(s * x, r)), EAST, corners.map(([, , u, v]) => [u, v]), color);
+  }
+
+  // ─── La coque, d'un bord à l'autre ────────────────────────────────────────────────────────────────────────────
+  /** Partie courante : là où toutes les couches existent. Au-delà, chacune va jusqu'à son propre bout. */
+  const step = CHUNK * period, straightEnd = Math.max(0, Math.floor((surface.ledgeX - 2 * surface.rounding) / period)) * period;
+  function hullBand(b: Builder, detail: Detail, layer: number, from: number, to: number, constant: number | null, shift: number, v0: number, v1: number, color: Vec3 | null): void {
+    const r0 = size.radius - from, r1 = size.radius - to, L = size.halfLength, count = Math.ceil(2 * straightEnd / step);
+    // Le motif compte depuis la face arrière ; chaque tronçon en retire un nombre entier de périodes.
     for (let k = 0; k < count; k++) {
-      const x0 = -size.halfLength + k * step, x1 = x0 + step, at = (x: number, end: number): number => Math.min(end, Math.max(-end, x)), corner = (x: number, r: number, end: number): Vec3 => flat(at(x, end), r);
-      if (at(x0, end0) === at(x1, end0) && at(x0, end1) === at(x1, end1)) continue;
-      const uv = (x: number, end: number, v: number): [number, number] => [u(at(x, end) - x0), v];
-      b.polygon([corner(x0, r0, end0), corner(x1, r0, end0), corner(x1, r1, end1), corner(x0, r1, end1)], EAST, [uv(x0, end0, v0), uv(x1, end0, v0), uv(x1, end1, v1), uv(x0, end1, v1)], color);
+      const x0 = -straightEnd + k * step, x1 = Math.min(straightEnd, x0 + step), u = (x: number): number => (constant ?? (x - x0 + phase)) + shift, phase = wrapPeriod(x0 + L);
+      b.polygon([flat(x0, r0), flat(x1, r0), flat(x1, r1), flat(x0, r1)], EAST, [[u(x0), v0], [u(x1), v0], [u(x1), v1], [u(x0), v1]], color);
+    }
+    const cuts = layer < 0 ? 1 : detail.scaled(draw('bord_mailles'), 2), shares = Array.from({ length: cuts + 1 }, (_, k) => k / cuts), foot = (r0 - edge.top) / (r0 - r1);
+    // Une découpe juste au pied de la marche, où le bord saute.
+    if (foot > 0 && foot < 1) shares.push(foot, foot - 1e-6);
+    const ends = shares.sort((a, b) => a - b).map((t) => { const r = lerp(r0, r1, t); return { r, x: Math.max(straightEnd, edge.endOf(layer < 0 ? layers.hull.length - 1 : layer, r)), v: lerp(v0, v1, t) }; });
+    for (let k = 0; k + 1 < ends.length; k++) {
+      const p = ends[k], q = ends[k + 1];
+      for (const s of [1, -1]) {
+        const u = (x: number): number => (constant ?? s * (x - straightEnd) + wrapPeriod(s * straightEnd + L)) + shift;
+        b.polygon([flat(s * straightEnd, p.r), flat(s * p.x, p.r), flat(s * q.x, q.r), flat(s * straightEnd, q.r)], EAST, [[u(straightEnd), p.v], [u(p.x), p.v], [u(q.x), q.v], [u(straightEnd), q.v]], color);
+      }
     }
   }
-  const meets = capAir.findIndex((q) => q.r >= size.wallInnerRadius), inner = meets < 0 ? capAir.length - 1 : meets, capThickness = size.neckAirRadius - size.neckRadius;
-  /** Point d'un fond, à une profondeur sous sa face extérieure ; i : rang dans son profil, ou son dernier point, là où il rejoint l'océan. */
-  const capPoint = (s: number, i: number, depth: number): Vec3 => {
-    const o = i === inner ? capOuterAt(size.wallInnerRadius) : capOuter[i], a = i === inner ? { x: wallX, r: size.wallInnerRadius } : capAir[i], t = depth / capThickness;
-    return flat(s * lerp(o.x, a.x, t), Math.min(size.wallInnerRadius, lerp(o.r, a.r, t)));
-  };
+  const wrapPeriod = (x: number): number => x - Math.floor(x / period) * period;
+
+  // ─── Les fonds, et leurs virages sous l'océan ─────────────────────────────────────────────────────────────────
   function capBand(b: Builder, detail: Detail, from: number, to: number, u: number, v0: number, v1: number, color: Vec3 | null): void {
-    const step = Math.max(1, Math.round(inner / detail.count('capRings') / 2));
-    for (const s of [1, -1]) for (let i = 0; i < inner; i += step) {
-      const j = Math.min(i + step, inner);
-      b.polygon([capPoint(s, i, from), capPoint(s, j, from), capPoint(s, j, to), capPoint(s, i, to)], EAST, [[u, v0], [u, v0], [u, v1], [u, v1]], color);
+    const stops = edge.stops(Math.max(1, Math.round(edge.sections.length / detail.count('capRings') / 6)));
+    for (let k = 1; k < stops.length; k++) {
+      const i = stops[k - 1], j = stops[k];
+      mirrored(b, [[...edge.spot(i, from), u, v0], [...edge.spot(j, from), u, v0], [...edge.spot(j, to), u, v1], [...edge.spot(i, to), u, v1]], color);
+    }
+  }
+  /** Une épaisseur qui tourne : ses rangs se serrent jusqu'à n'en faire plus qu'un, celui de la bande qu'elle devient. */
+  function turnBand(b: Builder, { outer, inner, turn }: Ribbon, source: Layer): void {
+    const strips = layers.strips(source), total = source.to - source.from, one = layers.strips({ ...source, rows: 1, first: 0 }), R = layers.diameter / 2;
+    const edges = (t: number): { at: number; v0: number; v1: number }[] => strips.map((s, k) => {
+      const at = (d: number): number => (d - source.from) / total, single = k === 0 ? 0 : k === 1 ? 1 / 2 : 1;
+      return { at: lerp(at(s.from), single, t), v0: s.v0, v1: strips.length > one.length && k === 1 ? lerp(s.v1, R, t) : s.v1 };
+    });
+    const place = (k: number, share: number): readonly [number, number] => [lerp(outer[k][0], inner[k][0], share), lerp(outer[k][1], inner[k][1], share)];
+    for (let k = 0; k + 1 < outer.length; k++) {
+      const p = edges(turn[k]), q = edges(turn[k + 1]);
+      strips.forEach((s, i) => {
+        const u = split + layers.shift(i < 2 ? 0 : s.row), next = i + 1;
+        mirrored(b, [[...place(k, p[i].at), u, p[i].v0], [...place(k + 1, q[i].at), u, q[i].v0], [...place(k + 1, q[next]?.at ?? 1), u, q[i].v1], [...place(k, p[next]?.at ?? 1), u, p[i].v1]], LONG_GRAIN);
+      });
     }
   }
   const capLayers = (b: Builder, detail: Detail, kind: LayerKind): void => { for (const l of layers.cap) if (l.kind === kind) capBand(b, detail, l.from, l.to, 0, 0, 0, null); };
   function woodSlices(b: Builder, detail: Detail): void {
-    const isWood = (l: Layer): boolean => l.rows > 0;
-    for (const l of layers.hull.filter(isWood)) for (const s of layers.strips(l)) hullBand(b, s.from, s.to, (x) => (l.kind === 'around' ? x : split) + layers.shift(s.row), s.v0, s.v1, wood(l.kind));
-    for (const l of layers.cap.filter(isWood)) for (const s of layers.strips(l)) capBand(b, detail, s.from, s.to, split + layers.shift(s.row), s.v0, s.v1, wood(l.kind));
+    layers.hull.forEach((l, k) => { if (l.rows) for (const s of layers.strips(l)) hullBand(b, detail, k, s.from, s.to, l.kind === 'around' ? null : split, layers.shift(s.row), s.v0, l.kind === 'along' && l.rows === 1 ? s.v0 + layers.diameter / 2 : s.v1, wood(l.kind)); });
+    const walls = layers.cap.filter((l) => l.rows > 0);
+    for (const l of walls) for (const s of layers.strips(l)) capBand(b, detail, s.from, s.to, split + layers.shift(s.row), s.v0, s.v1, LONG_GRAIN);
+    turnBand(b, edge.outerTurn, walls[0]);
+    if (edge.innerTurn) turnBand(b, edge.innerTurn, walls[walls.length - 1]);
   }
   function skinSlices(b: Builder, detail: Detail): void {
-    for (const l of layers.hull) if (l.kind === 'skin') hullBand(b, l.from, l.to, () => 0, 0, 0, null);
-    hullBand(b, thickness - layers.film, thickness, () => 0, 0, 0, null);
+    layers.hull.forEach((l, k) => { if (l.kind === 'skin') hullBand(b, detail, k, l.from, l.to, 0, 0, 0, 0, null); });
+    hullBand(b, detail, -1, thickness - layers.film, thickness, 0, 0, 0, 0, null);
     capLayers(b, detail, 'skin');
+    const { face, outer } = edge.outerTurn;
+    for (let k = 0; k + 1 < face.length; k++) mirrored(b, [[...face[k], 0, 0], [...face[k + 1], 0, 0], [...outer[k + 1], 0, 0], [...outer[k], 0, 0]], null);
   }
-  /** Les peignes des fonds, vus par la tranche : ils traversent les épaisseurs et le vide, à intervalles égaux le long du profil. */
+  function gapSlices(b: Builder, detail: Detail): void {
+    capLayers(b, detail, 'gap');
+    if (!edge.hollow) return;
+    const { from, to, at } = edge.hollow, rows = detail.scaled(draw('bord_mailles') * 2, 4);
+    for (let k = 0; k < rows; k++) { const r0 = lerp(from, to, k / rows), r1 = lerp(from, to, (k + 1) / rows), p = at(r0), q = at(r1); mirrored(b, [[p[0], r0, 0, 0], [p[1], r0, 0, 0], [q[1], r1, 0, 0], [q[0], r1, 0, 0]], null); }
+  }
+  /** Les peignes des fonds, vus par la tranche : ils traversent les épaisseurs et le vide, là où la surface du dehors montre leur trace. */
   function combSlices(b: Builder): void {
-    const along = [0];
-    for (let i = 1; i <= inner; i++) along.push(along[i - 1] + Math.hypot(capOuter[i].x - capOuter[i - 1].x, capOuter[i].r - capOuter[i - 1].r));
-    const count = Math.round(parameters.number('peigne.nombre_radial')), half = parameters.number('peigne.epaisseur') / 2;
-    const at = (s: number, l: number, depth: number): Vec3 => {
+    const half = surface.combWidth / 2, { sections, spot } = edge;
+    const across = (s: number, depth: number): readonly [number, number] => {
+      const { r } = surface.capAt(s);
       let i = 1;
-      while (i < inner && along[i] < l) i++;
-      const t = (l - along[i - 1]) / (along[i] - along[i - 1]), p = capPoint(s, i - 1, depth), q = capPoint(s, i, depth);
-      return [lerp(p[0], q[0], t), lerp(p[1], q[1], t), FRONT];
+      while (i < sections.length - 1 && sections[i].out[1] < r) i++;
+      const t = Math.min(1, Math.max(0, (r - sections[i - 1].out[1]) / (sections[i].out[1] - sections[i - 1].out[1]))), p = spot(i - 1, depth), q = spot(i, depth);
+      return [lerp(p[0], q[0], t), lerp(p[1], q[1], t)];
     };
-    for (const s of [1, -1]) for (let k = 0; k < count; k++) {
-      const l = along[inner] * (k + 1 / 2) / count;
-      b.polygon([at(s, l - half, 0), at(s, l + half, 0), at(s, l + half, capThickness), at(s, l - half, capThickness)], EAST);
+    // Le dernier étage finit au col, sans peigne dans l'épaisseur du fond.
+    for (const { to } of surface.storeys.slice(0, -1)) for (const side of [1, -1]) {
+      const at = (s: number, depth: number): Vec3 => { const [x, r] = across(s, depth), [, y] = flat(x, r); return [side * x, y, FRONT]; };
+      b.polygon([at(to - half, 0), at(to + half, 0), at(to + half, edge.capDepth), at(to - half, edge.capDepth)], EAST);
     }
   }
 
@@ -90,7 +134,7 @@ export function cutawayParts(workshop: Workshop, make: PartMaker): Part[] {
   return [
     make({ id: 'hull-slices', element: 'paroi', includes: ['toron'], frame: 'body', material: 'hull-cut', shape: { fill: woodSlices }, placement }),
     make({ id: 'skin-slices', element: 'epiderme', frame: 'body', material: 'skin-cut', shape: { fill: skinSlices }, placement }),
-    make({ id: 'gap-slices', element: 'interparoi', frame: 'body', material: 'gap-cut', shape: { fill: (b, d) => capLayers(b, d, 'gap') }, placement }),
+    make({ id: 'gap-slices', element: 'interparoi', frame: 'body', material: 'gap-cut', shape: { fill: gapSlices }, placement }),
     make({ id: 'comb-slices', element: 'peigne', frame: 'body', material: 'comb-cut', shape: { fill: combSlices }, placement }),
     make({
       id: 'ocean-slices', element: 'ocean', frame: 'body', material: 'water-cut', placement,
