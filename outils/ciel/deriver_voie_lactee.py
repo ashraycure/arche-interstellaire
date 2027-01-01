@@ -28,7 +28,7 @@ WIDTH, HEIGHT = 4096, 2048  # taille du fichier d'origine
 MEAN = 1 / 32  # clarté moyenne de l'image enregistrée ; le même nombre est dans app/src/render/materials/stars.ts
 LUMINANCE = (0.2126, 0.7152, 0.0722)
 QUALITY = 92
-SMOOTHING = 0.3  # degrés, écart type du lissage
+SMOOTHING = 0.15  # degrés, écart type du lissage
 
 
 def mean_luminance(rgb):

@@ -22,6 +22,13 @@ export const cellHash = (cell: Node): Node => {
   return div(others.reduce((h, c) => permute(modulo(add(h, modulo(c)))), permute(modulo(first))), SIDE);
 };
 
+/** `count` nombres de 0 à 1 (exclu) tirés pour une case : son tirage, puis ses permutations successives. 289 jeux de nombres en tout. */
+export const cellDraws = (cell: Node, count: number): Node[] => {
+  const [first, ...others] = coordinates(cell), draws = [others.reduce((h, c) => permute(modulo(add(h, modulo(c)))), permute(modulo(first)))];
+  while (draws.length < count) draws.push(permute(modulo(add(draws[draws.length - 1], 7 * draws.length))));
+  return draws.map((d) => div(d, SIDE));
+};
+
 /** Bruit de valeur, de 0 à 1, de mailles de côté 1 : un tirage par sommet de la grille, lissé entre eux. Deux ou trois dimensions. */
 export function valueNoise(p: Node): Node {
   const axes = coordinates(p).map((x) => { const cell = floor(x), f = sub(x, cell); return { cell: modulo(cell), next: modulo(add(cell, 1)), t: product(f, f, sub(3, mul(f, 2))) }; });

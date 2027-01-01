@@ -9,10 +9,11 @@ import { Material } from '@babylonjs/core/Materials/material.js';
 import type { Scene } from '@babylonjs/core/scene.js';
 import type { BaseTexture } from '@babylonjs/core/Materials/Textures/baseTexture.js';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
-import { abs, add, atan2, attribute, clamp, cross, div, dot, lookup, max, min, mix, mul, normalize, parameter, smoothstep, split, sqrt, step, sub, system, transform, uniform, vec2, vec3, vec4, type Node } from './graph.ts';
+import { abs, add, atan2, attribute, floor, clamp, cross, div, dot, lookup, max, min, mix, mul, normalize, parameter, smoothstep, split, sqrt, step, sub, system, transform, uniform, vec2, vec3, vec4, type Node } from './graph.ts';
 import { DEG } from '../../model/index.ts';
 import type { OutsideLight } from './exterior-light.ts';
 import { createNodeMaterial } from './node-material.ts';
+import { cellDraws } from './noise.ts';
 import type { SharedValues } from './shared.ts';
 
 /** Éloignement (m), en deçà du plan lointain, coins du cube du fond compris. */
@@ -21,6 +22,12 @@ const DISTANCE = 5e5;
 const DISC_SHARE = 1 / 3;
 /** Clarté moyenne de la carte de la Voie lactée, telle qu'enregistrée : outils/ciel/deriver_voie_lactee.py, à la racine du dépôt. */
 const MILKY_WAY_MEAN = 1 / 32;
+/**
+ * Poussière d'étoiles : celles, trop faibles pour le catalogue, dont la Voie lactée est faite. La carte dit où elles sont nombreuses, pas où
+ * est chacune : elles sont tirées au sort, une au plus par case du ciel, toujours les mêmes. Côté d'une case (degrés), marge qui tient une
+ * étoile dans sa case (part du côté), rayon du disque (pixels), éclat de la plus brillante (en fois la clarté du fond à cet endroit).
+ */
+const DUST = { cell: 0.2, margin: 0.2, radius: 0.9, brightest: 14 };
 /** Radiance sous laquelle une étoile n'est pas dessinée. */
 const INVISIBLE = 0.002;
 
@@ -61,7 +68,12 @@ export function createStarMaterial(scene: Scene, shared: SharedValues, light: Ou
     const toward = normalize(attribute('position')), [ex, ey, ez] = light.equatorial.map((row, k) => dot(toward, uniform(`archeEquatorial${k}`, 'Vector3', () => row)));
     const across = sub(0.5, div(atan2(ey, ex), 2 * Math.PI)), up = add(0.5, div(atan2(ez, sqrt(add(mul(ex, ex), mul(ey, ey)))), Math.PI));
     const stored = split(lookup('archeMilkyWay', milkyWay, vec2(across, up))).xyzOut;
-    backdrop = clamp(mul(mul(mul(stored, stored), 1 / MILKY_WAY_MEAN), backdrop), 0, 1);
+    const cells = 1 / (DUST.cell * DEG), at = mul(toward, cells), cell = floor(at), [dx, dy, dz, drawn] = cellDraws(cell, 4), spread = 1 - 2 * DUST.margin;
+    const away = sub(sub(at, cell), vec3(add(mul(dx, spread), DUST.margin), add(mul(dy, spread), DUST.margin), add(mul(dz, spread), DUST.margin)));
+    const reach = uniform('archeDust', 'Float', () => Math.min(DUST.margin, shared.pixelAngle * cells * DUST.radius)), disc = max(sub(1, div(dot(away, away), mul(reach, reach))), 0);
+    // Beaucoup d'étoiles faibles, peu de brillantes : le tirage à la puissance quatre.
+    const faint = mul(drawn, drawn), dust = mul(mul(mul(disc, disc), mul(faint, faint)), DUST.brightest);
+    backdrop = clamp(mul(mul(mul(mul(stored, stored), 1 / MILKY_WAY_MEAN), backdrop), add(1, dust)), 0, 1);
   }
   const color = mix(backdrop, mul(div(tint, max(flux, 1e-30)), shown), isStar);
   const uv = attribute('uv'), fade = max(sub(1, dot(uv, uv)), 0), fragment = new FragmentOutputBlock('fragment');
