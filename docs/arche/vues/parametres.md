@@ -641,7 +641,7 @@ Tiré de `docs/arche/parametres/`. Marques : ~ arrondi, ≈ ordre de grandeur, �
 | surface du corps qui voit le ciel (`evacuation_chaleur.surface_ciel`) | ~ 314 km² | sourcé | actuel | 2015-05 | t42070447-008, t33552392-005 | 380 km² (2006-02) |
 | température du cylindre pour rayonner la seule puissance d'entretien (`evacuation_chaleur.temperature_100_gw`) — 100 GW, cylindre seul, émissivité 1 | ~ 1 °C | sourcé | actuel | 2015-05 | t42070447-010 | 6 °C (2006-02) ; 10 °C (2008-07) ; 8 °C (2012-06) |
 | température du cylindre pour rayonner toute la chaleur sans l'aide des fonds (`evacuation_chaleur.temperature_200_gw`) — 200 GW, cylindre seul, émissivité 1 | 52 °C | déduit | actuel | 2019-07 | t56979229-005, t42070447-008 |  |
-| température du corps montrée par la vue infrarouge et le simulateur (`evacuation_chaleur.temperature_affichee`) | 52 °C | extrapolé | actuel |  |  |  |
+| température du corps montrée par la vue infrarouge et le simulateur (`evacuation_chaleur.temperature_affichee`) | 15 °C | extrapolé | actuel |  |  |  |
 | chaleur rayonnée par le cylindre seul à 15 °C (`evacuation_chaleur.puissance_cylindre_15`) | 122 GW | déduit | actuel | 2019-07 | t56979229-006, t42070447-008 |  |
 | longueur d'onde où l'arche rayonne le plus, moteurs éteints (`evacuation_chaleur.longueur_onde`) | ~ 10 µm | sourcé | actuel | 2012-08 | t31422179-003 |  |
 | température de l'eau à l'entrée du circuit (`evacuation_chaleur.temperature_entree`) | ~ 20 °C | sourcé | actuel | 2013-06 | t34629892-012, t16931551-008 | 45 °C (2005-07) |

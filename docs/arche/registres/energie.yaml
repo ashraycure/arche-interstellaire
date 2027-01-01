@@ -168,7 +168,7 @@ questions:
     pourquoi: "200 GW à 15 °C ne tombe juste qu'en comptant les deux bouts du corps (energie-c02)."
     pour: projet
     options: ["15 °C, avec l'écart affiché", "52 °C, valeur recalculée pour le cylindre seul"]
-    reponse: "52 °C, valeur recalculée ; les 15 °C restent cités comme la valeur de l'auteur."
+    reponse: "15 °C, valeur de l'auteur, avec l'écart affiché : 78 GW manquent si seul le cylindre rayonne. Les 52 °C, d'abord retenus, sont abandonnés le même jour."
     date_reponse: "2027-01-01"
 lacunes:
   - id: energie-l01
@@ -192,7 +192,7 @@ lacunes:
     manque: "Le bilan thermique n'est jamais bouclé : débit d'eau, puissance de pompage et température de surface ne sont pas donnés ensemble."
     elements: [evacuation_chaleur]
     effet: genant
-    proposition: "Le simulateur part de 52 °C pour le cylindre seul (energie-q07), montre le calcul, et rappelle les 15 °C de l'auteur."
+    proposition: "Le simulateur part des 15 °C de l'auteur (energie-q07), montre le calcul, surface, température et puissance, et laisse voir les 78 GW manquants."
   - id: energie-l05
     manque: "Structure de la chemise d'eau : parois, cloisons, éclairage, circulation, raccord avec les bouts du Moyeu."
     elements: [chemise_eau]

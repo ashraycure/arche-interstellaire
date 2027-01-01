@@ -402,7 +402,7 @@ Sources : t34648951-013, t17860802-027
 
 Le bilan thermique n'est jamais bouclé : débit d'eau, puissance de pompage et température de surface ne sont pas donnés ensemble.
 
-**Proposition du projet :** Le simulateur part de 52 °C pour le cylindre seul (energie-q07), montre le calcul, et rappelle les 15 °C de l'auteur.
+**Proposition du projet :** Le simulateur part des 15 °C de l'auteur (energie-q07), montre le calcul, surface, température et puissance, et laisse voir les 78 GW manquants.
 
 ### energie-l05 (gênant)
 

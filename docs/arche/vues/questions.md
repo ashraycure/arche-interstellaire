@@ -667,7 +667,7 @@ Choix de représentation du projet, faute d'indication de l'auteur. Ils ne l'eng
 | propulsion-q10 — Comment animer le passage de la corolle à la proue ? | Comme un parapluie qui se retourne : les pétales glissent le long du corps en pivotant. | 2027-01-01 |
 | carburant-q05 — Pendant l'accélération, la glace est-elle prélevée d'abord dans le creux du corps ou sur la face avant ? | La face avant recule d'abord, le creux se vide ensuite. | 2027-01-01 |
 | energie-q06 — Faut-il proposer une vue infrarouge de l'arche, en fausses couleurs ? | Oui, une vue infrarouge parmi les calques de données. | 2027-01-01 |
-| energie-q07 — Quelle température de surface montrer dans la vue infrarouge et le simulateur ? | 52 °C, valeur recalculée ; les 15 °C restent cités comme la valeur de l'auteur. | 2027-01-01 |
+| energie-q07 — Quelle température de surface montrer dans la vue infrarouge et le simulateur ? | 15 °C, valeur de l'auteur, avec l'écart affiché : 78 GW manquent si seul le cylindre rayonne. Les 52 °C, d'abord retenus, sont abandonnés le même jour. | 2027-01-01 |
 | protection-q06 — Faut-il dessiner le canon électromagnétique ? | En option, affichable ou non, marqué « envisagé ». | 2027-01-01 |
 | protection-q07 — Combien de paraboles radar dessiner sur le bouclier carburant, et où ? | 12 paraboles de 200 m sur la face avant du bouclier de glace, marquées comme un choix du projet. | 2027-01-01 |
 | construction-q07 — Quel calendrier l'application anime-t-elle pour la phase de croissance ? | 500 ans, avec la courbe proposée, affichée comme un choix du projet. | 2027-01-01 |

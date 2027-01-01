@@ -419,13 +419,13 @@ parametres:
   - id: evacuation_chaleur.temperature_affichee
     nom: "température du corps montrée par la vue infrarouge et le simulateur"
     element: evacuation_chaleur
-    valeur: 52
+    valeur: 15
     unite: "°C"
     confiance: extrapole
     etat: actuel
     visuel: true
-    formule: "({corps.puissance_rayonnee} / (sigma * {evacuation_chaleur.surface_ciel}))**0.25"
-    note: "Choix du responsable du projet (energie-q07) : valeur pour laquelle le cylindre seul rayonne 200 GW. L'auteur écrit 15 °C. Une coque à 52 °C, plus chaude que l'intérieur, suppose des pompes à chaleur, que l'auteur ne décrit pas."
+    formule: "{corps.temperature_rayonnement}"
+    note: "Choix du responsable du projet (energie-q07) : la valeur de l'auteur. À cette température, le cylindre seul ne rayonne que 122 GW sur 200 ; le simulateur affiche les 78 GW manquants. À 52 °C le compte tomberait juste, mais la coque serait plus chaude que l'intérieur, ce qui supposerait des pompes à chaleur que l'auteur ne décrit pas."
   - id: evacuation_chaleur.puissance_cylindre_15
     nom: "chaleur rayonnée par le cylindre seul à 15 °C"
     element: evacuation_chaleur
