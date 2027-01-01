@@ -244,7 +244,8 @@ export function createInterface({ data, root, actions, qualities, start, prefere
     inner.scrollTop = 0;
     figures.replaceChildren(...numbers); figures.hidden = numbers.length === 0;
     strip.replaceChildren(h('span', { class: 'number' }, shown.mode === 'tour' ? two(shown.step + 1) : ''), h('span', { class: 'title' }, title));
-    labels.set(shown.mode === 'tour' ? step.links.flatMap(({ element }) => { const anchor = anchorOf(element); return anchor ? [{ element, anchor, name: elementName(data, language, element) }] : []; }) : []);
+    // L'élément de l'étape d'abord : il garde son étiquette quand la place manque.
+    labels.set(shown.mode === 'tour' ? [...step.links].sort((a, b) => Number(b.element === step.element) - Number(a.element === step.element)).flatMap(({ element }) => { const anchor = anchorOf(element); return anchor ? [{ element, anchor, name: elementName(data, language, element) }] : []; }) : []);
   }
   function drawFold(): void {
     const name = t(collapsed ? 'panneau.ouvrir' : 'panneau.replier');
@@ -391,7 +392,7 @@ export function createInterface({ data, root, actions, qualities, start, prefere
   function openElement(id: string, picked: PickResult | null = null): void {
     const again = sheet !== null;
     if (!again) { shut(); remember(); }
-    actions.engage(); sheet = id; opened = picked; hot = null; pointed = null; lightWords(null); labels.hot = null; lightUp();
+    actions.engage(); sheet = id; opened = picked; hot = null; pointed = null; lightWords(null); labels.hot = null; labels.muted = id; lightUp();
     const anchor = anchorOf(id); ties = anchor ? [anchor] : [];
     drawSheet();
     details.node.focus({ preventScroll: true });
@@ -436,7 +437,7 @@ export function createInterface({ data, root, actions, qualities, start, prefere
   function shut(): boolean {
     const any = menu !== null || sheet !== null || about || reader;
     if (menu) { menu = null; drawMenu(); drawTop(); }
-    if (sheet) { sheet = null; opened = null; lightUp(); details.hide(); }
+    if (sheet) { sheet = null; opened = null; labels.muted = null; lightUp(); details.hide(); }
     if (reader) { reader = false; volet.hidden = true; root.toggleAttribute('data-reading', false); card.querySelector('.more')?.setAttribute('aria-expanded', 'false'); aim(); }
     if (about) { about = false; aboutBox.hidden = true; root.toggleAttribute('data-about', false); }
     return any;
@@ -499,7 +500,17 @@ export function createInterface({ data, root, actions, qualities, start, prefere
   language.onChange(() => { draw(true); showPlayback(); });
   root.toggleAttribute('data-still', chosen.still);
 
-  function track(x: number, y: number): void { if (!pointer.hidden) pointer.style.transform = `translate(${Math.min(x + 16, width - 190)}px, ${Math.min(y + 20, height - 40)}px)`; }
+  /** Le nom suit le pointeur, du côté où il ne couvre ni une étiquette, ni le bord. Sa largeur se lit quand il change. */
+  let nameWidth = 0;
+  function track(x: number, y: number): void {
+    if (pointer.hidden) return;
+    const right = x + 16, left = x - 16 - nameWidth, low = y + 20, high = y - 20 - 27;
+    for (const [px, py] of [[right, low], [right, high], [left, low], [left, high]] as const) {
+      if (px < zone.left || px + nameWidth > zone.right || py < zone.top || py + 27 > zone.bottom || labels.covers(px, py, nameWidth)) continue;
+      pointer.style.transform = `translate(${px}px, ${py}px)`; return;
+    }
+    pointer.style.transform = `translate(${Math.min(right, width - nameWidth - 4)}px, ${Math.min(low, height - 40)}px)`;
+  }
 
   // Lettres de la croix de pilotage selon le clavier réel, quand le navigateur le dit.
   const keyboard = (navigator as Navigator & { keyboard?: { getLayoutMap?(): Promise<ReadonlyMap<string, string>> } }).keyboard;
@@ -528,7 +539,7 @@ export function createInterface({ data, root, actions, qualities, start, prefere
       if (veil.style.opacity !== opacity) veil.style.opacity = opacity;
     },
     place(viewer) {
-      labels.place(viewer, zone as Zone, shown.mode === 'tour' && shown.progress === 1);
+      labels.place(viewer, zone as Zone, shown.mode === 'tour' && shown.progress === 1, sheet ? details.box : null);
       if (!sheet) return;
       if (ties.length) viewer.anchors(ties, tied);
       const at = ties.length && tied[0].visible && tied[0].x > zone.left && tied[0].x < zone.right && tied[0].y < zone.bottom ? tied[0] : null;
@@ -539,11 +550,14 @@ export function createInterface({ data, root, actions, qualities, start, prefere
     refresh() { drawReader(); drawSheet(); },
     track,
     point(result, x, y) {
-      if (!result) { hover(null); if (pointed) { pointed = null; pointer.hidden = true; if (hot === null) { lightWords(null); lightUp(); } } return; }
+      if (!result) { hover(null); if (pointed) { pointed = null; pointer.hidden = true; if (hot === null) labels.hot = null; if (hot === null) { lightWords(null); lightUp(); } } return; }
       // Le mot du texte s'allume si c'est bien de cet élément qu'il parle, et non de l'ensemble dont il fait partie : la sphère n'est pas le mât.
       const linked = shown.mode === 'tour' ? steps[shown.step].links.find(({ element }) => element === result.element || anchorOf(element) === result.element)?.element ?? null : null;
       clearTimeout(leaving); leaving = 0; pointed = result; setHot(null); lightWords(linked); lightUp();
-      pointer.hidden = false; setText(pointer, elementName(data, language, result.element)); track(x, y);
+      // Déjà nommé par son étiquette : on l'allume, au lieu d'écrire deux fois le même nom.
+      const tagged = linked !== null && labels.shows(linked);
+      labels.hot = tagged ? linked : null; pointer.hidden = tagged;
+      if (!tagged) { const name = elementName(data, language, result.element); if (pointer.textContent !== name || nameWidth === 0) { setText(pointer, name); nameWidth = pointer.offsetWidth; } track(x, y); }
     },
     dispose() { stop.abort(); observer.disconnect(); clearTimeout(leaving); fold.remove(); layer.remove(); veil.remove(); },
   };

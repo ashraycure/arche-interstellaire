@@ -6,7 +6,8 @@ import {
   add, addScaled, clamp, convertFrame, convertPose, cross, DEG, distance, dot, easeTravel, east, interpolateState, length, lerp, poseBasis, quaternionFromBasis,
   radial, rotateAround, rotateByQuaternion, scale, smoothstep, sub, toPolar, wrapDegrees,
 } from '../model/index.ts';
-import { blendPosition, createPlanner, type Anchor, type Path, type Planner } from './path.ts';
+import { createFraming } from './framing.ts';
+import { blendPosition, createPlanner, FLOW, RAMP, type Anchor, type Path, type Planner } from './path.ts';
 
 /** Ce que l'on montre à un instant : une caméra et un état. */
 export interface Shot { readonly pose: Pose; readonly state: ArkState }
@@ -19,8 +20,10 @@ export interface Destination {
   readonly holdsRotation: boolean;
 }
 export interface TransitionOptions {
-  /** Secondes. */
+  /** Secondes ; la caméra en prend davantage s'il faut, pour que rien ne défile trop vite près d'elle (`FLOW`, path.ts). */
   readonly duration: number;
+  /** Défilement admis, en fois l'ordinaire : vitesse des animations choisie par le visiteur. */
+  readonly haste?: number;
   readonly route: Route;
   readonly through?: readonly PointSpec[];
   /** Ce que l'on montrait `seconds` secondes avant le départ : transition lancée en plein mouvement, dont elle prolonge l'élan. */
@@ -55,11 +58,12 @@ interface Course {
   readonly duration: number;
   readonly path: Path;
   readonly settle: number;
+  /** Part de la durée où la caméra avance ; le reste, elle attend à la porte. */
+  readonly share: number;
   stateAt(time: number): ArkState;
   placeAt(time: number, rotation: number): Place;
 }
 
-const RAMP = 0.3;
 /** Temps d'amortissement de l'élan, en secondes, du plus doux au plus sec : le premier qui ne mène dans aucun obstacle est gardé. */
 const SETTLES = [0.5, 0.25, 0.1, 0.03];
 /** Allure de départ au plus sur la nouvelle trajectoire, en trajets entiers par durée de transition ; le reste de l'élan s'amortit. */
@@ -79,9 +83,9 @@ const AIMED_FROM = 2500;
  */
 const KEPT = [[0.5, 0.5], [2, 2], [Infinity, Infinity], [Infinity, 0.5], [0.5, Infinity], [Infinity, 2], [2, Infinity]] as const;
 /** Part de la durée où le regard passe de l'un à l'autre : tout le trajet, sinon au début, ou à la fin. */
-const GAZE_SPANS = [[0, 1], [0, 0.6], [0.4, 1]] as const;
+const GAZE_SPANS = [[0, 1], [0, 0.6], [0.4, 1], [0.2, 0.8], [0, 0.4], [0.6, 1]] as const;
 /** Regard qui fouette (degrés par seconde) ; rotation trop lente pour qu'un changement de sens se voie ; écart de temps où on le cherche (s). */
-const WHIP = 75, SLOW_TURN = 1, TURN_WINDOW = 0.25;
+const WHIP = 68, SLOW_TURN = 1, TURN_WINDOW = 0.25;
 /** Nombre d'instants vérifiés en volume, et distance tolérée au plus près (m) hors des bouts. */
 const CHECKS = 160;
 /** Au moins autant par seconde : sinon une crête de relief peut passer entre deux instants. */
@@ -91,6 +95,14 @@ const TURNS = 96;
 /** Instants où l'on juge le regard, pour voir jusqu'aux mouvements brefs. */
 const GAZE_CHECKS = 288;
 const MIN_CLEARANCE = 4;
+/** Un trajet n'est jamais allongé au-delà (s) ; et essais pour trouver sa durée, qui change un peu la place du corps à mi-parcours. */
+const LONGEST = 18, LENGTHENINGS = 3;
+/** En chemin, part du regard tournée vers l'arche, essayées dans l'ordre. */
+const LEADS = [0, 0.5, 1, 0.25, 0.75] as const;
+/** Ce que coûte un trajet entier passé à regarder le vide, à côté d'un retour en arrière (1000) ; et part du vide dont on s'accommode. */
+const EMPTY_COST = 400, EMPTY_ALLOWED = 0.02;
+/** Distances à l'axe (m) entre lesquelles le regard peut se tourner vers lui. */
+const AXIS_FAR = [1000, 4000] as const;
 
 export const isPose = (view: ViewSpec | Pose): view is Pose => Array.isArray(view.position);
 
@@ -110,12 +122,12 @@ function slerp(a: Quat, b: Quat, t: number): Quat {
 }
 
 /** `easeTravel` lancé : part du trajet faite à `u`, avec une allure de départ `speed`. */
-function easeFrom(u: number, speed: number): number {
-  if (speed === 0) return easeTravel(u, RAMP);
-  const t = clamp(u, 0, 1), top = (1 - speed * RAMP / 2) / (1 - RAMP);
-  if (t < RAMP) return speed * t + (top - speed) * t * t / (2 * RAMP);
-  if (t > 1 - RAMP) return 1 - top * (1 - t) ** 2 / (2 * RAMP);
-  return (speed + top) * RAMP / 2 + top * (t - RAMP);
+function easeFrom(u: number, speed: number, ramp = RAMP): number {
+  if (speed === 0) return easeTravel(u, ramp);
+  const t = clamp(u, 0, 1), top = (1 - speed * ramp / 2) / (1 - ramp);
+  if (t < ramp) return speed * t + (top - speed) * t * t / (2 * ramp);
+  if (t > 1 - ramp) return 1 - top * (1 - t) ** 2 / (2 * ramp);
+  return (speed + top) * ramp / 2 + top * (t - ramp);
 }
 /** Écart laissé par un élan amorti en `settle` secondes, par unité de vitesse : il part à la vitesse 1, se fige, puis se résorbe peu à peu jusqu'à l'arrivée. */
 const glide = (time: number, settle: number, duration: number): number => settle * (1 - Math.exp(-time / settle)) * (1 - smoothstep(0, duration, time));
@@ -142,12 +154,12 @@ function endOf(pose: Pose) {
 
 export function createTransitions(ark: Ark) {
   const planner: Planner = createPlanner(ark);
-  const turn = ark.degreesPerSecond;
+  const turn = ark.degreesPerSecond, framing = createFraming(ark);
 
   /** Pose d'arrivée pour un état : une vue se résout, une pose toute faite reste. */
   const poseFor = (view: ViewSpec | Pose, state: ArkState): Pose => (isPose(view) ? view : ark.resolveView(view, state));
 
-  function create(from: Shot, to: Destination, options: TransitionOptions): Transition {
+  function create(from: Shot, to: Destination, options: TransitionOptions, lengthenings = LENGTHENINGS): Transition {
     const duration = Math.max(options.duration, 1e-3), start = from.state.rotation, change = options.still ? null : options.change ?? null, total = change ? Math.max(duration, change.start + change.seconds) : duration;
     // Rotation : elle avance seule ; une vue qui la fige l'attire vers l'angle voulu, par le plus court.
     const free = start + turn * duration, pull = to.holdsRotation ? wrapDegrees(to.state.rotation - free) : 0;
@@ -222,12 +234,12 @@ export function createTransitions(ark: Ark) {
         const t = clamp(time / duration, 0, 1), base = evolve(time);
         if (!path.door) return { ...base, rotation: rotationAt(time) };
         // Le corps s'ouvre le temps de passer, et se referme derrière.
-        const ready = before > 0 ? before * 1.2 : Math.max(inverseEase(path.door[0]) * 0.9, 1e-6), passed = after > 0 ? 1 - after * 1.2 : Math.min(lerp(before + share * inverseEase(path.door[1]), 1, 0.1), 1 - 1e-6);
+        const ready = before > 0 ? before * 1.2 : Math.max(inverseEase(path.door[0], path.ramp) * 0.9, 1e-6), passed = after > 0 ? 1 - after * 1.2 : Math.min(lerp(before + share * inverseEase(path.door[1], path.ramp), 1, 0.1), 1 - 1e-6);
         const opens = smoothstep(0, ready, t), closes = smoothstep(passed, 1, t);
         const width = lerp(lerp(from.state.opening.width, planner.doorWidth, opens), arrival.opening.width, closes);
         return { ...base, opening: { longitude: wrapDegrees(openFrom + wrapDegrees(openLon - openFrom) * opens), width }, rotation: rotationAt(time) };
       };
-      const spotAt = (time: number, start: number) => blendPosition(path, path.blend(easeFrom((time / duration - before) / share, start)), longitudes(rotationAt(time)));
+      const spotAt = (time: number, start: number) => blendPosition(path, path.blend(easeFrom((time / duration - before) / share, start, path.ramp)), longitudes(rotationAt(time)));
       /** Vitesse de départ de la trajectoire, dans le référentiel de la caméra. */
       const departure = (start: number): Vec3 => scale(sub(convertFrame(spotAt(INSTANT, start).position, 'fixed', frame, rotationAt(INSTANT)), convertFrame(spotAt(0, start).position, 'fixed', frame, rotationAt(0))), 1 / INSTANT);
       // La part de l'élan qui va dans le sens du trajet lance la caméra dessus ; le reste s'amortit à côté.
@@ -240,7 +252,7 @@ export function createTransitions(ark: Ark) {
         drift = sub(speed, departure(start));
       }
       return {
-        duration, path, settle, stateAt,
+        duration, path, settle, share, stateAt,
         placeAt(time, rotation) {
           const spot = spotAt(time, start);
           return drift ? { position: add(spot.position, convertFrame(scale(drift, glide(time, settle, settled)), frame, 'fixed', rotation)), lon: spot.lon } : spot;
@@ -249,7 +261,7 @@ export function createTransitions(ark: Ark) {
     };
 
     /** Regard le long d'un trajet ; `kept` : voir KEPT. */
-    const look = ({ placeAt, settle }: Course, [keptStart, keptEnd]: readonly [number, number], [gazeFrom, gazeTo]: readonly [number, number]): (time: number, rotation: number, place: Place) => Pose => {
+    const look = ({ placeAt, settle }: Course, [keptStart, keptEnd]: readonly [number, number], [gazeFrom, gazeTo]: readonly [number, number], lead: number): (time: number, rotation: number, place: Place) => Pose => {
       /** Regards de départ et d'arrivée à un instant, rapportés à la position du moment. */
       const looksAt = (rotation: number, { position, lon }: Place): readonly [Quat, Quat] => {
         const out = radial(lon), along = east(lon), carry = (v: Vec3): Vec3 => [v[0], out[1] * v[1] + along[1] * v[2], out[2] * v[1] + along[2] * v[2]];
@@ -269,7 +281,11 @@ export function createTransitions(ark: Ark) {
       const plain = (time: number, rotation: number, place: Place): Pose => {
         const t = time / duration, w = smoothstep(0, 1, t), gaze = smoothstep(gazeFrom, gazeTo, t), { position } = place;
         const [startLook, endLook] = looksAt(rotation, place), known = tracks[Math.round(t * TURNS)], toward = facing(endLook, known[1]);
-        const q = slerp(facing(startLook, known[0]), side < 0 ? [-toward[0], -toward[1], -toward[2], -toward[3]] : toward, gaze), reach = a.reach * (b.reach / a.reach) ** w;
+        let q = slerp(facing(startLook, known[0]), side < 0 ? [-toward[0], -toward[1], -toward[2], -toward[3]] : toward, gaze);
+        // En chemin, le regard se tourne vers l'arche, puis s'en détourne pour l'arrivée.
+        const aside = lead * smoothstep(0, 0.35, t) * (1 - smoothstep(0.6, 1, t)) * smoothstep(...AXIS_FAR, Math.hypot(position[1], position[2]));
+        if (aside > 0) q = slerp(q, facing(orientation(position, framing.heart(position), rotateByQuaternion([0, 1, 0], q)), q), aside);
+        const reach = a.reach * (b.reach / a.reach) ** w;
         return {
           position, target: addScaled(position, rotateByQuaternion([0, 0, -1], q), reach), up: rotateByQuaternion([0, 1, 0], q),
           fov: 2 * Math.atan(lerp(Math.tan(from.pose.fov * Math.PI / 360), Math.tan(end.fov * Math.PI / 360), w)) * 180 / Math.PI, frame: 'fixed',
@@ -284,30 +300,34 @@ export function createTransitions(ark: Ark) {
       };
     };
     type Look = ReturnType<typeof look>;
-    /** Défaut d'un regard : ses changements de sens d'abord, son plus vif mouvement ensuite. Nul s'il n'y a rien à redire. */
+    /** L'arche, ou le sujet de l'un des deux bouts, est dans l'image ; dans le corps, toujours. */
+    const seen = (pose: Pose, rotation: number): boolean => ark.region(convertFrame(pose.position, 'fixed', 'body', rotation)) !== 'outside'
+      || framing.shows(pose.position, poseBasis(pose).forward, pose.fov, [a, b].map(({ pose: { target, frame: own } }) => convertFrame(target, own, 'fixed', rotation)));
+    /** Défaut d'un regard : ses changements de sens d'abord, puis le temps passé à ne voir que le vide, et son plus vif mouvement. Nul s'il n'y a rien à redire. */
     const flaw = ({ placeAt }: Course, view: Look): number => {
       const span = Math.max(1, Math.round(TURN_WINDOW / duration * GAZE_CHECKS)), turns: Vec3[] = [];
-      let previous: Pose | null = null, worst = 0, reversals = 0;
+      let previous: Pose | null = null, worst = 0, reversals = 0, empty = 0;
       for (let i = 0; i <= GAZE_CHECKS; i++) {
         const time = duration * i / GAZE_CHECKS, rotation = rotationAt(time), pose = view(time, rotation, placeAt(time, rotation));
         if (previous) { const turn = scale(turnBetween(previous, pose), GAZE_CHECKS / duration); turns.push(turn); worst = Math.max(worst, length(turn)); }
+        if (i % 4 === 0 && !seen(convertPose(pose, 'fixed', rotation), rotation)) empty += 4 / GAZE_CHECKS;
         previous = pose;
       }
       for (let i = span; i < turns.length; i++) {
         const one = length(turns[i - span]), two = length(turns[i]);
         if (one > SLOW_TURN && two > SLOW_TURN && dot(turns[i - span], turns[i]) < -0.5 * one * two) reversals++;
       }
-      return reversals * 1000 + Math.max(0, worst - WHIP);
+      return reversals * 1000 + Math.max(0, worst - WHIP) + (empty > EMPTY_ALLOWED ? empty * EMPTY_COST : 0);
     };
 
     const travelAlong = (course: Course): Transition => {
       let best: Look | null = null, least = Infinity;
-      search: for (const span of GAZE_SPANS) for (const kept of KEPT) {
-        const candidate = look(course, kept, span), defect = flaw(course, candidate);
+      search: for (const lead of LEADS) for (const span of GAZE_SPANS) for (const kept of KEPT) {
+        const candidate = look(course, kept, span, lead), defect = flaw(course, candidate);
         if (defect < least) { best = candidate; least = defect; }
         if (defect === 0) break search;
       }
-      const view = best ?? look(course, KEPT[2], GAZE_SPANS[0]), { path, stateAt, placeAt } = course;
+      const view = best ?? look(course, KEPT[2], GAZE_SPANS[0], 0), { path, stateAt, placeAt } = course;
       return {
         duration: total, travel: duration, kind: 'path', path,
         at(time) {
@@ -321,10 +341,13 @@ export function createTransitions(ark: Ark) {
 
     // D'abord un trajet libre dans tous les états traversés ; à défaut, dans le seul état d'arrivée, si la place se fait à temps (la glace qui fond).
     for (const crossed of states.length > 1 ? [states, [arrival]] : [states]) {
-      for (const path of planner.plans(stops, (anchors) => unwrapped(anchors)(middle).map((lon) => lon - middle), crossed, openLon, options.route)) {
+      for (const path of planner.plans(stops, (anchors) => unwrapped(anchors)(middle).map((lon) => lon - middle), crossed, [from.state, arrival], openLon, options.route, duration, FLOW * (options.haste ?? 1))) {
         for (const settle of live ? SETTLES : SETTLES.slice(0, 1)) {
           const course = follow(path, settle);
-          if (isSafe(course, from, after(duration))) return travelAlong(course);
+          if (!isSafe(course, from, after(duration))) continue;
+          const needed = Math.min(Math.max(duration, LONGEST / (options.haste ?? 1)), path.needs / course.share);
+          if (lengthenings === 0 || needed <= duration * 1.01) return travelAlong(course);
+          return create(from, to, { ...options, duration: needed * 1.01, change: change && { ...change, start: change.start * needed * 1.01 / duration } }, lengthenings - 1);
         }
       }
     }
@@ -369,8 +392,8 @@ export function createTransitions(ark: Ark) {
 export type Transitions = ReturnType<typeof createTransitions>;
 
 /** Réciproque de `easeTravel` : instant où une part du trajet est faite. */
-function inverseEase(v: number): number {
+function inverseEase(v: number, ramp: number): number {
   let lo = 0, hi = 1;
-  for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (easeTravel(mid, RAMP) < v) lo = mid; else hi = mid; }
+  for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (easeTravel(mid, ramp) < v) lo = mid; else hi = mid; }
   return (lo + hi) / 2;
 }

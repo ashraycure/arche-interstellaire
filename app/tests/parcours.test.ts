@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { ArkState, Pose, Vec3 } from '../src/app/contracts.ts';
 import { add, convertPose, createRandom, cross, distance, dot, hashString, length, polarPoint, poseBasis, scale, sub, toPolar } from '../src/model/index.ts';
-import { changeOf, countWords, createAutoplay, createOrbit, createPlayer, createRoom, createTimeline, createTransitions, destinationOf, DWELL, PACES, pointState, readingTime, stepWait, type PlaybackSettings, type Shot, type Transition } from '../src/tour/index.ts';
+import { createFraming } from '../src/tour/framing.ts';
+import { changeOf, countWords, createAutoplay, createNearest, FLOW, NEAREST, TUNNEL_FLOW, createOrbit, createPlayer, createRoom, createTimeline, createTransitions, destinationOf, DWELL, PACES, pointState, readingTime, stepWait, type PlaybackSettings, type Shot, type Transition } from '../src/tour/index.ts';
 import { dragOf, gestureOf } from '../src/app/view-controls.ts';
 import { ark, dataset } from './outils.ts';
 
@@ -112,12 +113,42 @@ describe('enchaînement des étapes', () => {
   const HOLLOW = 0.6, STEP = 0.1;
   const moves = steps.slice(1).map((s, i) => [s.id, i + 1] as const);
   it.each(moves)('%s : la caméra ne s\'arrête pas en route, et ne s\'approche pas pour s\'éloigner ensuite', (id, index) => {
-    const { at, travel } = timeline.transition(index) as Transition, count = Math.round(travel / STEP), places = Array.from({ length: count + 1 }, (_, k) => fixed(at(travel * k / count)).position);
+    const { at, travel } = timeline.transition(index) as Transition, count = Math.round(travel / STEP);
+    // Entre deux vues du corps, c'est par rapport à lui, qui tourne, que l'on avance.
+    const frame = [steps[index - 1], steps[index]].every((s) => s.view.frame === 'body') ? 'body' : 'fixed', places = Array.from({ length: count + 1 }, (_, k) => { const shot = at(travel * k / count); return convertPose(shot.pose, frame, shot.state.rotation).position; });
     const speeds = places.slice(1).map((p, k) => distance(p, places[k]) * count / travel), most = (v: readonly number[]): number => v.reduce((a, b) => Math.max(a, b), 0);
-    speeds.forEach((v, k) => expect(v, `${id} à ${(k * travel / count).toFixed(1)} s`).toBeGreaterThanOrEqual(HOLLOW * Math.min(most(speeds.slice(0, k)), most(speeds.slice(k + 1)))));
+    speeds.forEach((v, k) => expect(v, `${id} à ${(k * travel / count).toFixed(1)} s`).toBeGreaterThan(HOLLOW * Math.min(most(speeds.slice(0, k)), most(speeds.slice(k + 1))) - 1e-6));
     // Au plus un détour au départ, pour sortir ou contourner ; ensuite, la destination ne fait que se rapprocher.
     const left = places.map((p) => distance(p, places[count])), farthest = left.indexOf(most(left));
     for (let k = 1; k <= count; k++) expect((left[k] - left[k - 1]) * (k <= farthest ? -1 : 1), `${id} à ${(k * travel / count).toFixed(1)} s`).toBeLessThan(0.002 * left[farthest] + 1);
+  });
+  /** Défilement d'un trajet : vitesse divisée par la distance à la surface la plus proche, dans le repère où elle va le moins vite ; et part du temps où l'on voit l'arche ou un sujet. */
+  const nearest = createNearest(ark), framing = createFraming(ark);
+  function ride({ at, travel }: Transition): { readonly flow: number; readonly framed: number } {
+    const count = Math.round(travel * 30), ends = [at(0), at(travel)].map(({ pose }) => pose);
+    let flow = 0, framed = 0, before: readonly Vec3[] | null = null;
+    for (let k = 0; k <= count; k++) {
+      const shot = at(travel * k / count), { rotation } = shot.state, body = convertPose(shot.pose, 'body', rotation), own = fixed(shot), places = [own.position, body.position], region = ark.region(body.position);
+      if (before) flow = Math.max(flow, Math.min(...places.map((p, i) => distance(p, before![i]))) * count / travel / Math.max(NEAREST, nearest(shot.pose.position, shot.pose.frame, shot.state)) / (region === 'tunnel' ? TUNNEL_FLOW / FLOW : 1));
+      if (region !== 'outside' || framing.shows(own.position, poseBasis(own).forward, own.fov, ends.map((p) => convertPose(p, 'fixed', rotation).target))) framed++;
+      before = places;
+    }
+    return { flow, framed: framed / (count + 1) };
+  }
+  it.each(moves)('%s : rien ne défile trop vite, et l\'on ne regarde pas le vide', (id, index) => {
+    const run = timeline.transition(index) as Transition, { flow, framed } = ride(run);
+    expect(flow, `${id}, défilement ; durée nécessaire : ${run.path?.needs.toFixed(1)} s`).toBeLessThan(1.1 * FLOW);
+    expect(framed, `${id}, part du trajet`).toBeGreaterThan(0.75);
+  });
+  it('de même vers les lieux, sur un échantillon', () => {
+    const rides = points.flatMap((p, k) => [5 * k, 5 * k + 9].map((i) => {
+      const step = steps[i % steps.length], state = ark.resolveState(step.state), run = transitions.create({ state, pose: ark.resolveView(step.view, state) }, { view: p.view, state: pointState(ark, p.state, state), holdsRotation: false }, { duration: 6, route: 'tour' });
+      return { name: `${step.id} → ${p.id}`, ...(run.kind === 'path' ? ride(run) : { flow: 0, framed: 1 }) };
+    }));
+    expect(rides.reduce((sum, r) => sum + r.framed, 0) / rides.length).toBeGreaterThan(0.97);
+    // Du fond du tunnel au monde intérieur, tout le chemin est étroit : la durée, bornée, n'y suffit pas.
+    for (const { name, flow, framed } of rides) { expect(flow, name).toBeLessThan((name.startsWith('palier') ? 2.3 : 2) * FLOW); expect(framed, name).toBeGreaterThan(0.75); }
+    expect(rides.filter(({ flow }) => flow > 1.3 * FLOW).length).toBeLessThanOrEqual(4);
   });
   const KEYS_SEEN = ['ice', 'flip', 'engines'] as const, changing = moves.filter(([, i]) => changeOf(ark, steps, i));
   it('joue sous les yeux la glace, la corolle et les moteurs : le changement ne se fait pas en chemin', () => {

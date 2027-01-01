@@ -152,6 +152,7 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
   }
   if (recipe.mask) {
     material.addOutputNode(discardBelow(surface.y, MARKED));
+    material.addOutputNode(discardBelow(uniform('archeSpotReach', 'Float', () => Math.min(shared.spotReach, 1e9)), length(sub(ray, uniform('archeSpot', 'Vector3', () => shared.spot)))));
     const fragment = new FragmentOutputBlock('fragment');
     vec3(1, 1, 1).connectTo(fragment.rgb);
     material.addOutputNode(fragment);

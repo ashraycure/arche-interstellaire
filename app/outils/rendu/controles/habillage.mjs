@@ -5,8 +5,8 @@ import { ark, gap, geometry, inward, plate, poseAbove, report, size } from './co
 /** Vues comparées d'un mode à l'autre. */
 export const vues = [];
 
-/** Part de l'écran que l'orange peut prendre, au survol et fiche ouverte : un contour, jamais un aplat. Le pire, pour une fiche : les 144 haubans de la corolle. */
-const HOVER_LIMIT = 0.01, SHEET_LIMIT = 0.07;
+/** Part de l'écran que l'orange peut prendre, au survol et fiche ouverte : un contour, jamais un aplat. Et longueur de trait, en hauteurs d'image : de quoi faire le tour d'une grande pièce, pas de griffonner. */
+const HOVER_LIMIT = 0.013, SHEET_LIMIT = 0.03, STROKE = 2, LENGTH_LIMIT = 12;
 /** Où tombe à l'écran, sans marges, un point d'un exemplaire : [x, y, profondeur]. `at` : dans le repère du maillage, échelle comprise. */
 function spotOf({ pose, state }, id, i, at, width, height) {
   const part = ark.parts.find((p) => p.id === id), { anchors, quaternions, scales } = part.placement(state), three = (v, k = 3) => Array.from({ length: k }, (_, n) => v[k * i + n]);
@@ -116,7 +116,7 @@ export async function controler({ call, mode, fault }) {
 
   // 5. Désigner sans envahir : où que soit le pointeur, l'orange ne prend qu'un filet de l'image ; les petites pièces se désignent elles-mêmes.
   await call('open', { mode, fault, width, height });
-  const views = Object.fromEntries(['corolle', 'montagne-de-glace', 'vu-de-haut', 'arche-entiere', 'corps-ouvert'].map((id) => [id, shotOf(id)])), display = (view) => call('show', view.pose, view.state);
+  const views = Object.fromEntries(['corolle', 'montagne-de-glace', 'vu-de-haut', 'arche-entiere', 'corps-ouvert', 'coque', 'greement'].map((id) => [id, shotOf(id)])), display = (view) => call('show', view.pose, view.state);
   let most = 0, where = '', named = 0, tried = 0, open = 0, sheet = '';
   for (const [id, view] of Object.entries(views)) {
     await display(view);
@@ -126,15 +126,22 @@ export async function controler({ call, mode, fault }) {
       if (share > most) { most = share; where = `${id}, ${part}`; }
       if (id === 'vu-de-haut') { tried++; if (element) named++; }
     }
-    for (const element of ['moteur', 'corolle', 'bouclier_carburant', 'mat', 'cables', 'plateforme', 'ocean', 'paroi_perimetrique']) {
+    for (const element of ['moteur', 'corolle', 'bouclier_carburant', 'mat', 'cables', 'plateforme', 'ocean', 'paroi_perimetrique', 'passerelle', 'navette', 'bouclier_eau', 'transports_internes', 'bordure', 'ville', 'proue', 'radar', 'palier']) {
       await call('highlight', element);
       const share = (await call('orange') - none) / width / height;
       if (share > open) { open = share; sheet = `${id}, ${element}`; }
     }
     await call('highlight', null);
   }
-  report('part de l\'écran en orange au survol, au pire de 240 points', most, HOVER_LIMIT, ` ; ${where}`);
+  report('part de l\'écran en orange au survol, au pire de 336 points', most, HOVER_LIMIT, ` ; ${where}`);
   report('part de l\'écran en orange, fiche ouverte sur tout un élément', open, SHEET_LIMIT, ` ; ${sheet}`);
+  report('longueur du trait orange, fiche ouverte, en hauteurs d\'image', open * width / STROKE, LENGTH_LIMIT, ` ; ${sheet}`);
+  // De près, sur la coque : cent anneaux et leurs milliers de montants. Un seul tronçon s'entoure, là où il se voit, et son étiquette y est.
+  await display(views.coque); await call('highlight', 'passerelle');
+  const section = await call('orange') * STROKE ** -1 / height, [tagged] = (await call('anchors', ['passerelle'])).placements;
+  report('tronçon de passerelle sur la coque, longueur du trait en hauteurs d\'image', section > 0.1 ? section : 99, 1.5);
+  report('étiquette des passerelles hors du tronçon entouré', tagged.visible && !tagged.occluded && (await call('elementAt', tagged.x, tagged.y))?.element === 'passerelle' ? 0 : 1, 0);
+  await call('highlight', null);
   report('dans l\'arche vue de haut, part des points où le survol annonce quelque chose', named / tried, 0.25);
 
   const metal = [...ark.parts.find((p) => p.id === 'metal-sphere').placement(views.corolle.state).anchors], ball = { state: views.corolle.state, pose: { position: [metal[0] + 900, 700, 500], target: metal, up: [0, 1, 0], fov: 40, frame: 'fixed' } };

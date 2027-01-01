@@ -167,7 +167,7 @@ etapes:
       champ: 60
       referentiel: fixe
     etat: {date: 0, moteurs: 0}
-    transition: {duree: 11, trajet: tour}
+    transition: {duree: 18, trajet: tour}   # le tunnel est étroit : plus vite, sa paroi filerait
 
   - id: bouclier-d-eau
     titre: {fr: "Un bouclier d'eau", en: "A shield of water"}
@@ -199,7 +199,7 @@ etapes:
       champ: 62
       referentiel: fixe
     etat: {date: 0, moteurs: 0}
-    transition: {duree: 10, trajet: tour}
+    transition: {duree: 21, trajet: tour}
 
   - id: montagne-de-glace
     titre: {fr: "La montagne de glace", en: "The ice mountain"}
@@ -363,4 +363,4 @@ etapes:
       champ: 60
       referentiel: corps
     etat: {date: 0}
-    transition: {duree: 9, trajet: tour, changement: {debut: 1, duree: 6}}
+    transition: {duree: 10, trajet: tour, changement: {debut: 1, duree: 6}}

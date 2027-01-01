@@ -48,7 +48,7 @@ export function createTimeline(ark: Ark, steps: readonly Step[], transitions: Tr
     const known = built.get(index);
     if (known) return known;
     const { duration, route, through } = steps[index].transition;
-    const made = transitions.create(restAt(index - 1, DWELL), destinationOf(ark, steps[index]), { duration, route, through, change: changes[index] });
+    const made = transitions.create(restAt(index - 1, DWELL), destinationOf(ark, steps[index]), { duration, route, through, change: changes[index] }, 0); // jamais allongée : l'étape donne une durée suffisante, un contrôle y veille
     built.set(index, made);
     return made;
   }

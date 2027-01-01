@@ -5,7 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { PACES } from '../src/tour/index.ts';
 import { formatFigure, formatParameter } from '../src/ui/format.ts';
 import { createInsetGlide, createSeam, insetsFor } from '../src/ui/insets.ts';
-import { edgePoint, stack } from '../src/ui/labels.ts';
+import { createRandom } from '../src/model/math.ts';
+import { arrange, edgePoint, overlaps, type Placed } from '../src/ui/labels.ts';
 import type { SourceIndex } from '../src/data/index.ts';
 import { placeWindow } from '../src/ui/window.ts';
 import { markOf, splitText } from '../src/ui/words.ts';
@@ -150,23 +151,29 @@ describe('disposition', () => {
     }
     expect(placeWindow(null, box, zone).x + box.width).toBeLessThan(zone.right);
   });
-  it('étage les étiquettes voisines au lieu de les superposer', () => {
-    const tags = [0, 20, 40, 400].map((x) => ({ x, y: 300, width: 90, left: false, shown: true, rise: 0 }));
-    stack(tags);
-    expect(tags.map((t) => t.rise)).toEqual([0, 1, 2, 0]);
+  const zone = { left: 340, top: 56, right: 1500, bottom: 820 }, tagAt = (x: number, y: number, width: number, rank: number): Placed => ({ x, y, width, rank, wanted: true, spot: -1, waited: 99 });
+  it('écarte les étiquettes voisines au lieu de les superposer, et n\'en laisse qu\'une au même point', () => {
+    const tags = [400, 470, 560, 900].map((x, i) => tagAt(x, 300, 90, i));
+    arrange(tags, zone);
+    expect(tags.every((t) => t.spot >= 0)).toBe(true);
+    expect(overlaps(tags, zone)).toBe(0);
+    const twins = [tagAt(600, 300, 120, 0), tagAt(604, 306, 90, 1)];
+    arrange(twins, zone);
+    expect(twins.map((t) => t.spot >= 0)).toEqual([true, false]);
   });
-  it('ne pose jamais deux étiquettes au même endroit, au-dessus de leur point comme dessous, et en montre moins quand la place manque', () => {
-    const overlap = (a: { x: number; y: number; width: number; rise: number; under: boolean }, b: typeof a): boolean => {
-      const rises = [22, 56, 90, 124], top = (t: typeof a): number => (t.under ? t.y + rises[t.rise] : t.y - rises[t.rise] - 27);
-      return a.x < b.x + b.width && b.x < a.x + a.width && Math.abs(top(a) - top(b)) < 27;
-    };
-    // Sept étiquettes au même point, dont deux sous leur point et une mise en avant : quatre crans au-dessus, quatre dessous.
-    const tags = Array.from({ length: 7 }, (_, k) => ({ x: 500 + k, y: 300, width: 120, left: false, under: k % 3 === 2, first: k === 5, shown: true, rise: 0, fits: true }));
-    stack(tags);
-    const kept = tags.filter((t) => t.fits);
-    for (const a of kept) for (const b of kept) if (a !== b) expect(overlap(a, b), `${a.x} sur ${b.x}`).toBe(false);
-    expect(tags[5].fits).toBe(true); expect(tags[5].rise).toBe(0); // celle qui est mise en avant garde sa place, au plus près de son point
-    expect(kept.length).toBeLessThan(tags.length); expect(kept.length).toBeGreaterThanOrEqual(5);
+  it('n\'en superpose jamais deux, aussi serrées soient-elles, garde les premières, et ne les fait pas sauter', () => {
+    const random = createRandom(7);
+    for (let round = 0; round < 300; round++) {
+      const spread = 40 + 900 * random(), tags = Array.from({ length: 8 }, (_, i) => tagAt(360 + spread * random(), 80 + spread * 0.7 * random(), 60 + 120 * random(), i));
+      arrange(tags, zone);
+      expect(overlaps(tags, zone)).toBe(0);
+      expect(tags[0].spot).toBeGreaterThanOrEqual(0);
+      const held = tags.map((t) => t.spot);
+      for (const tag of tags) tag.x += 0.3;
+      arrange(tags, zone);
+      if (round % 3 === 0) expect(tags.filter((t, i) => held[i] >= 0 && t.spot !== held[i]).length).toBeLessThanOrEqual(1);
+      expect(overlaps(tags, zone)).toBe(0);
+    }
   });
 });
 

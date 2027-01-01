@@ -48,12 +48,12 @@ export function createPlayer(ark: Ark, steps: readonly Step[], points: readonly 
     return since < change.start ? { ...change, start: change.start - since } : { start: 0, seconds: change.start + change.seconds - since };
   };
 
-  function travel(to: Destination, next: Place, duration: number, route: Step['transition']['route'], through: Step['transition']['through'] = [], planned: Change | null = null): void {
+  function travel(to: Destination, next: Place, duration: number, route: Step['transition']['route'], through: Step['transition']['through'] = [], planned: Change | null = null, haste = pace): void {
     const moving = underWay() ? run?.kind === 'path' : orbit.moving, seconds = (value: number): number => value / pace;
     // Un changement interrompu s'achève pendant le trajet, avant que le suivant commence : rien ne revient en arrière.
     if (planned && !planned.pending && planned.start > 0 && target !== to && remainder()) planned = { ...planned, pending: target.state };
     run = transitions.create(shot, to, {
-      duration: still ? STILL : seconds(duration), route, through, still, change: planned && { ...planned, start: seconds(planned.start), seconds: seconds(planned.seconds) },
+      duration: still ? STILL : seconds(duration), haste, route, through, still, change: planned && { ...planned, start: seconds(planned.start), seconds: seconds(planned.seconds) },
       ...(moving && { momentum: { before, seconds: lastStep } }),
     });
     elapsed = 0; usual = duration; change = planned; rhythm = pace; target = to; place = next; adrift = false; halted = null; orbit.clear();
@@ -66,7 +66,7 @@ export function createPlayer(ark: Ark, steps: readonly Step[], points: readonly 
   /** Revient au cadrage de la vue où l'on est. */
   function recenter(): void {
     if (travelling() || !orbit.moved) return;
-    travel(target, place, BACK, 'direct', [], remainder());
+    travel(target, place, BACK, 'direct', [], remainder(), Infinity); // un retour bref, demandé par le visiteur
   }
   /** Déjà à cette vue, ou en route vers elle : une demande répétée (double clic) ne relance pas le trajet, elle ramène au plus au cadrage. */
   function settledAt(next: Place): boolean {

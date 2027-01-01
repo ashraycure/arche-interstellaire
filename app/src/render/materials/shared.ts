@@ -37,6 +37,9 @@ export class SharedValues {
   shadowStrength = 0;
   /** Angle vu par un pixel, en radians : épaisseur minimale des câbles. */
   pixelAngle = 0.001;
+  /** Mise en avant limitée aux alentours d'un point : lui, compté depuis la caméra dans les axes fixes, et le rayon (m). */
+  readonly spot = new Vector3();
+  spotReach = Infinity;
   /** Force de la mise en avant : 1, sauf faute volontaire. */
   get markStrength(): number { return this.fault === 'avant' ? 0.7 : 1; }
   /** Correction de l'obliquité d'une toile : 1, sauf faute volontaire. */
