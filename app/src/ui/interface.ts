@@ -106,6 +106,8 @@ export interface Interface {
   readonly reading: boolean;
   /** Ferme ce qui est ouvert par-dessus (menu, fiche, à propos), ou quitte la vue dégagée ; `false` s'il n'y avait rien. */
   close(): boolean;
+  /** Un clic ailleurs que sur une pièce referme la fiche ouverte ; sans fiche, ne fait rien. */
+  dismiss(): void;
   toggleMenu(kind: MenuKind): void;
   toggleAbout(): void;
   toggleLabels(): void;
@@ -182,6 +184,8 @@ export function createInterface({ data, root, actions, qualities, start, prefere
   let leaving = 0;
   /** Ce qui est sous le pointeur dans l'image, et ce que le visiteur y a cliqué pour ouvrir la fiche. */
   let pointed: PickResult | null = null, opened: PickResult | null = null;
+  /** Mot du texte qui nomme ce que le pointeur désigne, s'il y en a un. */
+  let pointedLink: string | null = null;
   /** Survol d'un mot, d'une étiquette ou d'une pièce : s'allume aussitôt, ne s'éteint qu'après un instant. */
   function hover(element: string | null): void {
     if (element === null) { leaving ||= window.setTimeout(() => { leaving = 0; setHot(null); }, LINGER); return; }
@@ -448,8 +452,12 @@ export function createInterface({ data, root, actions, qualities, start, prefere
     return false;
   }
   const scene = (): void => root.querySelector<HTMLElement>('#scene')?.focus({ preventScroll: true });
-  // Un clic ailleurs referme le menu ; la fiche, elle, reste : on tourne autour de la pièce en la lisant.
-  document.addEventListener('pointerdown', (event) => { if (menu && event.target instanceof Node && !drop.contains(event.target) && !top.contains(event.target)) { opener = null; shut(); } }, { signal });
+  // Un clic ailleurs referme le menu et la fenêtre « À propos ». La fiche se referme par un clic sur l'image hors de toute pièce (`dismiss`) : un glisser,
+  // lui, la laisse ouverte, pour tourner autour de la pièce en la lisant.
+  document.addEventListener('pointerdown', (event) => {
+    if (!(event.target instanceof Node) || top.contains(event.target)) return;
+    if (menu && !drop.contains(event.target)) { opener = null; shut(); } else if (about && !aboutBox.contains(event.target)) close();
+  }, { signal });
 
   // ─── Affichage : étiquettes, vue dégagée, plein écran ─────────────────────────────────────────────────────────
   function toggleLabels(): void { named = !named; labels.every = named; memory.set(LABELS_KEY, named ? 'oui' : 'non'); drawTop(); setText(announcement, t(named ? 'etiquettes.oui' : 'etiquettes.non')); }
@@ -518,7 +526,7 @@ export function createInterface({ data, root, actions, qualities, start, prefere
   draw(true);
 
   return {
-    language, insets: margins.current, seam: seam.current, openElement, close, toggleMenu, toggleAbout, toggleLabels, toggleClear, togglePanel, toggleFull,
+    language, insets: margins.current, seam: seam.current, openElement, close, dismiss: () => { if (sheet !== null) close(); }, toggleMenu, toggleAbout, toggleLabels, toggleClear, togglePanel, toggleFull,
     get reading() { return shown.mode === 'tour' && (over || card.contains(document.activeElement)); },
     glide(seconds) { seam.update(seconds, shown.progress < 1, shown.inside, clear, chosen.still); return margins.update(seconds); },
     update(next) {
@@ -540,6 +548,8 @@ export function createInterface({ data, root, actions, qualities, start, prefere
     },
     place(viewer) {
       labels.place(viewer, zone as Zone, shown.mode === 'tour' && shown.progress === 1, sheet ? details.box : null);
+      // L'étiquette de la pièce vient de paraître : le nom au pointeur lui cède la place, au lieu d'écrire deux fois le même.
+      if (pointed && pointedLink !== null && !pointer.hidden && labels.shows(pointedLink)) { labels.hot = pointedLink; pointer.hidden = true; }
       if (!sheet) return;
       if (ties.length) viewer.anchors(ties, tied);
       const at = ties.length && tied[0].visible && tied[0].x > zone.left && tied[0].x < zone.right && tied[0].y < zone.bottom ? tied[0] : null;
@@ -550,10 +560,10 @@ export function createInterface({ data, root, actions, qualities, start, prefere
     refresh() { drawReader(); drawSheet(); },
     track,
     point(result, x, y) {
-      if (!result) { hover(null); if (pointed) { pointed = null; pointer.hidden = true; if (hot === null) labels.hot = null; if (hot === null) { lightWords(null); lightUp(); } } return; }
+      if (!result) { hover(null); if (pointed) { pointed = null; pointedLink = null; pointer.hidden = true; if (hot === null) labels.hot = null; if (hot === null) { lightWords(null); lightUp(); } } return; }
       // Le mot du texte s'allume si c'est bien de cet élément qu'il parle, et non de l'ensemble dont il fait partie : la sphère n'est pas le mât.
       const linked = shown.mode === 'tour' ? steps[shown.step].links.find(({ element }) => element === result.element || anchorOf(element) === result.element)?.element ?? null : null;
-      clearTimeout(leaving); leaving = 0; pointed = result; setHot(null); lightWords(linked); lightUp();
+      clearTimeout(leaving); leaving = 0; pointed = result; pointedLink = linked; setHot(null); lightWords(linked); lightUp();
       // Déjà nommé par son étiquette : on l'allume, au lieu d'écrire deux fois le même nom.
       const tagged = linked !== null && labels.shows(linked);
       labels.hot = tagged ? linked : null; pointer.hidden = tagged;

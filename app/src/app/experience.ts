@@ -234,6 +234,7 @@ export async function createExperience({ ark, viewer, dataset, root, surface, ch
     const mine = ++turn, result = await viewer.pick(x, y);
     if (mine !== turn) return;
     if (open && result) { forget(); ui.openElement(result.element, result); return; }
+    if (open) ui.dismiss();
     // Un fond (l'océan, le sol vu de loin) ne s'annonce pas sous le pointeur ; un clic l'ouvre.
     ui.point(result && isPointable(dataset.content.elements[result.element], result.distance) ? result : null, x, y);
   }

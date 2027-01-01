@@ -41,7 +41,7 @@ export function createAnchors({ nomenclature }: Dataset, { size, parameters, cel
   const betweenDecks = (x: number): number => { const k = decks.findIndex((d) => d > x); return k > 0 ? (decks[k - 1] + decks[k]) / 2 : x; };
   const hull = [0, L / 2, -L / 2].map((x) => ring('hull', betweenDecks(x), R + LIFT));
   const tiles = spread(cells.filter((c) => c.tile && c.scale === 1)), onTiles = tiles.map((c) => ground('tiles', c.lon, c.x, size.groundAltitude));
-  const walkways = (): AnchorCandidate[] => { const { anchors, count } = byId.get('walkways')!.placement(start); return [1 / 2, 1 / 4, 3 / 4].map((t) => ring('walkways', anchors[3 * Math.floor(t * count)], R + LIFT)); };
+  const walkways = (): AnchorCandidate[] => { const { anchors, count } = byId.get('walkways')!.placement(start); return [1 / 2, 3 / 8, 5 / 8, 1 / 4, 3 / 4, 1 / 8, 7 / 8].map((t) => ring('walkways', anchors[3 * Math.floor(t * count)], R + LIFT)); };
   /** Points d'un maillage, pris au long de sa liste de sommets : pour une toile, à mi-largeur de quelques rangées. */
   const onMesh = (part: string, shares: readonly number[]): AnchorCandidate[] => {
     const { mesh } = byId.get(part)!.shape(start, 'haut')[0], placed = byId.get(part)!.placement(start), m = new Float64Array(4 * 4), { frame } = byId.get(part)!;
@@ -78,7 +78,7 @@ export function createAnchors({ nomenclature }: Dataset, { size, parameters, cel
   /** Au-dessus de la personne en scaphandre, à cette hauteur (m) : sur la passerelle, ce qui est à la longitude de la caméra est hors champ. */
   const suit = (part: string, up: number): AnchorCandidate[] => {
     const { anchors: a, count } = byId.get('walkway-suit')!.placement(start), r = Math.hypot(a[1], a[2]);
-    return count ? [{ kind: 'point', part, frame: 'body', within: 200, position: [a[0], a[1] * (r - up) / r, a[2] * (r - up) / r] }] : [];
+    return count ? [{ kind: 'point', part, frame: 'body', within: 2 * parameters.number('passerelle.espacement'), position: [a[0], a[1] * (r - up) / r, a[2] * (r - up) / r] }] : [];
   };
   const onSlices = (part: string, points: readonly (readonly [number, number])[]): AnchorCandidate[] => points.flatMap(([x, r]) => [0, 1 / 2].map((share): AnchorCandidate => ({ kind: 'instance', part, frame: 'body', share, at: [x, -r, LIFT] })));
   const capGap = capRadii.flatMap((r) => both((capOuterAt(r).x + capAirAt(r).x) / 2).map((x) => [x, r] as const));
