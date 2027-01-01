@@ -61,9 +61,9 @@ parametres:
     etat: actuel
     date: "2026-05"
     sources: [t74653641-097, t55774363-021, t49841072-026, t42071033-045, fs-3737252-036]
-    formule: "{corps.rayon} + 6000 * sin(pi/6)"
+    formule: "{corps.rayon} + {petale.longueur} * sin({corolle.angle_axe})"
     visuel: true
-    note: "Formule : pétales de 6000 m inclinés de 30° sur l'axe, attachés au rayon du corps."
+    note: "Formule : pétales (petale.longueur, 6000 m) inclinés sur l'axe (corolle.angle_axe, 30°), attachés au rayon du corps."
     historique:
       - {valeur: 10, unite: "km", date: "2006-06", sources: [t8794933-009], note: "rayon total, corolle comprise, « environ »"}
   - id: arche.longueur_hors_tout
@@ -100,7 +100,7 @@ parametres:
     etat: actuel
     date: "2019-02"
     sources: [t55774363-044, t49841072-034, fs-5731417-003]
-    formule: "atan(({arche.rayon_hors_tout} - {corps.rayon}) / ({corps.longueur} + 6000 * cos(pi/6)))"
+    formule: "atan(({arche.rayon_hors_tout} - {corps.rayon}) / ({corps.longueur} + {petale.longueur} * cos({corolle.angle_axe})))"
     visuel: true
     note: "La même droite passe par le bout de la corolle, le bord de la jupe du bouclier d'eau, le bord avant du corps et l'avant du bouclier carburant : elle fixe toute la silhouette. Rien ne doit en dépasser radialement (t42071033-013)."
   - id: arche.surface_exterieure
@@ -228,7 +228,7 @@ parametres:
     etat: actuel
     date: "2019-02"
     sources: [t55774363-048, t55774363-053, t42071033-063]
-    formule: "-({corps.longueur} / 2 + 6000 * cos(pi/6))"
+    formule: "-({corps.longueur} / 2 + {petale.longueur} * cos({corolle.angle_axe}))"
     condition: "A1, A2 et B ; +10 200 en A3"
     visuel: true
     note: "À cette position, r = arche.rayon_hors_tout ; l'attache des pétales est à x = -5000, r = 5000."
@@ -241,10 +241,10 @@ parametres:
     etat: actuel
     date: "2019-02"
     sources: [t55774363-046, t42071033-073]
-    formule: "-({corps.longueur} / 2 + cos(pi/3) * {corps.longueur} * 0.19742 / (sin(pi/3) - 0.19742 * cos(pi/3)))"
+    formule: "-({corps.longueur} / 2 + cos({bouclier_eau.inclinaison_jupe}) * {corps.longueur} * (({arche.rayon_hors_tout} - {corps.rayon}) / ({corps.longueur} + {petale.longueur} * cos({corolle.angle_axe}))) / (sin({bouclier_eau.inclinaison_jupe}) - (({arche.rayon_hors_tout} - {corps.rayon}) / ({corps.longueur} + {petale.longueur} * cos({corolle.angle_axe}))) * cos({bouclier_eau.inclinaison_jupe})))"
     condition: "A1, A2 et B ; +6290 en A3"
     visuel: true
-    note: "Intersection de la jupe à 60° de l'axe et du cône d'ombre de pente 3000 / 15 196 = 0,19742. Mesuré : -6300."
+    note: "Intersection de la jupe (bouclier_eau.inclinaison_jupe, 60° de l'axe) et de la droite du cône d'ombre, de pente 3000 / 15 196 = 0,19742 aux valeurs actuelles ; la formule recalcule cette pente depuis le rayon hors tout, le corps et les pétales. Mesuré : -6300."
   - id: arche.rayon_bord_jupe
     nom: "rayon du bord libre de la jupe du bouclier d'eau"
     element: arche
@@ -254,7 +254,7 @@ parametres:
     etat: actuel
     date: "2019-02"
     sources: [t55774363-046, t42071033-073]
-    formule: "{corps.rayon} + sin(pi/3) * {corps.longueur} * 0.19742 / (sin(pi/3) - 0.19742 * cos(pi/3))"
+    formule: "{corps.rayon} + sin({bouclier_eau.inclinaison_jupe}) * {corps.longueur} * (({arche.rayon_hors_tout} - {corps.rayon}) / ({corps.longueur} + {petale.longueur} * cos({corolle.angle_axe}))) / (sin({bouclier_eau.inclinaison_jupe}) - (({arche.rayon_hors_tout} - {corps.rayon}) / ({corps.longueur} + {petale.longueur} * cos({corolle.angle_axe}))) * cos({bouclier_eau.inclinaison_jupe}))"
     visuel: true
     note: "Mesuré : 7260. De 2011 à 2015, la jupe est tracée à l'inverse, vers l'avant, par-dessus le corps (x = -3980, r = 6770)."
   - id: arche.position_fond_bouclier
