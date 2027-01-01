@@ -345,7 +345,7 @@ parametres:
     sources: [cs-90077-005, fs-4537064-032, t33711338-006, fs-3930704-003, cs-86270-010]
     formule: "{moteur.nombre_par_hexagone} * {petale.nombre_hexagones} * {corolle.nombre_petales}"
     visuel: true
-    note: "« Cent mille » dans la suite. Compté pour des moteurs continus. Pour la propulsion pulsée, l'auteur parle de « plusieurs milliers d'alvéoles moteurs » (t55913254-006, envisagé) : voir propulsion-c10."
+    note: "Ordre de grandeur : décompte fait en 2008, pour des moteurs continus ; « cent mille » dans la suite, et c'est ainsi qu'il se dit. Pour la propulsion pulsée, l'auteur parle de « plusieurs milliers d'alvéoles moteurs » (t55913254-006, envisagé) : voir propulsion-c10."
     historique:
       - {valeur: 1, unite: "", date: "2005-07", sources: [sp-1063-004]}
       - {valeur: 10000000, unite: "", date: "2006-01", sources: [fs-489456-006, t8494923-001, t8822751-003], note: "petites tuyères de 5 m"}

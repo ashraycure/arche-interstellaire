@@ -68,7 +68,7 @@ async function serveBuilt(query = '') {
 
 async function checkDocumentation() {
   const tools = 'outils/documentation';
-  for (const script of ['valider_registres.py', 'valider_documents.py', 'generer_vues.py']) {
+  for (const script of ['valider_registres.py', 'lier_documents.py', 'generer_vues.py', 'valider_documents.py']) {
     const code = await run(`python -X utf8 ${tools}/${script}`, null, ROOT);
     if (code) { console.log(`\nArrêt sur ${script}. Python 3.9 ou plus et PyYAML sont nécessaires : ${tools}/LISEZMOI.md.`); return code; }
   }

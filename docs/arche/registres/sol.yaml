@@ -225,6 +225,15 @@ questions:
     pour: auteur
     options: ["entre deux hexagones", "le long de l'océan, retenu par un bord particulier"]
     sources: [t58487733-121, sn-sol-de-l-arche-025]
+  - id: sol-q11
+    question: "Quelle forme générale donner aux trois reliefs entre leur pied et leur crête ?"
+    elements: [relief, voile_climatique]
+    pourquoi: "L'auteur donne une crête de section triangulaire, des flancs en terrasses, des prairies séparées par quelques abrupts et quelques sommets nus, et 600 m au plus ; il ne dessine ni le nombre des terrasses, ni le découpage des flancs, ni le profil de la crête. Seule la forme générale est arrêtée ici. L'aspect (roche, végétation, détail des surfaces) n'est pas validé : il sera repris à l'étape P4."
+    pour: projet
+    options: ["contreforts, replats et abrupts, crête en sommets et cols", "prisme lisse à flancs droits", "terrasses fines et régulières sur toute la longueur"]
+    reponse: "Un contrefort par demi-case, d'après les rectangles de la carte de l'auteur. Sur chaque contrefort, des replats séparés par des abrupts. La ligne de crête alterne sommets et cols : les sommets atteignent 600 m, les cols descendent jusqu'à 90 m plus bas. Le pied du voile est au niveau du col le plus bas. Choix validé par le responsable du projet pour la forme générale seulement ; l'aspect reste à reprendre à l'étape P4."
+    date_reponse: "2027-01-01"
+    sources: [t58487733-079, t33686209-014, t33686209-015]
 lacunes:
   - id: sol-l01
     manque: "Le relevé des hexagones est fait (docs/arche/carte/releve-2020.csv). Restent inconnus la colonne coupée par le bord de la carte, à 60° ouest, que la carte de détail montre avec un cinquième lac (sol-q09), et le nom exact de trois milieux que les cartes de 2020 ne légendent plus."

@@ -31,6 +31,7 @@ L'auteur n'est pas sollicité à ce stade. Le dossier pourra lui être transmis 
 - Une documentation technique exhaustive et autosuffisante : dimensions, géométrie, composition, rotation, organisation, nommage des parties, propulsion, carburant, énergie, thermique, protection, construction, trajectoire, variantes étudiées. Quelqu'un qui ne lit que cette documentation doit comprendre l'architecture de l'arche aussi précisément que les sources le permettent.
 - Un fichier de paramètres structuré, consommé directement par l'application.
 - Un glossaire, une chronologie du design, une liste des contradictions et des questions ouvertes, un registre des lacunes.
+- Une documentation qui se lit en naviguant. Partout où un lien interne est possible, il existe : chaque identifiant de source, de paramètre ou d'entrée de registre mène à ce qu'il désigne, et chaque entrée renvoie aux documents qui la citent. Des schémas accompagnent les passages qu'un texte seul rend mal (formes, dispositions, enchaînements, comparaisons de grandeurs). Ils sont tracés par programme depuis les paramètres, comme ceux du descriptif, et signalés comme étant du projet : aucun n'est de l'auteur.
 
 ### 2.3 Règles de contenu
 
