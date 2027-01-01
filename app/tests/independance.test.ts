@@ -35,7 +35,7 @@ describe('aucune cote en dur dans le modèle', () => {
       6500: 'blanc de l\'écran (K)', 683: 'lumens par watt', 285.4: 'sensibilité de l\'œil', 1e6: 'mètres en micromètres',
     },
     'model/corolla-glow.ts': { ...Object.fromEntries([9, 10, 11].map((n) => [n, 'rangs d\'un repère écrit à la suite'])), 40: 'colonnes de la table', 12: 'rangées de la table', 16: 'carreaux d\'un pétale' },
-    'model/exterior-light.ts': { 0.014387769: 'seconde constante du rayonnement', 6.1e-7: 'longueur d\'onde du rouge', 5.5e-7: 'du vert', 4.65e-7: 'du bleu', 64: 'radiance la plus forte', 6.957e8: 'rayon du Soleil (m)', 50: 'une surface ne se fait pas d\'ombre (m)', 1e6: 'borne d\'un nombre en demi-précision' },
+    'model/exterior-light.ts': { 32: 'points d\'une table', 16: 'points d\'une table', 0.014387769: 'seconde constante du rayonnement', 6.1e-7: 'longueur d\'onde du rouge', 5.5e-7: 'du vert', 4.65e-7: 'du bleu', 64: 'radiance la plus forte', 6.957e8: 'rayon du Soleil (m)', 50: 'une surface ne se fait pas d\'ombre (m)', 1e6: 'borne d\'un nombre en demi-précision' },
     'model/state.ts': { 12: 'midi, heure de départ' },
     'model/parts/propulsion.ts': Object.fromEntries([9, 10, 11, 12, 13, 14, 15, 16].map((n) => [n, 'rangs d\'un repère et de son quaternion'])),
     'model/parts/link-forms.ts': { 9: 'proportion d\'une forme', 10: 'proportion d\'une forme', 12: 'facettes, proportion d\'une forme', 16: 'proportion d\'une forme', 2000: 'une vitre se pose à tant près sur la peau' },

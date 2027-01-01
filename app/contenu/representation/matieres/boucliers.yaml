@@ -1,7 +1,7 @@
 # Matières de la glace, du bouclier d'eau, et de ce que porte la proue. Format et règles : LISEZMOI.md de ce dossier.
 matieres:
   # Bouclier d'eau : la face tournée vers les moteurs renvoie leur lumière, l'autre est en graphite. Caissons de cent mètres.
-  - {id: shield-mirror, couleur: "#dfe3e7", rugosite: 0.3, metal: 0.55, eclairage: exterieur, motif: {type: caissons, cote: 100, joint: 1.2, clarte_joint: 0.45, contraste: 0.07, grain: 60, contraste_grain: 0.05}}
+  - {id: shield-mirror, couleur: "#dfe3e7", rugosite: 0.3, metal: 0.85, eclairage: exterieur, motif: {type: caissons, cote: 100, joint: 1.2, clarte_joint: 0.45, contraste: 0.07, grain: 60, contraste_grain: 0.05}}
   - {id: shield-graphite, couleur: "#5d6166", rugosite: 0.8, metal: 0, eclairage: exterieur, motif: {type: caissons, cote: 100, joint: 1.2, clarte_joint: 0.45, contraste: 0.07, grain: 60, contraste_grain: 0.05}}
   - {id: shield-rib, couleur: "#8b9096", rugosite: 0.6, metal: 0.2, eclairage: exterieur}
   # Glace : masse claire et froide, blanc à peine bleuté ; les blocs les plus limpides tirent sur le bleu. Pour la teinte des schémas de
@@ -12,7 +12,7 @@ matieres:
     metal: 0
     eclairage: exterieur
     motif: {type: glace, hexagone: "{petale.largeur_hexagone}", joint: 4, bloc: 50, intervalle: 0.35, couleur_joint: "#5f7d95", couleur_limpide: "#cbdde9", contraste: 0.4, contraste_blocs: 0.35, contraste_givre: 0.06, ombre_joint: 0.22, ombre_largeur: 14, clarte_flanc: 0.93, trait_de_scie: 0.6}
-  # Miroirs : ils n'émettent rien. Segments hexagonaux, un quarantième du diamètre.
-  - {id: telescope-mirror, couleur: "#eef1f4", rugosite: 0.25, metal: 0.6, eclairage: exterieur, motif: {type: segments, largeur: 0.025, joint: 0.0004, clarte_joint: 0.3, contraste: 0.05}}
-  - {id: radar-mirror, couleur: "#e8c987", rugosite: 0.25, metal: 0.6, eclairage: exterieur, motif: {type: segments, largeur: 0.025, joint: 0.0004, clarte_joint: 0.3, contraste: 0.05}}
+  # Miroirs : ils n'émettent rien. Ils reflètent les étoiles ; un dixième de la lumière s'y diffuse, sans quoi on croirait des trous. Segments hexagonaux, un quarantième du diamètre.
+  - {id: telescope-mirror, couleur: "#eef1f4", rugosite: 0.12, metal: 0.9, eclairage: exterieur, motif: {type: segments, largeur: 0.025, joint: 0.0004, clarte_joint: 0.3, contraste: 0.05}}
+  - {id: radar-mirror, couleur: "#e8c987", rugosite: 0.12, metal: 0.9, eclairage: exterieur, motif: {type: segments, largeur: 0.025, joint: 0.0004, clarte_joint: 0.3, contraste: 0.05}}
   - {id: bow-structure, couleur: "#3b3f45", rugosite: 0.7, metal: 0.1, eclairage: exterieur}

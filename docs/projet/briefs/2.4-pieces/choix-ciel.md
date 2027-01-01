@@ -34,6 +34,8 @@ F (projecteurs de bord) n'est pas construit : ce seraient des objets que l'auteu
 | Décalage de couleur dû à la vitesse | Non appliqué | 1 % au plus : invisible. Le déplacement des étoiles vers l'avant, 0,57° au plus, est appliqué | – | – |
 | Étoiles affaiblies dans l'axe du jet | Moteurs allumés, un quart de leur éclat jusqu'à 4° de l'axe, tout au-delà de 14° | Le jet se voit à peine, mais il est là ; sa brillance n'est pas évaluée par l'auteur | `jet` | Aucun voile |
 | Lueur du cône et des haubans pendant l'extinction | Elle rougit et baisse comme celle des moteurs | Ce qui est éclairé doit ressembler à ce qui éclaire | matière des moteurs, `matieres/propulsion.yaml` | – |
+| Reflet du ciel | Toute pièce du dehors renvoie en reflet sa part de la clarté des étoiles, selon sa rugosité et son métal ; retenu par le responsable du projet | C'est la même lumière, pas une source de plus. Sans lui, une coque noire n'a aucun relief en vol libre | `src/model/exterior-light.ts`, `surroundings` | – |
+| Miroirs | Ils reflètent un ciel noir et les vraies étoiles, vues du Soleil ; un dixième de la lumière s'y diffuse | Tout à fait noirs, ils passeraient pour des trous dans la glace | `telescope-mirror`, `radar-mirror`, `shield-mirror` dans `matieres/boucliers.yaml` | – |
 | Feux et reflets de la maquette | Gardés par la lumière retenue, éteints sous `oeil_nu` | Leur vraie clarté n'est pas connue | `lueurs` | – |
 
 ## Ce qu'on dit au visiteur
@@ -60,12 +62,6 @@ F (projecteurs de bord) n'est pas construit : ce seraient des objets que l'auteu
 
 Chiffres : 28° et dates, `src/model/sky.ts`, vers Epsilon Eridani (45° vers Proxima) ; éclat de la corolle, maximum qui suppose toute la puissance rayonnée ; rapport de 10¹⁴, `boucliers-et-ciel.md`, « La lumière du dehors ».
 
-## Teinte de la coque : à trancher
+## Teinte de la coque : noir réel
 
-Sous la lumière retenue, `couleur: &peau` de `matieres/corps.yaml` : gris relevé `#32343a` (actuel) ou noir réel `#1c1c1e`.
-
-| | Gris relevé | Noir réel |
-|---|---|---|
-| De loin | Le corps se distingue tout juste du ciel | Un trou noir entre la jupe et la glace : ce que dit l'auteur |
-| À 5 km | Plaques et stries lisibles | Stries à peine visibles en vol libre ; lisibles au soleil du Départ |
-| À 50 m | Relief lisible | Relief lisible |
+Retenu par le responsable du projet, sur images : `#1c1c1e`, la couleur de l'auteur.

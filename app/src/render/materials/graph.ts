@@ -58,7 +58,7 @@ const unary = (name: keyof typeof TrigonometryBlockOperations) => (a: Source): N
 
 export const add = binary(AddBlock, 'add'), sub = binary(SubtractBlock, 'sub'), mul = binary(MultiplyBlock, 'mul'), div = binary(DivideBlock, 'div');
 export const max = binary(MaxBlock, 'max'), min = binary(MinBlock, 'min'), dot = binary(DotBlock, 'dot'), cross = binary(CrossBlock, 'cross');
-export const floor = unary('Floor');
+export const floor = unary('Floor'), cos = unary('Cos'), sin = unary('Sin');
 export const abs = unary('Abs'), exp = unary('Exp'), sqrt = unary('Sqrt'), fract = unary('Fract'), sign = unary('Sign'), degrees = unary('Degrees');
 export const length = (a: Node): Node => connect(new LengthBlock('length'), [a]).output;
 export const normalize = (a: Node): Node => connect(new NormalizeBlock('normalize'), [a]).output;

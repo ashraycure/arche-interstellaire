@@ -32,7 +32,7 @@ export { eyeLongitude, eyeRadius, latticeU, latticeV, nearestInLattice, reliefSh
 export { interpolateState, partChanges, type States, type VoyageConfiguration } from './state.ts';
 export { convertPose, poseBasis, type Points } from './points.ts';
 export type { Light } from './light.ts';
-export { BRIGHTEST, type ExteriorValues, type Outside } from './exterior-light.ts';
+export { BRIGHTEST, DIELECTRIC, GRAZING_AMBIENT, MIRROR, SKY_TABLE, skyTable, type ExteriorValues, type Outside } from './exterior-light.ts';
 export { parseCatalogue, type CatalogueStar, type Star } from './sky.ts';
 export type { Obstacles, Region } from './obstacles.ts';
 export type { Geometry, Size } from './geometry.ts';

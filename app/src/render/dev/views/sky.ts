@@ -10,7 +10,10 @@ const bow = fixed({ position: { polar: [17500, 12500, 75] }, target: { named: 'b
 const hull = fixed({ position: { polar: [2500, 10000, 80] }, target: { polar: [500, 5000, 90] } });
 /** Vol libre, moteurs éteints ; première accélération ; veille de l'allumage. */
 const coasting: StateSpec = { date: 800 }, burning: StateSpec = { date: 100 }, eve: StateSpec = { date: 0, engines: 0 }, ignition: StateSpec = { date: 0 };
-const framings: readonly (readonly [string, ViewSpec])[] = [['profil', profile], ['corolle-trois-quarts', corolla], ['proue-glace', bow], ['coque-5km', hull]];
+/** À cinquante mètres de la coque, le regard rasant ; et un miroir de la proue, de trois quarts. */
+const skin = fixed({ position: { polar: [1000, 5050, 110] }, target: { polar: [1120, 5000, 109] } }, 60);
+const mirror: ViewSpec = fixed({ position: { named: 'face_glace', offset: [1000, 600, 700] }, target: { named: 'face_glace', offset: [0, -100, 0] } });
+const framings: readonly (readonly [string, ViewSpec])[] = [['profil', profile], ['corolle-trois-quarts', corolla], ['proue-glace', bow], ['coque-5km', hull], ['coque-50m', skin], ['miroirs', mirror]];
 const at = (moment: string, state: StateSpec): Record<string, DevView> => Object.fromEntries(framings.map(([name, view]) => [`${name}-${moment}`, { view, state }]));
 
 /** Depuis un point écarté de l'arche, pour ne voir que le ciel. */
