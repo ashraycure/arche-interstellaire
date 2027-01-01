@@ -7,18 +7,18 @@ import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import { DirectionalLight } from '@babylonjs/core/Lights/directionalLight.js';
 import type { AbstractEngine } from '@babylonjs/core/Engines/abstractEngine.js';
 import type { ArkState, ChromeInsets, LabelPlacement, Part, PickResult, Pose, QualityLevel, RenderMode, Seam, StateVariable, Vec3, Viewer } from '../app/contracts.ts';
-import { add, addScaled, bodyQuaternion, bodyToFixed, convertPose, cross, DEG, dot, fixedToBody, normalize, poseBasis, scale, smoothstep, type Ark } from '../model/index.ts';
+import { add, addScaled, bodyQuaternion, bodyToFixed, convertPose, cross, DEG, dot, fixedToBody, normalize, poseBasis, scale, smoothstep, type Ark, type CatalogueStar } from '../model/index.ts';
 import { AnchorTracker } from './anchors.ts';
 import { PoseCamera } from './camera.ts';
 import { countDraws } from './counters.ts';
 import { createEngine, describeEngine } from './engine.ts';
 import { FrameList } from './frame-list.ts';
-import { createMaterialLibrary, createStarMaterial, SharedValues, type Fault, type MaterialLibrary } from './materials/index.ts';
+import { createMaterialLibrary, createStarMaterial, OutsideLight, SharedValues, type Fault, type MaterialLibrary } from './materials/index.ts';
 import { PartObject } from './part-object.ts';
 import { GRIP, pick, type PickHit } from './picking.ts';
 import { createPipeline, type Pipeline } from './pipeline.ts';
 import { Screen } from './screen.ts';
-import { createStars } from './stars.ts';
+import { loadCatalogue, StarField } from './stars.ts';
 
 /** Matières qui portent une ombre : ce qui se dresse sur le sol. Les fonds, l'océan et l'air n'en portent pas. */
 const CASTING_MATERIALS: ReadonlySet<string> = new Set(['ground', 'border', 'building', 'person']);
@@ -54,6 +54,10 @@ export interface ViewerOptions {
   /** Courbe de tons et exposition ; par défaut, sauf si `plain`. */
   readonly toneMapping?: boolean;
   readonly fault?: Fault | null;
+  /** Parti de lumière du dehors (representation/lumiere.yaml), à changer ensuite par `setLighting` ; sinon celui du fichier. */
+  readonly lighting?: string | null;
+  /** Étoiles lues par `createViewer` ; absentes des contrôles, qui veulent un fond noir. */
+  readonly catalogue?: readonly CatalogueStar[] | null;
 }
 
 export class BabylonViewer implements Viewer {
@@ -72,8 +76,8 @@ export class BabylonViewer implements Viewer {
   private readonly objects: readonly PartObject[];
   /** Celles dont la place dépend de la caméra. */
   private readonly followers: readonly PartObject[];
-  /** Fond d'étoiles ; absent des contrôles, qui veulent un fond noir. */
-  private readonly stars;
+  /** Le ciel ; absent des contrôles, qui veulent un fond noir. */
+  private readonly stars: StarField | null;
   /** Pour chaque variable d'état : les pièces dont elle change la place, et celles dont elle change la forme. */
   private readonly placedBy = new Map<StateVariable, PartObject[]>();
   private readonly shapedBy = new Map<StateVariable, PartObject[]>();
@@ -142,8 +146,8 @@ export class BabylonViewer implements Viewer {
       new PartObject(part, ark.materials[part.material], scene, part.frame === 'body' ? this.body : null, this.applied, this.level, plain, ark.parts.includes(part), ark.data.content.representation.details.hysteresis));
     this.followers = this.objects.filter((object) => object.part.follows);
     this.tracker = new AnchorTracker(ark, this.screen, this.objects);
-    const { starCount, starBrightness } = ark.light.settings;
-    this.stars = plain ? null : createStars(scene, createStarMaterial(scene, this.shared), starCount, starBrightness);
+    const { catalogue = null, lighting = null } = options, outside = this.shared.outside = catalogue || lighting !== null ? new OutsideLight(scene, ark, lighting, fault) : null;
+    this.stars = catalogue && outside ? new StarField(scene, createStarMaterial(scene, this.shared, outside), catalogue, outside) : null;
     for (const object of this.objects) for (const [map, keys] of [[this.placedBy, object.part.dependsOn.placement], [this.shapedBy, object.part.dependsOn.shape]] as const) {
       for (const key of keys) map.set(key, [...(map.get(key) ?? []), object]);
     }
@@ -184,6 +188,9 @@ export class BabylonViewer implements Viewer {
     if (this.level === this.appliedLevel) this.rebuild(); // sinon, refait avec le changement de niveau
   }
 
+  /** Change le parti de lumière du dehors, sans rien compiler ; l'afficheur doit avoir été ouvert avec un parti (`lighting`). */
+  setLighting(scheme: string): void { this.shared.outside?.choose(scheme); this.shared.outside?.update(this.applied); }
+
   setInsets(insets: ChromeInsets): void { this.screen.insets = insets; this.screen.layout(); }
   setSeam(seam: Seam): void { this.seam = seam; }
   anchors(elements: readonly string[], out: LabelPlacement[]): void { this.tracker.place(elements, out); }
@@ -212,7 +219,7 @@ export class BabylonViewer implements Viewer {
   private createPipeline(): void {
     const { samples, shadowMap, bloom } = this.settings, { plain = false, toneMapping = !plain, fault = null } = this.options, light = this.ark.light.settings;
     this.pipeline = createPipeline(this.scene, this.camera, this.sun, fault === 'tons' ? { ...light, exposure: light.exposure * 1.15 } : light, {
-      drawn: this.drawn.meshes, casters: this.casters.meshes, samples, shadowMap, bloom: bloom && !plain, toneMapping, backdrop: this.stars,
+      drawn: this.drawn.meshes, casters: this.casters.meshes, samples, shadowMap, bloom: bloom && !plain, toneMapping, backdrop: this.stars?.mesh ?? null,
       marked: this.masked.meshes, silhouettes: this.objects.map((object) => [object.node, this.materials.silhouetteFor(object.part)] as const),
     });
     this.thaw(); // la carte d'ombres est neuve
@@ -301,6 +308,8 @@ export class BabylonViewer implements Viewer {
   private applyMaterialState(): void {
     this.shared.setOpening(this.applied.opening);
     this.shared.setEngines(this.applied.engines);
+    this.shared.outside?.update(this.applied);
+    this.stars?.aim(this.applied.destination);
   }
 
   private applyQuality(): void {
@@ -371,7 +380,7 @@ export class BabylonViewer implements Viewer {
       if (!(object.enclosed && object.material.lighting === hidden) && f > -radius && r - f * east < radius * normEast && f * west - r < radius * normWest && u - f * north < radius * normNorth && f * south - u < radius * normSouth) drawn.add(node);
       if (shadowCenter && this.casts(object) && Math.hypot(c[0] - shadowCenter[0], c[1] - shadowCenter[1], c[2] - shadowCenter[2]) < reach + radius) casters.add(node);
     }
-    if (this.stars) drawn.add(this.stars);
+    if (this.stars) drawn.add(this.stars.mesh);
     // Une liste vide ferait retirer les ombres des matériaux, et recompiler au retour.
     if (!casters.count) for (const object of this.objects) if (this.casts(object)) { casters.add(object.node); break; }
     drawn.end(); casters.end();
@@ -493,6 +502,6 @@ export class BabylonViewer implements Viewer {
 
 /** Crée l'afficheur. Rejetée si aucun mode de rendu ne marche ; attendre ensuite `ready` pour la première image complète. */
 export async function createViewer(options: ViewerOptions): Promise<BabylonViewer> {
-  const engine = await createEngine(options.canvas, options.mode ?? null);
-  return new BabylonViewer(engine, options);
+  const [engine, catalogue] = await Promise.all([createEngine(options.canvas, options.mode ?? null), options.plain ? null : loadCatalogue()]);
+  return new BabylonViewer(engine, { catalogue, ...options });
 }

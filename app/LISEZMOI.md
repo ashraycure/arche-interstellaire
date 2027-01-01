@@ -48,7 +48,8 @@ La compilation dit ce qui ne va pas, fichier et champ, et n'écrit rien tant qu'
 | la distance où les détails apparaissent | `contenu/representation/details.yaml` |
 | un nombre de dessin propre à un groupe de pièces | `contenu/representation/dessin/` ; format dans son `LISEZMOI.md` |
 | la finesse des formes, les niveaux de qualité | `contenu/representation/finesse.yaml`, `qualite.yaml` |
-| la lumière du dedans et du dehors, l'exposition, le voile d'air, le fond d'étoiles | `contenu/representation/lumiere.yaml` |
+| la lumière du dedans et du dehors, l'exposition, le voile d'air, l'éclat des étoiles | `contenu/representation/lumiere.yaml` |
+| les étoiles | `contenu/etoiles/`, tiré d'un catalogue par `outils/ciel/` ; source et licence dans son `LISEZMOI.md` |
 | un choix de dessin (jeu entre pièces, silhouette, ville) | `contenu/representation/maquette.yaml` |
 | le rythme du passage de la corolle à la proue | `contenu/representation/bascule.yaml` |
 | ce qui suit quand le corps change de taille | `contenu/representation/liaisons.yaml` |
@@ -135,9 +136,9 @@ Dans l'adresse de la page :
 
 ## Contrôler le rendu
 
-`npm run controler-rendu` ouvre un navigateur sans fenêtre et lit l'écran : éclairement (corps arrêté et tourné), ombre, voile d'air, secteur ouvert, bourrelets, moteurs, haubans, toile des voiles, blanc de référence, courbe de tons, égalité des deux modes, console sans erreur. Il sort en erreur si un écart dépasse sa limite. `-- --panne corps` (ou `profil`, `air`, `bourrelets`, `secteur`, `moteurs`, `cables`, `voiles`, `tons`, `cadrage`, `decoupe`, `couture`, `avant`, `portee`, `fondu`, `suiveuse`, `grain`) introduit une faute volontaire : le contrôle concerné doit alors échouer. Les contrôles sont dans `outils/rendu/controles/`, un fichier par groupe ; `-- --groupes corps,mat` n'en passe que certains, et `--rendu webgl2` qu'un mode.
+`npm run controler-rendu` ouvre un navigateur sans fenêtre et lit l'écran : éclairement (corps arrêté et tourné), ombre, voile d'air, secteur ouvert, bourrelets, moteurs, haubans, toile des voiles, blanc de référence, courbe de tons, égalité des deux modes, console sans erreur. Il sort en erreur si un écart dépasse sa limite. `-- --panne corps` (ou `profil`, `air`, `bourrelets`, `secteur`, `moteurs`, `cables`, `voiles`, `tons`, `cadrage`, `decoupe`, `couture`, `avant`, `portee`, `fondu`, `suiveuse`, `grain`, `etoiles`, `ombre-soleil`, `lueur`) introduit une faute volontaire : le contrôle concerné doit alors échouer. Les contrôles sont dans `outils/rendu/controles/`, un fichier par groupe ; `-- --groupes corps,mat` n'en passe que certains, et `--rendu webgl2` qu'un mode.
 
-Pour regarder le rendu sans parcours ni interface : `npm run dev`, puis `/dev-rendu.html?vue=corolle` ou `/dev-rendu.html?piece=moteurs&distance=50m` (vues dans `src/render/dev/views/`, un fichier par groupe). `node outils/vues-rendu.mjs --dossier <dossier>` capture toutes les vues, avec leurs comptes.
+Pour regarder le rendu sans parcours ni interface : `npm run dev`, puis `/dev-rendu.html?vue=corolle` ou `/dev-rendu.html?piece=moteurs&distance=50m` (vues dans `src/render/dev/views/`, un fichier par groupe). `node outils/vues-rendu.mjs --dossier <dossier>` capture toutes les vues, avec leurs comptes. `&lumiere=oeil_nu` y montre un autre parti de lumière du dehors, et `node outils/planche-lumiere.mjs --dossier <dossier>` les mêmes vues sous chacun.
 
 Règles des matériaux (`src/render/materials/`) : tout calcul s'écrit une fois, en nœuds, avec les fonctions de `graph.ts` ; ce qui ne varie que d'une pièce à l'autre (couleur, rugosité, métal, émission, opacité, portée d'un fondu) passe par les exemplaires et n'ajoute pas de matériau, et c'est le seul chemin : tout autre réglage, celui d'un motif compris, est une constante du programme, et chaque valeur différente en compile un ; un calcul nouveau a son contrôle chiffré.
 
@@ -184,7 +185,7 @@ Après tout changement : `node outils/vues-rendu.mjs --dossier <dossier> --piece
 | `propulsion` : corolle, moteurs, haubans | `propulsion.ts` | `propulsion.ts` | `src/model/petal-paving.ts`, `patterns/hexagons.ts` |
 | `mat` : mât, palier, sphère des métaux | `mast.ts` | `mast.ts` | |
 | `boucliers` : glace et ses câbles, bouclier d'eau, télescopes, radars | `shields.ts` | `shields.ts` | `src/model/ice.ts` |
-| `ciel` : étoiles, lumière du dehors | | `sky.ts` | `src/render/stars.ts`, `materials/stars.ts`, `materials/exterior-light.ts`, `contenu/representation/lumiere.yaml` |
+| `ciel` : étoiles, lumière du dehors | | `sky.ts` | `src/model/sky.ts`, `exterior-light.ts`, `corolla-glow.ts`, `contenu/etoiles/`, `src/render/stars.ts`, `materials/stars.ts`, `materials/exterior-light.ts`, `contenu/representation/lumiere.yaml` |
 | `monde-interieur`, région de l'axe comprise | `world.ts`, `axis.ts` | `interior.ts` | |
 
 Chaque groupe a aussi, à son nom : `contenu/representation/matieres/<groupe>.yaml` (sauf `ciel`), `contenu/representation/dessin/<groupe>.yaml` au besoin, `outils/rendu/controles/<groupe>.mjs`, `tests/groupes/<groupe>.test.ts`.

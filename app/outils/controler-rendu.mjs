@@ -1,7 +1,7 @@
 // Contrôles chiffrés du rendu, dans les deux modes, sans fenêtre : ce que l'écran montre contre les formules de référence du modèle.
 //
 //   npm run controler-rendu [-- --groupes corps,propulsion] [--rendu webgl2|webgpu] [--sans-images]
-//                           [--panne corps|profil|air|bourrelets|secteur|moteurs|cables|voiles|cadrage|decoupe|couture|avant|tons|portee|fondu|suiveuse|grain]
+//                           [--panne corps|profil|air|bourrelets|secteur|moteurs|cables|voiles|cadrage|decoupe|couture|avant|tons|portee|fondu|suiveuse|grain|etoiles|ombre-soleil|lueur]
 //
 // Code de sortie 1 si un contrôle dépasse sa limite. --panne introduit une faute volontaire : le contrôle concerné doit alors échouer.
 // Surfaces de mesure : plaques blanches et mates, posées là où la référence est connue exactement, et pièces réelles de l'arche.

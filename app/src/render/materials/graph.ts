@@ -27,6 +27,8 @@ import { TransformBlock } from '@babylonjs/core/Materials/Node/Blocks/transformB
 import { VectorMergerBlock } from '@babylonjs/core/Materials/Node/Blocks/vectorMergerBlock.js';
 import { VectorSplitterBlock } from '@babylonjs/core/Materials/Node/Blocks/vectorSplitterBlock.js';
 import { DerivativeBlock } from '@babylonjs/core/Materials/Node/Blocks/Fragment/derivativeBlock.js';
+import { TextureBlock } from '@babylonjs/core/Materials/Node/Blocks/Dual/textureBlock.js';
+import type { BaseTexture } from '@babylonjs/core/Materials/Textures/baseTexture.js';
 import { DiscardBlock } from '@babylonjs/core/Materials/Node/Blocks/Fragment/discardBlock.js';
 
 /** Sortie d'un bloc : une valeur du programme. */
@@ -105,6 +107,21 @@ export function transform(matrix: Node, vector: Node, direction = false): Transf
   matrix.connectTo(block.transform);
   if (direction) block.complementW = 0;
   return block;
+}
+
+/** Valeur lue dans une texture sans niveaux, [r, g, b, a], dans le programme de fragments. */
+export function lookup(name: string, texture: BaseTexture, uv: Node): Node {
+  // Second argument : sans lui, le moteur calcule les coordonnées aux sommets et les interpole, ce qui est faux pour toute formule non linéaire.
+  const block = new TextureBlock(name, true);
+  block.texture = texture as NonNullable<TextureBlock['texture']>;
+  block.disableLevelMultiplication = true;
+  uv.connectTo(block.uv);
+  return block.rgba;
+}
+export function vec2(x: Source, y: Source): Node {
+  const block = new VectorMergerBlock('vec2');
+  point(x).connectTo(block.x); point(y).connectTo(block.y);
+  return block.xyOut;
 }
 
 /** Écarte le fragment quand value < cutoff. À déclarer comme nœud de sortie du matériau. */

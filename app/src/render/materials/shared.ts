@@ -2,6 +2,7 @@
 import { Matrix, Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import type { Ark } from '../../model/index.ts';
 import type { Opening, Vec3 } from '../../app/contracts.ts';
+import type { OutsideLight } from './exterior-light.ts';
 
 /** Fautes volontaires, pour prouver que les contrôles de rendu savent échouer (outils/controler-rendu.mjs --panne). Un motif peut avoir la sienne, à son nom. */
 export type Fault = 'corps' | 'profil' | 'air' | 'secteur' | 'moteurs' | 'cables' | 'voiles' | 'cadrage' | 'decoupe' | 'couture' | 'avant' | 'tons' | 'portee' | 'fondu' | 'suiveuse' | (string & {});
@@ -25,6 +26,8 @@ export class SharedValues {
   readonly eye = new Vector3();
   /** Caméra dans le référentiel fixe. */
   readonly fixedEye = new Vector3();
+  /** Lumière du dehors et ciel ; null dans les contrôles de rendu qui n'en veulent pas. */
+  outside: OutsideLight | null = null;
   /** Secteur ouvert : longitude de départ et largeur, en degrés. Largeur nulle : rien n'est écarté. */
   sectorFrom = 0;
   sectorWidth = 0;

@@ -1,36 +1,62 @@
-// Fond d'étoiles : des points tirés au hasard, toujours les mêmes, immobiles dans le référentiel fixe. Il ne sert qu'à rendre lisibles
-// la rotation du corps et les mouvements de caméra ; ce n'est pas le ciel que l'on verrait de l'arche.
+// Les étoiles telles qu'on les voit de l'arche. Chacune garde sa place dans l'espace ; la carte graphique en tire, à chaque image, sa
+// direction et son éclat depuis l'endroit où est l'arche. Rien n'est renvoyé à la carte quand la date change, seulement quand on change de
+// voyage. Référence des calculs : `ark.outside().sky`, src/model/sky.ts. Étoiles : contenu/etoiles/.
 import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
 import { VertexBuffer } from '@babylonjs/core/Buffers/buffer.js';
 import type { Material } from '@babylonjs/core/Materials/material.js';
 import type { Scene } from '@babylonjs/core/scene.js';
-import { createRandom } from '../model/index.ts';
+import type { Destination } from '../app/contracts.ts';
+import { parseCatalogue, type CatalogueStar } from '../model/index.ts';
+import type { OutsideLight } from './materials/index.ts';
+import catalogueFile from '../../contenu/etoiles/etoiles.csv?url';
 
-const SEED = 20270101;
-/** Une étoile sur cent dépasse cet éclat ; il double quand leur nombre est divisé par 2,8 (sources réparties dans l'espace). */
-const BRIGHT = 0.9, SLOPE = 1 / 1.5, FAINTEST = 0.02;
-/** Rouge et bleu relatifs des étoiles les plus chaudes et les plus froides. */
-const WARMEST = [1, 0.82, 0.62] as const, COOLEST = [0.74, 0.86, 1] as const;
+export async function loadCatalogue(): Promise<CatalogueStar[]> {
+  const response = await fetch(catalogueFile);
+  if (!response.ok) throw new Error(`catalogue d'étoiles illisible : ${response.status}`);
+  return parseCatalogue(await response.text());
+}
+
 const CORNERS = [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const;
+/** Le fond du ciel : les six faces d'un cube, dont les coins sont des directions. */
+const CUBE = [0, 1, 2].flatMap((axis) => [-1, 1].map((sign) => CORNERS.map(([a, b]) => { const p = [0, 0, 0]; p[axis] = sign; p[(axis + 1) % 3] = a; p[(axis + 2) % 3] = b; return p; })));
 
-/** Un carré par étoile : sommets sur la direction, coins dans les coordonnées de texture, éclat dans la couleur. Le matériau leur donne leur taille. */
-export function createStars(scene: Scene, material: Material, count: number, brightness: number): Mesh {
-  const random = createRandom(SEED), directions = new Float32Array(12 * count), corners = new Float32Array(8 * count), colors = new Float32Array(12 * count), indices = new Uint32Array(6 * count);
-  for (let i = 0; i < count; i++) {
-    const x = 2 * random() - 1, a = 2 * Math.PI * random(), ring = Math.sqrt(1 - x * x), direction = [x, ring * Math.cos(a), ring * Math.sin(a)];
-    const power = brightness * Math.max(FAINTEST, Math.min(2, BRIGHT * (100 * Math.max(random(), 1e-6)) ** -SLOPE)), warmth = random();
-    for (let k = 0; k < 4; k++) for (let c = 0; c < 3; c++) {
-      directions[12 * i + 3 * k + c] = direction[c];
-      colors[12 * i + 3 * k + c] = power * (WARMEST[c] * warmth + COOLEST[c] * (1 - warmth));
-      if (c < 2) corners[8 * i + 2 * k + c] = CORNERS[k][c];
+export class StarField {
+  readonly mesh: Mesh;
+  private readonly catalogue: readonly CatalogueStar[];
+  private readonly light: OutsideLight;
+  private readonly places: Float32Array;
+  private readonly placed: VertexBuffer;
+  private destination: Destination | null = null;
+
+  /** Un carré par étoile : place dans les axes de l'arche (al), coins dans les coordonnées de texture, flux dans la couleur. */
+  constructor(scene: Scene, material: Material, catalogue: readonly CatalogueStar[], light: OutsideLight) {
+    this.catalogue = catalogue; this.light = light;
+    light.model.setFaint(light.model.sky.faintLuminance(catalogue));
+    const count = catalogue.length + 1, quads = count + CUBE.length, corners = new Float32Array(8 * quads), colors = new Float32Array(12 * quads), indices = new Uint32Array(6 * quads), places = this.places = new Float32Array(12 * quads);
+    // Flux et couleurs ne dépendent pas du voyage, sauf l'étoile visée, dont la documentation donne l'éclat : voir `aim`.
+    for (let i = 0; i < quads; i++) {
+      for (let k = 0; k < 4; k++) if (i < count) corners.set(CORNERS[k], 8 * i + 2 * k); else { places.set(CUBE[i - count][k], 12 * i + 3 * k); colors.set([1, 1, 1], 12 * i + 3 * k); }
+      indices.set([4 * i, 4 * i + 1, 4 * i + 2, 4 * i, 4 * i + 2, 4 * i + 3], 6 * i);
     }
-    indices.set([4 * i, 4 * i + 1, 4 * i + 2, 4 * i, 4 * i + 2, 4 * i + 3], 6 * i);
+    const mesh = this.mesh = new Mesh('etoiles', scene), engine = scene.getEngine();
+    this.placed = new VertexBuffer(engine, places, VertexBuffer.PositionKind, true, false, 3);
+    this.tinted = new VertexBuffer(engine, this.colors = colors, VertexBuffer.ColorKind, true, false, 3);
+    for (const buffer of [this.placed, this.tinted, new VertexBuffer(engine, corners, VertexBuffer.UVKind, false, false, 2)]) mesh.setVerticesBuffer(buffer);
+    mesh.setIndices(indices, 4 * quads);
+    mesh.material = material;
+    mesh.isPickable = false; mesh.alwaysSelectAsActiveMesh = true; mesh.doNotSyncBoundingInfo = true;
+    mesh.freezeWorldMatrix();
   }
-  const mesh = new Mesh('etoiles', scene), engine = scene.getEngine();
-  for (const [kind, data, size] of [[VertexBuffer.PositionKind, directions, 3], [VertexBuffer.UVKind, corners, 2], [VertexBuffer.ColorKind, colors, 3]] as const) mesh.setVerticesBuffer(new VertexBuffer(engine, data, kind, false, false, size));
-  mesh.setIndices(indices, 4 * count);
-  mesh.material = material;
-  mesh.isPickable = false; mesh.alwaysSelectAsActiveMesh = true; mesh.doNotSyncBoundingInfo = true;
-  mesh.freezeWorldMatrix();
-  return mesh;
+  private readonly tinted: VertexBuffer;
+  private readonly colors: Float32Array;
+
+  /** Tourne le ciel vers l'étoile visée. Sans effet si le voyage n'a pas changé. */
+  aim(destination: Destination): void {
+    if (destination === this.destination) return;
+    this.destination = destination;
+    this.light.model.sky.starsFor(this.catalogue, destination).forEach(({ position, flux, color }, i) => {
+      for (let k = 0; k < 4; k++) for (let c = 0; c < 3; c++) { this.places[12 * i + 3 * k + c] = position[c]; this.colors[12 * i + 3 * k + c] = flux * color[c]; }
+    });
+    this.placed.update(this.places); this.tinted.update(this.colors);
+  }
 }

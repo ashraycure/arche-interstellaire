@@ -30,6 +30,13 @@ describe('aucune cote en dur dans le modèle', () => {
     'model/obstacles.ts': { 10: 'pas d\'échantillonnage d\'un trajet', 16: 'segments du mât', 20: 'pas le long du profil d\'un fond' },
     'model/mesh.ts': { ...Object.fromEntries([9, 10, 11, 12, 13, 14, 15, 16].map((n) => [n, 'rangs d\'une matrice 4×4'])), 65535: 'plus grand indice sur 16 bits' },
     'model/petal-paving.ts': { 100: 'phases essayées pour le pavage', 256: 'réduction à chaque essai', 1000: 'essais au plus' },
+    'model/petal-paving.ts': { 100: 'phases essayées pour le pavage' },
+    'model/sky.ts': {
+      10: 'dix parsecs', 648000: 'secondes d\'arc par demi-tour', 1e5: 'éloignement d\'une étoile sans distance', 0.656: 'indice de couleur du Soleil', 4600: 'formule de Ballesteros', 0.92: 'formule de Ballesteros', 1.7: 'formule de Ballesteros', 0.62: 'formule de Ballesteros',
+      6500: 'blanc de l\'écran (K)', 683: 'lumens par watt', 285.4: 'sensibilité de l\'œil', 1e6: 'mètres en micromètres',
+    },
+    'model/corolla-glow.ts': { 40: 'colonnes de la table', 12: 'rangées de la table', 16: 'carreaux d\'un pétale' },
+    'model/exterior-light.ts': { 64: 'radiance la plus forte', 6.957e8: 'rayon du Soleil (m)', 50: 'une surface ne se fait pas d\'ombre (m)', 1e6: 'borne d\'un nombre en demi-précision' },
     'model/state.ts': { 12: 'midi, heure de départ' },
     'model/parts/propulsion.ts': Object.fromEntries([9, 10, 11, 12, 13, 14, 15, 16].map((n) => [n, 'rangs d\'un repère et de son quaternion'])),
     'model/parts/link-forms.ts': { 9: 'proportion d\'une forme', 10: 'proportion d\'une forme', 12: 'facettes, proportion d\'une forme', 16: 'proportion d\'une forme', 2000: 'une vitre se pose à tant près sur la peau' },
