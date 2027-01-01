@@ -35,6 +35,7 @@ Ce que les sources ne tranchent pas, ce que le projet a pris, et pourquoi. Rien 
 | Inclinaison | 45° quand la place le permet ; sinon elles se redressent | avec les cotes retenues, il ne reste que 370 m de paroi libre entre le Moyeu (1500 m) et le bout du tunnel (1900 m) ; sur la coupe de 2007, le Moyeu est plus court | `bride_inclinaison`, `paroi_marge` | anneaux de la cage plus écartés, ou Moyeu plus court |
 | Grosseur | 4,1 m de diamètre, racine 2,6 fois plus grosse | bois à 100 MPa, trois anneaux par côté | `bride_contrainte`, `bride_racine` | – |
 | Plaque | une longue lentille par tige et par côté | coupe de l'auteur | `plaque_*` | une par anneau |
+| Écorce | fibres allongées, gerçures sombres, sans relief de forme | au contact, une bride unie ne disait pas qu'elle est vivante | matière `bridle`, motif `stries` | – |
 | Couleur | bois clair | l'auteur les dit végétales ; le jaune de sa coupe est un code de couleur | `matieres/mat.yaml` | jaune d'or |
 
 ## Sphère des métaux
@@ -42,5 +43,6 @@ Ce que les sources ne tranchent pas, ce que le projet a pris, et pourquoi. Rien 
 | Sujet | Pris | Raison | Réglage | Autre possibilité |
 |---|---|---|---|---|
 | Aspect | blocs de 9 m en vrac autour d'un cœur, dans un filet | à 5 Mt pour 70 m de rayon, la masse volumique est de 3480 kg/m³ : ce n'est pas une boule pleine ; en micropesanteur un filet suffit | `lingot`, `filet_*` | boule lisse |
+| Surface des blocs | traces de sciage fines et peu marquées | blocs débités pour être stockés | matière `metal`, motif `stries` | métal brut de fonderie |
 | Ce qui la porte | un fût qui traverse la sphère et dépasse des deux côtés | la sphère va d'une pointe à l'autre : elle doit s'accrocher aux deux | `mandrin_rayon` | fût d'un seul côté |
 | Nœud des haubans de proue | le fût et la boule de la pointe sont prêts à les recevoir ; les câbles sont au lot B | – | – | – |

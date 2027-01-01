@@ -6,9 +6,9 @@ import { add, addScaled, clamp, createRandom, cross, DEG, distance, hashString, 
 import { east, longitudeQuaternion, polarPoint, radial } from '../frames.ts';
 import { eyeRadius } from '../follow.ts';
 import { frameQuaternion } from '../geometry.ts';
-import { ring, straight, type Builder, type InstanceSpec } from '../mesh.ts';
+import { ring, straight, type Builder, type InstanceSpec, type InstanceWriter } from '../mesh.ts';
 import { cableBetween, unitCable, type Detail, type PartMaker, type Workshop } from './part.ts';
-import { box, chamfered, mastProfile, sector, skin, tubeFrame, type CollarRank } from './mast-shapes.ts';
+import { box, chamfered, mastProfile, pebble, sector, skin, tubeFrame, type CollarRank } from './mast-shapes.ts';
 
 const SIDES = [1, -1] as const;
 const nameOf = (side: number): string => (side > 0 ? 'bow' : 'stern');
@@ -54,10 +54,11 @@ export function mastParts({ geometry, flip, drawing, detailReach }: Workshop, ma
   /** Demi-largeur d'un collier au droit de l'axe du tube. Au pied de la pointe, ses voisins le taillent en coin. */
   const wedgeOf = ({ radius }: CollarRank) => ({ base: radius * Math.tan(half) - draw('collier_jour') / 2, slope: Math.tan(half) });
   const collarReach = (rank: CollarRank): number => (rank.tip ? Math.min(collarHalf, wedgeOf(rank).base) : collarHalf);
-  const collarShape = (rank: CollarRank | null) => (b: Builder): void => {
+  const collarShape = (rank: CollarRank | null) => (b: Builder, d: Detail): void => {
     const section = chamfered(collarHalf, draw('collier_angle') * 2 * collarHalf, rank ? wedgeOf(rank) : undefined), step = draw('collier_epaulement') * collarLength, x = collarLength / 2;
     const at = (place: number, part: number): Vec3[] => section.map(([y, z]) => [place, y * part, z * part]), foot = tubeRadius / collarHalf * 1.05;
-    skin(b, [at(-x, foot), at(step - x, 1), at(x - step, 1), at(x, foot)], [0, 0, 0]);
+    // En qualité « bas », sans ses épaulements.
+    skin(b, d.scaled(4) > 2 ? [at(-x, foot), at(step - x, 1), at(x - step, 1), at(x, foot)] : [at(-x, 1), at(x, 1)], [0, 0, 0]);
   };
   const collarInstances = (ranks: readonly CollarRank[]) => ({ list: (): InstanceSpec[] => SIDES.flatMap((side) => ranks.flatMap((rank, i) => Array.from({ length: beams }, (_, k) => {
     const frame = tubeFrame(side, rank, beamLongitude(k));
@@ -72,7 +73,10 @@ export function mastParts({ geometry, flip, drawing, detailReach }: Workshop, ma
     return [addScaled(a, way, inset), addScaled(z, way, -inset)];
   }) })));
   /** De loin, une nappe est une bande plate ; de près, elle disparaît entre ses câbles. */
-  const bandShape = (b: Builder): void => { for (let k = 0; k < bands; k++) box(b, [1 / 2, bandPlace(k), 0], [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [1 / 2, (perBand - 1 / 2) * ropeRadius, ropeRadius / 2], false); };
+  const bandShape = (b: Builder): void => { for (let k = 0; k < bands; k++) for (const s of SIDES) {
+    const y = bandPlace(k), w = (perBand - 1 / 2) * ropeRadius, z = s * ropeRadius / 2;
+    b.polygon([[0, y - w, z], [1, y - w, z], [1, y + w, z], [0, y + w, z]], [0, 0, s]);
+  } };
   const bandInstances = (): InstanceSpec[] => gaps.flatMap(({ x, ends }) => ends.map(([a, z], k) => {
     const X = normalize(sub(z, a)), Y: Vec3 = [1, 0, 0];
     return { id: `${x}-${k}`, anchor: a, quaternion: frameQuaternion({ position: a, X, Y, Z: cross(X, Y) }), scale: [distance(a, z), 1, 1] as Vec3 };
@@ -80,6 +84,20 @@ export function mastParts({ geometry, flip, drawing, detailReach }: Workshop, ma
   // Les câbles un par un : préparés ici, recopiés quand la caméra change de rang.
   const ropeReach = detailReach(2 * ropeRadius), ropesPerRank = beams * bands * perBand, rankStep = L / (regular.length + 1);
   const ropes = gaps.map(({ ends }) => ends.flatMap(([a, z]) => Array.from({ length: bands * perBand }, (_, k) => { const shift: Vec3 = [ropePlace(Math.floor(k / perBand), k % perBand), 0, 0]; return cableBetween('', add(a, shift), add(z, shift), ropeRadius); })));
+
+  /** Cerclage des rangs à moins de `reach` mètres de l'œil. */
+  const nearRopes = (out: InstanceWriter, eye: ArrayLike<number>, reach: number): void => {
+    for (let g = 0; g < gaps.length; g++) {
+      if (Math.hypot(eye[0] - gaps[g].x, Math.max(0, eyeRadius(eye) - gaps[g].radius)) > reach + rankStep / 8) continue;
+      const list = ropes[g];
+      for (let k = 0; k < list.length; k++) { const p = list[k].anchor!, q = list[k].quaternion!, s = list[k].scale!; out.add(p[0], p[1], p[2], q[0], q[1], q[2], q[3], s[0], s[1], s[2]); }
+    }
+  };
+  /**
+   * Âme d'un câble : le même cylindre, opaque et un peu plus fin. Les pièces fines sont transparentes et se dessinent dans l'ordre de leur
+   * liste : sans elle, un câble lointain passe par-dessus un câble proche. Inutile de loin, où l'on ne voit plus lequel est devant.
+   */
+  const core = draw('ame_rayon'), coreReach = detailReach(2 * ropeRadius * draw('ame_portee')), coreShape = { fill: (b: Builder, d: Detail): void => b.tube([0, 0, 0], [1, 0, 0], core, core, Math.max(3, d.count('cableSides'))) };
 
   // ─── Pointes ──────────────────────────────────────────────────────────────────────────────────────────────────
   const clevises = n('cables.haubans_corolle_nombre'), lug = draw('chape_longueur') * nodeRadius;
@@ -142,12 +160,12 @@ export function mastParts({ geometry, flip, drawing, detailReach }: Workshop, ma
       return { id, anchor, quaternion, scale: [distance(from, to) / bridleLength, 1, 1] as Vec3 };
     });
   })));
-  /** Bois noueux, qui s'épaissit en racine à l'ancrage. Dessinée à une longueur moyenne : chaque exemplaire s'y étire à peine. */
+  /** Bois noueux, qui s'épaissit en racine à l'ancrage. L'écorce se replie en deux autour d'elle, et se rejoint sans couture. Dessinée à une longueur moyenne : chaque exemplaire s'y étire à peine. */
   function bridle(b: Builder, d: Detail): void {
-    const sides = d.scaled(draw('bride_cotes'), 6), rings = d.scaled(draw('bride_anneaux'), 6), start = b.count;
+    const sides = d.scaled(draw('bride_cotes'), 5), rings = d.scaled(draw('bride_anneaux'), 4), start = b.count;
     for (let k = 0; k <= rings; k++) for (let s = 0; s <= sides; s++) {
       const t = k / rings, a = 2 * Math.PI * s / sides, root = smoothstep(0.6, 1, t), r = bridleRadius * (1 + (draw('bride_racine') - 1) * root * root) * (1 + 0.08 * Math.cos(3 * a + 7 * t) + 0.05 * Math.cos(2 * a - 5 * t));
-      b.vertex([t * bridleLength, Math.cos(a) * r, Math.sin(a) * r], [0, Math.cos(a), Math.sin(a)], [a * bridleRadius, t * bridleLength]);
+      b.vertex([t * bridleLength, Math.cos(a) * r, Math.sin(a) * r], [0, Math.cos(a), Math.sin(a)], [Math.min(a, 2 * Math.PI - a) * bridleRadius, t * bridleLength]);
     }
     b.grid(start, rings, sides);
     b.smoothNormals((v) => { const p = b.position(v); return [0, p[1], p[2]]; });
@@ -161,7 +179,7 @@ export function mastParts({ geometry, flip, drawing, detailReach }: Workshop, ma
     const random = createRandom(hashString('metal-sphere')), around = Math.max(12, d.count('sphereAround') / 2), turn = Math.PI * (3 - Math.sqrt(5)), core = R - 0.8 * ingot;
     // En qualité moindre : moins de blocs, plus gros.
     const count = d.scaled(blocks, 8), size = ingot * Math.sqrt(blocks / count);
-    b.ellipsoid([0, 0, 0], [core, core, core], around, Math.ceil(around / 2));
+    pebble(b, [core, core, core], around, Math.ceil(around / 2));
     for (let k = 0; k < count; k++) {
       const c = 1 - 2 * k / (count - 1), s = Math.sqrt(Math.max(0, 1 - c * c)), a = k * turn, out: Vec3 = [c, s * Math.cos(a), s * Math.sin(a)];
       const first = normalize(cross(out, Math.abs(c) < 0.9 ? [1, 0, 0] : [0, 1, 0])), other = cross(out, first), yaw = random() * Math.PI, u = add(scale(first, Math.cos(yaw)), scale(other, Math.sin(yaw)));
@@ -171,7 +189,7 @@ export function mastParts({ geometry, flip, drawing, detailReach }: Workshop, ma
       box(b, scale(out, top - ingot / 2), [out, u, cross(out, u)], [ingot / 2, wide, deep]);
     }
   }
-  const smoothPile = (b: Builder, d: Detail): void => { const around = Math.max(12, d.count('sphereAround')), r = R - ingot / 4; b.ellipsoid([0, 0, 0], [r, r, r], around, Math.ceil(around / 2)); };
+  const smoothPile = (b: Builder, d: Detail): void => { const around = Math.max(12, d.count('sphereAround')), r = R - ingot / 4; pebble(b, [r, r, r], around, Math.ceil(around / 2)); };
   const spherePlace = { on: ['flip'] as const, list: (state: ArkState) => [{ id: 'metal-sphere', anchor: flip.spherePosition(state.flip) }] };
   const netRadius = draw('filet_cable'), netR = R + netRadius, meridians = draw('filet_mailles') * n('arche.symetrie'), rows = draw('filet_rangs'), arcs = draw('filet_segments'), shaft = draw('mandrin_rayon') * R;
   /** Une maille du filet, du fût au fût, et sa part des parallèles ; le reste s'en déduit par un tour. */
@@ -192,13 +210,11 @@ export function mastParts({ geometry, flip, drawing, detailReach }: Workshop, ma
     make({ id: 'mast-bands', element: 'mat', frame: 'fixed', material: 'mast-cable', shape: { fill: bandShape }, placement: { list: bandInstances } }),
     make({
       id: 'mast-ropes', element: 'mat', frame: 'fixed', material: 'mast-cable', thin: { radius: ropeRadius }, shape: { fill: unitCable },
-      placement: { follow: { step: rankStep / 8, most: ropesPerRank * (Math.ceil(2 * ropeReach / rankStep) + 2), place(out, eye) {
-        for (let g = 0; g < gaps.length; g++) {
-          if (Math.hypot(eye[0] - gaps[g].x, Math.max(0, eyeRadius(eye) - gaps[g].radius)) > ropeReach + rankStep / 8) continue;
-          const list = ropes[g];
-          for (let k = 0; k < list.length; k++) { const p = list[k].anchor!, q = list[k].quaternion!, s = list[k].scale!; out.add(p[0], p[1], p[2], q[0], q[1], q[2], q[3], s[0], s[1], s[2]); }
-        }
-      } } },
+      placement: { follow: { step: rankStep / 8, most: ropesPerRank * (Math.ceil(2 * ropeReach / rankStep) + 2), place: (out, eye) => nearRopes(out, eye, ropeReach) } },
+    }),
+    make({
+      id: 'mast-rope-cores', element: 'mat', frame: 'fixed', material: 'mast-cable', shape: coreShape,
+      placement: { follow: { step: rankStep / 8, most: ropesPerRank * (Math.ceil(2 * coreReach / rankStep) + 2), place: (out, eye) => nearRopes(out, eye, coreReach) } },
     }),
     make({
       id: 'mast-nodes', element: 'mat', frame: 'fixed', material: 'mast-fitting',
@@ -218,10 +234,11 @@ export function mastParts({ geometry, flip, drawing, detailReach }: Workshop, ma
       shape: { fill: (b, d) => { for (const s of SIDES) b.lathe(Array.from({ length: d.count('cableSides') * 2 + 1 }, (_, k) => { const a = Math.PI * k / d.count('cableSides'), c = Math.cos(a), w = Math.sin(a); return { x: bearingX + s * ringAt + c * ringThickness, r: ringRadius + w * ringThickness, nx: c, nr: w }; }), draw('bague_segments') * rods); } },
     }),
     make({ id: 'bearing-ties', element: 'palier', frame: 'body', material: 'mast-cable', thin: { radius: tieRadius }, shape: { fill: unitCable }, placement: { list: ties } }),
+    make({ id: 'bearing-tie-cores', element: 'palier', frame: 'body', material: 'mast-cable', smallest: 2 * tieRadius * draw('ame_portee'), shape: coreShape, placement: { list: ties } }),
     make({ id: 'wall-bridles', element: 'cage_ecureuil', frame: 'body', material: 'bridle', shape: { fill: bridle }, placement: { list: () => bridles } }),
     make({
       id: 'bridle-plates', element: 'cage_ecureuil', frame: 'body', material: 'bridle',
-      shape: { fill: (b, d) => b.ellipsoid([0, 0, 0], [(farthest - nearest) / 2 + draw('paroi_marge') * 0.8, plateDepth, draw('plaque_largeur') * bridleRadius], Math.max(12, d.count('dishSides')), 8) },
+      shape: { fill: (b, d) => pebble(b, [(farthest - nearest) / 2 + draw('paroi_marge') * 0.8, plateDepth, draw('plaque_largeur') * bridleRadius], Math.max(12, d.count('dishSides')), d.scaled(8)) },
       placement: { list: () => SIDES.flatMap((side) => Array.from({ length: rods }, (_, k) => { const lon = 360 * k / rods; return { id: `${nameOf(side)}-${k}`, anchor: polarPoint(side * (nearest + farthest) / 2, size.neckRadius, lon), quaternion: longitudeQuaternion(lon) }; })) },
     }),
     make({ id: 'metal-sphere', element: 'sphere_metaux', frame: 'fixed', material: 'metal', shape: { fill: pile, coarser: [{ loses: ingot, fill: smoothPile }] }, placement: spherePlace }),

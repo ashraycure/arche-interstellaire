@@ -11,6 +11,7 @@ import { panels } from './panels.ts';
 import { ridges } from './ridges.ts';
 import { veil } from './veil.ts';
 import { strands } from './strands.ts';
+import { streaks } from './streaks.ts';
 import { winding } from './winding.ts';
 
 export const PATTERNS: readonly AnyPattern[] = [
@@ -25,6 +26,7 @@ export const PATTERNS: readonly AnyPattern[] = [
   ridges,
   veil,
   strands,
+  streaks,
   winding,
 ];
 

@@ -15,11 +15,11 @@ const grey = (v) => linear([v, v, v]);
 export async function controler({ call, mode, fault }) {
   const width = 800, height = 600;
   // D'abord sans suiveuse : elles envoient leurs matrices à chaque pas de la caméra, et l'on compte ici les envois des autres.
-  await call('open', { mode, plain: true, fault, width, height, samples: ['essai-fil', 'essai-portee', 'essai-niveaux'] });
+  await call('open', { mode, plain: true, fault, width, height, samples: ['essai-fil', 'essai-croix', ...(fault === 'croisement' ? [] : ['essai-croix-ame']), 'essai-portee', 'essai-niveaux'] });
   const samples = await call('sampleSizes'), full = lambert(normal), started = await call('programs');
 
   // 1. Pièce à portée : elle entre à sa portée, comptée depuis sa sphère, et ne sort qu'une marge plus loin. Mêmes distances à chaque passage.
-  const { reach, wire, levels, row, ring, grain, volume, raised } = samples, { hysteresis, fadeFrom } = ark.data.content.representation.details, far = ark.detailReach(reach.smallest), radius = reach.side / Math.SQRT2;
+  const { reach, wire, crossed, levels, row, ring, grain, volume, raised } = samples, { hysteresis, fadeFrom } = ark.data.content.representation.details, far = ark.detailReach(reach.smallest), radius = reach.side / Math.SQRT2;
   let wrong = 0;
   for (const [share, seen] of [[1.2, false], [1 + hysteresis / 2, false], [0.99, true], [1 + hysteresis / 2, true], [1 + hysteresis * 1.2, false], [0.99, true]]) {
     await call('read', facing(reach.at, far * share + radius), {});
@@ -36,6 +36,10 @@ export async function controler({ call, mode, fault }) {
   // sa section a huit côtés et non un cercle, d'où une limite large.
   const flank = 0.8, n = addScaled(addScaled([0, 0, 0], normal, Math.sqrt(1 - flank * flank)), Z, flank), [over] = await call('read', facing(addScaled(reach.at, normal, wire.above), 20, 1, 0, wire.aside + flank * wire.radius), {});
   report('fil devant une pièce qui se fond', gap(over, grey(lambert(n))), 15, ` ; lu ${over[0]}, la pièce seule : ${grey(full)[0].toFixed(0)}`);
+
+  // Deux fils croisés, celui de devant rangé le premier : au croisement, on lit son flanc ; si l'autre le recouvre, on lit la crête de celui-ci.
+  const [front] = await call('read', facing(addScaled(crossed.at, normal, crossed.above), 20, 1, 0, flank * crossed.radius), {}), [crest] = await call('read', facing(crossed.at, 20, 1, 0, 1), {});
+  report('deux câbles croisés et leur âme, celui de devant', gap(front, grey(lambert(n))), 15, ` ; lu ${front[0]}, la crête de l'autre : ${crest[0]}`);
 
   // 2. Niveaux de détail : le bon maillage à chaque distance, dans les deux sens, sans rien créer ni envoyer.
   const before = await call('transfers'), [first, second] = levels.loses.map((size) => ark.detailReach(size)), triangles = levels.cells.map((n) => 2 * n * n), span = levels.side / Math.SQRT2, faces = [];

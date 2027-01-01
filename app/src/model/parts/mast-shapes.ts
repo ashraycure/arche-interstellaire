@@ -70,10 +70,13 @@ export function tubeFrame(side: number, { at, radius, slope }: Pick<CollarRank, 
 }
 
 // ─── Volumes ────────────────────────────────────────────────────────────────────────────────────────────────────
+const SHIFT = 7;
 /** Face plane, tournée à l'opposé de `inside`. */
 export function facet(b: Builder, points: readonly Vec3[], inside: Vec3): void {
-  const normal = normalize(cross(sub(points[1], points[0]), sub(points[2], points[0])));
-  b.polygon(points, dot(normal, sub(points[0], inside)) < 0 ? scale(normal, -1) : normal);
+  const [first, second] = points, normal = normalize(cross(sub(second, first), sub(points[2], first))), along = normalize(sub(second, first)), across = cross(normal, along);
+  // Coordonnées en mètres dans le plan de la face, décalées par sa place : deux faces voisines ne montrent pas le même dessin.
+  const shift = SHIFT * (first[0] + first[1] + first[2]);
+  b.polygon(points, dot(normal, sub(first, inside)) < 0 ? scale(normal, -1) : normal, points.map((p): Point2 => [dot(sub(p, first), across) + shift, dot(sub(p, first), along) + shift]));
 }
 /** Volume à facettes tendu entre des sections de même nombre de points, fermé aux deux bouts, sauf s'ils sont cachés dans d'autres pièces. */
 export function skin(b: Builder, sections: readonly (readonly Vec3[])[], inside: Vec3, closed = true): void {
@@ -84,6 +87,15 @@ export function skin(b: Builder, sections: readonly (readonly Vec3[])[], inside:
 export function box(b: Builder, center: Vec3, [X, Y, Z]: readonly [Vec3, Vec3, Vec3], [hx, hy, hz]: Vec3, closed = true): void {
   const at = (x: number, y: number, z: number): Vec3 => add(center, add(scale(X, x * hx), add(scale(Y, y * hy), scale(Z, z * hz))));
   skin(b, [-1, 1].map((x) => [at(x, -1, -1), at(x, 1, -1), at(x, 1, 1), at(x, -1, 1)]), center, closed);
+}
+/** Ellipsoïde dont les coordonnées sont des mètres, vus à plat le long de X et de Z : pour un motif étiré le long de X. */
+export function pebble(b: Builder, [a, h, c]: Vec3, around: number, rows: number): void {
+  const start = b.count;
+  for (let k = 0; k <= rows; k++) for (let s = 0; s <= around; s++) {
+    const t = Math.PI * k / rows, p = 2 * Math.PI * s / around, d: Vec3 = [Math.sin(t) * Math.cos(p), Math.cos(t), Math.sin(t) * Math.sin(p)];
+    b.vertex([d[0] * a, d[1] * h, d[2] * c], normalize([d[0] / a, d[1] / h, d[2] / c]), [d[2] * c, d[0] * a]);
+  }
+  b.grid(start, rows, around);
 }
 export type Point2 = readonly [number, number];
 /** Carré aux angles abattus, de demi-côté `half`. `wedge` : demi-largeur permise à cette hauteur, quand les voisins serrent. */
