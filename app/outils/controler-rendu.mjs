@@ -1,6 +1,6 @@
 // Contrôles chiffrés du rendu, dans les deux modes, sans fenêtre : ce que l'écran montre contre les formules de référence du modèle.
 //
-//   npm run controler-rendu [-- --rendu webgl2|webgpu] [--sans-images] [--panne corps|profil|air|bourrelets|secteur|moteurs|cables|voiles|cadrage|decoupe|avant|tons]
+//   npm run controler-rendu [-- --rendu webgl2|webgpu] [--sans-images] [--panne corps|profil|air|bourrelets|secteur|moteurs|cables|voiles|cadrage|decoupe|couture|avant|tons]
 //
 // Code de sortie 1 si un contrôle dépasse sa limite. --panne introduit une faute volontaire : le contrôle concerné doit alors échouer.
 // Surfaces de mesure : plaques blanches et mates, posées là où la référence est connue exactement, et pièces réelles de l'arche.
@@ -205,6 +205,15 @@ async function checkChrome(call, fault) {
   report('découpe : étoiles absentes ou arche loin du bord', under.lit > 20 && beside.worst > 50 ? 0 : 1, 0);
   const inside = { position: polarPoint(-2000, 2500, 40), target: polarPoint(3000, 3500, 60), up: inward(40), fov: 60, frame: 'body' }, within = await call('compare', inside, behind, { date: 0 }, [0, 0, insets.left, height]);
   report('dedans, part noire sous le panneau', 1 - within.lit / insets.left / height, 0.02);
+
+  // Couture : sous le panneau, le ciel de l'habillage dans la proportion demandée ; à côté, une bande de 90 pixels qui s'efface vers l'image.
+  const columns = [20, 120, 230, 245, 262, 285, 310, 328, 340, 500], rows = [0.35, 0.5, 0.65], spots = columns.flatMap((x) => rows.map((y) => [(x + 0.5) / width, y])), space = [3, 6, 10];
+  const plainView = await call('read', inside, { date: 0 }, spots);
+  await call('setSeam', 0.8, 0.6);
+  const sewn = await call('read', inside, { date: 0 }, spots);
+  await call('setSeam', 0, 0);
+  const share = (x) => (x < insets.left ? 0.6 : 0.8 * Math.max(0, 1 - (x + 0.5 - insets.left) / 90));
+  report('couture au bord du panneau, pire écart sur trente points', Math.max(...sewn.map((levels, i) => gap(levels, plainView[i].map((v, k) => v + (space[k] - v) * share(columns[Math.floor(i / rows.length)]))))), 1.5, ` ; niveau le plus clair ${Math.max(...plainView.flat())}`);
 
   // 3. Les ancrages visibles sont dans la zone libre, et la souris y désigne bien l'élément. Exceptions : un câble qui passe devant ne cache
   // pas un point, une toile presque transparente laisse désigner ce qu'il y a derrière, et

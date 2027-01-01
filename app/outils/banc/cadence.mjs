@@ -12,12 +12,16 @@
 //   avec des dizaines de millisecondes de retard.
 // Ces attentes occupent le fil principal et faussent les compteurs du navigateur : `callbacks` chronomètre à part le
 // travail de la page dans ses rappels d'image, attente exclue.
-// Un requestAnimationFrame où rien ne change à l'écran retombe à 60 par seconde, même débridé. Une image WebGPU retenue
-// part hors du rappel : `touchPage` change alors un pixel de la page, pour que le rappel suivant vienne sans délai.
+// `log` garde quatre instants par image, dans un tableau réservé d'avance pour ne rien allouer : rappel du navigateur, départ de l'image
+// (attente de la carte finie), fin du travail de la page, fin du marquage. Le banc en tire de quoi est fait un intervalle trop long.
+// Un requestAnimationFrame où rien ne change à l'écran retombe à 60 par seconde, même débridé. Or le
+// navigateur ne voit pas toujours à temps qu'une image WebGPU a changé, qu'elle parte hors du rappel ou non : des images de 16 à 18 ms, où
+// ni la page ni la carte ne travaillaient, venaient de là. `touchPage` change un pixel de la page à chaque image WebGPU.
 export function installFrameGate(maxPending) {
   const markers = new Map(); // contexte WebGL 2 → témoins de ses dernières images
   const devices = new Map(); // appareil WebGPU → promesses de ses dernières images
-  const gate = { frames: 0, waited: 0, callbacks: 0 }; // images ; attente de la carte et travail de la page, en ms
+  // images ; attente de la carte et travail de la page, en ms ; instants des images (quatre par image)
+  const gate = { frames: 0, waited: 0, callbacks: 0, log: new Float64Array(4 * 400000) };
   Object.defineProperty(window, '__gate', { value: gate });
 
   for (const type of [window.HTMLCanvasElement, window.OffscreenCanvas]) {
@@ -101,8 +105,9 @@ export function installFrameGate(maxPending) {
   let nextId = 1;
   let armed = false;
 
+  let called = 0;
   function run(now) {
-    gate.frames++;
+    const row = 4 * gate.frames++;
     armed = false;
     const start = performance.now();
     const due = callbacks;
@@ -110,8 +115,10 @@ export function installFrameGate(maxPending) {
     for (const callback of due.values()) {
       try { callback(now); } catch (error) { reportError(error); }
     }
-    gate.callbacks += performance.now() - start;
+    const worked = performance.now();
+    gate.callbacks += worked - start;
     markFrame();
+    gate.log[row] = called; gate.log[row + 1] = start; gate.log[row + 2] = worked; gate.log[row + 3] = performance.now();
   }
 
   const channel = new MessageChannel();
@@ -139,6 +146,7 @@ export function installFrameGate(maxPending) {
   }
 
   function tick() {
+    called = performance.now();
     const blocked = blockOnWebgl();
     gate.waited += blocked;
     // Images d'avant les `maxPending` dernières : si l'une n'est pas finie, attendre la plus récente d'entre elles.
@@ -147,7 +155,8 @@ export function installFrameGate(maxPending) {
       while (pending.length && pending[0].done) pending.shift();
       if (pending.length >= maxPending) late.push(pending[pending.length - maxPending]);
     }
-    if (late.length) { touchPage(); waiting = late; waitStart = performance.now(); channel.port2.postMessage(0); }
+    if (devices.size) touchPage();
+    if (late.length) { waiting = late; waitStart = performance.now(); channel.port2.postMessage(0); }
     // Toujours la même horloge que ci-dessus : mêler l'heure du navigateur et celle-ci faussait les intervalles de quelques millisecondes.
     else run(performance.now());
   }

@@ -1,0 +1,1992 @@
+{
+ "date": "2027-01-01",
+ "campagne_complete": false,
+ "note": "Essais courts sur des tronçons ; aucun passage du parcours entier. Seules les plus longues images de chaque essai sont reportées. Série 2 de cpu4 : banc corrigé ; série 1 : banc d'avant.",
+ "machine": {
+  "processeur": "AMD Ryzen 9 5900X 12-Core Processor",
+  "systeme": "win32 10.0.26300"
+ },
+ "essais": [
+  {
+   "regime": "4k",
+   "mode": "webgl2",
+   "de_s": 10.5,
+   "a_s": 14,
+   "variante": "couture avec transition",
+   "passages": [
+    {
+     "ips": 965,
+     "autre_charge_moyenne_pct": 30.3,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 12.082,
+       "ms": 52
+      },
+      {
+       "instant_s": 12.655,
+       "ms": 52
+      }
+     ]
+    },
+    {
+     "ips": 1058,
+     "autre_charge_moyenne_pct": 13.3,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 12.66,
+       "ms": 55
+      },
+      {
+       "instant_s": 12.086,
+       "ms": 51
+      }
+     ]
+    },
+    {
+     "ips": 1094,
+     "autre_charge_moyenne_pct": 10,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 12.655,
+       "ms": 49
+      },
+      {
+       "instant_s": 12.056,
+       "ms": 35
+      }
+     ]
+    },
+    {
+     "ips": 1070,
+     "autre_charge_moyenne_pct": 11.9,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 12.646,
+       "ms": 40
+      },
+      {
+       "instant_s": 12.057,
+       "ms": 35
+      }
+     ]
+    },
+    {
+     "ips": 1213,
+     "autre_charge_moyenne_pct": 10.3,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 12.053,
+       "ms": 34
+      },
+      {
+       "instant_s": 12.637,
+       "ms": 33
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "regime": "4k",
+   "mode": "webgl2",
+   "de_s": 10.5,
+   "a_s": 14,
+   "variante": "sans couture",
+   "passages": [
+    {
+     "ips": 1118,
+     "autre_charge_moyenne_pct": 8.6,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 12.024,
+       "ms": 18
+      }
+     ]
+    },
+    {
+     "ips": 1093,
+     "autre_charge_moyenne_pct": 12.2,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 12.024,
+       "ms": 17
+      }
+     ]
+    },
+    {
+     "ips": 1114,
+     "autre_charge_moyenne_pct": 7.2,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 12.022,
+       "ms": 16
+      }
+     ]
+    },
+    {
+     "ips": 1189,
+     "autre_charge_moyenne_pct": 14.4,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 12.015,
+       "ms": 10
+      }
+     ]
+    },
+    {
+     "ips": 1225,
+     "autre_charge_moyenne_pct": 9.8,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 12.014,
+       "ms": 9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "regime": "4k",
+   "mode": "webgl2",
+   "de_s": 10.5,
+   "a_s": 14,
+   "variante": "couture sans transition",
+   "passages": [
+    {
+     "ips": 1079,
+     "autre_charge_moyenne_pct": 20.2,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 12.026,
+       "ms": 19
+      }
+     ]
+    },
+    {
+     "ips": 1124,
+     "autre_charge_moyenne_pct": 11.3,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 11.769,
+       "ms": 25
+      },
+      {
+       "instant_s": 12.028,
+       "ms": 21
+      }
+     ]
+    },
+    {
+     "ips": 1127,
+     "autre_charge_moyenne_pct": 9.2,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 10.82,
+       "ms": 31
+      },
+      {
+       "instant_s": 12.028,
+       "ms": 22
+      }
+     ]
+    },
+    {
+     "ips": 1196,
+     "autre_charge_moyenne_pct": 11.3,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 12.017,
+       "ms": 11
+      }
+     ]
+    },
+    {
+     "ips": 1218,
+     "autre_charge_moyenne_pct": 11.7,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 12.016,
+       "ms": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "regime": "4k",
+   "mode": "webgpu",
+   "de_s": 10.5,
+   "a_s": 14,
+   "variante": "couture avec transition",
+   "passages": [
+    {
+     "ips": 707,
+     "autre_charge_moyenne_pct": 17.5,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 12.076,
+       "ms": 52
+      }
+     ]
+    },
+    {
+     "ips": 765,
+     "autre_charge_moyenne_pct": 10.3,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 12.072,
+       "ms": 57
+      }
+     ]
+    },
+    {
+     "ips": 747,
+     "autre_charge_moyenne_pct": 11,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 12.069,
+       "ms": 53
+      }
+     ]
+    },
+    {
+     "ips": 755,
+     "autre_charge_moyenne_pct": 10.4,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 12.066,
+       "ms": 51
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "regime": "4k",
+   "mode": "webgpu",
+   "de_s": 10.5,
+   "a_s": 14,
+   "variante": "sans couture",
+   "passages": [
+    {
+     "ips": 758,
+     "autre_charge_moyenne_pct": 13.5,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 12.028,
+       "ms": 21
+      }
+     ]
+    },
+    {
+     "ips": 780,
+     "autre_charge_moyenne_pct": 9.6,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 10.526,
+       "ms": 18
+      }
+     ]
+    },
+    {
+     "ips": 779,
+     "autre_charge_moyenne_pct": 10.5,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 12.024,
+       "ms": 18
+      }
+     ]
+    },
+    {
+     "ips": 757,
+     "autre_charge_moyenne_pct": 10.9,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 12.03,
+       "ms": 20
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "regime": "4k",
+   "mode": "webgpu",
+   "de_s": 1,
+   "a_s": 3.2,
+   "variante": "corrigé : couture dessinée par le rendu",
+   "passages": [
+    {
+     "ips": 769,
+     "autre_charge_moyenne_pct": 13.4,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 2.029,
+       "ms": 19
+      }
+     ]
+    },
+    {
+     "ips": 741,
+     "autre_charge_moyenne_pct": 17,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 2.02,
+       "ms": 15
+      }
+     ]
+    },
+    {
+     "ips": 910,
+     "autre_charge_moyenne_pct": 17.7,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 2.018,
+       "ms": 14
+      }
+     ]
+    },
+    {
+     "ips": 1001,
+     "autre_charge_moyenne_pct": 11,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 2.023,
+       "ms": 19
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "regime": "4k",
+   "mode": "webgl2",
+   "de_s": 1,
+   "a_s": 3.2,
+   "variante": "corrigé : couture dessinée par le rendu",
+   "passages": [
+    {
+     "ips": 549,
+     "autre_charge_moyenne_pct": 64.1,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 2.024,
+       "ms": 12
+      }
+     ]
+    },
+    {
+     "ips": 465,
+     "autre_charge_moyenne_pct": 64.2,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 2.027,
+       "ms": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "regime": "4k",
+   "mode": "webgpu",
+   "de_s": 1,
+   "a_s": 3.2,
+   "variante": "code de départ, à la suite des précédents",
+   "passages": [
+    {
+     "ips": 540,
+     "autre_charge_moyenne_pct": 56.6,
+     "images_de_plus_de_8_ms": [
+      {
+       "instant_s": 2.08,
+       "ms": 56
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "cpu4": [
+  {
+   "regime": "cpu4",
+   "mode": "webgpu",
+   "serie": 1,
+   "code": "fin de P2",
+   "de_s": 0,
+   "a_s": 30,
+   "ips": 78,
+   "travail_ms": 9.3,
+   "autre_charge_moyenne_pct": 54.3,
+   "autre_charge_pointe_pct": 71.6
+  },
+  {
+   "regime": "cpu4",
+   "mode": "webgpu",
+   "serie": 1,
+   "code": "fin de P2",
+   "de_s": 46,
+   "a_s": 76,
+   "ips": 190,
+   "travail_ms": 3.91,
+   "autre_charge_moyenne_pct": 14.7,
+   "autre_charge_pointe_pct": 24.8
+  },
+  {
+   "regime": "cpu4",
+   "mode": "webgpu",
+   "serie": 1,
+   "code": "départ P3",
+   "de_s": 0,
+   "a_s": 30,
+   "ips": 231,
+   "travail_ms": 2.63,
+   "autre_charge_moyenne_pct": 14.9,
+   "autre_charge_pointe_pct": 22.3
+  },
+  {
+   "regime": "cpu4",
+   "mode": "webgpu",
+   "serie": 1,
+   "code": "départ P3",
+   "de_s": 46,
+   "a_s": 76,
+   "ips": 165,
+   "travail_ms": 4.68,
+   "autre_charge_moyenne_pct": 20.4,
+   "autre_charge_pointe_pct": 29.5
+  },
+  {
+   "regime": "cpu4",
+   "mode": "webgpu",
+   "serie": 2,
+   "code": "fin de P2",
+   "de_s": 0,
+   "a_s": 30,
+   "ips": 309,
+   "travail_ms": 2.2,
+   "autre_charge_moyenne_pct": 13.3,
+   "autre_charge_pointe_pct": 19.2
+  },
+  {
+   "regime": "cpu4",
+   "mode": "webgpu",
+   "serie": 2,
+   "code": "fin de P2",
+   "de_s": 46,
+   "a_s": 76,
+   "ips": 45,
+   "travail_ms": 17.01,
+   "autre_charge_moyenne_pct": 70.5,
+   "autre_charge_pointe_pct": 92.4
+  },
+  {
+   "regime": "cpu4",
+   "mode": "webgpu",
+   "serie": 2,
+   "code": "départ P3",
+   "de_s": 0,
+   "a_s": 30,
+   "ips": 243,
+   "travail_ms": 2.86,
+   "autre_charge_moyenne_pct": 14.1,
+   "autre_charge_pointe_pct": 40.7
+  },
+  {
+   "regime": "cpu4",
+   "mode": "webgpu",
+   "serie": 2,
+   "code": "départ P3",
+   "de_s": 46,
+   "a_s": 76,
+   "ips": 167,
+   "travail_ms": 4.57,
+   "autre_charge_moyenne_pct": 10.2,
+   "autre_charge_pointe_pct": 21.8
+  }
+ ],
+ "banc_webgpu_4k_14_a_21_s": {
+  "avant": [
+   {
+    "ips": 380,
+    "autre": 66.1,
+    "images_plus_de_8_ms": 20
+   },
+   {
+    "ips": 483,
+    "autre": 65.9,
+    "images_plus_de_8_ms": 34
+   },
+   {
+    "ips": 811,
+    "autre": 12.6,
+    "images_plus_de_8_ms": 6
+   },
+   {
+    "ips": 777,
+    "autre": 15.4,
+    "images_plus_de_8_ms": 10
+   }
+  ],
+  "apres": [
+   {
+    "ips": 683,
+    "autre": 19.3,
+    "images_plus_de_8_ms": 3
+   },
+   {
+    "ips": 734,
+    "autre": 17.2,
+    "images_plus_de_8_ms": 0
+   },
+   {
+    "ips": 724,
+    "autre": 21.1,
+    "images_plus_de_8_ms": 6
+   },
+   {
+    "ips": 693,
+    "autre": 20.9,
+    "images_plus_de_8_ms": 2
+   }
+  ]
+ },
+ "passages_partiels_de_20_a_35_s": [
+  {
+   "regime": "4k",
+   "resolution": "3840x2160",
+   "processeur_ralenti": 1,
+   "retenu": {
+    "images": 13059,
+    "ips_moyennes": 870.6,
+    "intervalle_centile_99_ms": 2.7,
+    "pire_image_ms": 40.2,
+    "pire_image_vers": "coque",
+    "travail_moyen_ms": 0.34,
+    "travail_pire_ms": 5.6,
+    "plus_longue_tache_ms": 0,
+    "appels_dessin_max": 26,
+    "triangles_max": 429748,
+    "memoire_script_mo": 59,
+    "images_au_dela": {
+     "8_ms": 23,
+     "16.7_ms": 9,
+     "25_ms": 1,
+     "33_ms": 1,
+     "50_ms": 0
+    },
+    "images_longues": [
+     {
+      "ms": 40.2,
+      "instant_s": 22.04,
+      "vers": "coque",
+      "travail_ms": 0.3,
+      "marquage_ms": 0,
+      "navigateur_ms": 0,
+      "attente_carte_ms": 39.9
+     },
+     {
+      "ms": 19.9,
+      "instant_s": 30.75,
+      "vers": "coque",
+      "travail_ms": 0.7,
+      "marquage_ms": 0,
+      "navigateur_ms": 19.2,
+      "attente_carte_ms": 0
+     },
+     {
+      "ms": 19.9,
+      "instant_s": 34.83,
+      "vers": "corps-ouvert",
+      "travail_ms": 0.9,
+      "marquage_ms": 0,
+      "navigateur_ms": 19,
+      "attente_carte_ms": 0
+     },
+     {
+      "ms": 17.9,
+      "instant_s": 32.53,
+      "vers": "coque",
+      "travail_ms": 0.7,
+      "marquage_ms": 0,
+      "navigateur_ms": 17.2,
+      "attente_carte_ms": 0
+     },
+     {
+      "ms": 17.6,
+      "instant_s": 28.95,
+      "vers": "coque",
+      "travail_ms": 0.9,
+      "marquage_ms": 0.1,
+      "navigateur_ms": 16.6,
+      "attente_carte_ms": 0
+     }
+    ],
+    "charge": {
+     "autre_moyenne_pct": 15.3,
+     "autre_pointe_pct": 30.8,
+     "navigateur_pct": 11,
+     "pollue": true,
+     "carte_avant_pct": 98
+    },
+    "pret_ms": 2060,
+    "moteur": "Babylon.js 9.40.0",
+    "mode": "webgpu",
+    "carte": "NVIDIA GeForce RTX 4080 SUPER"
+   },
+   "depassements": [
+    "une image de 40.2 ms vers « coque » (au plus 25)"
+   ],
+   "passages": [
+    {
+     "images": 13059,
+     "ips_moyennes": 870.6,
+     "intervalle_centile_99_ms": 2.7,
+     "pire_image_ms": 40.2,
+     "pire_image_vers": "coque",
+     "travail_moyen_ms": 0.34,
+     "travail_pire_ms": 5.6,
+     "plus_longue_tache_ms": 0,
+     "appels_dessin_max": 26,
+     "triangles_max": 429748,
+     "memoire_script_mo": 59,
+     "images_au_dela": {
+      "8_ms": 23,
+      "16.7_ms": 9,
+      "25_ms": 1,
+      "33_ms": 1,
+      "50_ms": 0
+     },
+     "images_longues": [
+      {
+       "ms": 40.2,
+       "instant_s": 22.04,
+       "vers": "coque",
+       "travail_ms": 0.3,
+       "marquage_ms": 0,
+       "navigateur_ms": 0,
+       "attente_carte_ms": 39.9
+      },
+      {
+       "ms": 19.9,
+       "instant_s": 30.75,
+       "vers": "coque",
+       "travail_ms": 0.7,
+       "marquage_ms": 0,
+       "navigateur_ms": 19.2,
+       "attente_carte_ms": 0
+      },
+      {
+       "ms": 19.9,
+       "instant_s": 34.83,
+       "vers": "corps-ouvert",
+       "travail_ms": 0.9,
+       "marquage_ms": 0,
+       "navigateur_ms": 19,
+       "attente_carte_ms": 0
+      },
+      {
+       "ms": 17.9,
+       "instant_s": 32.53,
+       "vers": "coque",
+       "travail_ms": 0.7,
+       "marquage_ms": 0,
+       "navigateur_ms": 17.2,
+       "attente_carte_ms": 0
+      },
+      {
+       "ms": 17.6,
+       "instant_s": 28.95,
+       "vers": "coque",
+       "travail_ms": 0.9,
+       "marquage_ms": 0.1,
+       "navigateur_ms": 16.6,
+       "attente_carte_ms": 0
+      }
+     ],
+     "charge": {
+      "autre_moyenne_pct": 15.3,
+      "autre_pointe_pct": 30.8,
+      "navigateur_pct": 11,
+      "pollue": true,
+      "carte_avant_pct": 98
+     },
+     "pret_ms": 2060,
+     "moteur": "Babylon.js 9.40.0",
+     "mode": "webgpu",
+     "carte": "NVIDIA GeForce RTX 4080 SUPER"
+    }
+   ],
+   "passages_pollues": [
+    {
+     "images": 13553,
+     "ips_moyennes": 903.5,
+     "intervalle_centile_99_ms": 2.5,
+     "pire_image_ms": 17.8,
+     "pire_image_vers": "coque",
+     "travail_moyen_ms": 0.32,
+     "travail_pire_ms": 6.9,
+     "plus_longue_tache_ms": 0,
+     "appels_dessin_max": 26,
+     "triangles_max": 429748,
+     "memoire_script_mo": 62,
+     "images_au_dela": {
+      "8_ms": 19,
+      "16.7_ms": 6,
+      "25_ms": 0,
+      "33_ms": 0,
+      "50_ms": 0
+     },
+     "images_longues": [
+      {
+       "ms": 17.8,
+       "instant_s": 22.62,
+       "vers": "coque",
+       "travail_ms": 0.4,
+       "marquage_ms": 0,
+       "navigateur_ms": 17.3,
+       "attente_carte_ms": 0.1
+      },
+      {
+       "ms": 17.4,
+       "instant_s": 21,
+       "vers": "montagne-de-glace",
+       "travail_ms": 0.4,
+       "marquage_ms": 0,
+       "navigateur_ms": 17,
+       "attente_carte_ms": 0
+      },
+      {
+       "ms": 17.3,
+       "instant_s": 21.94,
+       "vers": "montagne-de-glace",
+       "travail_ms": 0.8,
+       "marquage_ms": 0,
+       "navigateur_ms": 16.5,
+       "attente_carte_ms": 0
+      },
+      {
+       "ms": 16.9,
+       "instant_s": 32.29,
+       "vers": "coque",
+       "travail_ms": 0.3,
+       "marquage_ms": 0,
+       "navigateur_ms": 16.6,
+       "attente_carte_ms": 0
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 21.27,
+       "vers": "montagne-de-glace",
+       "travail_ms": 0.7,
+       "marquage_ms": 0.1,
+       "navigateur_ms": 16,
+       "attente_carte_ms": 0
+      }
+     ],
+     "charge": {
+      "autre_moyenne_pct": 10.1,
+      "autre_pointe_pct": 20.3,
+      "navigateur_pct": 10.8,
+      "pollue": true,
+      "carte_avant_pct": 5
+     },
+     "pret_ms": 2015,
+     "moteur": "Babylon.js 9.40.0",
+     "mode": "webgpu",
+     "carte": "NVIDIA GeForce RTX 4080 SUPER"
+    },
+    {
+     "images": 13213,
+     "ips_moyennes": 880.8,
+     "intervalle_centile_99_ms": 2.6,
+     "pire_image_ms": 21.3,
+     "pire_image_vers": "coque",
+     "travail_moyen_ms": 0.33,
+     "travail_pire_ms": 12.6,
+     "plus_longue_tache_ms": 0,
+     "appels_dessin_max": 26,
+     "triangles_max": 429748,
+     "memoire_script_mo": 63,
+     "images_au_dela": {
+      "8_ms": 28,
+      "16.7_ms": 9,
+      "25_ms": 0,
+      "33_ms": 0,
+      "50_ms": 0
+     },
+     "images_longues": [
+      {
+       "ms": 21.3,
+       "instant_s": 27.37,
+       "vers": "coque",
+       "travail_ms": 0.6,
+       "marquage_ms": 0,
+       "navigateur_ms": 20.7,
+       "attente_carte_ms": 0
+      },
+      {
+       "ms": 17.3,
+       "instant_s": 34.62,
+       "vers": "corps-ouvert",
+       "travail_ms": 0.8,
+       "marquage_ms": 0,
+       "navigateur_ms": 16.5,
+       "attente_carte_ms": 0
+      },
+      {
+       "ms": 17.2,
+       "instant_s": 23.62,
+       "vers": "coque",
+       "travail_ms": 0.4,
+       "marquage_ms": 0,
+       "navigateur_ms": 16.8,
+       "attente_carte_ms": 0
+      },
+      {
+       "ms": 17.1,
+       "instant_s": 30.39,
+       "vers": "coque",
+       "travail_ms": 0.3,
+       "marquage_ms": 0,
+       "navigateur_ms": 16.8,
+       "attente_carte_ms": 0
+      },
+      {
+       "ms": 17,
+       "instant_s": 25.25,
+       "vers": "coque",
+       "travail_ms": 0.8,
+       "marquage_ms": 0,
+       "navigateur_ms": 16.2,
+       "attente_carte_ms": 0
+      }
+     ],
+     "charge": {
+      "autre_moyenne_pct": 13.5,
+      "autre_pointe_pct": 32.3,
+      "navigateur_pct": 10.9,
+      "pollue": true,
+      "carte_avant_pct": 24
+     },
+     "pret_ms": 2093,
+     "moteur": "Babylon.js 9.40.0",
+     "mode": "webgpu",
+     "carte": "NVIDIA GeForce RTX 4080 SUPER"
+    }
+   ]
+  },
+  {
+   "regime": "1080",
+   "resolution": "1920x1080",
+   "processeur_ralenti": 1,
+   "retenu": {
+    "images": 900,
+    "ips_moyennes": 59.9,
+    "intervalle_centile_99_ms": 16.8,
+    "pire_image_ms": 33.3,
+    "pire_image_vers": "coque",
+    "travail_moyen_ms": 0.93,
+    "travail_pire_ms": 3.2,
+    "plus_longue_tache_ms": 0,
+    "appels_dessin_max": 26,
+    "triangles_max": 429748,
+    "memoire_script_mo": 42,
+    "images_au_dela": {
+     "8_ms": 900,
+     "16.7_ms": 288,
+     "25_ms": 1,
+     "33_ms": 1,
+     "50_ms": 0
+    },
+    "images_longues": [
+     {
+      "ms": 33.3,
+      "instant_s": 22.07,
+      "vers": "coque",
+      "travail_ms": 0.9
+     },
+     {
+      "ms": 16.8,
+      "instant_s": 24.43,
+      "vers": "coque",
+      "travail_ms": 1.2
+     },
+     {
+      "ms": 16.8,
+      "instant_s": 24.58,
+      "vers": "coque",
+      "travail_ms": 1
+     },
+     {
+      "ms": 16.8,
+      "instant_s": 27.93,
+      "vers": "coque",
+      "travail_ms": 1
+     },
+     {
+      "ms": 16.8,
+      "instant_s": 28.13,
+      "vers": "coque",
+      "travail_ms": 0.8
+     }
+    ],
+    "charge": {
+     "autre_moyenne_pct": 12.2,
+     "autre_pointe_pct": 28.1,
+     "navigateur_pct": 1.5,
+     "pollue": true,
+     "carte_avant_pct": 1
+    },
+    "pret_ms": 2159,
+    "moteur": "Babylon.js 9.40.0",
+    "mode": "webgpu",
+    "carte": "NVIDIA GeForce RTX 4080 SUPER"
+   },
+   "depassements": [],
+   "passages": [
+    {
+     "images": 900,
+     "ips_moyennes": 59.9,
+     "intervalle_centile_99_ms": 16.8,
+     "pire_image_ms": 33.3,
+     "pire_image_vers": "coque",
+     "travail_moyen_ms": 0.93,
+     "travail_pire_ms": 3.2,
+     "plus_longue_tache_ms": 0,
+     "appels_dessin_max": 26,
+     "triangles_max": 429748,
+     "memoire_script_mo": 42,
+     "images_au_dela": {
+      "8_ms": 900,
+      "16.7_ms": 288,
+      "25_ms": 1,
+      "33_ms": 1,
+      "50_ms": 0
+     },
+     "images_longues": [
+      {
+       "ms": 33.3,
+       "instant_s": 22.07,
+       "vers": "coque",
+       "travail_ms": 0.9
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 24.43,
+       "vers": "coque",
+       "travail_ms": 1.2
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 24.58,
+       "vers": "coque",
+       "travail_ms": 1
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 27.93,
+       "vers": "coque",
+       "travail_ms": 1
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 28.13,
+       "vers": "coque",
+       "travail_ms": 0.8
+      }
+     ],
+     "charge": {
+      "autre_moyenne_pct": 12.2,
+      "autre_pointe_pct": 28.1,
+      "navigateur_pct": 1.5,
+      "pollue": true,
+      "carte_avant_pct": 1
+     },
+     "pret_ms": 2159,
+     "moteur": "Babylon.js 9.40.0",
+     "mode": "webgpu",
+     "carte": "NVIDIA GeForce RTX 4080 SUPER"
+    }
+   ],
+   "passages_pollues": [
+    {
+     "images": 901,
+     "ips_moyennes": 60,
+     "intervalle_centile_99_ms": 16.8,
+     "pire_image_ms": 16.9,
+     "pire_image_vers": "corps-ouvert",
+     "travail_moyen_ms": 0.89,
+     "travail_pire_ms": 2.8,
+     "plus_longue_tache_ms": 0,
+     "appels_dessin_max": 26,
+     "triangles_max": 429748,
+     "memoire_script_mo": 42,
+     "images_au_dela": {
+      "8_ms": 901,
+      "16.7_ms": 299,
+      "25_ms": 0,
+      "33_ms": 0,
+      "50_ms": 0
+     },
+     "images_longues": [
+      {
+       "ms": 16.9,
+       "instant_s": 33.62,
+       "vers": "corps-ouvert",
+       "travail_ms": 0.8
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 34.95,
+       "vers": "corps-ouvert",
+       "travail_ms": 0.7
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 25.55,
+       "vers": "coque",
+       "travail_ms": 1.2
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 25.6,
+       "vers": "coque",
+       "travail_ms": 0.7
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 27.2,
+       "vers": "coque",
+       "travail_ms": 0.8
+      }
+     ],
+     "charge": {
+      "autre_moyenne_pct": 13.9,
+      "autre_pointe_pct": 24.9,
+      "navigateur_pct": 1.3,
+      "pollue": true,
+      "carte_avant_pct": 2
+     },
+     "pret_ms": 2055,
+     "moteur": "Babylon.js 9.40.0",
+     "mode": "webgpu",
+     "carte": "NVIDIA GeForce RTX 4080 SUPER"
+    },
+    {
+     "images": 901,
+     "ips_moyennes": 60,
+     "intervalle_centile_99_ms": 16.8,
+     "pire_image_ms": 17,
+     "pire_image_vers": "montagne-de-glace",
+     "travail_moyen_ms": 1.05,
+     "travail_pire_ms": 8.9,
+     "plus_longue_tache_ms": 0,
+     "appels_dessin_max": 26,
+     "triangles_max": 429748,
+     "memoire_script_mo": 42,
+     "images_au_dela": {
+      "8_ms": 901,
+      "16.7_ms": 301,
+      "25_ms": 0,
+      "33_ms": 0,
+      "50_ms": 0
+     },
+     "images_longues": [
+      {
+       "ms": 17,
+       "instant_s": 21.88,
+       "vers": "montagne-de-glace",
+       "travail_ms": 0.9
+      },
+      {
+       "ms": 16.9,
+       "instant_s": 34.72,
+       "vers": "corps-ouvert",
+       "travail_ms": 1
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 24.98,
+       "vers": "coque",
+       "travail_ms": 2.3
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 25.95,
+       "vers": "coque",
+       "travail_ms": 1.1
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 26.15,
+       "vers": "coque",
+       "travail_ms": 1.3
+      }
+     ],
+     "charge": {
+      "autre_moyenne_pct": 19.5,
+      "autre_pointe_pct": 58,
+      "navigateur_pct": 1.5,
+      "pollue": true,
+      "carte_avant_pct": 2
+     },
+     "pret_ms": 1987,
+     "moteur": "Babylon.js 9.40.0",
+     "mode": "webgpu",
+     "carte": "NVIDIA GeForce RTX 4080 SUPER"
+    }
+   ]
+  },
+  {
+   "regime": "4k",
+   "resolution": "3840x2160",
+   "processeur_ralenti": 1,
+   "retenu": {
+    "images": 18405,
+    "ips_moyennes": 1227,
+    "intervalle_centile_99_ms": 1.5,
+    "pire_image_ms": 32.7,
+    "pire_image_vers": "coque",
+    "travail_moyen_ms": 0.23,
+    "travail_pire_ms": 2.2,
+    "plus_longue_tache_ms": 0,
+    "appels_dessin_max": 26,
+    "triangles_max": 429748,
+    "memoire_script_mo": 58,
+    "images_au_dela": {
+     "8_ms": 1,
+     "16.7_ms": 1,
+     "25_ms": 1,
+     "33_ms": 0,
+     "50_ms": 0
+    },
+    "images_longues": [
+     {
+      "ms": 32.7,
+      "instant_s": 22.04,
+      "vers": "coque",
+      "travail_ms": 0.4,
+      "marquage_ms": 0,
+      "navigateur_ms": 0.4,
+      "attente_carte_ms": 31.9
+     },
+     {
+      "ms": 7.7,
+      "instant_s": 33.01,
+      "vers": "corps-ouvert",
+      "travail_ms": 0.4,
+      "marquage_ms": 0,
+      "navigateur_ms": 0.1,
+      "attente_carte_ms": 7.2
+     },
+     {
+      "ms": 6,
+      "instant_s": 33.02,
+      "vers": "corps-ouvert",
+      "travail_ms": 0.5,
+      "marquage_ms": 0,
+      "navigateur_ms": 0.4,
+      "attente_carte_ms": 5.1
+     },
+     {
+      "ms": 5.5,
+      "instant_s": 25.65,
+      "vers": "coque",
+      "travail_ms": 0.2,
+      "marquage_ms": 0.1,
+      "navigateur_ms": 0,
+      "attente_carte_ms": 5.2
+     },
+     {
+      "ms": 4.6,
+      "instant_s": 21.66,
+      "vers": "montagne-de-glace",
+      "travail_ms": 0.3,
+      "marquage_ms": 0,
+      "navigateur_ms": 0.3,
+      "attente_carte_ms": 4
+     }
+    ],
+    "charge": {
+     "autre_moyenne_pct": 14.3,
+     "autre_pointe_pct": 41.9,
+     "navigateur_pct": 9.9,
+     "pollue": true,
+     "carte_avant_pct": 2
+    },
+    "pret_ms": 1807,
+    "moteur": "Babylon.js 9.40.0",
+    "mode": "webgl2",
+    "carte": "NVIDIA GeForce RTX 4080 SUPER"
+   },
+   "depassements": [
+    "une image de 32.7 ms vers « coque » (au plus 25)"
+   ],
+   "passages": [
+    {
+     "images": 18405,
+     "ips_moyennes": 1227,
+     "intervalle_centile_99_ms": 1.5,
+     "pire_image_ms": 32.7,
+     "pire_image_vers": "coque",
+     "travail_moyen_ms": 0.23,
+     "travail_pire_ms": 2.2,
+     "plus_longue_tache_ms": 0,
+     "appels_dessin_max": 26,
+     "triangles_max": 429748,
+     "memoire_script_mo": 58,
+     "images_au_dela": {
+      "8_ms": 1,
+      "16.7_ms": 1,
+      "25_ms": 1,
+      "33_ms": 0,
+      "50_ms": 0
+     },
+     "images_longues": [
+      {
+       "ms": 32.7,
+       "instant_s": 22.04,
+       "vers": "coque",
+       "travail_ms": 0.4,
+       "marquage_ms": 0,
+       "navigateur_ms": 0.4,
+       "attente_carte_ms": 31.9
+      },
+      {
+       "ms": 7.7,
+       "instant_s": 33.01,
+       "vers": "corps-ouvert",
+       "travail_ms": 0.4,
+       "marquage_ms": 0,
+       "navigateur_ms": 0.1,
+       "attente_carte_ms": 7.2
+      },
+      {
+       "ms": 6,
+       "instant_s": 33.02,
+       "vers": "corps-ouvert",
+       "travail_ms": 0.5,
+       "marquage_ms": 0,
+       "navigateur_ms": 0.4,
+       "attente_carte_ms": 5.1
+      },
+      {
+       "ms": 5.5,
+       "instant_s": 25.65,
+       "vers": "coque",
+       "travail_ms": 0.2,
+       "marquage_ms": 0.1,
+       "navigateur_ms": 0,
+       "attente_carte_ms": 5.2
+      },
+      {
+       "ms": 4.6,
+       "instant_s": 21.66,
+       "vers": "montagne-de-glace",
+       "travail_ms": 0.3,
+       "marquage_ms": 0,
+       "navigateur_ms": 0.3,
+       "attente_carte_ms": 4
+      }
+     ],
+     "charge": {
+      "autre_moyenne_pct": 14.3,
+      "autre_pointe_pct": 41.9,
+      "navigateur_pct": 9.9,
+      "pollue": true,
+      "carte_avant_pct": 2
+     },
+     "pret_ms": 1807,
+     "moteur": "Babylon.js 9.40.0",
+     "mode": "webgl2",
+     "carte": "NVIDIA GeForce RTX 4080 SUPER"
+    }
+   ],
+   "passages_pollues": [
+    {
+     "images": 17515,
+     "ips_moyennes": 1167.6,
+     "intervalle_centile_99_ms": 2,
+     "pire_image_ms": 32.9,
+     "pire_image_vers": "coque",
+     "travail_moyen_ms": 0.24,
+     "travail_pire_ms": 3.6,
+     "plus_longue_tache_ms": 0,
+     "appels_dessin_max": 26,
+     "triangles_max": 429748,
+     "memoire_script_mo": 59,
+     "images_au_dela": {
+      "8_ms": 3,
+      "16.7_ms": 1,
+      "25_ms": 1,
+      "33_ms": 0,
+      "50_ms": 0
+     },
+     "images_longues": [
+      {
+       "ms": 32.9,
+       "instant_s": 22.04,
+       "vers": "coque",
+       "travail_ms": 0.4,
+       "marquage_ms": 0,
+       "navigateur_ms": 0.3,
+       "attente_carte_ms": 32.2
+      },
+      {
+       "ms": 9.3,
+       "instant_s": 33.01,
+       "vers": "corps-ouvert",
+       "travail_ms": 0.4,
+       "marquage_ms": 0,
+       "navigateur_ms": 0.2,
+       "attente_carte_ms": 8.7
+      },
+      {
+       "ms": 8.1,
+       "instant_s": 23.78,
+       "vers": "coque",
+       "travail_ms": 0.4,
+       "marquage_ms": 0,
+       "navigateur_ms": 0,
+       "attente_carte_ms": 7.7
+      },
+      {
+       "ms": 5.9,
+       "instant_s": 22.01,
+       "vers": "coque",
+       "travail_ms": 0.5,
+       "marquage_ms": 0,
+       "navigateur_ms": 0.5,
+       "attente_carte_ms": 4.9
+      },
+      {
+       "ms": 5.2,
+       "instant_s": 24.78,
+       "vers": "coque",
+       "travail_ms": 0.2,
+       "marquage_ms": 0,
+       "navigateur_ms": 0.2,
+       "attente_carte_ms": 4.8
+      }
+     ],
+     "charge": {
+      "autre_moyenne_pct": 13.4,
+      "autre_pointe_pct": 26.5,
+      "navigateur_pct": 9.7,
+      "pollue": true,
+      "carte_avant_pct": 5
+     },
+     "pret_ms": 1947,
+     "moteur": "Babylon.js 9.40.0",
+     "mode": "webgl2",
+     "carte": "NVIDIA GeForce RTX 4080 SUPER"
+    },
+    {
+     "images": 18305,
+     "ips_moyennes": 1220.3,
+     "intervalle_centile_99_ms": 1.6,
+     "pire_image_ms": 6.2,
+     "pire_image_vers": "corps-ouvert",
+     "travail_moyen_ms": 0.22,
+     "travail_pire_ms": 2.3,
+     "plus_longue_tache_ms": 0,
+     "appels_dessin_max": 26,
+     "triangles_max": 429748,
+     "memoire_script_mo": 59,
+     "images_au_dela": {
+      "8_ms": 0,
+      "16.7_ms": 0,
+      "25_ms": 0,
+      "33_ms": 0,
+      "50_ms": 0
+     },
+     "images_longues": [
+      {
+       "ms": 6.2,
+       "instant_s": 33.01,
+       "vers": "corps-ouvert",
+       "travail_ms": 0.2,
+       "marquage_ms": 0,
+       "navigateur_ms": 0.2,
+       "attente_carte_ms": 5.8
+      },
+      {
+       "ms": 5.6,
+       "instant_s": 33.01,
+       "vers": "corps-ouvert",
+       "travail_ms": 0.2,
+       "marquage_ms": 0,
+       "navigateur_ms": 0.3,
+       "attente_carte_ms": 5.1
+      },
+      {
+       "ms": 5.5,
+       "instant_s": 24.01,
+       "vers": "coque",
+       "travail_ms": 2.3,
+       "marquage_ms": 0,
+       "navigateur_ms": 2.5,
+       "attente_carte_ms": 0.7
+      },
+      {
+       "ms": 5.5,
+       "instant_s": 31.16,
+       "vers": "coque",
+       "travail_ms": 0.3,
+       "marquage_ms": 0,
+       "navigateur_ms": 0.1,
+       "attente_carte_ms": 5.1
+      },
+      {
+       "ms": 5.4,
+       "instant_s": 25.17,
+       "vers": "coque",
+       "travail_ms": 0.2,
+       "marquage_ms": 0,
+       "navigateur_ms": 0.1,
+       "attente_carte_ms": 5.1
+      }
+     ],
+     "charge": {
+      "autre_moyenne_pct": 9.8,
+      "autre_pointe_pct": 20.6,
+      "navigateur_pct": 9.8,
+      "pollue": true,
+      "carte_avant_pct": 4
+     },
+     "pret_ms": 1882,
+     "moteur": "Babylon.js 9.40.0",
+     "mode": "webgl2",
+     "carte": "NVIDIA GeForce RTX 4080 SUPER"
+    }
+   ]
+  },
+  {
+   "regime": "1080",
+   "resolution": "1920x1080",
+   "processeur_ralenti": 1,
+   "retenu": {
+    "images": 901,
+    "ips_moyennes": 60,
+    "intervalle_centile_99_ms": 16.8,
+    "pire_image_ms": 16.9,
+    "pire_image_vers": "coque",
+    "travail_moyen_ms": 0.77,
+    "travail_pire_ms": 3.2,
+    "plus_longue_tache_ms": 0,
+    "appels_dessin_max": 26,
+    "triangles_max": 429748,
+    "memoire_script_mo": 41,
+    "images_au_dela": {
+     "8_ms": 901,
+     "16.7_ms": 307,
+     "25_ms": 0,
+     "33_ms": 0,
+     "50_ms": 0
+    },
+    "images_longues": [
+     {
+      "ms": 16.9,
+      "instant_s": 27.12,
+      "vers": "coque",
+      "travail_ms": 0.7
+     },
+     {
+      "ms": 16.9,
+      "instant_s": 23.28,
+      "vers": "coque",
+      "travail_ms": 0.7
+     },
+     {
+      "ms": 16.9,
+      "instant_s": 31.1,
+      "vers": "coque",
+      "travail_ms": 0.6
+     },
+     {
+      "ms": 16.8,
+      "instant_s": 34.42,
+      "vers": "corps-ouvert",
+      "travail_ms": 0.5
+     },
+     {
+      "ms": 16.8,
+      "instant_s": 25.17,
+      "vers": "coque",
+      "travail_ms": 1.3
+     }
+    ],
+    "charge": {
+     "autre_moyenne_pct": 26.7,
+     "autre_pointe_pct": 34.8,
+     "navigateur_pct": 1.1,
+     "pollue": true,
+     "carte_avant_pct": 3
+    },
+    "pret_ms": 1799,
+    "moteur": "Babylon.js 9.40.0",
+    "mode": "webgl2",
+    "carte": "NVIDIA GeForce RTX 4080 SUPER"
+   },
+   "depassements": [],
+   "passages": [
+    {
+     "images": 901,
+     "ips_moyennes": 60,
+     "intervalle_centile_99_ms": 16.8,
+     "pire_image_ms": 16.9,
+     "pire_image_vers": "coque",
+     "travail_moyen_ms": 0.77,
+     "travail_pire_ms": 3.2,
+     "plus_longue_tache_ms": 0,
+     "appels_dessin_max": 26,
+     "triangles_max": 429748,
+     "memoire_script_mo": 41,
+     "images_au_dela": {
+      "8_ms": 901,
+      "16.7_ms": 307,
+      "25_ms": 0,
+      "33_ms": 0,
+      "50_ms": 0
+     },
+     "images_longues": [
+      {
+       "ms": 16.9,
+       "instant_s": 27.12,
+       "vers": "coque",
+       "travail_ms": 0.7
+      },
+      {
+       "ms": 16.9,
+       "instant_s": 23.28,
+       "vers": "coque",
+       "travail_ms": 0.7
+      },
+      {
+       "ms": 16.9,
+       "instant_s": 31.1,
+       "vers": "coque",
+       "travail_ms": 0.6
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 34.42,
+       "vers": "corps-ouvert",
+       "travail_ms": 0.5
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 25.17,
+       "vers": "coque",
+       "travail_ms": 1.3
+      }
+     ],
+     "charge": {
+      "autre_moyenne_pct": 26.7,
+      "autre_pointe_pct": 34.8,
+      "navigateur_pct": 1.1,
+      "pollue": true,
+      "carte_avant_pct": 3
+     },
+     "pret_ms": 1799,
+     "moteur": "Babylon.js 9.40.0",
+     "mode": "webgl2",
+     "carte": "NVIDIA GeForce RTX 4080 SUPER"
+    }
+   ],
+   "passages_pollues": [
+    {
+     "images": 900,
+     "ips_moyennes": 59.9,
+     "intervalle_centile_99_ms": 16.8,
+     "pire_image_ms": 33.4,
+     "pire_image_vers": "coque",
+     "travail_moyen_ms": 0.65,
+     "travail_pire_ms": 3.7,
+     "plus_longue_tache_ms": 0,
+     "appels_dessin_max": 26,
+     "triangles_max": 429748,
+     "memoire_script_mo": 41,
+     "images_au_dela": {
+      "8_ms": 900,
+      "16.7_ms": 320,
+      "25_ms": 1,
+      "33_ms": 1,
+      "50_ms": 0
+     },
+     "images_longues": [
+      {
+       "ms": 33.4,
+       "instant_s": 22.07,
+       "vers": "coque",
+       "travail_ms": 0.8
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 33.05,
+       "vers": "corps-ouvert",
+       "travail_ms": 0.5
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 33.4,
+       "vers": "corps-ouvert",
+       "travail_ms": 0.6
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 34.2,
+       "vers": "corps-ouvert",
+       "travail_ms": 0.5
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 24.8,
+       "vers": "coque",
+       "travail_ms": 0.9
+      }
+     ],
+     "charge": {
+      "autre_moyenne_pct": 12.4,
+      "autre_pointe_pct": 31,
+      "navigateur_pct": 1,
+      "pollue": true,
+      "carte_avant_pct": 4
+     },
+     "pret_ms": 1837,
+     "moteur": "Babylon.js 9.40.0",
+     "mode": "webgl2",
+     "carte": "NVIDIA GeForce RTX 4080 SUPER"
+    },
+    {
+     "images": 901,
+     "ips_moyennes": 60,
+     "intervalle_centile_99_ms": 16.8,
+     "pire_image_ms": 16.9,
+     "pire_image_vers": "coque",
+     "travail_moyen_ms": 0.62,
+     "travail_pire_ms": 3.1,
+     "plus_longue_tache_ms": 0,
+     "appels_dessin_max": 26,
+     "triangles_max": 429748,
+     "memoire_script_mo": 41,
+     "images_au_dela": {
+      "8_ms": 901,
+      "16.7_ms": 302,
+      "25_ms": 0,
+      "33_ms": 0,
+      "50_ms": 0
+     },
+     "images_longues": [
+      {
+       "ms": 16.9,
+       "instant_s": 31.43,
+       "vers": "coque",
+       "travail_ms": 0.4
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 33.53,
+       "vers": "corps-ouvert",
+       "travail_ms": 0.4
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 24.83,
+       "vers": "coque",
+       "travail_ms": 0.6
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 25.08,
+       "vers": "coque",
+       "travail_ms": 0.6
+      },
+      {
+       "ms": 16.8,
+       "instant_s": 25.78,
+       "vers": "coque",
+       "travail_ms": 0.6
+      }
+     ],
+     "charge": {
+      "autre_moyenne_pct": 9.6,
+      "autre_pointe_pct": 13.3,
+      "navigateur_pct": 1,
+      "pollue": true,
+      "carte_avant_pct": 1
+     },
+     "pret_ms": 1813,
+     "moteur": "Babylon.js 9.40.0",
+     "mode": "webgl2",
+     "carte": "NVIDIA GeForce RTX 4080 SUPER"
+    }
+   ]
+  }
+ ],
+ "passages_partiels_de_34_a_60_s": [
+  {
+   "regime": "4k",
+   "resolution": "3840x2160",
+   "processeur_ralenti": 1,
+   "retenu": {
+    "images": 20874,
+    "ips_moyennes": 802.8,
+    "intervalle_centile_99_ms": 2.3,
+    "pire_image_ms": 50.3,
+    "pire_image_vers": "corps-ouvert",
+    "travail_moyen_ms": 0.6,
+    "travail_pire_ms": 2.8,
+    "plus_longue_tache_ms": 50,
+    "appels_dessin_max": 48,
+    "triangles_max": 968924,
+    "memoire_script_mo": 61,
+    "images_au_dela": {
+     "8_ms": 8,
+     "16.7_ms": 2,
+     "25_ms": 2,
+     "33_ms": 2,
+     "50_ms": 1
+    },
+    "images_longues": [
+     {
+      "ms": 50.3,
+      "instant_s": 35.66,
+      "vers": "corps-ouvert",
+      "travail_ms": 0.7,
+      "marquage_ms": 0,
+      "navigateur_ms": 0.2,
+      "attente_carte_ms": 49.4,
+      "autre_charge_pct": 8.5
+     },
+     {
+      "ms": 35.1,
+      "instant_s": 35.05,
+      "vers": "corps-ouvert",
+      "travail_ms": 0.7,
+      "marquage_ms": 0,
+      "navigateur_ms": 0.4,
+      "attente_carte_ms": 34,
+      "autre_charge_pct": 8.5
+     },
+     {
+      "ms": 11.8,
+      "instant_s": 35.01,
+      "vers": "corps-ouvert",
+      "travail_ms": 2.2,
+      "marquage_ms": 0,
+      "navigateur_ms": 2.8,
+      "attente_carte_ms": 6.8,
+      "autre_charge_pct": 8.5
+     },
+     {
+      "ms": 10.7,
+      "instant_s": 54.31,
+      "vers": "vu-de-haut",
+      "travail_ms": 0.9,
+      "marquage_ms": 0,
+      "navigateur_ms": 0.1,
+      "attente_carte_ms": 9.7,
+      "autre_charge_pct": 30.8
+     },
+     {
+      "ms": 10.7,
+      "instant_s": 59.34,
+      "vers": "au-sol",
+      "travail_ms": 0.4,
+      "marquage_ms": 0,
+      "navigateur_ms": 0.2,
+      "attente_carte_ms": 10.1,
+      "autre_charge_pct": null
+     }
+    ],
+    "charge": {
+     "autre_moyenne_pct": 15.1,
+     "autre_pointe_pct": 30.8,
+     "navigateur_pct": 9.5,
+     "pollue": true,
+     "carte_avant_pct": 3
+    },
+    "pret_ms": 2308,
+    "moteur": "Babylon.js 9.40.0",
+    "mode": "webgl2",
+    "carte": "NVIDIA GeForce RTX 4080 SUPER"
+   },
+   "depassements": [
+    "une image de 50.3 ms vers « corps-ouvert » (au plus 25)",
+    "une image de 42.2 ms vers « corps-ouvert » (au plus 25)"
+   ],
+   "passages": [
+    {
+     "images": 20874,
+     "ips_moyennes": 802.8,
+     "intervalle_centile_99_ms": 2.3,
+     "pire_image_ms": 50.3,
+     "pire_image_vers": "corps-ouvert",
+     "travail_moyen_ms": 0.6,
+     "travail_pire_ms": 2.8,
+     "plus_longue_tache_ms": 50,
+     "appels_dessin_max": 48,
+     "triangles_max": 968924,
+     "memoire_script_mo": 61,
+     "images_au_dela": {
+      "8_ms": 8,
+      "16.7_ms": 2,
+      "25_ms": 2,
+      "33_ms": 2,
+      "50_ms": 1
+     },
+     "images_longues": [
+      {
+       "ms": 50.3,
+       "instant_s": 35.66,
+       "vers": "corps-ouvert",
+       "travail_ms": 0.7,
+       "marquage_ms": 0,
+       "navigateur_ms": 0.2,
+       "attente_carte_ms": 49.4,
+       "autre_charge_pct": 8.5
+      },
+      {
+       "ms": 35.1,
+       "instant_s": 35.05,
+       "vers": "corps-ouvert",
+       "travail_ms": 0.7,
+       "marquage_ms": 0,
+       "navigateur_ms": 0.4,
+       "attente_carte_ms": 34,
+       "autre_charge_pct": 8.5
+      },
+      {
+       "ms": 11.8,
+       "instant_s": 35.01,
+       "vers": "corps-ouvert",
+       "travail_ms": 2.2,
+       "marquage_ms": 0,
+       "navigateur_ms": 2.8,
+       "attente_carte_ms": 6.8,
+       "autre_charge_pct": 8.5
+      },
+      {
+       "ms": 10.7,
+       "instant_s": 54.31,
+       "vers": "vu-de-haut",
+       "travail_ms": 0.9,
+       "marquage_ms": 0,
+       "navigateur_ms": 0.1,
+       "attente_carte_ms": 9.7,
+       "autre_charge_pct": 30.8
+      },
+      {
+       "ms": 10.7,
+       "instant_s": 59.34,
+       "vers": "au-sol",
+       "travail_ms": 0.4,
+       "marquage_ms": 0,
+       "navigateur_ms": 0.2,
+       "attente_carte_ms": 10.1,
+       "autre_charge_pct": null
+      }
+     ],
+     "charge": {
+      "autre_moyenne_pct": 15.1,
+      "autre_pointe_pct": 30.8,
+      "navigateur_pct": 9.5,
+      "pollue": true,
+      "carte_avant_pct": 3
+     },
+     "pret_ms": 2308,
+     "moteur": "Babylon.js 9.40.0",
+     "mode": "webgl2",
+     "carte": "NVIDIA GeForce RTX 4080 SUPER"
+    },
+    {
+     "images": 22356,
+     "ips_moyennes": 859.8,
+     "intervalle_centile_99_ms": 2.3,
+     "pire_image_ms": 42.2,
+     "pire_image_vers": "corps-ouvert",
+     "travail_moyen_ms": 0.55,
+     "travail_pire_ms": 4.5,
+     "plus_longue_tache_ms": 0,
+     "appels_dessin_max": 48,
+     "triangles_max": 968924,
+     "memoire_script_mo": 57,
+     "images_au_dela": {
+      "8_ms": 8,
+      "16.7_ms": 2,
+      "25_ms": 2,
+      "33_ms": 2,
+      "50_ms": 0
+     },
+     "images_longues": [
+      {
+       "ms": 42.2,
+       "instant_s": 35.65,
+       "vers": "corps-ouvert",
+       "travail_ms": 0.5,
+       "marquage_ms": 0,
+       "navigateur_ms": 0.1,
+       "attente_carte_ms": 41.6,
+       "autre_charge_pct": 6
+      },
+      {
+       "ms": 36.1,
+       "instant_s": 35.06,
+       "vers": "corps-ouvert",
+       "travail_ms": 0.8,
+       "marquage_ms": 0,
+       "navigateur_ms": 0.3,
+       "attente_carte_ms": 35,
+       "autre_charge_pct": 6
+      },
+      {
+       "ms": 12.7,
+       "instant_s": 51.3,
+       "vers": "vu-de-haut",
+       "travail_ms": 0.6,
+       "marquage_ms": 0,
+       "navigateur_ms": 0.1,
+       "attente_carte_ms": 12,
+       "autre_charge_pct": 6
+      },
+      {
+       "ms": 10.3,
+       "instant_s": 34.31,
+       "vers": "corps-ouvert",
+       "travail_ms": 0.5,
+       "marquage_ms": 0,
+       "navigateur_ms": 0.2,
+       "attente_carte_ms": 9.6,
+       "autre_charge_pct": 14
+      },
+      {
+       "ms": 8.3,
+       "instant_s": 35.01,
+       "vers": "corps-ouvert",
+       "travail_ms": 4.5,
+       "marquage_ms": 0,
+       "navigateur_ms": 3.1,
+       "attente_carte_ms": 0.7,
+       "autre_charge_pct": 14
+      }
+     ],
+     "charge": {
+      "autre_moyenne_pct": 9.1,
+      "autre_pointe_pct": 16.4,
+      "navigateur_pct": 9.5,
+      "pollue": false,
+      "carte_avant_pct": 4
+     },
+     "pret_ms": 2233,
+     "moteur": "Babylon.js 9.40.0",
+     "mode": "webgl2",
+     "carte": "NVIDIA GeForce RTX 4080 SUPER"
+    }
+   ],
+   "passages_pollues": []
+  }
+ ]
+}

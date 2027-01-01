@@ -57,6 +57,8 @@ export interface Pipeline {
    * bas à gauche et rayon en pixels (0 : aucun).
    */
   readonly mark: Float32Array;
+  /** Couture au bord du panneau : voir `archeSeam`, postprocess.ts. */
+  readonly seam: Float32Array;
   /** (Re)construit les textures : au départ, et après tout changement de taille. */
   build(): Promise<void>;
   isReady(): boolean;
@@ -131,7 +133,7 @@ export function createPipeline(scene: Scene, camera: Camera, sun: DirectionalLig
   };
   const release = (): void => { if (cut > 0) engine.disableScissor(); };
   // Silhouettes des pièces mises en avant, sans profondeur : elles se voient à travers ce qui les cache. Ces deux tâches dorment le reste du temps.
-  const blank = new FrameGraphClearTextureTask('effacer-silhouettes', graph), masks = new FrameGraphObjectRendererTask('silhouettes', graph, scene, { doNotChangeAspectRatio: true }), mark = new Float32Array(4);
+  const blank = new FrameGraphClearTextureTask('effacer-silhouettes', graph), masks = new FrameGraphObjectRendererTask('silhouettes', graph, scene, { doNotChangeAspectRatio: true }), mark = new Float32Array(4), seam = new Float32Array(4);
   blank.clearColor = true; blank.color = new Color4(0, 0, 0, 0);
   masks.objectList = { meshes: options.marked, particleSystems: [] };
   masks.camera = camera; masks.disableImageProcessing = true; masks.disableShadows = true; masks.depthTest = false; masks.depthWrite = false;
@@ -153,7 +155,7 @@ export function createPipeline(scene: Scene, camera: Camera, sun: DirectionalLig
   const final = new FinalTask('image', graph, {
     fragmentShader: FINAL_SHADER, useShaderStore: true, shaderLanguage, uniforms: FINAL_UNIFORMS, samplers: bloom ? [...FINAL_SAMPLERS, 'archeHalo'] : FINAL_SAMPLERS, defines: bloom ? '#define ARCHE_HALO' : '', useAsPostProcess: true,
   });
-  final.onApplyObservable.add((effect) => { effect.setFloat3('archeTone', light.exposure, light.bloomStrength, options.toneMapping ? 1 : 0); effect.setFloat('archeCut', cut); effect.setFloat4('archeMark', mark[0], mark[1], mark[2], mark[3]); effect.setFloat2('archeScreen', engine.getRenderWidth(), engine.getRenderHeight()); });
+  final.onApplyObservable.add((effect) => { effect.setFloat3('archeTone', light.exposure, light.bloomStrength, options.toneMapping ? 1 : 0); effect.setFloat('archeCut', cut); effect.setFloat4('archeMark', mark[0], mark[1], mark[2], mark[3]); effect.setFloat4('archeSeam', seam[0], seam[1], seam[2], seam[3]); effect.setFloat2('archeScreen', engine.getRenderWidth(), engine.getRenderHeight()); });
 
   const targets = new TargetsTask('textures', graph);
   for (const task of [targets, ...(shadows ? [shadows] : []), clear, main, blank, masks, ...(extract ? [extract, ...blurs] : []), final]) graph.addTask(task);
@@ -190,7 +192,7 @@ export function createPipeline(scene: Scene, camera: Camera, sun: DirectionalLig
   scene.frameGraph = graph;
 
   return {
-    samples, shadowMap, bloom, mark,
+    samples, shadowMap, bloom, mark, seam,
     setMarksActive(active) { blank.disabled = masks.disabled = !active; },
     get scale() { return scale; },
     set scale(value) { scale = value; },

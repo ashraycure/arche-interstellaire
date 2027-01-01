@@ -187,7 +187,7 @@ export async function createExperience({ ark, viewer, dataset, root, surface, ch
     request = requestAnimationFrame(tick);
   }
   /** Les outils prennent la main : la boucle s'arrête, et ne reprend qu'au rechargement de la page. */
-  function drive(): void { driven = true; autoplay.pause(); cancelAnimationFrame(request); endFlight(); }
+  function drive(): void { driven = true; viewer.setSeam({ edge: 0, under: 0 }); autoplay.pause(); cancelAnimationFrame(request); endFlight(); }
 
   // ─── Écran, adresse, clavier, pointeur ────────────────────────────────────────────────────────────────────────
   const resize = (): void => { viewer.resize(root.clientWidth, root.clientHeight, window.devicePixelRatio); if (!driven) viewer.setInsets({ ...ui.insets }); };
@@ -322,6 +322,7 @@ export async function createExperience({ ark, viewer, dataset, root, surface, ch
 
   // Première image, puis la boucle.
   await viewer.ready;
+  viewer.setSeam(ui.seam);
   hooks.info = viewer.info;
   viewer.setInsets({ ...ui.insets });
   advance(0);

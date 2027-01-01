@@ -6,7 +6,7 @@ import { Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import { DirectionalLight } from '@babylonjs/core/Lights/directionalLight.js';
 import type { AbstractEngine } from '@babylonjs/core/Engines/abstractEngine.js';
-import type { ArkState, ChromeInsets, LabelPlacement, Part, PickResult, Pose, QualityLevel, RenderMode, StateVariable, Vec3, Viewer } from '../app/contracts.ts';
+import type { ArkState, ChromeInsets, LabelPlacement, Part, PickResult, Pose, QualityLevel, RenderMode, Seam, StateVariable, Vec3, Viewer } from '../app/contracts.ts';
 import { add, addScaled, bodyQuaternion, bodyToFixed, convertPose, cross, DEG, dot, fixedToBody, normalize, poseBasis, scale, smoothstep, type Ark } from '../model/index.ts';
 import { AnchorTracker } from './anchors.ts';
 import { PoseCamera } from './camera.ts';
@@ -32,6 +32,8 @@ const CUT_RANGE = [4, 30] as const;
 const JUMP = 0.5;
 /** Une pièce mise en avant plus petite que cela à l'écran (rayon, en pixels CSS) est entourée d'un cercle, de ce rayon-ci. */
 const TINY = 12, CIRCLE = 16;
+/** Largeur de la couture au bord du panneau, en pixels CSS. */
+const SEAM_WIDTH = 90;
 const READY_TIMEOUT = 60000;
 /** Répétition avant la première image : avancements de la bascule montrés, et nombre de tours. */
 const REHEARSED_FLIPS = [0.1, 0.3, 0.5, 0.7, 0.9], REHEARSALS = 4;
@@ -101,6 +103,7 @@ export class BabylonViewer implements Viewer {
   private lastEye: Vec3 = [0, 0, 0];
   private lastForward: Vec3 = [0, 0, 0];
   private settled = true;
+  private seam: Seam = { edge: 0, under: 0 };
   private readonly spot = new Float64Array(3);
   private renderScale: number;
   private disposed = false;
@@ -177,6 +180,7 @@ export class BabylonViewer implements Viewer {
   }
 
   setInsets(insets: ChromeInsets): void { this.screen.insets = insets; this.screen.layout(); }
+  setSeam(seam: Seam): void { this.seam = seam; }
   anchors(elements: readonly string[], out: LabelPlacement[]): void { this.tracker.place(elements, out); }
   highlight(element: string | null): void {
     const parts = element === null ? null : this.ark.anchorsOf(element).parts;
@@ -340,6 +344,8 @@ export class BabylonViewer implements Viewer {
     const bodyEye = fixedToBody(eye, angle), shadowCenter = this.placeShadow(bodyEye, angle), reach = this.ark.light.settings.shadowWidth / Math.SQRT2;
     const cos = Math.cos(angle * DEG), sin = Math.sin(angle * DEG), cut = this.cutFor(bodyEye);
     this.pipeline.cut = cut / screen.width * (this.options.fault === 'decoupe' ? 0.95 : 1);
+    const line = this.pipeline.seam;
+    line[0] = screen.insets.left / screen.width; line[1] = SEAM_WIDTH / screen.width; line[2] = this.seam.edge * (this.options.fault === 'couture' ? 0.9 : 1); line[3] = this.seam.under;
     // Bords du champ, en tangentes : à gauche, ce que la découpe laisse voir.
     const west = screen.across(cut), east = screen.across(screen.width), south = screen.along(screen.height), north = screen.along(0);
     const normWest = Math.hypot(1, west), normEast = Math.hypot(1, east), normSouth = Math.hypot(1, south), normNorth = Math.hypot(1, north);

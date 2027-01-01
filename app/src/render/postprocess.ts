@@ -9,7 +9,7 @@ export const BLOOM_SCALE = 0.25;
 /** Radiance la plus forte retenue par le halo : au-delà, il sature et son bord se voit. */
 const BLOOM_LIMIT = 3;
 
-export const EXTRACT_UNIFORMS = ['archeTexel', 'archeThreshold'], FINAL_UNIFORMS = ['archeTone', 'archeCut', 'archeMark', 'archeScreen'], FINAL_SAMPLERS = ['archeMasks'];
+export const EXTRACT_UNIFORMS = ['archeTexel', 'archeThreshold'], FINAL_UNIFORMS = ['archeTone', 'archeCut', 'archeMark', 'archeScreen', 'archeSeam'], FINAL_SAMPLERS = ['archeMasks'];
 
 /** Mise en avant : #ff8a3d à l'écran, part donnée à la silhouette, demi-largeur du contour et du repère en pixels, points lus autour de chaque pixel. */
 const MARK_SCREEN = [1, 0.5412, 0.2392] as const, MARK_FILL = 0.3, CONTOUR = 2.5, RING = 1.5, TAPS = 12;
@@ -40,6 +40,13 @@ fn main(input: FragmentInputs) -> FragmentOutputs {
 }`,
 };
 
+/** Couleur du ciel de l'habillage, à l'écran : `--space` de style.css, #03060a. */
+const SPACE_SCREEN = [3, 6, 10].map((v) => (v / 255).toFixed(6));
+/**
+ * archeSeam, couture entre le panneau et l'image : bord du panneau et largeur de la bande, en parts de la largeur ; force de la bande, qui
+ * s'efface vers l'image, et part du noir sous le panneau. Elle est ici, et non dans la page : un calque de la page dont l'opacité varie
+ * au-dessus de l'image coûtait des images de 35 à 55 ms (docs/projet/mesures/p3-fluidite.md).
+ */
 /** archeTone : exposition, force du halo, courbe de tons (1) ou simple passage en sRGB (0). archeCut : à gauche de cette part de la largeur, pas de halo. */
 const FINAL = {
   glsl: `precision highp float;
@@ -47,7 +54,7 @@ varying vec2 vUV; uniform sampler2D textureSampler; uniform vec3 archeTone; unif
 #ifdef ARCHE_HALO
 uniform sampler2D archeHalo;
 #endif
-uniform sampler2D archeMasks; uniform vec4 archeMark; uniform vec2 archeScreen;
+uniform sampler2D archeMasks; uniform vec4 archeMark; uniform vec2 archeScreen; uniform vec4 archeSeam;
 const mat3 acesIn = mat3(${columns(ACES_INPUT)});
 const mat3 acesOut = mat3(${columns(ACES_OUTPUT)});
 void main(void) {
@@ -67,13 +74,15 @@ void main(void) {
     float edge = max(smoothstep(0.02, 0.25, near) * (1.0 - own) * step(archeCut, vUV.x), ring);
     c = mix(c, vec3(${MARK_SCREEN.join(', ')}), max(edge, own * ${MARK_FILL}) * archeMark.x);
   }
+  float past = vUV.x - archeSeam.x;
+  c = mix(c, vec3(${SPACE_SCREEN.join(', ')}), past < 0.0 ? archeSeam.w : archeSeam.z * clamp(1.0 - past / max(archeSeam.y, 1e-6), 0.0, 1.0));
   gl_FragColor = vec4(c, 1.0);
 }`,
   wgsl: `varying vUV: vec2f; var textureSamplerSampler: sampler; var textureSampler: texture_2d<f32>; uniform archeTone: vec3f; uniform archeCut: f32;
 #ifdef ARCHE_HALO
 var archeHaloSampler: sampler; var archeHalo: texture_2d<f32>;
 #endif
-var archeMasksSampler: sampler; var archeMasks: texture_2d<f32>; uniform archeMark: vec4f; uniform archeScreen: vec2f;
+var archeMasksSampler: sampler; var archeMasks: texture_2d<f32>; uniform archeMark: vec4f; uniform archeScreen: vec2f; uniform archeSeam: vec4f;
 const acesIn = mat3x3f(${columns(ACES_INPUT)});
 const acesOut = mat3x3f(${columns(ACES_OUTPUT)});
 @fragment
@@ -96,6 +105,8 @@ fn main(input: FragmentInputs) -> FragmentOutputs {
     let edge = max(smoothstep(0.02, 0.25, near) * (1.0 - own) * step(uniforms.archeCut, uv.x), ring);
     c = mix(c, vec3f(${MARK_SCREEN.join(', ')}), max(edge, own * ${MARK_FILL}) * mark.x);
   }
+  let seam = uniforms.archeSeam; let past = uv.x - seam.x;
+  c = mix(c, vec3f(${SPACE_SCREEN.join(', ')}), select(seam.z * clamp(1.0 - past / max(seam.y, 1e-6), 0.0, 1.0), seam.w, past < 0.0));
   fragmentOutputs.color = vec4f(c, 1.0);
 }`,
 };

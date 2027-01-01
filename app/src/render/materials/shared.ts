@@ -4,7 +4,7 @@ import type { Ark } from '../../model/index.ts';
 import type { Opening, Vec3 } from '../../app/contracts.ts';
 
 /** Fautes volontaires, pour prouver que les contrôles de rendu savent échouer (outils/controler-rendu.mjs --panne). */
-export type Fault = 'corps' | 'profil' | 'air' | 'bourrelets' | 'secteur' | 'moteurs' | 'cables' | 'voiles' | 'cadrage' | 'decoupe' | 'avant' | 'tons';
+export type Fault = 'corps' | 'profil' | 'air' | 'bourrelets' | 'secteur' | 'moteurs' | 'cables' | 'voiles' | 'cadrage' | 'decoupe' | 'couture' | 'avant' | 'tons';
 
 /** g(longitude) : somme de rampes, à partir de la valeur à la longitude 0. */
 export interface Gain { readonly start: number; readonly ramps: readonly { readonly from: number; readonly slope: number; readonly rise: number }[] }

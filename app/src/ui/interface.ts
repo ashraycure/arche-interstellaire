@@ -1,11 +1,11 @@
 // Habillage : panneau de l'étape, frise, menu, réglages, fiche, étiquettes, vue dégagée. Il affiche et transmet ; il ne décide de rien.
-import type { ChromeInsets, PickResult, QualityLevel, Viewer, ViewerInfo } from '../app/contracts.ts';
+import type { ChromeInsets, PickResult, QualityLevel, Seam, Viewer, ViewerInfo } from '../app/contracts.ts';
 import type { Dataset, SourceIndex } from '../data/index.ts';
 import { PACES, type Pace, type PlaybackView } from '../tour/index.ts';
 import { h, setText } from './dom.ts';
 import { formatFigure, formatter, formatYear } from './format.ts';
 import { icon, type IconName } from './icons.ts';
-import { createInsetGlide, insetsFor, type ChromeSize } from './insets.ts';
+import { createInsetGlide, createSeam, insetsFor, type ChromeSize } from './insets.ts';
 import { createLabels, type Zone } from './labels.ts';
 import { createLanguage, memory, typeset, type LanguageControl } from './language.ts';
 import { buildSheet, elementName, familyName } from './sheet.ts';
@@ -84,8 +84,10 @@ export interface Interface {
   readonly language: LanguageControl;
   /** Marges occupées à cet instant ; toujours le même objet. */
   readonly insets: ChromeInsets;
+  /** Couture entre le panneau et l'image à cet instant ; toujours le même objet. */
+  readonly seam: Seam;
   update(shown: Shown): void;
-  /** Fait glisser les marges ; vrai tant qu'elles bougent. */
+  /** Fait glisser les marges et avancer la couture ; vrai tant que les marges bougent. */
   glide(seconds: number): boolean;
   /** Après chaque image : étiquettes et trait de la fiche. */
   place(viewer: Viewer): void;
@@ -143,13 +145,13 @@ export function createInterface({ data, root, actions, qualities, start, prefere
   const bar = h('footer', { class: 'bar' }), progress = h('div', { class: 'progress', 'aria-hidden': 'true' });
   const recenter = button([icon('frame'), h('span')], () => actions.recenter(), { class: 'recenter block', hidden: true, 'aria-keyshortcuts': 'R' });
   const leave = button(icon('show'), toggleClear, { class: 'leave', 'aria-keyshortcuts': 'H' });
-  const volet = h('aside', { class: 'reader block corners', 'aria-labelledby': 'reader-title', tabindex: '-1', hidden: true }), seam = h('div', { class: 'seam', 'aria-hidden': 'true' });
+  const volet = h('aside', { class: 'reader block corners', 'aria-labelledby': 'reader-title', tabindex: '-1', hidden: true });
   const gestures = h('div', { class: 'gestures block', id: 'gestures', role: 'tooltip' }), hint = h('div', { class: 'hint' }, button(icon('mouse'), () => { hint.toggleAttribute('data-open'); }, { class: 'square', 'aria-describedby': 'gestures', 'data-tool': 'gestures' }), gestures);
   const pointer = h('div', { class: 'pointer', hidden: true, 'aria-hidden': 'true' }), announcement = h('p', { class: 'announcement', role: 'status' });
   const layer = h('div', { class: 'chrome' }), aboutBox = h('section', { class: 'about block corners', role: 'dialog', 'aria-labelledby': 'about-title', tabindex: '-1', hidden: true });
   const labels = createLabels(layer, hover, (id) => openElement(id), bearing), details = createWindow(layer, () => { close(); });
   labels.every = named;
-  layer.prepend(seam); layer.append(panel, hint, recenter, top, drop, bar, volet, aboutBox, pointer, progress, leave, announcement);
+  layer.append(panel, hint, recenter, top, drop, bar, volet, aboutBox, pointer, progress, leave, announcement);
   root.append(veil, layer);
   // Le bouton vit dans la colonne, à droite du nom ; replié, en tête de la bande.
   root.querySelector('.masthead')?.append(fold);
@@ -163,7 +165,7 @@ export function createInterface({ data, root, actions, qualities, start, prefere
     return { panel: px('--panel'), strip: px('--strip'), bar: px('--bar'), reader: px('--reader') };
   }
   size = measure();
-  const margins = createInsetGlide(insetsFor(size, { collapsed, clear, reading: reader }));
+  const seam = createSeam(), margins = createInsetGlide(insetsFor(size, { collapsed, clear, reading: reader }));
   /** Zone que l'habillage laisse libre, pour les étiquettes et la fiche : celle où l'on arrive, pas celle d'un glissement en cours. */
   function aim(still = false): void {
     const next = insetsFor(size, { collapsed, clear, reading: reader });
@@ -497,16 +499,14 @@ export function createInterface({ data, root, actions, qualities, start, prefere
   draw(true);
 
   return {
-    language, insets: margins.current, openElement, close, toggleMenu, toggleAbout, toggleLabels, toggleClear, togglePanel, toggleFull,
+    language, insets: margins.current, seam: seam.current, openElement, close, toggleMenu, toggleAbout, toggleLabels, toggleClear, togglePanel, toggleFull,
     get reading() { return shown.mode === 'tour' && (over || card.contains(document.activeElement)); },
-    glide: (seconds) => margins.update(seconds),
+    glide(seconds) { seam.update(seconds, shown.progress < 1, shown.inside, clear, chosen.still); return margins.update(seconds); },
     update(next) {
       shown = next;
       draw();
       showPlayback();
       if (root.hasAttribute('data-inside') !== shown.inside) { root.toggleAttribute('data-inside', shown.inside); drawGestures(); }
-      const travel = shown.progress < 1;
-      if (root.hasAttribute('data-travel') !== travel) root.toggleAttribute('data-travel', travel);
       const date = shown.mode === 'tour' && Math.floor(shown.date) > 0 ? t('annee', { annee: formatYear(shown.date, language.current) }) : '';
       setText(year, date);
       if (shown.mode === 'ship') setText(speed, t('vol.allure', { vitesse: formatter(language.current, { maximumSignificantDigits: 2 }).format(Math.round(shown.speed * 3.6)) }));

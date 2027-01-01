@@ -330,6 +330,8 @@ export interface PickResult {
 
 /** Marges de l'écran occupées par l'habillage, en pixels CSS. */
 export interface ChromeInsets { readonly left: number; readonly top: number; readonly right: number; readonly bottom: number }
+/** Couture entre le panneau et l'image, de 0 à 1 : `edge`, l'image s'efface vers le bord du panneau ; `under`, le noir couvre ce qui est dessous. */
+export interface Seam { readonly edge: number; readonly under: number }
 /**
  * Point d'ancrage d'un élément à l'écran, en pixels CSS. `visible` : dans le champ et dans la zone que l'habillage laisse libre, même si une
  * autre pièce le cache ; `occluded` : une autre pièce le cache. Les deux faux : rien à montrer pour ce cas-là.
@@ -366,6 +368,8 @@ export interface Viewer {
    * gauche ; dedans, l'image passe dessous. Appliqué tel quel : qui l'appelle anime le passage d'une valeur à l'autre.
    */
   setInsets(insets: ChromeInsets): void;
+  /** Gardée telle quelle et relue à chaque image : qui l'appelle peut passer toujours le même objet, et l'anime. */
+  setSeam(seam: Seam): void;
   /** Ancrage de chaque élément demandé pour la dernière image dessinée ; `visible` faux s'il est caché ou hors champ. Remplit `out`, sans rien allouer. */
   anchors(elements: readonly string[], out: LabelPlacement[]): void;
   /** Met un élément en avant dans l'image ; `null` pour aucun. */

@@ -115,7 +115,7 @@ export function createSketchViewer(ark: Ark, canvas: HTMLCanvasElement): Viewer 
     ready: Promise.resolve(), info: { engine: 'esquisse', version: '0', mode: 'webgl2', adapter: null },
     get pose() { return pose; }, get state() { return state; }, get quality() { return quality; },
     setPose(next) { pose = next; }, setState(next) { state = next; }, setQuality(level) { quality = level; applied = null; },
-    setInsets(next) { insets = next; }, highlight() {},
+    setInsets(next) { insets = next; }, setSeam() {}, highlight() {},
     anchors(elements, out) {
       elements.forEach((element, i) => { const at = out[i] ??= { element, x: 0, y: 0, visible: false, occluded: false }, found = anchor(element); at.element = element; at.visible = found !== null; if (found) [at.x, at.y] = found; });
       out.length = elements.length;

@@ -125,9 +125,11 @@ Dans l'adresse de la page :
 | `?banc=1` | rejoue le parcours entier et affiche un résultat court à recopier, pour mesurer n'importe quelle machine |
 | `#coque` | ouvre le parcours à cette étape |
 
+`npm run mesurer` relève aussi ce qui occupe le processeur en dehors de son navigateur. Un passage où cette charge dépasse 15 % de la machine en moyenne, ou 50 % pendant une seconde, est dit pollué et refait, deux fois au plus (`--reprises`) ; il reste dans les résultats, à part. Chaque passage détaille ses cinq images les plus longues : travail de la page, navigateur, attente de la carte. `--de 10 --a 14` ne joue qu'un tronçon, en secondes : à préférer pour chercher une cause. `--verrou <fichier>` tient un fichier présent pendant les passages, pour que d'autres programmes attendent.
+
 ## Contrôler le rendu
 
-`npm run controler-rendu` ouvre un navigateur sans fenêtre et lit l'écran : éclairement (corps arrêté et tourné), ombre, voile d'air, secteur ouvert, bourrelets, moteurs, haubans, toile des voiles, blanc de référence, courbe de tons, égalité des deux modes, console sans erreur. Il sort en erreur si un écart dépasse sa limite. `-- --panne corps` (ou `profil`, `air`, `bourrelets`, `secteur`, `moteurs`, `cables`, `voiles`, `tons`, `cadrage`, `decoupe`, `avant`) introduit une faute volontaire : le contrôle concerné doit alors échouer.
+`npm run controler-rendu` ouvre un navigateur sans fenêtre et lit l'écran : éclairement (corps arrêté et tourné), ombre, voile d'air, secteur ouvert, bourrelets, moteurs, haubans, toile des voiles, blanc de référence, courbe de tons, égalité des deux modes, console sans erreur. Il sort en erreur si un écart dépasse sa limite. `-- --panne corps` (ou `profil`, `air`, `bourrelets`, `secteur`, `moteurs`, `cables`, `voiles`, `tons`, `cadrage`, `decoupe`, `couture`, `avant`) introduit une faute volontaire : le contrôle concerné doit alors échouer.
 
 Pour regarder le rendu sans parcours ni interface : `npm run dev`, puis `/dev-rendu.html?vue=corolle` (vues dans `src/render/dev/views.ts`). `node outils/vues-rendu.mjs --dossier <dossier>` les capture toutes, avec leurs comptes.
 

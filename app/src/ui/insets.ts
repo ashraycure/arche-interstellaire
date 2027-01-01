@@ -1,5 +1,5 @@
 // Marges que l'habillage prend à l'écran, et leur glissement quand il se replie ou s'efface. Logique pure : l'image se recadre d'après elles.
-import type { ChromeInsets } from '../app/contracts.ts';
+import type { ChromeInsets, Seam } from '../app/contracts.ts';
 
 export type Insets = { -readonly [K in keyof ChromeInsets]: number };
 /** Cotes de l'habillage, lues une fois dans la feuille de style. */
@@ -35,6 +35,32 @@ export function createInsetGlide(first: Insets) {
       const t = time / GLIDE;
       put(t * t * (3 - 2 * t));
       return true;
+    },
+  };
+}
+
+/** Durées de la couture, en secondes : la bande qui paraît ou s'efface ; l'image qui sort du noir sous le panneau. */
+const SEAM_FADE = 0.6, SEAM_LIFT = 1.1;
+const ease = (t: number): number => t * t * (3 - 2 * t);
+
+/**
+ * Couture entre le ciel du panneau et l'image, pendant un trajet : dehors, l'arche s'efface au bord au lieu d'être coupée ; en entrant, la
+ * partie que le panneau couvrait sort du noir au lieu d'apparaître d'un coup. Le rendu la dessine. `current` est toujours le même objet.
+ */
+export function createSeam() {
+  const current = { edge: 0, under: 0 };
+  let fade = 0, lift = 1;
+  return {
+    current: current as Seam,
+    /** À chaque image : rien ne s'alloue. `travel` : un trajet est en cours ; `inside` : la caméra est dans l'arche ; `clear` : vue dégagée. */
+    update(seconds: number, travel: boolean, inside: boolean, clear: boolean, still: boolean): void {
+      const wanted = travel && !inside && !clear ? 1 : 0, lifting = travel && inside && !clear && !still;
+      fade = still ? wanted : wanted > fade ? Math.min(1, fade + seconds / SEAM_FADE) : Math.max(0, fade - seconds / SEAM_FADE);
+      // Le noir se lève une fois par trajet dans l'arche ; il ne revient qu'au suivant.
+      lift = lifting ? Math.min(1, lift + seconds / SEAM_LIFT) : travel && inside ? 1 : 0;
+      if (lifting) fade = 0;
+      current.under = lifting ? 1 - ease(lift) : 0;
+      current.edge = lifting ? current.under : ease(fade);
     },
   };
 }

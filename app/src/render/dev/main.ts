@@ -109,6 +109,7 @@ const hooks = {
   programs: (): number => Object.keys((viewer as unknown as { engine: { _compiledEffects: object } }).engine._compiledEffects).length,
   setQuality(level: QualityLevel) { viewer!.setQuality(level); },
   setInsets(insets: ChromeInsets) { viewer!.setInsets(insets); },
+  setSeam(edge: number, under: number) { viewer!.setSeam({ edge, under }); },
   highlight(element: string | null) { viewer!.highlight(element); },
   /** Ancrages pour la dernière image, et durée moyenne (µs) d'un appel répété `again` fois. */
   anchors(elements: readonly string[], again = 0) {

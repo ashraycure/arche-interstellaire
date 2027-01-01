@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { PACES } from '../src/tour/index.ts';
 import { formatFigure, formatParameter } from '../src/ui/format.ts';
-import { createInsetGlide, insetsFor } from '../src/ui/insets.ts';
+import { createInsetGlide, createSeam, insetsFor } from '../src/ui/insets.ts';
 import { edgePoint, stack } from '../src/ui/labels.ts';
 import type { SourceIndex } from '../src/data/index.ts';
 import { placeWindow } from '../src/ui/window.ts';
@@ -127,6 +127,18 @@ describe('disposition', () => {
     glide.update(1 / 60); expect(Math.abs(glide.current.left - last)).toBeLessThan(5);
     glide.update(1); expect(glide.current).toEqual(wide);
     glide.aim(none, true); expect(glide.current).toEqual(none);
+  });
+  it('fond l\'image au bord du panneau pendant un trajet dehors, et la sort du noir une fois par trajet dans l\'arche', () => {
+    const seam = createSeam(), { current } = seam, run = (images: number, ...state: [boolean, boolean, boolean, boolean]): void => { for (let i = 0; i < images; i++) seam.update(1 / 60, ...state); };
+    run(5, false, false, false, false); expect(current).toEqual({ edge: 0, under: 0 });
+    run(18, true, false, false, false); expect(current.edge).toBeCloseTo(0.5); expect(current.under).toBe(0);
+    run(30, true, false, false, false); expect(current.edge).toBe(1);
+    run(1, true, true, false, false); expect(current.under).toBeGreaterThan(0.99); expect(current.edge).toBe(current.under);
+    run(70, true, true, false, false); expect(current).toEqual({ edge: 0, under: 0 });
+    run(60, true, true, false, false); expect(current.under).toBe(0);
+    run(1, false, true, false, false); run(1, true, true, false, false); expect(current.under).toBeGreaterThan(0.99);
+    run(1, true, false, false, true); expect(current).toEqual({ edge: 1, under: 0 });
+    run(1, true, false, true, true); expect(current).toEqual({ edge: 0, under: 0 });
   });
   it('pose la fiche à côté de la pièce, dans la zone libre', () => {
     const zone = { left: 336, top: 56, right: 1366, bottom: 692 }, box = { width: 328, height: 300 };

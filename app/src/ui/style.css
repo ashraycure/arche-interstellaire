@@ -28,7 +28,7 @@ html[lang="fr"] .masthead [lang="en"], html[lang="en"] .masthead [lang="fr"], ht
 .chrome { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
 .chrome > *, .panel > * { pointer-events: auto; }
 /* Ce qui ne se clique pas ne doit pas arrêter la souris, même invisible : la bande repliée couvrait le bord droit du texte et en coupait le survol. */
-.panel, .panel > .strip, .labels, .line, .progress, .pointer, .seam { pointer-events: none; }
+.panel, .panel > .strip, .labels, .line, .progress, .pointer { pointer-events: none; }
 
 h1, h2, h3, p, dl, dd, ol, ul { margin: 0; padding: 0; border: 0; min-width: 0; }
 ol, ul { list-style: none; }
@@ -265,16 +265,6 @@ button:disabled { opacity: .38; cursor: default; }
 .recenter:hover { border-color: var(--steel); color: var(--orange); }
 .recenter .icon { color: var(--link); font-size: 16px; }
 #app[data-reading] { --free-right: var(--reader); }
-
-/* Couture entre le ciel du panneau et l'image, pendant un trajet : dehors, l'arche s'efface au bord au lieu d'être coupée ; en entrant,
-   la partie que le panneau couvrait sort du noir au lieu d'apparaître d'un coup. */
-.seam { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--panel) + 90px); pointer-events: none; background: linear-gradient(90deg, transparent calc(100% - 91px), var(--space) calc(100% - 90px), transparent); opacity: 0; transition: opacity .6s, transform var(--glide); }
-.seam::before { content: ""; position: absolute; inset: 0 90px 0 0; background: var(--space); opacity: 0; }
-#app[data-travel]:not([data-inside], [data-clear]) .seam { opacity: 1; }
-#app[data-travel][data-inside] .seam { animation: lift 1.1s ease-in-out both; }
-#app[data-travel][data-inside] .seam::before { opacity: 1; }
-@keyframes lift { from { opacity: 1; } to { opacity: 0; } }
-#app[data-collapsed] .seam { transform: translateX(calc(var(--strip) - var(--panel))); }
 
 /* ─── Détail de l'étape ─── à droite ; l'image se recadre dans ce qui reste. */
 .reader { position: absolute; z-index: 3; right: var(--pad); top: calc(var(--pad) + 56px); bottom: calc(var(--bar) + var(--pad)); width: calc(var(--reader) - var(--pad)); max-height: max-content; padding: 15px 19px 17px; }
