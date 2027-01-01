@@ -53,5 +53,6 @@ docs/descriptif/       descriptif technique illustré, en PDF, pour tous (géné
 sources/               archives brutes et dérivées (forum, médias, PDF, autres sources)
 outils/                scripts de collecte, d'extraction et de calcul
 app/                   application web 3D (phase 2)
+prototypes/            prototypes jetables du comparatif des technologies (étape P1)
 _prive/                non partagé
 ```

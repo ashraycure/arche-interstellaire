@@ -25,7 +25,7 @@ Même phrase pour E2, E3 et E4, en changeant le numéro. Pour savoir où on en e
 
 ## Point de départ
 
-La phase 1 est faite : sources collectées (E1), lues (E2), transformées en faits (E3), arbitrées et rédigées (E4). La documentation est dans `docs/arche/`, à commencer par `README.md` et `01-vue-d-ensemble.md`. Le responsable du projet l'a validée le 2027-01-01 (décision D70) : la phase 2 peut commencer, par l'étape P1.
+La phase 1 est faite : sources collectées (E1), lues (E2), transformées en faits (E3), arbitrées et rédigées (E4). La documentation est dans `docs/arche/`, à commencer par `README.md` et `01-vue-d-ensemble.md`. Le responsable du projet l'a validée le 2027-01-01 (décision D70). L'étape P1 est faite : l'application sera construite avec Babylon.js (décision D76, `techno.md`). La suite est l'étape P2.
 
 ## Règles de la session d'étape
 
@@ -106,8 +106,8 @@ Même fonctionnement : un prompt par étape, « Exécute l'étape P1 de docs/pro
 
 | Étape | Contenu | Plan | Dépend de |
 |---|---|---|---|
-| P1 | **Comparatif mesuré des technologies** : protocole, prototypes sur les points durs, recommandation | 2.1 | validation de la documentation |
-| P2 | **Architecture et maquette** : architecture de l'application, budget de performance, liste des calques de données et des modèles du simulateur tirée des paramètres et de leurs formules (cahier des charges, 3.5), maquette aux dimensions exactes en formes simples, générée depuis les paramètres | 2.2, 2.3 | P1, choix validé |
+| P1 | **Comparatif mesuré des technologies** : protocole, prototypes sur les points durs, recommandation. **Fait : Babylon.js** | 2.1 | validation de la documentation |
+| P2 | **Architecture et maquette**, avec Babylon.js, parcours guidé par défaut et vol libre en option (D72) : architecture de l'application, budget de performance, liste des calques de données et des modèles du simulateur tirée des paramètres et de leurs formules (cahier des charges, 3.5), maquette aux dimensions exactes en formes simples, générée depuis les paramètres | 2.2, 2.3 | P1, choix validé |
 | P3 et suite | extérieur, intérieur, interface, phases animées, fonctions complémentaires, optimisation | 2.4 à 2.9 | P2 |
 
 ### P1 — Comparatif des technologies
@@ -134,3 +134,4 @@ Fait quand : chaque candidat a ses mesures sur les mêmes scènes et le responsa
 | E2 | **faite le 2026-12-31.** 871 textes des autres sources étiquetés (grille en version 3), 421 images décrites dans leur meilleure version (481 fichiers couverts), 36 PDF triés dont un document de l'auteur lu en entier, 65 schémas de référence décrits deux fois et leurs désaccords listés. Écarts : essai des images refait sur deux lots et non trois (D45) ; passages complets confiés à des agents orchestrateurs (D49) ; treize pages du wiki d'attribution incertaine (D47). Reste : rien de bloquant ; les désaccords de géométrie se tranchent à l'étape E4, image sous les yeux. |
 | E3 | **faite le 2026-12-31.** 20 267 faits tirés de 1 271 textes, toutes sources, en 241 lots ; chaque citation contrôlée par programme ; rapport dans `sources/faits/rapport-1.6.md`. Écarts : essai sur quatre lots et non trois (D52) ; brief révisé après l'essai, surtout pour les images (D53) ; pas de relecture complète des oublis, remplacée par un contrôle de couverture par programme, une relecture ciblée et des lots témoins (D55, D57) ; coût double de l'annonce, les descriptions d'images n'ayant pas été comptées (D56) ; une interruption par la limite d'usage, reprise sans perte. Reste : rien de bloquant ; nomenclature définitive, dédoublonnage et arbitrage des valeurs se font à l'étape E4. |
 | E4 | **faite le 2027-01-01.** Vingt documents, paramètres, registres et nomenclature définitive dans `docs/arche/` ; outillage dans `outils/documentation/`. Écarts : étape menée sous Opus (D60) ; un fichier de paramètres par domaine (D61) ; chaque document rédigé par l'agent qui avait arbitré le domaine (D62) ; coût d'environ 11 millions de jetons Opus, pour 4 à 5 annoncés. Ajouts demandés en cours d'étape : relevé des hexagones, milieux naturels, fonte de la glace, ciel vu de l'arche (D67). Documentation validée le même jour (D70). Reste : 61 questions prêtes pour l'auteur, qui n'est pas sollicité pour l'instant (D4). |
+| P1 | **faite le 2027-01-01.** Babylon.js retenu (D76) ; comparatif dans `techno.md`, protocole dans `briefs/2.1-comparatif-techno.md`, prototypes, banc et mesures dans `prototypes/`. Écarts (D77) : campagne réduite à quatre scènes et à des trajets de 8 secondes ; régime synchronisé sur l'écran abandonné ; navigateur sans fenêtre ; réglages d'image alignés après une première comparaison. Godot non mesuré (D73). Reste : aucune mesure sur machine modeste ni sur mobile ; les prototypes dessinent des charges inégales, ce qui grossit les écarts de cadence (réserves de `techno.md`). |

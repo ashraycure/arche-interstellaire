@@ -1,0 +1,122 @@
+{
+  "candidat": "three",
+  "regime": "vues",
+  "passage": "interieur",
+  "mode_de_rendu": "webgpu",
+  "resolution": "1920x1080",
+  "date": "2027-01-01T01:54:33.998Z",
+  "statut": "ok",
+  "duree_trajet_s": 8,
+  "parametres": "scene=interieur&backend=webgpu&res=1920x1080&compteur=0&mode=vue&vue=sol-nord",
+  "machine": {
+    "processeur": "AMD Ryzen 9 5900X 12-Core Processor",
+    "fils": 24,
+    "memoire_gio": 48,
+    "systeme": "win32 10.0.26300"
+  },
+  "avant": {
+    "processeur_pct": 6.6,
+    "carte_graphique": {
+      "charge_pct": 1,
+      "memoire_mio": 2744,
+      "frequence_mhz": 2565,
+      "puissance_w": 43.39,
+      "memoire_pct": 17
+    }
+  },
+  "machine_occupee": false,
+  "navigateur": {
+    "version": "Edg/159.0.4402.78",
+    "fenetre": false,
+    "rendu_webgl": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 SUPER (0x00002702) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1656)",
+    "carte": "NVIDIA GeForce RTX 4080 SUPER",
+    "pilote": "32.0.16.1656",
+    "adaptateur_webgpu": "nvidia lovelace"
+  },
+  "vues": {
+    "sol-nord": {
+      "nom": "Au sol à l'équateur, vers le nord",
+      "capture": "captures/three/interieur-sol-nord-webgpu.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 4.823e-7,
+        "pixels": 1,
+        "ecart_max": 17
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "three",
+        "version": "188",
+        "backend": "webgpu",
+        "depth": "inversée, flottants 32 bits",
+        "trees": 0,
+        "requestedBackend": "webgpu",
+        "resolution": [1920,1080],
+        "drawCalls": 22,
+        "triangles": 502245,
+        "instances": 435
+      }
+    },
+    "sol-est": {
+      "nom": "Au sol à l'équateur, vers l'est",
+      "capture": "captures/three/interieur-sol-est-webgpu.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0.000001929,
+        "pixels": 4,
+        "ecart_max": 22
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "three",
+        "version": "188",
+        "backend": "webgpu",
+        "depth": "inversée, flottants 32 bits",
+        "trees": 0,
+        "requestedBackend": "webgpu",
+        "resolution": [1920,1080],
+        "drawCalls": 25,
+        "triangles": 521701,
+        "instances": 435
+      }
+    },
+    "relief-2000m": {
+      "nom": "À 2000 m d'altitude, près d'un relief",
+      "capture": "captures/three/interieur-relief-2000m-webgpu.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0.000001447,
+        "pixels": 3,
+        "ecart_max": 14
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "three",
+        "version": "188",
+        "backend": "webgpu",
+        "depth": "inversée, flottants 32 bits",
+        "trees": 0,
+        "requestedBackend": "webgpu",
+        "resolution": [1920,1080],
+        "drawCalls": 24,
+        "triangles": 520933,
+        "instances": 435
+      }
+    }
+  },
+  "console": [
+    "[warn] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"
+  ]
+}

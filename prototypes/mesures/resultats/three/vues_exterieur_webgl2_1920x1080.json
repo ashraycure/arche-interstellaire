@@ -1,0 +1,226 @@
+{
+  "candidat": "three",
+  "regime": "vues",
+  "passage": "exterieur",
+  "mode_de_rendu": "webgl2",
+  "resolution": "1920x1080",
+  "date": "2027-01-01T01:54:03.228Z",
+  "statut": "ok",
+  "duree_trajet_s": 8,
+  "parametres": "scene=exterieur&backend=webgl2&res=1920x1080&compteur=0&mode=vue&vue=ensemble-45km",
+  "machine": {
+    "processeur": "AMD Ryzen 9 5900X 12-Core Processor",
+    "fils": 24,
+    "memoire_gio": 48,
+    "systeme": "win32 10.0.26300"
+  },
+  "avant": {
+    "processeur_pct": 7.1,
+    "carte_graphique": {
+      "charge_pct": 1,
+      "memoire_mio": 2744,
+      "frequence_mhz": 2565,
+      "puissance_w": 47.26,
+      "memoire_pct": 17
+    }
+  },
+  "machine_occupee": false,
+  "navigateur": {
+    "version": "Edg/159.0.4402.78",
+    "fenetre": false,
+    "rendu_webgl": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 SUPER (0x00002702) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1656)",
+    "carte": "NVIDIA GeForce RTX 4080 SUPER",
+    "pilote": "32.0.16.1656"
+  },
+  "vues": {
+    "ensemble-45km": {
+      "nom": "Ensemble, à 45 km",
+      "capture": "captures/three/exterieur-ensemble-45km-webgl2.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 9.645e-7,
+        "pixels": 2,
+        "ecart_max": 32
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "three",
+        "version": "188",
+        "backend": "webgl2",
+        "depth": "inversée, flottants 32 bits",
+        "trees": 200,
+        "requestedBackend": "webgl2",
+        "resolution": [1920,1080],
+        "drawCalls": 62,
+        "triangles": 700041,
+        "instances": 309
+      }
+    },
+    "petale-bord": {
+      "nom": "Bord d'un pétale",
+      "capture": "captures/three/exterieur-petale-bord-webgl2.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0.00002459,
+        "pixels": 51,
+        "ecart_max": 119
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "three",
+        "version": "188",
+        "backend": "webgl2",
+        "depth": "inversée, flottants 32 bits",
+        "trees": 200,
+        "requestedBackend": "webgl2",
+        "resolution": [1920,1080],
+        "drawCalls": 45,
+        "triangles": 619493,
+        "instances": 309
+      }
+    },
+    "coque-50m": {
+      "nom": "Coque, à 50 m",
+      "capture": "captures/three/exterieur-coque-50m-webgl2.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 2
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "three",
+        "version": "188",
+        "backend": "webgl2",
+        "depth": "inversée, flottants 32 bits",
+        "trees": 200,
+        "requestedBackend": "webgl2",
+        "resolution": [1920,1080],
+        "drawCalls": 31,
+        "triangles": 605389,
+        "instances": 309
+      }
+    },
+    "hexagone-300m": {
+      "nom": "Hexagone détaillé, vu de 300 m",
+      "capture": "captures/three/exterieur-hexagone-300m-webgl2.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0.000007234,
+        "pixels": 15,
+        "ecart_max": 50
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "three",
+        "version": "188",
+        "backend": "webgl2",
+        "depth": "inversée, flottants 32 bits",
+        "trees": 200,
+        "requestedBackend": "webgl2",
+        "resolution": [1920,1080],
+        "drawCalls": 39,
+        "triangles": 673447,
+        "instances": 824
+      }
+    },
+    "silhouette-pied": {
+      "nom": "Pied de la silhouette, à 1,7 m du sol",
+      "capture": "captures/three/exterieur-silhouette-pied-webgl2.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0.000003376,
+        "pixels": 7,
+        "ecart_max": 28
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "three",
+        "version": "188",
+        "backend": "webgl2",
+        "depth": "inversée, flottants 32 bits",
+        "trees": 200,
+        "requestedBackend": "webgl2",
+        "resolution": [1920,1080],
+        "drawCalls": 39,
+        "triangles": 695297,
+        "instances": 586
+      }
+    },
+    "mire-sol": {
+      "nom": "Mire du sol, à 0,5 m",
+      "capture": "captures/three/exterieur-mire-sol-webgl2.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0.0005213,
+        "pixels": 1081,
+        "ecart_max": 21
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "three",
+        "version": "188",
+        "backend": "webgl2",
+        "depth": "inversée, flottants 32 bits",
+        "trees": 200,
+        "requestedBackend": "webgl2",
+        "resolution": [1920,1080],
+        "drawCalls": 48,
+        "triangles": 705981,
+        "instances": 574
+      }
+    },
+    "mire-sphere": {
+      "nom": "Mire de la sphère des métaux, à 0,5 m",
+      "capture": "captures/three/exterieur-mire-sphere-webgl2.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 1
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "three",
+        "version": "188",
+        "backend": "webgl2",
+        "depth": "inversée, flottants 32 bits",
+        "trees": 200,
+        "requestedBackend": "webgl2",
+        "resolution": [1920,1080],
+        "drawCalls": 23,
+        "triangles": 464989,
+        "instances": 309
+      }
+    }
+  }
+}

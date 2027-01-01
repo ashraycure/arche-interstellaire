@@ -1,0 +1,14 @@
+{
+  "name": "arche-commun",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Socle commun du comparatif des moteurs 3D : géométrie, banc et mesures",
+  "type": "module",
+  "scripts": {
+    "servir": "node servir.mjs",
+    "mesurer": "node mesurer.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^26.3.0"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "candidat": "three",
+  "regime": "poids",
+  "statut": "ok",
+  "date": "2027-01-01T01:46:23.805Z",
+  "total": {
+    "fichiers": 4,
+    "brut": 1199832,
+    "gzip": 294777,
+    "brotli": 238181
+  },
+  "par_type": {
+    ".html": {
+      "fichiers": 1,
+      "brut": 460,
+      "gzip": 333,
+      "brotli": 193
+    },
+    ".js": {
+      "fichiers": 2,
+      "brut": 1091632,
+      "gzip": 282976,
+      "brotli": 229179
+    },
+    ".json": {
+      "fichiers": 1,
+      "brut": 107740,
+      "gzip": 11468,
+      "brotli": 8809
+    }
+  },
+  "tables_de_correspondance": 0
+}

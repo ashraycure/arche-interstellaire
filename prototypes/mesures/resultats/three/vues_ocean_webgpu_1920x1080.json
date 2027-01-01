@@ -1,0 +1,95 @@
+{
+  "candidat": "three",
+  "regime": "vues",
+  "passage": "ocean",
+  "mode_de_rendu": "webgpu",
+  "resolution": "1920x1080",
+  "date": "2027-01-01T01:54:47.990Z",
+  "statut": "ok",
+  "duree_trajet_s": 8,
+  "parametres": "scene=interieur&ocean=1&backend=webgpu&res=1920x1080&compteur=0&mode=vue&vue=ocean-rive",
+  "machine": {
+    "processeur": "AMD Ryzen 9 5900X 12-Core Processor",
+    "fils": 24,
+    "memoire_gio": 48,
+    "systeme": "win32 10.0.26300"
+  },
+  "avant": {
+    "processeur_pct": 3.6,
+    "carte_graphique": {
+      "charge_pct": 1,
+      "memoire_mio": 2744,
+      "frequence_mhz": 2565,
+      "puissance_w": 43,
+      "memoire_pct": 17
+    }
+  },
+  "machine_occupee": false,
+  "navigateur": {
+    "version": "Edg/159.0.4402.78",
+    "fenetre": false,
+    "rendu_webgl": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 SUPER (0x00002702) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1656)",
+    "carte": "NVIDIA GeForce RTX 4080 SUPER",
+    "pilote": "32.0.16.1656",
+    "adaptateur_webgpu": "nvidia lovelace"
+  },
+  "vues": {
+    "ocean-rive": {
+      "nom": "Rive, 2 m au-dessus de l'eau",
+      "capture": "captures/three/ocean-ocean-rive-webgpu.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0.00001447,
+        "pixels": 30,
+        "ecart_max": 26
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 1
+      },
+      "info": {
+        "engine": "three",
+        "version": "188",
+        "backend": "webgpu",
+        "depth": "inversée, flottants 32 bits",
+        "trees": 0,
+        "requestedBackend": "webgpu",
+        "resolution": [1920,1080],
+        "drawCalls": 26,
+        "triangles": 590053,
+        "instances": 436
+      }
+    },
+    "ocean-300m": {
+      "nom": "300 m au-dessus d'un bord de plate-forme",
+      "capture": "captures/three/ocean-ocean-300m-webgpu.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0.000001929,
+        "pixels": 4,
+        "ecart_max": 23
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 1
+      },
+      "info": {
+        "engine": "three",
+        "version": "188",
+        "backend": "webgpu",
+        "depth": "inversée, flottants 32 bits",
+        "trees": 0,
+        "requestedBackend": "webgpu",
+        "resolution": [1920,1080],
+        "drawCalls": 23,
+        "triangles": 587749,
+        "instances": 436
+      }
+    }
+  },
+  "console": [
+    "[warn] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"
+  ]
+}

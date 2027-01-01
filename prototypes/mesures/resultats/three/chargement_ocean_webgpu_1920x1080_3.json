@@ -1,0 +1,62 @@
+{
+  "candidat": "three",
+  "regime": "chargement",
+  "passage": "ocean",
+  "mode_de_rendu": "webgpu",
+  "resolution": "1920x1080",
+  "repetition": 3,
+  "date": "2027-01-01T01:47:45.012Z",
+  "statut": "ok",
+  "duree_trajet_s": 8,
+  "parametres": "scene=interieur&ocean=1&backend=webgpu&res=1920x1080&compteur=0&mode=libre",
+  "machine": {
+    "processeur": "AMD Ryzen 9 5900X 12-Core Processor",
+    "fils": 24,
+    "memoire_gio": 48,
+    "systeme": "win32 10.0.26300"
+  },
+  "avant": {
+    "processeur_pct": 14.1,
+    "carte_graphique": {
+      "charge_pct": 6,
+      "memoire_mio": 2734,
+      "frequence_mhz": 2565,
+      "puissance_w": 45.62,
+      "memoire_pct": 17
+    }
+  },
+  "machine_occupee": false,
+  "navigateur": {
+    "version": "Edg/159.0.4402.78",
+    "fenetre": false,
+    "rendu_webgl": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 SUPER (0x00002702) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1656)",
+    "carte": "NVIDIA GeForce RTX 4080 SUPER",
+    "pilote": "32.0.16.1656",
+    "adaptateur_webgpu": "nvidia lovelace"
+  },
+  "pret_ms": 1527,
+  "transfert": {
+    "octets": 267447,
+    "requetes": 3,
+    "par_type": {
+      "Document": 569,
+      "Script": 266723,
+      "Other": 155
+    }
+  },
+  "info": {
+    "engine": "three",
+    "version": "188",
+    "backend": "webgpu",
+    "depth": "inversée, flottants 32 bits",
+    "trees": 0,
+    "requestedBackend": "webgpu",
+    "resolution": [1920,1080],
+    "drawCalls": 26,
+    "triangles": 590053,
+    "instances": 436
+  },
+  "console": [
+    "[warn] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"
+  ]
+}

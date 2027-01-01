@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arche — prototype PlayCanvas</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color: #ddd; font: 14px system-ui, sans-serif; }
+    canvas { display: block; width: 100vw; height: 100vh; object-fit: contain; }
+    #message { position: fixed; inset: auto 0 1rem; text-align: center; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <div id="message">Chargement…</div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

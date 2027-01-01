@@ -1,0 +1,118 @@
+{
+  "candidat": "three",
+  "regime": "vues",
+  "passage": "vegetation-C",
+  "mode_de_rendu": "webgl2",
+  "resolution": "1920x1080",
+  "date": "2027-01-01T01:54:55.208Z",
+  "statut": "ok",
+  "duree_trajet_s": 8,
+  "parametres": "scene=interieur&vegetation=C&backend=webgl2&res=1920x1080&compteur=0&mode=vue&vue=foret-sol",
+  "machine": {
+    "processeur": "AMD Ryzen 9 5900X 12-Core Processor",
+    "fils": 24,
+    "memoire_gio": 48,
+    "systeme": "win32 10.0.26300"
+  },
+  "avant": {
+    "processeur_pct": 4.8,
+    "carte_graphique": {
+      "charge_pct": 1,
+      "memoire_mio": 2744,
+      "frequence_mhz": 2565,
+      "puissance_w": 43.2,
+      "memoire_pct": 17
+    }
+  },
+  "machine_occupee": false,
+  "navigateur": {
+    "version": "Edg/159.0.4402.78",
+    "fenetre": false,
+    "rendu_webgl": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 SUPER (0x00002702) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1656)",
+    "carte": "NVIDIA GeForce RTX 4080 SUPER",
+    "pilote": "32.0.16.1656"
+  },
+  "vues": {
+    "foret-sol": {
+      "nom": "En forêt, à 1,7 m",
+      "capture": "captures/three/vegetation-C-foret-sol-webgl2.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 2
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "three",
+        "version": "188",
+        "backend": "webgl2",
+        "depth": "inversée, flottants 32 bits",
+        "trees": 3370674,
+        "requestedBackend": "webgl2",
+        "resolution": [1920,1080],
+        "drawCalls": 58,
+        "triangles": 14855891,
+        "instances": 1228520
+      }
+    },
+    "foret-canopee": {
+      "nom": "30 m au-dessus du couvert",
+      "capture": "captures/three/vegetation-C-foret-canopee-webgl2.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0.00002556,
+        "pixels": 53,
+        "ecart_max": 25
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "three",
+        "version": "188",
+        "backend": "webgl2",
+        "depth": "inversée, flottants 32 bits",
+        "trees": 3370674,
+        "requestedBackend": "webgl2",
+        "resolution": [1920,1080],
+        "drawCalls": 55,
+        "triangles": 13416037,
+        "instances": 1227141
+      }
+    },
+    "foret-1500m": {
+      "nom": "À 1500 m d'altitude, tout le tour en vue",
+      "capture": "captures/three/vegetation-C-foret-1500m-webgl2.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0.000003376,
+        "pixels": 7,
+        "ecart_max": 15
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "three",
+        "version": "188",
+        "backend": "webgl2",
+        "depth": "inversée, flottants 32 bits",
+        "trees": 3370674,
+        "requestedBackend": "webgl2",
+        "resolution": [1920,1080],
+        "drawCalls": 48,
+        "triangles": 2837317,
+        "instances": 1105048
+      }
+    }
+  }
+}

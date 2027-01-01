@@ -49,6 +49,8 @@ Structure arrêtée à l'étape E4 : vingt documents, listés dans `docs/arche/R
 | 2.8 | Éclatés, calques, simulateur, visite guidée, comparateur d'échelle | — | Opus |
 | 2.9 | Optimisation, mobile si possible, mise en ligne | — | Opus |
 
-Le choix de la technologie n'est pas arrêté. Il fait l'objet de l'étape 2.1, sur la base de mesures et non d'a priori. La facilité de contribution est un critère du comparatif au même rang que le rendu et la fluidité : scènes et contenus en fichiers texte fusionnables, outils libres sans licence ni éditeur obligatoire, construction automatisable, hébergement statique gratuit (voir le cahier des charges, section 4). Points durs à tester : échelle (habitat d'une dizaine de kilomètres, structures de plusieurs centaines), éclairage d'un monde intérieur courbe, océan, végétation en masse, temps de chargement.
+Depuis la décision D72, le parcours guidé est le mode par défaut et le vol libre une option : le découpage des étapes 2.3 à 2.8 sera revu en conséquence à la fin de l'étape P2 (`05-sessions.md`).
+
+Le choix de la technologie est arrêté depuis l'étape 2.1 : Babylon.js (décision D76, `techno.md`). Il a été fait sur la base de mesures et non d'a priori. La facilité de contribution est un critère du comparatif au même rang que le rendu et la fluidité : scènes et contenus en fichiers texte fusionnables, outils libres sans licence ni éditeur obligatoire, construction automatisable, hébergement statique gratuit (voir le cahier des charges, section 4). Points durs à tester : échelle (habitat d'une dizaine de kilomètres, structures de plusieurs centaines), éclairage d'un monde intérieur courbe, océan, végétation en masse, temps de chargement.
 
 Chaque étape de code se termine par une mesure de fluidité et des captures d'écran relues.

@@ -1,6 +1,6 @@
 # Cahier des charges
 
-État : cadrage du 2026-12-31. Le choix de la technologie 3D n'est pas arrêté (voir `02-plan.md`, étape 2.1).
+État : cadrage du 2026-12-31, complété le 2027-01-01. Technologie 3D retenue : Babylon.js (décision D76, `techno.md`).
 
 ## 1. Objet
 
@@ -51,13 +51,22 @@ Un PDF destiné à tous présente l'arche, ses parties, sa construction et son v
 - Niveau de détail largement supérieur aux essais existants, qui sont peu détaillés et pourtant lents.
 - Tous les modèles sont produits par l'IA (code, génération procédurale, outils scriptables). Aucune manipulation manuelle d'un logiciel de modélisation ou d'un éditeur de moteur n'est attendue des contributeurs.
 
-### 3.2 Navigation
+### 3.2 Parcours guidé et vol libre
 
-- Un petit vaisseau pour se déplacer autour de l'arche.
-- Un petit drone pour se déplacer à l'intérieur.
-- Trois modes de commande : par l'interface (« aller à tel point de vue »), au clavier, à la manette.
-- Deux modes de pilotage : arcade par défaut ; physique réaliste en option (inertie, gravité centrifuge, Coriolis à l'intérieur).
-- Raccourcis pour rejoindre directement un point d'intérêt.
+**Parcours guidé, mode par défaut (décision D72).** À l'ouverture, l'application raconte l'arche d'un bout à l'autre : elle commence à sa construction et finit à son arrivée et à son arrêt. Se suivent les états de la construction, des vues d'ensemble, des détails de l'arche, puis les étapes du voyage.
+
+- Chaque étape montre une vue et un texte court sur ce qu'on voit. Un lien « en savoir plus » ouvre le détail : données, sources, niveau de confiance.
+- Boutons Suivant et Précédent. Un menu ou une frise permet de retrouver directement un passage.
+- On ne passe jamais brusquement d'une étape à l'autre : la caméra se déplace, les pièces se construisent, apparaissent ou disparaissent, le modèle s'anime.
+- À chaque étape, la caméra se place au meilleur angle pour ce que l'étape veut montrer.
+- Les étapes sont du contenu (4.1) : leur ordre, leur vue, l'état de l'arche et leurs textes vivent dans des fichiers texte.
+
+**Vol libre, en option.** Le visiteur peut quitter le parcours pour se promener lui-même :
+
+- un petit vaisseau pour se déplacer autour de l'arche, un petit drone pour se déplacer à l'intérieur ;
+- trois modes de commande : par l'interface (« aller à tel point de vue »), au clavier, à la manette ;
+- deux modes de pilotage : arcade par défaut ; physique réaliste en option (inertie, gravité centrifuge, Coriolis à l'intérieur) ;
+- raccourcis pour rejoindre directement un point d'intérêt.
 
 ### 3.3 Information
 
@@ -69,16 +78,16 @@ Un PDF destiné à tous présente l'arche, ses parties, sa construction et son v
 
 ### 3.4 Phases de la vie de l'arche
 
-Les différentes phases sont représentées (croissance, départ, accélération, vol libre, bascule de la corolle, décélération, arrivée — liste à établir d'après la documentation). Le passage d'une phase à l'autre est animé : la caméra se place à l'endroit adéquat, le modèle s'anime, un texte explique ce qui se passe.
+Les différentes phases sont représentées (croissance, départ, accélération, vol libre, bascule de la corolle, décélération, arrivée — liste à établir d'après la documentation). Le passage d'une phase à l'autre est animé : la caméra se place à l'endroit adéquat, le modèle s'anime, un texte explique ce qui se passe. Les phases sont des étapes du parcours guidé (3.2).
 
 ### 3.5 Fonctions complémentaires retenues
 
 - **Éclatés et coupes** : couches de la paroi, pièces internes, paliers, haubans.
 - **Comparateur d'échelle** : humain, monuments, ville connue.
-- **Frise chronologique** : elle sert aussi à déclencher l'affichage des phases (3.4).
+- **Frise chronologique** : elle sert de menu au parcours guidé (3.2) et déclenche l'affichage des phases (3.4).
 - **Calques de données** : liste à rendre aussi complète que possible. Chaque grandeur physique documentée en phase 1 est candidate (gravité locale, flux thermique, contraintes, éclairement, climat, rayonnement, etc.).
 - **Simulateur de paramètres** : large. Chaque modèle quantitatif de la documentation est candidat (équation de la fusée, durée du voyage, bilan thermique, rotation et gravité, masse des parois, etc.).
-- **Visite guidée** : priorité haute.
+- **Visite guidée** : devenue le mode par défaut de l'application (3.2).
 - Mode photo, cycle jour/nuit.
 
 ## 4. Ouverture aux contributions

@@ -1,0 +1,33 @@
+{
+  "candidat": "playcanvas",
+  "regime": "poids",
+  "statut": "ok",
+  "date": "2027-01-01T01:55:22.647Z",
+  "total": {
+    "fichiers": 3,
+    "brut": 1572437,
+    "gzip": 383130,
+    "brotli": 295437
+  },
+  "par_type": {
+    ".html": {
+      "fichiers": 1,
+      "brut": 634,
+      "gzip": 440,
+      "brotli": 267
+    },
+    ".js": {
+      "fichiers": 1,
+      "brut": 1464063,
+      "gzip": 371222,
+      "brotli": 286361
+    },
+    ".json": {
+      "fichiers": 1,
+      "brut": 107740,
+      "gzip": 11468,
+      "brotli": 8809
+    }
+  },
+  "tables_de_correspondance": 0
+}

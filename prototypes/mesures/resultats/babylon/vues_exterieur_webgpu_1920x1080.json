@@ -1,0 +1,230 @@
+{
+  "candidat": "babylon",
+  "regime": "vues",
+  "passage": "exterieur",
+  "mode_de_rendu": "webgpu",
+  "resolution": "1920x1080",
+  "date": "2027-01-01T02:12:20.398Z",
+  "statut": "ok",
+  "duree_trajet_s": 8,
+  "parametres": "scene=exterieur&backend=webgpu&res=1920x1080&compteur=0&mode=vue&vue=ensemble-45km",
+  "machine": {
+    "processeur": "AMD Ryzen 9 5900X 12-Core Processor",
+    "fils": 24,
+    "memoire_gio": 48,
+    "systeme": "win32 10.0.26300"
+  },
+  "avant": {
+    "processeur_pct": 9,
+    "carte_graphique": {
+      "charge_pct": 3,
+      "memoire_mio": 3349,
+      "frequence_mhz": 2565,
+      "puissance_w": 44.58,
+      "memoire_pct": 20
+    }
+  },
+  "machine_occupee": false,
+  "navigateur": {
+    "version": "Edg/159.0.4402.78",
+    "fenetre": false,
+    "rendu_webgl": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 SUPER (0x00002702) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1656)",
+    "carte": "NVIDIA GeForce RTX 4080 SUPER",
+    "pilote": "32.0.16.1656",
+    "adaptateur_webgpu": "nvidia lovelace"
+  },
+  "vues": {
+    "ensemble-45km": {
+      "nom": "Ensemble, à 45 km",
+      "capture": "captures/babylon/exterieur-ensemble-45km-webgpu.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 9.645e-7,
+        "pixels": 2,
+        "ecart_max": 17
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "babylon",
+        "version": "9.40.0",
+        "backend": "webgpu",
+        "halfDepthRange": true,
+        "trees": 200,
+        "requestedBackend": "webgpu",
+        "resolution": [1920,1080],
+        "drawCalls": 41,
+        "triangles": 504334,
+        "instances": 315
+      }
+    },
+    "petale-bord": {
+      "nom": "Bord d'un pétale",
+      "capture": "captures/babylon/exterieur-petale-bord-webgpu.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0.000009163,
+        "pixels": 19,
+        "ecart_max": 117
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "babylon",
+        "version": "9.40.0",
+        "backend": "webgpu",
+        "halfDepthRange": true,
+        "trees": 200,
+        "requestedBackend": "webgpu",
+        "resolution": [1920,1080],
+        "drawCalls": 28,
+        "triangles": 290728,
+        "instances": 118
+      }
+    },
+    "coque-50m": {
+      "nom": "Coque, à 50 m",
+      "capture": "captures/babylon/exterieur-coque-50m-webgpu.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0.00006125,
+        "pixels": 127,
+        "ecart_max": 13
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "babylon",
+        "version": "9.40.0",
+        "backend": "webgpu",
+        "halfDepthRange": true,
+        "trees": 200,
+        "requestedBackend": "webgpu",
+        "resolution": [1920,1080],
+        "drawCalls": 21,
+        "triangles": 225850,
+        "instances": 38
+      }
+    },
+    "hexagone-300m": {
+      "nom": "Hexagone détaillé, vu de 300 m",
+      "capture": "captures/babylon/exterieur-hexagone-300m-webgpu.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0.000002411,
+        "pixels": 5,
+        "ecart_max": 15
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "babylon",
+        "version": "9.40.0",
+        "backend": "webgpu",
+        "halfDepthRange": true,
+        "trees": 200,
+        "requestedBackend": "webgpu",
+        "resolution": [1920,1080],
+        "drawCalls": 31,
+        "triangles": 294364,
+        "instances": 375
+      }
+    },
+    "silhouette-pied": {
+      "nom": "Pied de la silhouette, à 1,7 m du sol",
+      "capture": "captures/babylon/exterieur-silhouette-pied-webgpu.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0.000001447,
+        "pixels": 3,
+        "ecart_max": 40
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "babylon",
+        "version": "9.40.0",
+        "backend": "webgpu",
+        "halfDepthRange": true,
+        "trees": 200,
+        "requestedBackend": "webgpu",
+        "resolution": [1920,1080],
+        "drawCalls": 30,
+        "triangles": 320738,
+        "instances": 344
+      }
+    },
+    "mire-sol": {
+      "nom": "Mire du sol, à 0,5 m",
+      "capture": "captures/babylon/exterieur-mire-sol-webgpu.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 1
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "babylon",
+        "version": "9.40.0",
+        "backend": "webgpu",
+        "halfDepthRange": true,
+        "trees": 200,
+        "requestedBackend": "webgpu",
+        "resolution": [1920,1080],
+        "drawCalls": 35,
+        "triangles": 371352,
+        "instances": 377
+      }
+    },
+    "mire-sphere": {
+      "nom": "Mire de la sphère des métaux, à 0,5 m",
+      "capture": "captures/babylon/exterieur-mire-sphere-webgpu.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 1
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "babylon",
+        "version": "9.40.0",
+        "backend": "webgpu",
+        "halfDepthRange": true,
+        "trees": 200,
+        "requestedBackend": "webgpu",
+        "resolution": [1920,1080],
+        "drawCalls": 10,
+        "triangles": 44234,
+        "instances": 21
+      }
+    }
+  },
+  "console": [
+    "[warn] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"
+  ]
+}

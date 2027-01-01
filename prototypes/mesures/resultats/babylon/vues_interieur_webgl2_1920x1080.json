@@ -1,0 +1,118 @@
+{
+  "candidat": "babylon",
+  "regime": "vues",
+  "passage": "interieur",
+  "mode_de_rendu": "webgl2",
+  "resolution": "1920x1080",
+  "date": "2027-01-01T02:12:33.432Z",
+  "statut": "ok",
+  "duree_trajet_s": 8,
+  "parametres": "scene=interieur&backend=webgl2&res=1920x1080&compteur=0&mode=vue&vue=sol-nord",
+  "machine": {
+    "processeur": "AMD Ryzen 9 5900X 12-Core Processor",
+    "fils": 24,
+    "memoire_gio": 48,
+    "systeme": "win32 10.0.26300"
+  },
+  "avant": {
+    "processeur_pct": 8.1,
+    "carte_graphique": {
+      "charge_pct": 3,
+      "memoire_mio": 3373,
+      "frequence_mhz": 2565,
+      "puissance_w": 44.81,
+      "memoire_pct": 21
+    }
+  },
+  "machine_occupee": false,
+  "navigateur": {
+    "version": "Edg/159.0.4402.78",
+    "fenetre": false,
+    "rendu_webgl": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4080 SUPER (0x00002702) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1656)",
+    "carte": "NVIDIA GeForce RTX 4080 SUPER",
+    "pilote": "32.0.16.1656"
+  },
+  "vues": {
+    "sol-nord": {
+      "nom": "Au sol à l'équateur, vers le nord",
+      "capture": "captures/babylon/interieur-sol-nord-webgl2.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 4.823e-7,
+        "pixels": 1,
+        "ecart_max": 10
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 1
+      },
+      "info": {
+        "engine": "babylon",
+        "version": "9.40.0",
+        "backend": "webgl2",
+        "halfDepthRange": true,
+        "trees": 0,
+        "requestedBackend": "webgl2",
+        "resolution": [1920,1080],
+        "drawCalls": 15,
+        "triangles": 133434,
+        "instances": 46
+      }
+    },
+    "sol-est": {
+      "nom": "Au sol à l'équateur, vers l'est",
+      "capture": "captures/babylon/interieur-sol-est-webgl2.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0.000002894,
+        "pixels": 6,
+        "ecart_max": 19
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "babylon",
+        "version": "9.40.0",
+        "backend": "webgl2",
+        "halfDepthRange": true,
+        "trees": 0,
+        "requestedBackend": "webgl2",
+        "resolution": [1920,1080],
+        "drawCalls": 18,
+        "triangles": 171322,
+        "instances": 73
+      }
+    },
+    "relief-2000m": {
+      "nom": "À 2000 m d'altitude, près d'un relief",
+      "capture": "captures/babylon/interieur-relief-2000m-webgl2.png",
+      "image_unie": false,
+      "stabilite": {
+        "part": 0.000001929,
+        "pixels": 4,
+        "ecart_max": 20
+      },
+      "temoin": {
+        "part": 0,
+        "pixels": 0,
+        "ecart_max": 0
+      },
+      "info": {
+        "engine": "babylon",
+        "version": "9.40.0",
+        "backend": "webgl2",
+        "halfDepthRange": true,
+        "trees": 0,
+        "requestedBackend": "webgl2",
+        "resolution": [1920,1080],
+        "drawCalls": 16,
+        "triangles": 135738,
+        "instances": 49
+      }
+    }
+  }
+}

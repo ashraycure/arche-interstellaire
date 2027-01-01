@@ -34,3 +34,6 @@ outils/descriptif/_rendu/
 
 # Reconstructible par outils/documentation/preparer_dossiers.py
 sources/arbitrage/dossiers/
+
+# Prototypes du comparatif des technologies : captures reconstructibles par prototypes/commun/mesurer.mjs
+prototypes/mesures/captures/

@@ -1,0 +1,33 @@
+{
+  "candidat": "babylon",
+  "regime": "poids",
+  "statut": "ok",
+  "date": "2027-01-01T02:04:14.797Z",
+  "total": {
+    "fichiers": 133,
+    "brut": 2831680,
+    "gzip": 692775,
+    "brotli": 578258
+  },
+  "par_type": {
+    ".html": {
+      "fichiers": 1,
+      "brut": 3211,
+      "gzip": 929,
+      "brotli": 717
+    },
+    ".js": {
+      "fichiers": 131,
+      "brut": 2720729,
+      "gzip": 680378,
+      "brotli": 568732
+    },
+    ".json": {
+      "fichiers": 1,
+      "brut": 107740,
+      "gzip": 11468,
+      "brotli": 8809
+    }
+  },
+  "tables_de_correspondance": 0
+}
