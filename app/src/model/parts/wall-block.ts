@@ -1,9 +1,10 @@
-// Le bloc de paroi posé contre la tranche ouest du secteur ouvert : une face dans le plan de l'axe, une face perpendiculaire qui coupe un
+// Le bloc de paroi posé contre la tranche est du secteur ouvert (celle que l'on a devant soi en arrivant du dehors, sans avoir à se retourner) : une face dans le plan de l'axe, une face perpendiculaire qui coupe un
 // peigne et sa galerie, la coque dessous ; chaque couche est en retrait sur la précédente, et montre la direction de ses torons.
 // Un seul maillage par pièce, quel que soit le secteur : il ne fait que changer de place. Groupe « coupe ».
 import type { ArkState, Part, Vec3 } from '../../app/contracts.ts';
 import { add, addScaled, clamp, cross, DEG, lerp, normalize, scale, sub } from '../math.ts';
-import { longitudeQuaternion, polarPoint } from '../frames.ts';
+import { polarPoint } from '../frames.ts';
+import { quaternionFromBasis } from '../math.ts';
 import type { Builder } from '../mesh.ts';
 import type { Detail, PartMaker, Workshop } from './part.ts';
 import { END_GRAIN, LONG_GRAIN, type Layer, type WallLayers } from './wall-layers.ts';
@@ -37,8 +38,9 @@ export function blockParts({ geometry, drawing }: Workshop, make: PartMaker, lay
   const placement = {
     on: ['opening'] as const,
     list: ({ opening }: ArkState) => {
-      const west = opening.longitude - opening.width / 2;
-      return opening.width * DEG * size.radius < draw('bloc_place') * depth ? [] : [{ id: 'bloc', anchor: polarPoint(originX, size.radius, west), quaternion: longitudeQuaternion(west) }];
+      // Bord est : un demi-tour autour du rayon retourne le bloc vers l'ouverture. Son étendue le long de l'axe reste la même, d'où l'ancre à l'autre bout.
+      const east = opening.longitude + opening.width / 2, c = Math.cos(east * DEG), s = Math.sin(east * DEG);
+      return opening.width * DEG * size.radius < draw('bloc_place') * depth ? [] : [{ id: 'bloc', anchor: polarPoint(originX + X0 + X1, size.radius, east), quaternion: quaternionFromBasis([-1, 0, 0], [0, c, -s], [0, -s, -c]) }];
     },
   };
 

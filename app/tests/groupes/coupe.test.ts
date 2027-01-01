@@ -77,12 +77,12 @@ describe('secteur ouvert', () => {
     for (const { id, dependsOn } of ark.parts) if (dependsOn.placement.includes('opening')) expect(partOf(id).placement(ark.stateAt(0)).count, id).toBe(0);
     for (const id of blockIds) expect(partOf(id).placement(opened(ark, 60, 0.5)).count, id).toBe(0);
   });
-  it('fait suivre le bloc au bord ouest, sans refaire de maillage', () => {
+  it('fait suivre le bloc au bord est, sans refaire de maillage', () => {
     for (const id of blockIds) {
       const part = partOf(id), mesh = part.shape(opened(ark), 'haut')[0].mesh;
       for (const [longitude, width] of [[60, 60], [60, 110], [-120, 20]]) {
         const state = opened(ark, longitude, width), { anchors: a } = part.placement(state);
-        expect(((Math.atan2(a[2], -a[1]) * 180 / Math.PI - (longitude - width / 2)) % 360 + 540) % 360 - 180, id).toBeCloseTo(0, 9);
+        expect(((Math.atan2(a[2], -a[1]) * 180 / Math.PI - (longitude + width / 2)) % 360 + 540) % 360 - 180, id).toBeCloseTo(0, 9);
         expect(part.shape(state, 'haut')[0].mesh).toBe(mesh);
       }
     }

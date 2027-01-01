@@ -36,8 +36,10 @@ conduite_rayon: 0.12         # m, deux conduites d'eau entre le peigne et le pla
 plancher_tours: 2            # mailles du plancher par travée de peigne
 
 # ─── Silhouette ───
-# Une personne en scaphandre, pour l'échelle : on va en scaphandre sur les passerelles. Place : anneau du milieu, à tant de mètres d'une trappe.
+# Une personne en scaphandre, pour l'échelle : on va en scaphandre sur les passerelles. Place : l'anneau le plus proche d'une position le long de l'axe,
+# à tant de mètres d'une trappe. Elle est sous la vue de l'étape « Une coque de bois vivant » : l'étape suivante descend droit dessus.
 silhouette_taille: 1.9       # m, scaphandre compris
-silhouette_longitude: 90     # degrés, à la travée la plus proche
+silhouette_axe: 0.24         # position le long de l'axe, en part de la demi-longueur du corps, vers la proue
+silhouette_longitude: 61     # degrés, à la travée la plus proche
 silhouette_ecart: 9          # m
 silhouette_mailles: 12

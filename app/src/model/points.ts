@@ -57,6 +57,7 @@ export function createPoints(geometry: Geometry, ice: Ice, flip: Flip, parameter
       return { position, ...axialAxes(r > 1 ? lon : SAMPLE_LONGITUDE) };
     } };
   };
+  const halfTurned = (point: NamedPoint): NamedPoint => ({ frame: point.frame, at: (state) => { const f = point.at(state); return { position: f.position, X: [-f.X[0], -f.X[1], -f.X[2]], Y: f.Y, Z: [-f.Z[0], -f.Z[1], -f.Z[2]] }; } });
   const skirtEdge = shieldEnd(size.skirtX, size.skirtRadius), iceMiddle = axial('fixed', iceFace, (state) => (ice.bore + ice.frontRadius(iceSide(state).shape.thickness)) / 2), hullMiddle = fixedAxis('body', 0, size.radius);
   /** Rang, parmi douze pièces régulières, de celle qui est du côté des vues du dehors. */
   const FACING = SAMPLE_LONGITUDE / 360;
@@ -82,7 +83,8 @@ export function createPoints(geometry: Geometry, ice: Ice, flip: Flip, parameter
     silhouette: ground(silhouette.lon, silhouette.x, size.groundAltitude),
     ...(town ? { ville: ground(town.lon, town.x, size.groundAltitude) } : {}),
     // Pris sur les pièces elles-mêmes. Le bloc de paroi en coupe n'existe que corps ouvert, le quai et la station que ligne déployée.
-    bloc_coupe: onPart('block-sections', 0, (state) => { const lon = state.opening.longitude - state.opening.width / 2; return { position: polarPoint(0, size.radius, lon), ...axialAxes(lon) }; }),
+    // Le bloc est retourné d'un demi-tour autour du rayon, contre le bord est du secteur : son repère aussi, pour qu'un écart garde son sens (le long du bloc, vers le dehors, vers l'ouverture).
+    bloc_coupe: halfTurned(onPart('block-sections', 0, (state) => { const lon = state.opening.longitude + state.opening.width / 2; return { position: polarPoint(0, size.radius, lon), ...axialAxes(lon) }; })),
     passerelle: onPart('walkway-suit', 0, hullMiddle.at),
     bride: onPart('wall-bridles', 3 / 4, hullMiddle.at),
     quai: onPart('shuttle-quay', 0, skirtEdge.at), station: onPart('shuttle-station', 0, skirtEdge.at),

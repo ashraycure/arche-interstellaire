@@ -49,6 +49,8 @@ const SHARPEST = -0.3, BACKWARDS = 40;
 const AJAR = 0.7;
 /** Prendre du champ avant d'avancer : tant de mètres au-dessus de la surface d'où l'on part, ou de celle où l'on va. */
 const LIFTS = [150, 600, 2500, 6000];
+/** Ces tronçons ne restent pas verticaux : on les penche vers l'autre bout, de tant de fois leur hauteur (du plus couché au plus droit), sans dépasser cette part du tronçon suivant, ni raser la surface plus de tant de fois ce que faisait la verticale. */
+const LEANS = [1.5, 1, 0.6, 0.3], LEAN_SHARE = 0.45, LEAN_GRAZE = 2;
 /** Au-delà de cette distance au cylindre qui contient l'arche, en mètres, inutile de connaître l'obstacle exact. */
 const FAR = 2500;
 /** Vitesse en racine de la distance à l'obstacle : lent près d'une paroi, rapide au large. Décalage en mètres. */
@@ -120,12 +122,12 @@ export function createPlanner(ark: Ark) {
   }
 
   /** Plus court chemin de a à b par les lieux connus ; `null` s'il n'y en a pas. Longitude fixe : le relief est vu plus tard. */
-  function route(a: Flat, b: Flat, lon: number, inside: boolean, clearance: Clearance, calm: boolean): Flat[] | null {
+  function route(a: Flat, b: Flat, lon: number, inside: boolean, clearance: Clearance, calm: boolean, lean: readonly [boolean, boolean]): Flat[] | null {
     // Le prix d'un virage dépend du tronçon d'avant : la recherche est approchée, et l'on garde la meilleure des deux, prises par chaque bout.
-    const there = search(a, b, lon, inside, clearance, calm), back = search(b, a, lon, inside, clearance, calm);
+    const there = search(a, b, lon, inside, clearance, calm, lean), back = search(b, a, lon, inside, clearance, calm, [lean[1], lean[0]]);
     return back && (!there || back.cost < there.cost) ? back.line.reverse() : there?.line ?? null;
   }
-  function search(a: Flat, b: Flat, lon: number, inside: boolean, clearance: Clearance, calm: boolean): { readonly line: Flat[]; readonly cost: number } | null {
+  function search(a: Flat, b: Flat, lon: number, inside: boolean, clearance: Clearance, calm: boolean, lean: readonly [boolean, boolean]): { readonly line: Flat[]; readonly cost: number } | null {
     const relaxed = Math.min(clearance(a, lon), clearance(b, lon)) * 0.6;
     const straight = crossing(a, b, lon, lon, clearance, relaxed);
     // Tout près, rien ne sert de prendre du champ.
@@ -149,6 +151,24 @@ export function createPlanner(ark: Ark) {
     }
     const out: Flat[] = [];
     for (let i = last; i >= 0; i = from[i]) out.unshift(nodes[i]);
+    // Partir ou arriver à la verticale fait deux angles droits que rien n'impose : on penche ces tronçons vers l'autre bout, tant que la voie
+    // reste libre et ne rase pas plus la surface que LEAN_GRAZE fois la verticale. Le trajet devient une seule courbe. Au départ et à l'arrivée seulement, pas à une porte. Dehors seulement : dedans,
+    // le relief change d'une longitude à l'autre, et le même trajet ne doit pas dépendre de l'instant où on le prend.
+    if (calm && !inside && out.length > 2) {
+      for (const start of [true, false]) {
+        const k = start ? 1 : out.length - 2, end = out[start ? 0 : out.length - 1], v = out[k], next = out[start ? 2 : out.length - 3];
+        if (!lean[start ? 0 : 1] || Math.abs(v[0] - end[0]) > 1e-6 || Math.abs(next[0] - v[0]) < 1e-6) continue;
+        const upright = crossing(end, v, lon, lon, clearance, relaxed), height = Math.abs(v[1] - end[1]), room = Math.abs(next[0] - v[0]) * LEAN_SHARE;
+        if (upright === null) continue;
+        for (const slope of LEANS) {
+          const leaned: Flat = [v[0] + Math.sign(next[0] - v[0]) * Math.min(height * slope, room), v[1]];
+          const first = crossing(end, leaned, lon, lon, clearance, relaxed);
+          if (first === null || first > LEAN_GRAZE * upright || crossing(leaned, next, lon, lon, clearance, relaxed) === null) continue;
+          out[k] = leaned;
+          break;
+        }
+      }
+    }
     return { line: out, cost: cost[last] };
   }
 
@@ -277,7 +297,9 @@ export function createPlanner(ark: Ark) {
       const gate = (at: Flat): Anchor => ({ at, lon: openLon, frame: 'body' });
       // Un bout pris dans l'épaisseur de la coque ouverte en sort d'abord, du côté où l'on va.
       // Deux bouts dans la place du secteur retiré : rien entre eux.
-      if (atDoor(i - 1, a.at) && atDoor(i, b.at)) { doorStart = anchors.length - 1; shortened = true; }
+      // Deux vues du dehors, corps fermé au départ comme à l'arrivée : aucune raison de l'ouvrir, même au droit du secteur.
+      const needsDoor = aIn || bIn || ends[0].opening.width > 0 || ends[1].opening.width > 0;
+      if (needsDoor && atDoor(i - 1, a.at) && atDoor(i, b.at)) { doorStart = anchors.length - 1; shortened = true; }
       else if (inWall(a)) { doorStart = anchors.length - 1; anchors.push({ at: bIn ? [a.at[0], inner[1]] : [a.at[0], outer[1]], lon: a.lon, frame: a.frame }); }
       else if (inWall(b)) { doorStart = anchors.length; anchors.push({ at: aIn ? [b.at[0], inner[1]] : [b.at[0], outer[1]], lon: b.lon, frame: b.frame }); }
       else if (aIn !== bIn) {
@@ -292,14 +314,14 @@ export function createPlanner(ark: Ark) {
       anchors.push(b);
     }
     // Ce que la caméra a près d'elle en chemin, dans l'état du bout le plus proche ; le corps ouvert, le temps de passer. Dans l'épaisseur de la paroi, seul compte l'état où elle est ouverte.
-    const [wide, ajar] = [1, AJAR].map((part) => ends.map((s): ArkState => ({ ...s, rotation: 0, opening: doorStart === null ? s.opening : { longitude: openLon, width: Math.max(part * doorWidth, s.opening.width) } })));
+    const [wide, ajar] = [1, AJAR].map((part) => ends.map((s): ArkState => ({ ...s, rotation: 0, opening: doorStart === null ? s.opening : { longitude: openLon, width: Math.max(part * doorWidth, ...ends.map((e) => e.opening.width)) } })));
     // Ce qui est près d'un bout n'est jamais plus loin que lui : même quand l'ouverture l'a retiré, on y arrive, et l'on en part, doucement.
     const grounds = [0, stops.length - 1].map((k) => { const at = polarPoint(stops[k].at[0], stops[k].at[1], stopLons[k]); return { at, room: Math.max(NEAREST, nearest(at, 'body', { ...ends[k ? 1 : 0], rotation: 0 })) }; });
     const near = ([x, r]: Flat, lon: number): number => { const p = polarPoint(x, r, lon), place = ark.region(p), [a, b] = (place === 'wall' ? wide : ajar).map((s) => nearest(p, 'body', s)), [toA, toB] = grounds.map(({ at }) => distance(at, p)); return (place === 'tunnel' ? TUNNEL_FLOW / FLOW : 1) * Math.min(place === 'wall' ? Math.max(a, b) : toA < toB ? a : b, ...grounds.map(({ at, room }) => room + distance(at, p))); };
     const lons = lonBody(anchors), variants = anchors.some(inHabitat), known = new Map<number, Flat[] | null>();
     /** Chemin d'un tronçon, cherché une fois pour toutes les variantes. Dedans, ni la glace ni la corolle ne comptent. */
     const routeOf = (leg: number, inside: boolean, calm: boolean): Flat[] | null => {
-      if (!known.has(leg)) known.set(leg, route(anchors[leg].at, anchors[leg + 1].at, lons[leg], inside, inside ? sheltered : clearance, calm));
+      if (!known.has(leg)) known.set(leg, route(anchors[leg].at, anchors[leg + 1].at, lons[leg], inside, inside ? sheltered : clearance, calm, [leg === 0, leg === anchors.length - 2]));
       return known.get(leg) ?? null;
     };
     const around = anchors.some((a, i) => i > 0 && inHabitat(a) && inHabitat(anchors[i - 1]) && Math.abs(lons[i] - lons[i - 1]) > LONG_TURN);

@@ -236,7 +236,9 @@ export function createTransitions(ark: Ark) {
         // Le corps s'ouvre le temps de passer, et se referme derrière.
         const ready = before > 0 ? before * 1.2 : Math.max(inverseEase(path.door[0], path.ramp) * 0.9, 1e-6), passed = after > 0 ? 1 - after * 1.2 : Math.min(lerp(before + share * inverseEase(path.door[1], path.ramp), 1, 0.1), 1 - 1e-6);
         const opens = smoothstep(0, ready, t), closes = smoothstep(passed, 1, t);
-        const width = lerp(lerp(from.state.opening.width, planner.doorWidth, opens), arrival.opening.width, closes);
+        // Au moins aussi large que l'ouverture d'un bout : une vue prise contre le bord d'un secteur large y reste libre tout du long.
+        const passage = Math.max(planner.doorWidth, from.state.opening.width, arrival.opening.width);
+        const width = lerp(lerp(from.state.opening.width, passage, opens), arrival.opening.width, closes);
         return { ...base, opening: { longitude: wrapDegrees(openFrom + wrapDegrees(openLon - openFrom) * opens), width }, rotation: rotationAt(time) };
       };
       const spotAt = (time: number, start: number) => blendPosition(path, path.blend(easeFrom((time / duration - before) / share, start, path.ramp)), longitudes(rotationAt(time)));

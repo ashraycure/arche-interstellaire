@@ -32,6 +32,42 @@ etapes:
     etat: {date: 0, ouverture: {longitude: 60, largeur: 110}}
     transition: {duree: 9, trajet: tour, changement: {debut: 0.8, duree: 5}}
 
+  - id: paroi-en-coupe
+    titre: {fr: "Cinquante mètres de paroi", en: "Fifty metres of wall"}
+    texte:
+      fr: "Au bord de l'ouverture, voici l'épaisseur de la coque. En haut, côté vide, une peau de bitume noir : la surface que l'on survolait. Dessous, dix rangs de torons font le tour du corps, comme les cerceaux d'un tonneau ; deux autres bandes courent en long. Plus bas encore, l'océan : vu d'ici, le monde habité est de l'autre côté de la paroi, la tête en bas. Le mur creux qui les traverse est un peigne : il leur apporte l'eau et la lumière."
+      en: "At the edge of the opening, this is how thick the hull is. At the top, on the vacuum side, a skin of black bitumen: the surface we flew over. Beneath it, ten rows of ropes run around the body, like the hoops of a barrel; two more bands run lengthwise. Lower still, the ocean: seen from here, the inhabited world lies on the far side of the wall, upside down. The hollow wall that crosses them is a comb: it brings them water and light."
+    detail:
+      fr: |-
+        Chaque toron est une corde de bois vivant, creuse, large de quatre mètres et demi. Les rangs s'emboîtent en quinconce, sans aucun vide. Ceux qui font le tour portent tout l'effort de la rotation. Les bandes en long prolongent les parois des deux bouts du corps.
+
+        Un toron ne fait pas tout le tour : il est tendu entre deux peignes, distants de 220 mètres. Le peigne est un mur de carbone creux, où l'on circule pour atteindre chaque fibre. L'eau des torons s'écoule dans un canal assez large pour qu'un plongeur s'y retourne. Les torons s'éclairent quand il fait nuit dans l'arche.
+
+        L'ordre des couches est une proposition : les dessins de l'auteur varient. L'intérieur du peigne est aussi un choix de ce projet, et la façon d'y accrocher les fibres n'est pas résolue.
+      en: |-
+        Each rope is made of living wood, hollow, four and a half metres wide. The rows nest in a staggered pattern, leaving no gaps. Those that run around the body carry all the load of its spin. The lengthwise bands continue the walls at both ends of the body.
+
+        A rope does not go all the way round: it is stretched between two combs, 220 metres apart. A comb is a hollow carbon wall that people walk through to reach every fibre. The water in the ropes flows along a channel wide enough for a diver to turn around in. The ropes light up when it is night inside the Ark.
+
+        The order of the layers is a proposal: the author's drawings vary. The inside of the comb is also a choice made by this project, and how to fasten the fibres to it remains unsolved.
+    element: paroi
+    liens:
+      - {element: epiderme, fr: "une peau de bitume noir", en: "a skin of black bitumen"}
+      - {element: toron, fr: "dix rangs de torons", en: "ten rows of ropes"}
+      - {element: peigne, fr: "un peigne", en: "a comb"}
+    chiffres:
+      - {parametre: paroi_perimetrique.epaisseur, nom: {fr: "d'épaisseur", en: "thick"}}
+      - {parametre: toron.diametre, nom: {fr: "par toron", en: "per rope"}}
+      - {parametre: peigne.espacement_perimetrique, nom: {fr: "entre deux peignes", en: "between two combs"}}
+    vue:
+      position: {point: bloc_coupe, decalage: [-66, 60, -98]}
+      cible: {point: bloc_coupe, decalage: [15, -28, -17]}
+      haut: exterieur
+      champ: 45
+      referentiel: corps
+    etat: {date: 0, ouverture: {longitude: 60, largeur: 110}}   # la même ouverture qu'à l'étape précédente : rien ne bouge pendant qu'on s'approche
+    transition: {duree: 9, trajet: tour}
+
   - id: vu-de-haut
     titre: {fr: "Un pays enroulé", en: "A land rolled up"}
     texte:

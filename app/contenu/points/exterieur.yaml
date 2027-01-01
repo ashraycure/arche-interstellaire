@@ -114,13 +114,13 @@ points:
     resume: {fr: "Un toron coupé net : des fibres torsadées autour d'un canal d'eau, large d'un mètre et demi.", en: "A rope cut clean through: fibres twisted around a water channel a metre and a half wide."}
     element: toron
     vue: {position: {point: bloc_coupe, decalage: [6, -22, -46]}, cible: {point: bloc_coupe, decalage: [17, -25, -16]}, haut: interieur, champ: 50, referentiel: corps}
-    etat: {date: 0, ouverture: {longitude: 60, largeur: 60}}
+    etat: {date: 0, ouverture: {longitude: 60, largeur: 110}}
   - id: dans-un-peigne
     nom: {fr: "Dans un peigne", en: "Inside a comb"}
     resume: {fr: "Un mur de carbone creux, où passent l'eau, la lumière et les techniciens. Son intérieur est une proposition de ce projet.", en: "A hollow carbon wall for water, light and technicians. Its interior is a proposal by this project."}
     element: peigne
     vue: {position: {point: bloc_coupe, decalage: [-13, -25, -14]}, cible: {point: bloc_coupe, decalage: [2, -26, -11]}, haut: interieur, champ: 55, referentiel: corps}
-    etat: {date: 0, ouverture: {longitude: 60, largeur: 60}}
+    etat: {date: 0, ouverture: {longitude: 60, largeur: 110}}
   - id: brides
     nom: {fr: "Les brides de bois", en: "The wooden braces"}
     resume: {fr: "Dans le tunnel, des brides vivantes prolongent la paroi et reçoivent la poussée de la cage qui tourne avec elles.", en: "In the tunnel, living braces extend the wall and take the thrust from the cage that spins with them."}

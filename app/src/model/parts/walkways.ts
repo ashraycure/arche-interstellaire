@@ -57,7 +57,7 @@ export function walkwayParts(skin: HullSurface, { size, parameters }: Geometry, 
     b.tube([-h, 6 * h + lift, 0], [-1.4 * h, 3.6 * h + lift, 0.3 * h], 0.35 * h, 0.3 * h, n);
     b.tube([h, 6 * h + lift, 0], [1.7 * h, railHeight + lift, 1.5 * h], 0.35 * h, 0.3 * h, n);
   }
-  const place = rings.length >> 1, away = draw('silhouette_ecart'), suitAt = (Math.floor(draw('silhouette_longitude') / combAngle) + 0.5) * combAngle + away / R / DEG;
+  const wantedX = draw('silhouette_axe') * L, place = rings.reduce((best, x, k) => (Math.abs(x - wantedX) < Math.abs(rings[best] - wantedX) ? k : best), 0), away = draw('silhouette_ecart'), suitAt = (Math.floor(draw('silhouette_longitude') / combAngle) + 0.5) * combAngle + away / R / DEG;
 
   return [
     make({
