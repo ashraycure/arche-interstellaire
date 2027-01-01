@@ -23,9 +23,9 @@ L'intérieur d'un moteur est une proposition du projet ; la fiche de l'applicati
 |---|---|---|---|
 | Place des 54 moteurs | réseau triangulaire de 61 places, moins les six coins et le centre, pris par les étais et le câble porteur | tombe juste sur 54 ; les rendus montrent un réseau triangulaire de points ronds | aucun : suit le nombre |
 | Écart entre moteurs | 40 m environ, et non 50 m | 50 m est une moyenne qui compte les joints et la rive ; l'ouverture reste de 30 m | – |
-| Puits | oblique, parallèle à l'axe de l'arche, profond de 9 m | le jet est parallèle à l'axe ; plus creux, on ne verrait plus le fond de face | D `puits_profondeur` |
+| Puits | oblique, parallèle à l'axe de l'arche, haut de 9 m au-dessus du plan coté du pétale, où est son fond | le jet est parallèle à l'axe ; plus creux, on ne verrait plus le fond de face | D `puits_profondeur` |
 | Dedans | deux anneaux de bobines, une buse, quatre fenêtres de tir | le moins solide possible (auteur) | D `bobine_`, `buse_`, `fenetres` |
-| De loin à près | le puits sort de la plaque le long de son axe : sa trace coïncide avec le disque clair vu de loin | rien ne saute | D `puits_portee`, `puits_plein` |
+| De loin à près | le puits sort de la plaque le long de son axe : sa trace coïncide avec le disque clair vu de loin ; au bord du morceau il est tout entier sous la plaque, de même teinte | rien ne saute | D `puits_portee`, `puits_plein` |
 
 ## Lueur
 
@@ -38,7 +38,9 @@ L'intérieur d'un moteur est une proposition du projet ; la fiche de l'applicati
 | Sujet | Pris | Pourquoi | Réglage |
 |---|---|---|---|
 | Un brin | quatre câbles parallèles de même section totale, écartés de 5 m, tenus tous les 500 m | redondance de quatre ; un choc ne doit pas les couper tous | D `brins_ecart`, `entretoise_*` |
-| Attaches | une chape au nœud, à chaque bord de pétale et à la pointe | il faut passer l'effort d'un câble à l'autre | D `chape_longueur` |
+| Attaches | une chape au nœud, et à chaque bord de pétale ; à la pointe, celle du mât | il faut passer l'effort d'un câble à l'autre | D `chape_longueur` |
+| Premier brin | court au ras du cône du bouclier d'eau, au large, et se noue au deuxième juste avant la fente, à 12 m du cône | une ligne droite jusqu'à la pointe percerait le cône ; sur les images de 2010 à 2013, la ligne grise du petit bord suit le flanc du cône. La section de chaque brin est déjà quatre fois celle qu'il faut | D `noeud_garde` |
+| Pointe du mât | chaque faisceau part de l'axe de sa chape, sur la boule du mât | pièces du lot du mât | `dessin/mat.yaml` |
 | Liens entre pétales | quatre par vide, aux attaches des haubans, moitié moins gros qu'un faisceau | la patte d'oie tire les deux bords l'un vers l'autre ; liens visibles sur les rendus | D `liens_diametre` |
 | Nombre de faisceaux | un par vide, le premier à la longitude 0 | convention commune avec le bouclier d'eau | `liaisons.yaml` |
 

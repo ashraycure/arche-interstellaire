@@ -12,4 +12,5 @@ export const incandescent = definePattern<Glow>({
     const { div, max, mul, smoothstep, split } = vocabulary, level = split(base).x;
     return { emission: mul(incandescence(vocabulary, div(split(emission).x, max(level, 1e-3)), settings), smoothstep(DARK, BRIGHT, level)) };
   },
+  fault: { name: 'incandescent', spoil: (settings) => ({ ...settings, glow: settings.glow * 0.8 }) },
 });

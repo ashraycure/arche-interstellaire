@@ -29,7 +29,8 @@ puits_plein: 0.5              # part de ce rayon où ils ont toute leur profonde
 brins_ecart: 5                # entre deux câbles d'un même brin : un choc ne doit pas les couper tous
 entretoise_pas: 500
 entretoise_diametre: 0.5
-chape_longueur: 7             # pièce d'attache, au nœud et au bord des pétales
+chape_longueur: 7             # pièce d'attache, au nœud et au bord des pétales ; à la pointe, c'est celle du mât
+noeud_garde: 12               # hauteur, au-dessus du cône du bouclier d'eau, où le premier brin se noue au deuxième
 liens_diametre: 0.5           # câbles entre deux pétales, en part du diamètre d'un hauban
 
 # ─── Jets ───

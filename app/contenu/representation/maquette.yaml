@@ -15,10 +15,6 @@ rayon_bague_palier: 2     # bagues de part et d'autre du palier
 anneau_segments: 72       # segments droits d'un anneau de la cage ou du palier : l'angle entre deux ne se voit pas
 rayon_ligne_cabines: 0.15 # un seul trait par voie, au lieu de trois câbles
 
-cellule_bordure: 10       # bord d'un grand hexagone de pétale
-cellule_enfoncement: 30   # enfoncement des cellules dans le pétale
-petale_fond: 40           # fond sombre du pétale, sous les cellules
-
 # Reliefs. De l'auteur : une crête de section triangulaire, des flancs étagés en terrasses, un aspect de pierre, des prairies séparées par des
 # abrupts, des sommets nus ; au voile chaud (0°), un versant ouest abrupt sur le désert. Le nombre et la taille des terrasses sont des choix
 # du projet, comme le contrefort par demi-case, d'après les rectangles de sa carte, et le décalage d'une demi-marche entre voisins.

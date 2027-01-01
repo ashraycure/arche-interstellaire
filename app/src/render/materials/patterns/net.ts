@@ -19,4 +19,5 @@ export const net = definePattern<Net>({
     });
     return { opacity: mul(opacity, sub(1, mul(a, b))) };
   },
+  fault: { name: 'filet', spoil: (settings) => ({ ...settings, width: settings.width * 1.5 }) },
 });

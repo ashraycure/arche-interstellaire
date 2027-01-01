@@ -10,6 +10,6 @@ matieres:
   # Fond clair sous les moteurs, plaque sombre autour. eclat : radiance, 1 = blanc de l'écran ; un symbole, la vraie serait des milliers de fois plus forte.
   # temperature_froide : là où la lueur s'éteint. contraste : ce que l'image garde des écarts de clarté entre le blanc, l'orange et le rouge.
   - {id: petal-cell, couleur: "#dfe2e6", rugosite: 0.9, metal: 0, eclairage: exterieur, emission: 1, suit_moteurs: true, motif: {type: alveoles, eclat: 14, temperature: "{corolle.temperature}", temperature_froide: 800, contraste: 0.3, plaque: 0.07, culot: 0.12, inegalite: 0.12}}
-  - {id: engine, couleur: "#ffffff", rugosite: 0.6, metal: 0, eclairage: exterieur, emission: 1, suit_moteurs: true, motif: {type: incandescent, eclat: 14, temperature: "{corolle.temperature}", temperature_froide: 800, contraste: 0.3}}
+  - {id: engine, couleur: "#ffffff", rugosite: 0.9, metal: 0, eclairage: exterieur, emission: 1, suit_moteurs: true, motif: {type: incandescent, eclat: 14, temperature: "{corolle.temperature}", temperature_froide: 800, contraste: 0.3}}
   # Jet : un voile à peine visible. force : opacité d'un feuillet à la sortie ; 0.008, réaliste ; 0.2, jet franc, pour comparer.
   - {id: jet, couleur: "#dfe9ff", rugosite: 1, metal: 0, eclairage: exterieur, emission: 1, suit_moteurs: true, motif: {type: voile, force: 0.008, eclat: 1, couleur_loin: "#c9b2e6"}}

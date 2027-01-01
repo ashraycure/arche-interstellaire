@@ -16,4 +16,5 @@ export const veil = definePattern<Veil>({
     const { x: u, y: v } = split(uv), engines = div(split(emission).x, max(split(base).x, 1e-3)), rest = sub(1, v), side = sub(1, mul(u, u));
     return { base: mul(base, 0), emission: mul(mix(base, vec3(...far), v), glow), opacity: product(engines, strength, rest, rest, side) };
   },
+  fault: { name: 'voile', spoil: (settings) => ({ ...settings, strength: settings.strength * 1.5 }) },
 });
