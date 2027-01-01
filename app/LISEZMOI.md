@@ -4,6 +4,12 @@ L'arche en 3D dans le navigateur, calculée depuis `docs/arche/`. Conception d'e
 
 État : maquette jouable. Toute l'arche à ses cotes, en formes simples ; un parcours guidé de treize étapes, vingt et un lieux, le vol libre, les fiches ; les quatre configurations du voyage. Le rendu se fait en WebGPU, en WebGL 2 si le navigateur ne l'a pas.
 
+## Lancer
+
+Sous Windows, double-cliquer sur `lancer.cmd`, à la racine du dépôt : un menu propose de voir l'arche, d'essayer la version à publier, de mesurer la machine, de contrôler, de capturer le parcours. Il installe les dépendances au premier lancement. `lancer.cmd 4` fait le choix 4 sans passer par le menu ; `--sans-ouvrir` n'ouvre pas le navigateur. Le menu est `outils/lancer.mjs` ; sur un autre système : `node app/outils/lancer.mjs`.
+
+Les commandes qu'il lance sont celles du tableau ci-dessous.
+
 ## Commandes
 
 Node 22.18 ou plus récent. Dans ce dossier :
@@ -11,6 +17,7 @@ Node 22.18 ou plus récent. Dans ce dossier :
 | Commande | Effet |
 |---|---|
 | `npm ci` | installe les dépendances, aux versions figées |
+| `npm start` | comme le choix 1 du menu : sert l'application et ouvre le navigateur |
 | `npm run dev` | sert l'application ; se recharge quand un paramètre ou un contenu change |
 | `npm run build` | construit le site dans `dist/` |
 | `npm run compiler` | valide la documentation et le contenu, et écrit `genere/` |

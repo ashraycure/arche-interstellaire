@@ -8,6 +8,7 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "start": "node outils/lancer.mjs 1",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
