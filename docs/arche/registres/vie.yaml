@@ -1,0 +1,179 @@
+# Registre : Population, vie à bord et systèmes internes. Format : docs/projet/briefs/1.7-arbitrage.md
+domaine: vie
+contradictions:
+  - id: vie-c01
+    sujet: "Effectif nominal : 50 000 ou 100 000 habitants"
+    elements: [population]
+    versions:
+      - {enonce: "50 000, base de tous les dimensionnements, « population souhaitée pour entamer le grand départ »", date: "2005-08 à 2025-02", sources: [t72340518-018, t60305356-004, t57003057-026, t43300038-001]}
+      - {enonce: "100 000, moyenne géométrique de 10 000 et 1 000 000, ou effectif à faire vivre dans l'espace", date: "2020-03 à 2026-11", sources: [t75554744-002, t69809124-008, t63895904-002, sn-blog-question-denergie-066]}
+    retenu: "50 000 habitants au départ"
+    raison: "Dernière valeur donnée pour l'arche au départ, en 2025, et la seule qui serve à calculer le logement, les cabines et la densité. Les 100 000 apparaissent dans des ordres de grandeur : énergie par passager, essaimage, argument sur le financement. Ils reviennent pourtant quatre fois depuis 2020, et l'auteur dit que l'effectif est une variable d'ajustement."
+    certitude: provisoire
+  - id: vie-c02
+    sujet: "Population minimale et charge de travail"
+    elements: [population]
+    versions:
+      - {enonce: "10 000 habitants suffisent à toutes les fonctions essentielles, tous actifs au service de la communauté", date: "2006-07 à 2024-01", sources: [t70018102-002, t43300038-004, t38654176-008]}
+      - {enonce: "25 000 au minimum, pour une charge fixe de 10 000 équivalents temps plein", date: "2018-09", sources: [t54418433-024, t54418433-023]}
+      - {enonce: "La charge propre à l'arche est de 15 000 équivalents temps plein", date: "2021-06", sources: [t63140159-018]}
+      - {enonce: "10 000 est « même un peu limite » pour toutes les tâches", date: "2020-03", sources: [yt-cZlJAk8DUvQ-062]}
+    retenu: "10 000 comme borne annoncée, 25 000 comme minimum pour que l'arche fonctionne"
+    raison: "15 000 équivalents temps plein ne tiennent pas dans 10 000 habitants. Avec deux tiers d'actifs, il en faut 22 500 ; avec les 40 % sous-entendus en 2018, 37 500. L'auteur n'a pas rapproché ses deux chiffres. À 50 000 habitants, le travail communautaire occupe 45 à 75 % des actifs."
+    certitude: provisoire
+  - id: vie-c03
+    sujet: "Part des actifs dans la population"
+    elements: [population]
+    versions:
+      - {enonce: "la moitié, de 15 à 70 ans, longévité jusqu'à 120 ans", date: "2007-06", sources: [sp-c3634-010, sp-c3634-008]}
+      - {enonce: "environ deux tiers, de 16 à 70 ans", date: "2011-01", sources: [fs-3359098-004, fs-3359098-005]}
+      - {enonce: "40 % : 10 000 équivalents temps plein pour 25 000 habitants", date: "2018-09", sources: [t54418433-024]}
+    retenu: "deux tiers"
+    raison: "Dernière valeur énoncée comme telle, cohérente avec l'espérance de vie de 90 ans donnée la même année. Celle de 2007 suppose 120 ans. Le rapport de 2018 compte des temps pleins et non des personnes."
+    certitude: tranche
+  - id: vie-c04
+    sujet: "Surface d'habitation par personne à Kaluga"
+    elements: [ville, population]
+    versions:
+      - {enonce: "50 m² par personne : hexagone d'environ 1 km², 10 niveaux, moitié en habitation, 50 000 personnes", date: "2016-12", sources: [t47930901-010, t47930901-004, t47930901-008, t47930901-009, t47930901-011]}
+      - {enonce: "les mêmes données font 100 m² ; avec un hexagone de 60 ha, 60 m²", date: "2016-12 et 2011-09", sources: [t47930901-004, sn-sol-de-l-arche-008]}
+      - {enonce: "« une chambre en ville »", date: "2018-09", sources: [t54418433-012]}
+    retenu: "50 m² par personne, un appartement"
+    raison: "Le facteur deux tient à l'arrondi de 1 km² ou à une division oubliée ; avec la surface réelle de l'hexagone, l'écart tombe à 20 %, ce que prennent les circulations. « Chambre » en 2018 et « appartement » en 2019 désignent le même logement."
+    certitude: tranche
+  - id: vie-c05
+    sujet: "Part de la ration produite dans la chemise d'eau"
+    elements: [alimentation, chemise_eau]
+    versions:
+      - {enonce: "les céréales fournissent la moitié de la ration alimentaire de l'humanité ; les algues les remplaceraient", date: "2013-02", sources: [t33454126-024]}
+      - {enonce: "l'équivalent des produits de grande culture, plus de 90 % de notre ration", date: "2018-09", sources: [t54418433-007]}
+      - {enonce: "au minimum l'équivalent de l'apport des céréales", date: "2020-01", sources: [t58497490-005]}
+    retenu: "90 %"
+    raison: "Seule valeur donnée pour l'arche. Les grandes cultures dépassent les céréales : sucre, huiles, protéagineux, fourrage. « Au minimum » en 2020 ne la dément pas."
+    certitude: provisoire
+  - id: vie-c06
+    sujet: "Liaison entre le sol et le Moyeu"
+    elements: [transports_internes, paroi_radiale]
+    versions:
+      - {enonce: "les cabines autotractées du sol montent aussi au Moyeu", date: "2011-08", sources: [t27342949-008]}
+      - {enonce: "téléphériques classiques, arrimés aux deux parois radiales", date: "2013-07", sources: [fs-4556507-035]}
+      - {enonce: "« circulation par câble, verticale et horizontale »", date: "2015-09", sources: [t43293132-011]}
+    retenu: "téléphériques classiques arrimés aux deux parois radiales"
+    raison: "Texte le plus récent qui décrive la liaison, dans le même message que les cabines du sol : la différence est voulue. Le plan de 2015 ne tranche pas, le message de 2020 n'en parle pas."
+    certitude: provisoire
+  - id: vie-c07
+    sujet: "Calculs de croissance démographique"
+    elements: [population]
+    versions:
+      - {enonce: "2,42 enfants par femme pour décupler en 12 générations", date: "2013-06", sources: [fs-4537698-012, t34794622-009]}
+      - {enonce: "2,42 enfants par femme pour décupler en 13 générations", date: "2018-06", sources: [t53573424-011]}
+      - {enonce: "2,8 enfants par femme pour décupler en 250 ans", date: "2025-02", sources: [t72340518-021]}
+      - {enonce: "générations de 27,5 ans", date: "2026-04", sources: [t74552079-009]}
+    retenu: "les valeurs de l'auteur, chacune dans son scénario"
+    raison: "2,42 est juste pour 12 générations ; pour 13, c'est 2,39. Avec 27,5 ans par génération, décupler en 250 ans demande 2,6 et non 2,8. Écarts sans effet sur l'arche."
+    certitude: tranche
+  - id: vie-c08
+    sujet: "Quantité de mémoire embarquée"
+    elements: [memoire]
+    versions:
+      - {enonce: "de l'ordre de 10^20 octets", date: "2005-08 à 2018-06", sources: [t53525291-062, sn-arche-interstellaire-article-420, fs-334323-044]}
+      - {enonce: "un zettaoctet, 10^21 octets", date: "2010-06 à 2012-07", sources: [fs-4097070-036, t23108248-002, fs-3740343-014]}
+      - {enonce: "un millier de copies dans une capacité de 10^30 octets, soit 10^27 octets par copie", date: "2014-11", sources: [t40103934-005, t40103934-006]}
+    retenu: "10^21 octets, valeur d'époque"
+    raison: "Les 10^20 de 2018 sont un texte de 2005 recopié. Les 10^27 sous-entendus en 2014 se rapportent à la mémoire terrestre dans quelques siècles, sans que l'auteur donne ce chiffre."
+    certitude: tranche
+  - id: vie-c09
+    sujet: "Apesanteur ou faible pesanteur au Moyeu, dans les récits"
+    elements: [lieux_recits, moyeu]
+    versions:
+      - {enonce: "l'hôpital « 0G » est sans pesanteur ; on dort dans un anneau tournant", date: "2012-06", sources: [t30547516-001, t30547516-014, t30547516-020]}
+      - {enonce: "dans le Moyeu, on ressent au plus le dixième de son poids, en moyenne le vingtième", date: "2012-06", sources: [t30532391-081, t30532391-082]}
+    retenu: "0,05 à 0,09 g, valeur technique du domaine géométrie"
+    raison: "Les deux récits sont écrits le même mois et se contredisent. Le Moyeu tourne avec le corps depuis 2006 : il n'y a pas d'apesanteur contre sa paroi, et l'hôpital 0G ne peut y être qu'une appellation."
+    certitude: tranche
+questions:
+  - id: vie-q01
+    question: "L'arche part-elle avec 50 000 habitants ou avec 100 000 ?"
+    elements: [population]
+    pourquoi: "Change la densité affichée, la taille des logements et le rendement demandé aux cultures. Rien dans la forme de l'arche n'en dépend. Sans réponse : 50 000, avec un curseur de 10 000 à un million, comme l'auteur le conçoit."
+    pour: auteur
+    options: ["50 000", "100 000", "une fourchette, sans valeur nominale"]
+  - id: vie-q02
+    question: "Comment monte-t-on aujourd'hui du sol au Moyeu : combien de lignes, sur quelles longitudes, et le câble suit-il la paroi ou traverse-t-il l'air ?"
+    elements: [transports_internes, paroi_radiale, moyeu]
+    pourquoi: "C'est le trajet le plus spectaculaire d'une visite et il se voit de partout. Sans réponse : six lignes par paroi radiale, tous les 60°, câbles posés sur des appuis le long de la paroi. Ce serait un choix du projet."
+    pour: auteur
+    options: ["lignes au contact de la paroi, sur appuis", "lignes tendues en l'air entre le bord du sol et le col", "les cabines du réseau du sol, sans correspondance"]
+    sources: [fs-4556507-035, t27342949-008]
+  - id: vie-q03
+    question: "Comment les cabines passent-elles les trois reliefs et les voiles climatiques ?"
+    elements: [transports_internes, relief, voile_climatique]
+    pourquoi: "Même difficulté que pour le fleuve (sol-q02). Un récit montre un tunnel transparent à travers la zone froide, commun au fleuve et aux cabines. Sans réponse, le projet le reprend en le signalant comme venu d'un récit."
+    pour: auteur
+    options: ["tunnel transparent, comme dans le récit", "passage par-dessus la crête", "porte dans le voile"]
+    sources: [t30580989-022, t30580989-023, t30580989-024]
+  - id: vie-q04
+    question: "Montre-t-on les lieux des récits dans l'application ?"
+    elements: [lieux_recits]
+    pourquoi: "Les Baumes, le Stix ou l'Hexagone Sacré sont les seuls intérieurs que l'auteur ait décrits avec précision, mais ce sont des décors de fiction. Sans décision : absents du modèle."
+    pour: projet
+    options: ["absents", "visite à part, clairement marquée « récit »", "intégrés, avec une étiquette « récit »"]
+    reponse: "Absents du modèle ; cités dans la documentation."
+    date_reponse: "2027-01-01"
+  - id: vie-q05
+    question: "Quel réseau de câbles dessiner : le seul circuit de l'Euphrate, ou aussi les deux lignes le long des parois ?"
+    elements: [transports_internes]
+    pourquoi: "Avec des cabines à 25 m du sol, le réseau marque le paysage. L'auteur dit lui-même ne pas voir la densité souhaitable. Sans décision : les trois lignes est-ouest et une branche vers chaque biome habité."
+    pour: projet
+    options: ["trois lignes est-ouest et embranchements (2011-08)", "deux rives de l'Euphrate et épis (2008 à 2011)"]
+    sources: [t27342949-011, t27342949-012, sn-sol-de-l-arche-172]
+    reponse: "Trois lignes est-ouest et une branche vers chaque milieu habité."
+    date_reponse: "2027-01-01"
+lacunes:
+  - id: vie-l01
+    manque: "Aucun plan de Kaluga : forme des immeubles d'un étage en surface, rues ou canaux, puits de lumière, diamètre de l'amphithéâtre, forme des baies sous l'eau."
+    elements: [ville]
+    effet: genant
+    proposition: "Hexagone de 960 m ; amphithéâtre rond d'environ 250 m, à 0,8 m² par place pour 50 000 personnes, profond de 20 m ; bâtiments bas en bois ; façades vitrées sur le pourtour immergé. Dix niveaux dans 20 m et un étage ne laissent qu'environ 2,2 m par niveau sous l'eau : en dessiner six ou sept."
+    sources: [fs-4556507-020, fs-4556507-021, fs-4556507-022, t47930901-008]
+  - id: vie-l02
+    manque: "Aucune image ni description détaillée d'une maison, d'un hameau ou d'une station de câble."
+    elements: [population, transports_internes]
+    effet: genant
+    proposition: "Maisons de plain-pied en bois, jardin, allée arborée jusqu'à la station (ce dernier trait vient d'un récit). Styles variés selon les biomes."
+    sources: [t54418433-017, fs-4556507-015, t30580989-029]
+  - id: vie-l03
+    manque: "Dimensions des pylônes, portée entre eux, disposition des trois câbles, forme et taille des cabines."
+    elements: [transports_internes]
+    effet: genant
+    proposition: "Un pylône à chaque sommet d'hexagone (480 m), haut d'une quarantaine de mètres, haubané, en carbone ; trois câbles en triangle ; cabine de 3 m sur 2 pour deux, module de 12 m pour le fret, à la taille d'un conteneur."
+    sources: [t58557802-005, sn-sol-de-l-arche-171]
+  - id: vie-l04
+    manque: "Répartition des 20 niveaux du Moyeu entre cabines, ateliers, centrales, alvéoles de l'arche de Noé et circulations."
+    elements: [locaux_moyeu, moyeu, industrie]
+    effet: genant
+    proposition: "Un cylindre creux continu et non des anneaux séparés (2006). Cultures contre la paroi extérieure, cabines aux niveaux extérieurs où la pesanteur est la plus forte, ateliers vers l'axe. Les cabines n'occupent qu'un millième du volume ; l'arche de Noé, « une grande partie »."
+    sources: [t57003057-027, t57003057-032, t8834348-003]
+  - id: vie-l05
+    manque: "Eau domestique, eaux usées, déchets, santé : rien hors des récits et du principe de recyclage total."
+    elements: [population, recyclage]
+    effet: mineur
+    proposition: "Ne rien dessiner ; dire que l'eau douce est abondante (cours d'eau de 20 m³/s) et que le recyclage est intégral."
+  - id: vie-l06
+    manque: "Rendement et puissance lumineuse des cultures de la chemise d'eau. L'auteur écrit « calcul à faire » en 2006 et ne le fait pas."
+    elements: [alimentation, chemise_eau]
+    effet: mineur
+    proposition: "Le projet donne le rendement requis, 0,61 W/m² pour 50 000 habitants. C'est plausible. Pour un million d'habitants il faut 12 W/m², au-delà du gain de 8 à 10 qu'il espère : la chemise seule ne nourrirait pas l'effectif maximal."
+    sources: [t9096692-008, sp-1332-015]
+  - id: vie-l07
+    manque: "Calcul à bord : aucune puissance, aucun emplacement pour l'unité centrale électronique e-Zo, ni rien sur l'informatique au-delà de son existence."
+    elements: [memoire]
+    effet: mineur
+    proposition: "La loger dans le Moyeu, sans la dessiner."
+    sources: [t60093543-012, t23108248-019]
+  - id: vie-l08
+    manque: "Lieux de départ et d'arrivée des planeurs."
+    elements: [transports_internes]
+    effet: mineur
+    proposition: "Départ par les deux ouvertures du col ; arrivée dans la prairie du secteur 120° ouest, d'après un récit."
+    sources: [t10109527-007, t30532391-104]

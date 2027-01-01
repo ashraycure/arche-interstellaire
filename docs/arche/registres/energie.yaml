@@ -1,0 +1,202 @@
+# Registre : Énergie de bord et évacuation de la chaleur. Format : docs/projet/briefs/1.7-arbitrage.md
+domaine: energie
+contradictions:
+  - id: energie-c01
+    sujet: "Puissance de bord : 100, 125, 130 ou 200 GW"
+    elements: [centrale_fusion, corps, evacuation_chaleur]
+    versions:
+      - {enonce: "130 GW électriques, 350 W/m² sur 380 km²", date: "2006-02 et 2009-10", sources: [t7640805-101, sp-1316-038]}
+      - {enonce: "125 GW électriques ou lumineux, 400 W/m² sur 314 km²", date: "2007-05 à 2011-02", sources: [t17404457-010, sn-anneau-solaire-004]}
+      - {enonce: "100 GW, électriques, lumineux ou à évacuer selon les messages", date: "2012-06 à 2026-11", sources: [t75539719-001, t53454518-004, t42070447-005, fs-4084655-014]}
+      - {enonce: "200 GW de chaleur à évacuer", date: "2009-10 à 2019-07", sources: [sp-1316-072, t31422179-002, t56979229-005]}
+    retenu: "Électricité : 100 GW en ordre de grandeur, 125 GW dans le compte détaillé de l'éclairage. Chaleur : 200 GW."
+    raison: "Ce ne sont pas les mêmes grandeurs. 125 GW de lumière, divisés par un rendement de deux tiers, demandent 190 GW de fusion, et toute l'énergie dégagée à bord finit en chaleur. L'auteur le dit en 2009. Les messages de 2015 et de 2018 qui n'évacuent que 100 GW oublient les pertes des centrales."
+    certitude: tranche
+  - id: energie-c02
+    sujet: "200 GW rayonnés à 15 °C : avec quelle surface ?"
+    elements: [corps, evacuation_chaleur, paroi_perimetrique, paroi_radiale]
+    versions:
+      - {enonce: "Le cylindre évacue 200 GW à environ 15 °C", date: "2019-07", sources: [t56979229-005, t56979229-006]}
+      - {enonce: "Seule la paroi périmétrique voit le ciel, soit 314 km² : à 15 °C elle ne rayonne que 122 GW, et il faudrait 52 °C pour 200 GW", date: "2013-03 à 2015-05", sources: [t42070447-008, t33552392-005]}
+    retenu: "Les deux valeurs de l'auteur sont gardées, l'écart est signalé"
+    raison: "Le compte ne tombe juste, à 194 GW, qu'en ajoutant les deux fonds (498 km² en tout), comme le fait corps.puissance_rayonnee dans geometrie. Or le fond avant est rempli de glace à -60 °C et le fond arrière regarde le bouclier d'eau et la corolle. À 15 °C, le cylindre seul évacue bien 100 à 122 GW : l'auteur mêle sans doute la température d'un bilan et la puissance d'un autre."
+    certitude: provisoire
+  - id: energie-c03
+    sujet: Part de la surface occupée par les radiateurs
+    elements: [passerelle, evacuation_chaleur]
+    versions:
+      - {enonce: "Des passerelles couvrant 10 % de la surface serviraient de radiateurs", date: "2013-06", sources: [t34648951-010, t34652488-008]}
+      - {enonce: "À 15 °C, 10 % du cylindre rayonnent 12 GW ; il faudrait 214 °C pour 100 GW et 306 °C pour 200 GW", date: "2013-06, recalculé", sources: [t34652488-008, t56979229-005]}
+      - {enonce: "D'immenses surfaces de radiateurs à la surface du cylindre", date: "2018-06", sources: [t53453313-002, t53453313-003]}
+    retenu: "Radiateurs couvrant l'essentiel du cylindre, étendue non chiffrée ; 10 % gardé comme hypothèse de 2013"
+    raison: "L'auteur a vu la difficulté (t34667105-001). Rayonner à 15 °C impose une surface proche de celle du cylindre entier, quel que soit le dispositif. Des passerelles de 4,7 m tous les 100 m n'en couvrent que 5 %."
+    certitude: provisoire
+  - id: energie-c04
+    sujet: "Vitesse, durée et débit de l'eau des parois"
+    elements: [evacuation_chaleur, toron]
+    versions:
+      - {enonce: "Quelques mm/s, un trajet de plusieurs mois", date: "2007-07", sources: [t12062745-004, t12062745-005]}
+      - {enonce: "1 cm/s, un trajet de 30 km en un mois à 38 jours", date: "2012-06 à 2013-06", sources: [t30748051-032, t34655458-001, t34655458-003]}
+      - {enonce: "À 1 cm/s, un rang de 2220 torons débite 39 m³/s et les dix rangs 390 m³/s ; il faut 1500 m³/s pour emporter 100 GW en passant de 20 à 4 °C", date: "2013-06, recalculé", sources: [t34655458-003, t34629892-012, t34629892-013]}
+    retenu: "1 cm/s et 38 jours, dernières valeurs de l'auteur ; débit insuffisant signalé"
+    raison: "L'auteur conclut lui-même que 38 jours sont « un réel problème » (t34667105-001). L'évacuation par les seuls torons ne boucle pas, ce qui mène aux radiateurs de 2015."
+    certitude: provisoire
+  - id: energie-c05
+    sujet: "Un gramme par seconde, mais de quoi ?"
+    elements: [centrale_fusion, fusion]
+    versions:
+      - {enonce: "1 g/s, soit 30 t par an, avec la réaction proton et bore 11", date: "2012-06", sources: [t30749718-008, t30749718-005]}
+      - {enonce: "Le bore 11 libère 7,6e13 J/kg : 1 g/s ne donne que 76 GW de chaleur, et 51 GW électriques", date: "2012-08", sources: [fs-4136719-030, t30748051-015]}
+      - {enonce: "2 g/s de deutérium pour 350 GW, puis 0,4 g/s pour 210 GW", date: "2007-05 et 2008-07", sources: [cs-47475-005, fs-1798790-020]}
+    retenu: "1 g/s en ordre de grandeur ; 2,6 g/s si l'on brûle du bore 11"
+    raison: "La valeur date des centrales au deutérium, dont l'énergie par kilogramme est plusieurs fois plus forte, et n'a pas été reprise en passant au bore. Les deux comptes de 2007 et 2008 supposent des énergies par kilogramme trois fois différentes. Effet nul sur le bilan de masse : quelques dizaines de kilotonnes."
+    certitude: tranche
+  - id: energie-c06
+    sujet: Nombre et taille des centrales
+    elements: [centrale_fusion]
+    versions:
+      - {enonce: "12 unités, une par segment, valant chacune une dizaine de centrales nucléaires", date: "2007-05 à 2011-10", sources: [sp-722-012, fs-3737342-013, fs-3737342-015]}
+      - {enonce: "Deux anneaux de 12 capsules à chaque extrémité, soit 48", date: "2008-12", sources: [t16918106-008, t16918106-009]}
+      - {enonce: "24 réacteurs", date: "2009-10", sources: [sp-1316-037]}
+      - {enonce: "12 centrales de 35 à 40 GW, dont 3 suffisent", date: "2012-06 à 2020-06", sources: [t30748051-005, t30748051-008, t60093774-002]}
+    retenu: "12 centrales de 35 à 40 GW, dont 3 en service"
+    raison: "Dernier état, redit en exemple en 2020 et conforme à la règle des quatre exemplaires. Le message de 2008 peut se lire aussi comme deux anneaux en tout, un par bout, ce qui donne les 24 de 2009."
+    certitude: tranche
+  - id: energie-c07
+    sujet: Énergie d'entretien rapportée à celle de la propulsion
+    elements: [centrale_fusion, trajet]
+    versions:
+      - {enonce: "De l'ordre de 1 %", date: "2006-02 à 2007-10", sources: [t7640805-102, sp-747-009, sp-c19774-022]}
+      - {enonce: "Entre 1 sur 500 000 et 1 sur 2 500 000", date: "2009-01 à 2013-04", sources: [t17404457-014, t30749718-010, fs-4477172-005]}
+      - {enonce: "1 sur 100 000", date: "2016-10 à 2025-11", sources: [t47345234-001, t73867083-014]}
+    retenu: "1 sur 100 000"
+    raison: "4e21 J pour mille ans contre 4e26 J. La baisse de l'énergie de propulsion, de 7e27 à 4e26 J, explique le passage d'un million à cent mille. Le 1 % initial n'a jamais été juste : 130 GW pendant 700 ans font 3e21 J."
+    certitude: tranche
+  - id: energie-c08
+    sujet: Chaleur perdue par la propulsion
+    elements: [evacuation_chaleur, moteur, corolle]
+    versions:
+      - {enonce: "Pertes proches de l'exawatt", date: "2015-05", sources: [t42070447-015]}
+      - {enonce: "Puissance totale de 10 PW, à évacuer à plusieurs milliers de degrés", date: "2019-07", sources: [t56979229-003, t56979229-004]}
+    retenu: "Aucune valeur actuelle des pertes ; elles sont forcément inférieures à 10 PW"
+    raison: "L'exawatt va avec les 4 EW de moteurs de 2012 (t30533724-006). Sur 200 km², il donnait 17 000 K, d'où le rayonnement ultraviolet de 2015. Avec 10 PW, tout perdre ne donnerait que 5400 K, et en perdre un dixième 3100 K, ce qui s'accorde avec « plusieurs milliers de degrés »."
+    certitude: tranche
+  - id: energie-c09
+    sujet: Épaisseur du matelas de plasma
+    elements: [matelas_plasma]
+    versions:
+      - {enonce: "10 m suffisent pour réduire le flux à 6e-11", date: "2008-04", sources: [t14646172-020, t14646172-021]}
+      - {enonce: "Avec les mêmes données, 10 m laissent passer 9 % du flux ; il en faut 100", date: "2008-04, recalculé", sources: [t14646172-018, t14646172-019]}
+    retenu: "Valeur de l'auteur conservée comme ancienne, sans usage"
+    raison: "Opacité de 2950 cm²/g et 0,8 g/m³ : l'exposant vaut 2,4 pour 10 m et 24 pour 100 m. Sans doute une conversion d'unité."
+    certitude: tranche
+  - id: energie-c10
+    sujet: Deux comptes de consommation
+    elements: [centrale_fusion]
+    versions:
+      - {enonce: "0,4 g/s, soit 20 t par an", date: "2008-07", sources: [fs-1798790-020]}
+      - {enonce: "100 millions d'années à 1 g/s demandent 1 Gt", date: "2012-07", sources: [fs-4092739-018, fs-4092739-019]}
+    retenu: "0,4 g/s font 12,6 t par an ; 100 millions d'années à 1 g/s font 3 Gt"
+    raison: Simple recalcul, sans effet sur l'arche.
+    certitude: tranche
+  - id: energie-c11
+    sujet: Pression dans les sinus thermohalins
+    elements: [sinus_thermohalin]
+    versions:
+      - {enonce: "200 bars", date: "2005-08", sources: [fs-334323-023]}
+      - {enonce: "20 bars", date: "2006-02", sources: [t7678390-018]}
+      - {enonce: "120 ou 110 bars, sous 60 m d'océan et 50 m de paroi", date: "2006-03 et 2015-05", sources: [t7798987-030, t42071033-035]}
+      - {enonce: "6 bars", date: "2007-01", sources: [cs-40134-035]}
+    retenu: "6 bars, état ancien"
+    raison: "Une centaine de mètres d'eau et de bois sous 1 g pèsent environ 10 bars. Les 110 à 120 bars sont dix fois trop forts."
+    certitude: tranche
+  - id: energie-c12
+    sujet: "Eau de la chemise : verte ou limpide"
+    elements: [chemise_eau]
+    versions:
+      - {enonce: "Une eau verte emmaillote le Moyeu", date: "2012-06", sources: [t30547516-005]}
+      - {enonce: "Une eau parfaitement pure, issue de la vapeur des centrales, à travers laquelle on voit l'espace", date: "2012-06 et 2018-05", sources: [t30547516-053, t30547516-055, t53432851-018]}
+      - {enonce: "On y cultive l'essentiel de la nourriture, algues et bactéries", date: "2013-02 à 2020-01", sources: [t33454126-009, t57003057-009, t58497490-005]}
+    retenu: "Eau verte, chargée d'algues"
+    raison: "Les deux premières versions viennent du même récit. Hors récit, la chemise est toujours une culture. On ne voit pas non plus l'espace depuis le Moyeu, logé dans le col du corps, sauf à ses bouts."
+    certitude: provisoire
+questions:
+  - id: energie-q01
+    question: "Les radiateurs couvrent-ils presque tout le cylindre, ou une partie seulement ? Et sont-ils les passerelles elles-mêmes, ou des panneaux posés entre elles ?"
+    elements: [passerelle, evacuation_chaleur, epiderme]
+    pourquoi: "Change l'aspect de tout l'extérieur : écorce noire et festonnée, cerclée de passerelles, ou peau de métal. Sans réponse, on dessine l'écorce noire et des passerelles tous les 100 m, en signalant qu'elles ne suffisent pas à évacuer la chaleur."
+    pour: auteur
+    options: ["écorce noire et passerelles tous les 100 m", "panneaux de métal sur la plus grande partie du cylindre"]
+    sources: [t53453313-002, t58358962-006, t34648951-010]
+  - id: energie-q02
+    question: "Quelle réaction les centrales de bord brûlent-elles depuis que la propulsion est au deutérium ?"
+    elements: [centrale_fusion, fusion]
+    pourquoi: "Le deutérium dégage des neutrons, au milieu du Moyeu habité ; le bore 11 n'en dégage pas mais ne serait produit qu'en route (2026). Sans réponse, on garde la réaction sans neutrons de 2018."
+    pour: auteur
+    options: ["proton et bore 11", "deutérium, avec une protection contre les neutrons"]
+    sources: [t53558015-002, t53558015-004]
+  - id: energie-q03
+    question: "Le bilan thermique est-il de 100 GW ou de 200 GW, et les fonds du corps participent-ils au rayonnement ?"
+    elements: [corps, evacuation_chaleur]
+    pourquoi: "Décide de la température de surface, 1, 15 ou 52 °C, et donc de la possibilité de garder un intérieur tempéré. Sans réponse, on affiche les 200 GW et les 15 °C de l'auteur, avec la réserve."
+    pour: auteur
+    sources: [t56979229-005, t53454518-004, t42070447-008]
+  - id: energie-q04
+    question: "Le matelas de plasma et les membranes réfléchissantes sont-ils toujours prévus, avec des moteurs pulsés et un bouclier d'eau borée ?"
+    elements: [matelas_plasma, miroir, bouclier_eau]
+    pourquoi: "Ce qu'on verrait entre la corolle et le corps. Sans réponse, on ne les dessine pas."
+    pour: auteur
+    sources: [t42070447-017, t42070447-020, t74653641-023]
+  - id: energie-q05
+    question: "Reste-t-il une nappe d'eau douce sous l'océan et au bas des flancs, comme sur les schémas de circuits ?"
+    elements: [sinus_thermohalin, ocean, interparoi]
+    pourquoi: "C'est là que l'océan cède sa chaleur et que l'interparoi puise l'eau de la pluie. Sans réponse, on ne la dessine pas dans la coupe et on garde le schéma comme schéma de principe."
+    pour: auteur
+    sources: [t30748051-045, t30748051-029]
+  - id: energie-q06
+    question: "Faut-il proposer une vue infrarouge de l'arche, en fausses couleurs ?"
+    elements: [evacuation_chaleur]
+    pourquoi: "Rien de l'évacuation de la chaleur ne se voit à l'œil. Une telle vue montrerait les trois zones, ultra-chaude, tiède et froide, avec des températures connues. Sans elle, le sujet reste dans les fiches."
+    pour: projet
+    options: ["vue infrarouge", "fiche et schéma seulement"]
+    sources: [t56979229-009, t31422179-003]
+    reponse: "Oui, une vue infrarouge parmi les calques de données."
+    date_reponse: "2027-01-01"
+lacunes:
+  - id: energie-l01
+    manque: "Les centrales n'ont aucun dessin : ni orientation, ni position le long de l'axe, ni attache, ni câbles vers le fuseau solaire."
+    elements: [centrale_fusion]
+    effet: genant
+    proposition: "Un anneau de 12 cylindres de 100 m sur 25, parallèles à l'axe, contre la cage d'écureuil, d'après les cotes de 2008 et la description de 2013."
+  - id: energie-l02
+    manque: "Le raccord entre l'eau des torons et le plancher des passerelles, à travers l'épiderme, n'est pas décrit."
+    elements: [passerelle, epiderme, peigne]
+    effet: genant
+    proposition: "Passage au droit des peignes, qui échangent déjà la chaleur et donnent accès aux passerelles (fs-3737342-019, t27342949-026)."
+    sources: [fs-3737342-019, t27342949-026]
+  - id: energie-l03
+    manque: "Aspect des radiateurs : teinte, relief, taille des panneaux."
+    elements: [passerelle]
+    effet: genant
+    proposition: "Aluminium mat gris foncé, l'auteur voulant une émissivité proche de 1 ; quelques reflets, comme dans ses récits (t17860802-027)."
+    sources: [t34648951-013, t17860802-027]
+  - id: energie-l04
+    manque: "Le bilan thermique n'est jamais bouclé : débit d'eau, puissance de pompage et température de surface ne sont pas donnés ensemble."
+    elements: [evacuation_chaleur]
+    effet: genant
+    proposition: "Le simulateur montre le calcul, surface, température et puissance, et laisse voir l'écart au lieu de le masquer."
+  - id: energie-l05
+    manque: "Structure de la chemise d'eau : parois, cloisons, éclairage, circulation, raccord avec les bouts du Moyeu."
+    elements: [chemise_eau]
+    effet: genant
+    proposition: "Double paroi transparente cloisonnée au pas des niveaux ou des segments, eau verte éclairée de l'intérieur."
+  - id: energie-l06
+    manque: "Aucune réserve d'énergie ni moyen de redémarrer les centrales n'est décrit."
+    elements: [centrale_fusion]
+    effet: mineur
+  - id: energie-l07
+    manque: "Pour la vue infrarouge, il manque la température du bouclier d'eau, du mât, des bouts du Moyeu, des fonds du corps, et celle de la corolle en vol libre."
+    elements: [evacuation_chaleur, bouclier_eau, mat, moyeu, corolle]
+    effet: genant
+    proposition: "Colorer selon les températures connues la corolle allumée, le corps et le bouclier carburant ; laisser les autres pièces en gris neutre, avec la mention « température inconnue »."
+    sources: [t56979229-009, t49830828-018]

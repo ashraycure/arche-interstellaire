@@ -1,0 +1,139 @@
+<!-- généré par outils/documentation/generer_vues.py : ne pas modifier à la main -->
+
+# Références — Diapositives du Starship Congress 2015
+
+Passages exacts de l'auteur sur lesquels s'appuie la documentation. « image » : le passage vient de la description d'un schéma de l'auteur.
+
+## pdf-t43183187-01 — 2015-09-10
+
+- **pdf-t43183187-01-010** (diapositive 1) : « le bouclier : solide bleu dégradé avec halo vert »
+- **pdf-t43183187-01-013** (diapositive 4) : « **Gravity**. We can't create it. »
+- **pdf-t43183187-01-014** (diapositive 4) : « **Radiation pressure.** We considere that light sail could be a solution only for light payload »
+- **pdf-t43183187-01-015** (diapositive 4) : « **Mass ejection,** that we considere as the only way forward for manned spacecraft. »
+- **pdf-t43183187-01-016** (diapositive 9) : « If $u - v$ on each point of the trajectory the gas remains at rest in the reference frame of departure, all kinetic energy is taken by S/C »
+- **pdf-t43183187-01-017** (diapositive 10) : « Problem: a singularity appears… $v_i = 0$ (or very little) implies: $\frac{m_i}{m_f} = \infty$ (or very big) »
+- **pdf-t43183187-01-018** (diapositive 11) : « **A1**: first stage of acceleration. From $v = 0$ to $v_1 = r v_{max}$, $0 < r < 1$, $u = k_1 v_1$ (**constant**) »
+- **pdf-t43183187-01-019** (diapositive 11) : « **A2**: upon reaching $v_1$, the second stage begin. From $v = v_1$ to $v_{max}$, $u = -v$ (**variable**) »
+- **pdf-t43183187-01-020** (diapositive 12) : « During the deceleration stage $u$ and $v$ point to the same direction. Therefore, we cannot optimize the propulsion by varying the velocity. »
+- **pdf-t43183187-01-021** (diapositive 12) : « **A3**: Deceleration stage From $v = v_{max}$ to 0, $u = k_3 v_{max}$ (**constant**) »
+- **pdf-t43183187-01-022** (diapositive 13) : « To reduce trip time for a given distance or go further in a given time, we need to stay as long as possible at maximum speed, engine off. »
+- **pdf-t43183187-01-024** (diapositive 15) : « from 1/**2.04** for $r$=0 »
+- **pdf-t43183187-01-025** (diapositive 15) : « to 1/**2.54** for $r$=1) »
+- **pdf-t43183187-01-027** (diapositive 15) : « un trait vertical en tirets repère « $k_1 = 0.6275$ » »
+- **pdf-t43183187-01-028** (diapositive 15) : « occurs for optimal value of $k_3$ in linear dependence of $r$ »
+- **pdf-t43183187-01-029** (diapositive 15) : « \| 0.1 \| 95.4 \| 2.09 \| 2,102 ; 2,112 \| »
+- **pdf-t43183187-01-030** (diapositive 15) : « \| 0.1 \| 95.4 \| 2.09 \| 2,102 ; 2,112 \| »
+- **pdf-t43183187-01-031** (diapositive 15) : « \| 0.25 \| 37.5 \| 2.17 \| 2,18 ; 2,19 ; 2,2 ; 2,21 \| »
+- **pdf-t43183187-01-032** (diapositive 15) : « \| 0.25 \| 37.5 \| 2.17 \| 2,18 ; 2,19 ; 2,2 ; 2,21 \| »
+- **pdf-t43183187-01-033** (diapositive 15) : « \| 0.5 \| 18.3 \| 2.30 \| 2,32 ; 2,345 \| »
+- **pdf-t43183187-01-034** (diapositive 15) : « \| 0.5 \| 18.3 \| 2.30 \| 2,32 ; 2,345 \| »
+- **pdf-t43183187-01-035** (diapositive 15) : « \| 0.75 \| 11.9 \| 2.42 \| 2,445 ; 2,47 ; 2,495 ; 2,52 \| »
+- **pdf-t43183187-01-036** (diapositive 15) : « \| 0.75 \| 11.9 \| 2.42 \| 2,445 ; 2,47 ; 2,495 ; 2,52 \| »
+- **pdf-t43183187-01-037** (diapositive 15) : « \| 1 \| 8.9 \| 2.54 \| 2,59 ; 2,64 ; 2,69 \| »
+- **pdf-t43183187-01-046** (diapositive 17) : « « A1,2,3 **at constant power** » »
+- **pdf-t43183187-01-047** (diapositive 17) : « $v_1 \sim 0.5 v_{max}$ »
+- **pdf-t43183187-01-049** (diapositive 17) : « $u \sim 1.6 v_{max}$ »
+- **pdf-t43183187-01-050** (diapositive 17) : « $\frac{m_i}{m_f} = 20$ »
+- **pdf-t43183187-01-051** (diapositive 17) : « $\eta_e = 0.44$ »
+- **pdf-t43183187-01-053** (diapositive 17) : « montée convexe en A1 jusqu'au point $v_1$ (≈ 385 ans, ≈ 1360 km/s) »
+- **pdf-t43183187-01-055** (diapositive 17) : « palier B jusqu'à ≈ 1090 ans »
+- **pdf-t43183187-01-060** (diapositive 18) : « pales trapézoïdales blanches, à texture de petits points »
+- **pdf-t43183187-01-063** (diapositive 18) : « De fines barres relient les pales entre elles »
+- **pdf-t43183187-01-065** (diapositive 19) : « Growing process ~ 1 century »
+- **pdf-t43183187-01-066** (diapositive 19) : « « iced asteroïd (Trojan-like), radius ~ 15 km, mass ~ 10^16 kg » »
+- **pdf-t43183187-01-067** (diapositive 19) : « iced asteroïd (Trojan-like), radius ~ 15 km »
+- **pdf-t43183187-01-068** (diapositive 19) : « mass ~ 10^16 kg »
+- **pdf-t43183187-01-070** (diapositive 19) : « geostationary orbit, a ~ 100 km »
+- **pdf-t43183187-01-071** (diapositive 19) : « P ~ 10 days »
+- **pdf-t43183187-01-076** (diapositive 19) : « flow rate ~ 100 t/s »
+- **pdf-t43183187-01-082** (diapositive 20) : « « Overall length 18 000 m » »
+- **pdf-t43183187-01-083** (diapositive 20) : « Le « 11° » est posé sur la ligne fine qui prolonge l'enveloppe au-dessus du corps et du bouclier, de la pointe de la corolle vers la droite. »
+- **pdf-t43183187-01-084** (diapositive 20) : « « Mass ~20 Gt (40% H2O) » »
+- **pdf-t43183187-01-085** (diapositive 20) : « « Mass ~20 Gt (40% H2O) » »
+- **pdf-t43183187-01-086** (diapositive 20) : « « Body radius 5000 m » »
+- **pdf-t43183187-01-087** (diapositive 20) : « « Body length 10 000 m » »
+- **pdf-t43183187-01-089** (diapositive 20) : « La surface « 314 km² » est accompagnée d'une flèche vers le bas (vers la paroi) »
+- **pdf-t43183187-01-091** (diapositive 20) : « cote « 3800 m » (étendue du tube axial central) »
+- **pdf-t43183187-01-092** (diapositive 20) : « « Mass ~380 Gt (99% H2O) » »
+- **pdf-t43183187-01-093** (diapositive 20) : « « Mass ~380 Gt (99% H2O) » »
+- **pdf-t43183187-01-094** (diapositive 20) : « « Volume ~410 km³ » ; cotes « 3100 m » (partie conique) »
+- **pdf-t43183187-01-095** (diapositive 20) : « cotes « 3100 m » (partie conique) »
+- **pdf-t43183187-01-096** (diapositive 20) : « puis « 5100 m » (tronc de cône) »
+- **pdf-t43183187-01-097** (diapositive 20) : « « 4000 m » (rayon à l'extrémité) »
+- **pdf-t43183187-01-098** (diapositive 20) : « \| « metals sphere » \| « ~ 5 Mt » \| »
+- **pdf-t43183187-01-099** (diapositive 20) : « « ocean ~25 m » »
+- **pdf-t43183187-01-100** (diapositive 20) : « « vegetal fibre wall ~50 m » »
+- **pdf-t43183187-01-101** (diapositive 20) : « « Motor paddle (x12) » »
+- **pdf-t43183187-01-102** (diapositive 20) : « « 1790 m » (petit côté) »
+- **pdf-t43183187-01-103** (diapositive 20) : « « 3900 m » (grand côté) »
+- **pdf-t43183187-01-106** (diapositive 20) : « deux lignes bleues très effilées qui se croisent au centre, d'un point à l'extrémité gauche jusqu'à la sphère de métaux (point noir) à l'extrémité droite »
+- **pdf-t43183187-01-108** (diapositive 20) : « entre la corolle et le corps, coaxial, plus étroit à gauche ; non légendé »
+- **pdf-t43183187-01-109** (diapositive 20) : « disque mince vu par la tranche (trapèze beige), plus large en rayon que le corps »
+- **pdf-t43183187-01-110** (diapositive 20) : « plus large en rayon que le corps, contre sa face gauche »
+- **pdf-t43183187-01-112** (diapositive 20) : « À l'intérieur, à chaque extrémité, une surface en pavillon : courbe partant du bord extérieur (petit ressaut ondulé au coin), convexe vers l'intérieur du cylindre, se resserrant jusqu'au tube axial »
+- **pdf-t43183187-01-117** (diapositive 20) : « un tronc de cône qui entre dans le pavillon droit du corps, petit bout près du moyeu, grande base à la face droite du corps »
+- **pdf-t43183187-01-118** (diapositive 20) : « puis un tronc de cône qui se rétrécit légèrement jusqu'au rayon de 4000 m »
+- **pdf-t43183187-01-123** (diapositive 22) : « ## Page 22 — One ark, four stages »
+- **pdf-t43183187-01-124** (diapositive 22) : « \| Energy (E) \| 29% \| 22% \| - \| 49% \| »
+- **pdf-t43183187-01-125** (diapositive 22) : « \| Energy (E) \| 29% \| 22% \| - \| 49% \| »
+- **pdf-t43183187-01-126** (diapositive 22) : « \| Energy (E) \| 29% \| 22% \| - \| 49% \| »
+- **pdf-t43183187-01-127** (diapositive 22) : « \| Mass (M) \| 84% \| 12% \| - \| 5% \| »
+- **pdf-t43183187-01-128** (diapositive 22) : « \| Mass (M) \| 84% \| 12% \| - \| 5% \| »
+- **pdf-t43183187-01-129** (diapositive 22) : « \| Mass (M) \| 84% \| 12% \| - \| 5% \| »
+- **pdf-t43183187-01-130** (diapositive 22) : « \| Time (t) \| 380y \| 290y \| 420y \| 630y \| »
+- **pdf-t43183187-01-131** (diapositive 22) : « \| Time (t) \| 380y \| 290y \| 420y \| 630y \| »
+- **pdf-t43183187-01-132** (diapositive 22) : « \| Time (t) \| 380y \| 290y \| 420y \| 630y \| »
+- **pdf-t43183187-01-133** (diapositive 22) : « \| Time (t) \| 380y \| 290y \| 420y \| 630y \| »
+- **pdf-t43183187-01-134** (diapositive 22) : « \| Distance (d) \| 0.65 ly \| 2.1 ly \| 4.0 ly \| 3.5 ly \| »
+- **pdf-t43183187-01-135** (diapositive 22) : « \| Distance (d) \| 0.65 ly \| 2.1 ly \| 4.0 ly \| 3.5 ly \| »
+- **pdf-t43183187-01-136** (diapositive 22) : « \| Distance (d) \| 0.65 ly \| 2.1 ly \| 4.0 ly \| 3.5 ly \| »
+- **pdf-t43183187-01-137** (diapositive 22) : « \| Distance (d) \| 0.65 ly \| 2.1 ly \| 4.0 ly \| 3.5 ly \| »
+- **pdf-t43183187-01-138** (diapositive 22) : « \| P \| 10 PW \| 10 PW \| — \| 10 PW \| »
+- **pdf-t43183187-01-139** (diapositive 22) : « \| u \| 867 km/s \| -v \| — \| 4800 km/s \| »
+- **pdf-t43183187-01-140** (diapositive 22) : « \| u \| 867 km/s \| -v \| — \| 4800 km/s \| »
+- **pdf-t43183187-01-141** (diapositive 22) : « \| u \| 867 km/s \| -v \| — \| 4800 km/s \| »
+- **pdf-t43183187-01-142** (diapositive 22) : « \| q \| 27 t/s \| 10.5 → 2.2 t/s \| — \| 0.9 t/s \| »
+- **pdf-t43183187-01-143** (diapositive 22) : « \| q \| 27 t/s \| 10.5 → 2.2 t/s \| — \| 0.9 t/s \| »
+- **pdf-t43183187-01-144** (diapositive 22) : « \| q \| 27 t/s \| 10.5 → 2.2 t/s \| — \| 0.9 t/s \| »
+- **pdf-t43183187-01-145** (diapositive 22) : « \| T \| 2.4 Mt \| 1.5 → 0.7 Mt \| — \| 0.4 Mt \| »
+- **pdf-t43183187-01-146** (diapositive 22) : « \| T \| 2.4 Mt \| 1.5 → 0.7 Mt \| — \| 0.4 Mt \| »
+- **pdf-t43183187-01-147** (diapositive 22) : « \| T \| 2.4 Mt \| 1.5 → 0.7 Mt \| — \| 0.4 Mt \| »
+- **pdf-t43183187-01-148** (diapositive 22) : « \| a \| 1.8 → 2.3 km/s/year \| 5.7 km/s/y \| — \| -3.5 → -6.6 km/s/year \| »
+- **pdf-t43183187-01-149** (diapositive 22) : « \| a \| 1.8 → 2.3 km/s/year \| 5.7 km/s/y \| — \| -3.5 → -6.6 km/s/year \| »
+- **pdf-t43183187-01-150** (diapositive 22) : « \| a \| 1.8 → 2.3 km/s/year \| 5.7 km/s/y \| — \| -3.5 → -6.6 km/s/year \| »
+- **pdf-t43183187-01-151** (diapositive 22) : « \| v \| 0 → 1380 km/s \| 1380 → 3000 km/s \| 3000 km/s \| 3000 → 0 km/s \| »
+- **pdf-t43183187-01-153** (diapositive 22) : « \| v \| 0 → 1380 km/s \| 1380 → 3000 km/s \| 3000 km/s \| 3000 → 0 km/s \| »
+- **pdf-t43183187-01-155** (diapositive 22) : « « Engines are disassembled then reassembled at the bow » »
+- **pdf-t43183187-01-163** (diapositive 23) : « of the body: $S\sim 3.10^8 m^2$, $P\sim 10^{11} W$, $T^*\sim 280K$ »
+- **pdf-t43183187-01-164** (diapositive 23) : « of the body: $S\sim 3.10^8 m^2$, $P\sim 10^{11} W$, $T^*\sim 280K$ »
+- **pdf-t43183187-01-167** (diapositive 23) : « of the corolla: $S\sim 2.10^8 m^2$, $P\sim 10^{16} W$, $T^*\sim 6000K$ »
+- **pdf-t43183187-01-170** (diapositive 23) : « « epiderm emmissivity close to 1 (black body) » »
+- **pdf-t43183187-01-173** (diapositive 24) : « « hub (carbon) » »
+- **pdf-t43183187-01-176** (diapositive 24) : « « mast (carbon) » »
+- **pdf-t43183187-01-177** (diapositive 24) : « « driving corolla (carbon, metals) » »
+- **pdf-t43183187-01-178** (diapositive 24) : « anneau plat à **douze** côtés, à ouverture centrale elle aussi à douze côtés »
+- **pdf-t43183187-01-179** (diapositive 24) : « tendu par douze haubans partant d'un nœud à l'extrémité gauche du mât »
+- **pdf-t43183187-01-185** (diapositive 24) : « haubané vers la boule de droite »
+- **pdf-t43183187-01-186** (diapositive 24) : « atmosphère ; plateforme flottante portant sol, végétation et un personnage ; océan ; paroi faite de fibres tubulaires »
+- **pdf-t43183187-01-190** (diapositive 25) : « The « green » part (living cells) decompose and absorbe the « brown » part (dead cells: wood and epiderm) »
+- **pdf-t43183187-01-193** (diapositive 25) : « 3, l'amas occupe presque toute la section ; 4, la paroi brune a disparu, reste une rosette de cellules ; 5, faisceau de fibres mûres à paroi brune autour de la rosette ; une flèche ramène à 1, avec un petit germe vert détaché »
+- **pdf-t43183187-01-196** (diapositive 26) : « un tube axial formé d'une série d'anneaux violets (une dizaine) traverse la partie centrale »
+- **pdf-t43183187-01-207** (diapositive 28) : « corps cylindrique vert olive »
+- **pdf-t43183187-01-208** (diapositive 28) : « bouclier brun tronconique »
+- **pdf-t43183187-01-211** (diapositive 29) : « Trois voiles (« velum ») vont du moyeu à la paroi, en courbes, et séparent trois secteurs »
+- **pdf-t43183187-01-222** (diapositive 30) : « « Surfaces : ocean : ~ 30% , lands : ~70% » »
+- **pdf-t43183187-01-223** (diapositive 30) : « carte développée de la paroi, pavée d'hexagones »
+- **pdf-t43183187-01-226** (diapositive 30) : « Trois « Velum » à 0°, 120°E et 120°W »
+- **pdf-t43183187-01-229** (diapositive 30) : « « Cold tent » centrée sur 180° »
+- **pdf-t43183187-01-230** (diapositive 30) : « « Land form » au pied du velum à 120°W (même forme claire aux autres velums) »
+- **pdf-t43183187-01-232** (diapositive 30) : « « Inlet lake », « Outlet lake », « River » »
+- **pdf-t43183187-01-235** (diapositive 30) : « en petits caractères, « Euhrate » (orthographe telle qu'écrite), près d'un plan d'eau à droite des « mobiles islands », vers 150°W à 120°W dans le sud »
+- **pdf-t43183187-01-236** (diapositive 31) : « Extrait de la carte entre 0° et 120°E, entre deux velums, avec « Outlet lake », « River », « OCEAN ». »
+- **pdf-t43183187-01-238** (diapositive 31) : « « Tropical and subtropical grasslands, savannas, and shrublands (tropical and subtropical, semi-arid) » - « Tropical and subtropical coniferous forests (tropical and subtropical, semi-humid) » »
+- **pdf-t43183187-01-239** (diapositive 32) : « Extrait de 120°W à 0°, avec « Town » et « Inlet lake ». »
+- **pdf-t43183187-01-240** (diapositive 32) : « « Montane grasslands and shrublands (alpine or montane climate) » - « Mediterranean forests, woodlands, and shrub or sclerophyll forests (temperate warm, semi-humid to semi-arid with winter rainfall) » »
+- **pdf-t43183187-01-242** (diapositive 33) : « Extrait de 120°E à 120°W, avec la « Cold tent » au centre. »
+- **pdf-t43183187-01-244** (diapositive 34) : « de gros tubes gris presque parallèles »
+- **pdf-t43183187-01-245** (diapositive 34) : « avec des manchons de section carrée »
+- **pdf-t43183187-01-246** (diapositive 34) : « des manchons de section carrée traversés par un faisceau de fins câbles sombres »
+- **pdf-t43183187-01-247** (diapositive 34) : « des panneaux de la corolle allumés, faits de nombreuses cellules rondes blanches disposées en rangs serrés »

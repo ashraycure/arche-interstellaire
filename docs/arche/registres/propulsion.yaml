@@ -1,0 +1,322 @@
+# Registre : Propulsion, corolle, mât, palier et haubans. Format : docs/projet/briefs/1.7-arbitrage.md
+domaine: propulsion
+
+contradictions:
+  - id: propulsion-c01
+    sujet: Rythme des détonations et taille des boules de neige
+    elements: [moteur]
+    versions:
+      - {enonce: "boules de glace de 10 m de diamètre, soit 480 t chacune (envisagé)", date: "2019-06", sources: [t56725817-018]}
+      - {enonce: "27 t/s éjectées en A1, puis 10,5 à 2,2 t/s en A2", date: "2015-09 à 2026-05", sources: [t74653641-044, t74653641-056, t74653641-057]}
+      - {enonce: "détonations à un rythme élevé", date: "2026-11", sources: [t75539719-003]}
+    retenu: "Le principe pulsé, le débit et la puissance ; la taille de 10 m reste une piste."
+    raison: "Recalcul : avec des boules de 480 t, toute la corolle ne tire qu'une fois toutes les 18 s en A1, et une fois toutes les 46 à 216 s en A2. Répartis sur 1728 hexagones, cela fait un tir par hexagone toutes les 8 à 9 h. Un rythme élevé suppose des boules plus petites, ce que permettent les 7 à 10 cm d'eau que l'auteur juge suffisants en 2026 pour ralentir les neutrons (t74653641-013), au lieu de 5 m en 2019 (t56725817-015)."
+    certitude: provisoire
+
+  - id: propulsion-c02
+    sujet: "Vitesse d'éjection, 15 000 km/s du premier message contre le jeu de 2015-2026"
+    elements: [moteur]
+    versions:
+      - {enonce: "15 000 km/s (0,05 c), 4500 km/s de croisière, 1 à 2 siècles", date: "2005-11 à 2012-08", sources: [t7640805-050, fs-415137-025, sp-article-fr-108, sn-arche-interstellaire-article-138]}
+      - {enonce: "5648 km/s, jet dilué avec de l'eau", date: "2012-08", sources: [t31320566-019]}
+      - {enonce: "867 km/s, puis 1380 à 3000, puis 4800 km/s", date: "2015-09 à 2026-05", sources: [t74653641-043, t74653641-055, t74653641-071, fs-5731383-022]}
+    retenu: "867 km/s en A1, u = -v de 1380 à 3000 km/s en A2, 4800 km/s en A3"
+    raison: "Le premier message du fil porte une date d'édition de 2018, mais son texte est celui de février 2006 (carburant-c01). L'auteur explique le passage : un jet lent coûte plus de masse mais moins d'énergie, et l'énergie est la ressource rare (t49261325-001, t49841064-006). Les valeurs de 2015 se recalculent toutes."
+    certitude: tranche
+
+  - id: propulsion-c03
+    sujet: Accélération à la fin de la phase A1
+    elements: [moteur, acceleration]
+    versions:
+      - {enonce: "accélération de 1,8 à 2,3 km/s/an pendant A1", date: "2015-09 à 2026-05", sources: [t74653641-046, t74653641-047]}
+      - {enonce: "poussée constante de 2,4 Mt, masse de 400 à 81 Gt, 1380 km/s gagnés en 380 ans", date: "2015-09 à 2026-05", sources: [t74653641-045, t74653641-049, t74653641-040]}
+    retenu: "8,9 km/s/an à la fin de A1"
+    raison: "À poussée constante, l'accélération croît comme la masse décroît : 1,82 × 400 / 81,4 = 8,9. La moyenne sur la phase, 1380 / 380 = 3,6 km/s/an, dépasse déjà la borne de 2,3. Les huit autres accélérations, poussées et débits du schéma sont justes : c'est une case fausse, recopiée depuis 2015."
+    certitude: tranche
+
+  - id: propulsion-c04
+    sujet: Vitesse d'éjection au freinage
+    elements: [moteur, freinage]
+    versions:
+      - {enonce: "4500 km/s, dans le texte", date: "2026-05", sources: [t74653641-026]}
+      - {enonce: "4800 km/s, sur le schéma du même message", date: "2015-09 à 2026-05", sources: [t74653641-071, t74556255-043, fs-5731383-041]}
+    retenu: 4800 km/s
+    raison: "Seule valeur qui redonne le débit (0,87 t/s), la poussée (0,42 Mt), les accélérations et le rapport de 1,6 entre u et la vitesse de croisière. 4500 km/s est de mémoire ; c'était la vitesse de croisière de l'arche jusqu'en 2012."
+    certitude: tranche
+
+  - id: propulsion-c05
+    sujet: Accélération en fin de trajet
+    elements: [moteur, arche]
+    versions:
+      - {enonce: "péniblement quelques mm/s² en fin de trajet, à 10 PW", date: "2025-06", sources: [t73105002-013]}
+      - {enonce: "6,6 km/s par an à la fin du freinage, soit 0,21 mm/s²", date: "2026-05", sources: [t74653641-075]}
+    retenu: 0,21 mm/s² à la fin du freinage, 0,28 au plus à la fin de A1
+    raison: "Ordre de grandeur de conversation. Les 2 à 3 mm/s² sont ceux de l'arche de 2007 à 2012 (4500 km/s en 57 ans, fs-3930449-01.png)."
+    certitude: tranche
+
+  - id: propulsion-c06
+    sujet: Puissance motrice de 4 exawatts (2009 à 2012)
+    elements: [moteur]
+    versions:
+      - {enonce: "4 EW", date: "2009-05 à 2012-07", sources: [sp-ce187285-008, sn-trajet-de-l-arche-108, cs-243254-003]}
+      - {enonce: "5,2 t/s à 15 000 km/s, soit 0,59 EW", date: "2008-05 à 2012-06", sources: [sn-trajet-de-l-arche-107, sn-trajet-de-l-arche-105]}
+    retenu: "Sans effet aujourd'hui ; 4 EW cité comme valeur de l'époque, avec l'écart"
+    raison: "½ q u² = 0,5 × 5200 × (1,5e7)² = 5,9e17 W. Le facteur 7 n'est pas expliqué. En 2008 l'auteur signalait déjà un facteur 2 inexpliqué (sp-1242-009). La poussée (78,5 GN) est juste."
+    certitude: tranche
+
+  - id: propulsion-c07
+    sujet: Passage de la corolle en proue, avec ou sans démontage
+    elements: [corolle, moteur, cables]
+    versions:
+      - {enonce: "moteurs retirés câble par câble et reposés sur le mât avant", date: "2013-04", sources: [fs-4477172-021, fs-4477172-022]}
+      - {enonce: "toute la corolle tourne vers l'avant en une étape, sans rien démonter ; seules les attaches changent de mât", date: "2017-05", sources: [t49830828-006, t49830828-001]}
+      - {enonce: "moteurs désassemblés et réassemblés en proue", date: "2015-09 à 2026-05", sources: [t74653641-078, t74556255-048, t56998013-052, fs-5731383-045, pdf-t43183187-01-155]}
+    retenu: "La corolle passe de la pointe du mât de poupe à celle du mât de proue. Moteurs démontés et remontés, d'après le schéma redonné en dernier ; manœuvre par câbles, d'après le texte de 2017."
+    raison: "La mention du schéma date de 2015 et a été republiée sans réserve en 2019 et deux fois en 2026. Le message de 2017, plus précis, la contredit sur le démontage. Les deux s'accordent sur l'essentiel : la corolle se déplace et l'arche ne se retourne pas."
+    certitude: provisoire
+
+  - id: propulsion-c08
+    sujet: "Géométrie de la corolle, cotes, dessin de profil et rendus"
+    elements: [corolle, petale]
+    versions:
+      - {enonce: "pétale de 1790 m, 3900 m et 6000 m, cône à 30°, 8000 m de rayon", date: "2011-10 à 2019-02", sources: [t55774363-051, t55774363-052, t55774363-053, t42071033-063, t55774363-021]}
+      - {enonce: "vue de profil du même plan : pétales de 20° d'ouverture, soit environ 1750 m au petit bord et 2800 m au grand", date: "2019-02", sources: [t55774363-048, t74653641-105]}
+      - {enonce: "rendus : couronne plate ou presque, diamètre double de celui du corps ou davantage, larges vides jusqu'au bord", date: "2008-04 à 2016-11", sources: [t14640506-025, fs-5744621-032, pdf-t43183187-01-178]}
+    retenu: "Les cotes : 1790, 3900, 6000 m, à 30°, 8000 m de rayon"
+    raison: "Les trois cotes du pétale sont celles d'une corolle plate : de 5000 à 11 000 m de rayon, un secteur de 20° passe bien de 1790 à 3900 m. En 2011, le plan coté replie la corolle à 30° et ramène son rayon à 8000 m sans revoir le grand côté. Les pétales cotés tiennent encore, mais les vides se resserrent de 860 à 370 m au lieu de s'élargir. La surface de 204 km² dépend du grand côté de 3900 m."
+    certitude: provisoire
+
+  - id: propulsion-c09
+    sujet: "Bandes rouges ou bleues des schémas : corolle ou jets"
+    elements: [corolle, moteur]
+    versions:
+      - {enonce: "six trapèzes en éventail, « moteurs ou jets », au-delà d'une corolle en plaque bombée", date: "2008-11 à 2026-05", sources: [t74653641-085, t74653641-087, cs-112268-088, t34120822-010]}
+      - {enonce: "bandes rouges légendées « corolle motrice », « corolle moteur », « flower-shaped fusion engines »", date: "2010-10 à 2026-05", sources: [t74653641-105, t55774363-048, fs-4477172-052]}
+    retenu: "Les bandes sont les pétales de la corolle ; aucun jet n'est dessiné. La plaque mince et le cône gris sont le bouclier d'eau."
+    raison: "Vérifié sur cinq images légendées (t55774363-01.png, t74653641-01.png, cs-219908-01.gif, fs-3930449-01.png, t56998013-01.png). Six pétales sur douze sont visibles de profil. Rouge : allumés ; bleu foncé : éteints. L'éjection de plasma est la zone mauve pâle située plus en arrière sur les schémas de 2010 à 2012."
+    certitude: tranche
+
+  - id: propulsion-c10
+    sujet: Nombre de moteurs et d'hexagones
+    elements: [moteur, petale]
+    versions:
+      - {enonce: "54 moteurs × 144 hexagones × 12 pétales = 93 312", date: "2008-04", sources: [cs-90077-002, cs-90077-003, cs-90077-005]}
+      - {enonce: "cent mille moteurs", date: "2008-03 à 2013-06", sources: [fs-4537064-032, t33711338-006, cs-86270-010]}
+      - {enonce: "plusieurs milliers d'alvéoles moteurs (envisagé)", date: "2019-03", sources: [t55913254-006]}
+      - {enonce: "pétale dessiné avec 107 hexagones de 400 m", date: "2019-02", sources: [t55774363-050]}
+    retenu: "144 grands hexagones par pétale, 54 moteurs chacun"
+    raison: "Seul décompte complet. Les 1728 hexagones sont peut-être les « milliers d'alvéoles » de 2019, chacune tirant ses charges : le mode pulsé rend les 93 312 petits moteurs douteux. Le dessin du pétale est un motif, compté par le projet sur l'image."
+    certitude: provisoire
+
+  - id: propulsion-c11
+    sujet: Un ou deux mâts
+    elements: [mat, arche]
+    versions:
+      - {enonce: "deux mâts de 12 km, en poupe et en proue", date: "2006-06 à 2013-06", sources: [fs-4536149-013, sn-arche-de-gilgamesh-012, t17424164-019]}
+      - {enonce: "un mât unique de 18 km, « mono mât maintenant »", date: "2013-09 à 2014-04", sources: [fs-4595978-010, fs-4598135-054, t37815228-001]}
+      - {enonce: "deux fuseaux bout à bout sur les plans ; attaches déplacées « de la pointe du mât de poupe à celle du mât de proue »", date: "2015-05 à 2026-05", sources: [t55774363-055, fs-5731417-038, t49830828-006]}
+    retenu: Deux fuseaux de 12,4 km
+    raison: "Le retour n'est pas expliqué, mais tous les dessins depuis 2015 montrent deux fuseaux et le texte de mai 2017 parle de deux mâts. La cote de 18 000 m est un reste du mât unique (geometrie-c01)."
+    certitude: tranche
+
+  - id: propulsion-c12
+    sujet: Débattement du mât
+    elements: [mat, corolle]
+    versions:
+      - {enonce: "environ 10°", date: "2006-06 à 2013-09", sources: [fs-4595042-003, fs-4537064-017, t14640506-010, t8790495-003]}
+      - {enonce: "5°", date: "2006-07", sources: [fs-707165-004]}
+      - {enonce: "3°, évidement agrandi à 1400 m", date: "2013-09", sources: [fs-4597112-002]}
+    retenu: "10° au plus"
+    raison: "Les 3° appartiennent au mât unique, abandonné : un mât qui traverse toute l'arche bute plus tôt. Avec deux fuseaux articulés au palier, le tunnel de 1000 m sur 3800 laisserait environ 11°. Recalcul du projet : le Moyeu de 2019 (250 m de rayon intérieur sur 3000 m) n'en laisse pas 5, et la cage d'écureuil 3 ou 4. Au départ, le trou de 500 m de rayon, qui s'étend jusqu'à 10 100 m du centre, limite le fuseau avant à environ 2° avec le profil du projet (153 m de rayon hors tout à cette distance), 2,8° pour un mât sans épaisseur."
+    certitude: provisoire
+
+  - id: propulsion-c13
+    sujet: Emplacement du palier et centre de gravité
+    elements: [palier, mat]
+    versions:
+      - {enonce: "au centre exact du corps", date: "2006-06 à 2013-03", sources: [t33552392-072, sn-arche-interstellaire-article-203, sp-article-fr-303]}
+      - {enonce: "au centre de gravité de l'ensemble, 7300 m en avant du milieu du corps", date: "2013-09", sources: [fs-4595086-001, fs-4595086-002, fs-4595086-020]}
+      - {enonce: "à la proue, devant le centre de masse, ce qui supprime tout problème de stabilité", date: "2013-09", sources: [fs-4595978-002, fs-4595978-005, fs-4598135-048]}
+      - {enonce: "deux fuseaux croisés au centre du corps, palier non légendé", date: "2015-05 à 2026-05", sources: [t55774363-055, pdf-t43183187-01-106]}
+    retenu: Au centre du corps, comme sur les plans depuis 2015
+    raison: "L'objection de 2013 reste entière et s'est aggravée : avec 380 Gt à l'avant, le centre de gravité est à 6300 m en avant du milieu du corps au départ, 4100 m au début de A2, 2400 m en vol libre (calcul du projet). L'auteur n'a pas dit pourquoi il est revenu au centre. Le schéma d'essai du mât unique plaçait le centre de gravité à 3000 m."
+    certitude: provisoire
+
+  - id: propulsion-c14
+    sujet: Diamètre du palier central
+    elements: [palier]
+    versions:
+      - {enonce: "environ 25 m", date: "2007-02 à 2012-08", sources: [sp-article-fr-187, sn-arche-interstellaire-article-204]}
+      - {enonce: "environ 100 m, avec 5 teslas", date: "2007-04 à 2007-12", sources: [sp-692-008, sp-692-011, fs-1445172-021]}
+      - {enonce: "12 à 13 m « de surface » avec 18 teslas, pour 1e11 N", date: "2007-02 à 2013-03", sources: [t33552735-030, sp-1093-010, fs-979292-010]}
+    retenu: 25 m de diamètre
+    raison: "Les 12 à 13 m sont un rayon : le calcul voisin donne « un disque de 280 m de rayon ». Ils rejoignent les 25 m, que confirme l'échelle du schéma agrandi (27 m). Le recalcul donne 16 m de rayon pour 1e11 N, 14 m pour 8 Mt et 7,5 m pour les 2,4 Mt actuels : 25 m de diamètre suffisent aujourd'hui, avec 11 teslas."
+    certitude: tranche
+
+  - id: propulsion-c15
+    sujet: Calculs du mât (masse, flambage, report de force)
+    elements: [mat, cables]
+    versions:
+      - {enonce: "masse des deux demi-mâts : 0,52 Gt", date: "2008-03 à 2013-03", sources: [t33552735-020, sp-1173-019]}
+      - {enonce: "un tube résiste à 1e10 N, avec I = pi(D⁴ - d⁴)/32", date: "2008-03 à 2013-03", sources: [t33552735-015, sp-1173-014]}
+      - {enonce: "report de force de 0,28 Mt, « arrondi à 0,3 GN »", date: "2008-03", sources: [fs-1608811-013]}
+    retenu: "0,13 Gt, 4,7 GN par tube, 2,7 GN de report"
+    raison: "Masse : pi(D² - d²) au lieu de pi/4 (D² - d²), quatre fois trop. Flambage : le moment d'inertie de flexion d'un tube se divise par 64 ; 32 est celui de torsion. Avec 4,7 GN, les douze tubes ne portaient pas les 6,5 GN chacun de 2013 ; ils portent sans peine les 2 GN d'aujourd'hui. Report : erreur d'unité, la section de câble de 4 m² est calculée avec la bonne valeur."
+    certitude: tranche
+
+  - id: propulsion-c16
+    sujet: "Cage d'écureuil et Moyeu, longueurs incompatibles"
+    elements: [cage_ecureuil, moyeu]
+    versions:
+      - {enonce: "cage environ deux fois plus longue que le Moyeu, anneaux au-delà de ses bouts", date: "2007-02 à 2013-09", sources: [fs-4595042-053, fs-3934122-038, fs-4595042-054]}
+      - {enonce: "Moyeu de 3000 m de long dans un tunnel de 3800 m", date: "2019-07", sources: [t57003057-004, t55774363-033]}
+    retenu: "Cage de 3700 m, anneaux entre 1600 et 1800 m du centre"
+    raison: "Une cage de 6000 m sortirait du corps. Le schéma n'a pas été refait depuis l'allongement du Moyeu. Il n'est pas non plus à l'échelle : la barre du détail agrandi donne au tunnel dessiné 6000 m de long et 1200 m de diamètre."
+    certitude: provisoire
+
+  - id: propulsion-c17
+    sujet: Douze tubes de 30 m et palier de 25 m
+    elements: [mat, palier]
+    versions:
+      - {enonce: "douze tubes de 30 m de diamètre", date: "2008-03 à 2013-09", sources: [fs-4595042-023, t33552735-012]}
+      - {enonce: "faisceau d'une dizaine de mètres au droit d'un palier de 25 m", date: "2007-02 à 2013-09", sources: [fs-4595042-062, sp-article-fr-187]}
+    retenu: Les deux cotes, avec une pièce de raccord à inventer
+    raison: "Serrés l'un contre l'autre, douze tubes de 30 m forment une couronne de 146 m de diamètre, ce que montre le rendu du mât de 2008 (sp-1173-02.jpg). Les tubes ne peuvent donc pas se rejoindre au palier : il faut une pièce conique ou des tubes amincis."
+    certitude: tranche
+
+  - id: propulsion-c18
+    sujet: Lignes jaunes du rendu de 2008
+    elements: [mat, cables, palier]
+    versions:
+      - {enonce: "haubans convergents partant des pétales vers un petit anneau de poussée dans le moyeu", date: "2012-08 et 2013-03", sources: [sn-arche-interstellaire-article-232, sn-arche-interstellaire-article-234, t33552392-091]}
+      - {enonce: "mât figuré en jaune, câbles en gris", date: "2008-04 et 2012-03", sources: [t14640506-010, fs-3934122-004]}
+    retenu: "Les lignes jaunes sont les douze tubes du mât : un fuseau qui se referme en pointe à chaque bout, avec un anneau de maintien à son renflement. Les haubans de la corolle sont les traits gris."
+    raison: "Vérifié en agrandissant l'image ; conforme à la légende de l'auteur. Les descriptions en « haubans jaunes » sont des lectures de fiche, pas des dires de l'auteur."
+    certitude: tranche
+
+  - id: propulsion-c19
+    sujet: Poussée de l'arche en 2006
+    elements: [moteur]
+    versions:
+      - {enonce: "350 GN, « 3,5 Mt », pour 50 Gt accélérées à 7 mm/s²", date: "2006-02 à 2006-12", sources: [t7640805-073, fs-895534-013]}
+      - {enonce: "10 GN, « 1 mégatonne »", date: "2006-02", sources: [cs-6669-065]}
+      - {enonce: "100 Mt", date: "2006-06 à 2006-08", sources: [t8794933-004, t9097717-006]}
+    retenu: "Sans effet aujourd'hui ; 350 GN, soit 36 Mt, pour l'état de 2006"
+    raison: "50 Gt × 7 mm/s² = 350 GN, donc 36 Mt et non 3,5 : une erreur de facteur dix dans la conversion. Les 100 Mt de juin 2006 ne sont pas justifiées par un calcul."
+    certitude: tranche
+
+questions:
+  - id: propulsion-q01
+    question: "Quelle taille ont les « boules de neige », et à quel rythme la corolle tire-t-elle ? Tous les pétales sont-ils allumés en même temps ?"
+    elements: [moteur, corolle]
+    pourquoi: "C'est l'aspect le plus voyant de l'arche en marche. Avec des boules de 10 m, on verrait un éclair isolé toutes les 18 s quelque part sur la corolle ; avec une quinzaine de kilos par grand hexagone et par seconde, un scintillement continu. Sans réponse, le projet montre une mosaïque qui scintille, comme sur les rendus de 2008, et le dit extrapolé."
+    pour: auteur
+    options: ["boules de 10 m, tirs rares et énormes", "petites boules, scintillement continu de toute la corolle"]
+    sources: [t56725817-018, t75539719-003, t55913254-006]
+  - id: propulsion-q02
+    question: "Avec la propulsion pulsée, combien d'alvéoles la corolle porte-t-elle : les 1728 grands hexagones, ou toujours environ 100 000 moteurs ?"
+    elements: [moteur, petale]
+    pourquoi: "Fixe le grain visible des pétales : hexagones de 370 m ou de 50 m. Sans réponse, on dessine les deux niveaux, l'un dans l'autre."
+    pour: auteur
+    options: ["1728 alvéoles de 370 m", "93 312 moteurs de 50 m, groupés par 54", "un autre nombre"]
+    sources: [t55913254-006, cs-90077-005]
+  - id: propulsion-q03
+    question: "Pour freiner, la corolle bascule-t-elle d'un bloc par les câbles, comme en 2017, ou démonte-t-on les moteurs pour les remonter en proue, comme sur le schéma ?"
+    elements: [corolle, moteur, cables]
+    pourquoi: "Décide de l'animation la plus spectaculaire de la visite. Sans réponse, l'application montre le retournement par câbles, pétale par pétale, et mentionne l'autre version."
+    pour: auteur
+    options: ["retournement d'un bloc, sans démonter", "démontage et remontage des moteurs", "pétale par pétale"]
+    sources: [t49830828-006, t74653641-078]
+  - id: propulsion-q04
+    question: "Où est aujourd'hui le palier de poussée : au centre du corps, au centre de gravité ou à la proue ? Et que sont le « palier porteur » et le « palier de butée » du plan de 2015 ?"
+    elements: [palier, mat]
+    pourquoi: "Au centre du corps, l'arche serait poussée 6300 m derrière son centre de gravité au départ, ce que l'auteur jugeait instable en 2013. La réponse déplace le palier, la jonction des fuseaux et la cage. Sans réponse, on suit les plans."
+    pour: auteur
+    sources: [fs-4595086-001, fs-4595978-002, t43293132-019]
+  - id: propulsion-q05
+    question: "De combien le mât peut-il s'incliner aujourd'hui, 10° ou 3° ?"
+    elements: [mat, corolle]
+    pourquoi: "Amplitude de la manœuvre d'évitement et place à laisser autour du mât. Le Moyeu de 2019 est trop étroit pour 10°."
+    pour: auteur
+    options: ["10°", "3°", "une autre valeur"]
+    sources: [fs-4595042-003, fs-4597112-002]
+  - id: propulsion-q06
+    question: "Les pétales étant inclinés à 30° de l'axe, les alvéoles éjectent-elles droit vers l'arrière, en biais par rapport au pétale, ou perpendiculairement à lui ?"
+    elements: [corolle, moteur]
+    pourquoi: "Perpendiculaires au pétale, les jets partiraient à 60° de l'axe et la moitié de la poussée utile serait perdue. Tous les schémas montrent une éjection vers l'arrière. Sans réponse, jets parallèles à l'axe et alvéoles en marches d'escalier."
+    pour: auteur
+    options: ["parallèles à l'axe", "perpendiculaires au pétale", "la corolle s'ouvre à plat en marche"]
+    sources: [t42071033-063, sp-686-022]
+  - id: propulsion-q07
+    question: "Faut-il dessiner les pétales avec le grand côté coté (3900 m, vides qui se resserrent vers le bord) ou comme sur la vue de profil et les rendus (environ 2800 m, vides qui s'élargissent) ?"
+    elements: [petale, corolle]
+    pourquoi: "Change nettement la silhouette de la corolle vue de face. Le choix par défaut est la cote, constante de 2011 à 2019."
+    pour: projet
+    options: ["3900 m, comme coté", "2800 m, comme dessiné"]
+    sources: [t55774363-052, t55774363-048]
+    reponse: "3900 m, comme coté."
+    date_reponse: "2027-01-01"
+  - id: propulsion-q08
+    question: "Quel aspect donner à la corolle allumée : blanc éblouissant comme sur les rendus de 2008, ou rouge comme sur les schémas ?"
+    elements: [corolle, moteur]
+    pourquoi: "Le rouge est un code de schéma. Une surface à 6000 K est blanche. Le choix par défaut est le blanc en vue réaliste, le rouge et le bleu en vue schématique."
+    pour: projet
+    options: [blanc en vue réaliste et rouge en vue schématique, rouge partout]
+    sources: [pdf-t43183187-01-247, t14646181-019, fs-5744621-023]
+    reponse: "Blanche en vue réaliste, rouge dans les vues schématiques."
+    date_reponse: "2027-01-01"
+lacunes:
+  - id: propulsion-l01
+    manque: "Le tracé des haubans de la corolle actuelle : nombre de brins, points d'attache, passage au travers du cône arrière du bouclier d'eau."
+    elements: [cables, corolle, bouclier_eau]
+    effet: genant
+    proposition: "Douze faisceaux de quatre brins, dans le plan des vides entre pétales, de la pointe du mât (x = -12 400 m) aux rayons 5000, 6000, 7000 et 8000 m. Seul le brin extérieur passe librement derrière le cône gris (petit bout à x = -12 000 m, r = 1000 m) ; les autres doivent le traverser par des fentes, à signaler comme extrapolées."
+    sources: [sp-290-005, pdf-t43183187-01-179]
+  - id: propulsion-l02
+    manque: "L'intérieur d'une alvéole pulsée : barillet, laser, bobines, écran de glace, membranes réfléchissantes. L'auteur dit que la structure des moteurs est « un énorme point d'interrogation »."
+    elements: [moteur, tuyere_magnetique]
+    effet: genant
+    proposition: "Un puits hexagonal ouvert, avec un anneau de bobines et une ouverture de 30 m, sans prétendre au fonctionnement réel. Pas de vue de détail présentée comme sourcée."
+    sources: [t49841064-012, t55913254-007, t55913254-009]
+  - id: propulsion-l03
+    manque: "L'épaisseur des pétales et l'aspect de leur face avant, celle qui regarde le corps."
+    elements: [petale]
+    effet: mineur
+    proposition: "100 m, d'après la tranche visible sur le rendu de 2008 ; face avant en filet de câbles apparent, avec les moteurs aux nœuds."
+    sources: [fs-3934122-021, t49830828-005]
+  - id: propulsion-l04
+    manque: "Le profil du mât entre ses bouts et son renflement, et la pièce qui réunit les douze tubes aux pointes et au palier."
+    elements: [mat, palier]
+    effet: genant
+    proposition: "r(x) = 58 + 132 (1 - ((|x| - 6200) / 6200)²), en mètres, pour l'axe des tubes ; à chaque bout, un cône d'une centaine de mètres qui se referme vers la pointe ou vers les bagues du palier."
+    sources: [t55774363-055, sp-1173-027]
+  - id: propulsion-l05
+    manque: "L'aspect du jet : longueur visible, couleur, opacité, ouverture. La collimation n'a pas été étudiée."
+    elements: [moteur, tuyere_magnetique]
+    effet: genant
+    proposition: "Voile mauve pâle parallèle à l'axe, qui part des alvéoles et s'efface en une à deux longueurs de corps, comme sur les schémas de 2010 à 2012. L'auteur juge le jet et la corolle éblouissants, y compris en ultraviolet."
+    sources: [cs-108134-006, cs-108134-008, fs-3930449-004]
+  - id: propulsion-l06
+    manque: "Les étapes du passage de la corolle en proue, et la façon dont elle franchit un corps aussi large que son ouverture."
+    elements: [corolle, cables, bouclier_eau, bouclier_carburant]
+    effet: genant
+    proposition: "Retournement en parapluie, décrit dans la note au rédacteur : le petit bord glisse le long du corps à 5200 m de rayon, le pétale pivote de 120° en passant par le plan perpendiculaire à l'axe."
+    sources: [t49830828-006, t7640805-122]
+  - id: propulsion-l07
+    manque: "Le chemin des glaçons de la proue à la poupe (27 t/s au départ) : le long du mât, dans les tubes, à travers le Moyeu ?"
+    elements: [moteur, mat, bouclier_carburant]
+    effet: genant
+    proposition: "Convoyage dans les tubes creux du mât, qui sont fixes et relient les deux bouts, puis le long des haubans. Extrapolé."
+    sources: [t63140159-004, fs-4595042-022, fs-4536149-014]
+  - id: propulsion-l08
+    manque: "Les cotes de la cage d'écureuil, des anneaux et des brides depuis que le Moyeu fait 3000 m."
+    elements: [cage_ecureuil, cables, moyeu]
+    effet: genant
+    proposition: "Cage de 240 m de rayon et 3700 m de long, douze tiges, deux groupes de trois anneaux entre 1600 et 1800 m du centre, brides en V jusqu'à la paroi du tunnel."
+    sources: [fs-4595042-052, fs-4595042-054]
+  - id: propulsion-l09
+    manque: "La masse de la corolle et des moteurs. La seule valeur, 28 Gt en 2006, est celle d'une corolle faite de glace carburant."
+    elements: [corolle, moteur]
+    effet: mineur
+    proposition: "Ne rien afficher (même avis que carburant-l02)."
+    sources: [t8818961-014]

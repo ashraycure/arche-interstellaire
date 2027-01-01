@@ -1,0 +1,1516 @@
+# Paramètres : Propulsion, corolle, mât, palier et haubans. Format : docs/projet/briefs/1.7-arbitrage.md
+# Repère de geometrie.yaml : x sur l'axe, origine au centre du corps, x > 0 vers la proue ; r = distance à l'axe.
+# Phases : A1 et A2 accélération, B vol libre, A3 freinage. Les accélérations de A3 sont négatives.
+domaine: propulsion
+parametres:
+  - id: moteur.principe
+    nom: "principe de la propulsion"
+    element: "moteur"
+    valeur: "fusion thermonucléaire pulsée : des charges explosent une à une dans le vide, au foyer d'un champ magnétique, et le plasma est éjecté vers l'arrière"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-11"
+    sources: [t75539719-003, t75137647-001, t75137647-004, t55913254-001, t42070447-026]
+    visuel: true
+    note: "Affirmé par l'auteur en 2026 (« pas de régime permanent concevable »). Évoqué dès 2011 comme une option (cs-243254-007), jugé nécessaire en mai 2015, « semble s'imposer » en mars 2019. Ce n'est pas une bombe à la manière d'Orion : fusion inertielle déclenchée par laser ou faisceau."
+    historique:
+      - {valeur: "moteur ionique unique dans l'axe", unite: "", date: "2005-07", sources: [fs-303502-001, sp-1063-004]}
+      - {valeur: "fusion thermonucléoélectrique continue, tuyère magnétique", unite: "", date: "2006-02", sources: [t7640805-034, t7640805-035]}
+      - {valeur: "fusion par confinement électrostatique continu (type WB6 de Bussard), plasma rayonnant autour du foyer", unite: "", date: "2008-03", sources: [cs-86270-011, t33711338-010], note: "reste cité jusqu'en 2013"}
+  - id: moteur.sequence_tir
+    nom: "déroulement d'un tir, phases A1 et A2"
+    element: "moteur"
+    valeur: ["prélever la glace à la proue", "en extraire le deutérium", "loger la charge de deutérium au cœur d'un gros glaçon profilé", "convoyer le glaçon jusqu'à la poupe", "le charger dans un barillet", "le propulser dans le vide", "déclencher un tir (laser, faisceau d'électrons ou autre)", "les neutrons chauffent la glace, qui devient plasma", "la tuyère magnétique éjecte le plasma"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t63140159-002, t63140159-003, t63140159-004, t74653641-007, t74653641-009]
+    condition: "A1 et A2"
+    visuel: true
+    note: "Séquence de juin 2021, complétée en mai 2026 par le rôle des neutrons et de la tuyère. Le moyen de tir n'est pas arrêté (t63140159-005)."
+  - id: moteur.charge_freinage
+    nom: "charge employée au freinage"
+    element: "moteur"
+    valeur: "proton et bore 11, sans boule de neige ni dilution du jet"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2026-05"
+    sources: [t74653641-025, t74653641-027, t74653641-026]
+    condition: "A3"
+    note: "Même statut que fusion.reaction_freinage (domaine carburant) : idée de mai 2026."
+  - id: moteur.champ_magnetique
+    nom: "rôle du champ magnétique"
+    element: "tuyere_magnetique"
+    valeur: "un champ intense à la corolle contient l'explosion et dirige le plasma ; il est produit avec la chaleur résiduelle récupérée"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-009, t74653641-024, t55913254-009, sn-arche-interstellaire-article-066]
+    note: "La tuyère est affirmée, l'origine de son courant est une hypothèse (t74653641-024)."
+  - id: moteur.boule_diametre
+    nom: "diamètre d'une boule de neige propulsive"
+    element: "moteur"
+    valeur: 10
+    unite: "m"
+    confiance: source
+    etat: envisage
+    date: "2019-06"
+    sources: [t56725817-018, t56725817-016]
+    condition: "A1 et A2"
+    visuel: true
+    note: "Chiffre tiré des 5 m de glace qu'il fallait alors pour ralentir des neutrons de 11 MeV (t56725817-015). En mai 2026 l'auteur ne compte plus que 7 à 10 cm d'eau (t74653641-013) et ne redonne pas de diamètre : une boule bien plus petite conviendrait."
+  - id: moteur.boule_masse
+    nom: "masse d'une boule de neige de 10 m"
+    element: "moteur"
+    valeur: 480
+    unite: "t"
+    confiance: deduit
+    etat: envisage
+    date: "2019-06"
+    sources: [t56725817-018]
+    condition: "A1 et A2"
+    formule: "917 * pi / 6 * {moteur.boule_diametre}**3"
+    note: "917 kg/m³, masse volumique de la glace (donnée de physique générale)."
+  - id: moteur.intervalle_tirs_a1
+    nom: "temps entre deux tirs, pour toute la corolle, avec des boules de 10 m"
+    element: "moteur"
+    valeur: 18
+    unite: "s"
+    confiance: deduit
+    etat: envisage
+    date: "2019-06"
+    sources: [t56725817-018, t74653641-044]
+    condition: "A1"
+    formule: "{moteur.boule_masse} / {moteur.debit_a1}"
+    visuel: true
+    note: "Calcul du projet, à manier avec prudence : l'auteur parle en 2026 de détonations « à un rythme élevé » (t75539719-003). Voir propulsion-c01."
+  - id: moteur.intervalle_tirs_a2
+    nom: "temps entre deux tirs, pour toute la corolle, avec des boules de 10 m"
+    element: "moteur"
+    valeur: 46
+    valeur_max: 216
+    unite: "s"
+    confiance: deduit
+    etat: envisage
+    date: "2019-06"
+    sources: [t56725817-018, t74653641-056, t74653641-057]
+    condition: "A2, du début à la fin"
+    formule: "{moteur.boule_masse} / {moteur.debit_a2_debut}"
+  - id: moteur.energie_tir_a1
+    nom: "énergie cinétique du jet produite par un tir, boules de 10 m"
+    element: "moteur"
+    valeur: 180
+    unite: "PJ"
+    confiance: deduit
+    etat: envisage
+    date: "2019-06"
+    sources: [t56725817-018, t74653641-043]
+    condition: "A1"
+    formule: "0.5 * {moteur.boule_masse} * {moteur.vitesse_ejection_a1}**2"
+    note: "Équivaut à 43 mégatonnes de TNT."
+  - id: moteur.regulation
+    nom: "réglage de la puissance"
+    element: "moteur"
+    valeur: "tout ou rien : arrêt ou pleine puissance ; la poussée ne varie que par le débit et la vitesse d'éjection"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2017-05"
+    sources: [t49828372-007, t49828372-008, fs-5731383-016, pdf-t43183187-01-046]
+    note: "L'arche peut aussi incliner la poussée et moduler les points de poussée de la corolle."
+  - id: moteur.etat_par_phase
+    nom: "état des moteurs selon la phase"
+    element: "moteur"
+    valeur: ["A1 : allumés, en poupe", "A2 : allumés, en poupe", "B : éteints, en poupe", "A3 : allumés, en proue"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-079, t74556255-059, t74556255-060]
+    visuel: true
+    note: "L'esquisse de l'auteur vers Proxima (juillet 2019, message t56998013) n'a pas de phase B : A3 y suit A2. Le projet en ajoute une (mission-q06)."
+  - id: moteur.puissance
+    nom: "puissance motrice"
+    element: "moteur"
+    valeur: 10
+    unite: "PW"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-11"
+    sources: [t75539719-002, t74653641-042, t73105002-012, t56998013-018, pdf-t43183187-01-138]
+    condition: "A1, A2 et A3"
+    note: "Puissance du jet (½ q u² la redonne dans les trois phases). Elle devient une moyenne en régime pulsé. Environ mille fois la puissance de l'humanité."
+    historique:
+      - {valeur: 4, unite: "EW", date: "2009-05", sources: [sp-ce187285-008, cs-243254-003, fs-3866638-068], note: "redonné jusqu'en juillet 2012 ; ne concorde pas avec le débit et la vitesse de l'époque, voir propulsion-c06"}
+  - id: moteur.vitesse_ejection_a1
+    nom: "vitesse d'éjection u, phase A1"
+    element: "moteur"
+    valeur: 867
+    unite: "km/s"
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-043, t74556255-030, t56998013-024, fs-5731383-022, pdf-t43183187-01-139]
+    condition: "A1"
+    formule: "{moteur.rapport_ejection_a1} * {moteur.vitesse_ejection_a2_debut}"
+    tolerance: 0.01
+    note: "Le jet de 2005 à 2012 était le produit de fusion lui-même ; depuis août 2012 il est dilué avec de l'eau."
+    historique:
+      - {valeur: 10000, unite: "km/s", date: "2005-07", sources: [sp-1063-050, t58053251-059], note: "version à talus"}
+      - {valeur: 15000, unite: "km/s", date: "2005-11", sources: [fs-415137-025, t7640805-050, sp-article-fr-108, t26919296-006, sn-arche-interstellaire-article-138], note: "valeur du premier message du fil, tenue jusqu'à l'été 2012"}
+      - {valeur: 11750, unite: "km/s", date: "2011-11", sources: [fs-3795715-002], note: "essai p-B11 pur"}
+      - {valeur: 5648, unite: "km/s", date: "2012-08", sources: [t31320566-019, fs-4136719-021], note: "jet dilué à l'eau, u = 1,255 v"}
+  - id: moteur.vitesse_ejection_a2_debut
+    nom: "vitesse d'éjection u au début de A2, égale à la vitesse de l'arche"
+    element: "moteur"
+    valeur: 1380
+    unite: "km/s"
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-061, t74653641-055, t74556255-035]
+    condition: "A2, début"
+    note: "Pendant A2, u = -v : le jet reste sur place par rapport au point de départ. u saute donc de 867 à 1380 km/s au passage de A1 à A2."
+  - id: moteur.vitesse_ejection_a2_fin
+    nom: "vitesse d'éjection u à la fin de A2, égale à la vitesse de l'arche"
+    element: "moteur"
+    valeur: 3000
+    unite: "km/s"
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-062, t74653641-055, t74556255-035]
+    condition: "A2, fin"
+    note: "2200 km/s dans l'esquisse vers Proxima (message t56998013)."
+  - id: moteur.vitesse_ejection_a3
+    nom: "vitesse d'éjection u, phase A3"
+    element: "moteur"
+    valeur: 4800
+    unite: "km/s"
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-071, t74556255-043, t56998013-047, fs-5731383-041, pdf-t43183187-01-141]
+    condition: "A3"
+    formule: "{moteur.rapport_ejection_a3} * {moteur.vitesse_ejection_a2_fin}"
+    tolerance: 0.01
+    note: "Le texte de mai 2026 dit 4500 km/s, le schéma joint 4800 : voir propulsion-c04."
+  - id: moteur.rapport_ejection_a1
+    nom: "rapport optimal de la vitesse d'éjection à la vitesse atteinte, phase A1"
+    element: "moteur"
+    valeur: 0.6275
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2015-09"
+    sources: [pdf-t43183187-01-027, pdf-t43183187-01-018, fs-4136719-019]
+    condition: "A1"
+    note: "Rapport qui rend maximal le rendement d'une accélération simple à jet constant."
+    historique:
+      - {valeur: 1.255, unite: "", date: "2012-08", sources: [t31320566-017, fs-4136719-018, t38639623-001], note: "accélération et freinage à jet constant"}
+  - id: moteur.rapport_ejection_a3
+    nom: "rapport de la vitesse d'éjection à la vitesse de croisière, phase A3"
+    element: "moteur"
+    valeur: 1.6
+    unite: ""
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2015-09"
+    sources: [pdf-t43183187-01-049, pdf-t43183187-01-021, pdf-t43183187-01-028]
+    condition: "A3"
+  - id: moteur.debit_a1
+    nom: "débit de masse éjectée q, phase A1"
+    element: "moteur"
+    valeur: 27
+    unite: "t/s"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-044, t74556255-031, t56998013-025, fs-5731383-023, pdf-t43183187-01-142]
+    condition: "A1"
+    formule: "2 * {moteur.puissance} / {moteur.vitesse_ejection_a1}**2"
+    historique:
+      - {valeur: 5.2, unite: "t/s", date: "2008-05", sources: [sp-1242-004, fs-3231994-002, sn-arche-interstellaire-article-319, fs-4477172-028], note: "redonné jusqu'en 2013 sur des schémas anciens"}
+      - {valeur: 25, unite: "t/s", date: "2013-09", sources: [fs-4595042-022], note: "78,6 Gt en un siècle ; « 30 t/s » en juin 2013 (fs-4537064-040)"}
+  - id: moteur.poussee_a1
+    nom: "poussée T, phase A1"
+    element: "moteur"
+    valeur: 2.4
+    unite: "Mtf"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-045, t74556255-032, t56998013-026, fs-5731383-024, pdf-t43183187-01-145]
+    condition: "A1"
+    formule: "2 * {moteur.puissance} / {moteur.vitesse_ejection_a1}"
+    note: "Mt = mégatonne-force dans tout le domaine (Mtf dans la table des unités)."
+    historique:
+      - {valeur: 350, unite: "GN", date: "2006-02", sources: [t7640805-073, fs-895534-013], note: "soit 36 Mt ; l'auteur écrit « 3,5 Mt », voir propulsion-c19"}
+      - {valeur: 100, unite: "Mtf", date: "2006-06", sources: [t8794933-004, t9097717-006]}
+      - {valeur: 8, unite: "Mtf", date: "2007-02", sources: [sp-article-fr-285, sp-905-010, fs-3934122-027, sn-arche-de-gilgamesh-022, t33552392-064], note: "tenu jusqu'en 2013"}
+      - {valeur: 14, unite: "Mtf", date: "2013-09", sources: [fs-4595042-017], note: "jet dilué de 2012"}
+  - id: moteur.debit_a2_debut
+    nom: "débit de masse éjectée q, phase A2, début"
+    element: "moteur"
+    valeur: 10.5
+    unite: "t/s"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-056, t74556255-036, fs-5731383-031, pdf-t43183187-01-143]
+    condition: "A2, début"
+    formule: "2 * {moteur.puissance} / {moteur.vitesse_ejection_a2_debut}**2"
+  - id: moteur.poussee_a2_debut
+    nom: "poussée T, phase A2, début"
+    element: "moteur"
+    valeur: 1.5
+    unite: "Mtf"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-058, t74556255-037, fs-5731383-032, pdf-t43183187-01-146]
+    condition: "A2, début"
+    formule: "2 * {moteur.puissance} / {moteur.vitesse_ejection_a2_debut}"
+  - id: moteur.debit_a2_fin
+    nom: "débit de masse éjectée q, phase A2, fin"
+    element: "moteur"
+    valeur: 2.2
+    unite: "t/s"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-057, t74556255-036, fs-5731383-031, pdf-t43183187-01-143]
+    condition: "A2, fin"
+    formule: "2 * {moteur.puissance} / {moteur.vitesse_ejection_a2_fin}**2"
+  - id: moteur.poussee_a2_fin
+    nom: "poussée T, phase A2, fin"
+    element: "moteur"
+    valeur: 0.7
+    unite: "Mtf"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-059, t74556255-037, fs-5731383-032, pdf-t43183187-01-146]
+    condition: "A2, fin"
+    formule: "2 * {moteur.puissance} / {moteur.vitesse_ejection_a2_fin}"
+  - id: moteur.debit_a3
+    nom: "débit de masse éjectée q, phase A3"
+    element: "moteur"
+    valeur: 0.9
+    unite: "t/s"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-072, t74556255-044, fs-5731383-042, pdf-t43183187-01-144]
+    condition: "A3"
+    formule: "2 * {moteur.puissance} / {moteur.vitesse_ejection_a3}**2"
+  - id: moteur.poussee_a3
+    nom: "poussée T, phase A3"
+    element: "moteur"
+    valeur: 0.4
+    unite: "Mtf"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-073, t74556255-045, fs-5731383-043, pdf-t43183187-01-147]
+    condition: "A3"
+    formule: "2 * {moteur.puissance} / {moteur.vitesse_ejection_a3}"
+    tolerance: 0.07
+    note: "Recalcul : 0,42 Mt, arrondi à 0,4 par l'auteur."
+  - id: moteur.nombre
+    nom: "nombre de moteurs (alvéoles) sur la corolle"
+    element: "moteur"
+    valeur: 93312
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2013-06"
+    sources: [cs-90077-005, fs-4537064-032, t33711338-006, fs-3930704-003, cs-86270-010]
+    formule: "{moteur.nombre_par_hexagone} * {petale.nombre_hexagones} * {corolle.nombre_petales}"
+    visuel: true
+    note: "« Cent mille » dans la suite. Compté pour des moteurs continus. Pour la propulsion pulsée, l'auteur parle de « plusieurs milliers d'alvéoles moteurs » (t55913254-006, envisagé) : voir propulsion-c10."
+    historique:
+      - {valeur: 1, unite: "", date: "2005-07", sources: [sp-1063-004]}
+      - {valeur: 10000000, unite: "", date: "2006-01", sources: [fs-489456-006, t8494923-001, t8822751-003], note: "petites tuyères de 5 m"}
+  - id: moteur.nombre_par_hexagone
+    nom: "nombre de moteurs par grand hexagone"
+    element: "moteur"
+    valeur: 54
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2008-04"
+    sources: [cs-90077-002]
+    visuel: true
+    historique:
+      - {valeur: 60, unite: "", date: "2008-03", sources: [cs-86270-008]}
+  - id: moteur.pavage
+    nom: "disposition des moteurs"
+    element: "moteur"
+    valeur: "alvéoles hexagonales jointives, qui pavent chaque pétale"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-050, t14656056-020, cs-86270-007, t55913254-006]
+    visuel: true
+  - id: moteur.largeur_alveole
+    nom: "largeur d'une alvéole, entre deux côtés opposés"
+    element: "moteur"
+    valeur: 50
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2013-06"
+    sources: [cs-90077-005, t55774363-054]
+    formule: "sqrt(2 / sqrt(3) * {corolle.surface} / {moteur.nombre})"
+    visuel: true
+    note: "Largeur qui remplit les 204 km² avec 93 312 hexagones. Une ouverture de 30 m y laisse 10 m de bord."
+  - id: moteur.ouverture
+    nom: "diamètre d'ouverture d'un moteur"
+    element: "moteur"
+    valeur: 30
+    unite: "m"
+    confiance: source
+    etat: actuel
+    date: "2008-03"
+    sources: [cs-86270-021]
+    visuel: true
+    historique:
+      - {valeur: 5, unite: "m", date: "2006-01", sources: [fs-489456-004]}
+  - id: moteur.puissance_unitaire
+    nom: "puissance moyenne par moteur"
+    element: "moteur"
+    valeur: 107
+    unite: "GW"
+    confiance: deduit
+    etat: actuel
+    date: "2026-11"
+    sources: [t75539719-002, cs-90077-005]
+    formule: "{moteur.puissance} / {moteur.nombre}"
+    historique:
+      - {valeur: 25000, unite: "GW", date: "2008-03", sources: [cs-86270-013]}
+      - {valeur: 50000, unite: "GW", date: "2008-04", sources: [cs-90077-006, sp-1240-004]}
+      - {valeur: 5200, unite: "GW", date: "2008-05", sources: [sp-1242-006]}
+  - id: moteur.temperature_foyer
+    nom: "température au centre de la réaction"
+    element: "moteur"
+    valeur: 1000000000
+    unite: "K"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2026-08"
+    sources: [t75137647-002, fs-4537064-039, cs-90077-007]
+    visuel: true
+  - id: moteur.plasma_absorbant
+    nom: "température du plasma qui entoure le foyer et arrête rayons X, gamma et neutrons"
+    element: "moteur"
+    valeur: 20000
+    unite: "K"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2015-05"
+    sources: [t42070447-017, t42070447-018, t14656056-014, cs-112268-031]
+    visuel: true
+    note: "« Coussin », « couverture » ou « matelas » de plasma. 20 000 K en 2008, « quelques dizaines de kK » en 2015. Il rayonne surtout dans l'ultraviolet. Détail chez énergie et protection."
+  - id: moteur.rayonnement_jet
+    nom: "rayonnements émis en phase motrice"
+    element: "moteur"
+    valeur: ["lumière visible éblouissante", "ultraviolet", "rayons X et gamma", "ondes radio synchrotron", "neutrons, sauf au freinage"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t31375394-004, t31375394-003, cs-90077-008, t16839090-005, t74653641-003]
+    visuel: true
+  - id: moteur.jet_trace
+    nom: "ce que laisse la propulsion derrière l'arche"
+    element: "moteur"
+    valeur: "une traînée de plasma en expansion"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-06"
+    sources: [t56743822-001]
+    visuel: true
+    note: "Le plasma se recombine en se refroidissant (t31320566-040)."
+  - id: moteur.couleur_jet
+    nom: "couleur du jet à l'écran"
+    element: "moteur"
+    valeur: "blanc bleuté très lumineux à la sortie des alvéoles, qui pâlit vers un mauve clair diffus"
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    date: "2012-02"
+    sources: [fs-3930449-004, t16839090-005, t42070447-019]
+    visuel: true
+    note: "Choix du projet. L'auteur ne donne pas de couleur. Appuis : pétales blancs éblouissants des rendus de 2008, rayonnement ultraviolet, zone mauve pâle légendée « éjection plasma » sur les schémas de 2010 à 2012."
+  - id: moteur.direction_jet
+    nom: "direction du jet"
+    element: "moteur"
+    valeur: "parallèle à l'axe : vers l'arrière en A1 et A2, vers la cible en A3"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2015-02"
+    sources: [fs-4477172-065, sp-article-fr-199, sp-686-022, cs-46026-020, t41167093-006]
+    visuel: true
+    note: "Les pétales sont inclinés à 30° de l'axe : les alvéoles tirent donc de biais par rapport au plan du pétale. Voir propulsion-q06."
+  - id: corolle.definition
+    nom: "ce qu'est la corolle"
+    element: "corolle"
+    valeur: "surface motrice en couronne de douze pétales plats, immobile, haubanée à la pointe du mât"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-12"
+    sources: [t58377840-004, t49830828-005, fs-4477172-020, sn-arche-interstellaire-article-213]
+    visuel: true
+    historique:
+      - {valeur: "anneau moteur conique, à 45°", unite: "", date: "2005-11", sources: [fs-422654-030, fs-415137-013]}
+      - {valeur: "deux corolles de panneaux de glace, une en poupe, une en proue", unite: "", date: "2006-06", sources: [fs-670746-012, sp-article-fr-198, sp-867-023]}
+      - {valeur: "une seule corolle, déplacée pour le freinage", unite: "", date: "2008-04", sources: [t14646181-004, fs-4477172-018]}
+  - id: corolle.nombre
+    nom: "nombre de corolles motrices"
+    element: "corolle"
+    valeur: 1
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2013-04"
+    sources: [fs-4477172-018, t14646181-004]
+    visuel: true
+    historique:
+      - {valeur: 2, unite: "", date: "2006-06", sources: [sp-692-038, fs-670746-012], note: "2006 à 2007"}
+  - id: corolle.nombre_petales
+    nom: "nombre de pétales"
+    element: "corolle"
+    valeur: 12
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-049, t49841072-044, pdf-t43183187-01-101, cs-113885-006, sp-290-009]
+    visuel: true
+  - id: corolle.angle_axe
+    nom: "angle entre les pétales et l'axe"
+    element: "corolle"
+    valeur: 30
+    unite: "°"
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t42071033-063, fs-4597112-012, fs-3737252-039, t55774363-048]
+    visuel: true
+    note: "Cône évasé à l'opposé du corps. Coté 30° de 2011 à 2015 ; le plan de 2019 le dessine de même sans l'écrire."
+    historique:
+      - {valeur: 45, unite: "°", date: "2005-11", sources: [fs-422654-030, sp-989-014], note: "valeur approchée, jusqu'en 2007"}
+  - id: corolle.rayon_interieur
+    nom: "rayon au petit bord des pétales"
+    element: "corolle"
+    valeur: 5000
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-048, fs-4597112-034]
+    calcul: "Le pétale part du bord arrière du corps (5000 m de rayon). Vérifié sur le plan de 2019 et par le rayon extérieur."
+    visuel: true
+  - id: corolle.longueur_axiale
+    nom: "longueur de la corolle le long de l'axe"
+    element: "corolle"
+    valeur: 5200
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t42071033-062, t42071033-063]
+    formule: "{petale.longueur} * cos({corolle.angle_axe})"
+    visuel: true
+  - id: corolle.surface
+    nom: "surface motrice totale"
+    element: "corolle"
+    valeur: 204
+    unite: "km²"
+    confiance: source
+    etat: actuel
+    date: "2015-05"
+    sources: [t42071033-067, fs-4597112-028, fs-3737252-064, t42070447-025]
+    formule: "{corolle.nombre_petales} * {petale.surface}"
+    note: "« Environ 200 km² » dans la conversation."
+    historique:
+      - {valeur: 155, unite: "km²", date: "2008-09", sources: [cs-108193-001], note: "isolée"}
+  - id: corolle.nombre_hexagones
+    nom: "nombre de grands hexagones sur toute la corolle"
+    element: "corolle"
+    valeur: 1728
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2008-04"
+    sources: [cs-90077-003, cs-90077-005]
+    formule: "{petale.nombre_hexagones} * {corolle.nombre_petales}"
+    visuel: true
+    note: "L'ordre de grandeur des « plusieurs milliers d'alvéoles » de 2019."
+  - id: corolle.densite_puissance
+    nom: "puissance motrice par unité de surface"
+    element: "corolle"
+    valeur: 49
+    unite: "MW/m²"
+    confiance: deduit
+    etat: actuel
+    date: "2026-11"
+    sources: [t75539719-002, t42071033-067]
+    formule: "{moteur.puissance} / {corolle.surface}"
+    note: "Mille fois moins qu'en 2008."
+    historique:
+      - {valeur: 50000, unite: "MW/m²", date: "2008-04", sources: [cs-90077-023, t14656056-002]}
+      - {valeur: 20000, unite: "MW/m²", date: "2011-07", sources: [cs-243254-005, fs-3930704-009]}
+  - id: corolle.temperature
+    nom: "température de rayonnement de la corolle"
+    element: "corolle"
+    valeur: 6000
+    unite: "K"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2016-11"
+    sources: [fs-5744621-023, pdf-t43183187-01-167, fs-5744621-021, fs-5744621-022]
+    formule: "({moteur.puissance} / ({corolle.surface} * sigma))**0.25"
+    tolerance: 0.12
+    visuel: true
+    note: "Recalcul : 5400 K. L'auteur prend pour les pertes toute la puissance motrice, ce qui est un maximum. À cette température, une surface est blanche comme le Soleil."
+  - id: corolle.structure
+    nom: "structure porteuse"
+    element: "corolle"
+    valeur: "filet de câbles tendus dont chaque nœud porte un moteur ; tout travaille en traction, presque rien n'est rigide"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2017-05"
+    sources: [t49830828-005, fs-4477172-020, fs-3930704-004, sp-694-012, sn-arche-interstellaire-article-212]
+    visuel: true
+    historique:
+      - {valeur: "épais panneaux de glace carburant creusés d'alvéoles", unite: "", date: "2006-06", sources: [t8585114-003, t8585114-004, sp-article-fr-189]}
+  - id: corolle.materiau
+    nom: "matériaux"
+    element: "corolle"
+    valeur: "carbone et métaux"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2016-11"
+    sources: [fs-5744621-039, pdf-t43183187-01-177]
+  - id: corolle.rotation
+    nom: "rotation"
+    element: "corolle"
+    valeur: "aucune : la corolle est fixe, comme le mât"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-08"
+    sources: [sn-arche-de-gilgamesh-023, t14640506-004, t8585114-002, cs-46026-003]
+    visuel: true
+    note: "Une petite part des jets, déviée, compense le frottement du palier (t8794933-002, t8818961-020)."
+  - id: corolle.orientation_max
+    nom: "inclinaison possible de la corolle avec le mât"
+    element: "corolle"
+    valeur: 10
+    unite: "°"
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2007-04"
+    sources: [sp-692-014, sp-ce164-020]
+    visuel: true
+    note: "Voir mat.debattement."
+  - id: corolle.couleur_allumee
+    nom: "aspect allumé"
+    element: "corolle"
+    valeur: "blanc éblouissant, mosaïque serrée de cellules hexagonales lumineuses"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2015-09"
+    sources: [pdf-t43183187-01-247, pdf-t43183187-01-060, t16839090-005, t16839090-007]
+    condition: "A1, A2, A3"
+    visuel: true
+    note: "Rendus de 2008, repris dans l'exposé de 2015. Sur les schémas, une corolle rouge veut dire chaude et une corolle bleue froide (t14646181-019) : c'est un code, pas une couleur."
+  - id: corolle.couleur_eteinte
+    nom: "aspect éteint"
+    element: "corolle"
+    valeur: "gris clair"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-03"
+    sources: [fs-3934122-021, t14640506-021, sn-arche-interstellaire-article-228]
+    condition: "B"
+    visuel: true
+    note: "Rendu d'étude de 2008, pas une déclaration de couleur."
+  - id: corolle.effectif_bascule
+    nom: "personnes mobilisées pour passer la corolle en proue"
+    element: "corolle"
+    valeur: 10000
+    unite: "hab"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2017-05"
+    sources: [t49830828-013]
+    condition: "entre l'accélération et le freinage"
+  - id: corolle.duree_bascule
+    nom: "durée du passage de la corolle et du bouclier"
+    element: "corolle"
+    valeur: "quelques mois"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2017-05"
+    sources: [t49830828-012]
+    condition: "entre l'accélération et le freinage"
+    visuel: true
+    note: "À préparer longtemps d'avance. La phase B en laisse 420 ans vers Epsilon Eridani, et 336 vers Proxima avec le vol libre choisi par le projet (mission-q06) ; l'esquisse de l'auteur vers Proxima n'en prévoit pas."
+  - id: corolle.bascule
+    nom: "passage de la corolle de la poupe à la proue"
+    element: "corolle"
+    valeur: "les attaches des haubans passent de la pointe du mât de poupe à celle du mât de proue et la corolle se retourne vers l'avant ; les moteurs sont désassemblés puis réassemblés en proue"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-078, t49830828-006, t49830828-001, t49830828-011, fs-4477172-021]
+    condition: "entre l'accélération et le freinage"
+    visuel: true
+    note: "Deux versions coexistent, « sans rien démonter » (2017) et « désassemblés et réassemblés » (schéma, republié en 2026) : voir propulsion-c07."
+    historique:
+      - {valeur: "retournement de la corolle de proue, déjà en place, en tirant sur les câbles", unite: "", date: "2006-06", sources: [t8718923-004, fs-667296-003]}
+      - {valeur: "moteurs retirés câble par câble et reposés sur le mât avant, sans perte de motricité", unite: "", date: "2013-04", sources: [fs-4477172-021, fs-4477172-022]}
+  - id: corolle.bascule_rayon_bord
+    nom: "rayon du petit bord des pétales pendant le passage"
+    element: "corolle"
+    valeur: 5200
+    unite: "m"
+    confiance: extrapole
+    etat: actuel
+    date: "2017-05"
+    sources: [t49830828-006]
+    condition: "bascule"
+    visuel: true
+    note: "Choix du projet pour l'animation : le petit bord longe le corps à 200 m de sa surface, de x = -5000 à x = +5000 m, pendant que le pétale pivote de 120° autour de lui, comme un parapluie qui se retourne."
+  - id: corolle.bascule_rayon_max
+    nom: "rayon hors tout au milieu du passage, pétales à plat"
+    element: "corolle"
+    valeur: 11200
+    unite: "m"
+    confiance: extrapole
+    etat: actuel
+    date: "2017-05"
+    sources: [t49830828-006]
+    condition: "bascule"
+    formule: "{corolle.bascule_rayon_bord} + {petale.longueur}"
+    visuel: true
+    note: "Conséquence du choix précédent. À ce moment la corolle est un disque plat, comme sur les rendus de 2008 et 2015."
+  - id: petale.forme
+    nom: "forme d'un pétale"
+    element: "petale"
+    valeur: "trapèze isocèle plat, petit côté vers l'axe, pavé d'hexagones"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-050, t42071033-065, t49841072-065, fs-5744621-030]
+    visuel: true
+  - id: petale.petit_cote
+    nom: "petit côté, du côté du corps"
+    element: "petale"
+    valeur: 1790
+    unite: "m"
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-051, t49841072-045, pdf-t43183187-01-102, fs-4597112-024, fs-3737252-060]
+    visuel: true
+  - id: petale.grand_cote
+    nom: "grand côté, au bord extérieur"
+    element: "petale"
+    valeur: 3900
+    unite: "m"
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-052, t49841072-046, pdf-t43183187-01-103, fs-4597112-025, fs-3737252-061]
+    visuel: true
+    note: "Coté 3900 m, mais la vue de profil du plan de 2019 est dessinée avec environ 2800 m : voir propulsion-c08."
+  - id: petale.longueur
+    nom: "longueur"
+    element: "petale"
+    valeur: 6000
+    unite: "m"
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-053, t49841072-047, t42071033-062, fs-4597112-026, fs-3737252-062]
+    visuel: true
+  - id: petale.surface
+    nom: "surface d'un pétale"
+    element: "petale"
+    valeur: 17
+    unite: "km²"
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-054, t42071033-066, fs-4597112-027, fs-3737252-063]
+    formule: "({petale.petit_cote} + {petale.grand_cote}) / 2 * {petale.longueur}"
+  - id: petale.nombre_hexagones
+    nom: "nombre de grands hexagones par pétale"
+    element: "petale"
+    valeur: 144
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2008-04"
+    sources: [cs-90077-003, cs-86270-009]
+    visuel: true
+    note: "Le dessin du pétale de 2019 en montre 107, de 400 m : voir propulsion-c10."
+  - id: petale.largeur_hexagone
+    nom: "largeur d'un grand hexagone, entre deux côtés opposés"
+    element: "petale"
+    valeur: 370
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2008-04"
+    sources: [cs-90077-003, t55774363-054]
+    formule: "sqrt(2 / sqrt(3) * {petale.surface} / {petale.nombre_hexagones})"
+    visuel: true
+    note: "Sur le dessin de 2019, deux côtés des hexagones sont parallèles aux bases du trapèze et les colonnes suivent la longueur du pétale."
+  - id: petale.decalage_angulaire
+    nom: "angle entre la verticale du plan et le milieu du premier pétale"
+    element: "petale"
+    valeur: 15
+    unite: "°"
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-048, t8574490-004]
+    calcul: "Bords des trois pétales visibles sur le plan de 2019, à x = -10 200 m, rapportés au rayon : pétales centrés à 15°, 45° et 75°. Un intervalle tombe donc en haut, en bas, à gauche et à droite, comme sur la vue de face de 2006."
+    visuel: true
+  - id: petale.intervalle_interieur
+    nom: "vide entre deux pétales voisins, au petit bord"
+    element: "petale"
+    valeur: 860
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-051, t55774363-049]
+    formule: "2 * ({corolle.rayon_interieur} * sin(pi / 12) - {petale.petit_cote} / 2 * cos(pi / 12))"
+    visuel: true
+    note: "C'est par ces vides que passent les haubans, hors du souffle du plasma (sp-290-003, cs-6694-003)."
+  - id: petale.intervalle_exterieur
+    nom: "vide entre deux pétales voisins, au grand bord"
+    element: "petale"
+    valeur: 370
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-052, t55774363-049]
+    formule: "2 * ({arche.rayon_hors_tout} * sin(pi / 12) - {petale.grand_cote} / 2 * cos(pi / 12))"
+    visuel: true
+    note: "Avec le grand côté coté. Les images montrent un vide plus large : voir propulsion-c08."
+  - id: petale.epaisseur
+    nom: "épaisseur d'un pétale"
+    element: "petale"
+    valeur: 100
+    unite: "m"
+    confiance: extrapole
+    etat: actuel
+    date: "2012-03"
+    sources: [fs-3934122-021, fs-5744621-033]
+    visuel: true
+    note: "Choix du projet : tranche fine visible sur le rendu de 2008, environ un soixantième de la longueur du pétale."
+    historique:
+      - {valeur: 600, unite: "m", date: "2006-06", sources: [cs-18084-004, t8818961-002], note: "panneau de glace carburant"}
+  - id: mat.forme
+    nom: "forme du mât"
+    element: "mat"
+    valeur: "deux fuseaux très allongés, mis bout à bout au centre du corps, chacun fait de douze tubes en couronne autour d'un axe vide, écartés au milieu et serrés aux bouts"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t55774363-055, t74653641-101, sp-1173-027, fs-5731417-038, sn-arche-de-gilgamesh-012]
+    visuel: true
+    note: "Un seul fuseau de 18 km de septembre 2013 à 2014 : voir propulsion-c11."
+    historique:
+      - {valeur: "un seul fuseau de 18 km, palier à la proue", unite: "", date: "2013-09", sources: [fs-4595978-001, fs-4595978-019, t37815228-001]}
+  - id: mat.nombre_fuseaux
+    nom: "nombre de fuseaux (mât de poupe, mât de proue)"
+    element: "mat"
+    valeur: 2
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-055, fs-4595086-011]
+    calcul: "Compté sur les plans de 2015, 2016 et 2019 et sur le schéma des configurations republié en 2026."
+    visuel: true
+    historique:
+      - {valeur: 1, unite: "", date: "2013-09", sources: [fs-4595978-010]}
+  - id: mat.longueur_fuseau
+    nom: "longueur d'un fuseau"
+    element: "mat"
+    valeur: 12400
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-055]
+    formule: "-{arche.position_pointe_poupe}"
+    visuel: true
+    historique:
+      - {valeur: 12.5, unite: "km", date: "2008-03", sources: [fs-1608811-007]}
+      - {valeur: 12, unite: "km", date: "2013-06", sources: [fs-4536149-013, t17424164-019]}
+      - {valeur: 18, unite: "km", date: "2013-09", sources: [fs-4595978-010, fs-4598135-054], note: "mât unique"}
+  - id: mat.nombre_poutres
+    nom: "nombre de tubes par fuseau"
+    element: "mat"
+    valeur: 12
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2013-03"
+    sources: [t33552735-017, fs-1608811-004, t17424164-017, sp-1173-016]
+    visuel: true
+  - id: mat.diametre_poutre
+    nom: "diamètre extérieur d'un tube"
+    element: "mat"
+    valeur: 30
+    unite: "m"
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4595042-023, t33552735-012, fs-1608811-005, t17424164-018]
+    visuel: true
+  - id: mat.diametre_interieur_poutre
+    nom: "diamètre intérieur d'un tube"
+    element: "mat"
+    valeur: 24
+    unite: "m"
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2013-03"
+    sources: [t33552735-013, sp-1173-012]
+  - id: mat.epaisseur_paroi_poutre
+    nom: "épaisseur de paroi d'un tube"
+    element: "mat"
+    valeur: 3
+    unite: "m"
+    confiance: source
+    etat: actuel
+    date: "2013-03"
+    sources: [t33552735-014, fs-1608811-006, sp-1173-013]
+    formule: "({mat.diametre_poutre} - {mat.diametre_interieur_poutre}) / 2"
+    note: "Les tubes sont creux : on peut y circuler, voire y habiter (fs-4536149-014, fs-4598135-055)."
+  - id: mat.rayon_renflement
+    nom: "rayon du fuseau à son plus large"
+    element: "mat"
+    valeur: 190
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-055]
+    calcul: "Mesuré sur le plan de 2019 à mi-longueur de chaque fuseau (x = ±6200 m). Recoupement : des tubes inclinés de 2° sur 6200 m s'écartent de 215 m."
+    visuel: true
+  - id: mat.rayon_bouts
+    nom: "rayon du cercle des axes des douze tubes, là où ils se touchent"
+    element: "mat"
+    valeur: 58
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2008-03"
+    sources: [sp-1173-027, fs-1608811-005]
+    formule: "{mat.diametre_poutre} / 2 / sin(pi / {mat.nombre_poutres})"
+    visuel: true
+    note: "Douze cercles tangents, comme au bout du fuseau sur le rendu de 2008. Le faisceau y mesure 146 m de diamètre hors tout."
+  - id: mat.angle_poutres
+    nom: "inclinaison des tubes sur l'axe, près des bouts"
+    element: "mat"
+    valeur: 2
+    unite: "°"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2008-03"
+    sources: [fs-1608811-012]
+    formule: "atan({mat.rayon_renflement} / ({mat.longueur_fuseau} / 2))"
+    tolerance: 0.15
+    visuel: true
+  - id: mat.materiau
+    nom: "matériau du mât"
+    element: "mat"
+    valeur: "carbone"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2016-11"
+    sources: [fs-5744621-038, pdf-t43183187-01-176, fs-4537064-045, t33552735-003]
+    visuel: true
+    note: "Tubes gris sombre sur les rendus."
+  - id: mat.rotation
+    nom: "rotation du mât"
+    element: "mat"
+    valeur: "aucune : fixe, il traverse le corps tournant"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4595042-047, fs-675343-002, t8818089-006]
+    visuel: true
+  - id: mat.travail
+    nom: "façon de travailler"
+    element: "mat"
+    valeur: "seul élément de l'arche en compression"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-06"
+    sources: [fs-4537064-052, sn-arche-interstellaire-article-216, sp-690-008]
+  - id: mat.debattement
+    nom: "angle dont le mât peut s'écarter de l'axe"
+    element: "mat"
+    valeur: 10
+    unite: "°"
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4595042-003, fs-3927662-002, fs-4537064-017, t14640506-010]
+    visuel: true
+    note: "Le trou du bouclier carburant n'en laisse qu'environ 2 au départ, le Moyeu de 2019 moins de 5. Sert à diriger la poussée. 3° pour le seul mât unique de septembre 2013 : voir propulsion-c12."
+    historique:
+      - {valeur: 5, unite: "°", date: "2006-07", sources: [fs-707165-004]}
+      - {valeur: 3, unite: "°", date: "2013-09", sources: [fs-4597112-002], note: "mât unique, évidement de 1400 m"}
+  - id: mat.masse
+    nom: "masse des deux fuseaux"
+    element: "mat"
+    valeur: 0.13
+    unite: "Gt"
+    confiance: deduit
+    etat: actuel
+    date: "2013-03"
+    sources: [t33552735-005, t33552735-013]
+    formule: "2 * {mat.nombre_poutres} * pi / 4 * ({mat.diametre_poutre}**2 - {mat.diametre_interieur_poutre}**2) * {mat.longueur_fuseau} * 1700"
+    note: "Tubes seuls, densité 1,7. L'auteur écrit 0,52 Gt, quatre fois trop : voir propulsion-c15."
+    historique:
+      - {valeur: 0.52, unite: "Gt", date: "2013-03", sources: [t33552735-020, sp-1173-019]}
+  - id: mat.resistance_poutre
+    nom: "poussée qu'un tube supporte avant de flamber"
+    element: "mat"
+    valeur: 4.7
+    unite: "GN"
+    confiance: deduit
+    etat: actuel
+    date: "2013-03"
+    sources: [t33552735-011, t33552735-015]
+    formule: "pi**2 * 2e11 * pi / 64 * ({mat.diametre_poutre}**4 - {mat.diametre_interieur_poutre}**4) / 3125**2"
+    note: "Longueur de flambage de 3125 m et module de 2e11 Pa de l'auteur. Il trouvait 10 GN en divisant par 32 au lieu de 64."
+    historique:
+      - {valeur: 10, unite: "GN", date: "2013-03", sources: [t33552735-015, sp-1173-014]}
+  - id: mat.poussee_par_poutre
+    nom: "poussée portée par chaque tube aujourd'hui, au plus fort"
+    element: "mat"
+    valeur: 1.96
+    unite: "GN"
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-045, t33552735-017]
+    condition: "A1"
+    formule: "{moteur.poussee_a1} / {mat.nombre_poutres}"
+    note: "Cinq tubes sur douze suffiraient donc à la poussée actuelle."
+    historique:
+      - {valeur: 6.5, unite: "GN", date: "2013-03", sources: [t33552735-018, sp-1173-017], note: "poussée de 8 Mt"}
+  - id: mat.colliers
+    nom: "maintien des douze tubes"
+    element: "mat"
+    valeur: "colliers de section carrée sur chaque tube, traversés par un faisceau de câbles qui les relie entre eux, répétés sur toute la longueur"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2015-09"
+    sources: [pdf-t43183187-01-245, pdf-t43183187-01-246, sp-1173-024, sp-1173-020, t16839090-001]
+    visuel: true
+    note: "Remplace la rotule du premier projet, au milieu du fuseau. Nombre de colliers non donné."
+    historique:
+      - {valeur: "rotule au milieu de chaque fuseau", unite: "", date: "2005-11", sources: [fs-415137-034, fs-1608811-008, sp-1173-006], note: "encore reprise dans un texte de mars 2013 (t33552735-006)"}
+  - id: mat.nombre_colliers
+    nom: "nombre de cerclages de câbles par fuseau"
+    element: "mat"
+    valeur: 11
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    date: "2008-03"
+    sources: [sp-1173-024]
+    visuel: true
+    note: "Choix du projet : un tous les kilomètres environ, faute de nombre chez l'auteur."
+  - id: palier.principe
+    nom: "rôle et type du palier central"
+    element: "palier"
+    valeur: "palier magnétique supraconducteur, à géométrie sphérique (rotule), qui passe la poussée du mât fixe au corps tournant sans frottement"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-06"
+    sources: [fs-4537064-048, t33552735-022, t33552735-063, sp-692-013, t33552735-021]
+    visuel: true
+    historique:
+      - {valeur: "un palier de chaque côté, au bout du moyeu", unite: "", date: "2005-11", sources: [fs-422654-019, fs-415137-016]}
+      - {valeur: "3 x 2 paliers annulaires de plusieurs centaines de mètres, au niveau des brides", unite: "", date: "2006-05", sources: [t8531967-011, fs-1445172-004, fs-1445172-005]}
+      - {valeur: "un point de poussée unique au barycentre", unite: "", date: "2006-06", sources: [t8814303-001, fs-675343-001]}
+  - id: palier.nombre
+    nom: "nombre de paliers de poussée en service"
+    element: "palier"
+    valeur: 1
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-08"
+    sources: [sn-arche-interstellaire-article-203, fs-4595042-049, sn-arche-de-gilgamesh-018]
+    visuel: true
+    note: "Un plan d'article de 2015 cite « palier porteur et palier de butée » sans les décrire (t43293132-019)."
+    historique:
+      - {valeur: 6, unite: "", date: "2006-05", sources: [fs-1445172-004, t8531967-012]}
+  - id: palier.diametre
+    nom: "diamètre du palier central"
+    element: "palier"
+    valeur: 25
+    unite: "m"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2013-03"
+    sources: [sp-article-fr-187, sn-arche-interstellaire-article-204, t33552735-030]
+    visuel: true
+    note: "Confirmé par le schéma agrandi à échelle (27 m mesurés) et par les 12 à 13 m de rayon du calcul à 18 teslas. Voir propulsion-c14."
+    historique:
+      - {valeur: 100, unite: "m", date: "2007-04", sources: [sp-692-008, fs-1445172-021]}
+  - id: palier.champ
+    nom: "champ magnétique du palier"
+    element: "palier"
+    valeur: 18
+    unite: "T"
+    confiance: source
+    etat: actuel
+    date: "2013-03"
+    sources: [t33552735-029, sp-1093-009, fs-979292-009]
+    historique:
+      - {valeur: 5, unite: "T", date: "2007-04", sources: [sp-692-011], note: "palier de 100 m"}
+  - id: palier.charge_dimensionnement
+    nom: "poussée prise pour dimensionner le palier"
+    element: "palier"
+    valeur: 100
+    unite: "GN"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2013-03"
+    sources: [t33552735-025, sp-1093-005, fs-979292-005]
+    note: "Dix mégatonnes. La poussée actuelle est quatre fois moindre."
+  - id: palier.champ_necessaire
+    nom: "champ suffisant pour la poussée actuelle sur un palier de 25 m"
+    element: "palier"
+    valeur: 11
+    unite: "T"
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-045, t33552735-030]
+    condition: "A1"
+    formule: "sqrt(2 * 4e-7 * pi * {moteur.poussee_a1} / (pi / 4 * {palier.diametre}**2))"
+    note: "F = B²S / 2µ0, formule de l'auteur (t33552735-024)."
+  - id: palier.emplacement
+    nom: "emplacement du palier central"
+    element: "palier"
+    valeur: "sur l'axe, au centre du corps, là où les deux fuseaux du mât se rejoignent"
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t55774363-055, fs-4595042-050, sn-arche-interstellaire-article-246, sp-article-fr-303]
+    calcul: "Les plans de 2015 à 2026 croisent les deux fuseaux à x = 0, comme les schémas de 2007 à 2013 où ce point est légendé « palier central (centre de poussée) »."
+    visuel: true
+    note: "Non redit depuis 2013. L'auteur exigeait alors un centre de poussée au centre de gravité ou devant : voir propulsion-c13."
+    historique:
+      - {valeur: "7300 m en avant du milieu du corps", unite: "", date: "2013-09", sources: [fs-4595086-020, fs-4595086-001], note: "7 septembre 2013"}
+      - {valeur: "à la proue, au bout du mât unique", unite: "", date: "2013-09", sources: [fs-4595978-005, fs-4598135-048], note: "8 au 10 septembre 2013"}
+  - id: palier.nombre_disques
+    nom: "disques serrés au cœur du palier"
+    element: "palier"
+    valeur: 3
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-08"
+    sources: [sn-arche-interstellaire-article-257]
+    visuel: true
+    note: "Barres vues par la tranche sur l'agrandissement du schéma, espacées d'environ 7,5 m et épaisses de 5 m."
+  - id: palier.diametre_bagues
+    nom: "diamètre des deux bagues qui resserrent les câbles de part et d'autre du palier"
+    element: "palier"
+    valeur: 53
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4595042-062, fs-3934122-045]
+    calcul: "Mesuré sur l'agrandissement de fs-3934122-02.png, avec sa barre d'échelle (200 m pour 600 pixels de l'agrandissement au quadruple)."
+    visuel: true
+  - id: palier.ecart_bagues
+    nom: "distance entre les deux bagues"
+    element: "palier"
+    valeur: 50
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4595042-062, fs-3934122-045]
+    calcul: "Même mesure."
+    visuel: true
+  - id: palier.segments
+    nom: "nombre de segments supraconducteurs, en étoile"
+    element: "palier"
+    valeur: 12
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2013-03"
+    sources: [t33552735-033, sp-1093-012, t33552735-034]
+    visuel: true
+    note: "Groupés par trois : quatre jeux complets qui se relaient (un au travail, un prêt, un en maintenance, un en réserve)."
+  - id: palier.jeux
+    nom: "nombre de jeux complets"
+    element: "palier"
+    valeur: 4
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2013-03"
+    sources: [t33552735-036, sp-1093-014]
+    formule: "{palier.segments} / 3"
+  - id: palier.niveaux_securite
+    nom: "niveaux de sécurité, du premier au dernier recours"
+    element: "palier"
+    valeur: ["palier supraconducteur", "relais entre les quatre jeux", "palier à aimants permanents, au repos", "palier mécanique téflon, glace, téflon", "arrêt des moteurs"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-03"
+    sources: [t33552735-033, t33552735-041, t33552735-054, t33552735-061, t33552735-060]
+  - id: palier.coquilles_secours
+    nom: "coquilles semi-sphériques étagées du palier de secours, de chaque côté"
+    element: "palier"
+    valeur: 3
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2013-03"
+    sources: [t33552735-046, t33552735-047, t33552735-048, t33552735-053]
+    visuel: true
+    note: "Bombées vers le centre de l'arche, percées d'un large trou pour le mât, placées aux anneaux où s'attachent les brides. Non dessinées par l'auteur."
+  - id: palier.rayon_secours
+    nom: "rayon d'un palier à aimants permanents pour la poussée actuelle"
+    element: "palier"
+    valeur: 137
+    unite: "m"
+    confiance: deduit
+    etat: envisage
+    date: "2026-05"
+    sources: [t33552735-023, t33552735-027, t74653641-045]
+    formule: "sqrt({moteur.poussee_a1} * 2 * 4e-7 * pi / pi)"
+    note: "Champ de 1 tesla."
+    historique:
+      - {valeur: 280, unite: "m", date: "2013-03", sources: [t33552735-027, sp-1093-007], note: "pour 10 Mt"}
+  - id: cage_ecureuil.definition
+    nom: "ce qu'est la cage d'écureuil"
+    element: cage_ecureuil
+    valeur: "cage de tiges parallèles à l'axe, qui entoure le mât et le palier dans le tunnel, tourne avec le corps et lui passe la poussée"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4595042-004, fs-4595042-005, fs-4595042-052, t8814303-005, fs-4598135-047]
+    visuel: true
+  - id: cage_ecureuil.nombre_tiges
+    nom: "nombre de tiges"
+    element: cage_ecureuil
+    valeur: 12
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4595042-052, fs-3934122-037]
+    calcul: "Sur la coupe, les tiges se voient à 0, 0,5, 0,87 et 1 fois le rayon : c'est la projection de douze tiges réparties tous les 30°."
+    visuel: true
+  - id: cage_ecureuil.rayon
+    nom: "rayon de la cage"
+    element: cage_ecureuil
+    valeur: 240
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2019-07"
+    sources: [fs-3934122-037, t57003057-006]
+    formule: "{moyeu.rayon_interieur} * 53 / 55"
+    visuel: true
+    note: "Sur la coupe, la cage frôle la face intérieure du Moyeu (53 contre 55 pixels). Rapport appliqué au Moyeu de 2019. La paroi exacte n'est pas donnée."
+  - id: cage_ecureuil.longueur
+    nom: "longueur de la cage"
+    element: cage_ecureuil
+    valeur: 3700
+    unite: "m"
+    confiance: extrapole
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4595042-053, fs-4595042-007]
+    visuel: true
+    note: "Choix du projet. La coupe de 2007 lui donne le double du Moyeu et les trois quarts du tunnel ; avec un Moyeu porté à 3000 m dans un tunnel de 3800 m, elle ne peut plus qu'occuper le tunnel : voir propulsion-c16."
+  - id: cage_ecureuil.nombre_anneaux
+    nom: "nombre d'anneaux porte-câbles"
+    element: cage_ecureuil
+    valeur: 6
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4595042-054, fs-3934122-039, t33552392-079]
+    formule: "2 * 3"
+    visuel: true
+    note: "Deux groupes de trois, un près de chaque bout. Aussi nommés anneaux d'amarrage (2006)."
+  - id: cage_ecureuil.position_anneaux
+    nom: "positions des anneaux le long de l'axe"
+    element: cage_ecureuil
+    valeur: [-1800, -1700, -1600, 1600, 1700, 1800]
+    unite: "m"
+    confiance: extrapole
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4595042-054]
+    visuel: true
+    note: "Choix du projet : entre le bout du Moyeu (1500 m) et celui du tunnel (1900 m), pour que les brides rejoignent la paroi sans couper le Moyeu."
+  - id: cage_ecureuil.materiau
+    nom: "matériau de la cage"
+    element: cage_ecureuil
+    valeur: "structure manufacturée, non organique ; carbone"
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    date: "2021-06"
+    sources: [fs-4595042-005, t63140159-002]
+    visuel: true
+    note: "L'auteur a aussi pensé à des torons de bois ou à de simples câbles de carbone (fs-4598135-042, -043, envisagé). « Non organique, à manufacturer de toute pièce » est de l'auteur. Le carbone est déduit de sa liste de 2021 (« structure carbone : moyeu, poutres, câblerie, paliers »)."
+  - id: cables.chemin_poussee
+    nom: "chemin de la poussée"
+    element: "cables"
+    valeur: ["alvéoles", "filet de câbles du pétale", "haubans", "pointe arrière du mât", "tubes du mât", "palier central", "câbles du palier, en X", "anneaux de la cage d'écureuil", "brides de paroi", "paroi du corps"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4595042-051, fs-4595042-056, sn-arche-interstellaire-article-217, cs-46026-017, fs-4598135-047]
+    visuel: true
+  - id: cables.materiau
+    nom: "matériau des câbles de poussée"
+    element: "cables"
+    valeur: "fibre de carbone"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-06"
+    sources: [fs-4537064-044, fs-1608811-014]
+    visuel: true
+  - id: cables.contrainte
+    nom: "contrainte admise dans les câbles"
+    element: "cables"
+    valeur: 600
+    unite: "MPa"
+    confiance: source
+    etat: actuel
+    date: "2008-03"
+    sources: [fs-1608811-019]
+    note: "Un cinquantième de la limite théorique de 3e10 Pa (fs-1608811-017, -018)."
+  - id: cables.haubans_corolle_nombre
+    nom: "nombre de faisceaux de haubans entre la pointe du mât et la corolle"
+    element: "cables"
+    valeur: 12
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2015-09"
+    sources: [pdf-t43183187-01-179, fs-5744621-045]
+    visuel: true
+    note: "Un par vide entre deux pétales, puisque les câbles doivent rester hors du plasma (sp-290-001, sp-290-003)."
+  - id: cables.haubans_corolle_attaches
+    nom: "points d'attache par faisceau, du petit au grand bord"
+    element: "cables"
+    valeur: 4
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    date: "2007-02"
+    sources: [sp-290-005, sn-arche-interstellaire-article-213, sp-692-025]
+    visuel: true
+    note: "L'auteur en veut « une multitude, du centre vers la périphérie », sans quoi la corolle basculerait. Quatre est un choix de dessin : r = 5000, 6000, 7000 et 8000 m."
+  - id: cables.haubans_corolle_tension
+    nom: "tension totale dans les haubans de la corolle"
+    element: "cables"
+    valeur: 40
+    unite: "GN"
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-045, t55774363-055]
+    condition: "A1"
+    formule: "{moteur.poussee_a1} / cos(atan(6500 / 4800))"
+    note: "Haubans ramenés à une ligne moyenne, du milieu d'un pétale (r = 6500 m, x = -7600 m) à la pointe (x = -12 400 m)."
+  - id: cables.haubans_corolle_section
+    nom: "section totale des haubans de la corolle"
+    element: "cables"
+    valeur: 66
+    unite: "m²"
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [fs-1608811-019, t74653641-045]
+    formule: "{cables.haubans_corolle_tension} / {cables.contrainte}"
+    note: "Section qui porte la charge. La redondance d'au moins quatre demandée depuis 2013 (redondance.exemplaires) porterait le total à 260 m² environ."
+  - id: cables.haubans_corolle_diametre
+    nom: "diamètre équivalent d'un faisceau de haubans"
+    element: "cables"
+    valeur: 2.6
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [fs-1608811-019, pdf-t43183187-01-179]
+    formule: "sqrt(4 / pi * {cables.haubans_corolle_section} / {cables.haubans_corolle_nombre})"
+    visuel: true
+    note: "Invisible à l'échelle de l'arche : prévoir une épaisseur minimale à l'écran."
+  - id: cables.haubans_proue
+    nom: "haubans du bouclier carburant"
+    element: "cables"
+    valeur: "faisceau de câbles tendus de la sphère des métaux, à la pointe avant du mât, au bord de la face avant du bouclier"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-059, t49841072-056, fs-5731417-040, pdf-t43183187-01-185]
+    visuel: true
+  - id: cables.haubans_proue_traction
+    nom: "traction du bouclier carburant sur ses câbles"
+    element: "cables"
+    valeur: 2.2
+    unite: "Mtf"
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t31322528-012, t74653641-046]
+    condition: "A1, début"
+    formule: "{bouclier_carburant.masse} * 2 * {moteur.puissance} / {moteur.vitesse_ejection_a1} / {arche.masse_depart}"
+    historique:
+      - {valeur: 15, unite: "Mtf", date: "2012-08", sources: [t31322528-012], note: "bouclier de 78,6 Gt"}
+  - id: cables.mat_nombre
+    nom: "nombre de câbles qui cerclent le mât"
+    element: "cables"
+    valeur: 36
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2008-03"
+    sources: [fs-1608811-024, fs-1608811-025]
+    formule: "12 * 3"
+    visuel: true
+    note: "Compte de 2008 : douze faisceaux de trois, deux câbles au travail et un en entretien ; antérieur à la redondance d'au moins quatre de 2013 (redondance.exemplaires). Six faisceaux passeraient dedans et six dehors (fs-1608811-026, -028, envisagé)."
+  - id: cables.mat_diametre
+    nom: "diamètre d'un câble du mât"
+    element: "cables"
+    valeur: 70
+    unite: "cm"
+    confiance: source
+    etat: actuel
+    date: "2008-03"
+    sources: [fs-1608811-022]
+    formule: "sqrt(4 / pi * {cables.mat_section} / 12)"
+    tolerance: 0.08
+    visuel: true
+    note: "Douze câbles de 70 cm font 4,6 m², la section exacte avant arrondi."
+  - id: cables.mat_section
+    nom: "section de câble au travail autour du mât"
+    element: "cables"
+    valeur: 4
+    unite: "m²"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2008-03"
+    sources: [fs-1608811-020]
+    formule: "8 * 9806.65e6 * sin(2 * pi / 180) / {cables.contrainte}"
+    tolerance: 0.16
+    note: "Pour les 8 Mt d'alors ; 1,4 m² suffiraient aujourd'hui."
+  - id: cables.brides_paroi
+    nom: "brides de paroi"
+    element: "cables"
+    valeur: "faisceaux obliques croisés, des anneaux de la cage jusqu'à des plaques en lentille ancrées sur la paroi du tunnel"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4595042-056, t30748051-081, sn-arche-interstellaire-article-218]
+    visuel: true
+    note: "Une bride en V par anneau, soit trois de chaque côté (t8718923-006), inclinées de 40 à 50° (cs-17994-018). « Brides végétales » : elles prolongent la paroi vivante. Jaune d'or sur la coupe."
+  - id: cables.manoeuvre
+    nom: "façon de manœuvrer"
+    element: "cables"
+    valeur: "comme sur un voilier : on attache et détache des filins, on les renvoie par des poulies, on les enroule sur des cabestans"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2017-05"
+    sources: [t49830828-011, sp-686-017, sp-692-030]
+    visuel: true
+    note: "Câbles en boucle fermée, qui défilent devant des capteurs (sp-692-030, sp-692-031)."

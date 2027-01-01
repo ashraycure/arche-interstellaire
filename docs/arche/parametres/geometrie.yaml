@@ -1,0 +1,937 @@
+# Paramètres : Géométrie, dimensions, rotation et gravité. Format : docs/projet/briefs/1.7-arbitrage.md
+# Repère commun : axe x = axe de révolution, origine au centre du corps, x > 0 vers la proue (sens du départ),
+# r = distance à l'axe. Une position « deduit » sans formule est une mesure sur schéma, à 50 m près environ.
+domaine: geometrie
+parametres:
+  - id: arche.nombre_objets
+    nom: "nombre d'objets à symétrie de révolution"
+    element: arche
+    valeur: 6
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2019-12"
+    sources: [t58377840-001, t58377840-002, t58377840-005]
+    visuel: true
+    note: "Trois tores (corps, moyeu, bouclier carburant), la poutre centrale (objet périodique), la corolle (objet périodique plat), le bouclier d'eau (objet continu plat). Les câbles qui relient le tout peuvent compter pour un septième objet périodique (t58377840-007)."
+  - id: arche.nombre_tores
+    nom: "nombre de tores coaxiaux"
+    element: arche
+    valeur: 3
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2019-12"
+    sources: [t58377840-002]
+    visuel: true
+    note: "Corps, moyeu, bouclier carburant : trois volumes percés sur l'axe. On peut voir au travers de l'arche en regardant le long de l'axe (t58377547-001)."
+  - id: arche.symetrie
+    nom: "ordre de la symétrie de révolution (nombre d'éléments répétés, ou l'un de ses multiples)"
+    element: arche
+    valeur: 12
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4595042-016, fs-3737342-014, sp-290-007, sp-292-074]
+    visuel: true
+    note: "Choisi parce que 12 a un maximum de diviseurs (sp-290-008)."
+  - id: arche.ordre_axial
+    nom: "ordre des pièces de la poupe à la proue, configuration de départ"
+    element: arche
+    valeur: ["pointe arrière du mât", "cône arrière du bouclier d'eau", "corolle motrice", "jupe du bouclier d'eau", "corps avec son moyeu", "bouclier carburant", "sphère des métaux à la pointe avant du mât"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-100, t74653641-017, t55774363-020, fs-5731417-027]
+    condition: "A1"
+    visuel: true
+    note: "Le cône et la jupe sont le « double cône gris de part et d'autre de la corolle » que l'auteur nomme bouclier d'eau borée en 2026."
+  - id: arche.rayon_hors_tout
+    nom: "rayon hors tout, au bout de la corolle"
+    element: arche
+    valeur: 8000
+    unite: "m"
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-097, t55774363-021, t49841072-026, t42071033-045, fs-3737252-036]
+    formule: "{corps.rayon} + 6000 * sin(pi/6)"
+    visuel: true
+    note: "Formule : pétales de 6000 m inclinés de 30° sur l'axe, attachés au rayon du corps."
+    historique:
+      - {valeur: 10, unite: "km", date: "2006-06", sources: [t8794933-009], note: "rayon total, corolle comprise, « environ »"}
+  - id: arche.longueur_hors_tout
+    nom: "longueur hors tout annoncée par l'auteur"
+    element: arche
+    valeur: 18000
+    unite: "m"
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-098, t55774363-022, t49841072-027, t42071033-046, fs-4597112-010]
+    note: "Ne pas s'en servir pour dessiner : la valeur date du mât unique de 2013 et ne correspond plus au tracé depuis 2015 (geometrie-c01). Pour dessiner : arche.longueur_tracee."
+    historique:
+      - {valeur: 24000, unite: "m", date: "2011-10", sources: [fs-3737252-037, sn-arche-de-gilgamesh-067, t33552392-024], note: "deux mâts de 12 km bout à bout"}
+  - id: arche.longueur_tracee
+    nom: "longueur hors tout tracée, de la pointe arrière du mât à la sphère des métaux"
+    element: arche
+    valeur: 25000
+    unite: "m"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-020, t55774363-055]
+    calcul: "1405 px entre les deux pointes du mât sur le plan de 2019, à 17,76 m/px : 24 950 m. Même mesure sur le plan de 2015 (1000 px à 25 m/px : 25 000 m), sur celui de 2011 (24 900 m) et sur les vignettes A1 à A3 (217 px à 114 m/px : 24 700 m)."
+    visuel: true
+    note: "Les cotes de l'auteur imposent déjà 20 300 m entre le bout de la corolle et l'avant du bouclier carburant : 6000 cos 30° + 10 000 + 5100."
+  - id: arche.angle_cone_ombre
+    nom: "demi-angle du cône d'ombre qui enveloppe l'arche, de la corolle au bouclier carburant"
+    element: arche
+    valeur: 11
+    unite: "°"
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-044, t49841072-034, fs-5731417-003]
+    formule: "atan(({arche.rayon_hors_tout} - {corps.rayon}) / ({corps.longueur} + 6000 * cos(pi/6)))"
+    visuel: true
+    note: "La même droite passe par le bout de la corolle, le bord de la jupe du bouclier d'eau, le bord avant du corps et l'avant du bouclier carburant : elle fixe toute la silhouette. Rien ne doit en dépasser radialement (t42071033-013)."
+  - id: arche.surface_exterieure
+    nom: "surface extérieure des parois du corps, cylindre et deux fonds"
+    element: arche
+    valeur: 498
+    unite: "km²"
+    confiance: source
+    etat: actuel
+    date: "2015-05"
+    sources: [t42071033-052, fs-4597112-016, fs-3737252-043, t14471860-003]
+    formule: "2 * pi * {corps.rayon} * {corps.longueur} + 2 * 92e6"
+    note: "92 km² par fond, donnée du domaine paroi ; voir geometrie-c04."
+  - id: arche.surface_exterieure_tracee
+    nom: "surface extérieure des parois du corps, avec les fonds tels qu'ils sont dessinés"
+    element: arche
+    valeur: 532
+    unite: "km²"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-027, t55774363-028]
+    formule: "{corps.surface_sol} + 2 * {paroi_radiale.surface_tracee}"
+    note: "À comparer aux 498 km² de l'auteur, qui supposent des fonds coniques (geometrie-c04)."
+  - id: arche.horizon_visuel
+    nom: "distance à laquelle le regard doit porter, critère qui dimensionne l'arche"
+    element: arche
+    valeur: 10
+    unite: "km"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2026-11"
+    sources: [t75582952-007, t75583650-005, t53525291-003, yt-cZlJAk8DUvQ-047]
+    note: "Ordre de grandeur de l'horizon terrestre, 1 à 10 km selon le relief (t53525291-010)."
+  - id: arche.axe_ouvert
+    nom: "l'axe de l'arche est libre de part en part"
+    element: arche
+    valeur: "on voit au travers de l'arche en regardant le long de l'axe"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-12"
+    sources: [t58377547-001, t58377547-002, sn-arche-de-gilgamesh-011]
+    visuel: true
+    note: "Le corps est percé au centre (sn-arche-de-gilgamesh-006) ; la région de l'axe, hors moyeu, est au vide spatial (fs-4595042-010)."
+  - id: arche.retournement
+    nom: "l'arche se retourne-t-elle pour freiner ?"
+    element: arche
+    valeur: "non : c'est la corolle qui passe de la poupe à la proue"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2017-05"
+    sources: [t49830828-004, t32526944-011, t34120938-001]
+    visuel: true
+    note: "Effet gyroscopique du corps en rotation. L'axe reste parallèle à lui-même pendant tout le trajet (sn-arche-interstellaire-article-207)."
+  - id: arche.pesanteur_propre
+    nom: "pesanteur due à la masse de l'arche, sur la poutre et dans la corolle"
+    element: arche
+    valeur: 1.0e-06
+    unite: "g0"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2018-06"
+    sources: [t53525291-053, t38355496-012, sn-arche-interstellaire-article-412]
+    note: "Sous-estimé pour l'arche chargée, voir geometrie-c10."
+    historique:
+      - {valeur: 3.0e-05, unite: "", date: "2007-04", sources: [sp-692-040], note: "« au maximum », unité non écrite, pour 45 Gt à 10 km"}
+  - id: arche.vitesse_satellisation
+    nom: "vitesse qui suffit pour se satelliser autour de l'arche"
+    element: arche
+    valeur: 20
+    unite: "km/h"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2009-02"
+    sources: [t17421340-022, t7643861-036]
+    note: "Recalcul avec les masses actuelles (400 Gt au départ, vers 10 km) : 1,6 m/s, soit 6 km/h (geometrie-c10)."
+  - id: arche.position_pointe_poupe
+    nom: "position de la pointe arrière du mât"
+    element: arche
+    valeur: -12400
+    unite: "m"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-055]
+    calcul: "Mesuré sur le plan coté de 2019 (t55774363-01.png, 563 px pour les 10 000 m du corps) : pointe à x = 19 px, centre du corps à 718 px."
+    visuel: true
+  - id: arche.position_cone_arriere
+    nom: "position du petit bout du cône arrière du bouclier d'eau"
+    element: arche
+    valeur: -12000
+    unite: "m"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-047, t74653641-017, t74653641-109]
+    calcul: "Mesuré sur le plan coté de 2019 (t55774363-01.png, 563 px pour les 10 000 m du corps) : 42 px. Confirmé par le recadrage de 2026."
+    visuel: true
+  - id: arche.rayon_cone_arriere
+    nom: "rayon du petit bout du cône arrière du bouclier d'eau"
+    element: arche
+    valeur: 1000
+    unite: "m"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-047, t74653641-017]
+    calcul: "Mesuré sur le plan coté de 2019 (t55774363-01.png, 563 px pour les 10 000 m du corps) : de 540 à 596 px. L'autre bout est au rayon du corps, contre sa face arrière ; la génératrice est donc à 30° de l'axe, vers l'intérieur."
+    visuel: true
+  - id: arche.position_bord_corolle
+    nom: "position du bord extérieur des pétales"
+    element: arche
+    valeur: -10200
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-048, t55774363-053, t42071033-063]
+    formule: "-({corps.longueur} / 2 + 6000 * cos(pi/6))"
+    condition: "A1, A2 et B ; +10 200 en A3"
+    visuel: true
+    note: "À cette position, r = arche.rayon_hors_tout ; l'attache des pétales est à x = -5000, r = 5000."
+  - id: arche.position_bord_jupe
+    nom: "position du bord libre de la jupe du bouclier d'eau"
+    element: arche
+    valeur: -6290
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-046, t42071033-073]
+    formule: "-({corps.longueur} / 2 + cos(pi/3) * {corps.longueur} * 0.19742 / (sin(pi/3) - 0.19742 * cos(pi/3)))"
+    condition: "A1, A2 et B ; +6290 en A3"
+    visuel: true
+    note: "Intersection de la jupe à 60° de l'axe et du cône d'ombre de pente 3000 / 15 196 = 0,19742. Mesuré : -6300."
+  - id: arche.rayon_bord_jupe
+    nom: "rayon du bord libre de la jupe du bouclier d'eau"
+    element: arche
+    valeur: 7230
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-046, t42071033-073]
+    formule: "{corps.rayon} + sin(pi/3) * {corps.longueur} * 0.19742 / (sin(pi/3) - 0.19742 * cos(pi/3))"
+    visuel: true
+    note: "Mesuré : 7260. De 2011 à 2015, la jupe est tracée à l'inverse, vers l'avant, par-dessus le corps (x = -3980, r = 6770)."
+  - id: arche.position_fond_bouclier
+    nom: "position du bout intérieur du bouclier carburant, dans le creux du fond avant"
+    element: arche
+    valeur: 1900
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-039]
+    formule: "{corps.longueur} / 2 - 3100"
+    condition: "A1"
+    visuel: true
+    note: "La glace n'épouse pas le fond du corps : son flanc est un cône droit, le fond est bombé, et un vide les sépare, large d'environ 900 m au plus dans le sens de l'axe (90 km³ de glace dans un creux d'environ 136 km³). Rayon à cet endroit : environ 500 m (petite base b, percée pour le mât). Tracé avec 150 m de jeu devant le corps, négligés ici."
+  - id: arche.position_avant_bouclier_a1
+    nom: "position de la face avant du bouclier carburant au départ"
+    element: arche
+    valeur: 10100
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-040, t55774363-041]
+    formule: "{corps.longueur} / 2 + 5100"
+    condition: "A1, début"
+    visuel: true
+    note: "Rayon de la face avant : 4000 m ; au droit du bord avant du corps : 5000 m."
+  - id: arche.position_avant_bouclier_a2
+    nom: "position de la face avant du bouclier carburant en A2"
+    element: arche
+    valeur: 5840
+    unite: "m"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-051, t74556255-048]
+    condition: "A2, début"
+    visuel: true
+    note: "Disque du rayon du corps, à plat contre lui, d'épaisseur calculée par la masse restante. Le dessin (t56998013-01.png, 114 m/px) montre une dalle un peu plus épaisse, vers 6100 m, dont environ 300 m engagés dans le creux."
+    formule: "{corps.longueur} / 2 + {bouclier_carburant.epaisseur_a2}"
+  - id: arche.position_avant_bouclier_b
+    nom: "position de la face avant du reste de bouclier carburant en vol libre"
+    element: arche
+    valeur: 5240
+    unite: "m"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-067, t74556255-048]
+    condition: "B ; à x = -5240, de l'autre côté du corps, au début de A3"
+    visuel: true
+    note: "Mince disque du rayon du corps, à plat contre lui, d'épaisseur calculée par la masse restante ; mesuré vers 5300 m sur le dessin (t56998013-01.png)."
+    formule: "{corps.longueur} / 2 + {bouclier_carburant.epaisseur_vol_libre}"
+  - id: arche.position_sphere_metaux
+    nom: "position de la sphère des métaux, à la pointe avant du mât"
+    element: arche
+    valeur: 12500
+    unite: "m"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-057, t55774363-055]
+    calcul: "Mesuré sur le plan coté de 2019 (t55774363-01.png, 563 px pour les 10 000 m du corps) : 1424 px."
+    condition: "A1, A2 et B ; -12 500 en A3"
+    visuel: true
+    note: "Point noir sur l'axe ; rayon non coté. Des haubans en partent vers le bord de la face avant du bouclier carburant."
+  - id: arche.position_palier
+    nom: "position du palier de poussée et de la jonction des deux fuseaux du mât"
+    element: arche
+    valeur: 0
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t55774363-055, t74556255-068]
+    calcul: "Les plans de 2015 à 2026 croisent les deux fuseaux au centre du corps, là où les schémas de 2007 à 2013 placent le palier."
+    visuel: true
+    note: "Provisoire. Le palier n'est plus légendé depuis 2013, et l'auteur l'avait alors déplacé en avant du corps, puis à la proue (propulsion-c13, propulsion-q04)."
+  - id: arche.position_centre_masse_a1
+    nom: "position du centre de masse au départ"
+    element: arche
+    valeur: 6300
+    unite: "m"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-030, t55774363-039, t55774363-040, t55774363-041]
+    calcul: "Corps de 20 Gt centré en 0. Bouclier de 380 Gt : tronc de cône logé de 90 km³, centré à 4140 m, et tronc de cône extérieur de 326 km³, centré à 7360 m, soit 6660 m en moyenne. 6660 x 380 / 400 = 6330 m. Mât, corolle et bouclier d'eau négligés."
+    condition: "A1, début"
+    note: "En avant du corps, donc loin du palier (propulsion-c13)."
+  - id: arche.position_centre_masse_a2
+    nom: "position du centre de masse au début de A2"
+    element: arche
+    valeur: 4100
+    unite: "m"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-051, t55774363-030]
+    formule: "({arche.masse_fin_a1} - {arche.masse_corps}) / {arche.masse_fin_a1} * ({corps.longueur} + {bouclier_carburant.epaisseur_a2}) / 2"
+    condition: "A2, début"
+  - id: arche.position_centre_masse_b
+    nom: "position du centre de masse en vol libre"
+    element: arche
+    valeur: 2400
+    unite: "m"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-067, t55774363-030]
+    formule: "({arche.masse_vol_libre} - {arche.masse_corps}) / {arche.masse_vol_libre} * ({corps.longueur} + {bouclier_carburant.epaisseur_vol_libre}) / 2"
+    condition: "B ; à -2400 au début de A3, puis retour vers 0 à mesure que la glace s'épuise"
+  - id: corps.longueur
+    nom: "longueur du corps"
+    element: corps
+    valeur: 10000
+    unite: "m"
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2025-11"
+    sources: [t73867083-008, t60305356-001, t55774363-024, t42071033-048, fs-3737252-055]
+    visuel: true
+    historique:
+      - {valeur: 50, unite: "km", date: "2005-07", sources: [fs-299666-017, fs-303691-007], note: "première version, rayon 25 puis 7,5 km"}
+      - {valeur: 30, unite: "km", date: "2005-07", sources: [fs-308420-002], note: "redimensionné, rayon 3 km"}
+      - {valeur: 25000, unite: "m", date: "2005-07", sources: [fs-313833-010], note: "longueur intérieure, pour 100 Gt"}
+  - id: corps.rayon
+    nom: "rayon extérieur du corps"
+    element: corps
+    valeur: 5000
+    unite: "m"
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-023, t42071033-049, t49841072-028, fs-3737252-053, sp-article-fr-170]
+    visuel: true
+    note: "Diamètre de 10 km redonné en 2025-11 (t73867083-007). L'auteur prend le même rayon pour le sol dans ses calculs de pesanteur ; l'écart (paroi et océan) est de l'ordre de la centaine de mètres."
+    historique:
+      - {valeur: "diamètre 50 km", unite: "", date: "2005-07", sources: [fs-299666-016], note: "première version"}
+      - {valeur: 7500, unite: "m", date: "2005-07", sources: [fs-303691-006]}
+      - {valeur: 3, unite: "km", date: "2005-07", sources: [fs-308420-001], note: "redimensionné"}
+      - {valeur: 2500, unite: "m", date: "2005-07", sources: [fs-313959-003, fs-313833-009]}
+  - id: corps.forme
+    nom: "forme du corps"
+    element: corps
+    valeur: "cylindre droit dont les deux bouts sont creusés par des fonds rentrants, bombés vers l'intérieur, qui se rejoignent en un col étroit sur l'axe"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-026, t55774363-027, t42071033-047, t42071033-055, sp-989-001]
+    visuel: true
+    note: "« Alysséide » : deux flancs et un cylindre. Le diabolo est la forme de la coupe du volume habité, pas celle de l'enveloppe."
+    historique:
+      - {valeur: "cylindre à fonds plats", unite: "", date: "2005-07", sources: [sp-1063-016, sp-1063-035], note: "versions 1 et 2"}
+      - {valeur: "cylindre à fond avant plat et cône arrière", unite: "", date: "2005-07", sources: [sp-1063-054], note: "version 3, à talus"}
+      - {valeur: "diabolo à coins arrondis et flancs presque droits", unite: "", date: "2005-11", sources: [fs-422640-002, fs-422654-006]}
+  - id: corps.longueur_col
+    nom: "longueur du col, partie droite près de l'axe entre les deux fonds"
+    element: corps
+    valeur: 3800
+    unite: "m"
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-033, t49841072-030, fs-5731417-009, t42071033-058, fs-4597112-018]
+    visuel: true
+    note: "Cotée sans nom sur les plans ; plusieurs fiches l'appellent longueur du moyeu. C'est le tunnel axial du corps, dans lequel est logé le Moyeu."
+    historique:
+      - {valeur: 4, unite: "km", date: "2008-07", sources: [fs-1798374-004], note: "longueur de l'arche au niveau du moyeu"}
+  - id: corps.profondeur_fond
+    nom: "profondeur de chaque fond rentrant"
+    element: corps
+    valeur: 3100
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-024, t55774363-033]
+    formule: "({corps.longueur} - {corps.longueur_col}) / 2"
+    visuel: true
+    note: "Égale à la cote de 3100 m de la partie du bouclier carburant logée dans le creux (t55774363-039)."
+  - id: corps.rayon_col
+    nom: "rayon du col sur l'axe"
+    element: corps
+    valeur: 500
+    unite: "m"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2015-05"
+    sources: [t42071033-057, fs-3737252-047]
+    formule: "{moyeu.diametre_evidement} / 2"
+    visuel: true
+    note: "Provisoire : tracé à 364 m sur les plans de 2015 et 2019 (geometrie-c03). 500 m laisse un vide de 50 m autour du Moyeu."
+  - id: corps.rayon_col_face_air
+    nom: "rayon du col, face côté air"
+    element: corps
+    valeur: 546
+    unite: "m"
+    precision: arrondie
+    confiance: extrapole
+    etat: actuel
+    formule: "{corps.rayon_col} + {paroi_radiale.epaisseur_totale} + {epiderme.epaisseur}"
+    visuel: true
+    note: "Choix du projet : l'épaisseur de la paroi axiale n'est pas donnée, elle est prise égale à celle d'un fond, 45 m plus l'épiderme. La face côté axe reste à corps.rayon_col. Le soleil intérieur se dessine à partir de 550 m."
+  - id: corps.profil_fond
+    nom: "profil d'un fond rentrant : couples [rayon, profondeur sous la face du corps]"
+    element: corps
+    valeur: [[5000, 0], [4900, 20], [4800, 80], [4700, 250], [4600, 500], [4500, 730], [4250, 1150], [4000, 1460], [3500, 1930], [3000, 2260], [2500, 2490], [2000, 2680], [1500, 2820], [1000, 2940], [500, 3100]]
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-027, t42071033-055]
+    calcul: "Mesuré sur le plan coté de 2019 (t55774363-01.png, 563 px pour les 10 000 m du corps), moyenne des deux fonds, moitié basse, axe à 596 px. Dernier point ramené aux cotes. Le plan de 2015 donne 690 m à r = 4510 et 1125 m à r = 4260, à 40 m près."
+    visuel: true
+    note: "Interpoler par une courbe monotone. Face du fond tournée vers l'espace, comme les 5000 et 500 m entre lesquels elle court ; la face côté air est 46 m plus à l'intérieur du corps, comptés perpendiculairement (choix du projet, le plan trace un seul trait). Trois zones : une lèvre presque perpendiculaire au sol sur 200 à 300 m, une voûte qui part presque parallèle au sol, une descente presque radiale vers le col."
+  - id: corps.hauteur_moyeu
+    nom: "distance r du Moyeu à la paroi extérieure"
+    element: corps
+    valeur: 4550
+    unite: "m"
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2015-05"
+    sources: [t42071033-050, t33552392-041, fs-3737252-054, sn-arche-de-gilgamesh-084]
+    formule: "{corps.rayon} - {moyeu.rayon_exterieur}"
+    visuel: true
+    historique:
+      - {valeur: 3650, unite: "m", date: "2013-09", sources: [fs-4597112-020], note: "incohérent avec R et b, geometrie-c02"}
+  - id: corps.surface_sol
+    nom: "surface du sol, face intérieure du cylindre"
+    element: corps
+    valeur: 314
+    unite: "km²"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2020-07"
+    sources: [t60305356-002, t55774363-028, t42071033-053, fs-1798428-004, cs-87980-004, t17402603-014]
+    formule: "2 * pi * {corps.rayon} * {corps.longueur}"
+    visuel: true
+    historique:
+      - {valeur: 5000, unite: "km²", date: "2005-07", sources: [fs-300727-007]}
+      - {valeur: 600, unite: "km²", date: "2005-08", sources: [fs-334323-027]}
+      - {valeur: 160, unite: "km²", date: "2006-02", sources: [t7640805-025]}
+  - id: corps.circonference
+    nom: "circonférence du corps"
+    element: corps
+    valeur: 31.4
+    unite: "km"
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-068, t41618608-007, cs-111969-066, sp-1261-067]
+    formule: "2 * pi * {corps.rayon}"
+    visuel: true
+    note: "« 31 km » en 2015 (t41618608-007). Les 62 km de sp-c10918-019 (2007-08) supposent un rayon de 10 km, écrit deux fois en 2007-08 (sp-c10918-002, fs-1239244-005) et jamais repris."
+  - id: corps.volume
+    nom: "volume intérieur du corps"
+    element: corps
+    valeur: 610
+    unite: "km³"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-032, t42071033-051, fs-5731417-012, t49841072-039, fs-3737252-056]
+    formule: "pi * {corps.rayon}**2 * {corps.longueur} - 2 * pi * {corps.profondeur_fond} / 3 * ({corps.rayon}**2 + {corps.rayon} * {corps.rayon_col} + {corps.rayon_col}**2) - pi * {corps.rayon_col}**2 * {corps.longueur_col}"
+    note: "La formule retrouve 602 km³ en prenant des fonds coniques droits, et non les fonds bombés qui sont dessinés (geometrie-c04)."
+  - id: corps.volume_trace
+    nom: "volume intérieur du corps avec les fonds tels qu'ils sont dessinés"
+    element: corps
+    valeur: 510
+    unite: "km³"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-027, t55774363-026]
+    calcul: "Somme des couronnes 2 pi r (L - 2 d(r)) dr sur le profil corps.profil_fond, de r = 500 à 5000 m : 514 km³."
+  - id: corps.distance_antipode
+    nom: "distance du sol à l'antipode, vu au-dessus de la tête"
+    element: corps
+    valeur: 10
+    unite: "km"
+    confiance: source
+    etat: actuel
+    date: "2026-11"
+    sources: [t75583650-005, sp-c8267-010]
+    formule: "2 * {corps.rayon}"
+    visuel: true
+    note: "Il occupe toute la voûte du ciel, comme vu d'un avion de ligne (t75583650-006). Sauf dans le plan qui passe par le Moyeu."
+  - id: corps.pesanteur_sol
+    nom: "pesanteur au sol, produite par la rotation"
+    element: corps
+    valeur: 9.81
+    unite: "m/s²"
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2016-11"
+    sources: [fs-5744626-048, t40113687-001, sn-arche-interstellaire-article-183, fs-1798321-003, t10099649-003]
+    formule: "{corps.vitesse_angulaire}**2 * {corps.rayon}"
+    note: "Égale à g0 par choix ; loi : g(r) = ω² r, nulle sur l'axe, maximale au sol, soit g0 (1 - z/R) à l'altitude z."
+  - id: corps.vitesse_angulaire
+    nom: "vitesse angulaire du corps et du Moyeu"
+    element: corps
+    valeur: 0.044
+    unite: "rad/s"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2012-08"
+    sources: [sn-arche-interstellaire-article-185, fs-1797770-005, t11996177-023, t8818089-005]
+    formule: "sqrt(g0 / {corps.rayon})"
+    visuel: true
+    note: "0,0443 rad/s exactement. Constante pendant tout le voyage (t33711467-002)."
+  - id: corps.periode_rotation
+    nom: "durée d'un tour"
+    element: corps
+    valeur: 142
+    unite: "s"
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2012-08"
+    sources: [sn-arche-interstellaire-article-186]
+    formule: "2 * pi * sqrt({corps.rayon} / g0)"
+    visuel: true
+    note: "L'auteur écrit « 2 minutes 22 secondes »."
+    historique:
+      - {valeur: 448, unite: "s", date: "2005-07", sources: [sp-1063-015, t58053251-013], note: "version 1 ; correspond à un rayon de 50 km, geometrie-c08"}
+      - {valeur: 174, unite: "s", date: "2005-07", sources: [sp-1063-034, sp-1063-052], note: "versions 2 et 3, rayon 7,5 km"}
+  - id: corps.frequence_rotation
+    nom: "tours par minute"
+    element: corps
+    valeur: 0.4
+    unite: "tr/min"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2008-04"
+    sources: [t14640506-001]
+    formule: "{corps.vitesse_angulaire}"
+    tolerance: 0.06
+  - id: corps.vitesse_tangentielle
+    nom: "vitesse du sol due à la rotation"
+    element: corps
+    valeur: 220
+    unite: "m/s"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2013-03"
+    sources: [t33744811-004, t10144871-001]
+    formule: "{corps.vitesse_angulaire} * {corps.rayon}"
+    note: "Soit 800 km/h."
+  - id: corps.sens_rotation
+    nom: "sens de rotation"
+    element: corps
+    valeur: "antihoraire vu de la poupe, le sol avance vers l'est"
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-032, fs-5744623-012, fs-1797770-027, fs-3737252-116]
+    visuel: true
+    note: "Les coupes de 2008, 2011, 2016 et 2020 portent toutes une flèche antihoraire, sans dire de quel bout on regarde ; la vue de trois quarts et un récit appuient la vue de poupe. À confirmer par l'auteur (geometrie-q02) : une erreur mettrait la carte du sol en miroir."
+    calcul: "Sur la section de t58487733-01.png, la flèche de rotation est antihoraire ; du secteur sec au secteur humide en passant par le voile de 0°, donc d'ouest en est, on tourne aussi dans le sens antihoraire."
+  - id: corps.moment_inertie
+    nom: "moment d'inertie du corps"
+    element: corps
+    valeur: "3,5e20 kg·m²"
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2017-05"
+    sources: [t49830828-003]
+    note: "Pour comparaison, M R² = 5e20 et ½ M R² = 2,5e20 kg·m² pour 20 Gt."
+    historique:
+      - {valeur: "3,9e20", unite: "", date: "2006-06", sources: [t8818961-017], note: "assimilé à un cylindre et deux disques ; 16 % de celui de la corolle"}
+      - {valeur: "2,5e20", unite: "", date: "2012-02", sources: [fs-3927736-004], note: "½ M r² avec 20 Gt et 5000 m, unité mal écrite"}
+  - id: corps.duree_chute
+    nom: "durée d'une chute libre, du centre jusqu'à l'ouverture du parachute à 500 m"
+    element: corps
+    valeur: 250
+    unite: "s"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2013-03"
+    sources: [t33711467-008, t10108701-001]
+    note: "Hypothèses : 80 kg, 1,79 m, maître-couple 1,07 m², Cx 1, air de densité décroissante avec l'altitude (sn-atmosphere-de-l-arche-007 à 010, t33711467-014)."
+  - id: corps.vitesse_impact
+    nom: "vitesse à l'impact d'une chute libre sans parachute"
+    element: corps
+    valeur: 35
+    unite: "m/s"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2013-03"
+    sources: [t33711467-015, t10108701-007]
+    note: "40 m/s sur Terre."
+  - id: corps.puissance_entretien
+    nom: "puissance électrique continue pour l'entretien du corps, parois et écosystème"
+    element: corps
+    valeur: 100
+    unite: "GW"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2026-11"
+    sources: [t75539719-001]
+  - id: corps.temperature_rayonnement
+    nom: "température de rayonnement du corps"
+    element: corps
+    valeur: 288
+    unite: "K"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2019-07"
+    sources: [t56979229-006]
+    calcul: "L'auteur écrit « température ambiante (~15 °C) » : 273 + 15."
+    historique:
+      - {valeur: 280, unite: "K", date: "2015-09", sources: [pdf-t43183187-01-164, fs-5744621-020]}
+  - id: corps.puissance_rayonnee
+    nom: "chaleur évacuée par rayonnement au niveau du corps"
+    element: corps
+    valeur: 200
+    unite: "GW"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t56979229-005]
+    formule: "sigma * {corps.temperature_rayonnement}**4 * {arche.surface_exterieure}"
+    note: "Retrouvé en comptant le cylindre et les deux fonds, alors que l'auteur dit ailleurs que seul le cylindre voit le ciel : voir energie-c02."
+    historique:
+      - {valeur: 100000000000, unite: "W", date: "2015-09", sources: [fs-5744621-019, pdf-t43183187-01-163], note: "pour 3e8 m² à 280 K, cylindre seul (fs-5744621-018)"}
+  - id: moyeu.definition
+    nom: "ce qu'est le Moyeu"
+    element: moyeu
+    valeur: "tube pressurisé et habité en micropesanteur, logé dans le col du corps, autour du mât et de sa cage"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-003, t57003057-035, fs-4595042-011, t30748051-082, sn-arche-de-gilgamesh-007]
+    visuel: true
+  - id: moyeu.longueur
+    nom: "longueur du Moyeu"
+    element: moyeu
+    valeur: 3000
+    unite: "m"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-004]
+    visuel: true
+    note: "Plus court que le col de 3800 m où il est logé. Sur le plan de 2019, les rectangles turquoise placés autour du mât n'ont que 1170 m, dimension de 2009 (geometrie-q06)."
+    historique:
+      - {valeur: 10, unite: "km", date: "2005-07", sources: [t7647180-002], note: "solution en cylindre, abandonnée"}
+      - {valeur: 1, unite: "km", date: "2006-05", sources: [t8531967-003, t7643861-025]}
+      - {valeur: 4000, unite: "m", date: "2008-12", sources: [fs-2052272-004, t12062745-019]}
+      - {valeur: 1270, unite: "m", date: "2009-02", sources: [t17424164-012], note: "« 1200 m » le même jour"}
+      - {valeur: 1700, unite: "m", date: "2010-12", sources: [fs-3338405-015]}
+  - id: moyeu.rayon_exterieur
+    nom: "rayon extérieur du Moyeu"
+    element: moyeu
+    valeur: 450
+    unite: "m"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-005, fs-2052272-005]
+    visuel: true
+    historique:
+      - {valeur: "diamètre 500 m", unite: "", date: "2006-05", sources: [t8531967-004]}
+      - {valeur: "diamètre extérieur 350 m", unite: "", date: "2009-02", sources: [t17424164-013], note: "rapport diamètre sur longueur de 0,5 le même jour, t17421340-016"}
+      - {valeur: "diamètre 700 m", unite: "", date: "2010-12", sources: [fs-3338405-016]}
+  - id: moyeu.rayon_interieur
+    nom: "rayon intérieur du Moyeu"
+    element: moyeu
+    valeur: 250
+    unite: "m"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-006]
+    visuel: true
+    note: "Laisse passer le mât, dont le rayon tracé ne dépasse pas 190 m, et 80 m dans le Moyeu."
+  - id: moyeu.diametre_evidement
+    nom: "cote b : diamètre de l'ouverture axiale, au bout du col et à la petite base du bouclier carburant"
+    element: moyeu
+    valeur: 1000
+    unite: "m"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2015-05"
+    sources: [t42071033-057, fs-3737252-047]
+    visuel: true
+    note: "Sert au débattement du mât. Retour à la valeur de 2011 après un essai à 1400 m, sans explication."
+    historique:
+      - {valeur: 1400, unite: "m", date: "2013-09", sources: [fs-4597112-017], note: "agrandi pour la manœuvrabilité, avec le mât unique"}
+  - id: moyeu.volume_interieur
+    nom: "volume intérieur disponible du Moyeu"
+    element: moyeu
+    valeur: 1.25
+    unite: "km³"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-021]
+    formule: "pi * (({moyeu.rayon_exterieur} - 10)**2 - {moyeu.rayon_interieur}**2) * {moyeu.longueur}"
+    note: "Formule : après déduction de la chemise d'eau de 10 m d'épaisseur."
+    historique:
+      - {valeur: 1, unite: "km³", date: "2005-08", sources: [fs-334323-015, t7678390-012, fs-4536149-009], note: "au moins"}
+  - id: moyeu.nombre_niveaux
+    nom: "nombre de niveaux concentriques du Moyeu"
+    element: moyeu
+    valeur: 20
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2010-12"
+    sources: [fs-3338405-018, t17424164-011]
+    visuel: true
+    note: "Cohérent avec l'épaisseur actuelle de 200 m et des niveaux de 10 m."
+    historique:
+      - {valeur: 200, unite: "", date: "2005-08", sources: [fs-334323-016, fs-4536149-010], note: "étages de 5 m et 1 km² équivalant au volume"}
+      - {valeur: 25, unite: "", date: "2010-10", sources: [fs-3230222-003]}
+  - id: moyeu.hauteur_niveau
+    nom: "hauteur d'un niveau du Moyeu"
+    element: moyeu
+    valeur: 10
+    unite: "m"
+    confiance: source
+    etat: actuel
+    date: "2010-10"
+    sources: [fs-3230222-004]
+    visuel: true
+    historique:
+      - {valeur: 5, unite: "m", date: "2005-08", sources: [fs-334323-017, fs-4536149-011], note: "étages comptés à 5 m"}
+  - id: moyeu.surface_developpee
+    nom: "surface développée des niveaux du Moyeu"
+    element: moyeu
+    valeur: 100
+    unite: "km²"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2010-12"
+    sources: [fs-3338405-017, t17424164-014]
+    formule: "{moyeu.nombre_niveaux} * pi * ({moyeu.rayon_exterieur} + {moyeu.rayon_interieur}) * {moyeu.longueur}"
+    tolerance: 0.35
+    note: "Avec les dimensions de 2019, 20 niveaux donnent 132 km² ; avec celles de 2009 et 2010, moins de 28 et 75 km² (geometrie-c07). Conservée lors des changements d'après l'auteur (fs-4597112-004)."
+    historique:
+      - {valeur: 30, unite: "km²", date: "2010-10", sources: [fs-3230222-002], note: "25 niveaux de 10 m"}
+  - id: moyeu.pesanteur_max
+    nom: "pesanteur au niveau le plus extérieur du Moyeu"
+    element: moyeu
+    valeur: 0.09
+    unite: "g0"
+    confiance: source
+    etat: actuel
+    date: "2010-10"
+    sources: [fs-3230222-006]
+    formule: "{corps.vitesse_angulaire}**2 * {moyeu.rayon_exterieur}"
+    visuel: true
+    note: "La valeur de 0,14 g (2013) allait avec un évidement de 1400 m ; le rayon de 450 m redonné en 2019 ramène à 0,09 g."
+    historique:
+      - {valeur: 0.045, valeur_max: 0.067, unite: "g0", date: "2006-06", sources: [t8814303-009, fs-675343-010], note: "de 0,045 à 0,067 g"}
+      - {valeur: 0.01, unite: "g0", date: "2007-12", sources: [fs-1445172-008], note: "ordre de grandeur"}
+      - {valeur: 0.14, unite: "g0", date: "2013-09", sources: [fs-4597112-005], note: "évidement de 1400 m"}
+  - id: moyeu.pesanteur_min
+    nom: "pesanteur au niveau le plus intérieur du Moyeu"
+    element: moyeu
+    valeur: 0.05
+    unite: "g0"
+    confiance: deduit
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-006]
+    formule: "{corps.vitesse_angulaire}**2 * {moyeu.rayon_interieur}"
+  - id: moyeu.rotation
+    nom: "rotation du Moyeu"
+    element: moyeu
+    valeur: "solidaire du corps ; seuls le mât et ce qu'il porte sont fixes"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4595042-048, sn-arche-de-gilgamesh-008, fs-1445172-001, t8818089-004]
+    visuel: true
+    historique:
+      - {valeur: "fixe, le corps tournant autour de lui", unite: "", date: "2006-02", sources: [t7647180-008, fs-1445172-002], note: "immobile dans sa cage d'écureuil"}
+  - id: moyeu.separation
+    nom: "séparation entre le Moyeu et le corps"
+    element: moyeu
+    valeur: "un vide"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2016-11"
+    sources: [fs-5744626-046, t44357407-047]
+    visuel: true
+    note: "Largeur non donnée ; 50 m si le col a 500 m de rayon."
+  - id: moyeu.materiau
+    nom: "matériau du Moyeu"
+    element: moyeu
+    valeur: "carbone ; structure non organique, fabriquée de toutes pièces"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2015-09"
+    sources: [pdf-t43183187-01-173, t7647180-003]
+    visuel: true
+  - id: rotor_contrarotatif.nombre_masselottes
+    nom: "nombre de masselottes du rotor contrarotatif"
+    element: rotor_contrarotatif
+    valeur: 24
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2012-02"
+    sources: [fs-3927736-005]
+    note: "En deux couronnes étoilées, l'une en avant, l'autre en arrière du corps, reliées au mât par des câbles (fs-3927736-007, fs-3927736-011). Jamais reporté sur les plans."
+  - id: rotor_contrarotatif.masse_masselotte
+    nom: "masse d'une masselotte"
+    element: rotor_contrarotatif
+    valeur: 1
+    unite: "Mt"
+    confiance: source
+    etat: envisage
+    date: "2012-02"
+    sources: [fs-3927736-006]
+  - id: rotor_contrarotatif.rayon
+    nom: "rayon du cercle des masselottes"
+    element: rotor_contrarotatif
+    valeur: 100
+    unite: "km"
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2012-02"
+    sources: [fs-3927736-008]
+    formule: "sqrt(2.5e20 / ({rotor_contrarotatif.nombre_masselottes} * {rotor_contrarotatif.masse_masselotte}))"
+    note: "Pour égaler le moment d'inertie du corps, alors pris à 2,5e20 kg·m², à la même vitesse angulaire."
+  - id: rotor_contrarotatif.tension_cable
+    nom: "tension dans le câble d'une masselotte"
+    element: rotor_contrarotatif
+    valeur: 200
+    unite: "GN"
+    confiance: source
+    etat: envisage
+    date: "2012-02"
+    sources: [fs-3927736-012]
+    formule: "{rotor_contrarotatif.masse_masselotte} * {corps.vitesse_angulaire}**2 * {rotor_contrarotatif.rayon}"
+    note: "Câble en nanotubes de carbone : 100 GPa, section 2 m², diamètre 1,6 m (fs-3927736-013, fs-3927736-015, fs-3927736-016)."

@@ -1,0 +1,179 @@
+# Registre : Arrivée et installation. Format : docs/projet/briefs/1.7-arbitrage.md
+# Le choix entre Epsilon Eridani et Proxima est traité dans le registre « mission » (mission-c02, mission-q01).
+domaine: arrivee
+contradictions:
+  - id: arrivee-c01
+    sujet: Exigence sur le spectre de l'étoile, et choix de Proxima
+    elements: [arrivee, trajet]
+    versions:
+      - {enonce: "les étoiles de type M sont exclues ou conviennent mal : éruptions, lumière surtout infrarouge ; Proxima sert d'exemple", date: "2007-07 à 2012-06", sources: [sp-914-010, fs-4084655-019, fs-4084655-021, fs-4084655-022, sn-trajet-de-l-arche-032]}
+      - {enonce: "une étoile qui offre chaleur et lumière est un bonus", date: "2016-01", sources: [t44369131-004]}
+      - {enonce: "Proxima, naine rouge, est la première cible obligée", date: "2019-07 à 2024-01", sources: [t56998013-011, sn-blog-question-denergie-003, yt-H_biYLdBk20-039, t67018762-004, t70023496-010]}
+    retenu: "le spectre n'est plus un critère d'exclusion ; la distance et les glaces priment"
+    raison: "L'auteur a reclassé ses critères en 2016 (t47347602-002, -004, -007) et tient l'arche pour indépendante de l'étoile (sp-867-033). Il ne revient jamais sur ses objections de 2012, qui restent valables pour une vie à la surface."
+    certitude: provisoire
+  - id: arrivee-c02
+    sujet: But de l'arrivée, vivre sur une planète ou rester dans l'arche
+    elements: [arrivee]
+    versions:
+      - {enonce: "une humanité qui vit pour toujours à destination, ni en campement ni sous des bulles de verre ; tout le monde débarque en dix ans", date: "2006-02 à 2006-05", sources: [t7642479-031, t8516125-029]}
+      - {enonce: "la planète n'est qu'un plus ; on vit indéfiniment dans l'arche", date: "2006-02", sources: [t7642916-004, t7642916-002]}
+      - {enonce: "rester dans l'arche est l'option principale ; s'installer sur une planète comme but, « c'est mort »", date: "2016-10 à 2026-11", sources: [t47355576-004, t53443552-002, t75541520-001]}
+    retenu: "l'arche reste l'habitat ; la planète est facultative"
+    raison: "Les deux idées cohabitent pendant quelques mois de 2006 ; la seconde l'emporte dès 2007 et n'a plus varié."
+    certitude: tranche
+  - id: arrivee-c03
+    sujet: Délai avant le départ d'une nouvelle arche
+    elements: [arrivee, croissance]
+    versions:
+      - {enonce: "croissance achevée 1 à 2 siècles après l'arrivée, départ au bout de 3 siècles", date: "2014-05", sources: [t38300570-021, t38300570-024]}
+      - {enonce: "une arche tous les 300 ans", date: "2014-07 à 2016-01", sources: [t38976009-007, t44368404-008]}
+      - {enonce: "350 ans de croissance, 500 ans par génération", date: "2025-11 à 2026-04", sources: [t73867083-004, t73867083-005, t74552079-005]}
+    retenu: "500 ans par génération ; le départ n'a pas lieu avant cinq siècles"
+    raison: "Le calendrier de 2014 est le seul qui détaille les étapes, mais ses durées ne tiennent plus avec 350 ans de croissance. L'ordre des étapes reste bon, les dates non. L'auteur n'a pas refait ce calendrier."
+    certitude: provisoire
+  - id: arrivee-c04
+    sujet: Durée du jour sur Proxima b en résonance 3:2
+    elements: [arrivee]
+    versions:
+      - {enonce: "cycle jour et nuit d'environ une semaine, 90 heures de jour puis 90 heures de nuit", date: "2020-05", sources: [yt-H_biYLdBk20-037, yt-H_biYLdBk20-038]}
+      - {enonce: "année de 11 jours terrestres", date: "2020-05", sources: [yt-H_biYLdBk20-036]}
+    retenu: "22,4 jours, soit 11 jours de clarté et 11 jours de nuit"
+    raison: "Les 180 heures sont la rotation de la planète sur elle-même, deux tiers de l'année. Le retour du soleil au même point dépend aussi du déplacement sur l'orbite : 1 / (1,5/P - 1/P) = 2 P. Mercure, dans la même résonance, a ainsi un jour de deux années."
+    certitude: tranche
+  - id: arrivee-c05
+    sujet: Temps pour produire l'oxygène d'une planète
+    elements: [arrivee]
+    versions:
+      - {enonce: "50 ans avec 1 % de la surface cultivée, à raison de 1,7 kJ par mole d'oxygène", date: "2007-12", sources: [sp-c26703-005, sp-c26703-011, sp-c26703-013]}
+      - {enonce: "100 à 10 000 ans, puis 30 000 ans pour les premières planètes", date: "2014-04 à 2023-12", sources: [t37824752-011, t69809124-017]}
+    retenu: "30 000 ans avant les premières planètes terraformées, délai donné en 2023 ; les 50 ans sont gardés comme calcul ancien"
+    raison: "Avec ses propres données, 1,6e19 mol à 1,7 kJ, 350 W/m² et 0,5 % donnent 4,8e14 m² pendant un an, soit 96 ans et non 50. Surtout, la photosynthèse demande environ 470 kJ par mole d'oxygène (donnée usuelle, hors source) : on trouve alors 27 000 ans. Les 30 000 ans de 2023 ne viennent pas d'un calcul d'oxygène : c'est la fin de la phase de diffusion des arches. L'auteur signale lui-même que l'oxygène ne resterait pas tout entier dans l'air."
+    certitude: tranche
+  - id: arrivee-c06
+    sujet: Population des arches après 30 000 ans
+    elements: [arrivee, population]
+    versions:
+      - {enonce: "100 milliards d'humains, avec un temps de génération d'un millénaire et 100 000 personnes par arche", date: "2023-12", sources: [t69809124-007, t69809124-008, t69809124-009, t69809124-010]}
+      - {enonce: "9 milliards d'arches en 33 000 ans, au même rythme", date: "2024-01", sources: [t70021528-002, t70021528-003]}
+      - {enonce: "un million d'arches par nation", date: "2018-01 à 2023-12", sources: [t52104851-007, t69809124-021]}
+    retenu: "un million d'arches et 100 milliards d'habitants, sans la règle d'un doublement par millénaire"
+    raison: "Trente doublements donnent un milliard d'arches, donc 100 000 milliards d'habitants. Les 100 milliards vont avec vingt doublements, soit 1500 ans par génération, l'hypothèse de 2018. Sans effet sur la représentation."
+    certitude: tranche
+  - id: arrivee-c07
+    sujet: Effectif au rythme de 2,5 arches par millénaire
+    elements: [arrivee]
+    versions:
+      - {enonce: "2,5 arches par millénaire et par arche : 100 arches en 5000 ans, 10 000 en 10 000 ans", date: "2013-06", sources: [fs-4536154-004, fs-4536154-005, fs-4536154-006]}
+      - {enonce: "l'arche mère reste et continue de produire", date: "2014-04 à 2014-05", sources: [t37824752-008, t38300570-027]}
+    retenu: "valeurs de l'auteur conservées comme anciennes"
+    raison: "Le calcul fait 2,5 à la puissance 5, puis 10 : l'arche mère n'est pas comptée. Si elle subsiste, l'effectif est multiplié par 3,5 chaque millénaire : 525 arches, puis 280 000."
+    certitude: tranche
+  - id: arrivee-c08
+    sujet: Nombre d'étoiles dans un rayon de 100 al
+    elements: [arrivee]
+    versions:
+      - {enonce: 40 000 à 50 000 étoiles, date: "2005-07 à 2005-09", sources: [fs-303200-009, fs-357746-006]}
+      - {enonce: environ 15 000 étoiles, date: "2005-09", sources: [fs-342836-002]}
+      - {enonce: "N = 0,017 R³, soit 17 000", date: "2007-02 à 2012-08", sources: [sn-arche-interstellaire-article-041]}
+    retenu: "N = 0,017 R³, R en années-lumière"
+    raison: "Les 40 000 viennent d'une loi en D² que l'auteur corrige lui-même en D³ (fs-358143-001). La valeur est confirmée par les 2000 étoiles de la bulle de 2023 (t69809124-014)."
+    certitude: tranche
+  - id: arrivee-c09
+    sujet: Arches et étoiles dans un rayon de 60 al
+    elements: [arrivee]
+    versions:
+      - {enonce: "cent fois plus d'arches que d'étoiles", date: "2014-07", sources: [t38976009-012]}
+      - {enonce: "un million d'arches, front à 60 al", date: "2014-07", sources: [t38976009-009, t38976009-011]}
+    retenu: "environ trois cents fois plus"
+    raison: "La loi de l'auteur donne 3700 étoiles dans 60 al. Ordre de grandeur, sans conséquence."
+    certitude: tranche
+  - id: arrivee-c10
+    sujet: Planète portant une vie primitive, cible idéale ou interdite
+    elements: [arrivee]
+    versions:
+      - {enonce: "la destination idéale serait une planète précambrienne", date: "2005-09 à 2006-06", sources: [fs-344364-001, t7642479-033, t8739390-003]}
+      - {enonce: "une planète à vie seulement monocellulaire pourrait être une candidate idéale", date: "2018-06", sources: [t53564327-023]}
+      - {enonce: "on ne s'installe pas sur une planète qui porte la vie", date: "2023-11 à 2026-11", sources: [t69540632-014, t69795241-001, t69801797-005, t75519231-001]}
+    retenu: "pas d'installation sur une planète vivante"
+    raison: "Position redite plusieurs fois depuis 2023, sans exception pour la vie microbienne. L'auteur ne commente pas le changement."
+    certitude: tranche
+  - id: arrivee-c11
+    sujet: Orbite de la deuxième planète de Proxima
+    elements: [arrivee]
+    versions:
+      - {enonce: "plus de 6 masses terrestres, à 5,8 unités astronomiques", date: "2020-05", sources: [yt-H_biYLdBk20-098, yt-H_biYLdBk20-116]}
+      - {enonce: "une orbite en cinq ans", date: "2020-05", sources: [yt-H_biYLdBk20-117]}
+    retenu: "une orbite en cinq ans, donc vers 1,5 UA"
+    raison: "Troisième loi de Kepler avec 0,12 masse solaire (donnée usuelle, hors source) : cinq ans correspondent à 1,45 UA ; à 5,8 UA, il faudrait quarante ans. Donnée extérieure, sous-titres automatiques : nombre sans doute déplacé."
+    certitude: tranche
+questions:
+  - id: arrivee-q01
+    question: "Où l'arche s'arrête-t-elle : autour de l'étoile, autour d'une planète, ou près du petit corps qu'elle exploite ?"
+    elements: [arrivee]
+    pourquoi: "Fixe le décor de toute la scène d'arrivée et la durée des navettes. Sans réponse, le projet la montre près du petit corps glacé, dont dépend le seul programme impératif, avec la planète au loin."
+    pour: auteur
+    options: [orbite autour de l'étoile, orbite autour d'une planète, voisinage d'un petit corps glacé]
+    sources: [t75542539-010, sp-ce166-006, sp-1329-016, t19927177-015]
+  - id: arrivee-q02
+    question: "Que deviennent la corolle, le mât et le bouclier d'eau une fois l'arche arrivée : gardés en place, démontés, réemployés pour l'arche fille ?"
+    elements: [arrivee, corolle, mat, bouclier_eau]
+    pourquoi: "Change la silhouette de l'arche au port. L'auteur dit seulement qu'elle doit pouvoir s'en passer, et qu'une partie de son industrie est prélevée pour la fille puis remplacée. Sans réponse, on garde la silhouette du freinage, moteurs éteints."
+    pour: auteur
+    sources: [sp-867-033, fs-5459997-028]
+  - id: arrivee-q03
+    question: "Le calendrier de 2014 (croissance en un à deux siècles, départ à trois) doit-il être étiré à cinq siècles avec les durées de 2025 ?"
+    elements: [arrivee, croissance]
+    pourquoi: "Dates de la frise après l'arrivée. Sans réponse, on garde l'ordre des étapes de 2014 et les durées de 2025."
+    pour: auteur
+    options: [trois siècles, cinq siècles]
+  - id: arrivee-q04
+    question: "Quel système et quelle planète l'application montre-t-elle à l'arrivée ?"
+    elements: [arrivee]
+    pourquoi: "Dépend de mission-q01. Vers Epsilon Eridani : étoile orangée, disque de poussières, géante gazeuse. Vers Proxima : naine rouge, planète rocheuse sans air ou gelée côté nuit."
+    pour: projet
+    options: [Epsilon Eridani, Proxima, "les deux, au choix du visiteur"]
+    reponse: "Les deux, au choix du visiteur (même décision que mission-q01)."
+    date_reponse: "2027-01-01"
+  - id: arrivee-q05
+    question: "L'installation au sol (stations, membranes, ville préfabriquée) entre-t-elle dans l'application ?"
+    elements: [arrivee]
+    pourquoi: "L'auteur la dit facultative et ses descriptions datent de 2006 et 2009. La montrer demande presque tout extrapoler. Sans réponse, elle est racontée en texte, pas modélisée."
+    pour: projet
+    options: [texte seulement, vue lointaine schématique, scène modélisée]
+    reponse: "Texte seulement."
+    date_reponse: "2027-01-01"
+lacunes:
+  - id: arrivee-l01
+    manque: "Aucun dessin de l'arche arrivée : le dernier état montré est le freinage."
+    elements: [arrivee]
+    effet: genant
+    proposition: "Reprendre la configuration A3 sans la dalle de glace de la poupe, moteurs éteints ; bouclier d'eau et haubans inchangés."
+  - id: arrivee-l02
+    manque: "La mise en orbite n'est ni calculée ni décrite, hormis les 38 et 30 km/s de 2007 autour d'Epsilon Eridani."
+    elements: [arrivee, freinage]
+    effet: mineur
+    proposition: "Pas de scène propre : la frise passe de la fin du freinage à l'arche en orbite, avec la durée déduite d'environ 1,7 an."
+    sources: [sp-ce166-003, sp-ce166-006, t7646660-005]
+  - id: arrivee-l03
+    manque: "Forme, couleur, propulsion et point d'attache des navettes de débarquement à l'arrivée ne sont pas décrits hors des récits."
+    elements: [arrivee, navette]
+    effet: genant
+    proposition: "S'en tenir aux navettes du domaine liaisons ; l'auteur doute que l'on descende avec des engins vieux d'un millénaire."
+    sources: [fs-671154-001, sp-1329-005]
+  - id: arrivee-l04
+    manque: "Le chantier d'une nouvelle arche n'est dessiné que dans le Système solaire (astéroïde troyen, Jupiter en fond)."
+    elements: [arrivee, chantier, croissance]
+    effet: mineur
+    proposition: "Transposer le même schéma dans le système d'arrivée, sans Jupiter, avec l'arche mère à proximité : l'auteur dit que le procédé est le même."
+    sources: [t60611944-002, fs-5459997-035]
+  - id: arrivee-l05
+    manque: "Aucune image des membranes, du miroir spatial ni de la ville des colons."
+    elements: [arrivee]
+    effet: mineur
+    proposition: "Ne rien modéliser sans l'accord du responsable du projet (arrivee-q05)."
+  - id: arrivee-l06
+    manque: "Le temps nécessaire pour refaire le plein de carburant sur place, et le système qui le fournirait, ne sont pas chiffrés pour l'arrivée."
+    elements: [arrivee, bouclier_carburant]
+    effet: mineur
+    proposition: "Au débit de 40 t/s du schéma de chantier (t67018762), 380 Gt demandent environ 300 ans, durée compatible avec une génération de 500 ans."

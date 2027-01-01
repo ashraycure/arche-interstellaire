@@ -1,0 +1,804 @@
+# Paramètres : Arrivée et installation. Format : docs/projet/briefs/1.7-arbitrage.md
+# Le profil de vol, sa destination de calcul et ses distances sont dans mission.yaml (trajet.*) ; les navettes dans
+# le domaine liaisons ; la croissance et le chantier dans construction. « tête nue » : sans scaphandre.
+domaine: arrivee
+parametres:
+  # --- La cible ---
+  - id: arrivee.premiere_cible
+    nom: "système visé par le premier voyage réel, selon l'auteur"
+    element: arrivee
+    valeur: "Proxima du Centaure"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2024-01"
+    sources: [t70023496-010, t67018762-001, t67018762-004, t67014991-002, sn-blog-question-denergie-003]
+    visuel: true
+    note: "« Probablement Proxima » ; « première cible obligée » en 2022. Complète trajet.destination (Epsilon Eridani, seul profil calculé par l'auteur) sans la remplacer : mission-c02. L'application montre les deux voyages, au choix (mission-q01, arrivee-q04) ; profil vers Proxima : proxima.* dans mission.yaml."
+    historique:
+      - {valeur: "Epsilon Eridani", unite: "", date: "2007-01", sources: [t10418249-001, cs-39044-001, sp-ce166-002], note: "cible des calculs ; toujours « cas d'école » en 2013 (t33897954-002) et 2017"}
+      - {valeur: "aucune planète-cible", unite: "", date: "2014-04", sources: [t37816159-001], note: "on vise un système, pas une planète"}
+  - id: arrivee.cibles_citees
+    nom: "étoiles proposées au choix en 2006, avec type et distance"
+    element: arrivee
+    valeur: ["Epsilon Eridani, K2, 10,5 al", "Alpha du Centaure A et B, G2 et K0, 4,39 al", "Tau Ceti, G8, 11,9 al", "Procyon A et B, F5 et naine blanche, 11,41 al"]
+    unite: ""
+    confiance: source
+    etat: ancien
+    date: "2006-07"
+    sources: [t8866344-002, t8866344-005, t8866344-007, t8866344-009]
+    note: "Distances : t8866344-003, -006, -008 et -010, reprises d'un catalogue. Alpha du Centaure est redite « cible intéressante » en 2007 (sp-c19690-019)."
+  - id: arrivee.exigence_absolue
+    nom: "ce que le système visé doit offrir à coup sûr"
+    element: arrivee
+    valeur: "petits corps glacés riches en éléments volatils (H2O, CO, CO2, CH4, NH3), en faible pesanteur, avec du deutérium à extraire"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2023-12"
+    sources: [t69809124-003, t56839105-004, t44368404-006, yt-H_biYLdBk20-090, sn-trajet-de-l-arche-017]
+    visuel: true
+    note: "Un astéroïde fait seulement de silicates et de métaux ne convient pas (fs-4084655-010). Une poignée de petits corps, voire un seul, suffit (fs-4085470-008)."
+    historique:
+      - {valeur: "lumière et eau", unite: "", date: "2005-09", sources: [fs-343042-004]}
+      - {valeur: "deutérium ou autre carburant de fusion, en plus de la proximité", unite: "", date: "2008-05", sources: [sp-c50668-050]}
+      - {valeur: "petits corps glacés pour l'entretien, plus du bore pour propulser les arches nouvelles", unite: "", date: "2012-06", sources: [fs-4084655-005, fs-4084655-010, fs-4084655-016]}
+  - id: arrivee.ordre_criteres
+    nom: "critères de choix de la cible, du plus fort au plus faible"
+    element: arrivee
+    valeur: ["distance", "glaces et carburant de fusion", "planète terraformable"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2016-10"
+    sources: [t47347602-002, t47347602-004, t47347602-007, t60793835-007, t67014991-002]
+    note: "Le poids de la distance reste discuté par l'auteur (t47347602-012). Le spectre de l'étoile, troisième critère en 2012, n'est plus qu'un « bonus » en 2016 (t44369131-004) : arrivee-c01."
+    historique:
+      - {valeur: ["proximité", "type spectral sans éruptions", "système planétaire praticable"], unite: "", date: "2007-07", sources: [sp-914-010], note: "exclut la plupart des étoiles de type M"}
+      - {valeur: ["petits corps glacés", "trajet d'un millénaire au plus", "spectre proche du Soleil", "planète terraformable"], unite: "", date: "2012-06", sources: [fs-4084655-005, fs-4084655-017, fs-4084655-019, fs-4084655-023]}
+  - id: arrivee.planete_habitable
+    nom: "planète habitable tête nue à l'arrivée"
+    element: arrivee
+    valeur: "aucune, par hypothèse : l'arche n'en a pas besoin"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2025-11"
+    sources: [t73867083-024, t70641876-001, t55767204-001, t17022773-002, fs-1188608-001]
+    note: "Trouver une planète aussi accueillante que Mars serait « déjà très gratifiant » (t69801797-003)."
+  - id: arrivee.distance_planete_habitable
+    nom: "distance en deçà de laquelle une planète habitable tête nue est jugée peu probable"
+    element: arrivee
+    valeur: 100
+    valeur_max: 1000
+    unite: "al"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2018-06"
+    sources: [t53443552-001, t34830456-010]
+    historique:
+      - {valeur: 100, unite: "al", date: "2005-09", sources: [fs-341722-001], note: "« paraît difficile »"}
+      - {valeur: 20, unite: "al", date: "2007-02", sources: [sp-article-fr-039, fs-5169701-038], note: "« fort peu de chances » ; redit en 2012 et 2015"}
+      - {valeur: 1000, unite: "al", date: "2013-06", sources: [t34830456-010], note: "hypothèse centrale : pas de planète P0"}
+  - id: arrivee.classes_planetes
+    nom: "classement des planètes par l'auteur, selon ce qu'exige une vie en surface"
+    element: arrivee
+    valeur: ["P0 : standards terrestres, air respirable", "P1 : assistance respiratoire et scaphandre non étanche", "P2a : scaphandre pressurisé, marche possible, type Mars ou Lune", "P2b : scaphandre motorisé, type Vénus ou Titan", "P3 : pesanteur non supportable", "P3+ : planètes joviennes"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2009-09"
+    sources: [t19927177-002, t19927177-003, t19927177-005, t19927177-006, t19927177-007]
+    note: "Fréquence supposée : P3 > P2 > P1 > P0, avec P0 nulle (t19927177-008, -010). Objectif de l'arche : un système de classe P1 à P2 (sn-arche-interstellaire-007)."
+  - id: arrivee.critere_pesanteur
+    nom: "pesanteur admise pour une vie en surface"
+    element: arrivee
+    valeur: 0.3
+    valeur_max: 1.3
+    unite: "g0"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2020-05"
+    sources: [yt-H_biYLdBk20-060, yt-H_biYLdBk20-011, fs-5169701-023]
+    note: "Seul critère qu'aucun moyen ne corrige (yt-H_biYLdBk20-061). Lu dans des sous-titres automatiques ; le minimum de 30 à 40 % est dit deux fois dans la vidéo."
+    historique:
+      - {valeur: 0.5, valeur_max: 2, unite: "g0", date: "2006-05", sources: [t8451138-008, t8866177-002, sp-c50668-001, t17404457-019], note: "2 g est un « chiffre rond » (sp-c163974-003)"}
+      - {valeur: 0.5, valeur_max: 1.3, unite: "g0", date: "2015-03", sources: [fs-5169701-023]}
+  - id: arrivee.critere_dose
+    nom: "dose annuelle admise en surface, en millisieverts"
+    element: arrivee
+    valeur: 100
+    unite: ""
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2015-03"
+    sources: [fs-5169701-024, sp-c50668-002, sp-c163974-006, t8866177-003]
+    note: "La vidéo de 2020 donne un nombre déformé par les sous-titres, « 2 100 » (yt-H_biYLdBk20-062) : sans effet. Le champ magnétique de la planète est compté dans ce critère (sp-c163974-005)."
+  - id: arrivee.critere_pression
+    nom: "pression atmosphérique admise en surface"
+    element: arrivee
+    valeur: 0.3
+    valeur_max: 65
+    unite: "atm"
+    confiance: source
+    etat: actuel
+    date: "2020-05"
+    sources: [yt-H_biYLdBk20-063, yt-H_biYLdBk20-064, fs-5169701-025]
+    condition: "0,3 atm en oxygène pur ; 65 atm avec un mélange « extrêmement improbable »"
+    note: "Bornes physiologiques extrêmes. Pour un usage courant, garder 0,5 à 5 atm."
+    historique:
+      - {valeur: 0.5, valeur_max: 5, unite: "atm", date: "2006-05", sources: [t8451138-010, t17404457-021, fs-5169701-025], note: "redit jusqu'en 2015"}
+  - id: arrivee.critere_oxygene
+    nom: "pression partielle d'oxygène admise en surface"
+    element: arrivee
+    valeur: 0.17
+    valeur_max: 0.5
+    unite: "bar"
+    confiance: source
+    etat: actuel
+    date: "2023-12"
+    sources: [t69795671-001, t69795241-003, yt-H_biYLdBk20-065]
+    note: "L'auteur écrit d'abord « 0,2 bar, pas plus, pas moins », puis dit avoir exagéré et cite 170 à 500 hPa. Exigence la plus difficile à satisfaire : seul un être vivant l'entretient (fs-3755252-011)."
+    historique:
+      - {valeur: 0.1, valeur_max: 0.5, unite: "atm", date: "2006-05", sources: [t8451138-012, t8866177-006, fs-5169701-026], note: "redit jusqu'en 2015"}
+      - {valeur: 0.15, valeur_max: 0.23, unite: "", date: "2020-05", sources: [yt-H_biYLdBk20-065], note: "unité non dite"}
+  - id: arrivee.critere_temperature
+    nom: "température admise en surface"
+    element: arrivee
+    valeur: -50
+    valeur_max: 50
+    unite: "°C"
+    confiance: source
+    etat: actuel
+    date: "2020-05"
+    sources: [yt-H_biYLdBk20-067, fs-5169701-027, t17404457-023, t8451138-011]
+  - id: arrivee.critere_surface
+    nom: "étendue d'un seul tenant où ces conditions doivent être réunies"
+    element: arrivee
+    valeur: "au moins quelques centaines de km²"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-05"
+    sources: [yt-H_biYLdBk20-059, fs-5169701-022, t17404457-018, t8866177-001]
+  - id: arrivee.planete_vivante
+    nom: "conduite envers une planète qui porte déjà la vie"
+    element: arrivee
+    valeur: "pas de colonisation ; seules des missions scientifiques débarquent, avec protection planétaire"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-11"
+    sources: [t75519231-001, t72948161-001, t69801797-005, t69540632-014, t69795241-001]
+    historique:
+      - {valeur: "vivre au sein d'un écosystème double, indigène et terrestre", unite: "", date: "2005-08", sources: [fs-334323-053, t7678390-050, sn-arche-interstellaire-article-436], note: "la stérilisation est exclue dès l'origine"}
+      - {valeur: "cohabiter le mieux possible, en prenant son temps", unite: "", date: "2018-11", sources: [t54885512-003]}
+  - id: arrivee.reconnaissance
+    nom: "ce que l'on sait de la cible avant de partir"
+    element: arrivee
+    valeur: "système déjà exploré par des sondes ; image nette de toutes ses planètes ; présence ou absence de vie connue"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2024-01"
+    sources: [t70023496-011, t60280815-001, fs-5169701-001, t27277641-001, fs-358806-002]
+    note: "Les sondes elles-mêmes relèvent du domaine liaisons."
+  - id: arrivee.rayon_recensement
+    nom: "rayon où les planètes d'intérêt seront recensées au premier départ"
+    element: arrivee
+    valeur: 5000
+    unite: "al"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2025-11"
+    sources: [t73867083-025]
+    historique:
+      - {valeur: 50, unite: "al", date: "2011-07", sources: [t27277641-008], note: "toutes les planètes observées en trois siècles"}
+  - id: arrivee.proxima_b_pesanteur
+    nom: "pesanteur de surface de Proxima b, estimée par l'auteur"
+    element: arrivee
+    valeur: 0.95
+    valeur_max: 1.4
+    unite: "g0"
+    confiance: source
+    etat: envisage
+    date: "2020-05"
+    sources: [yt-H_biYLdBk20-010, yt-H_biYLdBk20-017]
+    condition: "si la planète est rocheuse"
+    note: "1,15 g avec la densité de la Terre. Les données d'astronomie sur Proxima b sont dans la note au rédacteur."
+  - id: arrivee.proxima_b_jour
+    nom: "durée du jour solaire sur Proxima b en résonance 3:2, recalculée"
+    element: arrivee
+    valeur: 22.4
+    unite: "j"
+    confiance: deduit
+    etat: envisage
+    date: "2020-05"
+    sources: [yt-H_biYLdBk20-037, yt-H_biYLdBk20-038]
+    formule: "86400 / (1.5 / 11.2 - 1 / 11.2)"
+    condition: "en résonance 3:2 ; en résonance 1:1, une face reste toujours éclairée"
+    visuel: true
+    note: "L'auteur dit environ une semaine, 90 h de jour puis 90 h de nuit : c'est la rotation sur elle-même et non le jour vu du sol (arrivee-c04). Année de 11,2 jours, recalculée avec 0,0485 UA et 0,122 masse solaire."
+  # --- L'arche à l'arrivée ---
+  - id: arrivee.vitesse
+    nom: "vitesse de l'arche à l'arrivée dans le système"
+    element: arrivee
+    valeur: 0
+    unite: "km/s"
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2014-05"
+    sources: [t38300570-015, t74653641-077]
+    condition: "par rapport à l'étoile, avant la mise en orbite"
+    visuel: true
+  - id: arrivee.configuration
+    nom: "aspect de l'arche au moment de l'arrivée"
+    element: arrivee
+    valeur: "corolle et bouclier d'eau à la proue, du côté de l'étoile ; moteurs éteints ; poupe nue, bouclier de glace épuisé"
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-078, t56998013-052]
+    calcul: "Configuration A3 du schéma t56998013-01.png, où il ne reste au début du freinage qu'une dalle de glace à la poupe ; masse finale de 20 Gt (arche.masse_finale, proxima.masse_finale), donc glace épuisée ; les moteurs s'éteignent à vitesse nulle."
+    visuel: true
+    note: "Valable pour les deux voyages. Aucun schéma ne montre l'arche arrivée. La couleur moteurs éteints est corolle.couleur_eteinte."
+  - id: arrivee.vitesse_liberation
+    nom: "vitesse de libération à 1 UA d'Epsilon Eridani"
+    element: arrivee
+    valeur: 38
+    unite: "km/s"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2007-02"
+    sources: [sp-ce166-003]
+    formule: "sqrt(2 * G * 0.82 * 1.989e30 / 1.495978707e11)"
+    condition: "Epsilon Eridani, 0,82 masse solaire"
+    note: "S'ajoute à la vitesse à annuler : 0,9 % de 4500 km/s à l'époque, 1,3 % de 3000 km/s aujourd'hui."
+  - id: arrivee.vitesse_orbite
+    nom: "vitesse gardée pour l'orbite autour de l'étoile, à 1 UA"
+    element: arrivee
+    valeur: 30
+    unite: "km/s"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2007-02"
+    sources: [sp-ce166-006]
+    formule: "{arrivee.vitesse_liberation} / sqrt(2)"
+    tolerance: 0.12
+    condition: "Epsilon Eridani, orbite circulaire à 1 UA"
+    note: "Recalcul : 27 km/s. L'auteur arrondit à la vitesse de la Terre."
+  - id: arrivee.mise_en_orbite
+    nom: "freinage restant pour passer d'une chute libre à l'orbite, à 1 UA"
+    element: arrivee
+    valeur: 11
+    unite: "km/s"
+    confiance: deduit
+    etat: actuel
+    date: "2007-02"
+    sources: [sp-ce166-003, sp-ce166-006]
+    formule: "{arrivee.vitesse_liberation} - {arrivee.vitesse_liberation} / sqrt(2)"
+    condition: "Epsilon Eridani"
+  - id: arrivee.mise_en_orbite_duree
+    nom: "durée de cette dernière manœuvre"
+    element: arrivee
+    valeur: 1.7
+    unite: "an"
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [sp-ce166-006, t74653641-075]
+    formule: "-{arrivee.mise_en_orbite} / {freinage.acceleration_fin}"
+    condition: "moteurs à 10 PW, arche de 20 Gt"
+    visuel: true
+    note: "Poussée continue supposée. La mise en orbite est « la seule chose qui s'improvise » en route (t7646660-005)."
+  - id: arrivee.proxima_mise_en_orbite
+    nom: "freinage restant pour passer d'une chute libre à l'orbite, à la distance de Proxima b"
+    element: arrivee
+    valeur: 20
+    unite: "km/s"
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: envisage
+    date: "2027-01"
+    sources: [yt-H_biYLdBk20-028, sp-ce166-006]
+    formule: "(sqrt(2) - 1) * sqrt(G * 0.122 * 1.989e30 / (0.0485 * 1.495978707e11))"
+    condition: "Proxima, orbite circulaire à 0,0485 UA"
+    note: "Même raisonnement que l'auteur pour Epsilon Eridani. La masse de Proxima, 0,122 masse solaire, est une donnée usuelle, hors source. Vitesse de libération à cet endroit : 67 km/s ; vitesse d'orbite : 47 km/s."
+  - id: arrivee.proxima_mise_en_orbite_duree
+    nom: "durée de cette dernière manœuvre à Proxima"
+    element: arrivee
+    valeur: 2.1
+    unite: "an"
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: envisage
+    date: "2027-01"
+    sources: [yt-H_biYLdBk20-028]
+    formule: "-{arrivee.proxima_mise_en_orbite} / {proxima.acceleration_fin_a3}"
+    condition: "moteurs à 10 PW, arche de 20 Gt"
+    visuel: true
+    note: "Une orbite plus lointaine demanderait moins de freinage. L'auteur ne dit pas où l'arche s'arrête (arrivee-q01)."
+  - id: arrivee.orbite
+    nom: "où l'arche s'arrête"
+    element: arrivee
+    valeur: "en chute libre, satellisée autour de l'étoile ou d'un corps du système : elle devient un nouveau petit corps"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-11"
+    sources: [t75542539-010, sp-1329-016, t8864816-015, sp-ce166-006, t7642916-003]
+    visuel: true
+    note: "Pas d'orbite précisée : arrivee-q01. En novembre 2026, l'auteur décrit incidemment l'arche « en orbite autour de la planète convoitée » (t75542539-010)."
+  - id: arrivee.pose_au_sol
+    nom: "l'arche peut-elle se poser sur une planète ?"
+    element: arrivee
+    valeur: "non : elle ne garde sa forme qu'en chute libre dans le vide, et ne pourrait pas redécoller"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2016-01"
+    sources: [t44369227-001, t44369227-002, sp-1329-002]
+    visuel: true
+  - id: arrivee.role
+    nom: "ce que devient l'arche à l'arrivée"
+    element: arrivee
+    valeur: "habitat de référence et camp de base, habité en permanence ; ni abandonnée ni démontée"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2016-10"
+    sources: [t47355576-004, t44369363-001, t37816159-018, t37816159-013, sp-ce55404-004]
+    visuel: true
+    note: "La planète, s'il y en a une, est l'habitat pionnier ou un lieu d'expédition (t37816159-019)."
+  - id: arrivee.energie_sur_place
+    nom: "source d'énergie de l'arche une fois arrivée"
+    element: arrivee
+    valeur: ["fusion, avec les noyaux tirés des petits corps", "lumière de l'étoile, en complément ou à la place"]
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2023-12"
+    sources: [t69809124-003, fs-4084655-015, fs-1189127-013, t7642916-003]
+    note: "L'arche ne doit pas dépendre trop étroitement de l'étoile (sp-867-033). Le besoin d'entretien est d'environ 100 GW (fs-4084655-014). Près de l'étoile : lumière directe ou photovoltaïque (fs-4085470-006, sn-trajet-de-l-arche-007)."
+  - id: arrivee.sans_corolle
+    nom: "l'arche doit-elle garder sa corolle ?"
+    element: arrivee
+    valeur: "elle doit pouvoir fonctionner sans"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2007-06"
+    sources: [sp-867-033]
+    visuel: true
+    note: "Rien ne dit que la corolle est démontée. Elle resservirait si l'arche repart (t38300570-026)."
+  - id: arrivee.ravitaillement
+    nom: "ce que l'arche reprend sur place"
+    element: arrivee
+    valeur: ["eau", "carburant", "toute autre matière première"]
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2023-11"
+    sources: [t69540632-012, t37824752-006, t8531718-004]
+    visuel: true
+    note: "L'arche arrive sans réserve : ni retour ni départ sans ce plein."
+  - id: arrivee.reste_ou_repart
+    nom: "devenir de l'arche mère"
+    element: arrivee
+    valeur: "elle reste au port et continue de produire des arches ; elle repart si le système est sans avenir"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2014-05"
+    sources: [t38300570-025, t38300570-026, t38300570-027, t37824752-008]
+  # --- Débarquement et installation au sol (optionnels) ---
+  - id: arrivee.debarquement_part
+    nom: "qui débarque"
+    element: arrivee
+    valeur: "une fraction des habitants ; la plupart remontent à bord après avoir posé le pied"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2009-10"
+    sources: [sp-1329-008, sp-1329-010, sp-1329-012]
+    condition: "si le système a une planète praticable"
+    historique:
+      - {valeur: "tout le monde, soit 50 000 personnes", unite: "", date: "2006-05", sources: [t8516125-029, t8516125-030]}
+  - id: arrivee.debarquement_duree
+    nom: "temps pour que tous aient posé le pied sur la planète"
+    element: arrivee
+    valeur: 3
+    valeur_max: 5
+    unite: "an"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2009-10"
+    sources: [sp-1329-009]
+    visuel: true
+    note: "Une douzaine de navettes de moins de cent places (sp-1329-004, -006, domaine liaisons). Pour 50 000 habitants, 200 rotations par an et cent places : 2,5 ans, du même ordre."
+    historique:
+      - {valeur: 10, unite: "an", date: "2006-05", sources: [t8516125-029], note: "débarquement définitif"}
+  - id: arrivee.debarquement_rythme
+    nom: "personnes débarquées par an, plan de 2006"
+    element: arrivee
+    valeur: 5000
+    unite: ""
+    precision: arrondie
+    confiance: source
+    etat: ancien
+    date: "2006-05"
+    sources: [t8516125-030]
+    formule: "50000 / 10"
+    note: "50 000 habitants en dix ans ; 200 rotations de 25 places. Calcul juste."
+  - id: arrivee.part_pionniers
+    nom: "part d'habitants prêts à quitter l'arche, à chaque génération"
+    element: arrivee
+    valeur: 1
+    unite: "%"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2006-05"
+    sources: [t8495099-002, t8495099-003]
+    note: "« Théorie » de l'auteur ; les autres 99 % restent à bord."
+  - id: arrivee.vie_au_sol
+    nom: "façon de vivre entre l'arche et la planète"
+    element: arrivee
+    valeur: "allers-retours orbitaux entre l'arche et une surface où l'on vit en milieu protégé"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2018-06"
+    sources: [t53525291-074, sn-arche-interstellaire-article-432, sp-article-fr-379, t8516125-038]
+    visuel: true
+    note: "Installation réversible : l'arche reste le recours (t7642916-008)."
+    historique:
+      - {valeur: "vie définitive au sol, sans bulles de verre", unite: "", date: "2006-02", sources: [t7642479-031]}
+  - id: arrivee.premiere_base
+    nom: "première installation au sol"
+    element: arrivee
+    valeur: "petites stations scientifiques, sur le modèle de l'Antarctique"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2018-11"
+    sources: [t54885512-005, t47347045-002]
+    visuel: true
+  - id: arrivee.ville_debut
+    nom: "bâtiments des colons au début"
+    element: arrivee
+    valeur: "préfabriqués, avec ateliers, machines-outils, bloc chirurgical et unité d'eau potable venus de l'arche"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2006-05"
+    sources: [t8534926-011, t8534926-004, t8534926-006, t8534926-007]
+    visuel: true
+    note: "S'y ajoute un satellite de communication géostationnaire (t8534926-009). Les matériaux lourds viennent des petits corps (t8534926-001). Pas de régression technique (t8534926-013)."
+  - id: arrivee.membrane_nombre
+    nom: "membranes de l'installation sous abri"
+    element: arrivee
+    valeur: ["au sol : transparente, solide, retient l'air", "dans l'espace : réfléchissante, très légère, dévie la lumière"]
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2009-04"
+    sources: [sp-c166566-009, sp-c166566-010, sp-c166566-008]
+    condition: "planète de type Mars ou Lune (P2a), ou P1"
+    visuel: true
+    historique:
+      - {valeur: "biosphère sous une très grande cloche, en 500 ans", unite: "", date: "2005-07", sources: [fs-303200-011]}
+  - id: arrivee.membrane_surface
+    nom: "surface de chaque membrane"
+    element: arrivee
+    valeur: 1000
+    unite: "km²"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2009-04"
+    sources: [sp-c166566-011]
+    visuel: true
+    note: "Environ trois fois le sol de l'arche (corps.surface_sol)."
+  - id: arrivee.membrane_duree
+    nom: "temps pour établir l'installation sous membranes"
+    element: arrivee
+    valeur: 100
+    unite: "an"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2009-04"
+    sources: [sp-c166566-012, sp-c166566-013]
+    condition: "quelques dizaines de milliers de personnes"
+  - id: arrivee.installation_surface
+    nom: "surface habitable installée au sol"
+    element: arrivee
+    valeur: "quelques centaines de km²"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2009-06"
+    sources: [sp-c194368-010, sp-c194368-009, sp-c166566-007]
+    visuel: true
+    note: "Du même ordre que le sol de l'arche."
+  - id: arrivee.terraformation_statut
+    nom: "place de la terraformation"
+    element: arrivee
+    valeur: "programme optionnel, au-delà du millénaire"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2026-11"
+    sources: [t75542539-008, t44368404-010, t37824752-014, t53443552-003]
+  - id: arrivee.terraformation_duree
+    nom: "délai avant les premières planètes terraformées, compté depuis le début de l'essaimage"
+    element: arrivee
+    valeur: 30000
+    unite: "an"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2023-12"
+    sources: [t69809124-017, t69809124-009]
+    condition: "toutes premières planètes habitables autrement qu'en scaphandre"
+    note: "Fin de la phase de diffusion des arches, et non durée calculée d'une terraformation. Cas par cas, « du sur-mesure » (t37824752-010)."
+    historique:
+      - {valeur: 500, unite: "an", date: "2005-07", sources: [fs-303200-011], note: "sous cloche seulement"}
+      - {valeur: 100, valeur_max: 10000, unite: "an", date: "2014-04", sources: [t37824752-011], note: "selon la planète"}
+  - id: arrivee.terraformation_totale
+    nom: "temps pour terraformer tout ce qui peut l'être dans la bulle"
+    element: arrivee
+    valeur: 1000000
+    unite: "an"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2023-12"
+    sources: [t69809124-018]
+  - id: arrivee.terraformation_planetes
+    nom: "planètes ainsi gagnées"
+    element: arrivee
+    valeur: 1000
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2023-12"
+    sources: [t69809124-019]
+  - id: arrivee.terraformation_oxygene
+    nom: "temps pour produire l'oxygène d'une planète par photosynthèse, calcul de 2007"
+    element: arrivee
+    valeur: 50
+    unite: "an"
+    precision: arrondie
+    confiance: source
+    etat: ancien
+    date: "2007-12"
+    sources: [sp-c26703-013, sp-c26703-012, sp-c26703-003]
+    condition: "100 hPa d'oxygène, 1 % de la planète cultivé, hors expansion des écosystèmes"
+    note: "Beaucoup trop court : l'énergie par mole d'oxygène est sous-estimée. Ordre de grandeur juste : 27 000 ans (arrivee-c05)."
+  # --- Reproduction et essaimage ---
+  - id: arrivee.programme
+    nom: "programme impératif à l'arrivée"
+    element: arrivee
+    valeur: "produire des arches en série à partir des petits corps glacés"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2025-11"
+    sources: [t73867083-002, t44368404-007, t44368404-002, yt-H_biYLdBk20-091, t47347835-007]
+    visuel: true
+  - id: arrivee.temps_generation
+    nom: "temps pour qu'une arche en produise une autre, sur place"
+    element: arrivee
+    valeur: 500
+    unite: "an"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2026-04"
+    sources: [t74552079-005, t73867083-005, t73867083-004]
+    note: "350 ans de croissance et une marge. Hors voyage : avec un trajet d'un millénaire, on retrouve les 1500 ans de 2018."
+    historique:
+      - {valeur: 300, unite: "an", date: "2014-07", sources: [t38976009-007, t44368404-008], note: "par population de 100 000 habitants"}
+      - {valeur: 1500, unite: "an", date: "2018-01", sources: [t52104851-002], note: "voyage compris"}
+      - {valeur: 2000, unite: "an", date: "2021-08", sources: [t63895904-003]}
+      - {valeur: 1000, unite: "an", date: "2023-12", sources: [t69809124-007, t70021528-001], note: "« à la grosse louche »"}
+  - id: arrivee.depart_fille
+    nom: "délai entre l'arrivée et le départ d'une nouvelle arche, calendrier de 2014"
+    element: arrivee
+    valeur: 300
+    unite: "an"
+    confiance: source
+    etat: ancien
+    date: "2014-05"
+    sources: [t38300570-024, t38300570-021, t38300570-019]
+    note: "Compte 1 à 2 siècles de croissance. Avec les 350 ans et la génération de 500 ans de 2025, il faut au moins cinq siècles (arrivee-c03)."
+  - id: arrivee.loi_effectif
+    nom: "nombre d'arches dans un système après une durée t"
+    element: arrivee
+    valeur: "N(t) = 2^(t/τ), τ étant le temps de génération"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2025-11"
+    sources: [t73867083-006]
+  - id: arrivee.essaim_production
+    nom: "temps pour qu'une arche en donne dix"
+    element: arrivee
+    valeur: 1660
+    unite: "an"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-04"
+    sources: [t74552079-006]
+    formule: "{arrivee.temps_generation} * log(10) / log(2)"
+    note: "Dix arches : essaim pour un trajet de 10 al (t74552079-004)."
+  - id: arrivee.corps_glace_diametre
+    nom: "petit corps pris en exemple pour construire des arches"
+    element: arrivee
+    valeur: 100
+    unite: "km"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2020-05"
+    sources: [yt-H_biYLdBk20-093]
+    visuel: true
+  - id: arrivee.arches_par_corps
+    nom: "nombre d'arches que ce petit corps permet de construire"
+    element: arrivee
+    valeur: 1000
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2020-05"
+    sources: [yt-H_biYLdBk20-094, yt-H_biYLdBk20-092]
+  - id: arrivee.glace_par_arche
+    nom: "glace disponible par arche dans cet exemple"
+    element: arrivee
+    valeur: 524
+    unite: "Gt"
+    confiance: deduit
+    etat: actuel
+    date: "2020-05"
+    sources: [yt-H_biYLdBk20-093, yt-H_biYLdBk20-094]
+    formule: "pi / 6 * {arrivee.corps_glace_diametre} ** 3 * 1000 / {arrivee.arches_par_corps}"
+    note: "Densité de 1. Suffit pour une arche prête au départ, 400 Gt : l'exemple tient."
+  - id: arrivee.part_sedentaire
+    nom: "part des arches filles qui restent sur place"
+    element: arrivee
+    valeur: "la majorité ; leur moteur dépend du carburant trouvé"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2023-12"
+    sources: [t69809124-005, t47347835-010, t47347835-009, t53563456-009]
+    visuel: true
+  - id: arrivee.arches_par_systeme
+    nom: "nombre d'arches qu'un système peut abriter"
+    element: arrivee
+    valeur: "plusieurs millions, selon les petits corps"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2020-09"
+    sources: [t60627644-005]
+    note: "Elles ne forment pas une coquille autour de l'étoile (t60627644-006)."
+    historique:
+      - {valeur: 100, valeur_max: 1000000, unite: "", date: "2014-07", sources: [t38976009-014], note: "« aucune contrainte »"}
+  - id: arrivee.vitesse_front
+    nom: "vitesse d'avance du front de colonisation"
+    element: arrivee
+    valeur: 0.01
+    unite: "c"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2023-12"
+    sources: [t69809124-011, t38976009-010]
+    note: "0,005 c si l'on compte la reconstruction autant que le voyage."
+    historique:
+      - {valeur: 0.005, unite: "c", date: "2018-06", sources: [t53563456-006]}
+  - id: arrivee.bulle_diametre
+    nom: "étendue d'une nation d'arches"
+    element: arrivee
+    valeur: 100
+    unite: "al"
+    precision: borne_max
+    confiance: source
+    etat: envisage
+    date: "2023-12"
+    sources: [t69809124-013, t63895904-007]
+    note: "Limite fixée par le délai des messages (t69809124-012)."
+    historique:
+      - {valeur: "rayon de 100 al", unite: "", date: "2018-06", sources: [t53564327-006, t53525291-082, t47260346-012]}
+  - id: arrivee.bulle_etoiles
+    nom: "nombre d'étoiles dans cette bulle"
+    element: arrivee
+    valeur: 2000
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2023-12"
+    sources: [t69809124-014]
+    formule: "0.017 * ({arrivee.bulle_diametre} / 2 / 9.4607304725808e15) ** 3"
+    tolerance: 0.1
+    note: "Loi reprise par l'auteur, N = 0,017 R³ (sn-arche-interstellaire-article-041) : 0,017 est le coefficient de la loi, pas une densité, qui serait de 0,004 étoile par al³."
+  - id: arrivee.arches_par_nation
+    nom: "nombre d'arches d'une nation au stade ultime"
+    element: arrivee
+    valeur: 1000000
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2023-12"
+    sources: [t69809124-021, t52104851-007, t53563456-013]
+    formule: "2 ** 20"
+    note: "Vingt générations. Voir arrivee-c06 pour la population."
+    historique:
+      - {valeur: 100, unite: "", date: "2013-06", sources: [fs-4536154-005], note: "au bout de 5000 ans"}
+      - {valeur: 10000, unite: "", date: "2013-06", sources: [fs-4536154-006], note: "au bout de 10 000 ans"}
+      - {valeur: 130000, unite: "", date: "2021-08", sources: [t63895904-004], note: "en 35 000 ans"}
+  - id: arrivee.duree_essaimage
+    nom: "temps de cet essaimage"
+    element: arrivee
+    valeur: 30000
+    unite: "an"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2023-12"
+    sources: [t69809124-009, t52104851-005]
+    historique:
+      - {valeur: 6000, unite: "an", date: "2014-07", sources: [t38976009-008, t38976009-009], note: "vingt générations de 300 ans"}
+      - {valeur: 20000, unite: "an", date: "2018-06", sources: [t53563456-011]}
+  - id: arrivee.filament_espacement
+    nom: "distance entre deux arches d'un « filament »"
+    element: arrivee
+    valeur: 1
+    unite: "UA"
+    confiance: source
+    etat: envisage
+    date: "2024-01"
+    sources: [t70018261-002]
+    note: "Idée d'un participant, kcnarf77 (message t70017988), que l'auteur juge « à explorer ». L'espacement pourrait être centuplé (t70018261-003)."
+  - id: arrivee.filament_densite
+    nom: "arches nécessaires par année-lumière de filament"
+    element: arrivee
+    valeur: 60000
+    unite: ""
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2024-01"
+    sources: [t70018261-004]
+    formule: "9.4607304725808e15 / {arrivee.filament_espacement}"
+    tolerance: 0.06
+  - id: arrivee.filament_galaxie
+    nom: "arches nécessaires pour traverser la Galaxie"
+    element: arrivee
+    valeur: 6000000000
+    unite: ""
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2024-01"
+    sources: [t70018261-005]
+    formule: "100000 * {arrivee.filament_densite}"
+    note: "33 générations, soit 2^33 = 8,6 milliards (t70018261-006) : juste."

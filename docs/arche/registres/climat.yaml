@@ -1,0 +1,269 @@
+# Registre : Climat, écosystème et éclairage. Format : docs/projet/briefs/1.7-arbitrage.md
+domaine: climat
+contradictions:
+  - id: climat-c01
+    sujet: Longueur du fuseau solaire
+    elements: [source_lumineuse]
+    versions:
+      - {enonce: 1 200 m, date: "2006-11 à 2011-02", sources: [t9944471-002, sp-1248-006, sn-anneau-solaire-009]}
+      - {enonce: "2 800 m, mesurés sur le plan ; trait jaune sans légende", date: "2015-09 à 2019-02", sources: [t55774363-035, pdf-t43183187-01-091]}
+    retenu: 2 800 m
+    raison: "Le trait apparaît sur l'exposé de septembre 2015 (page 20), avec la même longueur qu'en 2019. 1 200 m va avec un moyeu plus court. Depuis, le col fait 3 800 m et le Moyeu 3 000. La vue de trois quarts de 2020 montre un cylindre jaune encore plus long, et l'auteur écrit en 2026 qu'il « barre le ciel ». Il n'a jamais redonné de chiffre."
+    certitude: provisoire
+  - id: climat-c02
+    sujet: Rayon du fuseau solaire
+    elements: [source_lumineuse, "corps"]
+    versions:
+      - {enonce: rayon de 500 m, date: "2006-11 à 2008-06", sources: [t9944471-001, sp-277-043, sp-1248-035]}
+      - {enonce: "diamètre de 900 m, soit 450 m de rayon", date: "2008-06 à 2011-02", sources: [sp-1248-007, sp-1248-058, sn-anneau-solaire-010]}
+    retenu: 500 m aux extrémités, 620 m au milieu, valeurs de l'auteur ; 550 et 670 m pour dessiner (climat-c17)
+    raison: "Le message de juin 2008 donne les deux. Le fuseau entoure le col, de 500 m de rayon : il ne peut pas être plus petit. La surface de 3,8 km² écrite par l'auteur suppose 500 m, celle de 3,4 km² en suppose 450."
+    certitude: tranche
+  - id: climat-c03
+    sujet: Puissance et éclairement, de jour ou en moyenne
+    elements: [source_lumineuse]
+    versions:
+      - {enonce: "400 W/m² et 125 GW en crête, moitié moins en moyenne", date: "2006-11", sources: [t9946866-003, t9942429-007, t9942429-012]}
+      - {enonce: "125 GW en moyenne, 250 GW de jour", date: "2007-02", sources: [sp-277-005, sp-277-006]}
+      - {enonce: "400 W/m² et 125 GW, dits « moyenne de l'ensoleillement terrestre au sol »", date: "2008-06 à 2011-02", sources: [sp-1248-002, sn-anneau-solaire-003, sn-anneau-solaire-004]}
+      - {enonce: "environ 100 GW, infrarouges du sol déduits, puis « au grand minimum »", date: "2011-02 à 2018-06", sources: [sn-anneau-solaire-007, t42070447-002, t53454518-002]}
+      - {enonce: 200 W/m² reçus au sol, date: "2025-11", sources: [t73867083-009]}
+    retenu: "125 GW en permanence : 400 W/m² au sol le jour, puis dans les parois la nuit ; 200 W/m² au sol en moyenne sur vingt-quatre heures"
+    raison: "L'anneau éteint, sa puissance passe dans les torons (2008 à 2015), donc la production est constante. Avec 200 W/m² au sol et autant pour les parois, le recalcul donne 4,0e21 J par millénaire, le chiffre exact de l'auteur en 2025. La moyenne terrestre réelle au sol est d'ailleurs proche de 200 W/m², pas de 400."
+    certitude: tranche
+  - id: climat-c04
+    sujet: Forme de l'éclairement sur le schéma climatique t58487733-02.png
+    elements: [source_lumineuse, compartiment_climatique]
+    versions:
+      - {enonce: "fiche de l'image : descente deux fois plus longue que la montée", date: "2009-03 à 2013-02", sources: [t17937843-010, fs-2539699-014, sn-sol-de-l-arche-077, t33454126-057, sp-1288-003]}
+      - {enonce: "image : maximum à 0°, descente droite jusqu'à 149° est, rien jusqu'à 186°, remontée jusqu'à 360°", date: "2020-01", sources: [t58487733-055]}
+    retenu: "Descente sur 149°, montée sur 174° : la montée est un peu plus longue que la descente"
+    raison: "Mesuré à l'image. Le voile de 0° est à 149 pixels du bord gauche pour 862 pixels de large, soit 62° : le schéma va de 60° ouest à 60° ouest, comme les cartes. La bande orange a la même hauteur aux deux bords, 54 et 53 pixels : le motif fait le tour. La fiche ne comptait que la montée du bord gauche. La section de 2020 donne un profil symétrique autour de 0°."
+    certitude: tranche
+  - id: climat-c05
+    sujet: Étendue apparente du fuseau rapportée au Soleil
+    elements: [source_lumineuse]
+    versions:
+      - {enonce: "180 fois, 165 degrés carrés pour 14° sur 11°", date: "2008-10", sources: [cs-109756-010, fs-1944944-014]}
+      - {enonce: "736 ou 740 fois, pour 15° sur 11°", date: "2008-06 à 2011-02", sources: [cs-109766-001, sp-1248-025, sn-anneau-solaire-023]}
+    retenu: "740 fois pour l'anneau de 1 200 m ; environ 1 800 fois pour celui de 2 800 m dessiné depuis 2015"
+    raison: "Corrigé par l'auteur, sur la remarque d'un participant. Recalcul : 15 sur 11 font 165 degrés carrés, le Soleil 0,22, soit 740."
+    certitude: tranche
+  - id: climat-c06
+    sujet: Peut-on regarder le fuseau en face
+    elements: [source_lumineuse]
+    versions:
+      - {enonce: sans gêne pour les yeux, date: "2008-10", sources: [fs-1944944-012, cs-109756-011]}
+      - {enonce: éblouissant comme le Soleil, date: "2008-10", sources: [cs-109766-002]}
+      - {enonce: "récit : lueur « éclatante mais douce »", date: "2012-06 à 2018-05", sources: [t30547516-060, t53432851-030]}
+    retenu: éblouissant
+    raison: "Correction explicite de l'auteur. La luminance reste d'environ un million de candelas par mètre carré, cent fois celle d'un ciel clair ; sans danger comparable à celui du Soleil, d'où la douceur du récit."
+    certitude: tranche
+  - id: climat-c07
+    sujet: Spectre émis
+    elements: [source_lumineuse]
+    versions:
+      - {enonce: "spectre solaire amputé d'une partie des infrarouges", date: "2008-06 à 2011-08", sources: [sp-1248-016, sn-anneau-solaire-025, t27342949-015]}
+      - {enonce: "un peu d'ultraviolet et du visible, de 0,3 à 0,5 µm", date: "2009-11", sources: [sp-1332-024]}
+    retenu: spectre solaire amputé d'une partie des infrarouges
+    raison: "S'arrêter à 0,5 µm supprimerait le jaune et le rouge, alors que le même message veut un corps noir à 6 000 K. Sans doute une borne mal écrite, pour 0,7 ou 0,8 µm."
+    certitude: tranche
+  - id: climat-c08
+    sujet: Taille d'un élément lumineux
+    elements: [source_lumineuse]
+    versions:
+      - {enonce: "ensemble de diodes de 1,2 m", date: "2008-06 à 2011-02", sources: [sp-1248-026, sn-anneau-solaire-031]}
+      - {enonce: "diode de 10 cm au fond d'un tube", date: "2008-10", sources: [cs-109766-019, cs-109766-020]}
+    retenu: 1,2 m
+    raison: "Coté sur le schéma sp-1248-01.png et repris en 2011."
+    certitude: tranche
+  - id: climat-c09
+    sujet: Rendement des diodes
+    elements: [source_lumineuse]
+    versions:
+      - {enonce: supérieur à 99 %, date: "2008-06 à 2011-02", sources: [sp-1248-018, cs-109766-013, sn-anneau-solaire-027]}
+      - {enonce: "0,95 ou 0,9 dans les bilans de puissance", date: "2007-05 à 2008-12", sources: [t11770678-066, fs-1802586-002, t16918106-025]}
+    retenu: supérieur à 99 %
+    raison: "Valeur écrite en dernier. Les bilans du domaine énergie sont faits avec 0,9 à 0,95 : garder leur valeur pour les refaire."
+    certitude: provisoire
+  - id: climat-c10
+    sujet: Nombre de compartiments climatiques
+    elements: [compartiment_climatique, voile_climatique, tente_froide]
+    versions:
+      - {enonce: "quatre, soit trois et la tente froide", date: "2011-09", sources: [t27738732-002, sn-sol-de-l-arche-115]}
+      - {enonce: trois, date: "2013-03 à 2020-01", sources: [t33686209-013, fs-5744623-001, t58487733-029]}
+    retenu: trois compartiments, plus la tente froide dans le tempéré
+    raison: "Même configuration, dite « 3+1 »."
+    certitude: tranche
+  - id: climat-c11
+    sujet: Emplacement et dimensions de la tente froide
+    elements: [tente_froide]
+    versions:
+      - {enonce: "centrée sur 180°", date: "2015-09", sources: [pdf-t43183187-01-229]}
+      - {enonce: "de 152° est à 171° ouest, centre à 171° est, 3 200 m de large, sur les 10 km", date: "2008-10 à 2020-01", sources: [t58487733-087, t58487733-112, fs-5744623-039]}
+      - {enonce: "environ 2 200 m de large, au point opposé au voile de 0°", date: "2011-09 à 2020-01", sources: [t58487733-048, fs-5744623-020]}
+      - {enonce: "un dixième du tour et deux tiers de la longueur", date: "2009-03 à 2020-01", sources: [t58487733-066, t17937843-018]}
+    retenu: "de 152° est à 171° ouest, sur toute la longueur"
+    raison: "Les cartes sont à l'échelle et concordent depuis 2008, sur fond d'hexagones. La section et le schéma climatique sont des schémas de principe."
+    certitude: tranche
+  - id: climat-c12
+    sujet: Forêts tropicales sèches et de conifères
+    elements: [ecosysteme]
+    versions:
+      - {enonce: "sèches en vert olive clair, conifères en olive sombre", date: "2008-10", sources: [t16547748-066]}
+      - {enonce: "conifères en olive clair, sèches en olive sombre", date: "2011-08", sources: [t27805536-020]}
+      - {enonce: "conifères seules nommées, à l'olive clair", date: "2015-09 à 2020-01", sources: [t58487733-099, pdf-t43183187-01-238]}
+    retenu: "conifères de 66 à 91° est, forêt sèche de 90 à 107° est"
+    raison: "Étiquettes échangées entre 2008 et 2011 ; la flèche de 2020 désigne l'olive clair. L'olive sombre, sans légende depuis 2015, garde celle de 2011."
+    certitude: provisoire
+  - id: climat-c13
+    sujet: Emplacement des prairies de montagne
+    elements: [ecosysteme, relief]
+    versions:
+      - {enonce: "contre les bordures nord et sud, de 60 à 20° ouest", date: "2008-10", sources: [t16547748-059]}
+      - {enonce: "légende du compartiment chaud et sec", date: "2015-09 à 2020-01", sources: [pdf-t43183187-01-240, t53444368-074]}
+      - {enonce: "flanc ouest du relief de 120° ouest", date: "2011-08 à 2020-01", sources: [t58487733-127, fs-5744623-093]}
+    retenu: "flanc ouest du relief de 120° ouest, donc côté tempéré"
+    raison: "La flèche de la légende s'arrête à gauche de la crête, sur des lamelles vert pâle qui n'existent que là. Avant 2011 il n'y avait pas de relief, d'où l'ancien emplacement."
+    certitude: tranche
+  - id: climat-c14
+    sujet: Quantité de pluie
+    elements: [atmosphere, reseau_fluvial]
+    versions:
+      - {enonce: "8 500 mm par an, vapeur des turbines étalée sur le sol", date: "2007-05 à 2007-06", sources: [sp-722-069, t11770678-072]}
+      - {enonce: "fleuve de 20 m³/s, soit 2 000 mm par an sur toute l'arche", date: "2008-10 à 2011-09", sources: [t16550443-007, sn-sol-de-l-arche-161]}
+    retenu: environ 2 000 mm par an
+    raison: "8 500 mm est l'eau disponible, pas une pluie voulue. Le débit du fleuve est la dernière donnée, et il reste sous la limite d'évaporation du rayonnement reçu, 2 600 mm. Suppose que toute la pluie rejoint le fleuve : ordre de grandeur. La table par milieu du projet, 1 300 mm en moyenne sur les terres, ne peut alimenter seule le fleuve : le reste viendrait des voiles et de la remise en circuit."
+    certitude: provisoire
+  - id: climat-c15
+    sujet: Force des mouvements d'air
+    elements: [atmosphere]
+    versions:
+      - {enonce: "2 cm/s, convection verticale bloquée, air feuilleté", date: "2008-07", sources: [fs-1797770-016, fs-1797770-021]}
+      - {enonce: "du vent, peut-être trop fort", date: "2013-02", sources: [t33454126-030, t33454126-046]}
+      - {enonce: "assez violent entre compartiments", date: "2020-01", sources: [t58493698-002]}
+    retenu: "du vent, sans vitesse connue"
+    raison: "Le calcul de 2008 vaut pour une arche sans cloison, et reste à valider d'après l'auteur. Avec des voiles étanches et 40 °C d'écart, il attend des échanges violents. Aucun calcul récent."
+    certitude: provisoire
+  - id: climat-c16
+    sujet: Biome des 120° à 150° est
+    elements: [ecosysteme]
+    versions:
+      - {enonce: "forêts de conifères froides", date: "2010-11 à 2013-07", sources: [sn-interieur-de-l-arche-126, t27432118-029]}
+      - {enonce: "forêts tempérées de feuillus et mixtes", date: "2016-11 à 2020-01", sources: [fs-5744623-104, t58487733-110]}
+    retenu: "feuillus de 124 à 141° est, conifères de 139 à 151° est"
+    raison: "Deux verts distincts sur la carte. L'étiquette de 2011 est posée sur la colonne la plus proche de la tente ; la fiche l'étendait à toute la bande. Même colonne à l'est de la tente."
+    certitude: tranche
+  - id: climat-c17
+    sujet: Rayon du fuseau solaire et paroi du col
+    elements: [source_lumineuse, col]
+    versions:
+      - {enonce: "fuseau de 500 m de rayon, posé contre le col du côté habité", date: "2006-11 à 2019-02", sources: [t9944471-001, sp-1248-035, t55774363-035]}
+      - {enonce: "col ouvert sur 1 000 m, soit 500 m de rayon, auxquels s'ajoute l'épaisseur de la paroi", date: "2015-05", sources: [t42071033-057]}
+    retenu: "col : face côté axe à 500 m, face côté air vers 546 m ; fuseau dessiné à 550 m aux extrémités et 670 m au milieu"
+    raison: "Les deux valeurs de l'auteur sont des cotes de principe, sans épaisseur de paroi : prises ensemble, elles noient le fuseau dans la paroi. L'épaisseur de 46 m est celle des fonds (8 + 30 + 8 m). Décalage de 50 m choisi par le projet ; les 500 et 620 m restent les valeurs de l'auteur."
+    certitude: provisoire
+questions:
+  - id: climat-q01
+    question: "Quelles sont aujourd'hui la longueur et l'épaisseur du fuseau solaire : 1 200 m (dernier texte) ou 2 800 m (plans de 2015 et 2019) ?"
+    elements: [source_lumineuse]
+    pourquoi: "C'est l'objet le plus visible de l'intérieur. La réponse change son étendue dans le ciel de 15 à 35° et sa brillance d'un facteur deux. Sans réponse : 2 800 m."
+    pour: auteur
+    options: ["1 200 m", "2 800 m, comme sur le plan", "toute la longueur du col, 3 800 m"]
+    sources: [sn-anneau-solaire-009, t55774363-035]
+  - id: climat-q02
+    question: "La pluie se forme-t-elle seule dans l'air de l'arche, ou est-elle versée par un dispositif, et lequel ?"
+    elements: [atmosphere, voile_ciel]
+    pourquoi: "Décide si l'on montre de vrais nuages de pluie, une pluie qui tombe des voiles et des fonds, ou des rampes. L'auteur disait encore en 2019 ne pas savoir s'il peut pleuvoir ; en 2020 il cite « un système de précipitation ». Sans réponse : nuages et pluie dessinés en 2020."
+    pour: auteur
+    options: ["pluie naturelle, condensée sur le voile du ciel réfrigéré", "eau condensée dans la double paroi et relâchée en hauteur", "les deux"]
+    sources: [t58053251-081, t60093543-011, fs-2541886-002, fs-2541886-004]
+  - id: climat-q03
+    question: "Quelles sont les températures et les saisons de chaque compartiment ?"
+    elements: [compartiment_climatique]
+    pourquoi: "Seules valeurs écrites : 30, 10 et -10 °C, en 2008, pour une arche sans cloison. Décide de la neige, de la brume, des couleurs d'automne."
+    pour: auteur
+    sources: [fs-1797770-008, fs-1797770-009, fs-1797770-010]
+  - id: climat-q04
+    question: "La tente froide est-elle un toit de 600 à 700 m de haut, et comment le fleuve, l'océan et les gens la traversent-ils ?"
+    elements: [tente_froide, reseau_fluvial]
+    pourquoi: "Hauteur lue sur un schéma. La carte fait passer l'Euphrate dessous, le texte de 2020 dit « à côté ». Un récit met un tunnel transparent sur le fleuve. Sans réponse : toit de 650 m, fleuve dessous."
+    pour: auteur
+    options: ["toit haut, comme sur la section", "tente basse, tendue près du sol"]
+    sources: [t58487733-021, t58487733-046, t30580989-022, t30580989-023]
+  - id: climat-q05
+    question: "Faut-il appliquer à la lettre le profil d'éclairement du schéma, qui tombe à zéro à la tente froide ?"
+    elements: [source_lumineuse]
+    pourquoi: "À la lettre, la forêt tempérée de 135° est recevrait un dixième de la lumière du désert, trop peu pour des arbres. Une atténuation donnerait une image plus crédible, mais ce serait un choix du projet."
+    pour: projet
+    options: ["profil tel quel", "profil adouci : 30 % partout hors de la tente, plus 70 % du profil", "profil tel quel dans le calque de données, adouci dans le rendu"]
+    reponse: "Profil exact dans le calque de données, adouci dans le rendu."
+    date_reponse: "2027-01-01"
+  - id: climat-q06
+    question: "Comment montrer l'aube et le soir, avec un soleil qui ne bouge pas ?"
+    elements: [source_lumineuse]
+    pourquoi: "L'auteur veut que la puissance suive la hauteur du Soleil terrestre et juge le coucher de soleil non résolu (2005). Sans décision : montée et baisse de la luminosité en une heure, sans changement de direction."
+    pour: projet
+    options: ["variation d'intensité seule", "variation d'intensité et de teinte, diodes plus rouges", "extinction progressive d'un bout à l'autre du fuseau"]
+    sources: [sp-1248-034, fs-357519-003, sp-280-001]
+    reponse: "Variation d'intensité et de couleur, lumière plus rouge le matin et le soir."
+    date_reponse: "2027-01-01"
+  - id: climat-q07
+    question: "Les voiles s'attachent-ils au fuseau lui-même, au col, ou à un support entre les deux ?"
+    elements: [voile_climatique, source_lumineuse]
+    pourquoi: "La section les fait toucher l'anneau jaune ; la carte leur donne 3 800 m en haut, plus que le fuseau. L'attache coupe la mosaïque lumineuse. Sans réponse : ligne d'attache sur le fuseau, prolongée sur le col."
+    pour: auteur
+    sources: [t58487733-036, t58487733-143]
+lacunes:
+  - id: climat-l01
+    manque: "L'auteur ne donne ni température, ni humidité, ni vent selon la zone, la saison et l'heure, hors trois valeurs de 2008 et un souhait pour la tente froide."
+    elements: [atmosphere, compartiment_climatique]
+    effet: mineur
+    proposition: "Comblée par le projet : tables par milieu, été et hiver, jour et nuit, dans ecosysteme.temperatures, .humidite et .vent. Règle dans leurs notes. À remplacer si l'auteur donne ses valeurs (climat-q03)."
+  - id: climat-l02
+    manque: "Couverture nuageuse : quantité, type, répartition dans le temps."
+    elements: [atmosphere]
+    effet: genant
+    proposition: "Cumulus entre 1 300 et 3 500 m au-dessus de la forêt humide, de moins en moins vers l'est, ciel presque vide dans le chaud et sec. « Encombrée de nuages » (t17421340-004) vaut pour l'ensemble."
+    sources: [t17421340-004, t58487733-049]
+  - id: climat-l03
+    manque: "Durée du jour selon la saison, date du changement de saison, durée de l'aube et du soir."
+    elements: [source_lumineuse]
+    effet: mineur
+    proposition: "Comblée par le projet : jour de 15 h l'été et de 9 h l'hiver, saison commune à toute l'arche (source_lumineuse.duree_jour_saisons) ; aube et soir d'une heure (source_lumineuse.duree_aube)."
+  - id: climat-l04
+    manque: "Teinte et force du bleu du voile du ciel, et sa transition avec le sol et le fuseau."
+    elements: [voile_ciel]
+    effet: genant
+    proposition: "Bleu de ciel terrestre désaturé, plus clair vers le fuseau, éclairé par lui et donc noir la nuit ; ajouter la diffusion de 5 à 10 km d'air."
+    sources: [t58487733-013, t17421340-006]
+  - id: climat-l05
+    manque: "L'auteur cite 73 animaux et presque aucune plante, sans dire quelles espèces vont dans quel biome."
+    elements: [ecosysteme]
+    effet: mineur
+    proposition: "Comblée par le projet : docs/arche/milieux/milieux.yaml donne pour chaque milieu l'aspect du couvert, les plantes dominantes et des animaux typiques, choisis parmi les espèces du même biome dans la liste du WWF ; les animaux cités par l'auteur y sont tous placés."
+    sources: [sn-interieur-de-l-arche-065, t60081806-006]
+  - id: climat-l06
+    manque: "Aspect de l'éclairage nocturne : lumière résiduelle, lueur des parois nourries la nuit, lumières de la ville sur l'antipode."
+    elements: [source_lumineuse, paroi]
+    effet: genant
+    proposition: "Nuit noire, voulue par l'auteur ; seules lumières, celles de la ville et des hameaux. Les torons sont derrière le voile opaque et sous l'océan : aucune lueur visible."
+    sources: [t9946941-003, sp-ce56931-044]
+  - id: climat-l07
+    manque: "Structure des bords des voiles : attache à la crête, au fuseau et aux fonds, haubans, espacement des fibres."
+    elements: [voile_climatique, paroi_radiale]
+    effet: mineur
+    proposition: "Fibres visibles de près seulement ; bord renforcé de quelques mètres."
+    sources: [sn-sol-de-l-arche-132, sn-sol-de-l-arche-133]
+  - id: climat-l08
+    manque: "Quantité et saison des pluies dans chaque compartiment depuis le cloisonnement en trois."
+    elements: [atmosphere, compartiment_climatique]
+    effet: mineur
+    proposition: "Comblée par le projet : ecosysteme.pluie, d'après les qualificatifs de la carte : humide, semi-humide, semi-aride, aride, pluies d'hiver pour le méditerranéen."
+    sources: [t58487733-130, t58487733-132]
+  - id: climat-l09
+    manque: "Disposition, taille et volume total des alvéoles de l'arche de Noé."
+    elements: [arche_de_noe, moyeu]
+    effet: mineur
+    proposition: "Un million d'alvéoles dans la moitié du Moyeu, soit 600 m³ en moyenne : ordre de grandeur à afficher comme tel."
+    sources: [t57003057-029, t57003057-030]

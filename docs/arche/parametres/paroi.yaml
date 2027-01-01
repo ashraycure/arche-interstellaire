@@ -1,0 +1,1048 @@
+# Paramètres : Paroi et structure. Format : docs/projet/briefs/1.7-arbitrage.md
+# Un « rang » est une rangée de torons parallèles ; deux rangs voisins s'emboîtent en quinconce et ajoutent 0,866 diamètre.
+# « Schémas 2011 et 2017 » : coupes fs-3737252-03.png et t50363041-01.png, mises à l'échelle par le boudin de bordure
+# (23,8 m, coté sur la coupe de 2020) : 8,9 et 11,1 pixels par mètre.
+domaine: paroi
+parametres:
+  - id: paroi.materiau
+    nom: matériau de la paroi
+    element: paroi
+    valeur: "fibres végétales vivantes et bois gorgé d'eau, sur un squelette de carbone"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-11"
+    sources: [t75582952-002, t69818521-001, t66225992-003, t32529899-002, t55774363-006]
+    visuel: true
+    historique:
+      - {valeur: "deux parois végétales et, entre elles, un manteau de remblais cométaires deux fois plus épais", unite: "", date: "2005-07", sources: [sp-1063-101, sp-1063-102, fs-299666-028], note: "trois premières versions"}
+  - id: paroi.nombre_parois
+    nom: nombre de parois du corps
+    element: paroi
+    valeur: 3
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2013-03"
+    sources: [t33552392-001, sn-arche-de-gilgamesh-030, fs-3737252-012]
+    visuel: true
+    note: "Types de paroi : périmétrique (le cylindre), radiales (les deux fonds), axiale (le tunnel central)."
+  - id: paroi.densite
+    nom: masse volumique moyenne du bois de la paroi
+    element: paroi
+    valeur: 800
+    unite: kg/m³
+    confiance: source
+    etat: actuel
+    date: "2015-04"
+    sources: [t41618608-009, t8465833-016, t7798987-026]
+    note: "« Environ 1 » pour la paroi avec son eau (t19171357-008). Cellules des torons humides prises à 0,63 de 2010 à 2012 (fs-4097070-046)."
+    historique:
+      - {valeur: 1000, unite: kg/m³, date: "2005-07", sources: [fs-313833-004], note: "avec 50 % de porosité remplie d'eau"}
+      - {valeur: 700, unite: kg/m³, date: "2006-06", sources: [t8719593-008]}
+  - id: paroi.part_eau
+    nom: teneur en eau de la paroi
+    element: paroi
+    valeur: 50
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2015-09"
+    sources: [t43299857-014, fs-313833-005]
+    note: "Prise pour un calcul de capacité calorifique."
+  - id: paroi.masse_surfacique
+    nom: masse de paroi par unité de surface du sol
+    element: paroi
+    valeur: 40
+    unite: t/m²
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2022-06"
+    sources: [t66225992-002, t41618608-009]
+    formule: "{paroi.densite} * {paroi_perimetrique.epaisseur}"
+    note: "Soit 40 m d'eau ; l'auteur écrit « de l'ordre de 10 m d'eau » en 2010 (paroi-c11). Avec dix rangs de torons creux seulement : 29 t/m²."
+  - id: paroi.nombre_cellules
+    nom: nombre de cellules végétales
+    element: paroi
+    valeur: 1.0e+23
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2014-11"
+    sources: [t40103934-002]
+    note: "L'auteur l'écrit pour l'arche entière. En 2010 et 2012, 2,4e23 cellules de 200 µm de long et 20 µm de diamètre pour les seuls torons (fs-4097070-044, -045, -047)."
+    historique:
+      - {valeur: 2.4e+23, unite: "", date: "2012-07", sources: [fs-4097070-047]}
+  - id: paroi.surpression
+    nom: surpression d'air à contenir
+    element: paroi
+    valeur: 1
+    unite: bar
+    confiance: source
+    etat: actuel
+    date: "2009-02"
+    sources: [t17527523-005, t8516125-003]
+    note: "Moins en altitude, donc moins sur les parois radiales près de l'axe."
+  - id: paroi.hublots
+    nom: hublots
+    element: paroi
+    valeur: "aucun"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-11"
+    sources: [t75582952-004, t33779529-001, t27342949-025, fs-357519-005]
+    visuel: true
+    note: "On voit l'espace depuis les passerelles extérieures, atteintes à travers les peignes (t27342949-026)."
+  - id: paroi.principe_structure
+    nom: principe de structure
+    element: paroi
+    valeur: "tout travaille en tension ; la paroi ne supporte pas la compression"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-11"
+    sources: [t75582952-001, t75582952-003, t58557802-001, t49830828-009]
+  - id: paroi.tenue_sans_energie
+    nom: durée de tenue des parois sans apport d'énergie
+    element: paroi
+    valeur: 100
+    valeur_max: 200
+    unite: an
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2015-09"
+    sources: [t43299857-010]
+
+  - id: paroi_perimetrique.epaisseur
+    nom: épaisseur de la paroi, de l'océan au vide
+    element: paroi_perimetrique
+    valeur: 50
+    unite: m
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2022-06"
+    sources: [t66225992-002, fs-5752025-002, fs-5749767-004, t41618608-010, t34646183-001]
+    visuel: true
+    historique:
+      - {valeur: 100, unite: m, date: "2006-02", sources: [t7640805-022, fs-300727-015], note: "première version"}
+      - {valeur: 60, unite: m, date: "2006-05", sources: [t8525564-022], note: "« 20 ou 60 m » jusqu'en 2007 : 20 m pour les flancs, 60 m sous les continents (sp-911-037)"}
+      - {valeur: 30, unite: m, date: "2007-01", sources: [cs-40134-034], note: "égale à l'océan ; 25 m le mois suivant (sp-ce228-031) ; encore « 30 m » en 2009-02 (t17527282-031)"}
+      - {valeur: 40, unite: m, date: "2009-10", sources: [sp-1316-045], note: "les dix rangs périmétriques seuls ; « plus de 50 m » avec les bandes radiales"}
+  - id: paroi_perimetrique.rayon_interieur
+    nom: rayon de la face intérieure de la paroi, fond de l'océan
+    element: paroi_perimetrique
+    valeur: 4950
+    unite: m
+    confiance: deduit
+    etat: actuel
+    date: "2022-06"
+    sources: [t66225992-002, t42071033-049]
+    formule: "{corps.rayon} - {paroi_perimetrique.epaisseur}"
+    visuel: true
+    note: "Suppose que les 5000 m sont mesurés à la face extérieure (geometrie-q03)."
+  - id: paroi_perimetrique.nombre_rangs
+    nom: nombre de rangs de torons périmétriques
+    element: paroi_perimetrique
+    valeur: 10
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2009-10"
+    sources: [sp-1316-043, cs-111968-017, sp-1247-009]
+    visuel: true
+    note: "Neuf rangs sur la coupe de 2017, sept sur celle de 2011, non cotées (paroi-c03)."
+    historique:
+      - {valeur: 6, unite: "", date: "2006-05", sources: [t8465833-004], note: "torons de 10 m"}
+      - {valeur: 12, unite: "", date: "2008-06", sources: [sp-ce56931-028], note: "« environ 12 torons épais » ; 10 couches écrites le même mois"}
+  - id: paroi_perimetrique.epaisseur_rangs
+    nom: épaisseur des dix rangs périmétriques emboîtés
+    element: paroi_perimetrique
+    valeur: 40
+    unite: m
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2009-10"
+    sources: [sp-1316-045, cs-111968-019]
+    formule: "{toron.diametre} * (1 + ({paroi_perimetrique.nombre_rangs} - 1) * sqrt(3) / 2)"
+    note: "Le recalcul n'est juste qu'avec 4,50 m de diamètre, et non de rayon (paroi-c04)."
+  - id: paroi_perimetrique.motif
+    nom: répartition des rangs autour des deux bandes de torons radiaux
+    element: paroi_perimetrique
+    valeur: "4-2-4"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2009-10"
+    sources: [sp-1316-048, sp-1316-047, sp-1316-054]
+    visuel: true
+    note: "Lecture du projet : quatre rangs périmétriques, une bande radiale, deux rangs, une bande radiale, quatre rangs. La coupe de 2011 dessine 1-1-5 (paroi-c03)."
+  - id: paroi_perimetrique.epaisseur_bande_radiale
+    nom: épaisseur d'une bande de torons radiaux passant dans la paroi périmétrique
+    element: paroi_perimetrique
+    valeur: 8
+    unite: m
+    confiance: source
+    etat: actuel
+    date: "2009-10"
+    sources: [sp-1316-054, sp-1316-052]
+    formule: "{toron.diametre} * (1 + sqrt(3) / 2)"
+    note: "Deux rangs de torons vus en long. Un seul sur la coupe de 2011 (4,2 m mesurés)."
+  - id: paroi_perimetrique.coupe_dessin
+    nom: "coupe à dessiner, de l'espace vers l'océan : couples [couche, épaisseur en mètres]"
+    element: paroi_perimetrique
+    valeur: [["épiderme de bitume", 0.5], ["4 rangs de torons périmétriques", 16.2], ["bande de torons radiaux, suite de la paroi externe des fonds", 4.5], ["2 rangs de torons périmétriques", 8.4], ["bande de torons radiaux, suite de la paroi interne des fonds", 4.5], ["4 rangs de torons périmétriques", 16.2]]
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    date: "2022-06"
+    sources: [sp-1316-048, sp-1316-045, fs-3737252-099, t66225992-002]
+    visuel: true
+    note: "Total 50,3 m. Le nombre de rangs et le motif sont de l'auteur (2009) ; chaque bande radiale est ramenée à un toron d'épaisseur, comme sur sa coupe de 2011, pour tenir dans les 50 m qu'il donne depuis 2013. Avec ses deux bandes de 8 m, le total serait de 58 m (paroi-c02). Rayons des limites, face extérieure à 5000 m : 4999,5 ; 4983,3 ; 4978,8 ; 4970,4 ; 4965,9 ; 4949,7."
+  - id: paroi_perimetrique.disposition
+    nom: disposition des torons dans la paroi périmétrique
+    element: paroi_perimetrique
+    valeur: "en travers de l'axe, le long du périmètre ; empilement hexagonal compact, rangs en quinconce"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2017-07"
+    sources: [t50363041-017, t50363041-014, fs-4598027-013, t32528633-002, sp-1316-046]
+    visuel: true
+    note: "Vus en bout sur une coupe contenant l'axe, en long sur une coupe perpendiculaire à l'axe. Pas mesuré sur les schémas 2011 et 2017 : 4,3 m."
+  - id: paroi_perimetrique.role
+    nom: ce que porte la paroi périmétrique
+    element: paroi_perimetrique
+    valeur: "son poids, celui de l'océan et une partie de celui des torons radiaux ; elle rayonne la chaleur du corps vers l'espace"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-03"
+    sources: [t33552392-003, t33552392-004, sn-arche-de-gilgamesh-033, sp-1316-042]
+  - id: paroi_perimetrique.contrainte
+    nom: contrainte de traction dans la paroi périmétrique, poids de la paroi et de l'océan
+    element: paroi_perimetrique
+    valeur: 64
+    unite: MPa
+    confiance: deduit
+    etat: actuel
+    date: "2015-04"
+    sources: [t41618608-010, t41618608-009, t41618608-003]
+    formule: "g0 * ({paroi.densite} * {paroi_perimetrique.epaisseur} + 1000 * {ocean.profondeur}) * {corps.rayon} / {paroi_perimetrique.epaisseur}"
+    note: "Données de l'auteur (50 m de bois plein, densité 0,8, 25 m d'eau, 1 g). Il ne donne pas ce résultat. Dans les seuls dix rangs creux, 84 MPa (paroi-c12)."
+  - id: paroi_perimetrique.contrainte_air
+    nom: contrainte ajoutée par la pression de l'air
+    element: paroi_perimetrique
+    valeur: 10
+    unite: MPa
+    confiance: deduit
+    etat: actuel
+    date: "2009-02"
+    sources: [t17527523-005]
+    formule: "{paroi.surpression} * {corps.rayon} / {paroi_perimetrique.epaisseur}"
+    note: "Absente des calculs publiés de l'auteur."
+  - id: paroi_perimetrique.coefficient_securite
+    nom: coefficient de sécurité sur la résistance à la traction
+    element: paroi_perimetrique
+    valeur: 6
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2006-02"
+    sources: [t7768935-009, t7768935-010]
+    formule: "{toron.resistance_traction} / {paroi_perimetrique.contrainte}"
+    tolerance: 0.1
+    note: "Donné en 2006 pour 500 MPa ; les chiffres de 2015 (400 MPa, 50 m) retombent sur 6,3. Avec la pression de l'air : 5,4."
+    historique:
+      - {valeur: 8, unite: "", date: "2005-07", sources: [fs-305899-003]}
+
+  - id: paroi_radiale.nombre
+    nom: nombre de parois radiales, les fonds du corps
+    element: paroi_radiale
+    valeur: 2
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2011-10"
+    sources: [fs-3737252-023, cs-113884-001]
+    visuel: true
+  - id: paroi_radiale.nombre_epaisseurs
+    nom: nombre d'épaisseurs de chaque paroi radiale
+    element: paroi_radiale
+    valeur: 2
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2013-03"
+    sources: [sp-1316-049, t33552392-011]
+    visuel: true
+    note: "Une paroi externe côté vide, une paroi interne côté atmosphère, identiques (sp-1247-017)."
+  - id: paroi_radiale.nombre_rangs
+    nom: nombre de rangs de torons dans chacune des deux épaisseurs
+    element: paroi_radiale
+    valeur: 2
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2009-10"
+    sources: [sp-1316-051]
+    visuel: true
+    historique:
+      - {valeur: 3, unite: "", date: "2008-06", sources: [sp-ce56931-031], note: "schéma sp-1247-01.png, « 2 x 3 couches »"}
+  - id: paroi_radiale.epaisseur_unitaire
+    nom: épaisseur de chacune des deux épaisseurs
+    element: paroi_radiale
+    valeur: 8
+    unite: m
+    confiance: source
+    etat: actuel
+    date: "2009-10"
+    sources: [sp-1316-052]
+    formule: "{toron.diametre} * (1 + ({paroi_radiale.nombre_rangs} - 1) * sqrt(3) / 2)"
+    visuel: true
+  - id: paroi_radiale.epaisseur_totale
+    nom: épaisseur totale d'une paroi radiale, vide compris
+    element: paroi_radiale
+    valeur: 45
+    unite: m
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2009-10"
+    sources: [sp-1316-053]
+    formule: "{paroi_radiale.nombre_epaisseurs} * {paroi_radiale.epaisseur_unitaire} + {interparoi.largeur}"
+    visuel: true
+    note: "Sans l'épiderme."
+  - id: paroi_radiale.surface
+    nom: surface d'un fond, valeur de l'auteur
+    element: paroi_radiale
+    valeur: 92
+    unite: km²
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-029, t42071033-054, fs-5731417-015, t33552392-029, fs-3737252-042]
+    formule: "pi * ({corps.rayon} + {corps.rayon_col}) * sqrt(({corps.rayon} - {corps.rayon_col})**2 + {corps.profondeur_fond}**2)"
+    note: "Aire d'un tronc de cône droit (geometrie-c04)."
+  - id: paroi_radiale.surface_tracee
+    nom: surface d'un fond tel qu'il est dessiné
+    element: paroi_radiale
+    valeur: 109
+    unite: km²
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-027]
+    calcul: "Somme des troncs de cône du profil corps.profil_fond, de r = 500 à 5000 m : 109 km²."
+    visuel: true
+  - id: paroi_radiale.hauteur
+    nom: hauteur des fonds, du col au sol
+    element: paroi_radiale
+    valeur: 4500
+    unite: m
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2007-02"
+    sources: [sp-292-062, t10503624-053]
+    formule: "{corps.rayon} - {corps.rayon_col}"
+    visuel: true
+    note: "« Près de 4800 m » en 2009 (sp-1316-081), 4600 m en 2007-07 (t12062745-016). La cote r du plan, 4550 m, est tenue par corps.hauteur_moyeu."
+  - id: paroi_radiale.longueur_developpee
+    nom: longueur d'un toron radial du col au sol, en suivant le profil
+    element: paroi_radiale
+    valeur: 5750
+    unite: m
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-027]
+    calcul: "Longueur de la ligne brisée corps.profil_fond : 5752 m."
+  - id: paroi_radiale.profil
+    nom: loi du profil des fonds
+    element: paroi_radiale
+    valeur: "courbe de la corde à sauter, un sinus de Jacobi (sn), qu'un sinus classique approche très bien"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-12"
+    sources: [t58376906-001, t58376906-002, fs-4598027-009, t33552392-013, t33552392-014]
+    visuel: true
+    note: "Forme d'un drap mouillé suspendu au centre et qui traîne au sol. Ses paramètres ne sont pas donnés. Pour dessiner, prendre corps.profil_fond ; r = 5000 cos(1,471 d / 3100) s'en écarte de 300 m au plus en profondeur, et de 520 m près de la lèvre, que le sinus ne rend pas."
+    historique:
+      - {valeur: "chaînette de révolution (quasi-alysséide)", unite: "", date: "2007-02", sources: [sp-292-059, t8931802-001, t8412622-001]}
+  - id: paroi_radiale.rayon_arrondi_externe
+    nom: rayon de l'arrondi entre un fond et le cylindre, épaisseur externe
+    element: paroi_radiale
+    valeur: 40
+    unite: m
+    confiance: extrapole
+    etat: actuel
+    date: "2007-02"
+    sources: [sp-article-fr-312]
+    visuel: true
+    note: "Le dessin de 2007 (sp-article-fr-21.jpg) n'est pas coté : l'arrondi y vaut 75 px, autant que l'écart entre les deux épaisseurs du fond, qui est de 38 m d'axe en axe. Arrondi à 40 m."
+  - id: paroi_radiale.rayon_arrondi_interne
+    nom: rayon de l'arrondi entre un fond et le cylindre, épaisseur interne
+    element: paroi_radiale
+    valeur: 35
+    unite: m
+    confiance: extrapole
+    etat: actuel
+    date: "2007-02"
+    sources: [sp-article-fr-312]
+    visuel: true
+    note: "Même mesure : 70 px pour 38 m représentés par 75 px, soit 35 m."
+  - id: paroi_radiale.disposition
+    nom: disposition des torons radiaux
+    element: paroi_radiale
+    valeur: "en soleil, du col vers le sol ; aucun toron en cercle dans les fonds"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-09"
+    sources: [sp-1316-080, t10503624-072, fs-2052272-009, fs-4598027-008]
+    visuel: true
+    historique:
+      - {valeur: "douze panneaux de deux couches en chevrons à 30°", unite: "", date: "2006-05", sources: [t8465833-009, t8465833-010, t8465833-011, t8557756-001]}
+  - id: paroi_radiale.role
+    nom: ce que portent les parois radiales
+    element: paroi_radiale
+    valeur: "leur seul poids ; elles reposent sur la paroi périmétrique sans la tirer vers l'axe, assurent l'étanchéité et amènent l'eau et la chaleur depuis le centre"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4598027-006, fs-4598027-007, fs-4598027-010, t33552392-012, sp-1316-079]
+    note: "Une traction vers l'axe creuserait le sol en selle et rendrait l'océan instable (fs-4598027-012)."
+  - id: paroi_radiale.portee_equivalente
+    nom: hauteur équivalente sous pesanteur terrestre
+    element: paroi_radiale
+    valeur: 2250
+    unite: m
+    confiance: source
+    etat: actuel
+    date: "2007-02"
+    sources: [sp-292-063, t10503624-054]
+    formule: "{paroi_radiale.hauteur} / 2"
+    note: "La pesanteur croît de 0 à 1 g. L'intégrale exacte entre le col et le sol donne 2440 m."
+  - id: paroi_radiale.contrainte
+    nom: contrainte au sommet d'un toron radial pendu sous son propre poids
+    element: paroi_radiale
+    valeur: 19
+    unite: MPa
+    confiance: deduit
+    etat: actuel
+    date: "2007-02"
+    sources: [sp-292-062, sp-292-061]
+    formule: "{paroi.densite} * {corps.vitesse_angulaire}**2 * ({corps.rayon}**2 - {corps.rayon_col}**2) / 2"
+    note: "Borne : le toron est supposé vertical et entièrement suspendu. Vingt fois moins que la résistance visée."
+  - id: paroi_radiale.temperature_min
+    nom: température minimale des parois radiales, le toit froid
+    element: paroi_radiale
+    valeur: 0
+    unite: "°C"
+    precision: borne_min
+    confiance: source
+    etat: actuel
+    date: "2013-02"
+    sources: [t33454126-034]
+    note: "L'eau ne doit jamais geler dans les torons, « sinon l'arche meurt » (t34648951-014)."
+
+  - id: paroi_axiale.definition
+    nom: paroi axiale
+    element: paroi_axiale
+    valeur: "tunnel central de petit diamètre, double lui aussi, qui porte son poids et une partie de celui des parois radiales"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4595042-042, t33552392-009, t33552392-010, sn-arche-interstellaire-article-242, sp-292-048]
+    visuel: true
+    note: "Longueur et rayon : corps.longueur_col (3800 m) et corps.rayon_col (500 m). Ses torons sont dits centraux ; ils tournent autour de l'axe comme les périmétriques (t10503624-070). Son épaisseur n'est pas donnée : voir paroi_axiale.epaisseur."
+  - id: paroi_axiale.epaisseur
+    nom: épaisseur de la paroi axiale, vide compris
+    element: paroi_axiale
+    valeur: 46
+    unite: m
+    confiance: extrapole
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4595042-042]
+    formule: "{paroi_radiale.nombre_epaisseurs} * {paroi_radiale.epaisseur_unitaire} + {interparoi.largeur}"
+    visuel: true
+    note: "Même composition que les fonds qu'elle prolonge : 8 + 30 + 8 m (paroi-l05). Épiderme négligé."
+  - id: paroi_axiale.rayon_cote_air
+    nom: rayon de la face de la paroi axiale tournée vers l'atmosphère
+    element: paroi_axiale
+    valeur: 546
+    unite: m
+    confiance: extrapole
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4595042-042, sp-292-053]
+    formule: "{corps.rayon_col} + {paroi_axiale.epaisseur}"
+    visuel: true
+    note: "La face tournée vers l'axe est à 500 m (corps.rayon_col). Le fuseau solaire commence à 550 m : 4 m plus loin, tenu par les peignes de cette paroi, prolongés jusqu'à lui."
+
+  - id: interparoi.largeur
+    nom: largeur du vide entre les deux épaisseurs d'une paroi radiale
+    element: interparoi
+    valeur: 30
+    unite: m
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30748051-024, sp-1316-050, sp-1247-010, sp-ce56931-030]
+    visuel: true
+    note: "« Très exagéré » sur les schémas de fluides. Largeur constante du haut en bas. Aucun vide dans la paroi périmétrique (sp-ce56931-029)."
+  - id: interparoi.pression
+    nom: pression dans l'interparoi
+    element: interparoi
+    valeur: 0.02
+    unite: bar
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30748051-052, sp-1247-013, t12042255-005]
+    note: "Vapeur d'eau à saturation à 20 °C (0,0234 bar dans les tables)."
+  - id: interparoi.temperature
+    nom: température de la vapeur dans l'interparoi
+    element: interparoi
+    valeur: 20
+    unite: "°C"
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30748051-027, sp-1247-012, fs-1239650-016]
+
+  - id: toron.definition
+    nom: ce qu'est un toron
+    element: toron
+    valeur: "corde creuse et vivante de fibres végétales, unité de structure de la paroi ; l'eau, les sels nutritifs et la lumière circulent dans son canal central"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-007, t50362998-001, t50362998-002, t41618608-013, fs-4598135-027]
+    visuel: true
+  - id: toron.diametre
+    nom: diamètre d'un toron
+    element: toron
+    valeur: 4.5
+    unite: m
+    confiance: source
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4598135-030, sp-1316-044, cs-111968-018, t22428496-006]
+    visuel: true
+    note: "Écrit « rayon » dans trois messages, à tort (paroi-c04). Pas de 4,3 m mesuré sur les schémas 2011 et 2017. Une simulation de croissance prend 2,4 m en 2016 (paroi-c05)."
+    historique:
+      - {valeur: 10, unite: m, date: "2006-05", sources: [t8465833-002, t7721261-001]}
+      - {valeur: 5, unite: m, date: "2007-02", sources: [sp-292-032, cs-40031-024]}
+  - id: toron.diametre_canal
+    nom: diamètre du canal central, ou lumière du toron
+    element: toron
+    valeur: 1.5
+    unite: m
+    confiance: source
+    etat: actuel
+    date: "2013-06"
+    sources: [t34629892-002, sn-sol-de-l-arche-097, sn-interieur-de-l-arche-059, t11996177-003]
+    visuel: true
+    note: "Le minimum pour qu'un plongeur y circule et s'y retourne (t11996177-004)."
+    historique:
+      - {valeur: 2, unite: m, date: "2007-02", sources: [sp-292-033]}
+  - id: toron.epaisseur_bois
+    nom: épaisseur de bois autour du canal central
+    element: toron
+    valeur: 1.5
+    unite: m
+    confiance: source
+    etat: actuel
+    date: "2013-06"
+    sources: [t34629892-003, t16919731-013, sp-ce56931-016]
+    formule: "({toron.diametre} - {toron.diametre_canal}) / 2"
+    visuel: true
+  - id: toron.nombre_fibres
+    nom: nombre de fibres dans la section d'un toron
+    element: toron
+    valeur: 54
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2017-07"
+    sources: [t50363041-015, fs-4598135-070]
+    calcul: "Disques jaunes comptés sur les sections de fs-4598135-01.png (54) et par maille sur la coupe de 2017 (0,0273 disque par pixel carré x 47,6 x 42 px = 54,6)."
+    visuel: true
+    note: "Nombre pair, comme l'auteur l'exige pour que les fibres se rejoignent deux à deux (fs-4598135-032). Ce sont les « sous-unités » ou lianes, elles-mêmes faites de fibres de quelques millimètres (sp-ce56931-014)."
+    historique:
+      - {valeur: "sept groupes de six, soit 42", unite: "", date: "2013-09", sources: [fs-4598135-066, fs-4598135-067], note: "premier essai du même schéma"}
+  - id: toron.nombre_petits_canaux
+    nom: nombre de petits canaux d'eau autour du canal central
+    element: toron
+    valeur: 12
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2017-07"
+    sources: [t50363041-016, fs-4598135-070]
+    calcul: "Comptés sur les sections de fs-4598135-01.png et sur la coupe de 2017."
+    visuel: true
+    note: "Chacun est bordé de six fibres. Motif : réseau triangulaire dont la maille, de 73 places, contient 54 fibres, 12 petits canaux et un canal central à la place de 7 fibres. En comptant les places à partir du centre (pas : toron.diametre_fibre), les petits canaux sont à 3 pas dans les six directions du réseau, et à 3,46 pas dans les six directions intermédiaires. Le réseau est tourné de 5,8° par rapport à l'alignement des torons."
+  - id: toron.diametre_fibre
+    nom: diamètre d'une des 54 fibres du toron
+    element: toron
+    valeur: 0.53
+    unite: m
+    confiance: deduit
+    etat: actuel
+    date: "2017-07"
+    sources: [t50363041-015, fs-4598135-030]
+    formule: "{toron.diametre} / sqrt({toron.nombre_fibres} + {toron.nombre_petits_canaux} + 7)"
+    visuel: true
+    note: "Le canal central vaut alors trois diamètres de fibre, soit 1,6 m : cohérent avec les 1,5 m écrits."
+  - id: toron.aspect
+    nom: aspect d'un toron
+    element: toron
+    valeur: "câble torsadé : lianes de bois enroulées en hélice, serrées, noyées dans un latex noir et collant"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-09"
+    sources: [sp-1316-021, sp-1316-022, sp-1247-019, fs-4598135-027, t32529419-003]
+    visuel: true
+    note: "Couleurs des schémas de l'auteur : bois #CC6600 en coupe et #D08B00 en long, veiné de #993300 (2008) ; fibres #FFCC00 (2011 à 2017) ; eau #BBE0E3 ; liseré vert chlorophyllien #99CC00 autour du canal ; latex noir."
+  - id: toron.croissance
+    nom: sens de croissance d'un toron
+    element: toron
+    valeur: "du canal vers l'extérieur, à l'inverse d'un arbre : l'assise vivante et photosynthétique borde le canal, le bois mort est repoussé vers le dehors"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2017-07"
+    sources: [t50362998-003, t50362998-004, t44688822-006, t44688822-007, t44688822-008]
+    visuel: true
+    note: "Un chevelu de racines vertes pend dans le canal (t50362998-005, sp-ce56931-015)."
+  - id: toron.assemblage
+    nom: façon dont les torons se raccordent
+    element: toron
+    valeur: "segments droits, tendus d'un peigne à l'autre ; à chaque bout, les fibres font une boucle autour d'un cavalier de carbone"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4598135-024, fs-4598135-028, fs-4598135-029, fs-4598135-031, t33436839-008]
+    visuel: true
+    note: "L'auteur dit n'avoir pas de schéma satisfaisant de l'arrimage (fs-4598135-033)."
+    historique:
+      - {valeur: "torons d'un seul tenant sur les 31 km du périmètre", unite: "", date: "2006-05", sources: [t8516125-008]}
+      - {valeur: "torons en boucles fermées de 1 km autour des cavaliers", unite: "", date: "2008-11", sources: [cs-111968-026, cs-111968-028]}
+  - id: toron.nombre_boucles
+    nom: nombre de torons élémentaires dans l'ensemble des parois
+    element: toron
+    valeur: 2500000
+    unite: ""
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2012-07"
+    sources: [fs-4097070-056, fs-3740343-035, t23108248-018]
+    note: "« Boucles toroniques » : compte fait avant l'abandon des boucles. Le recalcul donne 3,6 millions de segments (paroi-c08)."
+  - id: toron.trajet_vers_peigne
+    nom: distance à parcourir dans un toron pour atteindre un peigne
+    element: toron
+    valeur: 100
+    unite: m
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2012-07"
+    sources: [fs-4097070-060, fs-3740343-039, t23108248-022]
+    formule: "{peigne.espacement_perimetrique} / 2"
+    tolerance: 0.15
+  - id: toron.longueur_cumulee
+    nom: longueur totale des torons mis bout à bout
+    element: toron
+    valeur: 860000
+    unite: km
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2013-09"
+    sources: [sp-1316-043, sp-1316-051, fs-4598135-030]
+    formule: "{paroi_perimetrique.nombre_rangs} * {corps.longueur} / {toron.diametre} * 2 * pi * {corps.rayon} + 2 * {paroi_radiale.nombre_epaisseurs} * {paroi_radiale.nombre_rangs} * {paroi_radiale.surface} / {toron.diametre}"
+    note: "Vingt et un tours de la Terre. Sans les bandes radiales qui courent sous l'océan."
+    historique:
+      - {valeur: 280000, unite: km, date: "2006-05", sources: [t8465833-015], note: "torons de 10 m : 141 000 km périmétriques et 139 000 km radiaux ; paroi-c13"}
+  - id: toron.torons_par_rang
+    nom: nombre de torons côte à côte dans un rang, d'un bout à l'autre du corps
+    element: toron
+    valeur: 2220
+    unite: ""
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4598135-030]
+    formule: "{corps.longueur} / {toron.diametre}"
+    visuel: true
+    historique:
+      - {valeur: 4500, unite: "", date: "2006-05", sources: [t8465833-007], note: "pour six rangs de torons de 10 m"}
+  - id: toron.pression_max
+    nom: pression maximale de l'eau dans les torons, au niveau du sol
+    element: toron
+    valeur: 250
+    unite: bar
+    confiance: source
+    etat: actuel
+    date: "2013-06"
+    sources: [t34652488-009, t34646183-005, fs-4536149-024, sn-sol-de-l-arche-099]
+    formule: "1000 * g0 * {corps.rayon} / 2"
+    note: "Nulle au niveau du Moyeu. La pesanteur croît de 0 à 1 g, d'où 2500 m d'eau équivalents."
+  - id: toron.vitesse_eau
+    nom: vitesse de l'eau dans le canal
+    element: toron
+    valeur: 0.002
+    unite: m/s
+    precision: arrondie
+    confiance: source
+    etat: ancien
+    date: "2007-07"
+    sources: [t11996177-012]
+    note: "État de 2007 ; l'auteur donne 1 cm/s en 2012 et 2013, voir energie-c04. Limite de l'écoulement laminaire (Reynolds 3000), pour 12 000 torons en service. Le transit du sol au Moyeu prend près d'un mois. La perte de charge (0,14 Pa par toron) et la puissance (6 W en tout) sont justes."
+  - id: toron.sels_nutritifs
+    nom: teneur de l'eau des torons en sels nutritifs NPK
+    element: toron
+    valeur: 2
+    unite: kg/m³
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30748051-021, t40316845-012]
+    note: "Liquide de type Knop, 2 grammes par litre. Ces sels nourrissent les fibres et rendent l'eau conductrice, donc pompable sans pièce mobile (fs-3737342-023)."
+    historique:
+      - {valeur: 10, unite: kg/m³, date: "2011-10", sources: [fs-3737342-021], note: "environ 10 g par litre"}
+  - id: toron.eclairage
+    nom: éclairage du canal des torons
+    element: toron
+    valeur: "un faisceau de fibres optiques à diffuseurs, tendu dans l'axe, allumé quand il fait nuit dans l'arche"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-02"
+    sources: [t33436839-004, sp-1316-069, sp-1316-036, sn-sol-de-l-arche-101]
+    visuel: true
+    note: "Pendant la croissance seulement, une simulation prend 300 W/m² à 640 nm (t47933709-002, -003)."
+  - id: toron.faune
+    nom: vie dans le canal des torons
+    element: toron
+    valeur: "plancton, vers, crustacés, mollusques et poissons"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-03"
+    sources: [sp-1316-064, cs-111968-031, t33592209-008]
+    visuel: true
+  - id: toron.cloisonnement
+    nom: cloisonnement des torons
+    element: toron
+    valeur: "chaque toron a son propre circuit d'eau ; un toron malade est vidé, brûlé dans un manchon étanche, puis ressemé"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2016-02"
+    sources: [t44691368-002, t44691368-008, t44691368-009, t44691368-010, fs-4598135-019]
+  - id: toron.resistance_traction
+    nom: résistance à la traction exigée des torons
+    element: toron
+    valeur: 400
+    unite: MPa
+    precision: borne_min
+    confiance: source
+    etat: actuel
+    date: "2016-02"
+    sources: [t44688822-003]
+    formule: "{toron.facteur_resistance} * 100e6"
+    note: "Quatre fois un bois moyen (100 MPa)."
+    historique:
+      - {valeur: 5000, unite: MPa, date: "2005-07", sources: [fs-305899-002, fs-313833-003], note: "cinq fois la fibre de carbone à masse égale, écrit l'auteur"}
+      - {valeur: 500, unite: MPa, date: "2006-02", sources: [t7768935-010], note: "avec un coefficient de sécurité de 6"}
+      - {valeur: 100, unite: MPa, date: "2006-06", sources: [t8719593-009], note: "hypothèse d'un calcul"}
+  - id: toron.facteur_resistance
+    nom: gain de résistance à obtenir par rapport au bois
+    element: toron
+    valeur: 4
+    unite: ""
+    precision: borne_min
+    confiance: source
+    etat: actuel
+    date: "2016-11"
+    sources: [fs-5733187-003, t41618608-010]
+
+  - id: epiderme.epaisseur
+    nom: épaisseur de l'épiderme
+    element: epiderme
+    valeur: 0.5
+    unite: m
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2013-06"
+    sources: [t34629892-007, t34648951-008, t16931551-014]
+    visuel: true
+    note: "« Quelques dizaines de centimètres » en 2015 (t42071033-008). Provisoire, voir paroi-c06."
+    historique:
+      - {valeur: 1, unite: m, date: "2005-07", sources: [fs-300727-034], note: "premier calcul thermique"}
+      - {valeur: 80, unite: cm, date: "2009-02", sources: [t17527282-028, t7798987-033, fs-303691-040], note: "valeur constante de 2005 à 2009, encore lisible sur le vieux schéma republié en 2015"}
+  - id: epiderme.materiau
+    nom: matériau de l'épiderme
+    element: epiderme
+    valeur: "bitume végétal : cellules mortes dans un latex très visqueux, à très longues chaînes, qui ne s'évapore presque pas"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2023-12"
+    sources: [t69818521-002, t55774363-009, t50362998-006, t49841064-003, t34652488-005]
+    visuel: true
+    note: "Il coule de lui-même dans les petites fissures (sp-1316-007) et durcit sous le rayonnement cosmique (sp-1316-032)."
+  - id: epiderme.couleur
+    nom: couleur du corps vu de l'espace
+    element: epiderme
+    valeur: "noir mat, grenu"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2016-11"
+    sources: [fs-5744621-027, sp-867-005, cs-113885-003, t16839090-002]
+    visuel: true
+    note: "Teinte du rendu de 2016 : #1C1C1E. Vert olive très sombre, #2E341A, sur les rendus de 2008 et de 2015 (paroi-c10). Le corps se fond dans le noir de l'espace (t16839090-004)."
+  - id: epiderme.emissivite
+    nom: émissivité de l'épiderme
+    element: epiderme
+    valeur: 1
+    unite: ""
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2016-11"
+    sources: [fs-5744621-026, pdf-t43183187-01-170]
+    note: "Corps noir, pour rayonner au mieux."
+    historique:
+      - {valeur: 0.9, unite: "", date: "2013-03", sources: [t33552392-006, fs-3737252-018]}
+  - id: epiderme.temperature
+    nom: température de l'épiderme
+    element: epiderme
+    valeur: 15
+    unite: "°C"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t56979229-006, t53454518-007]
+    note: "Pour 200 GW évacués par le cylindre et les fonds (corps.puissance_rayonnee). Les 8 °C de 2013 vont avec 100 GW, 314 km² et une émissivité de 0,9 : recalcul juste, 7,9 °C."
+    historique:
+      - {valeur: 13, unite: "°C", date: "2007-01", sources: [cs-40134-009, sp-1316-074], note: "redit en 2009-10"}
+      - {valeur: 10, unite: "°C", date: "2008-06", sources: [t15250265-001, t7798987-034]}
+      - {valeur: 8, unite: "°C", date: "2013-03", sources: [t33552392-007, fs-3737252-019]}
+      - {valeur: 1, unite: "°C", date: "2015-05", sources: [t42070447-010], note: "pour 100 GW ; voir paroi-c09"}
+  - id: epiderme.relief
+    nom: relief de la face extérieure
+    element: epiderme
+    valeur: "surface festonnée, en bourrelets parallèles de la largeur d'un toron"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4598135-097, t32528633-024, t42071033-037]
+    visuel: true
+    note: "Sur le cylindre, les bourrelets font le tour du corps, au pas de 4,5 m ; sur les fonds, ils rayonnent. Déduit de la direction des torons."
+    historique:
+      - {valeur: "sculptures de 10 m à flancs inclinés de 45°, comme un pneu", unite: "", date: "2005-07", sources: [fs-309411-002, fs-309411-003, fs-309411-004], note: "envisagé ; reprise en 2007 sous forme de rainures sur les flancs (sp-290-017, sp-290-018)"}
+
+  - id: peigne.definition
+    nom: ce qu'est un peigne
+    element: peigne
+    valeur: "mur creux de carbone, en travers des torons, garni de cavaliers où s'accrochent leurs fibres ; il amène l'eau et la lumière, échange la chaleur et laisse passer les techniciens"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4598135-007, fs-4598135-039, fs-4598135-017, fs-4598135-018, fs-3737342-018]
+    visuel: true
+    note: "Le mur creux est encore une idée de travail en 2013. Radiateurs d'aluminium solidaires des peignes (fs-3737342-020). Vannes entre faisceaux en 2008 (t16918106-037), écartées en 2016 (paroi-c18)."
+  - id: peigne.espacement_perimetrique
+    nom: distance entre deux peignes de la paroi périmétrique
+    element: peigne
+    valeur: 220
+    unite: m
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2010-05"
+    sources: [t22428496-002]
+    condition: paroi périmétrique
+    visuel: true
+    note: "Mesurée le long du périmètre."
+    historique:
+      - {valeur: 520, unite: m, date: "2007-02", sources: [sp-292-075, cs-40031-064], note: "60 secteurs, 60 peignes ; « 500 m » encore en 2009-10 (sp-1316-060)"}
+  - id: peigne.espacement_radial
+    nom: distance entre deux peignes des parois radiales
+    element: peigne
+    valeur: 375
+    unite: m
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2010-05"
+    sources: [t22428496-003, t22428496-004]
+    condition: parois radiales
+    visuel: true
+    note: "Plus espacés parce que ces parois sont moins chargées. Mesurée le long du profil, du col au sol."
+  - id: peigne.nombre_perimetrique
+    nom: nombre de peignes sur le tour du corps
+    element: peigne
+    valeur: 144
+    unite: ""
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2010-05"
+    sources: [t22428496-002]
+    formule: "2 * pi * {corps.rayon} / {peigne.espacement_perimetrique}"
+    visuel: true
+    note: "Le calcul donne 142,8 ; arrondi à 144, multiple de 12 (arche.symetrie). Chaque peigne est parallèle à l'axe et court a priori sur les 10 km (t16920902-028)."
+    historique:
+      - {valeur: 60, unite: "", date: "2009-10", sources: [sp-1316-057, cs-111968-024]}
+  - id: peigne.nombre_radial
+    nom: nombre d'étages de peignes sur une paroi radiale
+    element: peigne
+    valeur: 15
+    unite: ""
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2010-05"
+    sources: [t22428496-003]
+    formule: "{paroi_radiale.longueur_developpee} / {peigne.espacement_radial}"
+    visuel: true
+    note: "Anneaux concentriques autour de l'axe (t16920902-029)."
+    historique:
+      - {valeur: 24, unite: "", date: "2009-10", sources: [sp-1316-082, t16918106-043]}
+
+  - id: peigne.epaisseur
+    nom: épaisseur du mur que forme un peigne, dans le sens des torons
+    element: peigne
+    valeur: 4.5
+    unite: m
+    confiance: extrapole
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4598135-039]
+    formule: "{toron.diametre}"
+    visuel: true
+    note: "L'auteur dit seulement : un mur creux, contourné, où l'on circule. Une galerie de 2 m entre deux faces de 1,25 m qui portent les cavaliers."
+  - id: peigne.hauteur_perimetrique
+    nom: hauteur d'un peigne de la paroi périmétrique, dans l'épaisseur de la paroi
+    element: peigne
+    valeur: 50
+    unite: m
+    confiance: extrapole
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4598135-039, t27342949-026]
+    formule: "{paroi_perimetrique.epaisseur}"
+    visuel: true
+    note: "Toute l'épaisseur, puisqu'on traverse la paroi par les peignes. Un niveau de galerie par rang de torons, soit un plancher tous les 3,9 m."
+  - id: peigne.hauteur_radiale
+    nom: hauteur d'un peigne des parois radiales, dans l'épaisseur de la paroi
+    element: peigne
+    valeur: 46
+    unite: m
+    confiance: extrapole
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4598135-039, t16918106-043]
+    formule: "{paroi_radiale.nombre_epaisseurs} * {paroi_radiale.epaisseur_unitaire} + {interparoi.largeur}"
+    visuel: true
+    note: "Traverse le vide et tient les deux épaisseurs à distance (paroi-l03)."
+  - id: peigne.cavaliers_par_toron
+    nom: nombre de cavaliers au bout d'un toron
+    element: cavalier
+    valeur: 27
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4598135-032, fs-4598135-076]
+    formule: "{toron.nombre_fibres} / 2"
+    visuel: true
+    note: "Une fibre tourne autour d'un cavalier et revient former une autre fibre : un cavalier pour deux fibres. Le schéma de 2013 numérote de 1 à 27 les capsules d'un toron."
+
+  - id: structure_carbone.materiau
+    nom: matériau de la partie non vivante
+    element: structure_carbone
+    valeur: "nappes de fibre de carbone enroulées ou superposées, tirées de méthane"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-06"
+    sources: [t60093543-002, t57003057-017, fs-5459997-023, t41631265-018, fs-4537064-046]
+    visuel: true
+    note: "Toute structure solide non végétale est en carbone, sauf le palier de poussée. Dans la paroi : peignes, tubes et cavaliers (t32529899-003 à -005)."
+  - id: structure_carbone.doublage_torons
+    nom: part de la charge reprise par un câble de carbone doublant chaque toron
+    element: structure_carbone
+    valeur: 50
+    unite: "%"
+    confiance: source
+    etat: envisage
+    date: "2015-04"
+    sources: [t41618608-015, t41618608-014, t41618608-016]
+    note: "Soit 200 MPa sur 400 ; le câble pourrait tenir le double. Piste, jamais reprise ensuite."
+
+  - id: sas.moyeu
+    nom: sas du col
+    element: sas
+    valeur: "un sas de très grande dimension dans la paroi, au droit du Moyeu, pour faire entrer les plates-formes"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2016-11"
+    sources: [fs-5744626-047, t44357407-048]
+    visuel: true
+  - id: sas.toron
+    nom: accès d'un toron
+    element: sas
+    valeur: "fenêtre ronde au contact du cavalier, précédée d'un sas ; on y entre en scaphandre"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2009-10"
+    sources: [sp-1316-066, sp-1316-067, sp-1316-068]
+    visuel: true
+
+  - id: bots_arachneens.masse
+    nom: masse d'un robot d'inspection de l'épiderme
+    element: bots_arachneens
+    valeur: 10
+    unite: kg
+    precision: borne_max
+    confiance: source
+    etat: envisage
+    date: "2008-03"
+    sources: [t14272236-013, t14272236-010, t14272236-012]
+    visuel: true
+    note: "« Bots arachnéens » : nom proposé par un participant, Schimz, adopté par l'auteur. Ils s'agrippent sous la paroi, comme à un plafond, la pesanteur tendant à les en arracher (sp-1153-014)."

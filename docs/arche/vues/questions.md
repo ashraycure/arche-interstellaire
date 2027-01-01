@@ -1,0 +1,676 @@
+<!-- généré par outils/documentation/generer_vues.py : ne pas modifier à la main -->
+
+# Questions ouvertes
+
+Ce que les sources ne tranchent pas. « Pour l'auteur » : lui seul peut répondre. « Pour le projet » : choix de représentation. Tiré de `docs/arche/registres/`.
+
+## Géométrie, dimensions, rotation et gravité
+
+### geometrie-q01 (pour l'auteur)
+
+**La longueur hors tout de 18 000 m, encore écrite en 2026, est-elle un reste du plan à mât unique de 2013 ? Le mât actuel fait-il environ 25 km ?**
+
+Fixe la longueur du mât et la position de la sphère des métaux et des haubans. Sans réponse, on dessine 25 000 m, comme sur les plans, et on signale l'écart avec la cote.
+
+- 25 km, comme dessiné
+- 24 km, deux mâts de 12 km
+- 18 km, et le dessin est à refaire
+
+Sources : t55774363-022, t55774363-055, t74653641-098
+
+### geometrie-q02 (pour l'auteur)
+
+**Dans quel sens le corps tourne-t-il, vu de la poupe ?**
+
+Sens de l'animation, et position de l'est et de l'ouest sur les cartes de l'intérieur. Les coupes montrent une flèche antihoraire sans dire de quel bout on regarde. Le schéma climatique de 2020 et la carte conduisent à un sens antihoraire vu de poupe, le sol avançant vers l'est.
+
+Sources : fs-1797770-027, fs-5744623-012, fs-3737252-116
+
+### geometrie-q05 (pour l'auteur)
+
+**Quelle largeur a le vide entre le Moyeu et le corps, et par quoi le Moyeu est-il tenu et relié au corps ?**
+
+Raccord visible depuis l'intérieur comme depuis le mât, et passage des habitants entre le Moyeu et le sol. Sans réponse, vide de 50 m et liaisons à inventer.
+
+Sources : fs-5744626-046, fs-3934122-042, fs-3934122-043
+
+### geometrie-q06 (pour l'auteur)
+
+**Les rectangles turquoise de 1170 m dessinés autour du mât en 2019 sont-ils le Moyeu, et faut-il les porter aux 3000 m donnés cinq mois plus tard ?**
+
+Taille du Moyeu sur la coupe. Le texte de 2019-07 étant plus récent et plus précis, on dessine 3000 m.
+
+Sources : t55774363-036, t57003057-004
+
+## Paroi et structure
+
+### paroi-q01 (pour l'auteur)
+
+**Comment sont rangées les couches de la paroi sous l'océan ? Combien de rangs de torons périmétriques, et où passent les torons radiaux ?**
+
+Fixe la coupe éclatée de la paroi. Sans réponse, dix rangs en 4-2-4 séparés par deux bandes radiales, 50 m en tout.
+
+- 4-2-4, comme écrit en 2009
+- 1-1-5 ou davantage à l'extérieur, comme dessiné en 2011
+- neuf rangs sans torons radiaux, comme dessiné en 2017
+
+Sources : sp-1316-048, fs-3737252-099, t50363041-014
+
+### paroi-q02 (pour l'auteur)
+
+**Les torons radiaux courent-ils sous l'océan sur toute la longueur du corps, ou s'arrêtent-ils à quelque distance des fonds ?**
+
+Change la coupe du milieu du corps, et ajoute environ 1,8 Gt s'ils vont d'un fond à l'autre. La coupe de 2007 les prolonge jusqu'au bord du dessin ; celle de 2017 n'en montre pas. À défaut, on les fait courir partout.
+
+- d'un fond à l'autre
+- sur une bande près de chaque fond
+
+Sources : sp-article-fr-312, t32528633-005, t50363041-014
+
+### paroi-q03 (pour l'auteur)
+
+**Un toron fait-il toujours 4,5 m de diamètre, ou 2,4 m comme dans la simulation de croissance de 2016 ? Et quelle est sa longueur, 100 ou 220 m ?**
+
+Taille des bourrelets visibles sur la coque, nombre de rangs dans 50 m, nombre de peignes. À défaut, 4,5 m et 220 m.
+
+Sources : fs-4598135-030, t47933709-011, t47933709-012, t22428496-002
+
+### paroi-q04 (pour l'auteur)
+
+**Le calcul de la tension des parois annoncé en août 2019 peut-il être retrouvé ? Quelle contrainte et quelle épaisseur donne-t-il ?**
+
+L'auteur dit y être « enfin parvenu » et que cette tension dimensionne toute la masse. Aucun résultat n'est publié. À défaut, on affiche notre recalcul de 64 MPa sur les données de 2015.
+
+Sources : t57292985-002
+
+### paroi-q05 (pour l'auteur)
+
+**Que devient le nombre de torons radiaux entre le col et le sol, où le tour est dix fois plus grand ?**
+
+Des torons de diamètre constant ne peuvent couvrir les deux. L'auteur envisage en 2008 plus de couches au centre qu'au bord, mais ne donne que deux rangs. À défaut, deux rangs partout, et de nouveaux torons insérés à chaque étage de peignes.
+
+- plus de rangs près du col
+- torons ajoutés à chaque peigne
+- torons plus fins près du col
+
+Sources : cs-113926-002, cs-113926-004, cs-40031-020
+
+### paroi-q06 (pour l'auteur)
+
+**Quelle épaisseur a l'épiderme, 50 cm ou 80 cm ?**
+
+Peu visible sur la représentation, mais l'épaisseur commande l'évacuation de la chaleur. À défaut, 50 cm.
+
+Sources : t34648951-009, t17527282-028, t42071033-008
+
+### paroi-q08 (pour l'auteur)
+
+**La coque pousse-t-elle à partir d'une seule souche, ou de plusieurs souches génétiquement différentes ?**
+
+Sans effet sur le dessin, mais décide de la réponse aux maladies. À défaut, plusieurs souches.
+
+- plusieurs souches mêlées, comme en 2007
+- un seul clone, comme écrit en 2014
+
+Sources : t10503624-024, t40103934-011
+
+## Sol, océan, plates-formes et cours d'eau
+
+### sol-q01 (pour l'auteur)
+
+**Le sud de la carte est-il bien du côté de la corolle, et l'arche tourne-t-elle vers l'est ?**
+
+Fixe la main de tout le modèle : une erreur mettrait la carte en miroir ou à l'envers par rapport au vaisseau. Sans réponse, on suit la déduction tirée de la vue de trois quarts, qu'un récit confirme.
+
+- sud à la corolle, rotation vers l'est (déduit)
+- nord à la corolle
+
+### sol-q02 (pour l'auteur)
+
+**Comment l'Euphrate, l'océan et les hexagones mobiles franchissent-ils les reliefs et les voiles de 120° est et 120° ouest ?**
+
+La carte arrête le fleuve au pied des reliefs et le reprend derrière ; la ville est dite capable d'aller d'un bout à l'autre de l'arche. Sans réponse, le projet retient une voûte sous chaque relief pour le fleuve et les cabines (relief.passages_fleuve) ; l'océan communique par-dessous, dans les 5 m d'eau laissés sous les plates-formes ; la ville et les îlots restent dans leur compartiment.
+
+- passage voûté sous le relief
+- écluse ou porte dans le relief
+- déplacement limité à chaque compartiment
+
+Sources : t58487733-084, fs-4556507-018, fs-1010703-016
+
+### sol-q05 (pour l'auteur)
+
+**Quelle est la largeur des reliefs à la base, 1 650 m ou 720 m ?**
+
+Change la silhouette des trois crêtes, seuls reliefs de l'arche, et les pentes habitables. Sans réponse : 1 650 m.
+
+## Climat, écosystème et éclairage
+
+### climat-q01 (pour l'auteur)
+
+**Quelles sont aujourd'hui la longueur et l'épaisseur du fuseau solaire : 1 200 m (dernier texte) ou 2 800 m (plans de 2015 et 2019) ?**
+
+C'est l'objet le plus visible de l'intérieur. La réponse change son étendue dans le ciel de 15 à 35° et sa brillance d'un facteur deux. Sans réponse : 2 800 m.
+
+- 1 200 m
+- 2 800 m, comme sur le plan
+- toute la longueur du col, 3 800 m
+
+Sources : sn-anneau-solaire-009, t55774363-035
+
+### climat-q02 (pour l'auteur)
+
+**La pluie se forme-t-elle seule dans l'air de l'arche, ou est-elle versée par un dispositif, et lequel ?**
+
+Décide si l'on montre de vrais nuages de pluie, une pluie qui tombe des voiles et des fonds, ou des rampes. L'auteur disait encore en 2019 ne pas savoir s'il peut pleuvoir ; en 2020 il cite « un système de précipitation ». Sans réponse : nuages et pluie dessinés en 2020.
+
+- pluie naturelle, condensée sur le voile du ciel réfrigéré
+- eau condensée dans la double paroi et relâchée en hauteur
+- les deux
+
+Sources : t58053251-081, t60093543-011, fs-2541886-002, fs-2541886-004
+
+### climat-q03 (pour l'auteur)
+
+**Quelles sont les températures et les saisons de chaque compartiment ?**
+
+Seules valeurs écrites : 30, 10 et -10 °C, en 2008, pour une arche sans cloison. Décide de la neige, de la brume, des couleurs d'automne.
+
+Sources : fs-1797770-008, fs-1797770-009, fs-1797770-010
+
+### climat-q04 (pour l'auteur)
+
+**La tente froide est-elle un toit de 600 à 700 m de haut, et comment le fleuve, l'océan et les gens la traversent-ils ?**
+
+Hauteur lue sur un schéma. La carte fait passer l'Euphrate dessous, le texte de 2020 dit « à côté ». Un récit met un tunnel transparent sur le fleuve. Sans réponse : toit de 650 m, fleuve dessous.
+
+- toit haut, comme sur la section
+- tente basse, tendue près du sol
+
+Sources : t58487733-021, t58487733-046, t30580989-022, t30580989-023
+
+### climat-q07 (pour l'auteur)
+
+**Les voiles s'attachent-ils au fuseau lui-même, au col, ou à un support entre les deux ?**
+
+La section les fait toucher l'anneau jaune ; la carte leur donne 3 800 m en haut, plus que le fuseau. L'attache coupe la mosaïque lumineuse. Sans réponse : ligne d'attache sur le fuseau, prolongée sur le col.
+
+Sources : t58487733-036, t58487733-143
+
+## Propulsion, corolle, mât, palier et haubans
+
+### propulsion-q01 (pour l'auteur)
+
+**Quelle taille ont les « boules de neige », et à quel rythme la corolle tire-t-elle ? Tous les pétales sont-ils allumés en même temps ?**
+
+C'est l'aspect le plus voyant de l'arche en marche. Avec des boules de 10 m, on verrait un éclair isolé toutes les 18 s quelque part sur la corolle ; avec une quinzaine de kilos par grand hexagone et par seconde, un scintillement continu. Sans réponse, le projet montre une mosaïque qui scintille, comme sur les rendus de 2008, et le dit extrapolé.
+
+- boules de 10 m, tirs rares et énormes
+- petites boules, scintillement continu de toute la corolle
+
+Sources : t56725817-018, t75539719-003, t55913254-006
+
+### propulsion-q02 (pour l'auteur)
+
+**Avec la propulsion pulsée, combien d'alvéoles la corolle porte-t-elle : les 1728 grands hexagones, ou toujours environ 100 000 moteurs ?**
+
+Fixe le grain visible des pétales : hexagones de 370 m ou de 50 m. Sans réponse, on dessine les deux niveaux, l'un dans l'autre.
+
+- 1728 alvéoles de 370 m
+- 93 312 moteurs de 50 m, groupés par 54
+- un autre nombre
+
+Sources : t55913254-006, cs-90077-005
+
+### propulsion-q03 (pour l'auteur)
+
+**Pour freiner, la corolle bascule-t-elle d'un bloc par les câbles, comme en 2017, ou démonte-t-on les moteurs pour les remonter en proue, comme sur le schéma ?**
+
+Décide de l'animation la plus spectaculaire de la visite. Sans réponse, l'application montre le retournement par câbles, pétale par pétale, et mentionne l'autre version.
+
+- retournement d'un bloc, sans démonter
+- démontage et remontage des moteurs
+- pétale par pétale
+
+Sources : t49830828-006, t74653641-078
+
+### propulsion-q04 (pour l'auteur)
+
+**Où est aujourd'hui le palier de poussée : au centre du corps, au centre de gravité ou à la proue ? Et que sont le « palier porteur » et le « palier de butée » du plan de 2015 ?**
+
+Au centre du corps, l'arche serait poussée 6300 m derrière son centre de gravité au départ, ce que l'auteur jugeait instable en 2013. La réponse déplace le palier, la jonction des fuseaux et la cage. Sans réponse, on suit les plans.
+
+Sources : fs-4595086-001, fs-4595978-002, t43293132-019
+
+### propulsion-q05 (pour l'auteur)
+
+**De combien le mât peut-il s'incliner aujourd'hui, 10° ou 3° ?**
+
+Amplitude de la manœuvre d'évitement et place à laisser autour du mât. Le Moyeu de 2019 est trop étroit pour 10°.
+
+- 10°
+- 3°
+- une autre valeur
+
+Sources : fs-4595042-003, fs-4597112-002
+
+### propulsion-q06 (pour l'auteur)
+
+**Les pétales étant inclinés à 30° de l'axe, les alvéoles éjectent-elles droit vers l'arrière, en biais par rapport au pétale, ou perpendiculairement à lui ?**
+
+Perpendiculaires au pétale, les jets partiraient à 60° de l'axe et la moitié de la poussée utile serait perdue. Tous les schémas montrent une éjection vers l'arrière. Sans réponse, jets parallèles à l'axe et alvéoles en marches d'escalier.
+
+- parallèles à l'axe
+- perpendiculaires au pétale
+- la corolle s'ouvre à plat en marche
+
+Sources : t42071033-063, sp-686-022
+
+## Carburant, fusion et bilan de masse
+
+### carburant-q01 (pour l'auteur)
+
+**Le bore 10 qui capture un neutron thermique donne surtout du lithium 7 et un noyau d'hélium, pas du bore 11. D'où viendrait alors le carburant du freinage ?**
+
+La section efficace de 3840 barns citée par l'auteur est celle de cette réaction ; la capture simple qui produit du bore 11 est plusieurs milliers de fois plus rare (remarque du projet, physique générale, hors sources). Si l'objection tient, les 3,2 Gt de bore 11 surgénéré n'existent pas et il faut embarquer environ 2,6 Gt de bore 11. Sans réponse, le projet présente l'idée comme une piste.
+
+- embarquer le bore 11 du freinage
+- brûler le lithium 7 produit
+- autre idée
+
+Sources : t74653641-018, t74653641-032
+
+### carburant-q02 (pour l'auteur)
+
+**Quelle teneur en deutérium la glace embarquée a-t-elle, et l'enrichissement se fait-il avant le départ ?**
+
+Le calcul du projet donne 2,7 % de deutérium dans l'hydrogène, 270 fois la teneur naturelle, soit le deutérium de 100 000 Gt de glace. C'est un dixième de l'astéroïde de 10¹⁸ kg des schémas de 2019 et 2022, mais dix fois celui de 10¹⁶ kg des schémas antérieurs. Sans réponse, la valeur reste déduite.
+
+Sources : t70023496-007, t73867083-020
+
+### carburant-q03 (pour l'auteur)
+
+**Le jeu 20 + 380 Gt, calculé pour du bore 11, est-il à revoir avec le deutérium, les 2,9 Gt de bore 10 et le bouclier d'eau borée ?**
+
+Les masses, vitesses et puissances du schéma restent cohérentes quel que soit le combustible, et l'auteur a republié le schéma tel quel en 2026. Le projet garde donc 400 Gt. Une révision déplacerait tout le bilan.
+
+- inchangé
+- à recalculer
+
+Sources : t74653641-035, t74653641-037
+
+### carburant-q04 (pour l'auteur)
+
+**Les 20 Gt comprennent-elles la corolle, le mât, les câbles et le bouclier d'eau ?**
+
+Paroi, océan, atmosphère et Moyeu suffisent à faire 20 Gt. Le bâti de 3,1 Gt (2011) inclut le mât et la câblerie, mais aucune masse de moteurs ni de corolle n'est donnée depuis 2006. S'y ajoutent les 2,9 Gt de bore 10, un septième des 20 Gt. Sans réponse, le projet n'affiche pas de masse pour ces pièces.
+
+## Énergie de bord et évacuation de la chaleur
+
+### energie-q01 (pour l'auteur)
+
+**Les radiateurs couvrent-ils presque tout le cylindre, ou une partie seulement ? Et sont-ils les passerelles elles-mêmes, ou des panneaux posés entre elles ?**
+
+Change l'aspect de tout l'extérieur : écorce noire et festonnée, cerclée de passerelles, ou peau de métal. Sans réponse, on dessine l'écorce noire et des passerelles tous les 100 m, en signalant qu'elles ne suffisent pas à évacuer la chaleur.
+
+- écorce noire et passerelles tous les 100 m
+- panneaux de métal sur la plus grande partie du cylindre
+
+Sources : t53453313-002, t58358962-006, t34648951-010
+
+### energie-q02 (pour l'auteur)
+
+**Quelle réaction les centrales de bord brûlent-elles depuis que la propulsion est au deutérium ?**
+
+Le deutérium dégage des neutrons, au milieu du Moyeu habité ; le bore 11 n'en dégage pas mais ne serait produit qu'en route (2026). Sans réponse, on garde la réaction sans neutrons de 2018.
+
+- proton et bore 11
+- deutérium, avec une protection contre les neutrons
+
+Sources : t53558015-002, t53558015-004
+
+### energie-q03 (pour l'auteur)
+
+**Le bilan thermique est-il de 100 GW ou de 200 GW, et les fonds du corps participent-ils au rayonnement ?**
+
+Décide de la température de surface, 1, 15 ou 52 °C, et donc de la possibilité de garder un intérieur tempéré. Sans réponse, on affiche les 200 GW et les 15 °C de l'auteur, avec la réserve.
+
+Sources : t56979229-005, t53454518-004, t42070447-008
+
+### energie-q04 (pour l'auteur)
+
+**Le matelas de plasma et les membranes réfléchissantes sont-ils toujours prévus, avec des moteurs pulsés et un bouclier d'eau borée ?**
+
+Ce qu'on verrait entre la corolle et le corps. Sans réponse, on ne les dessine pas.
+
+Sources : t42070447-017, t42070447-020, t74653641-023
+
+### energie-q05 (pour l'auteur)
+
+**Reste-t-il une nappe d'eau douce sous l'océan et au bas des flancs, comme sur les schémas de circuits ?**
+
+C'est là que l'océan cède sa chaleur et que l'interparoi puise l'eau de la pluie. Sans réponse, on ne la dessine pas dans la coupe et on garde le schéma comme schéma de principe.
+
+Sources : t30748051-045, t30748051-029
+
+## Protection, risques et pannes
+
+### protection-q01 (pour l'auteur)
+
+**Où est stockée la réserve de 2,9 Gt de bore 10, et comment l'eau borée du bouclier est-elle rechargée pendant les 670 ans d'accélération ?**
+
+La masse est plus de dix fois celle de l'eau du bouclier. Selon la réponse, il faut ajouter une réserve et un circuit au modèle, ou épaissir le bouclier (2,9 Gt de bore solide feraient près de 5 m sur 251 km²). Sans réponse : bouclier mince, sans réserve dessinée.
+
+- circulation avec recharge continue
+- bouclier bien plus épais
+- réserve de bore dans la glace carburant
+
+Sources : t74653641-035, t74653641-021
+
+### protection-q02 (pour l'auteur)
+
+**Comment le bouclier d'eau est-il refroidi ?**
+
+Chaque capture par le bore 10 dégage 2,8 MeV. Si les 1,7e38 neutrons y sont arrêtés, cela fait 3,6 PW sur 670 ans, soit 14 MW/m², un tiers de la puissance de propulsion : 1 m d'eau bouillirait en moins d'une minute. L'auteur jugeait déjà ce refroidissement problématique en 2009 et compte en 2026 en tirer de l'électricité, sans radiateur. Sans réponse, le projet n'affiche ni température ni circuit.
+
+- les neutrons sont surtout arrêtés dans la boule de neige
+- circuit caloporteur et radiateurs
+- à revoir
+
+Sources : cs-112268-065, sp-1301-005, t74653641-023, t74653641-030
+
+### protection-q03 (pour l'auteur)
+
+**Reste-t-il un disque plein contre la face arrière du corps, en plus de la jupe et du cône ?**
+
+Il est dessiné jusqu'en 2015 ; ensuite, le trapèze légendé « Bouclier d'eau » descend jusqu'à l'axe, ce qui peut être un disque ou la jupe vue de profil. Géométriquement le cône suffit : aucun rayon venu des pétales n'atteint la face arrière sans le traverser. Le disque pèserait 0,08 Gt par mètre d'eau. À défaut, pas de disque.
+
+- jupe et cône seuls
+- jupe, cône et disque
+
+Sources : t74653641-017, t74653641-106, t42071033-071
+
+### protection-q04 (pour l'auteur)
+
+**Quelle protection placer devant l'arche au freinage si elle voyage seule ?**
+
+La plus longue des phases propulsées, et des risques « au moins aussi élevés » qu'à l'accélération : arrivée à pleine vitesse dans le nuage de Oort de la cible. Sa seule piste demande des arches sacrifiées. À défaut, rien n'est dessiné et la vulnérabilité est dite.
+
+- surcouche de carbone derrière la corolle
+- garder de la glace à la proue
+- s'en remettre aux sondes et à l'évitement
+
+Sources : t74556255-009, t74556255-011, t74556255-013
+
+### protection-q05 (pour l'auteur)
+
+**Avec la poussée actuelle, l'évitement prend environ 6 h et non 1 à 2 h : faut-il des sondes plus lointaines, ou une poussée d'urgence plus forte ?**
+
+Le préavis passe à 67 millions de km, le double de la portée du radar de proue pour un corps de 1 m². Diluer davantage le jet, comme en A1, ramène à 3,4 h pour une consommation de glace négligeable. Le débattement de 10° n'est pas acquis non plus : le Moyeu actuel n'en laisse pas 5, ce qui porterait la durée à 9 h (propulsion-q05). Fixe la longueur du cône de danger dans l'application ; à défaut, 6 h et 67 millions de km, marqués « déduit ».
+
+- poussée d'urgence à jet dilué
+- sondes plus loin en avant
+- accepter 6 h
+
+Sources : fs-4537064-022, t74653641-059, t17527282-083
+
+## Construction, croissance et précurseurs
+
+### construction-q01 (pour l'auteur)
+
+**Le chantier de 2022 doit-il se lire avec 6,6 heures ou 10 jours, et avec 35 ou 100 km de conduite ?**
+
+Fixe l'échelle de la scène du chantier : taille apparente de l'astéroïde (130 km de large) vu de l'arche, vitesse à laquelle il tourne. Sans réponse, le projet dessine 6,6 h et 35 km, seules valeurs compatibles avec la masse et le rayon.
+
+- 65 km, 100 km, 6,6 h
+- un astéroïde plus petit et plus lent
+- une orbite à 1080 km et 10 jours
+
+Sources : t67018762-020, t67018762-021, t56999334-009
+
+### construction-q02 (pour l'auteur)
+
+**Quelle forme a le corps quand il n'a que quelques centaines de mètres ou un kilomètre de rayon ?**
+
+En 2006 l'arche grandit semblable à elle-même. Depuis 2016 elle pousse autour d'un Moyeu déjà fini, de 3000 m sur 450 m de rayon : à 1 km de rayon, une réduction exacte de l'arche ne ferait que 2 km de long et n'aurait pas la place du Moyeu. Sans réponse, le projet garde le col de 500 m et fait grandir ensemble longueur et rayon à partir d'un manchon de 3800 m.
+
+- manchon autour du Moyeu qui s'évase
+- réduction exacte, avec un Moyeu partiel agrandi segment par segment
+- autre
+
+Sources : fs-490833-021, t57003057-013, t70023496-002
+
+### construction-q03 (pour l'auteur)
+
+**La croissance utilise-t-elle encore un peu la lumière du Soleil ?**
+
+Écarté pour l'éclairage intérieur en 2016 et attribué au Moyeu en 2024 ; à 5,2 UA le Soleil est 27 fois plus faible. Mais plusieurs textes de référence, republiés, parlent toujours d'énergie solaire. Sans réponse, aucun miroir n'est dessiné autour de l'arche en croissance.
+
+- fusion seule
+- fusion et miroirs
+
+Sources : t47342615-010, t70023496-003, sn-arche-interstellaire-article-309
+
+### construction-q04 (pour l'auteur)
+
+**Quand installe-t-on le mât, la corolle et les moteurs, et le fuseau des schémas de croissance est-il le mât ?**
+
+Aucune date depuis 2008. Sans réponse, l'application montre une amorce de mât dès le début et fait paraître la corolle dans les cinquante dernières années.
+
+Sources : cs-111968-044, t67018762-025
+
+### construction-q05 (pour l'auteur)
+
+**Combien de personnes le Camp de base accueille-t-il ?**
+
+Jamais dit. 512 m² de sol pour deux modules. Le schéma montre une dizaine de silhouettes. Sans réponse, le projet n'affiche pas de population.
+
+Sources : t60608327-003
+
+### construction-q06 (pour l'auteur)
+
+**Le Camp de base de 2007 existe-t-il encore, ou est-il remplacé par les segments du Moyeu à 1 g ?**
+
+L'auteur a republié le texte du Camp de base en 2020, puis décrit en 2025 un habitat intermédiaire bien plus grand, sans relier les deux. Sans réponse, le projet les présente comme deux étapes : Camp de base en orbite terrestre, puis segments pour le trajet vers Jupiter.
+
+- deux étapes successives
+- le segment remplace le Camp de base
+
+Sources : t60608327-002, t72340518-001, t72340518-005
+
+## Mission, trajectoire et phases du voyage
+
+### mission-q02 (pour l'auteur)
+
+**Le profil en quatre phases (380, 290, 420 et 630 ans) est-il toujours celui de l'arche, ou un premier voyage vers Proxima demande-t-il un autre réglage ?**
+
+Le dernier calcul vers Proxima est une règle de trois, que l'auteur qualifie d'adaptation « à l'arrache ». Un profil propre donnerait la frise du premier voyage. Sans réponse, le projet garde le schéma de 2015.
+
+- profil inchangé
+- Proxima à 10 PW, sans phase B
+- moteurs plus puissants
+
+Sources : t56998013-012, t69207882-002
+
+### mission-q04 (pour l'auteur)
+
+**L'accélération de fin de A1 est-elle bien d'environ 9 km/s par an, et non de 2,3 ?**
+
+Le calcul ne laisse guère de doute, mais la valeur figure sur tous les schémas de 2015 à 2026. Elle fixe l'accélération maximale que la structure et l'océan doivent supporter.
+
+Sources : t74653641-047, fs-5731383-009
+
+### mission-q05 (pour l'auteur)
+
+**Le changement de configuration avant le freinage se fait-il à la fin de la phase B, moteurs encore éteints, et combien de temps prend-il aujourd'hui ?**
+
+L'auteur parle en 2017 de quelques mois avec 10 000 personnes (t49830828-012, t49830828-013). La frise place donc la manœuvre dans la dernière année de B, vers l'an 1089. Sans réponse, elle est signalée comme déduite.
+
+Sources : t49830828-006, t74653641-078
+
+## Arrivée et installation
+
+### arrivee-q01 (pour l'auteur)
+
+**Où l'arche s'arrête-t-elle : autour de l'étoile, autour d'une planète, ou près du petit corps qu'elle exploite ?**
+
+Fixe le décor de toute la scène d'arrivée et la durée des navettes. Sans réponse, le projet la montre près du petit corps glacé, dont dépend le seul programme impératif, avec la planète au loin.
+
+- orbite autour de l'étoile
+- orbite autour d'une planète
+- voisinage d'un petit corps glacé
+
+Sources : t75542539-010, sp-ce166-006, sp-1329-016, t19927177-015
+
+### arrivee-q02 (pour l'auteur)
+
+**Que deviennent la corolle, le mât et le bouclier d'eau une fois l'arche arrivée : gardés en place, démontés, réemployés pour l'arche fille ?**
+
+Change la silhouette de l'arche au port. L'auteur dit seulement qu'elle doit pouvoir s'en passer, et qu'une partie de son industrie est prélevée pour la fille puis remplacée. Sans réponse, on garde la silhouette du freinage, moteurs éteints.
+
+Sources : sp-867-033, fs-5459997-028
+
+### arrivee-q03 (pour l'auteur)
+
+**Le calendrier de 2014 (croissance en un à deux siècles, départ à trois) doit-il être étiré à cinq siècles avec les durées de 2025 ?**
+
+Dates de la frise après l'arrivée. Sans réponse, on garde l'ordre des étapes de 2014 et les durées de 2025.
+
+- trois siècles
+- cinq siècles
+
+## Variantes étudiées
+
+### variantes-q01 (pour l'auteur)
+
+**La voile du schéma de 2006 s'ouvre-t-elle vers l'avant ou vers l'arrière ?**
+
+Le dessin se lit dans les deux sens. Ne compte que si l'application montre cette version. Sans réponse : le trou central à l'arrière, côté laser, et le bord en avant, car la voile tire alors l'arche par des câbles tendus.
+
+- la voile tire l'arche, bord en avant
+- la voile pousse l'arche, bord en arrière
+
+### variantes-q02 (pour l'auteur)
+
+**Une arche de 1 Gt sans changer énormément le concept (2009) est-elle toujours envisageable, et avec quelles dimensions ?**
+
+Depuis, l'auteur a écrit qu'une mini-arche n'a pas vraiment de sens (2012), que l'arche est la masse minimale d'une colonie durable (2023), et demandé de ne pas « fétichiser » 10 km et 20 Gt (2020). Sans réponse : la variante est citée en une ligne, sans dessin.
+
+Sources : sp-1316-002, fs-4092739-002, t69544138-003, yt-cZlJAk8DUvQ-056
+
+### variantes-q04 (pour l'auteur)
+
+**Comment le Moyeu actuel, de 130 Mt, se dégage-t-il du corps, et comment y tient-on debout pendant le freinage ?**
+
+Le repli dans le Moyeu est actuel (repli.lieu, 2019), mais ses seuls chiffres datent de 2010, pour un Moyeu de 2 Mt : accélération, et planchers qui pivotent de 90°. Rien ne dit comment le Moyeu quitte le col ni comment il reprend le mât et les haubans. Sans réponse : la manœuvre est décrite en texte, sans détail mécanique.
+
+## Population, vie à bord et systèmes internes
+
+### vie-q01 (pour l'auteur)
+
+**L'arche part-elle avec 50 000 habitants ou avec 100 000 ?**
+
+Change la densité affichée, la taille des logements et le rendement demandé aux cultures. Rien dans la forme de l'arche n'en dépend. Sans réponse : 50 000, avec un curseur de 10 000 à un million, comme l'auteur le conçoit.
+
+- 50 000
+- 100 000
+- une fourchette, sans valeur nominale
+
+### vie-q02 (pour l'auteur)
+
+**Comment monte-t-on aujourd'hui du sol au Moyeu : combien de lignes, sur quelles longitudes, et le câble suit-il la paroi ou traverse-t-il l'air ?**
+
+C'est le trajet le plus spectaculaire d'une visite et il se voit de partout. Sans réponse : six lignes par paroi radiale, tous les 60°, câbles posés sur des appuis le long de la paroi. Ce serait un choix du projet.
+
+- lignes au contact de la paroi, sur appuis
+- lignes tendues en l'air entre le bord du sol et le col
+- les cabines du réseau du sol, sans correspondance
+
+Sources : fs-4556507-035, t27342949-008
+
+### vie-q03 (pour l'auteur)
+
+**Comment les cabines passent-elles les trois reliefs et les voiles climatiques ?**
+
+Même difficulté que pour le fleuve (sol-q02). Un récit montre un tunnel transparent à travers la zone froide, commun au fleuve et aux cabines. Sans réponse, le projet le reprend en le signalant comme venu d'un récit.
+
+- tunnel transparent, comme dans le récit
+- passage par-dessus la crête
+- porte dans le voile
+
+Sources : t30580989-022, t30580989-023, t30580989-024
+
+## Navigation, communications et vaisseaux annexes
+
+### liaisons-q01 (pour l'auteur)
+
+**Où est l'émetteur laser sur l'arche, et le plasma des moteurs laisse-t-il passer le faisceau vers la Terre pendant l'accélération ?**
+
+La Terre est exactement dans l'axe des jets pendant 670 ans. L'auteur pose la question en 2008 sans y répondre. Sans réponse, émetteur à la pointe arrière du mât, au centre de la couronne de jets.
+
+- à la pointe arrière du mât
+- au bord de la corolle
+- sur un satellite ou une navette à distance
+
+Sources : cs-108134-003, cs-108134-005
+
+### liaisons-q02 (pour l'auteur)
+
+**Télescopes de proue : douze grandes paraboles, ou un miroir géant de 7 km ? Et que deviennent-ils à mesure que la glace est consommée, puis quand la corolle passe devant ?**
+
+Objet le plus visible de la face avant, sur aucun plan. Sans réponse, douze paraboles de 1000 m sur la glace, ramenées avec elle, absentes au freinage.
+
+- douze paraboles
+- un miroir de 7 km
+- les deux, au choix de l'affichage
+
+Sources : t17424164-026, t56839105-010, t40103369-005
+
+### liaisons-q03 (pour l'auteur)
+
+**Où sont aujourd'hui les quais des navettes de service, et le trajet du récit de 2012 vaut-il encore avec le bouclier d'eau de 2019 ?**
+
+Place des quais, des câbles jaunes et de la station. Sans réponse, trajet reporté sur la jupe actuelle, signalé comme adaptation.
+
+Sources : t30532391-026, t30532391-027, t55774363-046
+
+### liaisons-q06 (pour l'auteur)
+
+**Les arches d'un essaim volent-elles à quelle distance les unes des autres ?**
+
+Nécessaire à toute vue d'ensemble. On sait seulement qu'un aller-retour doit prendre moins d'une demi-journée.
+
+Sources : t38976009-062
+
+## Tranchées par le projet
+
+Choix de représentation du projet, faute d'indication de l'auteur. Ils ne l'engagent pas.
+
+| Question | Réponse | Date |
+|---|---|---|
+| geometrie-q03 — Le rayon de 5000 m est-il celui de la face extérieure de la paroi ou celui du sol ? | 5000 m à la face extérieure de la paroi, comme sur les plans. | 2027-01-01 |
+| geometrie-q04 — Faut-il dessiner les fonds bombés des plans, qui donnent 510 km³, ou des fonds coniques, qui donnent les 610 km³ écrits ? | Fonds bombés, comme dessinés ; les 610 km³ restent affichés comme valeur de l'auteur, avec l'écart signalé. | 2027-01-01 |
+| geometrie-q07 — Quelles pièces reculer pour laisser un jeu entre le corps, qui tourne, et ses voisines fixes ? | Les pièces fixes : corolle et bouclier d'eau reculés de 200 m, glace avancée de 150 m ; le corps garde ses 10 000 m. | 2027-01-01 |
+| geometrie-q08 — Le trait des fonds, sur le plan de l'auteur, est-il la face côté espace ou la face côté habitants de leur paroi de 46 m ? | Face côté espace : la paroi s'épaissit vers les habitants. | 2027-01-01 |
+| paroi-q07 — Faut-il montrer dans l'application les bourrelets de la coque, larges de 4,5 m, ou un simple cylindre noir ? | Matière striée de loin, vrais bourrelets de près. | 2027-01-01 |
+| sol-q03 — Comment fermer le pavage sur le tour, qui ferait 43,6 colonnes d'hexagones ? | Un pavage propre à chaque compartiment, calé sur la carte de 2020, raccords cachés par les reliefs. | 2027-01-01 |
+| sol-q04 — Faut-il dessiner 21 îlots mobiles, comme dans le texte, ou les 11 de la carte de 2020 ? | 21 îlots, comme dans le texte ; positions manquantes complétées par la carte de 2008. | 2027-01-01 |
+| sol-q06 — Le relief de l'est se place-t-il à 116°, comme sur la carte de 2020, ou à 120°, comme dans le texte ? | À 120° : trois compartiments égaux, carte décalée de 2° vers l'est dans le compartiment humide et le tempéré. | 2027-01-01 |
+| sol-q07 — Comment le fleuve, les cabines et l'océan franchissent-ils les reliefs ? | Voûtes de 60 m sur 40 pour le fleuve et les cabines ; l'océan communique sous les plates-formes ; la ville et les îlots restent dans leur compartiment. | 2027-01-01 |
+| climat-q05 — Faut-il appliquer à la lettre le profil d'éclairement du schéma, qui tombe à zéro à la tente froide ? | Profil exact dans le calque de données, adouci dans le rendu. | 2027-01-01 |
+| climat-q06 — Comment montrer l'aube et le soir, avec un soleil qui ne bouge pas ? | Variation d'intensité et de couleur, lumière plus rouge le matin et le soir. | 2027-01-01 |
+| propulsion-q07 — Faut-il dessiner les pétales avec le grand côté coté (3900 m, vides qui se resserrent vers le bord) ou comme sur la vue de profil et les rendus (environ 2800 m, vides qui s'élargissent) ? | 3900 m, comme coté. | 2027-01-01 |
+| propulsion-q08 — Quel aspect donner à la corolle allumée : blanc éblouissant comme sur les rendus de 2008, ou rouge comme sur les schémas ? | Blanche en vue réaliste, rouge dans les vues schématiques. | 2027-01-01 |
+| carburant-q05 — Pendant l'accélération, la glace est-elle prélevée d'abord dans le creux du corps ou sur la face avant ? | La face avant recule d'abord, le creux se vide ensuite. | 2027-01-01 |
+| energie-q06 — Faut-il proposer une vue infrarouge de l'arche, en fausses couleurs ? | Oui, une vue infrarouge parmi les calques de données. | 2027-01-01 |
+| protection-q06 — Faut-il dessiner le canon électromagnétique ? | En option, affichable ou non, marqué « envisagé ». | 2027-01-01 |
+| protection-q07 — Combien de paraboles radar dessiner sur le bouclier carburant, et où ? | 12 paraboles de 200 m sur la face avant du bouclier de glace, marquées comme un choix du projet. | 2027-01-01 |
+| construction-q07 — Quel calendrier l'application anime-t-elle pour la phase de croissance ? | 500 ans, avec la courbe proposée, affichée comme un choix du projet. | 2027-01-01 |
+| mission-q01 — Quel voyage l'application doit-elle montrer : Epsilon Eridani, seul profil calculé, ou Proxima, destination que l'auteur juge aujourd'hui la plus probable ? | Les deux, au choix du visiteur. Le profil vers Proxima est recalculé par le projet et marqué « déduit ». | 2027-01-01 |
+| mission-q06 — Vers Proxima, faut-il garder un voyage sans phase B, comme l'auteur, ou couper les moteurs un temps, ce qui serait à la fois plus court et plus économe ? | Avec un vol libre, en quatre phases comme vers Epsilon Eridani : 937 ans, dont environ 335 moteurs éteints. Choix du projet, à dire comme tel ; l'auteur n'a pas de vol libre vers Proxima. | 2027-01-01 |
+| arrivee-q04 — Quel système et quelle planète l'application montre-t-elle à l'arrivée ? | Les deux, au choix du visiteur (même décision que mission-q01). | 2027-01-01 |
+| arrivee-q05 — L'installation au sol (stations, membranes, ville préfabriquée) entre-t-elle dans l'application ? | Texte seulement. | 2027-01-01 |
+| variantes-q03 — L'application doit-elle montrer une variante, et laquelle ? | Aucune variante montrée ; un texte suffit. | 2027-01-01 |
+| vie-q04 — Montre-t-on les lieux des récits dans l'application ? | Absents du modèle ; cités dans la documentation. | 2027-01-01 |
+| vie-q05 — Quel réseau de câbles dessiner : le seul circuit de l'Euphrate, ou aussi les deux lignes le long des parois ? | Trois lignes est-ouest et une branche vers chaque milieu habité. | 2027-01-01 |
+| liaisons-q04 — Peut-on dessiner quais, câbles et navettes de service d'après les récits, en l'indiquant ? | Oui, avec une mention visible « d'après un récit ». | 2027-01-01 |
+| liaisons-q05 — Montrer une arche seule, ou un essaim ? | Une seule arche ; l'essaim est expliqué dans les textes. | 2027-01-01 |

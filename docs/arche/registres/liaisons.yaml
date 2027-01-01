@@ -1,0 +1,212 @@
+# Registre : Navigation, communications et vaisseaux annexes. Format : docs/projet/briefs/1.7-arbitrage.md
+domaine: liaisons
+contradictions:
+  - id: liaisons-c01
+    sujet: "Débit de la liaison laser : octets ou bits"
+    elements: [communications]
+    versions:
+      - {enonce: "De l'ordre de 10 Mo/s à 1 année-lumière et 100 ko/s à 10, dans l'article de présentation", date: "2007-02 à 2018-06", sources: [sp-article-fr-374, sp-article-fr-375, sn-arche-interstellaire-article-426, t53525291-069, t53525291-070]}
+      - {enonce: "10 Mbit/s à 1 année-lumière et 100 kbit/s à 10, dans le calcul détaillé", date: "2011-10 à 2018-12", sources: [fs-3739425-019, fs-4097070-016, fs-4536142-048, t55290202-014, t55290202-015]}
+    retenu: "10 Mbit/s et 100 kbit/s"
+    raison: "Les deux textes partent des mêmes données (1 MW, 1 µm). Le calcul de lambda0, recopié par l'auteur, donne 35 Mbit/s théoriques et se vérifie au chiffre près. L'article a remplacé les bits par des octets : huit fois trop. Le calcul est aussi le texte le plus récent."
+    certitude: tranche
+  - id: liaisons-c03
+    sujet: "Longueur d'onde du canal principal"
+    elements: [communications]
+    versions:
+      - {enonce: "Infrarouge, 1 µm, domaine le moins brouillé par le plasma", date: "2007-01 à 2018-12", sources: [cs-38667-005, sp-article-fr-373, t53525291-065, t55290202-006]}
+      - {enonce: "Plutôt l'optique : dans le vert si l'on passe par la lentille solaire ; l'arche hyper équipée à toutes les longueurs d'onde", date: "2012-08", sources: [t31375394-007, t31375394-008, t31375394-009]}
+      - {enonce: "32 GHz, soit 9 mm, dans l'exemple de la lentille solaire", date: "2011-10 à 2020-07", sources: [t28163402-019, t55290202-035, t60280981-004]}
+    retenu: "1 µm pour le laser direct ; 32 GHz reste un exemple de calcul"
+    raison: "Dernière valeur donnée pour l'arche elle-même. Le vert et 32 GHz vont avec la lentille solaire, que l'auteur n'a jamais dimensionnée pour l'arche."
+    certitude: provisoire
+  - id: liaisons-c04
+    sujet: "Puissance d'émission avec la lentille solaire"
+    elements: [communications]
+    versions:
+      - {enonce: "40 W depuis Alpha du Centaure avec une lentille, 0,1 mW avec une lentille à chaque bout", date: "2011-10 à 2018-12", sources: [t28163402-018, t28163402-023, t55290202-034, t55290202-038]}
+      - {enonce: "0,1 mW depuis Alpha du Centaure, sans mention de la seconde lentille", date: "2011-10 et 2013-06", sources: [fs-3752053-007, fs-4536142-028]}
+    retenu: "40 W avec une lentille, 0,1 mW pour le pont radio"
+    raison: "Le calcul cité (Maccone) attribue le dixième de milliwatt au pont Soleil et Alpha du Centaure (t60280981-001, t60280981-005). Les messages de Futura ont abrégé. Le bilan de liaison refait par le projet est compatible avec 40 W."
+    certitude: tranche
+  - id: liaisons-c05
+    sujet: "Précision de pointage du laser"
+    elements: [communications]
+    versions:
+      - {enonce: "0,02 seconde d'angle, soit 1e-7 radian", date: "2007-01", sources: [cs-38667-009]}
+      - {enonce: "De l'ordre du nanoradian", date: "2011-04", sources: [t26218254-005]}
+    retenu: "Le nanoradian, valeur la plus récente"
+    raison: "Cent fois plus sévère que la première. Le faisceau de 1 m de rayon s'ouvre de 3,2e-7 radian : pour ce faisceau, la valeur de 2007 suffirait. Le nanoradian conviendrait à un émetteur de plusieurs dizaines de mètres ou plus, dont l'auteur ne parle pas."
+    certitude: provisoire
+  - id: liaisons-c06
+    sujet: "Capsules d'information comparées au laser"
+    elements: [communications]
+    versions:
+      - {enonce: "Une capsule de 1 g à 0,5 c doit porter 60 000 Go/g à 1 année-lumière, 600 à 10, pour égaler le laser", date: "2007-01", sources: [cs-38754-007, cs-38754-008]}
+      - {enonce: "Les données du message (2,8e13 J et 35 bits par joule) donnent 122 000 et 1200 Go/g", date: "2007-01", sources: [cs-38754-002, cs-38754-003, cs-38754-006]}
+    retenu: "Sans effet : piste non reprise"
+    raison: "Facteur 2, comme si une seule énergie cinétique avait été comptée au lieu des deux annoncées."
+    certitude: tranche
+  - id: liaisons-c07
+    sujet: "Nombre et portée des sondes éclaireuses"
+    elements: [sonde]
+    versions:
+      - {enonce: "220 sondes, portée 2800 km, gain d'antenne d'environ 1e9", date: "2012-02", sources: [fs-3931239-007, fs-3931239-012, fs-3931239-014]}
+      - {enonce: "Avec les données écrites (parabole de 10 m, 0,1 mm, 100 kW), le gain est de 1e11, la portée de 1500 km et il faut 790 sondes", date: "2012-02", sources: [fs-3931239-003, fs-3931239-005, fs-3931239-006, fs-3931239-009]}
+      - {enonce: "Cône de surveillance établi pour un évitement en 2200 s ; la formule écrite pose racine(R / 2a sin b) au lieu de racine(2R / a sin b), ce qui divise la durée par 2", date: "2012-02", sources: [fs-3929258-016, fs-3929258-017, fs-3929258-018, fs-3929258-024]}
+    retenu: "« Quelques centaines » comme configuration de l'auteur ; environ 25 000 avec le design actuel"
+    raison: "L'auteur prévient que le chiffre est à peine indicatif (fs-3931239-015). Le résultat n'est pas reproductible, et l'évitement demande aujourd'hui 6 h, ce qui multiplie la surface à couvrir par cent."
+    certitude: provisoire
+  - id: liaisons-c08
+    sujet: "Accélération des microsondes au lancement"
+    elements: [sonde]
+    versions:
+      - {enonce: "De l'ordre de 100 000 g, sur moins d'un kilomètre, jusqu'à c/10", date: "2013-03", sources: [t33767417-027, t33767417-028, t33767417-029]}
+      - {enonce: "Atteindre c/10 sur 1 km demande environ 5e10 g ; 100 000 g sur 1 km ne donnent que 44 km/s", date: "2013-03", sources: [t33767417-027, t33767417-028]}
+    retenu: "Aucune valeur retenue comme paramètre"
+    raison: "v² / 2d. Les trois nombres sont incompatibles d'un facteur 500 000. À 100 000 g il faudrait 460 000 km."
+    certitude: tranche
+  - id: liaisons-c09
+    sujet: "Taille de l'essaim et durée du trajet"
+    elements: [flottille, trajet]
+    versions:
+      - {enonce: "Dix arches pour 10 années-lumière, ou pour un millénaire, à une par siècle et à c/100 constant", date: "2025-11 et 2026-04", sources: [t73867083-034, t74552079-004]}
+      - {enonce: "Le trajet type dure 1720 ans pour 10,5 années-lumière ; la même règle donne 18 arches", date: "2026-05", sources: [t74552079-003, t74556255-007]}
+      - {enonce: "Trois arches de conserve", date: "2005-08 à 2008-11", sources: [fs-322771-007, fs-670746-013, t16798519-005]}
+    retenu: "Dix arches, valeur de l'auteur, avec la remarque"
+    raison: "L'auteur applique la durée réelle au freinage (630 ans, sept arches) mais une durée simplifiée à l'ensemble du trajet. Les trois arches sont un état ancien."
+    certitude: provisoire
+  - id: liaisons-c10
+    sujet: "Capacité d'une navette"
+    elements: [navette]
+    versions:
+      - {enonce: "Six places, simple coque d'eau accrochée aux câbles", date: "2012-06", sources: [t30533724-001, t30533724-002]}
+      - {enonce: "25 personnes, puis moins d'une centaine", date: "2006-05 à 2009-10", sources: [fs-671026-017, t8516125-032, sp-1329-006]}
+    retenu: "Deux appareils différents : navette de service et navette atmosphérique"
+    raison: "La première circule autour de la corolle, la seconde se pose sur des planètes. L'auteur ne distingue pas les noms, mais les fonctions n'ont rien de commun."
+    certitude: tranche
+  - id: liaisons-c11
+    sujet: "Trajet des navettes de service et sens du bouclier d'eau"
+    elements: [navette, bouclier_eau]
+    versions:
+      - {enonce: "Depuis le quai, le bouclier surplombe les navettes à 60° vers l'avant ; la station est tout en haut", date: "2009-03 et 2012-06", sources: [t30532391-026, t30532391-027, t17860802-024]}
+      - {enonce: "La jupe s'évase vers l'arrière, du côté de la corolle, depuis 2019", date: "2019-02 à 2026-05", sources: [t55774363-046, t74653641-017]}
+    retenu: "Même trajet, reporté sur la jupe actuelle"
+    raison: "Le récit décrit le plan de son époque. Le principe est gardé : quai au pied, côté ombre, montée le long de la jupe, station au bord libre. La vue change : le bouclier ne fait plus un plafond au-dessus de la paroi, il s'écarte derrière elle."
+    certitude: provisoire
+  - id: liaisons-c12
+    sujet: "Nombre de navettes atmosphériques"
+    elements: [navette]
+    versions:
+      - {enonce: "On peut s'en tenir à moins de 10 appareils", date: "2006-05", sources: [t8516125-034]}
+      - {enonce: "Douze, une par secteur", date: "2006-05 à 2009-10", sources: [t8516125-035, fs-671026-016, t17424164-020, sp-1329-004]}
+    retenu: "Douze"
+    raison: "L'auteur se corrige dans la phrase suivante, et répète douze ensuite."
+    certitude: tranche
+  - id: liaisons-c13
+    sujet: "Observer la cible pendant tout le trajet"
+    elements: [proue, bouclier_carburant]
+    versions:
+      - {enonce: "Grandes paraboles adossées au bouclier carburant, à l'avant, pour observer le but pendant tout le trajet", date: "2014-11", sources: [t40103369-004, t40103369-006]}
+      - {enonce: "Au freinage, la glace est à la poupe et la corolle allumée à la proue", date: "2013-09 à 2026-05", sources: [t74556255-011, t74653641-078]}
+    retenu: "Observatoire de proue en A1, A2 et B seulement"
+    raison: "Pendant les 630 dernières années, la place des télescopes est derrière et leur vue est barrée par les jets. L'auteur n'en parle pas."
+    certitude: provisoire
+questions:
+  - id: liaisons-q01
+    question: "Où est l'émetteur laser sur l'arche, et le plasma des moteurs laisse-t-il passer le faisceau vers la Terre pendant l'accélération ?"
+    elements: [communications]
+    pourquoi: "La Terre est exactement dans l'axe des jets pendant 670 ans. L'auteur pose la question en 2008 sans y répondre. Sans réponse, émetteur à la pointe arrière du mât, au centre de la couronne de jets."
+    pour: auteur
+    options: ["à la pointe arrière du mât", "au bord de la corolle", "sur un satellite ou une navette à distance"]
+    sources: [cs-108134-003, cs-108134-005]
+  - id: liaisons-q02
+    question: "Télescopes de proue : douze grandes paraboles, ou un miroir géant de 7 km ? Et que deviennent-ils à mesure que la glace est consommée, puis quand la corolle passe devant ?"
+    elements: [proue]
+    pourquoi: "Objet le plus visible de la face avant, sur aucun plan. Sans réponse, douze paraboles de 1000 m sur la glace, ramenées avec elle, absentes au freinage."
+    pour: auteur
+    options: ["douze paraboles", "un miroir de 7 km", "les deux, au choix de l'affichage"]
+    sources: [t17424164-026, t56839105-010, t40103369-005]
+  - id: liaisons-q03
+    question: "Où sont aujourd'hui les quais des navettes de service, et le trajet du récit de 2012 vaut-il encore avec le bouclier d'eau de 2019 ?"
+    elements: [navette, bouclier_eau]
+    pourquoi: "Place des quais, des câbles jaunes et de la station. Sans réponse, trajet reporté sur la jupe actuelle, signalé comme adaptation."
+    pour: auteur
+    sources: [t30532391-026, t30532391-027, t55774363-046]
+  - id: liaisons-q04
+    question: "Peut-on dessiner quais, câbles et navettes de service d'après les récits, en l'indiquant ?"
+    elements: [navette]
+    pourquoi: "Presque toutes les formes viennent de la fiction. Refuser, c'est n'avoir aucune navette à montrer ; accepter demande une mention visible."
+    pour: projet
+    options: ["oui, avec la mention « d'après les récits »", "non, seulement ce qui est dit hors récit"]
+    sources: [t30533724-001, t30532391-034]
+    reponse: "Oui, avec une mention visible « d'après un récit »."
+    date_reponse: "2027-01-01"
+  - id: liaisons-q05
+    question: "Montrer une arche seule, ou un essaim ?"
+    elements: [flottille]
+    pourquoi: "L'auteur dessine une seule arche mais voit désormais les voyages en essaim. Sans réponse, une arche seule, et l'essaim expliqué en texte."
+    pour: projet
+    options: ["une arche seule", "une arche, et une vue d'essaim en option"]
+    sources: [t74552079-004, t74556255-007]
+    reponse: "Une seule arche ; l'essaim est expliqué dans les textes."
+    date_reponse: "2027-01-01"
+  - id: liaisons-q06
+    question: "Les arches d'un essaim volent-elles à quelle distance les unes des autres ?"
+    elements: [flottille]
+    pourquoi: "Nécessaire à toute vue d'ensemble. On sait seulement qu'un aller-retour doit prendre moins d'une demi-journée."
+    pour: auteur
+    sources: [t38976009-062]
+lacunes:
+  - id: liaisons-l01
+    manque: "Aucune image ni place de l'émetteur et des antennes de communication à bord."
+    elements: [communications]
+    effet: genant
+    proposition: "Télescope d'émission de 2 m sur un petit socle orientable, à la pointe arrière du mât. Trop petit pour être vu de loin : repère d'interface."
+  - id: liaisons-l02
+    manque: "Navette de service : ni cote, ni image, ni épaisseur d'eau, ni nombre d'appareils. Les récits en numérotent au moins huit."
+    elements: [navette]
+    effet: genant
+    proposition: "Œuf de 8 m sur 4 m, coque d'eau de 0,75 m, trois bras à 120°. Une navette par ligne de câbles, soit douze."
+    sources: [t30533724-002, t30532391-035]
+  - id: liaisons-l03
+    manque: "Navette atmosphérique : ni cote, ni image, ni attache."
+    elements: [navette]
+    effet: genant
+    proposition: "Engin ailé de 60 m, déduit par échelle de la navette spatiale américaine. Douze, amarrés un par tube au mât arrière, dans l'abri du cône arrière du bouclier d'eau."
+    sources: [fs-671026-016, sp-ce55404-011]
+  - id: liaisons-l04
+    manque: "Quais, sas et station de transit : description en quelques phrases de fiction, aucune cote, aucun plan."
+    elements: [navette, sas]
+    effet: genant
+    proposition: "Quai de quelques dizaines de mètres au pied de la jupe, station pivotante à deux places au bord libre, sas en œil sur chacun des douze tubes. Mention « d'après les récits »."
+    sources: [t30532391-047, t30532391-066]
+  - id: liaisons-l05
+    manque: "La face avant du bouclier carburant n'est montrée sur aucun plan avec ses télescopes et ses radars."
+    elements: [proue, radar]
+    effet: genant
+    proposition: "Douze miroirs de 1000 m sur un cercle de 2200 m de rayon, douze paraboles radar de 200 m sur un cercle de 3000 m, tous fixés à la glace et reculant avec elle."
+    sources: [t17424164-026, fs-4537064-027]
+  - id: liaisons-l06
+    manque: "Rien sur la façon dont télescopes et radars suivent une face avant qui recule d'environ 4260 m pendant A1."
+    elements: [proue, bouclier_carburant]
+    effet: mineur
+    proposition: "Les faire descendre avec la glace."
+  - id: liaisons-l07
+    manque: "Salles de pilotage : ni place exacte, ni taille, ni aspect."
+    elements: [pilotage]
+    effet: mineur
+    proposition: "Ne pas les dessiner ; les signaler dans le Moyeu et dans la ville."
+    sources: [fs-4537064-064]
+  - id: liaisons-l08
+    manque: "Une intelligence de bord n'est décrite nulle part. Zo est une mémoire ; le reste se réduit au mot « informatique » et aux pilotes automatiques des récits."
+    elements: [memoire, navette]
+    effet: mineur
+    proposition: "Ne pas en inventer une. Renvoyer à la mémoire, domaine « vie »."
+    sources: [t60093543-012, t30532391-049]
+  - id: liaisons-l09
+    manque: "Sondes éclaireuses et satellites d'observation : aucune image."
+    elements: [sonde]
+    effet: mineur
+    proposition: "Schéma hors échelle pour les sondes, à des millions de kilomètres ; satellites non dessinés."
+    sources: [fs-3929258-025, fs-4536149-015]

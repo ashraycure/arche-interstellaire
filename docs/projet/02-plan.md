@@ -22,8 +22,8 @@ L'étape 0.2 est reportée : elle se fait juste avant l'ouverture du projet, qui
 | 1.5 | Analyse de chaque image dans le contexte de son message, et de chaque PDF : description, cotes, texte lisible, provenance | `sources/analyses/` | Sonnet (outillage Opus) |
 | 1.6 | Extraction des faits : nomenclature provisoire des éléments, puis une ligne par fait avec citation exacte vérifiée par programme ; essai en double extraction, extraction complète, relecture des oublis | `docs/arche/nomenclature.yaml`, `sources/faits/` | Sonnet (outillage Opus, arbitrage Fable) |
 | 1.7 | Structure de la documentation, arbitrage des contradictions, relecture des schémas décisifs pour la géométrie | plan de `docs/arche/`, liste des contradictions tranchées | Fable |
-| 1.8 | Rédaction des documents par thème et du fichier de paramètres | `docs/arche/*.md`, `docs/arche/parametres.yaml` | Opus |
-| 1.9 | Vérification : recalcul de cohérence des chiffres, contrôle de traçabilité | `outils/calculs/`, rapport d'écarts | Opus, revue Fable |
+| 1.8 | Rédaction des documents par thème et des fichiers de paramètres | `docs/arche/*.md`, `docs/arche/parametres/*.yaml` | Opus |
+| 1.9 | Vérification : recalcul de cohérence des chiffres, contrôle de traçabilité, sondages indépendants | `outils/documentation/`, corrections | Opus |
 
 Ordre réel d'exécution, qui diffère de la numérotation : on collecte tout (1.2 puis 1.3), puis on lit (1.4 pour les nouveaux textes, 1.5), puis on extrait (1.6), puis on arbitre et on rédige (1.7 à 1.9). L'analyse des images attend la collecte des autres sources, pour porter sur la meilleure version de chaque image ; l'extraction attend l'analyse des images, dont les descriptions sont insérées dans les messages. Ces étapes sont regroupées en quatre sessions : voir `05-sessions.md`.
 
@@ -33,7 +33,7 @@ Ordre réel d'exécution, qui diffère de la numérotation : on collecte tout (1
 
 Vue d'ensemble · géométrie et dimensions · paroi et structure · habitat intérieur (océan, plaques, sol, écosystème, climat, éclairage) · rotation et gravité · propulsion (réacteur, corolle, poutre, haubans, palier) · carburant · énergie et thermique · protection et risques · construction et croissance · mission et trajectoire · variantes étudiées (voile, laser…) · glossaire et nommage · chronologie du design · contradictions et questions ouvertes · registre des lacunes.
 
-Cette structure sera révisée à l'étape 1.7 d'après le contenu réel des sources.
+Structure arrêtée à l'étape E4 : vingt documents, listés dans `docs/arche/README.md` (décision D62).
 
 ## Phase 2 — Application 3D
 

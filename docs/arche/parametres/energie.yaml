@@ -1,0 +1,1021 @@
+# Paramètres : Énergie de bord et évacuation de la chaleur. Format : docs/projet/briefs/1.7-arbitrage.md
+#
+# Tenus ailleurs, non répétés ici : corps.puissance_entretien, corps.puissance_rayonnee et corps.temperature_rayonnement
+# (geometrie) ; source_lumineuse.* (climat) ; epiderme.* et toron.* (paroi) ; moteur.* et corolle.* (propulsion) ;
+# bouclier_eau.* et panne.* (protection) ; population.puissance_* et alimentation.* (vie) ; trajet.energie (mission).
+domaine: energie
+parametres:
+
+  # ───────────── Centrales à fusion ─────────────
+  - id: centrale_fusion.principe
+    nom: "principe de production de l'électricité"
+    element: centrale_fusion
+    valeur: "fusion ; le plasma tourne dans un tore et des bobines extérieures recueillent le courant par induction (conversion MHD), sans turbine ni pièce mobile"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2015-09"
+    sources: [t43299857-005, t30748051-012, t30748051-013, fs-3737342-002, fs-3737342-003]
+    visuel: true
+    historique:
+      - {valeur: "réacteur, générateur de vapeur, turbine et alternateur", unite: "", date: "2007-05", sources: [cs-47475-002, t11770678-002], note: "étude de départ, dite propédeutique (cs-47698-001)"}
+  - id: centrale_fusion.reaction
+    nom: "réaction de fusion des centrales"
+    element: centrale_fusion
+    valeur: "a priori la même que la propulsion : proton et bore 11, lithium ; le deutérium peut aussi brûler"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2018-06"
+    sources: [t53558015-002, t53558015-004, t30748051-009, fs-3737342-001]
+    note: "Déclaration de 2018, quand la propulsion était encore sans neutrons. Elle est passée au deutérium depuis, et l'auteur n'a rien redit des centrales (energie-q02)."
+    historique:
+      - {valeur: "deutérium", unite: "", date: "2007-05", sources: [cs-47475-005, sp-722-003]}
+      - {valeur: "deutérium et hélium 3", unite: "", date: "2008-12", sources: [t16918106-027, t17404457-012], note: "60 sphères d'hélium 3 dans la glace"}
+      - {valeur: "proton et bore 11, éventuellement hélium 3 seul", unite: "", date: "2012-06", sources: [t30748051-009, t30748051-010]}
+  - id: centrale_fusion.emplacement
+    nom: "emplacement des centrales"
+    element: centrale_fusion
+    valeur: "dans le Moyeu, à l'intérieur de l'anneau habité, accolées à la cage d'écureuil qui entoure le palier"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-014, fs-4595042-014, t30748051-036, fs-4598135-046]
+    visuel: true
+    note: "« Dans le Moyeu » est redit en 2019 ; la place précise date de 2012 et 2013. Les centrales ne figurent sur aucun plan en coupe."
+    historique:
+      - {valeur: "dans la corolle", unite: "", date: "avant 2007-05", sources: [cs-47475-003, t11770678-003], note: "abandonné : mieux vaut transporter le combustible que le courant, et valoriser l'eau de refroidissement"}
+      - {valeur: "sur le périmètre intérieur du cylindre du Moyeu, à chaque extrémité", unite: "", date: "2008-12", sources: [t16918106-007]}
+  - id: centrale_fusion.nombre
+    nom: "nombre de centrales"
+    element: centrale_fusion
+    valeur: 12
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-06"
+    sources: [t60093774-002, fs-4595042-015, t30748051-005]
+    visuel: true
+    note: "« 12, ou un multiple de 12 » en 2013 ; donné en exemple en 2020. Suit la symétrie d'ordre 12 (arche.symetrie)."
+    historique:
+      - {valeur: "une par segment, soit 12", unite: "", date: "2007-05 à 2011-10", sources: [sp-722-012, fs-3737342-013]}
+      - {valeur: 24, unite: "", date: "2009-10", sources: [sp-1316-037], note: "deux anneaux de 12 à chaque extrémité en 2008, voir energie-c06"}
+  - id: centrale_fusion.nombre_necessaires
+    nom: "nombre de centrales suffisant à pleine puissance"
+    element: centrale_fusion
+    valeur: 3
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-06"
+    sources: [t60093774-003, t30748051-007]
+    note: "Les neuf autres sont en secours."
+  - id: centrale_fusion.redondance
+    nom: "exemplaires installés pour un en service"
+    element: centrale_fusion
+    valeur: 4
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-06"
+    sources: [t60093774-004, t58494950-006]
+    formule: "{centrale_fusion.nombre} / {centrale_fusion.nombre_necessaires}"
+    note: "Règle des éléments clés de l'arche en 2020 : un en marche, un jumeau pour le relais à chaud, un en maintenance, un hors service (t58494950-005)."
+  - id: centrale_fusion.puissance_unitaire
+    nom: "puissance électrique d'une centrale"
+    element: centrale_fusion
+    valeur: 35
+    valeur_max: 40
+    unite: "GW"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30748051-008]
+    note: "Trois centrales donnent 105 à 120 GW, ce qui couvre corps.puissance_entretien."
+    historique:
+      - {valeur: "une dizaine de centrales nucléaires de l'époque", unite: "", date: "2007-05 à 2011-10", sources: [sp-722-014, fs-1798790-009, fs-3737342-015], note: "les douze unités tournaient alors ensemble : environ 120 GW"}
+  - id: centrale_fusion.puissance_installee
+    nom: "puissance électrique installée, secours compris"
+    element: centrale_fusion
+    valeur: 450
+    unite: "GW"
+    confiance: deduit
+    etat: actuel
+    date: "2012-06"
+    sources: [t30748051-005, t30748051-008]
+    formule: "{centrale_fusion.nombre} * {centrale_fusion.puissance_unitaire}"
+  - id: centrale_fusion.rendement
+    nom: "rendement de conversion retenu, de la fusion à l'électricité"
+    element: centrale_fusion
+    valeur: 0.67
+    unite: ""
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30748051-015]
+    note: "Deux tiers. Maximum théorique cité le même jour : 75 % (t30748051-014)."
+    historique:
+      - {valeur: 0.36, unite: "", date: "2007-05", sources: [cs-47475-066, t11770678-067], note: "machine à vapeur, lumière comprise"}
+      - {valeur: 0.63, unite: "", date: "2007-05", sources: [cs-47698-007, sp-747-006], note: "deux filières MHD à parts égales"}
+      - {valeur: 0.6, unite: "", date: "2008-07", sources: [fs-1798790-017], note: "lumière comprise"}
+      - {valeur: 0.7, unite: "", date: "2008-12", sources: [t16918106-024], note: "particules chargées seules ; 0,63 avec la lumière"}
+      - {valeur: 0.6, unite: "", date: "2011-10", sources: [fs-3737342-004], note: "maximum théorique"}
+  - id: centrale_fusion.puissance_primaire
+    nom: "puissance dégagée par la fusion, entièrement changée en chaleur à évacuer"
+    element: centrale_fusion
+    valeur: 200
+    unite: "GW"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t56979229-005, sp-1316-072, t31422179-002]
+    formule: "{source_lumineuse.puissance} / {source_lumineuse.rendement} / {centrale_fusion.rendement}"
+    tolerance: 0.07
+    note: "« Les 200 GW thermiques nécessaires à la production de l'électricité puis de la lumière » (2009). C'est ce qui accorde les 100 à 125 GW électriques et les 200 GW de chaleur (energie-c01)."
+    historique:
+      - {valeur: 350, unite: "GW", date: "2007-05", sources: [cs-47475-067, sp-722-064], note: "machine à vapeur"}
+      - {valeur: 210, unite: "GW", date: "2008-07", sources: [fs-1798790-019], note: "125 GW de lumière, rendement 0,6"}
+  - id: centrale_fusion.puissance_residuelle
+    nom: "chaleur perdue à la conversion, avant tout usage"
+    element: centrale_fusion
+    valeur: 66
+    unite: "GW"
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2012-06"
+    sources: [t30748051-015, t30748051-017]
+    formule: "{centrale_fusion.puissance_primaire} * (1 - {centrale_fusion.rendement})"
+    note: "Réchauffe le plasma frais, stérilise l'eau revenue des parois, puis passe à l'eau des parois."
+  - id: centrale_fusion.temperature_sterilisation
+    nom: "température de stérilisation de l'eau revenue des parois"
+    element: centrale_fusion
+    valeur: 400
+    unite: "°C"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30748051-018]
+    condition: "sous pression"
+    note: "En 2016, l'auteur pense que 200 °C suivis d'une détente suffiraient (t44691368-004)."
+    historique:
+      - {valeur: 300, unite: "°C", date: "2008-12", sources: [t16918106-040], note: "au moins"}
+  - id: centrale_fusion.circuit
+    nom: "trajet de la chaleur depuis le réacteur"
+    element: centrale_fusion
+    valeur: ["plasma", "échangeur hélium-hélium, qui réchauffe le plasma frais", "échangeur hélium-eau, où l'eau revenue des parois est stérilisée", "échangeur eau-eau", "eau des parois, qui redescend par les flancs"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30748051-016, t30748051-017, t30748051-019, t30748051-063, t16918106-032]
+  - id: centrale_fusion.debit_carburant
+    nom: "carburant de fusion brûlé pour l'électricité de bord"
+    element: centrale_fusion
+    valeur: 1
+    unite: "g/s"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2018-09"
+    sources: [t54554314-014, t47380055-015, t38976009-018, t30749718-008]
+    note: "Ordre de grandeur constant depuis 2007, quelle que soit la réaction. Avec le bore 11, il en faudrait plus (energie-c05)."
+    historique:
+      - {valeur: 2, unite: "g/s", date: "2007-05", sources: [cs-47475-005], note: "deutérium, machine à vapeur"}
+      - {valeur: 1.3, unite: "g/s", date: "2007-05", sources: [cs-47698-008], note: "deutérium, conversion MHD"}
+      - {valeur: 0.4, unite: "g/s", date: "2008-07", sources: [fs-1798790-020], note: "deutérium"}
+  - id: centrale_fusion.consommation_annuelle
+    nom: "carburant de fusion brûlé par an pour l'électricité de bord"
+    element: centrale_fusion
+    valeur: 30
+    unite: "t/an"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2016-10"
+    sources: [t47342615-012, t30749718-008, fs-3338405-011, sp-c8267-011]
+    formule: "{centrale_fusion.debit_carburant}"
+    tolerance: 0.06
+    historique:
+      - {valeur: 10.7, unite: "t/an", date: "2008-12", sources: [t16918106-027], note: "hélium 3 seul, auquel s'ajoute le deutérium"}
+  - id: centrale_fusion.consommation_millenaire
+    nom: "carburant de fusion brûlé en mille ans"
+    element: centrale_fusion
+    valeur: 30
+    unite: "kt"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30749718-009, sp-843-037]
+    formule: "{centrale_fusion.debit_carburant} * 1000 * an"
+    tolerance: 0.06
+    note: "54 kt pour les 1720 ans du trajet actuel (trajet.duree)."
+    historique:
+      - {valeur: 22, unite: "kt", date: "2006-11", sources: [t9946866-031], note: "éclairage, 0,1 % de la masse convertie"}
+      - {valeur: 8.4, unite: "kt", date: "2009-01", sources: [t17404457-013], note: "hélium 3 seul, 752 ans"}
+  - id: centrale_fusion.debit_bore_11
+    nom: "bore 11 qu'il faudrait brûler pour fournir la puissance primaire"
+    element: centrale_fusion
+    valeur: 2.6
+    unite: "g/s"
+    confiance: deduit
+    etat: actuel
+    date: "2018-06"
+    sources: [t53558015-002, fs-4136719-030]
+    formule: "{centrale_fusion.puissance_primaire} / 7.6e13"
+    note: "7,6e13 J/kg de bore 11 d'après l'auteur. Soit 83 t par an, au lieu des 30 annoncées."
+  - id: centrale_fusion.energie_millenaire
+    nom: "énergie d'entretien de la vie et des parois pendant mille ans"
+    element: centrale_fusion
+    valeur: 4
+    unite: "ZJ"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2025-11"
+    sources: [t73867083-011]
+    formule: "{source_lumineuse.puissance} * 1000 * an"
+    note: "200 W/m² au sol en moyenne, et autant dans les parois : 125 GW en continu."
+    historique:
+      - {valeur: 2, unite: "ZJ", date: "2006-11", sources: [t9946866-029], note: "200 W/m² au sol, sans les parois"}
+      - {valeur: 1, unite: "ZJ", date: "2016-10", sources: [t47345234-005], note: "120 W/m² sur 310 km²"}
+  - id: centrale_fusion.rapport_propulsion
+    nom: "énergie de propulsion rapportée à l'énergie d'entretien"
+    element: centrale_fusion
+    valeur: 100000
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2025-11"
+    sources: [t73867083-014, t47345234-001]
+    formule: "{trajet.energie} / {centrale_fusion.energie_millenaire}"
+    historique:
+      - {valeur: "100, l'entretien valant 1 % de la propulsion", unite: "", date: "2006-02 à 2007-05", sources: [t7640805-102, sp-747-009], note: "faux d'après les puissances de l'époque, energie-c07"}
+      - {valeur: 2500000, unite: "", date: "2009-01", sources: [t17404457-014]}
+      - {valeur: 500000, unite: "", date: "2012-06", sources: [t30749718-010], note: "rapport des masses de carburant"}
+      - {valeur: 1000000, unite: "", date: "2013-04", sources: [fs-4477172-005]}
+  - id: centrale_fusion.autonomie_marge
+    nom: "durée de vie de l'arche, moteurs éteints, sur 1 % du carburant de fusion de la propulsion"
+    element: centrale_fusion
+    valeur: 5000000
+    unite: "an"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2012-06"
+    sources: [t30749718-013]
+    note: "Compte de 2012, avec 15 Gt de carburant de fusion. Avec les 2,3 Gt de deutérium de 2026 (fusion.masse_deuterium_acceleration), 1 % donne encore environ 0,7 million d'années à 1 g/s. L'eau perdue limite l'arche avant l'énergie (t30749718-018)."
+  - id: centrale_fusion.usage
+    nom: "à quoi sert l'électricité"
+    element: centrale_fusion
+    valeur: "presque tout pour la lumière : fuseau solaire le jour, fibres des torons la nuit ; ce relais donne une puissance constante"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2015-09"
+    sources: [t43299857-006, t43299857-007, t27342949-021, sp-1316-039]
+    visuel: true
+  - id: centrale_fusion.part_habitants
+    nom: "part de l'électricité prise par les activités humaines"
+    element: centrale_fusion
+    valeur: 0.5
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30748051-002, t27342949-020]
+    formule: "{population.puissance_totale} / {corps.puissance_entretien}"
+    historique:
+      - {valeur: 0.25, unite: "%", date: "2007-05", sources: [t11770678-061, sp-722-057], note: "6,1 kW par habitant, 0,3 GW"}
+  - id: centrale_fusion.forme
+    nom: "forme d'une centrale"
+    element: centrale_fusion
+    valeur: "cylindre oblong aux bouts arrondis"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4595042-014, t16918106-010]
+    visuel: true
+    note: "« Capsules oblongues » en 2008, « cylindres » en 2013."
+  - id: centrale_fusion.longueur
+    nom: "longueur d'une centrale"
+    element: centrale_fusion
+    valeur: 100
+    unite: "m"
+    confiance: source
+    etat: actuel
+    date: "2008-12"
+    sources: [t16918106-011]
+    visuel: true
+    note: "Seule cote jamais donnée ; elle vient de l'état de 2008, à deux anneaux de 12 capsules par extrémité."
+  - id: centrale_fusion.diametre
+    nom: "diamètre d'une centrale"
+    element: centrale_fusion
+    valeur: 25
+    unite: "m"
+    confiance: source
+    etat: actuel
+    date: "2008-12"
+    sources: [t16918106-012]
+    visuel: true
+    note: "Même réserve. Tient largement entre le mât (80 m de rayon dans le Moyeu) et l'anneau habité (250 m)."
+  - id: centrale_fusion.disposition
+    nom: "disposition des centrales"
+    element: centrale_fusion
+    valeur: "un anneau de 12 cylindres parallèles à l'axe, un tous les 30°, au contact de la cage d'écureuil"
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4595042-014, fs-4595042-015, t30748051-036]
+    visuel: true
+    note: "Choix du projet. L'auteur dit 12 cylindres accolés à la cage, à l'intérieur de l'anneau du Moyeu ; ni leur orientation, ni leur position le long de l'axe ne sont données."
+
+  # ───────────── Évacuation de la chaleur du corps ─────────────
+  - id: evacuation_chaleur.principe
+    nom: "mode d'évacuation de la chaleur du corps"
+    element: evacuation_chaleur
+    valeur: "rayonnement vers l'espace ; de l'eau pompée porte la chaleur de l'intérieur jusqu'à des radiateurs métalliques posés à la surface du cylindre, les passerelles radiantes"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-12"
+    sources: [t58358962-006, t53454518-011, t53453313-002, t42071033-009, t42071033-010]
+    visuel: true
+    historique:
+      - {valeur: "circulation thermohaline naturelle : l'eau chaude et salée plonge jusqu'aux sinus, sous l'épiderme", unite: "", date: "2005-07 à 2007-02", sources: [fs-303691-017, t7798987-009, sp-ce228-010], note: "jugée insuffisante, abandonnée (t42071033-007)"}
+      - {valeur: "eau de refroidissement des centrales, poussée sans pièce mobile dans les torons, qui rayonnent à travers l'épiderme", unite: "", date: "2007-05 à 2012-06", sources: [fs-1798790-005, t16918106-038, t30748051-033], note: "en 2011, des radiateurs en aluminium solidaires des peignes s'y ajoutent (fs-3737342-019)"}
+  - id: evacuation_chaleur.caloporteur
+    nom: "fluide qui porte la chaleur"
+    element: evacuation_chaleur
+    valeur: "eau ; eau glycolée ou ammoniac pour la tente froide"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2018-06"
+    sources: [t53454518-011, t53454518-015, t42070447-012]
+  - id: evacuation_chaleur.reglage
+    nom: "réglage de la température intérieure"
+    element: evacuation_chaleur
+    valeur: "couper les robinets du circuit des radiateurs suffit à isoler l'intérieur"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2018-06"
+    sources: [t53453313-005, t53449545-001]
+  - id: evacuation_chaleur.surface_ciel
+    nom: "surface du corps qui voit le ciel"
+    element: evacuation_chaleur
+    valeur: 314
+    unite: "km²"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2015-05"
+    sources: [t42070447-008, t33552392-005]
+    formule: "2 * pi * {corps.rayon} * {corps.longueur}"
+    visuel: true
+    note: "« Seule la paroi périmétrique voit le ciel ». Le message de 2015 écrit 30 km² : faute de frappe, sa température de 1 °C n'est juste que pour 314 km²."
+    historique:
+      - {valeur: 380, unite: "km²", date: "2006-02", sources: [t7640805-104]}
+  - id: evacuation_chaleur.temperature_100_gw
+    nom: "température du cylindre pour rayonner la seule puissance d'entretien"
+    element: evacuation_chaleur
+    valeur: 1
+    unite: "°C"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2015-05"
+    sources: [t42070447-010]
+    formule: "({corps.puissance_entretien} / (sigma * {evacuation_chaleur.surface_ciel}))**0.25"
+    tolerance: 0.5
+    condition: "100 GW, cylindre seul, émissivité 1"
+    historique:
+      - {valeur: 6, unite: "°C", date: "2006-02", sources: [t7640805-105], note: "130 GW sur 380 km²"}
+      - {valeur: 10, unite: "°C", date: "2008-07", sources: [fs-1798790-029]}
+      - {valeur: 8, unite: "°C", date: "2012-06", sources: [t30748051-034], note: "8 à 10 °C ; 8 °C en 2013 pour une émissivité de 0,9"}
+  - id: evacuation_chaleur.temperature_200_gw
+    nom: "température du cylindre pour rayonner toute la chaleur sans l'aide des fonds"
+    element: evacuation_chaleur
+    valeur: 52
+    unite: "°C"
+    confiance: deduit
+    etat: actuel
+    date: "2019-07"
+    sources: [t56979229-005, t42070447-008]
+    formule: "({corps.puissance_rayonnee} / (sigma * {evacuation_chaleur.surface_ciel}))**0.25"
+    condition: "200 GW, cylindre seul, émissivité 1"
+    note: "Contre 15 °C annoncés : l'écart est dans energie-c02."
+  - id: evacuation_chaleur.puissance_cylindre_15
+    nom: "chaleur rayonnée par le cylindre seul à 15 °C"
+    element: evacuation_chaleur
+    valeur: 122
+    unite: "GW"
+    confiance: deduit
+    etat: actuel
+    date: "2019-07"
+    sources: [t56979229-006, t42070447-008]
+    formule: "sigma * {corps.temperature_rayonnement}**4 * {evacuation_chaleur.surface_ciel}"
+  - id: evacuation_chaleur.longueur_onde
+    nom: "longueur d'onde où l'arche rayonne le plus, moteurs éteints"
+    element: evacuation_chaleur
+    valeur: 10
+    unite: "µm"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2012-08"
+    sources: [t31422179-003]
+    formule: "2.898e-3 / {corps.temperature_rayonnement}"
+    visuel: true
+    note: "Infrarouge thermique : invisible à l'œil. À n'utiliser que dans une vue en fausses couleurs."
+  - id: evacuation_chaleur.temperature_entree
+    nom: "température de l'eau à l'entrée du circuit"
+    element: evacuation_chaleur
+    valeur: 20
+    unite: "°C"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2013-06"
+    sources: [t34629892-012, t16931551-008]
+    note: "En 2018, l'auteur pense prélever plutôt l'eau des plans d'eau les plus chauds, vers 30 °C (t53454518-012, -013)."
+    historique:
+      - {valeur: 45, unite: "°C", date: "2005-07", sources: [fs-300727-037]}
+  - id: evacuation_chaleur.temperature_sortie
+    nom: "température visée en fin de circuit"
+    element: evacuation_chaleur
+    valeur: 4
+    unite: "°C"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2013-06"
+    sources: [t34629892-013]
+    note: "Jamais 0 °C : si l'eau gèle dans les parois, l'arche meurt (t34648951-014)."
+  - id: evacuation_chaleur.debit_eau
+    nom: "débit d'eau nécessaire pour emporter toute la chaleur"
+    element: evacuation_chaleur
+    valeur: 3000
+    unite: "m³/s"
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2019-07"
+    sources: [t56979229-005, t34629892-012, t34629892-013]
+    formule: "{corps.puissance_rayonnee} / (1000 * 4180 * ({evacuation_chaleur.temperature_entree} - {evacuation_chaleur.temperature_sortie}))"
+    note: "Calcul du projet, chaleur sensible seule : le débit d'un grand fleuve. 1500 m³/s pour 100 GW. L'auteur ne donne pas ce débit (energie-c04)."
+  - id: evacuation_chaleur.longueur_circuit
+    nom: "longueur du trajet de l'eau dans les parois"
+    element: evacuation_chaleur
+    valeur: 30
+    unite: "km"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2013-06"
+    sources: [t34655458-002, t34629892-014]
+    historique:
+      - {valeur: 34, unite: "km", date: "2007-07", sources: [t12062745-003], note: "deux flancs, Moyeu et plancher"}
+  - id: evacuation_chaleur.duree_circuit
+    nom: "durée du trajet de l'eau, le temps de se refroidir"
+    element: evacuation_chaleur
+    valeur: 38
+    unite: "j"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2013-06"
+    sources: [t34655458-001, t34667105-001]
+    note: "Simulation d'un participant, reconnue juste par l'auteur, qui la juge trop longue pour des radiateurs couvrant 10 % de la surface."
+    historique:
+      - {valeur: "plusieurs mois", unite: "", date: "2007-07", sources: [t12062745-005]}
+      - {valeur: "environ un mois", unite: "", date: "2012-06", sources: [t30748051-031]}
+  - id: evacuation_chaleur.vitesse_eau
+    nom: "vitesse de l'eau dans le circuit"
+    element: evacuation_chaleur
+    valeur: 0.01
+    unite: "m/s"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2013-06"
+    sources: [t34655458-003, t30748051-032]
+    formule: "{evacuation_chaleur.longueur_circuit} / {evacuation_chaleur.duree_circuit}"
+    tolerance: 0.1
+    note: "1 cm/s. Les 2 mm/s de toron.vitesse_eau sont l'état de 2007, voir energie-c04."
+    historique:
+      - {valeur: "quelques mm/s", unite: "", date: "2007-07", sources: [t12062745-004]}
+  - id: evacuation_chaleur.pompage
+    nom: "mise en mouvement de l'eau des parois"
+    element: evacuation_chaleur
+    valeur: "pompes électromagnétiques sans pièce mobile : une force de Laplace pousse l'eau, rendue conductrice par ses sels nutritifs"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30748051-022, fs-3737342-023, t16918106-034]
+    historique:
+      - {valeur: "gravité seule, l'eau salée étant plus dense", unite: "", date: "2005-07 à 2007-02", sources: [sp-ce228-010]}
+  - id: evacuation_chaleur.capacite_calorifique
+    nom: "capacité calorifique de l'arche"
+    element: evacuation_chaleur
+    valeur: "5e16 J/K"
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2015-09"
+    sources: [t43299857-013]
+    note: "Parois à moitié eau, océan, sols et air."
+  - id: evacuation_chaleur.duree_echauffement
+    nom: "temps pour gagner un kelvin si le refroidissement s'arrête"
+    element: evacuation_chaleur
+    valeur: 6
+    unite: "j"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2015-09"
+    sources: [t43299857-016]
+    formule: "5e16 / {corps.puissance_entretien}"
+    note: "Tout meurt de chaleur en moins de six mois (panne.refroidissement_survie)."
+  - id: evacuation_chaleur.eau_condensee
+    nom: "eau évaporée dans l'interparoi puis condensée en pluie"
+    element: evacuation_chaleur
+    valeur: 42
+    unite: "m³/s"
+    precision: arrondie
+    confiance: source
+    etat: ancien
+    date: "2007-07"
+    sources: [t11996177-002]
+    note: "Toute la chaleur des centrales passait alors par cette vapeur. Le principe de la pluie par l'interparoi est redit en 2012 (t30748051-026 à -028), sans débit."
+    historique:
+      - {valeur: 85, unite: "m³/s", date: "2007-05", sources: [sp-722-066, t11770678-069], note: "machine à vapeur ; 2,45 MJ par kilogramme donnent 209 GW, cohérent"}
+
+  # ───────────── Chaleur de la propulsion ─────────────
+  - id: evacuation_chaleur.compartiments
+    nom: "trois zones de température à séparer"
+    element: evacuation_chaleur
+    valeur: [["corolle et moteurs", "plusieurs milliers de degrés"], ["corps", "environ 15 °C"], ["glace du bouclier carburant", "-60 °C au plus"]]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t56979229-009, t56979229-004, t56979229-006, t56979229-008]
+    visuel: true
+    note: "C'est une des principales contraintes sur la forme de l'arche : corps et glace restent dans le cône d'ombre (arche.angle_cone_ombre)."
+  - id: evacuation_chaleur.flux_corps
+    nom: "chaleur rayonnée par mètre carré de coque"
+    element: evacuation_chaleur
+    valeur: 390
+    unite: "W/m²"
+    confiance: deduit
+    etat: actuel
+    date: "2019-07"
+    sources: [t56979229-006]
+    formule: "sigma * {corps.temperature_rayonnement}**4"
+    visuel: true
+    note: "Zone tiède de la vue infrarouge (energie-q06). Émissivité 1."
+    historique:
+      - {valeur: 350, unite: "W/m²", date: "2008-04", sources: [fs-1638800-013, cs-90078-015], note: "à 280 K"}
+  - id: evacuation_chaleur.flux_glace
+    nom: "chaleur rayonnée par mètre carré de bouclier carburant, au plus"
+    element: evacuation_chaleur
+    valeur: 117
+    unite: "W/m²"
+    precision: borne_max
+    confiance: deduit
+    etat: actuel
+    date: "2019-07"
+    sources: [t56979229-008]
+    formule: "sigma * {bouclier_carburant.temperature_max}**4"
+    visuel: true
+    note: "Zone froide de la vue infrarouge. Température maximale admise, -60 °C ; la température réelle n'est pas donnée."
+  - id: evacuation_chaleur.longueur_onde_glace
+    nom: "longueur d'onde où le bouclier carburant rayonne le plus"
+    element: evacuation_chaleur
+    valeur: 13.6
+    unite: "µm"
+    precision: borne_min
+    confiance: deduit
+    etat: actuel
+    date: "2019-07"
+    sources: [t56979229-008]
+    formule: "2.898e-3 / {bouclier_carburant.temperature_max}"
+    visuel: true
+    note: "Loi de Wien."
+  - id: evacuation_chaleur.longueur_onde_corolle
+    nom: "longueur d'onde où la corolle allumée rayonne le plus"
+    element: evacuation_chaleur
+    valeur: 0.48
+    unite: "µm"
+    confiance: deduit
+    etat: actuel
+    date: "2016-11"
+    sources: [fs-5744621-023]
+    formule: "2.898e-3 / {corolle.temperature}"
+    condition: "moteurs allumés"
+    visuel: true
+    note: "Zone ultra-chaude de la vue infrarouge : en pleine lumière visible. Éteinte, la corolle refroidit ; aucune température n'est donnée pour le vol libre."
+  - id: evacuation_chaleur.pertes_propulsion
+    nom: "pertes thermiques de la propulsion à évacuer"
+    element: evacuation_chaleur
+    valeur: 1
+    unite: "EW"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: ancien
+    date: "2015-05"
+    sources: [t42070447-015]
+    note: "« On taquine l'exawatt ». Cent fois la puissance totale actuelle des moteurs, 10 PW (energie-c08). Aucune valeur actuelle."
+  - id: evacuation_chaleur.regime_propulsion
+    nom: "comment la corolle se refroidit"
+    element: evacuation_chaleur
+    valeur: "tirs pulsés, avec un temps mort où les surfaces rayonnent vers l'arrière ; ce rayonnement pousse aussi un peu"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-03"
+    sources: [t55913254-004, t55913254-005, t42070447-027]
+    visuel: true
+  - id: matelas_plasma.definition
+    nom: "ce qu'est la couverture, le matelas ou le coussin de plasma"
+    element: matelas_plasma
+    valeur: "couche d'hydrogène ionisé tenue par un champ magnétique entre les moteurs et l'arche ; elle arrête rayons X, gamma et neutrons et les rend en ultraviolet"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2015-05"
+    sources: [t42070447-017, t42070447-019, t14646171-010, t14646172-002]
+    note: "Une seule pièce sous quatre noms, étudiée en avril 2008 pour l'arche à moteurs continus, reprise comme piste en 2015. N'est plus citée depuis les tirs pulsés et le bouclier d'eau borée. Température : moteur.plasma_absorbant."
+  - id: matelas_plasma.epaisseur
+    nom: "épaisseur du matelas de plasma"
+    element: matelas_plasma
+    valeur: 10
+    unite: "m"
+    confiance: source
+    etat: ancien
+    date: "2008-04"
+    sources: [t14646172-020, fs-1638800-018]
+    note: "Erreur d'un facteur dix : il en faut 100 m pour l'atténuation annoncée (energie-c09)."
+  - id: matelas_plasma.masse_volumique
+    nom: "masse volumique du matelas de plasma"
+    element: matelas_plasma
+    valeur: 0.0008
+    unite: "kg/m³"
+    confiance: source
+    etat: ancien
+    date: "2008-04"
+    sources: [t14646172-019, fs-1638800-017]
+    note: "0,8 g/m³."
+  - id: matelas_plasma.champ
+    nom: "champ magnétique qui tient le matelas de plasma"
+    element: matelas_plasma
+    valeur: 0.8
+    unite: "T"
+    confiance: source
+    etat: ancien
+    date: "2008-04"
+    sources: [t14646172-027, fs-1638800-025]
+    formule: "sqrt(2 * 4 * pi * 1e-7 * {matelas_plasma.masse_volumique} * 1.381e-23 * 20000 / (0.5 * 1.673e-27))"
+    note: "Juste avec la bonne valeur de µ0, que l'auteur écrit deux fois trop petite."
+  - id: matelas_plasma.flux_rayonne
+    nom: "puissance rayonnée par mètre carré de plasma à 20 000 K"
+    element: matelas_plasma
+    valeur: 9100
+    unite: "MW/m²"
+    confiance: source
+    etat: ancien
+    date: "2008-04"
+    sources: [cs-90077-022, t14656056-015]
+    formule: "sigma * 20000**4"
+  - id: miroir.definition
+    nom: "ce qu'est le miroir placé devant l'arche"
+    element: miroir
+    valeur: "film mince entre le matelas de plasma et l'arche ; face arrière noire qui rayonne la chaleur absorbée ; film défilant, sans cesse régénéré"
+    unite: ""
+    confiance: source
+    etat: ancien
+    date: "2008-04"
+    sources: [t14646172-030, t14646172-042, t14646172-043, fs-1645774-001, t14646172-045]
+    note: "Étude de 2008. Le film réfléchissant posé la même année sur le cône tronqué est l'ancêtre du cône arrière du bouclier d'eau (cs-112268-013)."
+  - id: miroir.part_transmise
+    nom: "part du rayonnement que le miroir peut laisser passer"
+    element: miroir
+    valeur: 4.0e-8
+    unite: ""
+    confiance: source
+    etat: ancien
+    date: "2008-04"
+    sources: [t14646172-033, fs-1638800-028]
+    formule: "(280 / 20000)**4"
+    note: "Environ 2e-4 pour chacune de deux surfaces successives, la seconde en rideau vénitien à 45° (t14646172-040, -041)."
+  - id: miroir.membranes
+    nom: "défense étagée de membranes réfléchissantes"
+    element: miroir
+    valeur: ["ultraviolet", "visible", "infrarouge"]
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2015-05"
+    sources: [t42070447-023, t42070447-020, t42070447-022]
+    note: "Suite du miroir de 2008 : trois barrières successives qui dévient le flux vers l'espace. Jamais dessinées."
+
+  # ───────────── Sinus thermohalins, abandonnés ─────────────
+  - id: sinus_thermohalin.definition
+    nom: "ce qu'étaient les sinus thermohalins"
+    element: sinus_thermohalin
+    valeur: "nappe d'eau chaude et salée, mince, entre la dernière couche de torons et l'épiderme, où l'eau cédait sa chaleur à l'espace"
+    unite: ""
+    confiance: source
+    etat: ancien
+    date: "2015-05"
+    sources: [t42071033-003, t42071033-034, sp-ce228-029, t7798987-032]
+    note: "Abandonnés : l'épiderme isole trop pour laisser passer le flux (t42071033-007). Dits encore « pas bien efficaces » en 2019 (t58053251-062)."
+  - id: sinus_thermohalin.epaisseur
+    nom: "épaisseur d'eau des sinus"
+    element: sinus_thermohalin
+    valeur: 2
+    valeur_max: 5
+    unite: "m"
+    confiance: source
+    etat: ancien
+    date: "2007-07"
+    sources: [sp-911-036, sp-ce228-046]
+    historique:
+      - {valeur: 3, unite: "m", date: "2006-02", sources: [t7651479-004], note: "3 à 4 m"}
+      - {valeur: 4, unite: "m", date: "2006-05", sources: [t8525564-023], note: "4 à 5 m"}
+      - {valeur: 5, unite: "m", date: "2006-07", sources: [t8864816-009], note: "5 à 6 m"}
+  - id: sinus_thermohalin.temperature
+    nom: "température de l'eau des sinus"
+    element: sinus_thermohalin
+    valeur: 40
+    unite: "°C"
+    confiance: source
+    etat: ancien
+    date: "2015-05"
+    sources: [t42071033-036, t7798987-031]
+    note: "Lue sur le schéma de 2006, remontré en 2015 comme « préhistorique »."
+    historique:
+      - {valeur: 55, unite: "°C", date: "2005-07", sources: [sp-1063-116], note: "saumure des lacs, premiers projets"}
+  - id: sinus_thermohalin.pression
+    nom: "pression dans les sinus"
+    element: sinus_thermohalin
+    valeur: 6
+    unite: "bar"
+    confiance: source
+    etat: ancien
+    date: "2007-01"
+    sources: [cs-40134-035]
+    note: "Les 110 à 120 bars des schémas de 2006 sont dix fois trop forts (energie-c11)."
+    historique:
+      - {valeur: 200, unite: "bar", date: "2005-08", sources: [fs-334323-023]}
+      - {valeur: 20, unite: "bar", date: "2006-02", sources: [t7678390-018]}
+      - {valeur: 120, unite: "bar", date: "2006-03", sources: [t7798987-030], note: "110 bars sur la version remontrée en 2015"}
+  - id: sinus_thermohalin.salinite
+    nom: "sel dans l'eau chaude qui plonge vers les sinus"
+    element: sinus_thermohalin
+    valeur: 55
+    unite: "kg/m³"
+    confiance: source
+    etat: ancien
+    date: "2015-05"
+    sources: [t42071033-043, t7798987-008]
+    note: "55 g/l, contre 35 pour l'océan : c'est ce qui la rend plus dense."
+    historique:
+      - {valeur: 50, unite: "kg/m³", date: "2005-07", sources: [fs-303691-020]}
+  - id: sinus_thermohalin.pression_motrice
+    nom: "différence de pression qui faisait circuler l'eau"
+    element: sinus_thermohalin
+    valeur: 1
+    unite: "bar"
+    precision: arrondie
+    confiance: source
+    etat: ancien
+    date: "2007-02"
+    sources: [sp-ce228-011, cs-40134-013]
+    historique:
+      - {valeur: 2.4, unite: "bar", date: "2006-03", sources: [t7798987-012], note: "limitée à 1 bar par sécurité, t7800285-003"}
+  - id: sinus_thermohalin.nappe_eau_douce
+    nom: "eau douce sous l'océan, dans le circuit des centrales"
+    element: sinus_thermohalin
+    valeur: "couche en U sous le bac de l'océan et de part et d'autre, 40 m d'eau, 4 bars et 15 °C au fond, avec échangeurs et pompe sans pièce mobile"
+    unite: ""
+    confiance: source
+    etat: ancien
+    date: "2012-06"
+    sources: [t30748051-045, t30748051-046, t11770678-044, t30748051-059, t30748051-060]
+    note: "Schémas de principe de 2007, remontrés en 2012. La coupe actuelle de la paroi ne garde aucune place pour cette nappe (energie-q05)."
+
+  # ───────────── Passerelles radiantes ─────────────
+  - id: passerelle.definition
+    nom: "ce que sont les passerelles extérieures"
+    element: passerelle
+    valeur: "passerelles accrochées sous la face externe de la paroi, côté espace ; elles servent à inspecter l'épiderme et, l'eau circulant dans leur plancher, à rayonner la chaleur"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-12"
+    sources: [t58358962-006, t42071033-010, sp-1247-023, fs-4536149-006]
+    visuel: true
+  - id: passerelle.materiau
+    nom: "matériau des passerelles"
+    element: passerelle
+    valeur: "aluminium"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-12"
+    sources: [t58358962-005, t42071033-011, t7643861-034, t8864816-008]
+    visuel: true
+    note: "Traité en surface pour rayonner au mieux (t34648951-013), donc sombre dans l'infrarouge, sans que l'auteur dise sa teinte."
+    historique:
+      - {valeur: "aluminium et carbone, par exemple", unite: "", date: "2008-03", sources: [t14272236-002]}
+  - id: passerelle.disposition
+    nom: "disposition sur le corps"
+    element: passerelle
+    valeur: "anneaux qui font le tour du cylindre, perpendiculaires à l'axe, chacun sous un toron"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2011-08"
+    sources: [t27342949-028, t14272236-017, sp-1247-023]
+    visuel: true
+    note: "Anneaux sur le schéma de 2008 ; « courent sur le périmètre externe » en 2011. On y accède par les peignes (t27342949-026)."
+  - id: passerelle.espacement
+    nom: "distance entre deux passerelles"
+    element: passerelle
+    valeur: 100
+    unite: "m"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2008-06"
+    sources: [sp-1247-015]
+    visuel: true
+    historique:
+      - {valeur: 166, unite: "m", date: "2008-03", sources: [t14272236-009], note: "environ 60 éléments, mesurés par la portée des câbles"}
+  - id: passerelle.nombre
+    nom: "nombre de passerelles autour du cylindre"
+    element: passerelle
+    valeur: 100
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2008-06"
+    sources: [sp-1247-015]
+    formule: "{corps.longueur} / {passerelle.espacement}"
+    visuel: true
+  - id: passerelle.largeur
+    nom: "largeur d'une passerelle"
+    element: passerelle
+    valeur: 4.7
+    unite: "m"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2008-06"
+    sources: [sp-1247-023]
+    calcul: "Mesure sur sp-1247-01.png : 71 pixels entre montants, pour 67,5 pixels par toron de 4,5 m."
+    visuel: true
+  - id: passerelle.hauteur
+    nom: "distance entre l'épiderme et le plancher de la passerelle"
+    element: passerelle
+    valeur: 3.5
+    unite: "m"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2008-06"
+    sources: [sp-1247-023]
+    calcul: "Mesure sur sp-1247-01.png : 52 pixels sous le bas du toron, même échelle. Un montant tous les 3,7 m, plancher à claire-voie."
+    visuel: true
+  - id: passerelle.pesanteur
+    nom: "sens de la pesanteur sur les passerelles"
+    element: passerelle
+    valeur: "tête vers l'axe, épiderme au-dessus, plancher vers l'espace ; qui lâche prise tombe dans le vide"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-06"
+    sources: [fs-4536149-006, cs-40134-044, t33779529-006]
+    visuel: true
+  - id: passerelle.part_surface
+    nom: "part de la surface couverte par les radiateurs"
+    element: passerelle
+    valeur: 10
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2013-06"
+    sources: [t34652488-008, t34648951-010, t34667105-002]
+    note: "Hypothèse de calcul, trop faible (energie-c03). En 2018 l'auteur parle « d'immenses surfaces de radiateurs », sans chiffre."
+  - id: passerelle.epaisseur_tole
+    nom: "épaisseur de l'aluminium des radiateurs"
+    element: passerelle
+    valeur: 1
+    unite: "mm"
+    confiance: source
+    etat: envisage
+    date: "2013-06"
+    sources: [t34652488-006]
+    note: "Dans la modélisation ; « paroi fine et conductrice » en 2018 (t53453313-003)."
+  - id: passerelle.puissance_10_pour_cent
+    nom: "chaleur rayonnée par des radiateurs couvrant 10 % du cylindre, à 15 °C"
+    element: passerelle
+    valeur: 12
+    unite: "GW"
+    confiance: deduit
+    etat: envisage
+    date: "2013-06"
+    sources: [t34652488-008, t56979229-006]
+    formule: "{passerelle.part_surface} * {evacuation_chaleur.puissance_cylindre_15}"
+  - id: passerelle.nacelles
+    nom: "inspection entre les passerelles"
+    element: passerelle
+    valeur: "mâts dressés sur les passerelles et paires de câbles tendues de l'une à l'autre, le long de l'axe ; une nacelle y glisse, et la paire se déplace autour du cylindre"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2008-03"
+    sources: [t14272236-005, sp-1153-006, sp-1153-019, t14272236-021]
+    visuel: true
+
+  # ───────────── Chemise d'eau du Moyeu ─────────────
+  - id: chemise_eau.definition
+    nom: "ce qu'est la chemise d'eau"
+    element: chemise_eau
+    valeur: "double paroi remplie d'eau qui forme toute la surface extérieure du Moyeu"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58497490-005, t57003057-007, t54418433-009, fs-5749767-007]
+    visuel: true
+  - id: chemise_eau.epaisseur
+    nom: "épaisseur d'eau de la chemise"
+    element: chemise_eau
+    valeur: 10
+    unite: "m"
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-008, t54418433-008, fs-5749767-007, t33454126-008]
+    visuel: true
+    note: "Entre 440 et 450 m de rayon si on la compte dans le rayon extérieur du Moyeu (moyeu.rayon_exterieur)."
+  - id: chemise_eau.masse
+    nom: "masse d'eau de la chemise"
+    element: chemise_eau
+    valeur: 84
+    unite: "Mt"
+    confiance: deduit
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-008, t57003057-005, t57003057-004]
+    formule: "1000 * pi * ({moyeu.rayon_exterieur}**2 - ({moyeu.rayon_exterieur} - {chemise_eau.epaisseur})**2) * {moyeu.longueur}"
+    note: "Près des deux tiers des 130 Mt du Moyeu (arche.masse_moyeu), si celles-ci la comprennent."
+  - id: chemise_eau.role
+    nom: "rôles de la chemise d'eau"
+    element: chemise_eau
+    valeur: ["produire l'essentiel de la nourriture, par des algues et des bactéries photosynthétiques", "protéger le Moyeu du rayonnement cosmique, même séparé du corps"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58497490-005, t57003057-009, t57003057-010, t54418433-006]
+    note: "Aucun rôle dans le refroidissement hors des récits, où son eau vient de la vapeur condensée des centrales (t30547516-053, fiction)."
+  - id: chemise_eau.eclairage
+    nom: "éclairage de la chemise d'eau"
+    element: chemise_eau
+    valeur: "flashs intenses, dans une eau enrichie en gaz carbonique"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-02"
+    sources: [t33454126-010, sp-1332-013]
+    visuel: true
+  - id: chemise_eau.aspect
+    nom: "aspect de la chemise d'eau"
+    element: chemise_eau
+    valeur: "eau verte et lumineuse derrière des parois épaisses et transparentes"
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    date: "2018-05"
+    sources: [t30547516-005, t53432851-017]
+    visuel: true
+    note: "Choix du projet, faute de description hors des récits. Les récits de l'auteur montrent l'eau verte au plancher de l'hôpital, et une eau parfaitement pure au fond de la pièce des Baumes (energie-c12). Le vert s'accorde avec la culture d'algues."

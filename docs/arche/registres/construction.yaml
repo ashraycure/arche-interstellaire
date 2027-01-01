@@ -1,0 +1,250 @@
+# Registre : construction, croissance et précurseurs. Format : docs/projet/briefs/1.7-arbitrage.md
+domaine: construction
+contradictions:
+  - id: construction-c01
+    sujet: Durée de la croissance
+    elements: [croissance]
+    versions:
+      - {enonce: "environ 3 siècles, sur les schémas du chantier et dans la simulation", date: "2016-02 à 2022-10", sources: [t44710151-003, t47933709-018, t67018762-005]}
+      - {enonce: "au très grand minimum 350 ans, sous éclairement continu", date: "2021-06 et 2025-11", sources: [t63147938-001, t73867083-004]}
+      - {enonce: "environ 500 ans, marge comprise ; « disons, cinq siècles »", date: "2025-11 et 2026-11", sources: [t73867083-005, t75583650-007]}
+    retenu: "500 ans pour l'histoire de l'arche, dont 350 au moins de croissance proprement dite ; 300 ans pour lire les schémas"
+    raison: "Les trois dernières déclarations se complètent : 350 ans de biologie, 500 avec la marge. Le schéma de 2022 reprend un titre de 2016, antérieur aux 350 ans. Conséquence non tirée par l'auteur : sur 500 ans, 400 Gt ne demandent plus que 25 t/s au lieu de 40."
+    certitude: tranche
+  - id: construction-c02
+    sujet: Orbite stationnaire de l'arche en croissance
+    elements: [chantier, croissance]
+    versions:
+      - {enonce: "astéroïde de 15 km et 10¹⁶ kg, orbite de 100 km, période de 10 jours", date: "2015-09 à 2016-12", sources: [pdf-t43183187-01-070, pdf-t43183187-01-071, t47926169-016, t47926169-018]}
+      - {enonce: "astéroïde de 65 km et 10¹⁸ kg, orbite de 50 km, période de 6,6 heures", date: "2019-07", sources: [t56999334-006, t56999334-008, t56999334-009]}
+      - {enonce: "astéroïde de 65 km et 10¹⁸ kg, orbite de 100 km, période de 10 jours", date: "2022-10", sources: [t67018762-007, t67018762-008, t67018762-020, t67018762-021]}
+    retenu: "65 km, 10¹⁸ kg, orbite de 100 km, période de 6,6 heures"
+    raison: "Seule combinaison possible : la troisième loi de Kepler donne 6,8 h à 100 km de 10¹⁸ kg. En 2019, 50 km tombe sous la surface. En 2022, seuls le rayon et la masse de l'astéroïde ont été changés sur l'ancien schéma ; dix jours placeraient l'orbite à 1080 km. Le jeu de 2015 ne tombait pas juste non plus : 2,8 jours à 100 km, ou 233 km pour 10 jours."
+    certitude: provisoire
+  - id: construction-c03
+    sujet: Longueur de la conduite spatiale
+    elements: [chantier]
+    versions:
+      - {enonce: "quelques dizaines de km", date: "2014-12", sources: [t40316845-006]}
+      - {enonce: "une centaine de km", date: "2015-02 à 2016-12", sources: [t41146710-007, t41631265-015, t47926169-008]}
+      - {enonce: "orbite à 100 km du centre d'un astéroïde de 65 km de rayon, donc 35 km de conduite", date: "2022-10", sources: [t67018762-020, t67018762-007]}
+    retenu: "35 km pour dessiner ; 100 km conservés comme valeur de l'auteur"
+    raison: "Les 100 km vont avec un petit astéroïde. Sur les schémas a est un demi-grand axe, compté depuis le centre ; un texte de 2016 le compte depuis la surface (fs-5459997-011)."
+    certitude: provisoire
+  - id: construction-c04
+    sujet: Taille de l'astéroïde dans le message de janvier 2016
+    elements: [chantier]
+    versions:
+      - {enonce: "environ 50 km de diamètre, dans le texte", date: "2016-01", sources: [fs-5459997-009]}
+      - {enonce: "environ 15 km de rayon, sur le schéma joint", date: "2016-01", sources: [fs-5459997-036]}
+    retenu: "sans effet : 65 km de rayon depuis 2019"
+    raison: "Schéma de 2015 joint sans être refait, comme son titre « 1 siècle », que l'auteur dit à corriger."
+    certitude: tranche
+  - id: construction-c05
+    sujet: Place du Moyeu et du mât dans l'ordre de construction
+    elements: [chantier, croissance, moyeu, mat]
+    versions:
+      - {enonce: "Moyeu, poutre et corolle viennent après la croissance du corps", date: "2006-02", sources: [t7642479-012, t7645098-017]}
+      - {enonce: "le Moyeu est construit pendant la croissance", date: "2010-09", sources: [fs-3178412-001]}
+      - {enonce: "le Moyeu d'abord, puis le corps autour de lui", date: "2016-10 à 2024-01", sources: [t47342615-003, t47926169-005, t57003057-013, t70023496-002]}
+      - {enonce: "un long fuseau traverse déjà le corps en croissance sur les schémas", date: "2016-01 à 2022-10", sources: [fs-5459997-046, t67018762-025]}
+      - {enonce: "la corolle vient après le corps, mais sa surface grandit avec la masse à pousser", date: "2007-06 et 2007-09", sources: [sp-867-017, sp-ce13547-006]}
+    retenu: "Moyeu, corps, bouclier de glace ; mât, corolle et moteurs en dernier, avec une amorce de mât qui reçoit la conduite"
+    raison: "Le Moyeu passe en tête en 2016, sans être annoncé comme un changement, et l'auteur s'y tient. Pour le mât et la corolle, le dernier texte est de 2008 (cs-111968-044) : ils viennent bien après. Le texte de 2007 sur une corolle qui grandit peut se lire à la fin de la croissance ; le fuseau des schémas n'est pas légendé."
+    certitude: provisoire
+  - id: construction-c06
+    sujet: Espacement des modules du Camp de base
+    elements: [camp_de_base]
+    versions:
+      - {enonce: "au moins 1 km environ entre les modules, pour ne pas dépasser un tour par minute", date: "2007-02 et 2020-08", sources: [t10655937-039, t60608327-037, t60608327-036]}
+      - {enonce: "rayon de 250 m, 1,33 tour par minute, retenus à la fin du même message", date: "2007-02 et 2020-08", sources: [t10655937-051, t60608327-048, t60608327-050]}
+    retenu: "250 m de rayon, donc 500 m entre les planchers"
+    raison: "C'est la conclusion explicite (« on va se caler sur »), et tout le jeu final est cohérent avec elle. Elle suit une référence à une étude de confort ajoutée après coup. Elle dépasse d'un tiers la limite d'un tour par minute que l'auteur venait de poser, laquelle demande 447 m de rayon ; il ne le relève pas."
+    certitude: tranche
+  - id: construction-c07
+    sujet: Volume et masse d'un module du Camp de base
+    elements: [camp_de_base]
+    versions:
+      - {enonce: "400 m³ et 500 kg d'air", date: "2007-02 et 2020-08", sources: [fs-995624-066, t60608327-076, t60608327-078]}
+      - {enonce: "demi-cylindre de 8 m de diamètre et 32 m de long, ce qui fait 804 m³", date: "2007-02 et 2020-08", sources: [fs-995624-011, fs-995624-014, t60608327-012, t60608327-015]}
+    retenu: "les dimensions, donc 800 m³ ; 400 m³ et 500 kg conservés comme valeurs de l'auteur"
+    raison: "La moitié du volume que donnent ses dimensions. Sol déduit, il reste 670 m³ et 880 kg d'air. L'effet sur les 35 t est négligeable."
+    certitude: tranche
+  - id: construction-c08
+    sujet: Rendement de la photosynthèse pendant la croissance
+    elements: [croissance]
+    versions:
+      - {enonce: "4 % de la lumière devient de la biomasse", date: "2014-08", sources: [fs-4923218-008, fs-4923218-009]}
+      - {enonce: "70 % absorbés, 0,1 CO2 par photon à 640 nm, 465 kJ par mole : 17 %", date: "2016-01 et 2016-12", sources: [fs-5459997-001, fs-5459997-004, t47933709-004, t47933709-005, t47933709-006]}
+    retenu: "les deux, selon l'usage : 4 % pour l'énergie totale, les paramètres de 2016 pour la vitesse de croissance"
+    raison: "Le second est un maximum en lumière rouge pure, « des paramètres optimisés ». L'auteur n'a pas refait le bilan de 2×10²¹ J, qui tomberait à 5×10²⁰ J."
+    certitude: provisoire
+  - id: construction-c09
+    sujet: Premier bilan énergétique de la croissance
+    elements: [croissance]
+    versions:
+      - {enonce: "94 g de carbone valent 2,25 kg de cellulose ; 1,8×10²² J, et 400 km² de collecteurs pendant un siècle", date: "2007-01", sources: [cs-40138-002, cs-40138-008, cs-40138-011]}
+      - {enonce: "2×10²¹ J pour 8 Gt de matière sèche", date: "2014-08", sources: [fs-4923218-009]}
+    retenu: "2×10²¹ J"
+    raison: "Bilan plus récent, sur la matière sèche. Dans celui de 2007, 1,8×10²² J en un siècle à 1350 W/m² demandent 4200 km², non 400 : dix fois plus, avec les seuls nombres de l'auteur. Quant aux 94 g de carbone, ils font 0,21 kg de cellulose ; 2,25 kg en demanderaient environ 940 g, il s'agit peut-être d'une faute de frappe, sans effet sur la suite du calcul."
+    certitude: tranche
+  - id: construction-c10
+    sujet: Dimensions d'une fibre dans la simulation et d'un toron de l'arche
+    elements: [croissance, toron]
+    versions:
+      - {enonce: "2,4 m de diamètre, canal de 80 cm, 100 m de long", date: "2016-12", sources: [t47933709-010, t47933709-011, t47933709-012]}
+      - {enonce: "torons de 4,50 m, en boucles de deux fois 500 m entre des peignes", date: "2008-11", sources: [cs-111968-018, cs-111968-013, cs-111968-027]}
+    retenu: "le toron du domaine paroi pour l'arche ; les 2,4 m seulement pour le calcul de croissance"
+    raison: "L'auteur présente la simulation comme un essai de paramètres pris dans la littérature. Il ne dit pas redessiner la paroi."
+    certitude: provisoire
+  - id: construction-c11
+    sujet: Variation de vitesse pour descendre la glace de Jupiter à l'orbite terrestre
+    elements: [chantier]
+    versions:
+      - {enonce: "3,9 km/s, soit 1,5×10²⁰ J pour 20 Gt", date: "2009-02 à 2012-08", sources: [t17640767-009, sn-arche-de-gilgamesh-053, sn-arche-de-gilgamesh-105]}
+      - {enonce: "la formule écrite, avec 4,95 et 1 UA, donne 5,6 km/s dans une version et 8,6 km/s dans l'autre", date: "2009-08 et 2012-08", sources: [fs-2502336-008, sn-arche-de-gilgamesh-053]}
+    retenu: "sans effet : la glace n'est plus transportée depuis 2014"
+    raison: "La formule est écrite de deux façons selon les sites. Avec les distances et la masse du Soleil que l'auteur donne, l'une vaut 5,6 km/s, l'autre 8,6 km/s ; aucune ne redonne 3,9. Les 1,5×10²⁰ J sont bien l'énergie de 20 Gt à 3,9 km/s. L'origine des 3,9 km/s n'est pas connue."
+    certitude: tranche
+  - id: construction-c12
+    sujet: Épaisseur de glace à prélever pour bâtir l'arche
+    elements: [chantier]
+    versions:
+      - {enonce: "20 Gt font une couche de 50 m sur un des deux corps de Patroclus-Menoetius, 25 m sur les deux", date: "2009-02 à 2012-08", sources: [t17640767-030, t17640767-031, sn-arche-de-gilgamesh-153]}
+      - {enonce: "sur les 40 000 km² et avec la densité de 0,8 du même message, 20 Gt font 0,6 m", date: "2009-02", sources: [t17640767-021, t17640767-023]}
+    retenu: "0,6 m, ou 6 m en traitant dix fois plus de matière brute"
+    raison: "20×10¹² kg / 800 kg/m³ / 4×10¹⁰ m² = 0,6 m, avec les seuls nombres de l'auteur. Même en comptant la matière brute, il en faudrait huit fois moins que les 50 m écrits. L'argument de l'auteur, une arche pour un seul astre, en sort renforcé."
+    certitude: tranche
+  - id: construction-c14
+    sujet: Écart dû à Coriolis lors d'un saut de 1 m au Camp de base
+    elements: [camp_de_base]
+    versions:
+      - {enonce: "0,28 m à 500 m de rayon, 0,2 m à 1 km", date: "2007-02 et 2020-08", sources: [t10655937-045, t60608327-042, t60608327-043]}
+      - {enonce: "avec les nombres écrits, vitesse moyenne × durée = 2,24 × 0,63 = 1,4 m", date: "2020-08", sources: [t60608327-042]}
+    retenu: "0,17 m à 500 m, 0,12 m à 1 km, 0,24 m au rayon retenu de 250 m"
+    raison: "Le 0,28 est le produit de l'accélération (0,45) par la durée (0,63), donc une vitesse. Le calcul du projet suit la trajectoire droite du sauteur vue de l'extérieur, montée et descente comprises. L'ordre de grandeur et la conclusion de l'auteur (sensible, on s'y habitue) restent bons."
+    certitude: tranche
+  - id: construction-c15
+    sujet: Moment où l'arche devient habitable
+    elements: [croissance, acclimatation]
+    versions:
+      - {enonce: "250 ans après le premier départ, soit la moitié des 500 ans", date: "2025-02", sources: [t72340518-015, t72340518-016]}
+      - {enonce: "peut-être dès le premier siècle de croissance, dès que le cylindre tourne", date: "2026-09", sources: [t75234865-002]}
+      - {enonce: "quelques dizaines de mètres, puis quelques centaines, puis un petit kilomètre de rayon", date: "2006-01, 2014-08, 2016-01", sources: [fs-490833-023, fs-4923218-022, fs-5459997-029]}
+    retenu: "année 250, à 1 km de rayon, soit un siècle après le début de la croissance dans le calendrier du projet"
+    raison: "Les deux premières dates s'accordent si les 150 ans de marge précèdent la croissance. Avant, on vit dans le Moyeu. Le seuil de taille n'a fait que monter ; la dernière valeur chiffrée est retenue."
+    certitude: provisoire
+  - id: construction-c16
+    sujet: Matière traitée et deutérium nécessaire
+    elements: [chantier, bouclier_carburant]
+    versions:
+      - {enonce: "40 t/s montés à l'arche, 400 Gt au bout de 300 ans", date: "2016-11 à 2022-10", sources: [t67018762-017, t67018762-026]}
+      - {enonce: "glace « partiellement deutérée », à enrichir si l'on n'en trouve pas d'assez riche", date: "2024-01 et 2025-11", sources: [t70023496-007, t73867083-037]}
+    retenu: "40 t/s pour ce qui monte à l'arche ; ce qu'il faut traiter au sol reste ouvert"
+    raison: "S'il faut tirer 2,3 Gt de deutérium de glace ordinaire (carburant-c07), l'astéroïde doit livrer environ 100 000 Gt en 300 ans, soit 10 000 t/s : 260 fois le débit de la conduite, et 29 TW s'il faut tout vaporiser. Les schémas ne montrent que ce qui monte à l'arche ; ils datent de 2015 et 2016, quand le carburant était le bore."
+    certitude: provisoire
+  - id: construction-c17
+    sujet: Nombre d'arches que fourniraient les Troyens et le nuage de Oort
+    elements: [asteroide]
+    versions:
+      - {enonce: "un demi-million d'arches pour les Troyens, trente milliards pour le nuage de Oort, à 100 Gt par arche", date: "2014-07", sources: [t38987459-006, t38987459-010, t38987459-007]}
+      - {enonce: "6×10¹⁹ kg pour les Troyens, 3×10²⁵ kg pour le nuage de Oort, dans le même message", date: "2014-07", sources: [t38987459-005, t38987459-009]}
+    retenu: "à 400 Gt par arche, environ 150 000 arches pour les Troyens et 75 milliards pour le nuage de Oort"
+    raison: "Le compte des Troyens est juste à 100 Gt (600 000). Celui du nuage de Oort est dix fois trop faible d'après ses propres nombres : 3×10²⁵ kg à 100 Gt font 300 milliards. L'arche chargée pèse 400 Gt depuis 2015, ce qui divise les deux par quatre."
+    certitude: tranche
+questions:
+  - id: construction-q01
+    question: "Le chantier de 2022 doit-il se lire avec 6,6 heures ou 10 jours, et avec 35 ou 100 km de conduite ?"
+    elements: [chantier]
+    pourquoi: "Fixe l'échelle de la scène du chantier : taille apparente de l'astéroïde (130 km de large) vu de l'arche, vitesse à laquelle il tourne. Sans réponse, le projet dessine 6,6 h et 35 km, seules valeurs compatibles avec la masse et le rayon."
+    pour: auteur
+    options: ["65 km, 100 km, 6,6 h", "un astéroïde plus petit et plus lent", "une orbite à 1080 km et 10 jours"]
+    sources: [t67018762-020, t67018762-021, t56999334-009]
+  - id: construction-q02
+    question: "Quelle forme a le corps quand il n'a que quelques centaines de mètres ou un kilomètre de rayon ?"
+    elements: [croissance, corps]
+    pourquoi: "En 2006 l'arche grandit semblable à elle-même. Depuis 2016 elle pousse autour d'un Moyeu déjà fini, de 3000 m sur 450 m de rayon : à 1 km de rayon, une réduction exacte de l'arche ne ferait que 2 km de long et n'aurait pas la place du Moyeu. Sans réponse, le projet garde le col de 500 m et fait grandir ensemble longueur et rayon à partir d'un manchon de 3800 m."
+    pour: auteur
+    options: ["manchon autour du Moyeu qui s'évase", "réduction exacte, avec un Moyeu partiel agrandi segment par segment", "autre"]
+    sources: [fs-490833-021, t57003057-013, t70023496-002]
+  - id: construction-q03
+    question: "La croissance utilise-t-elle encore un peu la lumière du Soleil ?"
+    elements: [croissance]
+    pourquoi: "Écarté pour l'éclairage intérieur en 2016 et attribué au Moyeu en 2024 ; à 5,2 UA le Soleil est 27 fois plus faible. Mais plusieurs textes de référence, republiés, parlent toujours d'énergie solaire. Sans réponse, aucun miroir n'est dessiné autour de l'arche en croissance."
+    pour: auteur
+    options: ["fusion seule", "fusion et miroirs"]
+    sources: [t47342615-010, t70023496-003, sn-arche-interstellaire-article-309]
+  - id: construction-q04
+    question: "Quand installe-t-on le mât, la corolle et les moteurs, et le fuseau des schémas de croissance est-il le mât ?"
+    elements: [chantier, mat, corolle]
+    pourquoi: "Aucune date depuis 2008. Sans réponse, l'application montre une amorce de mât dès le début et fait paraître la corolle dans les cinquante dernières années."
+    pour: auteur
+    sources: [cs-111968-044, t67018762-025]
+  - id: construction-q05
+    question: "Combien de personnes le Camp de base accueille-t-il ?"
+    elements: [camp_de_base]
+    pourquoi: "Jamais dit. 512 m² de sol pour deux modules. Le schéma montre une dizaine de silhouettes. Sans réponse, le projet n'affiche pas de population."
+    pour: auteur
+    sources: [t60608327-003]
+  - id: construction-q06
+    question: "Le Camp de base de 2007 existe-t-il encore, ou est-il remplacé par les segments du Moyeu à 1 g ?"
+    elements: [camp_de_base, precurseurs]
+    pourquoi: "L'auteur a republié le texte du Camp de base en 2020, puis décrit en 2025 un habitat intermédiaire bien plus grand, sans relier les deux. Sans réponse, le projet les présente comme deux étapes : Camp de base en orbite terrestre, puis segments pour le trajet vers Jupiter."
+    pour: auteur
+    options: ["deux étapes successives", "le segment remplace le Camp de base"]
+    sources: [t60608327-002, t72340518-001, t72340518-005]
+  - id: construction-q07
+    question: "Quel calendrier l'application anime-t-elle pour la phase de croissance ?"
+    elements: [croissance, chantier]
+    pourquoi: "L'auteur donne des durées, pas de courbe de taille. La note propose une suite de 500 ans, dont la courbe est un choix du projet et doit être affichée comme tel."
+    pour: projet
+    options: ["500 ans avec 150 ans d'installation, proposé", "300 ans, comme les schémas", "curseur sur le seul rayon, sans dates"]
+    reponse: "500 ans, avec la courbe proposée, affichée comme un choix du projet."
+    date_reponse: "2027-01-01"
+lacunes:
+  - id: construction-l01
+    manque: "Aucune courbe de taille ou de masse au cours du temps."
+    elements: [croissance]
+    effet: genant
+    proposition: "Courbe logistique calée sur 1 km à 250 ans et 5 km à 500 ans (croissance.courbe_rayon). La forme logistique est celle de l'auteur en 2014."
+  - id: construction-l02
+    manque: "La forme du corps jeune et des fonds rentrants pendant la croissance n'est ni décrite ni dessinée ; les schémas montrent un pictogramme."
+    elements: [croissance, corps]
+    effet: genant
+    proposition: "Col fixe de 500 m de rayon ; longueur de 3800 à 10 000 m et rayon de 500 à 5000 m, en proportion ; profil des fonds adulte réduit d'autant."
+  - id: construction-l03
+    manque: "Aucune taille ni forme détaillée pour la centrale, la tour de distillation, la station de pompage, les puits et les tubes de la conduite."
+    elements: [chantier]
+    effet: genant
+    proposition: "Deux gros cylindres trapus accolés, comme sur les schémas (vapeur en rouge, distillation en bleu), à grossir pour rester visibles. À 1 m/s, 40 t/s d'eau demandent un tube de 7 m de diamètre, ou douze de 2 m."
+  - id: construction-l04
+    manque: "La construction du Moyeu n'est pas décrite : nombre de segments, ordre, durée."
+    elements: [moyeu, precurseurs]
+    effet: mineur
+    proposition: "Segments de 50 m de large (« quelques dizaines de mètres »), soit 60 pour 3000 m, arrimés un à un pendant les 150 premières années."
+  - id: construction-l05
+    manque: "Le raccord entre une conduite liée à l'astéroïde et une arche qui tourne n'est pas décrit, ni la tenue de l'arche contre la traction de la conduite."
+    elements: [chantier, croissance]
+    effet: mineur
+    proposition: "Raccord à la pointe du mât, fixe, comme sur les schémas ; ne pas détailler l'articulation."
+  - id: construction-l06
+    manque: "Le rythme de formation du bouclier de glace pendant la croissance, et le passage du disque des schémas au tronc de cône final."
+    elements: [chantier, bouclier_carburant, croissance]
+    effet: genant
+    proposition: "L'auteur ne dit pas si les 40 t/s sont constants. S'ils l'étaient, avec la courbe de taille du projet, 85 Gt de glace seraient déjà là quand le corps n'a qu'un kilomètre de rayon et 0,16 Gt. Le projet dessine un disque au rayon du corps et de hauteur égale à ce rayon, comme sur les schémas (croissance.courbe_glace). Cette règle donne 364 Gt à la taille adulte ; les 16 Gt qui manquent pour faire 380 sont ajoutés à la mise en forme finale. Le débit passe par un maximum d'environ 110 t/s vers l'année 378. Autre solution, de l'auteur en 2010 : continuer d'accumuler après l'âge adulte."
+    sources: [fs-5744621-014, fs-5744621-015, fs-3178412-002]
+  - id: construction-l07
+    manque: "Dimensions des câbles, des sas et des panneaux du Camp de base."
+    elements: [camp_de_base]
+    effet: mineur
+    proposition: "Panneaux de 8 m sur 32 m, taille du plancher d'un module ; câbles de quelques centimètres, épaissis à l'écran."
+  - id: construction-l08
+    manque: "La chaleur dégagée par la croissance n'a pas été étudiée ; l'auteur le dit."
+    elements: [croissance, evacuation_chaleur]
+    effet: mineur
+    proposition: "Mentionner son idée : renvoyer la chaleur par l'ombilic pour préchauffer le manteau de l'astéroïde."
+    sources: [t47933709-019, t47933709-022, t47933709-023]
+  - id: construction-l09
+    manque: "L'installation du chantier au départ, vaisseaux, équipages et masse envoyée depuis la Terre, n'est pas chiffrée."
+    elements: [chantier, precurseurs]
+    effet: mineur

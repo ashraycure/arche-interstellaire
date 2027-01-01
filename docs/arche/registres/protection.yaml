@@ -1,0 +1,194 @@
+# Registre : Protection, risques et pannes. Format : docs/projet/briefs/1.7-arbitrage.md
+domaine: protection
+contradictions:
+  - id: protection-c01
+    sujet: "Sens de la jupe du bouclier d'eau"
+    elements: [bouclier_eau]
+    versions:
+      - {enonce: "Évasée vers l'avant, par-dessus l'arrière du corps ; à angle droit avec les pétales", date: "2008-11 à 2015-05", sources: [cs-112268-083, fs-3737252-077, fs-4597112-036, t42071033-072, t42071033-074]}
+      - {enonce: "Évasée vers l'arrière, entre les pétales et l'espace ; un cône arrière ferme le centre", date: "2015-09 à 2026-05", sources: [fs-5731417-036, t49841072-059, t55774363-046, t74653641-017, t74653641-106]}
+    retenu: "Vers l'arrière, avec le cône arrière"
+    raison: "Vérifié en ouvrant les plans de 2008, 2012, 2015, 2016, 2017, 2019 et 2026. Le changement se place entre le 26 mai 2015 (t42071033-02.png) et l'exposé de septembre 2015 (page 20 de t43183187-01.pdf). L'auteur ne le commente pas. L'angle de 60° et l'appui sur le cône d'ombre de 11° sont conservés. Le cône arrière existait déjà en 2008 et 2012, comme film réfléchissant ; il manque sur les plans de 2011 à 2015."
+    certitude: tranche
+  - id: protection-c02
+    sujet: "Bore 10 à loger dans le bouclier d'eau"
+    elements: [bouclier_eau]
+    versions:
+      - {enonce: "50 cm à 1 m d'eau borée à 4 % d'acide borique suffisent", date: "2026-05", sources: [t74653641-019, t74653641-021, t74653641-022]}
+      - {enonce: "2,9 Gt de bore 10 sont nécessaires pour capturer les neutrons", date: "2026-05", sources: [t74653641-035]}
+    retenu: "Les deux valeurs, comme deux grandeurs différentes : l'épaisseur arrête les neutrons à un instant donné, les 2,9 Gt sont la consommation de toute l'accélération"
+    raison: "L'auteur n'écrit pas que tout ce bore est dans le bouclier : ce n'est pas une erreur, mais un point non décrit. Sur les 251 km² du bouclier (surface mesurée par le projet), 1 m d'eau pèse 0,25 Gt et ne porte à 4 % d'acide borique que 0,0018 Gt de bore, même entièrement en bore 10. Il faudrait renouveler cette charge environ 1700 fois en 670 ans. Dissoudre d'un coup les 2,9 Gt demanderait environ 400 Gt d'eau, plus que tout le bouclier carburant, et cinq fois plus si le bore n'est pas enrichi. L'auteur ne dit pas où est la réserve ni comment on recharge."
+    certitude: provisoire
+  - id: protection-c03
+    sujet: "Profondeur des cratères dans le bouclier de glace"
+    elements: [bouclier_carburant]
+    versions:
+      - {enonce: "Cratère 500 fois plus profond que le projectile, choc à 3000 km/s", date: "2005-11 et 2006-02", sources: [fs-416673-011, fs-416673-015, t7643043-015, t7643043-019]}
+      - {enonce: "Même table, choc à 4500 km/s, parfois dans un message qui annonce aussi 3000 km/s", date: "2007-02 à 2009-02", sources: [t17527282-015, t17527282-019, sp-911-015, sp-911-019, sp-c281-014, sp-c281-019]}
+      - {enonce: "Énergie de liaison de 1 eV, « soit disons 1 GJ/m³ »", date: "2005-11 à 2012-02", sources: [fs-3927766-004, fs-3927766-005]}
+    retenu: "500, ordre de grandeur de l'auteur ; 165 pour le simulateur à 3000 km/s, pour un projectile de densité 1 (choix du projet)"
+    raison: "L'auteur ne donne pas la densité du projectile, et le résultat en dépend. Racine cubique de (1/2 rho v² / 1 GJ/m³) : 165 à 3000 km/s et 216 à 4500 pour de l'eau, environ 330 et 430 pour du fer. Ses 500 sont donc un ordre de grandeur acceptable pour un corps dense, et un majorant pour de la glace ; ce n'est pas une erreur établie. Seul écart propre à ses textes : la même table pour deux vitesses, qui devraient différer de 1,3 fois, ce qu'un arrondi peut couvrir. Le passage de 1 eV à 1 GJ/m³ est lui aussi approché (environ 16 GJ/m³ si l'on compte 1 eV par atome de glace d'eau, hypothèse du projet). Le modèle (toute l'énergie dans un cratère cubique) reste sommaire, l'auteur le dit (t9842698-011)."
+    certitude: provisoire
+  - id: protection-c04
+    sujet: "Durée d'une manœuvre d'évitement"
+    elements: [arche, mat]
+    versions:
+      - {enonce: "Environ 1 h, puis moins de 2 h, pour se décaler d'un diamètre", date: "2007-02 à 2009-02", sources: [sp-ce164-019, sp-911-070, t17527282-068]}
+      - {enonce: "2200 s pour un rayon de 5 km", date: "2012-02", sources: [fs-3929258-010, fs-3929258-016]}
+      - {enonce: "4000 s pour 8 km, 100 Gt et 1,7 Mt de poussée transverse", date: "2013-06", sources: [fs-4537064-022]}
+      - {enonce: "De l'ordre de 3 jours avec un mât limité à 3°", date: "2013-09", sources: [fs-4597112-003]}
+    retenu: "Valeurs de l'auteur conservées ; 6 h pour le design actuel (déduit)"
+    raison: "Deux calculs ne tombent pas juste avec les données de l'auteur. 2012 : la formule doit être racine(2R / (a sin b)), soit 4460 s. 2013-06 : ses données donnent 9700 s. 2013-09 : le message ne montre pas son calcul ; avec les données de juin 2013, le projet trouve que passer de 10° à 3° n'allonge que de 1,8 fois, soit environ 5 h, mais l'auteur a pu partir d'autres valeurs. Surtout, les 8 à 10 Mt de poussée datent de l'arche rapide ; la poussée actuelle est de 0,4 à 2,4 Mt."
+    certitude: provisoire
+  - id: protection-c05
+    sujet: "Protection de l'avant pendant le freinage"
+    elements: [bouclier_carburant, corolle, proue]
+    versions:
+      - {enonce: "Carburant des deux côtés ; le bouclier s'amincit à mesure que la vitesse baisse", date: "2005-11 et 2006-05", sources: [fs-418452-003, fs-422654-002, t8525564-029]}
+      - {enonce: "La corolle passée devant est protégée par le plasma qu'elle émet vers l'avant, 20 GW/m²", date: "2012-02", sources: [fs-3930704-008]}
+      - {enonce: "Au freinage, l'arche ne dispose d'aucune protection ; problème d'architecture en suspens", date: "2026-04", sources: [t74556255-009, t74556255-011]}
+    retenu: "Aucune protection de proue au freinage dans le design actuel"
+    raison: "Dernière déclaration, explicite. Le bouclier d'eau est bien devant à ce moment, mais son mètre d'eau n'arrête que des grains de quelques millimètres. La surcouche de carbone tirée des arches abandonnées (t74556255-013) reste une piste, qui suppose un essaim."
+    certitude: tranche
+  - id: protection-c06
+    sujet: "Gravité d'un choc avec un corps d'un mètre"
+    elements: [arche]
+    versions:
+      - {enonce: "Trou de part en part, sans rien de fatal ; un millionième de la propulsion détruit", date: "2006-05 et 2006-06", sources: [t8525564-035, t8525564-037, t8785463-002, t8785463-003]}
+      - {enonce: "Très sévère : un seul impact peut mettre l'arche en situation critique", date: "2007-07 et 2009-02", sources: [sp-911-047, t17527282-043]}
+      - {enonce: "Il faudrait une dizaine de mètres et un bouclier aminci pour faire exploser la structure", date: "2025-05", sources: [t72960090-004]}
+    retenu: "Critique à partir de 1 m, destruction vers 10 m"
+    raison: "Les deux dernières déclarations sont compatibles. Celle de 2006 suppose un trou de la taille du projectile et ne compte pas l'onde de choc : 2,4 PJ, soit 0,6 mégatonne à 3000 km/s, que l'auteur dit lui-même devoir calculer (t8931427-004)."
+    certitude: tranche
+  - id: protection-c07
+    sujet: "Distance de détection et temps de réaction en 2006"
+    elements: [radar]
+    versions:
+      - {enonce: "200 jours de temps de réaction, donc détection à 0,2 année-lumière", date: "2006-06", sources: [t8785463-025, t8785463-027]}
+      - {enonce: "2 h de préavis, 30 millions de km", date: "2007-07 et 2009-02", sources: [t17527282-069, t17527282-070, sp-911-071]}
+    retenu: "Préavis de quelques heures"
+    raison: "Remplacé par l'auteur, qui note que la brièveté de la manœuvre change tout (t8794933-012). En 200 jours à 4500 km/s l'arche parcourt 0,008 année-lumière, et non 0,2."
+    certitude: tranche
+  - id: protection-c08
+    sujet: "Surface de la collerette de 2008"
+    elements: [bouclier_eau]
+    versions:
+      - {enonce: "206 km² au total", date: "2008-11", sources: [cs-112268-024]}
+      - {enonce: "127 km² de cône et 74 km² de disque, soit 201 km²", date: "2008-11", sources: [cs-112268-022, cs-112268-023]}
+    retenu: "Sans objet aujourd'hui ; 251 km² pour le tracé actuel"
+    raison: "Erreur d'addition de 2,5 %, sans suite."
+    certitude: tranche
+  - id: protection-c09
+    sujet: "Flux de neutrons vers l'arche en 2008"
+    elements: [bouclier_eau, corolle]
+    versions:
+      - {enonce: "3e17 neutrons par m² et par seconde, à 2,45 MeV", date: "2008-11", sources: [cs-112268-008, cs-112268-009]}
+      - {enonce: "1 GW/m² de puissance neutronique", date: "2008-11", sources: [cs-112268-010]}
+    retenu: "Aucune des deux"
+    raison: "3e17 neutrons de 2,45 MeV font 0,12 MW/m² ; 1 GW/m² en demande 2,5e21. Les 1,7e38 neutrons de 2026, étalés sur 670 ans et 251 km², font 3e19 par m² et par seconde s'ils sont tous arrêtés par le bouclier."
+    certitude: tranche
+  - id: protection-c10
+    sujet: "Bouclier magnétique contre le rayonnement cosmique"
+    elements: [arche]
+    versions:
+      - {enonce: "Écarté : dépense inutile, solution active, peu efficace contre le gamma", date: "2006-05 à 2007-02", sources: [t8525564-020, t8864816-003, t8864816-013, sp-ce232-005]}
+      - {enonce: "Envisageable, voire souhaitable", date: "2007-10", sources: [sp-c19690-026]}
+    retenu: "Pas de bouclier magnétique"
+    raison: "Jamais repris ensuite ; en 2016 et 2022 la protection n'est faite que de glace, de paroi et d'eau (fs-5749767-003, t66225992-004)."
+    certitude: tranche
+questions:
+  - id: protection-q01
+    question: "Où est stockée la réserve de 2,9 Gt de bore 10, et comment l'eau borée du bouclier est-elle rechargée pendant les 670 ans d'accélération ?"
+    elements: [bouclier_eau]
+    pourquoi: "La masse est plus de dix fois celle de l'eau du bouclier. Selon la réponse, il faut ajouter une réserve et un circuit au modèle, ou épaissir le bouclier (2,9 Gt de bore solide feraient près de 5 m sur 251 km²). Sans réponse : bouclier mince, sans réserve dessinée."
+    pour: auteur
+    options: ["circulation avec recharge continue", "bouclier bien plus épais", "réserve de bore dans la glace carburant"]
+    sources: [t74653641-035, t74653641-021]
+  - id: protection-q02
+    question: "Comment le bouclier d'eau est-il refroidi ?"
+    elements: [bouclier_eau]
+    pourquoi: "Chaque capture par le bore 10 dégage 2,8 MeV. Si les 1,7e38 neutrons y sont arrêtés, cela fait 3,6 PW sur 670 ans, soit 14 MW/m², un tiers de la puissance de propulsion : 1 m d'eau bouillirait en moins d'une minute. L'auteur jugeait déjà ce refroidissement problématique en 2009 et compte en 2026 en tirer de l'électricité, sans radiateur. Sans réponse, le projet n'affiche ni température ni circuit."
+    pour: auteur
+    options: ["les neutrons sont surtout arrêtés dans la boule de neige", "circuit caloporteur et radiateurs", "à revoir"]
+    sources: [cs-112268-065, sp-1301-005, t74653641-023, t74653641-030]
+  - id: protection-q03
+    question: "Reste-t-il un disque plein contre la face arrière du corps, en plus de la jupe et du cône ?"
+    elements: [bouclier_eau]
+    pourquoi: "Il est dessiné jusqu'en 2015 ; ensuite, le trapèze légendé « Bouclier d'eau » descend jusqu'à l'axe, ce qui peut être un disque ou la jupe vue de profil. Géométriquement le cône suffit : aucun rayon venu des pétales n'atteint la face arrière sans le traverser. Le disque pèserait 0,08 Gt par mètre d'eau. À défaut, pas de disque."
+    pour: auteur
+    options: ["jupe et cône seuls", "jupe, cône et disque"]
+    sources: [t74653641-017, t74653641-106, t42071033-071]
+  - id: protection-q04
+    question: "Quelle protection placer devant l'arche au freinage si elle voyage seule ?"
+    elements: [proue, corolle]
+    pourquoi: "La plus longue des phases propulsées, et des risques « au moins aussi élevés » qu'à l'accélération : arrivée à pleine vitesse dans le nuage de Oort de la cible. Sa seule piste demande des arches sacrifiées. À défaut, rien n'est dessiné et la vulnérabilité est dite."
+    pour: auteur
+    options: ["surcouche de carbone derrière la corolle", "garder de la glace à la proue", "s'en remettre aux sondes et à l'évitement"]
+    sources: [t74556255-009, t74556255-011, t74556255-013]
+  - id: protection-q05
+    question: "Avec la poussée actuelle, l'évitement prend environ 6 h et non 1 à 2 h : faut-il des sondes plus lointaines, ou une poussée d'urgence plus forte ?"
+    elements: [mat, moteur, sonde]
+    pourquoi: "Le préavis passe à 67 millions de km, le double de la portée du radar de proue pour un corps de 1 m². Diluer davantage le jet, comme en A1, ramène à 3,4 h pour une consommation de glace négligeable. Le débattement de 10° n'est pas acquis non plus : le Moyeu actuel n'en laisse pas 5, ce qui porterait la durée à 9 h (propulsion-q05). Fixe la longueur du cône de danger dans l'application ; à défaut, 6 h et 67 millions de km, marqués « déduit »."
+    pour: auteur
+    options: ["poussée d'urgence à jet dilué", "sondes plus loin en avant", "accepter 6 h"]
+    sources: [fs-4537064-022, t74653641-059, t17527282-083]
+  - id: protection-q06
+    question: "Faut-il dessiner le canon électromagnétique ?"
+    elements: [canon]
+    pourquoi: "L'auteur l'envisage de 2006 à 2014 et en fait un lieu de ses récits, mais il n'est sur aucun plan et n'est plus cité hors récit depuis 2014. Par défaut : le montrer comme option « envisagée », tube ajouré le long du demi-mât avant, désactivable."
+    pour: projet
+    options: ["option envisagée, désactivable", "seulement dans la visite des récits", "ne pas le dessiner"]
+    sources: [t38300570-012, t33436839-023, t53432851-041]
+    reponse: "En option, affichable ou non, marqué « envisagé »."
+    date_reponse: "2027-01-01"
+  - id: protection-q07
+    question: "Combien de paraboles radar dessiner sur le bouclier carburant, et où ?"
+    elements: [radar, bouclier_carburant]
+    pourquoi: "« De très grandes paraboles de plusieurs centaines de mètres », au pluriel, sans nombre ni plan. Leur support recule à mesure que la glace est consommée. Par défaut, elles ne sont que mentionnées."
+    pour: projet
+    options: ["12 paraboles de 200 m sur la face avant, marquées extrapolées", "ne rien dessiner"]
+    sources: [fs-4537064-027, t17527282-076]
+    reponse: "12 paraboles de 200 m sur la face avant du bouclier de glace, marquées comme un choix du projet."
+    date_reponse: "2027-01-01"
+lacunes:
+  - id: protection-l01
+    manque: "Structure du bouclier d'eau : enveloppe, épaisseur de la paroi solide, cloisonnement, attache au mât ou à la corolle, tuyauterie."
+    elements: [bouclier_eau]
+    effet: genant
+    proposition: "Coque de graphite grise, lisse, de 1 m d'épaisseur, tendue par les câbles de la corolle, dont la collerette « est une partie » en 2008. Marquer « extrapolé »."
+    sources: [cs-112268-020, cs-112268-047, cs-112268-070]
+  - id: protection-l02
+    manque: "Aucune mesure contre l'incendie n'est décrite hors des récits, où il n'existe que « des procédures approximatives »."
+    elements: [ecosysteme, plateforme]
+    effet: mineur
+    proposition: "Le dire. Les plates-formes entourées d'eau font des coupe-feu naturels (remarque du projet)."
+    sources: [t30580989-039, t30580989-086]
+  - id: protection-l03
+    manque: "Effet d'une onde de choc dans l'atmosphère après un impact traversant, que l'auteur dit vouloir calculer."
+    elements: [atmosphere, corps]
+    effet: mineur
+    sources: [t8931427-003, t8931427-004]
+  - id: protection-l04
+    manque: "Probabilité de rencontre d'un corps dangereux sur le trajet entier, nuages de Oort compris."
+    elements: [trajet]
+    effet: mineur
+    proposition: "Citer les estimations partielles : une rencontre en 10 000 ans dans le Système solaire, moins d'un millième pour la ceinture d'astéroïdes, bien moins entre les étoiles."
+    sources: [sp-ce232-006, t13971229-004, fs-2518356-014]
+  - id: protection-l05
+    manque: "Dose de rayonnement venant des moteurs, pour l'habitat comme pour les équipes d'entretien de la corolle."
+    elements: [bouclier_eau, corolle]
+    effet: mineur
+    proposition: "Dire que l'auteur voyait en 2017 « sans doute » un milieu radioactif autour de la corolle, pour une fusion presque sans neutrons ; que le deutérium en produit bien davantage ; et que les trois siècles de refroidissement ne valent que vers Epsilon Eridani."
+    sources: [sp-1242-017, t49830828-015, t49830828-018]
+  - id: protection-l06
+    manque: "Écran du petit bout ouvert du cône arrière, 1000 m de rayon, par où passe le mât."
+    elements: [bouclier_eau, mat]
+    effet: mineur
+    proposition: "Laisser ouvert. Il est 1800 m en arrière du bord des pétales et ne voit que le jet."
+    sources: [t74653641-109, t55774363-047]
+  - id: protection-l07
+    manque: "Conduite à tenir si une panne arrête définitivement les moteurs avant le freinage."
+    elements: [moteur, freinage]
+    effet: mineur
+    proposition: "Renvoyer au freinage du Moyeu seul, prévu en cas de perte de carburant ou de puissance."
+    sources: [sp-c39120-011, t57003057-041]

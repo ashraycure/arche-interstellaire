@@ -1,0 +1,464 @@
+# Milieux naturels de l'arche : aspect, plantes et animaux, un bloc par milieu. Mode d'emploi : LISEZMOI.md
+# Température, humidité, pluie et vent : ecosysteme.temperatures, .humidite, .pluie et .vent (parametres/climat.yaml).
+# Confiance : « aspect », « plantes » et « animaux_typiques » sont des choix du projet (extrapole, climat-l05).
+# « animaux_cites » : l'animal est cité par l'auteur (source) ; l'espèce exacte et le milieu où on le place sont du projet.
+# Hauteurs en mètres. Densité : pieds par hectare, ou mode de couverture. Couleur : feuillage en saison verte, sauf note.
+milieux:
+
+  - id: foret_tropicale_humide
+    parametre: ecosysteme.biome_foret_tropicale_humide
+    nom: "Forêt tropicale humide de feuillus"
+    zone: chaud_humide
+    aspect:
+      couvert_arbore: 95      # % du sol sous les arbres
+      hauteur_couvert: [30, 45]
+      feuillage: "persistant"
+      couleur_ete: "#1f4d1a"
+      couleur_hiver: "#1f4d1a"
+      sol: "litière brune presque nue, très sombre"
+      strates: "géants isolés, couvert continu, palmiers et fougères arborescentes, grandes feuilles au sol, lianes partout"
+      ambiance: "brume du matin, sommets fumants après la pluie"
+    plantes:
+      - {nom: "fromager", latin: "Ceiba pentandra", port: "géant à contreforts, cime étalée", hauteur: [40, 60], densite: 1, couleur: "#3f6b2a", note: "dépasse le couvert"}
+      - {nom: "noyer du Brésil", latin: "Bertholletia excelsa", port: "fût droit, cime ronde", hauteur: [35, 50], densite: 2, couleur: "#2f5a22"}
+      - {nom: "figuier étrangleur", latin: "Ficus benjamina", port: "large cime, racines aériennes", hauteur: [20, 30], densite: 15, couleur: "#24511c"}
+      - {nom: "palmier açaï", latin: "Euterpe oleracea", port: "palmier fin, en touffes", hauteur: [15, 25], densite: 150, couleur: "#3a7a30", note: "surtout au bord du lac"}
+      - {nom: "fougère arborescente", latin: "Cyathea arborea", port: "parasol de frondes", hauteur: [4, 9], densite: 100, couleur: "#4c8a35"}
+      - {nom: "balisier", latin: "Heliconia bihai", port: "grandes feuilles dressées, fleurs rouges", hauteur: [1.5, 4], densite: 2000, couleur: "#4f9a3a", note: "sous-bois et lisières"}
+    animaux_cites:
+      - {nom: "jaguar", latin: "Panthera onca", sources: [t60081806-006]}
+      - {nom: "panthère", latin: "Panthera pardus", sources: [t60081806-006], note: "forme noire, fréquente en forêt humide ; même espèce que le léopard"}
+      - {nom: "okapi", latin: "Okapia johnstoni", sources: [t60081806-006]}
+      - {nom: "tapir", latin: "Tapirus terrestris", sources: [t60081806-006]}
+      - {nom: "paresseux", latin: "Bradypus variegatus", sources: [t60081806-006]}
+      - {nom: "pangolin", latin: "Phataginus tricuspis", sources: [t60081806-006]}
+    animaux_typiques:
+      - {nom: "ara rouge", latin: "Ara macao"}
+      - {nom: "singe hurleur", latin: "Alouatta seniculus"}
+      - {nom: "toucan toco", latin: "Ramphastos toco"}
+      - {nom: "morpho bleu", latin: "Morpho peleides"}
+
+  - id: mangrove
+    parametre: ecosysteme.biome_mangrove
+    nom: "Mangrove"
+    zone: chaud_humide
+    aspect:
+      couvert_arbore: 80      # % du sol sous les arbres
+      hauteur_couvert: [8, 15]
+      feuillage: "persistant"
+      couleur_ete: "#2e6b33"
+      couleur_hiver: "#2e6b33"
+      sol: "vase brune et eau salée entre les racines"
+      strates: "un seul étage d'arbres, sur un lacis de racines en arceaux"
+      ambiance: "eau calme et trouble, reflets"
+    plantes:
+      - {nom: "palétuvier rouge", latin: "Rhizophora mangle", port: "racines en échasses", hauteur: [6, 18], densite: 1200, couleur: "#2f7034", note: "au contact de l'eau"}
+      - {nom: "palétuvier noir", latin: "Avicennia germinans", port: "tronc droit, racines dressées en crayons", hauteur: [8, 15], densite: 700, couleur: "#466f3f", note: "en retrait"}
+      - {nom: "palétuvier-pomme", latin: "Sonneratia alba", port: "cime ronde et claire", hauteur: [8, 15], densite: 250, couleur: "#5b8a4a", note: "sur le front de mer"}
+      - {nom: "palmier d'eau", latin: "Nypa fruticans", port: "touffe de palmes sans tronc", hauteur: [4, 8], densite: 400, couleur: "#5f9a45", note: "le long des chenaux"}
+    animaux_cites:
+      - {nom: "lamantin", latin: "Trichechus manatus", sources: [t60081806-006]}
+      - {nom: "loutre", latin: "Lontra longicaudis", sources: [t60081806-006]}
+    animaux_typiques:
+      - {nom: "ibis rouge", latin: "Eudocimus ruber"}
+      - {nom: "crabe violoniste", latin: "Uca pugnax"}
+      - {nom: "périophtalme", latin: "Periophthalmus barbarus"}
+      - {nom: "crocodile marin", latin: "Crocodylus porosus"}
+
+  - id: savane_tropicale
+    parametre: ecosysteme.biome_savane_tropicale
+    nom: "Prairies et savanes tropicales"
+    zone: chaud_humide
+    aspect:
+      couvert_arbore: 15      # % du sol sous les arbres
+      hauteur_couvert: [5, 12]
+      feuillage: "caduc en saison sèche"
+      couleur_ete: "#8f9a3c"
+      couleur_hiver: "#c2a14d"
+      sol: "herbe continue, terre rouge aux passages"
+      strates: "arbres isolés en parasol sur une nappe d'herbe"
+      ambiance: "vues longues, herbe qui ondule"
+    plantes:
+      - {nom: "acacia parasol", latin: "Vachellia tortilis", port: "parasol plat", hauteur: [5, 15], densite: 15, couleur: "#6e8038"}
+      - {nom: "baobab", latin: "Adansonia digitata", port: "tronc énorme, cime courte", hauteur: [10, 25], densite: 0.3, couleur: "#75874a", note: "repère isolé"}
+      - {nom: "dattier du désert", latin: "Balanites aegyptiaca", port: "cime ronde, épineuse", hauteur: [4, 10], densite: 8, couleur: "#6a7c3a"}
+      - {nom: "herbe rouge", latin: "Themeda triandra", port: "touffes serrées", hauteur: [0.5, 1.5], densite: "continue", couleur: "#b08a45", note: "verte aux pluies, dorée ensuite"}
+      - {nom: "hyparrhénie rousse", latin: "Hyparrhenia rufa", port: "hautes tiges", hauteur: [1, 2.5], densite: "par plaques", couleur: "#b99a4a"}
+    animaux_cites:
+      - {nom: "lion", latin: "Panthera leo", sources: [t58557802-014, t60081806-006]}
+      - {nom: "éléphant", latin: "Loxodonta africana", sources: [t60081806-006]}
+      - {nom: "girafe", latin: "Giraffa camelopardalis", sources: [t60081806-006]}
+      - {nom: "zèbre", latin: "Equus quagga", sources: [t60081806-006]}
+      - {nom: "gnou", latin: "Connochaetes taurinus", sources: [t60081806-006]}
+      - {nom: "antilope", latin: "Hippotragus equinus", sources: [t60081806-006]}
+      - {nom: "impala", latin: "Aepyceros melampus", sources: [t60081806-006]}
+      - {nom: "gazelle", latin: "Eudorcas thomsonii", sources: [t60081806-006]}
+      - {nom: "rhinocéros", latin: "Diceros bicornis", sources: [t60081806-006]}
+      - {nom: "phacochère", latin: "Phacochoerus africanus", sources: [t60081806-006]}
+      - {nom: "guépard", latin: "Acinonyx jubatus", sources: [t60081806-006]}
+      - {nom: "léopard", latin: "Panthera pardus", sources: [t60081806-006]}
+      - {nom: "hyène", latin: "Crocuta crocuta", sources: [t60081806-006]}
+      - {nom: "lycaon", latin: "Lycaon pictus", sources: [t60081806-006]}
+      - {nom: "mangouste", latin: "Mungos mungo", sources: [t60081806-006]}
+      - {nom: "zébu", latin: "Bos indicus", sources: [t60081806-006]}
+    animaux_typiques:
+      - {nom: "autruche", latin: "Struthio camelus"}
+      - {nom: "vautour africain", latin: "Gyps africanus"}
+      - {nom: "termite bâtisseur", latin: "Macrotermes bellicosus"}
+
+  - id: savane_inondee
+    parametre: ecosysteme.biome_savane_inondee
+    nom: "Prairies et savanes inondées"
+    zone: chaud_humide
+    aspect:
+      couvert_arbore: 5      # % du sol sous les arbres
+      hauteur_couvert: [2, 4]
+      feuillage: "persistant"
+      couleur_ete: "#5f8f4a"
+      couleur_hiver: "#8a9450"
+      sol: "eau peu profonde, vase, îlots d'herbe"
+      strates: "roselières et papyrus, palmiers sur les buttes"
+      ambiance: "miroirs d'eau, vols d'oiseaux"
+    plantes:
+      - {nom: "papyrus", latin: "Cyperus papyrus", port: "hampes à plumeau", hauteur: [3, 5], densite: "en massifs", couleur: "#6fa04b", note: "bord des chenaux"}
+      - {nom: "roseau", latin: "Phragmites australis", port: "hautes tiges à panache", hauteur: [2, 4], densite: "en massifs", couleur: "#8a9a55"}
+      - {nom: "riz sauvage africain", latin: "Oryza longistaminata", port: "herbe dressée dans l'eau", hauteur: [1, 2], densite: "continue", couleur: "#7fa548"}
+      - {nom: "palmier rônier", latin: "Borassus aethiopum", port: "fût lisse, éventails", hauteur: [15, 25], densite: 3, couleur: "#5d7a45", note: "sur les buttes"}
+      - {nom: "nénuphar", latin: "Nymphaea nouchali", port: "feuilles flottantes, fleurs bleues", hauteur: [0, 0.2], densite: "par nappes", couleur: "#4f8a45"}
+    animaux_cites:
+      - {nom: "hippopotame", latin: "Hippopotamus amphibius", sources: [t8516125-023, t60081806-006]}
+      - {nom: "buffle", latin: "Syncerus caffer", sources: [t30580989-051, t60081806-006]}
+    animaux_typiques:
+      - {nom: "crocodile du Nil", latin: "Crocodylus niloticus"}
+      - {nom: "héron goliath", latin: "Ardea goliath"}
+      - {nom: "grue couronnée", latin: "Balearica regulorum"}
+      - {nom: "cobe lechwe", latin: "Kobus leche"}
+
+  - id: coniferes_tropicaux
+    parametre: ecosysteme.biome_coniferes_tropicaux
+    nom: "Forêt tropicale de conifères"
+    zone: chaud_humide
+    aspect:
+      couvert_arbore: 50      # % du sol sous les arbres
+      hauteur_couvert: [20, 30]
+      feuillage: "persistant"
+      couleur_ete: "#4d6b34"
+      couleur_hiver: "#4d6b34"
+      sol: "aiguilles rousses et herbe claire"
+      strates: "pins espacés, sous-bois ouvert, quelques chênes"
+      ambiance: "lumière filtrée, odeur de résine"
+    plantes:
+      - {nom: "pin des Caraïbes", latin: "Pinus caribaea", port: "fût droit, cime claire", hauteur: [20, 35], densite: 180, couleur: "#567a3c"}
+      - {nom: "pin oocarpa", latin: "Pinus oocarpa", port: "cime arrondie", hauteur: [12, 25], densite: 120, couleur: "#5f7f45"}
+      - {nom: "chêne tropical", latin: "Quercus oleoides", port: "petit arbre trapu", hauteur: [6, 15], densite: 40, couleur: "#4a6330"}
+      - {nom: "graminées de pinède", latin: "Muhlenbergia macroura", port: "touffes hautes", hauteur: [0.5, 1.5], densite: "en touffes", couleur: "#a39a56"}
+    animaux_cites:
+      - {nom: "puma", latin: "Puma concolor", sources: [t60081806-006]}
+      - {nom: "coyote", latin: "Canis latrans", sources: [t60081806-006]}
+    animaux_typiques:
+      - {nom: "cerf de Virginie", latin: "Odocoileus virginianus"}
+      - {nom: "monarque", latin: "Danaus plexippus"}
+      - {nom: "pic glandivore", latin: "Melanerpes formicivorus"}
+
+  - id: foret_tropicale_seche
+    parametre: ecosysteme.biome_foret_tropicale_seche
+    nom: "Forêt tropicale sèche"
+    zone: chaud_humide
+    aspect:
+      couvert_arbore: 65      # % du sol sous les arbres
+      hauteur_couvert: [12, 25]
+      feuillage: "caduc en saison sèche"
+      couleur_ete: "#5b7a2c"
+      couleur_hiver: "#a08a5c"
+      sol: "terre claire, feuilles sèches"
+      strates: "arbres moyens, arbustes épineux, cactus cierges"
+      ambiance: "verte aux pluies, grise ensuite, avec des floraisons jaunes"
+    plantes:
+      - {nom: "guanacaste", latin: "Enterolobium cyclocarpum", port: "très large cime", hauteur: [20, 35], densite: 5, couleur: "#5f8433", note: "repère isolé"}
+      - {nom: "gommier rouge", latin: "Bursera simaruba", port: "écorce rouge qui pèle", hauteur: [10, 20], densite: 80, couleur: "#6d8a3a"}
+      - {nom: "ipé jaune", latin: "Handroanthus chrysanthus", port: "fleurs jaunes sur bois nu", hauteur: [10, 25], densite: 30, couleur: "#e0b92e", note: "couleur de la floraison"}
+      - {nom: "teck", latin: "Tectona grandis", port: "fût droit, grandes feuilles", hauteur: [20, 35], densite: 60, couleur: "#6b7d34"}
+      - {nom: "cactus cierge", latin: "Stenocereus griseus", port: "colonnes ramifiées", hauteur: [4, 9], densite: 40, couleur: "#6f8a5c"}
+    animaux_cites:
+      - {nom: "tamanoir", latin: "Myrmecophaga tridactyla", sources: [t60081806-006]}
+      - {nom: "tatou", latin: "Dasypus novemcinctus", sources: [t60081806-006]}
+    animaux_typiques:
+      - {nom: "iguane vert", latin: "Iguana iguana"}
+      - {nom: "coati", latin: "Nasua narica"}
+      - {nom: "motmot", latin: "Eumomota superciliosa"}
+
+  - id: foret_temperee_feuillue
+    parametre: ecosysteme.biome_foret_temperee_feuillue
+    nom: "Forêt tempérée de feuillus et mixte"
+    zone: tempere
+    aspect:
+      couvert_arbore: 80      # % du sol sous les arbres
+      hauteur_couvert: [25, 35]
+      feuillage: "caduc"
+      couleur_ete: "#4f7f35"
+      couleur_hiver: "#7a6a55"
+      sol: "humus brun, feuilles mortes, fougères"
+      strates: "grands arbres, taillis de noisetiers, tapis de fougères et de fleurs"
+      ambiance: "vert tendre au printemps ; roux et or en automne, #b5702a"
+    plantes:
+      - {nom: "chêne pédonculé", latin: "Quercus robur", port: "cime large, branches fortes", hauteur: [20, 35], densite: 60, couleur: "#55803a", note: "les récits nomment une forêt « la Chênaie » (t30580989-006)"}
+      - {nom: "hêtre", latin: "Fagus sylvatica", port: "fût gris lisse, couvert dense", hauteur: [25, 40], densite: 80, couleur: "#4d8238"}
+      - {nom: "bouleau", latin: "Betula pendula", port: "tronc blanc, cime légère", hauteur: [15, 25], densite: 60, couleur: "#7a9f4a", note: "lisières"}
+      - {nom: "cerisier", latin: "Prunus avium", port: "fleurs blanches au printemps", hauteur: [10, 20], densite: 10, couleur: "#6a9446", note: "cité dans les récits (t30552211-024, t53432851-108)"}
+      - {nom: "noisetier", latin: "Corylus avellana", port: "buisson en cépée", hauteur: [3, 6], densite: 300, couleur: "#6b9548"}
+      - {nom: "bambou fontaine", latin: "Fargesia nitida", port: "massif de cannes fines", hauteur: [3, 5], densite: "en massifs", couleur: "#7fa050", note: "pour les pandas ; les récits citent des bambous (t30580989-046)"}
+    animaux_cites:
+      - {nom: "cerf", latin: "Cervus elaphus", sources: [t60081806-006]}
+      - {nom: "chevreuil", latin: "Capreolus capreolus", sources: [t60081806-006]}
+      - {nom: "daim", latin: "Dama dama", sources: [t60081806-006]}
+      - {nom: "sanglier", latin: "Sus scrofa", sources: [t60081806-006]}
+      - {nom: "cochon", latin: "Sus scrofa domesticus", sources: [t60081806-006]}
+      - {nom: "blaireau", latin: "Meles meles", sources: [t60081806-006]}
+      - {nom: "taupe", latin: "Talpa europaea", sources: [t7641741-011]}
+      - {nom: "panda", latin: "Ailuropoda melanoleuca", sources: [t60081806-006]}
+      - {nom: "ornithorynque", latin: "Ornithorhynchus anatinus", sources: [t60081806-006]}
+      - {nom: "vache", latin: "Bos taurus", sources: [t60081806-006]}
+    animaux_typiques:
+      - {nom: "écureuil roux", latin: "Sciurus vulgaris"}
+      - {nom: "pic épeiche", latin: "Dendrocopos major"}
+      - {nom: "mésange bleue", latin: "Cyanistes caeruleus"}
+
+  - id: foret_temperee_coniferes
+    parametre: ecosysteme.biome_foret_temperee_coniferes
+    nom: "Forêt tempérée de conifères"
+    zone: tempere
+    aspect:
+      couvert_arbore: 85      # % du sol sous les arbres
+      hauteur_couvert: [40, 60]
+      feuillage: "persistant"
+      couleur_ete: "#2c5535"
+      couleur_hiver: "#2c5535"
+      sol: "mousse épaisse, troncs couchés"
+      strates: "très grands arbres, fougères hautes, mousses sur tout"
+      ambiance: "sombre, humide, brumes accrochées aux cimes"
+    plantes:
+      - {nom: "séquoia à feuilles d'if", latin: "Sequoia sempervirens", port: "colonne rouge, immense", hauteur: [60, 90], densite: 20, couleur: "#355f3a", note: "séquoias cités par l'auteur (t7641741-011) ; repère, visible de loin"}
+      - {nom: "sapin de Douglas", latin: "Pseudotsuga menziesii", port: "cône élancé", hauteur: [40, 65], densite: 90, couleur: "#335a3b"}
+      - {nom: "pruche de l'Ouest", latin: "Tsuga heterophylla", port: "cime souple, retombante", hauteur: [35, 50], densite: 120, couleur: "#3f6a45"}
+      - {nom: "thuya géant", latin: "Thuja plicata", port: "cône dense, écorce rousse", hauteur: [35, 55], densite: 50, couleur: "#3b6640"}
+      - {nom: "fougère épée", latin: "Polystichum munitum", port: "touffe de frondes", hauteur: [0.6, 1.5], densite: 3000, couleur: "#3f7a3f"}
+    animaux_cites:
+      - {nom: "grizzli", latin: "Ursus arctos horribilis", sources: [t60081806-006]}
+      - {nom: "wapiti", latin: "Cervus canadensis", sources: [t60081806-006]}
+      - {nom: "lynx", latin: "Lynx canadensis", sources: [t60081806-006]}
+    animaux_typiques:
+      - {nom: "pygargue à tête blanche", latin: "Haliaeetus leucocephalus"}
+      - {nom: "castor", latin: "Castor canadensis"}
+      - {nom: "geai de Steller", latin: "Cyanocitta stelleri"}
+
+  - id: toundra
+    parametre: ecosysteme.biome_toundra
+    nom: "Toundra"
+    zone: tente_froide
+    aspect:
+      couvert_arbore: 0      # % du sol sous les arbres
+      hauteur_couvert: [0.05, 0.6]
+      feuillage: "caduc"
+      couleur_ete: "#7f8a55"
+      couleur_hiver: "#eef2f5"
+      sol: "tourbe, pierres, mares"
+      strates: "tapis ras de mousses, lichens et arbustes nains"
+      ambiance: "neige la plus grande partie de l'année ; rouge et or pendant deux semaines à l'automne"
+    plantes:
+      - {nom: "saule arctique", latin: "Salix arctica", port: "rampant", hauteur: [0.05, 0.2], densite: "par plaques", couleur: "#7d8f4c"}
+      - {nom: "bouleau nain", latin: "Betula nana", port: "buisson bas", hauteur: [0.2, 0.8], densite: "par plaques", couleur: "#8a7a3f", note: "rouge en automne"}
+      - {nom: "linaigrette", latin: "Eriophorum vaginatum", port: "houppes blanches", hauteur: [0.2, 0.5], densite: "en touffes", couleur: "#a9a878", note: "zones humides"}
+      - {nom: "dryade", latin: "Dryas octopetala", port: "coussin à fleurs blanches", hauteur: [0.03, 0.1], densite: "par plaques", couleur: "#6f8552"}
+      - {nom: "lichen des rennes", latin: "Cladonia rangiferina", port: "mousse grise", hauteur: [0.03, 0.1], densite: "continu", couleur: "#c6cbb8"}
+    animaux_cites:
+      - {nom: "caribou", latin: "Rangifer tarandus", sources: [t60081806-006]}
+    animaux_typiques:
+      - {nom: "harfang des neiges", latin: "Bubo scandiacus"}
+      - {nom: "renard arctique", latin: "Vulpes lagopus"}
+      - {nom: "lemming", latin: "Lemmus lemmus"}
+      - {nom: "oie des neiges", latin: "Anser caerulescens"}
+
+  - id: glace
+    parametre: ecosysteme.biome_glace
+    nom: "Champs de glace"
+    zone: tente_froide
+    aspect:
+      couvert_arbore: 0      # % du sol sous les arbres
+      hauteur_couvert: [0, 0]
+      feuillage: "aucun"
+      couleur_ete: "#d5e6ee"
+      couleur_hiver: "#f3f8fb"
+      sol: "glace et neige, crêtes de pression"
+      strates: "aucune"
+      ambiance: "blanc bleuté, eau noire autour"
+    plantes:
+      - {nom: "algues de glace", latin: "Melosira arctica", port: "film brun sous la glace", hauteur: [0, 0.01], densite: "par plaques", couleur: "#8a7a4a", note: "visible sur les tranches de glace seulement"}
+    animaux_cites:
+      - {nom: "ours", latin: "Ursus maritimus", sources: [t7641741-011, t60081806-006]}
+      - {nom: "morse", latin: "Odobenus rosmarus", sources: [t60081806-006]}
+      - {nom: "phoque", latin: "Pusa hispida", sources: [t60081806-006]}
+    animaux_typiques:
+      - {nom: "mergule nain", latin: "Alle alle"}
+      - {nom: "mouette ivoire", latin: "Pagophila eburnea"}
+
+  - id: taiga
+    parametre: ecosysteme.biome_taiga
+    nom: "Forêt boréale ou taïga"
+    zone: tente_froide
+    aspect:
+      couvert_arbore: 60      # % du sol sous les arbres
+      hauteur_couvert: [12, 22]
+      feuillage: "mixte"
+      couleur_ete: "#3b5b3c"
+      couleur_hiver: "#5d6b60"
+      sol: "mousse, lichens, myrtilles"
+      strates: "conifères étroits et serrés, bouleaux, tapis de mousse"
+      ambiance: "neige de longs mois ; mélèzes dorés à l'automne, #c9a23a"
+    plantes:
+      - {nom: "mélèze de Dahurie", latin: "Larix gmelinii", port: "cône clair, nu l'hiver", hauteur: [12, 25], densite: 400, couleur: "#6f8f4a", note: "l'arbre des plus grands froids"}
+      - {nom: "épicéa de Sibérie", latin: "Picea obovata", port: "cône étroit", hauteur: [12, 25], densite: 350, couleur: "#2f4f3a"}
+      - {nom: "pin sylvestre", latin: "Pinus sylvestris", port: "tronc orangé", hauteur: [12, 25], densite: 120, couleur: "#4b6b45"}
+      - {nom: "bouleau pubescent", latin: "Betula pubescens", port: "tronc blanc", hauteur: [8, 18], densite: 150, couleur: "#86a055"}
+      - {nom: "myrtille", latin: "Vaccinium myrtillus", port: "sous-arbrisseau", hauteur: [0.2, 0.5], densite: "continu", couleur: "#5f7a3f"}
+    animaux_cites:
+      - {nom: "élan", latin: "Alces alces", sources: [t60081806-006]}
+      - {nom: "loup", latin: "Canis lupus", sources: [t60081806-006]}
+      - {nom: "glouton", latin: "Gulo gulo", sources: [t60081806-006]}
+      - {nom: "tigre", latin: "Panthera tigris altaica", sources: [t69778497-005, t60081806-006]}
+    animaux_typiques:
+      - {nom: "grand tétras", latin: "Tetrao urogallus"}
+      - {nom: "chouette lapone", latin: "Strix nebulosa"}
+      - {nom: "lièvre variable", latin: "Lepus timidus"}
+
+  - id: prairie_temperee
+    parametre: ecosysteme.biome_prairie_temperee
+    nom: "Prairies et savanes tempérées"
+    zone: chaud_sec
+    aspect:
+      couvert_arbore: 2      # % du sol sous les arbres
+      hauteur_couvert: [0.4, 1.5]
+      feuillage: "herbe"
+      couleur_ete: "#c9b45a"
+      couleur_hiver: "#b8a276"
+      sol: "terre noire sous l'herbe"
+      strates: "herbe seule, quelques peupliers au bord de l'eau"
+      ambiance: "mer d'herbe ; vert vif et fleurs au printemps, #8fae4a"
+    plantes:
+      - {nom: "stipe pennée", latin: "Stipa pennata", port: "longues plumes argentées", hauteur: [0.4, 0.8], densite: "continue", couleur: "#d3c58a"}
+      - {nom: "barbon de Gérard", latin: "Andropogon gerardi", port: "hautes tiges rousses", hauteur: [1, 2], densite: "par plaques", couleur: "#b5854a"}
+      - {nom: "fétuque du Valais", latin: "Festuca valesiaca", port: "touffes fines, bleutées", hauteur: [0.2, 0.4], densite: "continue", couleur: "#a5a878"}
+      - {nom: "armoise", latin: "Artemisia frigida", port: "coussin gris", hauteur: [0.1, 0.4], densite: "par plaques", couleur: "#a9b09a"}
+      - {nom: "peuplier deltoïde", latin: "Populus deltoides", port: "cime ouverte", hauteur: [15, 30], densite: 1, couleur: "#7f9a4c", note: "au bord de l'eau"}
+    animaux_cites:
+      - {nom: "bison", latin: "Bison bison", sources: [t60081806-006]}
+      - {nom: "cheval", latin: "Equus ferus", sources: [t60081806-006]}
+      - {nom: "mouton", latin: "Ovis aries", sources: [t60081806-006]}
+      - {nom: "lama", latin: "Lama glama", sources: [t60081806-006]}
+    animaux_typiques:
+      - {nom: "chien de prairie", latin: "Cynomys ludovicianus"}
+      - {nom: "outarde barbue", latin: "Otis tarda"}
+      - {nom: "alouette des champs", latin: "Alauda arvensis"}
+
+  - id: mediterraneen
+    parametre: ecosysteme.biome_mediterraneen
+    nom: "Forêts et broussailles méditerranéennes"
+    zone: chaud_sec
+    aspect:
+      couvert_arbore: 40      # % du sol sous les arbres
+      hauteur_couvert: [5, 15]
+      feuillage: "persistant"
+      couleur_ete: "#6d7a45"
+      couleur_hiver: "#6f8a4a"
+      sol: "terre ocre, cailloux clairs"
+      strates: "petits arbres espacés, maquis dense, herbes sèches"
+      ambiance: "cigales, sol blond l'été, vert l'hiver"
+    plantes:
+      - {nom: "chêne vert", latin: "Quercus ilex", port: "cime ronde, sombre", hauteur: [8, 18], densite: 80, couleur: "#4d6038"}
+      - {nom: "pin parasol", latin: "Pinus pinea", port: "parasol", hauteur: [15, 25], densite: 15, couleur: "#5b7a3f", note: "repère"}
+      - {nom: "olivier", latin: "Olea europaea", port: "tronc tordu, gris vert", hauteur: [4, 10], densite: 40, couleur: "#8c9a78"}
+      - {nom: "arbousier", latin: "Arbutus unedo", port: "buisson, fruits rouges", hauteur: [3, 7], densite: 200, couleur: "#567040"}
+      - {nom: "ciste", latin: "Cistus monspeliensis", port: "buisson à fleurs blanches", hauteur: [0.5, 1.5], densite: 3000, couleur: "#6f8050"}
+      - {nom: "lavande papillon", latin: "Lavandula stoechas", port: "touffe violette", hauteur: [0.3, 0.7], densite: 2000, couleur: "#8a78a8", note: "couleur de la fleur"}
+    animaux_cites:
+      - {nom: "mouflon", latin: "Ovis gmelini musimon", sources: [t60081806-006]}
+    animaux_typiques:
+      - {nom: "huppe fasciée", latin: "Upupa epops"}
+      - {nom: "cigale", latin: "Cicada orni"}
+      - {nom: "lézard ocellé", latin: "Timon lepidus"}
+      - {nom: "genette", latin: "Genetta genetta"}
+
+  - id: desert
+    parametre: ecosysteme.biome_desert
+    nom: "Déserts et broussailles arides"
+    zone: chaud_sec
+    aspect:
+      couvert_arbore: 3      # % du sol sous les arbres
+      hauteur_couvert: [0.5, 3]
+      feuillage: "persistant, rare"
+      couleur_ete: "#c98a5a"
+      couleur_hiver: "#c4935f"
+      sol: "sable orangé, cailloux ; il domine"
+      strates: "buissons très espacés, arbres isolés, palmiers aux points d'eau"
+      ambiance: "ciel presque sans nuage, lumière la plus forte de l'arche"
+    plantes:
+      - {nom: "créosotier", latin: "Larrea tridentata", port: "buisson clair", hauteur: [1, 3], densite: 150, couleur: "#7d8248"}
+      - {nom: "saxaoul", latin: "Haloxylon persicum", port: "arbuste noueux", hauteur: [2, 5], densite: 20, couleur: "#8f9270", note: "dunes"}
+      - {nom: "acacia raddiana", latin: "Vachellia tortilis subsp. raddiana", port: "petit parasol", hauteur: [4, 10], densite: 1, couleur: "#74803f"}
+      - {nom: "saguaro", latin: "Carnegiea gigantea", port: "colonne à bras", hauteur: [6, 12], densite: 5, couleur: "#6f8a55", note: "repère"}
+      - {nom: "palmier dattier", latin: "Phoenix dactylifera", port: "fût et couronne", hauteur: [12, 22], densite: "points d'eau", couleur: "#6b8a4a"}
+    animaux_cites:
+      - {nom: "fennec", latin: "Vulpes zerda", sources: [t7641741-011]}
+      - {nom: "dromadaire", latin: "Camelus dromedarius", sources: [t60081806-006]}
+      - {nom: "chameau", latin: "Camelus bactrianus", sources: [t60081806-006]}
+      - {nom: "suricate", latin: "Suricata suricatta", sources: [t60081806-006]}
+      - {nom: "chacal", latin: "Lupulella mesomelas", sources: [t60081806-006]}
+    animaux_typiques:
+      - {nom: "varan du désert", latin: "Varanus griseus"}
+      - {nom: "ganga", latin: "Pterocles orientalis"}
+      - {nom: "scorpion", latin: "Androctonus australis"}
+
+  - id: prairie_montagne
+    parametre: ecosysteme.biome_prairie_montagne
+    nom: "Prairies et broussailles de montagne"
+    zone: tempere
+    aspect:
+      couvert_arbore: 5      # % du sol sous les arbres
+      hauteur_couvert: [0.1, 0.6]
+      feuillage: "herbe"
+      couleur_ete: "#7fa653"
+      couleur_hiver: "#e8ece6"
+      sol: "pelouse rase, parois à l'aspect de pierre"
+      strates: "pelouse, landes à rhododendrons, pins couchés au bas des pentes"
+      ambiance: "terrasses fleuries l'été, neige l'hiver"
+    plantes:
+      - {nom: "nard raide", latin: "Nardus stricta", port: "touffes rases", hauteur: [0.1, 0.3], densite: "continue", couleur: "#93a860"}
+      - {nom: "rhododendron ferrugineux", latin: "Rhododendron ferrugineum", port: "lande à fleurs roses", hauteur: [0.4, 1.2], densite: "par plaques", couleur: "#4f7040"}
+      - {nom: "genévrier nain", latin: "Juniperus communis var. saxatilis", port: "tapis bleuté", hauteur: [0.2, 0.6], densite: "par plaques", couleur: "#5a7358"}
+      - {nom: "pin mugo", latin: "Pinus mugo", port: "buisson couché", hauteur: [1, 3], densite: 150, couleur: "#3f5f38", note: "bas des pentes"}
+      - {nom: "gentiane acaule", latin: "Gentiana acaulis", port: "fleurs bleues au ras du sol", hauteur: [0.03, 0.1], densite: "par plaques", couleur: "#3f55a8", note: "couleur de la fleur"}
+    animaux_cites:
+      - {nom: "bouquetin", latin: "Capra ibex", sources: [t60081806-006]}
+      - {nom: "chamois", latin: "Rupicapra rupicapra", sources: [t60081806-006]}
+      - {nom: "yak", latin: "Bos grunniens", sources: [t60081806-006]}
+    animaux_typiques:
+      - {nom: "marmotte", latin: "Marmota marmota"}
+      - {nom: "aigle royal", latin: "Aquila chrysaetos"}
+      - {nom: "gypaète barbu", latin: "Gypaetus barbatus"}
+
+# L'océan n'est pas un biome de la carte ; il reçoit les animaux marins cités par l'auteur.
+ocean:
+  sources: [t17421340-012, t75584527-003]
+  plantes:
+    - {nom: "posidonie", latin: "Posidonia oceanica", port: "prairie sous-marine", hauteur: [0.3, 1], densite: "par nappes", couleur: "#4f7a45", note: "chaud et sec"}
+    - {nom: "laminaire", latin: "Laminaria hyperborea", port: "forêt d'algues brunes", hauteur: [1, 3], densite: "par nappes", couleur: "#6b5a2e", note: "tempéré"}
+    - {nom: "corail corne de cerf", latin: "Acropora cervicornis", port: "massifs ramifiés", hauteur: [0.3, 1.5], densite: "par plaques", couleur: "#c9a878", note: "chaud et humide ; un animal, rangé ici pour son aspect"}
+  animaux_cites:
+    - {nom: "baleine", latin: "Balaenoptera acutorostrata", sources: [t7641741-011, t60081806-006], note: "petit rorqual, l'une des plus petites baleines, à cause des 25 m d'eau"}
+    - {nom: "cachalot", latin: "Physeter macrocephalus", sources: [t60081806-006], note: "plongeur des grands fonds : improbable dans 25 m d'eau"}
+    - {nom: "orque", latin: "Orcinus orca", sources: [t60081806-006]}
+    - {nom: "dauphin", latin: "Delphinus delphis", sources: [t60081806-006]}
+    - {nom: "marsouin", latin: "Phocoena phocoena", sources: [t60081806-006]}
+    - {nom: "béluga", latin: "Delphinapterus leucas", sources: [t60081806-006], note: "sous la tente froide"}
+    - {nom: "narval", latin: "Monodon monoceros", sources: [t60081806-006], note: "sous la tente froide ; plongeur, mal à l'aise dans 25 m d'eau"}
+    - {nom: "otarie", latin: "Zalophus californianus", sources: [t60081806-006]}
+    - {nom: "goéland", latin: "Larus argentatus", sources: [t7641741-011], note: "littoraux de toute l'arche"}

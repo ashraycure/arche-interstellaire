@@ -1,0 +1,203 @@
+# Registre : Variantes étudiées. Format : docs/projet/briefs/1.7-arbitrage.md
+domaine: variantes
+
+contradictions:
+  - id: variantes-c01
+    sujet: Surface et masse de la voile de 400 km
+    elements: [variantes_propulsion]
+    versions:
+      - {enonce: "500 000 km² et 0,1 Mt", date: "2006-02", sources: [fs-502603-003, fs-502603-005, cs-6922-003]}
+      - {enonce: "125 000 km² et 25 000 t", date: "2006-02 à 2006-12", sources: [t7640805-067, t7640805-068, fs-895534-006, fs-895534-007]}
+    retenu: "125 000 km² et 25 000 t"
+    raison: "Un disque de 400 km de diamètre fait 125 700 km². La première valeur prend le diamètre pour le rayon ; elle est corrigée trois jours plus tard, sans commentaire."
+    certitude: tranche
+
+  - id: variantes-c02
+    sujet: Puissance du laser et poussée demandée
+    elements: [variantes_propulsion]
+    versions:
+      - {enonce: "poussée de 350 GN pour accélérer 50 Gt à 7 mm/s²", date: "2006-02 et 2006-12", sources: [t7640805-073, fs-895534-013]}
+      - {enonce: "laser de 1 milliard de GW, voile éclairée 10 000 fois plus que par le Soleil", date: "2006-02 et 2006-12", sources: [t7640805-078, t7640805-080, fs-895534-017, fs-895534-018]}
+    retenu: "les deux nombres sont conservés, avec l'écart"
+    raison: "À 6,7 N/GW, taux donné dans le même message, 1 milliard de GW pousse à 6,7 GN, 52 fois moins que les 350 GN voulus ; il faudrait 52 milliards de GW. Sur 125 000 km², 1 milliard de GW fait 8 MW/m², soit 5300 fois 1500 W/m² et non 10 000. Autre écart : 350 GN font 36 Mt de poussée, et non 3,5 Mt comme écrit à côté. La conclusion de l'auteur (solution trop exigeante) s'en trouve renforcée."
+    certitude: tranche
+
+  - id: variantes-c03
+    sujet: Éclairement de la voile photonique
+    elements: [variantes_propulsion]
+    versions:
+      - {enonce: "10 000 fois la lumière du Soleil à 1 UA", date: "2006-12", sources: [t7640805-080, fs-895534-018]}
+      - {enonce: "plus de 1000 fois, et « plusieurs milliers » dans le même texte", date: "2007-02 à 2012-08", sources: [sp-article-fr-149, sp-article-fr-218, fs-4109835-004, fs-4109835-008, sn-arche-interstellaire-article-152, sn-arche-interstellaire-article-155]}
+      - {enonce: "10 MW/m²", date: "2017-07", sources: [t50362930-004]}
+    retenu: "10 MW/m², environ 7000 fois"
+    raison: "Dernière valeur, compatible avec « plusieurs milliers ». Elle donne 0,46 mm/s² à une arche de 20 Gt ; à 1000 fois, on n'a que 0,06 mm/s², loin d'« égaler les moteurs à fusion » comme le dit le message de 2012 : ceux-ci donnaient alors plusieurs mm/s²."
+    certitude: tranche
+
+  - id: variantes-c04
+    sujet: Table des trajets à voile sans moteur
+    elements: [variantes_propulsion]
+    versions:
+      - {enonce: "poussée de 6,7 N/GW, soit 9,4 µN/m² à 1 UA (voile réfléchissante)", date: "2006-08-02", sources: [t9097717-004, t9097717-013]}
+      - {enonce: "table donnant 115 km/s et 0,38 al en 1000 ans", date: "2006-08-09", sources: [t9168161-018, t9168161-016, t9168161-031]}
+      - {enonce: "poussée de 4,8 µN/m² à 1 UA (voile absorbante)", date: "2006-08-08", sources: [fs-715701-003]}
+    retenu: "115 km/s et 0,38 al, en précisant les hypothèses"
+    raison: "Toute la table se retrouve par v² = 2 a x0 avec 4,8 µN/m², sans l'attraction du Soleil. Une voile réfléchissante donnerait 165 km/s et 0,55 al. Avec la gravité, la première ligne (1000 m² par kg, soit 1,1 g/m² en tout) ne quitterait même pas le Soleil. L'ordre de grandeur et la conclusion tiennent. La table va par ailleurs jusqu'à 0,39 al alors que le texte dit « on ne dépasse pas 0,38 » : arrondi."
+    certitude: tranche
+
+  - id: variantes-c05
+    sujet: Masse surfacique sous laquelle une voile s'échappe du Soleil
+    elements: [variantes_propulsion]
+    versions:
+      - {enonce: "0,2 g/m², puis « 0,2 g/m » pour le rapport inverse A/m", date: "2009-09", sources: [fs-2551444-001, fs-2551444-003]}
+      - {enonce: "équation posée par l'auteur : départ si A P / m dépasse G M / x0², avec P = 4,8 µN/m²", date: "2009-09", sources: [fs-2548216-001, fs-2548216-003, fs-2548216-005]}
+    retenu: "0,81 g/m² d'après l'équation de l'auteur"
+    raison: "Le seuil de 0,2 g/m² est repris de la réponse d'un participant, qui avait d'abord trouvé 0,81 puis 0,6 g/m². Ne pas donner 0,2 comme un résultat de l'auteur."
+    certitude: tranche
+
+  - id: variantes-c06
+    sujet: Rapport de masse d'un vaisseau à 0,9 c
+    elements: [variantes_propulsion]
+    versions:
+      - {enonce: "carburant par kg de structure sans freiner : 1e12, 360, 25 et 18 pour une éjection à 0,1, 0,5, 0,9 et 1 c ; avec freinage : 1e25, 130 320, 693 et 360", date: "2011-10", sources: [fs-3753865-003, fs-3753865-004, fs-3753865-005, fs-3753865-006]}
+      - {enonce: "pour une matière changée en lumière, rapport = exp(accélération × durée / c), soit 4,4 pour atteindre 0,9 c", date: "2007-01 à 2025-06", sources: [t10312270-008, sn-arche-interstellaire-article-010, t73105002-005]}
+    retenu: "les valeurs données « sans freinage » valent en réalité pour l'aller avec freinage"
+    raison: "La formule relativiste du rapport de masse est ((1+v/c)/(1-v/c)) puissance c/2u ; l'auteur a écrit c/u, le double. Sans freiner : 2,5 millions, 18, 4,1 et 3,4 ; en freinant : 6e12, 360, 25 et 18. La « masse terrestre » de carburant par kilogramme (fs-3753865-008) devient 6 milliards de tonnes : toujours impossible avec la fusion."
+    certitude: tranche
+
+  - id: variantes-c07
+    sujet: Accélération du vaisseau à fusion lancé à c/3
+    elements: [variantes_propulsion]
+    versions:
+      - {enonce: "70 g en fin de parcours", date: "2010-06", sources: [fs-3042893-018]}
+      - {enonce: "poussée de 7 Mt sur un vaisseau de 10 000 t", date: "2010-06", sources: [fs-3042893-017, fs-3042893-008]}
+    retenu: "700 g"
+    raison: "7 Mt / 10 000 t = 700. Les autres nombres du message sont justes (148, 22 000, 220 Mt, 1e26 J, 3,5 t/s)."
+    certitude: tranche
+
+  - id: variantes-c08
+    sujet: Accélération du canot de sauvetage
+    elements: [variantes_propulsion, moyeu]
+    versions:
+      - {enonce: "1e-3 m/s² au début du freinage, « pas loin » de g à la fin", date: "2010-12", sources: [fs-3338405-028, fs-3338405-032]}
+      - {enonce: "8 Mt de poussée, 7 Gt de carburant, Moyeu de 2 Mt", date: "2010-12", sources: [fs-3338405-023, fs-3338405-027, fs-3338405-019]}
+    retenu: "1,1e-2 m/s² au début ; à la fin, poussée à réduire"
+    raison: "8 / 7000 = 1,1e-3 g et non m/s². À la fin, 8 Mt sur 2 Mt feraient 4 g si la poussée restait entière et si l'on ne comptait ni la corolle ni le mât."
+    certitude: tranche
+
+  - id: variantes-c09
+    sujet: Masse du collecteur du statoréacteur
+    elements: [variantes_propulsion]
+    versions:
+      - {enonce: "environ 250 kt pour un film de Mylar de 1 mm", date: "2010-05", sources: [fs-2998987-010, fs-2998987-009]}
+      - {enonce: "diamètre de 1000 km", date: "2010-05", sources: [fs-2998987-004]}
+    retenu: "environ 1 Gt"
+    raison: "785 000 km² × 1 mm × 1400 kg/m³ = 1,1 Gt, soit 4400 fois plus. La conclusion (masse prohibitive, il faut un collecteur magnétique) en sort renforcée."
+    certitude: tranche
+
+  - id: variantes-c10
+    sujet: Gain de masse d'un voyage dans le Moyeu seul
+    elements: [variantes_propulsion, moyeu]
+    versions:
+      - {enonce: "masse utile divisée par 1000", date: "2013-06", sources: [t34830456-031, fs-4542364-041]}
+      - {enonce: "Moyeu 100 fois moins massif, vitesse 10 fois plus grande à énergie égale", date: "2018-06", sources: [t53443552-006, t53443552-009]}
+      - {enonce: "Moyeu de 130 Mt", date: "2019-07", sources: [t57003057-033]}
+    retenu: "100 à 150 fois, donc 10 à 12 fois plus vite"
+    raison: "20 Gt / 130 Mt = 154. Le facteur 1000 de 2013 supposait un Moyeu bien plus léger et un équipage endormi."
+    certitude: tranche
+
+  - id: variantes-c11
+    sujet: Jugement sur une propulsion inspirée d'Orion
+    elements: [variantes_propulsion]
+    versions:
+      - {enonce: "impulsion spécifique trop modeste pour les étoiles, bon pour le système solaire", date: "2007-01 et 2007-02", sources: [cs-39263-003, sp-ce221-001]}
+      - {enonce: "« sans doute le concept le plus réaliste » pour l'arche", date: "2008-10", sources: [t16535075-003]}
+      - {enonce: "injouable sous forme de charges nucléaires : fabrication, uranium enrichi, neutrons", date: "2019-03", sources: [t55913254-010, t55913254-011, t55913254-012]}
+      - {enonce: "la propulsion pulsée retenue revient à une conception de type Orion", date: "2026-08", sources: [t75137647-004]}
+    retenu: "bombes écartées, principe des explosions répétées repris"
+    raison: "En 2007, l'auteur juge le projet historique, à bombes de fission de 10 kt (100 km/s). En 2008, il parle de charges de 10 Mt et de maturité technique, tout en disant avoir choisi plus hypothétique (fusion électrostatique). En 2019, il rejette les bombes et garde les impulsions ; en 2026, il assume la parenté."
+    certitude: tranche
+
+  - id: variantes-c12
+    sujet: Masse de l'arche à voile laser
+    elements: [variantes_propulsion, arche]
+    versions:
+      - {enonce: "avec le laser, l'arche « ne fait plus que » 70 Gt", date: "2006-02 et 2006-12", sources: [t7640805-077, fs-895534-016]}
+      - {enonce: "l'arche, qui était à 70 Gt, doit être dans les 50 Gt", date: "2006-12", sources: [fs-895534-001]}
+    retenu: "70 Gt, pour l'arche de 55 Gt à vide de février 2006"
+    raison: "55 Gt × exp(4000/15 000) = 72 Gt : masse sèche et carburant de freinage, au lieu de 100 Gt. Le message de décembre recopie le texte de février sans le mettre à jour."
+    certitude: tranche
+
+  - id: variantes-c13
+    sujet: Bilan de la « vache à deutérium »
+    elements: [variantes_propulsion, bouclier_carburant]
+    versions:
+      - {enonce: "fractionner coûte plus de carburant, « bien au contraire »", date: "2008-02-22", sources: [sp-c38457-012]}
+      - {enonce: "équivalent au plan des masses, si l'on néglige la structure du convoi", date: "2008-02-25", sources: [sp-c39120-002, sp-c39120-005]}
+    retenu: "aucune économie : à égalité au mieux"
+    raison: "Le premier calcul comptait deux fois la structure de l'arche (M = e^v au lieu de e^v - 1). L'auteur le corrige trois jours plus tard, après une remarque."
+    certitude: tranche
+
+  - id: variantes-c14
+    sujet: Masse de la sonde Daedalus
+    elements: [sonde]
+    versions:
+      - {enonce: "charge utile de 54 kt", date: "2007-02", sources: [sp-c288-009]}
+      - {enonce: "masse de 54 kt pour une sonde de ces dimensions", date: "2008-09", sources: [sp-ci72589-001]}
+    retenu: "54 kt en tout"
+    raison: "C'est la masse totale au départ du projet de la British Interplanetary Society, carburant compris. Donnée extérieure à l'arche."
+    certitude: tranche
+
+questions:
+  - id: variantes-q01
+    question: "La voile du schéma de 2006 s'ouvre-t-elle vers l'avant ou vers l'arrière ?"
+    elements: [variantes_propulsion]
+    pourquoi: "Le dessin se lit dans les deux sens. Ne compte que si l'application montre cette version. Sans réponse : le trou central à l'arrière, côté laser, et le bord en avant, car la voile tire alors l'arche par des câbles tendus."
+    pour: auteur
+    options: ["la voile tire l'arche, bord en avant", "la voile pousse l'arche, bord en arrière"]
+  - id: variantes-q02
+    question: "Une arche de 1 Gt sans changer énormément le concept (2009) est-elle toujours envisageable, et avec quelles dimensions ?"
+    elements: [variantes_propulsion, arche]
+    pourquoi: "Depuis, l'auteur a écrit qu'une mini-arche n'a pas vraiment de sens (2012), que l'arche est la masse minimale d'une colonie durable (2023), et demandé de ne pas « fétichiser » 10 km et 20 Gt (2020). Sans réponse : la variante est citée en une ligne, sans dessin."
+    pour: auteur
+    sources: [sp-1316-002, fs-4092739-002, t69544138-003, yt-cZlJAk8DUvQ-056]
+  - id: variantes-q03
+    question: "L'application doit-elle montrer une variante, et laquelle ?"
+    elements: [variantes_propulsion]
+    pourquoi: "Une seule variante a été dessinée par l'auteur : l'arche à voile. Une voile de 400 km réduit l'arche à un point ; elle demande une vue à part."
+    pour: projet
+    options: ["aucune, un texte suffit", "la voile de 2006, en vue séparée marquée comme abandonnée", "la voile et le Moyeu en canot de sauvetage"]
+    reponse: "Aucune variante montrée ; un texte suffit."
+    date_reponse: "2027-01-01"
+  - id: variantes-q04
+    question: "Comment le Moyeu actuel, de 130 Mt, se dégage-t-il du corps, et comment y tient-on debout pendant le freinage ?"
+    elements: [moyeu]
+    pourquoi: "Le repli dans le Moyeu est actuel (repli.lieu, 2019), mais ses seuls chiffres datent de 2010, pour un Moyeu de 2 Mt : accélération, et planchers qui pivotent de 90°. Rien ne dit comment le Moyeu quitte le col ni comment il reprend le mât et les haubans. Sans réponse : la manœuvre est décrite en texte, sans détail mécanique."
+    pour: auteur
+
+lacunes:
+  - id: variantes-l01
+    manque: "Aucun lien n'est dessiné ni décrit entre l'arche et la grande voile."
+    elements: [variantes_propulsion]
+    effet: mineur
+    proposition: "Si la voile est montrée : haubans du mât à chaque anneau, marqués comme extrapolés."
+  - id: variantes-l02
+    manque: "Largeur et écartement des anneaux de la voile, matériau du film, raidissement."
+    elements: [variantes_propulsion]
+    effet: mineur
+    proposition: "Dix-neuf anneaux de largeur presque égale, une dizaine de kilomètres, mesurés sur le schéma ; film aluminisé."
+  - id: variantes-l03
+    manque: "La distance du trajet de 77 ans du petit vaisseau de 2006 n'est pas écrite."
+    elements: [variantes_propulsion]
+    effet: mineur
+    proposition: "Une dizaine d'années-lumière, distance prise partout ailleurs à cette date ; cohérent avec 46 000 km/s."
+  - id: variantes-l04
+    manque: "Aucune forme ni dimension pour les vaisseaux rapides, l'arche de 1 Gt et l'arche consacrée à une vie extraterrestre (« éventuellement de petite taille »)."
+    elements: [variantes_propulsion]
+    effet: mineur
+    proposition: "Ne pas les dessiner."
+  - id: variantes-l05
+    manque: "Le « petit calcul à faire » sur l'économie de carburant d'un essaim n'est pas publié dans ce dossier."
+    elements: [flottille]
+    effet: mineur
+    proposition: "Voir le domaine liaisons, faits d'avril 2026 sur le nombre d'arches."
+    sources: [t53564327-005, t53564327-014]

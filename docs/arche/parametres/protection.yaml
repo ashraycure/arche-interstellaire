@@ -1,0 +1,1041 @@
+# Paramètres : Protection, risques et pannes. Format : docs/projet/briefs/1.7-arbitrage.md
+# Positions du bouclier d'eau le long de l'axe : geometrie.yaml (arche.position_cone_arriere, arche.position_bord_jupe…).
+# Énergies de choc : vitesse de croisière actuelle (3000 km/s), projectile de densité 1.
+domaine: protection
+parametres:
+  # --- Bouclier d'eau ---
+  - id: bouclier_eau.definition
+    nom: "ce qu'est le bouclier d'eau"
+    element: bouclier_eau
+    valeur: "double cône gris placé de part et d'autre de la corolle, derrière le corps : un cône arrière sous les pétales, une jupe évasée autour de leur attache"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-017, t55774363-045, t55774363-046, t58377840-005]
+    visuel: true
+    note: "Objet continu, plat, de révolution. Les deux noms « jupe » et « cône arrière » sont du projet. Le cône est un grand cône gris sous les pétales ; la jupe est la seule pièce légendée « Bouclier d'eau » sur les plans de 2016 à 2019."
+    historique:
+      - {valeur: "« collerette » : disque droit au centre et cône tronqué à 45° ouvert vers l'avant ; le cône arrière est alors un film réfléchissant", unite: "", date: "2008-11", sources: [cs-112268-015, cs-112268-017, cs-112268-021, cs-112268-016]}
+      - {valeur: "disque plan contre la face arrière et rebord incliné vers l'avant, sans cône arrière", unite: "", date: "2011-10 à 2015-05", sources: [fs-3737252-077, t33552392-060, t42071033-071, t42071033-072]}
+  - id: bouclier_eau.role
+    nom: "ce que le bouclier d'eau arrête"
+    element: bouclier_eau
+    valeur: "les neutrons thermalisés venant de la corolle, et le rayonnement gamma"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-016, t49830828-017, fs-3930704-007, sp-1299-001]
+    condition: "A1 et A2 pour les neutrons ; au freinage, la fusion proton-bore 11 n'en produirait pas"
+    note: "Sert aussi de réservoir de fluide caloporteur (t74653641-023). Les neutrons sont d'abord ralentis dans la boule de neige de chaque pastille."
+  - id: bouclier_eau.composition
+    nom: "liquide du bouclier d'eau"
+    element: bouclier_eau
+    valeur: "eau borée, au bore 10"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-017, t74653641-016, t74653641-036]
+    note: "L'auteur cite comme usages courants 4 % d'acide borique, ou des borohydrures pour plus de bore (t74653641-019). À 4 %, un neutron thermique parcourt moins de 1 à 2 cm (t74653641-020)."
+    historique:
+      - {valeur: "eau, avec bore 10 dissous en option", unite: "", date: "2008-11", sources: [cs-112268-026, cs-112268-047]}
+  - id: bouclier_eau.epaisseur
+    nom: "épaisseur d'eau borée"
+    element: bouclier_eau
+    valeur: 0.5
+    valeur_max: 1
+    unite: "m"
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-021, t74653641-022]
+    visuel: true
+    note: "Protection « quasi totale » d'après l'auteur. Première valeur donnée : de 2008 à 2026 l'épaisseur restait à déterminer (cs-112268-014, sp-1301-006). Ne suffit pas à loger le bore 10 annoncé, protection-c02."
+  - id: bouclier_eau.inclinaison_jupe
+    nom: "angle de la jupe avec l'axe"
+    element: bouclier_eau
+    valeur: 60
+    unite: "°"
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t42071033-073, fs-4597112-014, t33552392-028, fs-3737252-041, t55774363-046]
+    visuel: true
+    note: "Coté de 2011 à 2015 ; mesuré à 60° sur le plan de 2019, où il n'est plus coté."
+    historique:
+      - {valeur: 45, unite: "°", date: "2008-11", sources: [cs-112268-021]}
+  - id: bouclier_eau.sens_jupe
+    nom: "côté vers lequel la jupe s'évase"
+    element: bouclier_eau
+    valeur: "vers la corolle, donc vers l'arrière au départ"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t55774363-046, t74653641-106, fs-5731417-036, t49841072-059]
+    visuel: true
+    note: "Vérifié sur les plans de septembre 2015 (exposé, page 20), novembre 2016, mai 2017, février 2019 et mai 2026. Changement non commenté, protection-c01."
+    historique:
+      - {valeur: "vers l'avant, par-dessus le quart arrière du corps", unite: "", date: "2008-11 à 2015-05", sources: [cs-112268-083, t24363491-013, fs-3737252-077, t42071033-072]}
+  - id: bouclier_eau.angle_jupe_corolle
+    nom: "angle entre la jupe et les pétales"
+    element: bouclier_eau
+    valeur: 30
+    unite: "°"
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-046, t55774363-048]
+    formule: "{bouclier_eau.inclinaison_jupe} - pi/6"
+    visuel: true
+    note: "Pétales à 30° de l'axe, jupe à 60°, tous deux vers l'arrière."
+    historique:
+      - {valeur: 90, unite: "°", date: "2011-10 à 2015-05", sources: [sn-arche-de-gilgamesh-070, t42071033-074], note: "jupe vers l'avant"}
+  - id: bouclier_eau.inclinaison_cone
+    nom: "angle du cône arrière avec l'axe"
+    element: bouclier_eau
+    valeur: 30
+    unite: "°"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-047, t74653641-109]
+    formule: "atan(({corps.rayon} - {arche.rayon_cone_arriere}) / (-{corps.longueur}/2 - {arche.position_cone_arriere}))"
+    visuel: true
+    note: "Le cône se resserre vers la poupe ; les pétales, à 30° aussi, s'en écartent vers l'extérieur."
+  - id: bouclier_eau.surface_jupe
+    nom: "surface de la jupe"
+    element: bouclier_eau
+    valeur: 99
+    unite: "km²"
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-046]
+    formule: "pi * ({corps.rayon} + {arche.rayon_bord_jupe}) * sqrt(({arche.rayon_bord_jupe} - {corps.rayon})**2 + ({arche.position_bord_jupe} + {corps.longueur}/2)**2)"
+    historique:
+      - {valeur: 127, unite: "km²", date: "2008-11", sources: [cs-112268-022], note: "cône tronqué à 45°"}
+  - id: bouclier_eau.surface_cone
+    nom: "surface du cône arrière"
+    element: bouclier_eau
+    valeur: 152
+    unite: "km²"
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-047, t74653641-109]
+    formule: "pi * ({corps.rayon} + {arche.rayon_cone_arriere}) * sqrt(({corps.rayon} - {arche.rayon_cone_arriere})**2 + ({arche.position_cone_arriere} + {corps.longueur}/2)**2)"
+    historique:
+      - {valeur: 74, unite: "km²", date: "2008-11", sources: [cs-112268-023], note: "disque droit au centre, dont le cône tient aujourd'hui la place"}
+  - id: bouclier_eau.surface
+    nom: "surface totale du bouclier d'eau"
+    element: bouclier_eau
+    valeur: 251
+    unite: "km²"
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-046, t55774363-047]
+    formule: "{bouclier_eau.surface_jupe} + {bouclier_eau.surface_cone}"
+    note: "Sans disque contre la face arrière, protection-q03."
+    historique:
+      - {valeur: 206, unite: "km²", date: "2008-11", sources: [cs-112268-024], note: "la somme des deux parties fait 201, protection-c08"}
+  - id: bouclier_eau.masse_eau
+    nom: "masse d'eau borée à l'épaisseur annoncée"
+    element: bouclier_eau
+    valeur: 0.13
+    valeur_max: 0.25
+    unite: "Gt"
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-021, t74653641-022]
+    formule: "{bouclier_eau.surface} * {bouclier_eau.epaisseur} * 1000"
+    note: "Environ 1 % de la masse du corps. Aucune masse n'est donnée par l'auteur. Hors bore 10."
+  - id: bouclier_eau.masse_bore_10
+    nom: "masse de bore 10 à charger au départ pour capturer les neutrons"
+    element: bouclier_eau
+    valeur: 2.9
+    unite: "Gt"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-035]
+    formule: "{fusion.neutrons_acceleration} * 10.013 * 1.66054e-27"
+    condition: "au départ"
+    note: "Un atome de bore 10 par neutron. Une dizaine à une vingtaine de fois la masse d'eau du bouclier, protection-c02."
+  - id: bouclier_eau.paroi_solide
+    nom: "matériau de la paroi qui contient l'eau"
+    element: bouclier_eau
+    valeur: "graphite"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2008-11"
+    sources: [cs-112268-070, cs-112268-053]
+    visuel: true
+    note: "« Sans doute le meilleur candidat ». Épaisseur jamais donnée. Dessinée en gris."
+    historique:
+      - {valeur: "bore 10", unite: "", date: "2008-11", sources: [cs-112268-061], note: "envisagé puis écarté dans le même message"}
+  - id: bouclier_eau.rotation
+    nom: "rotation du bouclier d'eau"
+    element: bouclier_eau
+    valeur: "fixe : il ne tourne pas avec le corps"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2008-11"
+    sources: [cs-112268-018, cs-112268-020]
+    visuel: true
+  - id: bouclier_eau.position_phases
+    nom: "place du bouclier d'eau selon la phase"
+    element: bouclier_eau
+    valeur: "toujours entre la corolle et le corps : à la poupe pendant l'accélération et le vol libre, à la proue pendant le freinage"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-04"
+    sources: [fs-4477172-058, pdf-t43183187-01-110, fs-5731417-035]
+    visuel: true
+    note: "Confirmé par les vignettes republiées en avril et mai 2026."
+  - id: bouclier_eau.devenir_eau
+    nom: "ce que devient l'eau du bouclier après une phase propulsive"
+    element: bouclier_eau
+    valeur: "réintégrée dans les océans de l'arche"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2008-11"
+    sources: [cs-112268-028, cs-112268-026]
+    note: "Dit une seule fois, avant l'eau borée : une eau chargée de bore et de lithium ne peut pas aller dans l'océan sans traitement. Les vignettes de 2026 dessinent le bouclier aussi en vol libre."
+
+  # --- Risque de choc ---
+  - id: impact.seuil_serieux
+    nom: "taille à partir de laquelle un choc est « sérieux »"
+    element: risques
+    valeur: 1
+    unite: "cm"
+    precision: borne_min
+    confiance: source
+    etat: actuel
+    date: "2012-02"
+    sources: [fs-3927766-001, t17527282-042, sp-911-046, sp-ce232-010]
+    note: "Un seul cas ne pose pas de problème. En dessous, le bouclier carburant suffit."
+  - id: impact.seuil_tres_severe
+    nom: "taille à partir de laquelle un seul choc peut mettre l'arche en situation critique"
+    element: risques
+    valeur: 1
+    unite: "m"
+    precision: borne_min
+    confiance: source
+    etat: actuel
+    date: "2009-02"
+    sources: [t17527282-043, sp-911-047]
+    note: "Protection-c06 : en 2006, un tel choc « n'a rien de fatal »."
+  - id: impact.seuil_destruction
+    nom: "taille du corps capable de détruire la structure"
+    element: risques
+    valeur: 10
+    unite: "m"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2025-05"
+    sources: [t72960090-004]
+    condition: "à pleine vitesse, au freinage, bouclier carburant aminci"
+  - id: impact.seuil_evacuation
+    nom: "taille du corps dans le scénario d'évacuation immédiate"
+    element: risques
+    valeur: 100
+    unite: "m"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2019-07"
+    sources: [t57003057-038, t57003057-037]
+    condition: "choc transverse à vitesse maximale"
+    note: "L'énergie d'un tel corps à 3000 km/s, 2,4e21 J, suffirait à sublimer environ 800 Gt de glace, deux fois le bouclier de départ (calcul du projet, 2,8 MJ/kg)."
+  - id: impact.rapport_cratere
+    nom: "profondeur du cratère dans la glace, rapportée à la taille du projectile, selon l'auteur"
+    element: risques
+    valeur: 500
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2012-02"
+    sources: [fs-3927766-006, fs-3927766-007, fs-3927766-008, fs-3927766-009, fs-3927766-010]
+    note: "1 micron : 0,5 mm ; 1 mm : 50 cm ; 1 cm : 5 m ; 10 cm : 50 m ; 1 m : 500 m. Énergie du choc divisée par 1 GJ/m³. Densité du projectile non donnée : règle proche du calcul pour du fer (330 à 3000 km/s, 430 à 4500), prudente pour de la glace (165 et 216), protection-c03."
+  - id: impact.rapport_cratere_recalcule
+    nom: "même rapport, recalculé à la vitesse de croisière actuelle"
+    element: risques
+    valeur: 165
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [fs-3927766-004, fs-3927766-005, t74653641-065]
+    formule: "(0.5 * 1000 * {trajet.vitesse_pointe}**2 / 1e9)**(1/3)"
+    note: "Méthode de l'auteur (1 GJ/m³), avec un projectile de densité 1 et un cratère cubique, choisis par le projet. 216 à 4500 km/s ; pour du fer, environ 330 à 3000 km/s. À utiliser dans le simulateur, en faisant varier la densité."
+  - id: impact.energie_1cm
+    nom: "énergie d'un choc avec une bille de 1 cm"
+    element: risques
+    valeur: 2.4
+    unite: "GJ"
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-065, fs-3927766-001]
+    formule: "0.5 * 1000 * pi / 6 * {impact.seuil_serieux}**3 * {trajet.vitesse_pointe}**2"
+    condition: "vol libre, 3000 km/s, densité 1"
+    note: "Environ 0,6 tonne de TNT. Quantité de mouvement négligeable : « un moustique sur le pare-brise d'un TGV » (fs-3927766-003)."
+  - id: impact.energie_1m
+    nom: "énergie d'un choc avec un corps de 1 m"
+    element: risques
+    valeur: 2.4
+    unite: "PJ"
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-065, t17527282-043]
+    formule: "0.5 * 1000 * pi / 6 * {impact.seuil_tres_severe}**3 * {trajet.vitesse_pointe}**2"
+    condition: "vol libre, 3000 km/s, densité 1"
+    note: "Environ 0,6 mégatonne de TNT."
+  - id: impact.energie_10m
+    nom: "énergie d'un choc avec un corps de 10 m"
+    element: risques
+    valeur: 2.4
+    unite: "EJ"
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-065, t72960090-004]
+    formule: "0.5 * 1000 * pi / 6 * {impact.seuil_destruction}**3 * {trajet.vitesse_pointe}**2"
+    condition: "début du freinage, 3000 km/s, densité 1"
+    note: "Environ 560 mégatonnes de TNT."
+  - id: impact.taille_arretee_a1
+    nom: "plus gros projectile arrêté par le bouclier carburant au départ"
+    element: risques
+    valeur: 16
+    unite: "m"
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [fs-3927766-010, t55774363-039, t55774363-040]
+    formule: "{bouclier_carburant.longueur} / {impact.rapport_cratere}"
+    condition: "A1, début ; choc de face, près de l'axe"
+    note: "Règle de l'auteur (500 fois la taille), donc prudent. L'épaisseur tombe à environ 5800 m à 4 km de l'axe, puis à presque rien au bord du corps, à 5 km."
+  - id: impact.taille_arretee_a2
+    nom: "plus gros projectile arrêté par le bouclier carburant en début de A2"
+    element: risques
+    valeur: 1.7
+    unite: "m"
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [fs-3927766-010, t74653641-092]
+    formule: "{bouclier_carburant.epaisseur_a2} / {impact.rapport_cratere}"
+    condition: "A2, début"
+  - id: impact.taille_arretee_b
+    nom: "plus gros projectile arrêté par le bouclier carburant en vol libre"
+    element: risques
+    valeur: 0.5
+    unite: "m"
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [fs-3927766-010, t74653641-093]
+    formule: "{bouclier_carburant.epaisseur_vol_libre} / {impact.rapport_cratere}"
+    tolerance: 0.1
+    condition: "B"
+    note: "1,5 m avec le rapport recalculé. Rien à l'avant au freinage, protection-c05."
+  - id: impact.part_flancs
+    nom: "part des chocs qui touchent les flancs plutôt que le bouclier"
+    element: risques
+    valeur: 0.4
+    unite: "%"
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2006-10"
+    sources: [t9838477-003, t9838477-005]
+    formule: "{corps.longueur} / (2 * {corps.rayon}) * {cone_danger.vitesse_transverse} / 4.5e6"
+    tolerance: 0.15
+    condition: "vol libre à 4500 km/s, projectile à 20 km/s tout à fait transverse"
+    note: "0,7 % à la vitesse actuelle de 3000 km/s."
+  - id: impact.taille_perforante_lente
+    nom: "taille du projectile cohérent qui percerait l'arche de part en part à 10 km/s"
+    element: risques
+    valeur: 2
+    valeur_max: 3
+    unite: "m"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2006-11"
+    sources: [t9842698-006, t9842698-009, t9842698-010]
+    condition: "densité 2, arche à vitesse interplanétaire, deux parois de 50 m et deux océans de 30 m"
+    calcul: "Énergie de la bille = énergie d'évaporation de deux tubes d'eau de 30 m de même diamètre (2,6 GJ/m³) : 2,3 m. Recalcul conforme."
+  - id: impact.micro_impacts
+    nom: "micrométéorites reçues par jour"
+    element: risques
+    valeur: 500000
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2008-02"
+    sources: [t13971229-010, t13971229-006, t13971229-009]
+    formule: "1e12 * ({corps.rayon} / 6.4e6)**2"
+    tolerance: 0.25
+    condition: "dans le Système solaire"
+    note: "Une dizaine de microgrammes chacune, 50 g par jour en tout (t13971229-011) ; l'épiderme les supporte largement."
+  - id: impact.energie_micro_impact
+    nom: "énergie d'un micro-impact"
+    element: risques
+    valeur: 10
+    unite: "J"
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2008-02"
+    sources: [t13971229-013]
+    condition: "dans le Système solaire, avant l'accélération"
+    note: "Comparé à un impact de paintball."
+  - id: impact.intervalle_brique
+    nom: "temps moyen entre deux rencontres avec un corps de la taille d'une brique"
+    element: risques
+    valeur: 10000
+    unite: "an"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2008-02"
+    sources: [t13971229-004]
+    formule: "an * (1e6 / (2 * {corps.rayon}))**2"
+    condition: "dans le Système solaire ; au moins 100 fois plus rare entre les étoiles (t13971229-005)"
+  - id: impact.risque_ceinture
+    nom: "probabilité de heurter un corps de plus de 1 cm en traversant la ceinture d'astéroïdes"
+    element: risques
+    valeur: 0.001
+    unite: ""
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2009-08"
+    sources: [fs-2518356-014]
+
+  # --- Veille et évitement ---
+  - id: radar.position
+    nom: "place des antennes radar"
+    element: radar
+    valeur: "très grandes paraboles apposées sur le bouclier carburant, à la proue"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-06"
+    sources: [fs-4537064-027, sp-ce164-017, fs-671701-002]
+    visuel: true
+    note: "« Imagerie radar puissante en éveil permanent » (fs-4537064-026). Jamais dessinées ; nombre inconnu."
+  - id: radar.diametre
+    nom: "diamètre d'une parabole radar"
+    element: radar
+    valeur: 200
+    unite: "m"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2009-02"
+    sources: [t17527282-076, sp-911-078]
+    visuel: true
+    note: "« Plusieurs centaines de mètres » en juin 2013 (fs-4537064-027)."
+  - id: radar.nombre_dessine
+    nom: "nombre de paraboles radar dessinées"
+    element: radar
+    valeur: 12
+    unite: ""
+    confiance: extrapole
+    etat: envisage
+    visuel: true
+    note: "Choix du responsable du projet (protection-q07). L'auteur écrit « de très grandes paraboles » sans nombre ; 12 suit la symétrie de l'arche (arche.symetrie). Elles reculent avec la face avant de la glace."
+  - id: radar.rayon_cercle
+    nom: "rayon du cercle sur lequel les paraboles sont posées, face avant du bouclier carburant"
+    element: radar
+    valeur: 3000
+    unite: "m"
+    confiance: extrapole
+    etat: envisage
+    visuel: true
+    note: "Choix du projet : aux trois quarts du rayon de la face avant (4000 m), à distance des attaches des câbles au bord et des télescopes. Aucune indication de l'auteur."
+  - id: radar.puissance
+    nom: "puissance émise par le radar de proue"
+    element: radar
+    valeur: 1
+    unite: "MW"
+    confiance: source
+    etat: actuel
+    date: "2009-02"
+    sources: [t17527282-073, sp-911-076]
+  - id: radar.longueur_onde
+    nom: "longueur d'onde du radar"
+    element: radar
+    valeur: 1
+    unite: "µm"
+    confiance: source
+    etat: actuel
+    date: "2009-02"
+    sources: [t17527282-075, sp-911-077]
+    note: "Radar « infrarouge ». L'idée de 2006 était une fréquence d'au moins 3 GHz (t8785463-022)."
+  - id: radar.gain
+    nom: "gain de l'antenne"
+    element: radar
+    valeur: 1.0e+18
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2009-02"
+    sources: [t17527282-077]
+    formule: "(pi * {radar.diametre} / {radar.longueur_onde})**2"
+    tolerance: 0.7
+    note: "La formule donne 4e17. Le message écrit « 10-18 » : coquille de signe, sa portée se retrouve avec 10 puissance +18."
+  - id: radar.portee_1cm2
+    nom: "portée du radar pour une cible de 1 cm²"
+    element: radar
+    valeur: 3000000
+    unite: "km"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2009-02"
+    sources: [t17527282-081, sp-911-082]
+    formule: "({radar.puissance} * {radar.gain}**2 * {radar.longueur_onde}**2 * 1e-4 / (1e-15 * (4*pi)**3))**0.25"
+    tolerance: 0.15
+    note: "Signal minimal de 1e-15 W. Insuffisant d'un ordre de grandeur : d'où les sondes avancées."
+  - id: radar.portee_1m2
+    nom: "portée du radar pour une cible de 1 m²"
+    element: radar
+    valeur: 30000000
+    unite: "km"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2009-02"
+    sources: [t17527282-083, sp-911-083]
+    formule: "{radar.portee_1cm2} * 10"
+    note: "« Juste suffisante » pour les corps métriques, avec un préavis de 2 h à 4500 km/s. 17 millions de km avec le gain recalculé. Voir protection-q05 pour les valeurs actuelles."
+  - id: radar.preavis
+    nom: "préavis de détection nécessaire"
+    element: radar
+    valeur: 2
+    unite: "h"
+    precision: borne_min
+    confiance: source
+    etat: actuel
+    date: "2009-02"
+    sources: [t17527282-069, sp-911-071]
+    note: "Égal à la durée d'évitement de l'époque. Les 6 h des récits (t53432851-061) sont une fiction."
+    historique:
+      - {valeur: 200, unite: "j", date: "2006-06", sources: [t8785463-025], note: "temps de réaction, avec une détection à 0,2 al ; protection-c07"}
+  - id: evitement.duree
+    nom: "temps pour écarter l'arche de son rayon hors tout, selon l'auteur"
+    element: risques
+    valeur: 4000
+    unite: "s"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2013-06"
+    sources: [fs-4537064-022]
+    condition: "arche de 100 Gt, 10 Mt de poussée, corolle orientée de 10°"
+    note: "Calcul faux d'un facteur 2,4 : sa formule donne 9700 s, protection-c04. Pour le design actuel : evitement.duree_vol_libre."
+    historique:
+      - {valeur: 1, unite: "h", date: "2007-02", sources: [sp-ce164-019], note: "décalage d'un diamètre"}
+      - {valeur: 2, unite: "h", date: "2009-02", sources: [t17527282-068, sp-911-070], note: "décalage de 10 km, 8 Mt de poussée ; « moins de 2 h »"}
+      - {valeur: 2200, unite: "s", date: "2012-02", sources: [fs-3929258-016], note: "décalage de 5 km ; moitié de la valeur juste"}
+  - id: evitement.duree_vol_libre
+    nom: "temps pour écarter l'arche de son rayon hors tout, avec les masses et la poussée actuelles"
+    element: risques
+    valeur: 6.2
+    unite: "h"
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [fs-4537064-022, t74653641-059, fs-4595042-003]
+    formule: "sqrt(2 * {arche.rayon_hors_tout} * {arche.masse_vol_libre} / ({moteur.poussee_a2_fin} * sin({mat.debattement})))"
+    condition: "vol libre, poussée de fin de A2 (0,7 Mt), corolle orientée de 10°"
+    note: "Méthode de l'auteur : t = racine(2 R M / F). Avec 5° de débattement, ce que laisse le Moyeu actuel : 9 h ; avec 3° : 11 h. Au régime d'éjection de A1 (2,4 Mt) : 3,4 h."
+  - id: evitement.debattement_duree
+    nom: "temps pour orienter la corolle et remettre les moteurs à pleine puissance"
+    element: risques
+    valeur: "quelques minutes"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2009-02"
+    sources: [t17527282-055, t17527282-058, fs-4537064-028, fs-5456756-006]
+    note: "Moteurs électriques dédiés qui tirent sur les câbles (t17527282-056). En 2013 : moteurs réactivables instantanément pendant tout le vol libre."
+  - id: evitement.delai_mobilisation
+    nom: "délai dans lequel l'arche doit pouvoir manœuvrer"
+    element: risques
+    valeur: 1
+    unite: "h"
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2013-06"
+    sources: [fs-4537064-030]
+  - id: evitement.exercices_par_an
+    nom: "exercices d'évitement par an"
+    element: risques
+    valeur: 1
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2016-01"
+    sources: [t17527282-060, sp-911-063, fs-5456756-007, t38654176-003]
+    note: "« C'est pas moi qui décide » : proposition de l'auteur, laissée aux archonautes."
+  - id: cone_danger.vitesse_transverse
+    nom: "vitesse transverse des poussières et petits corps"
+    element: cone_danger
+    valeur: 20
+    unite: "km/s"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2012-02"
+    sources: [fs-3929258-011, t9838477-001]
+  - id: cone_danger.demi_angle
+    nom: "demi-angle du cône à surveiller devant l'arche"
+    element: cone_danger
+    valeur: 0.38
+    unite: "°"
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [fs-3929258-004, fs-3929258-011, t74653641-065]
+    formule: "{cone_danger.vitesse_transverse} / {trajet.vitesse_pointe}"
+    condition: "vol libre"
+    visuel: true
+    note: "Loi de l'auteur : angle = w / v. S'ouvre quand l'arche ralentit. 0,25° à 4500 km/s."
+  - id: cone_danger.longueur
+    nom: "longueur du cône de danger, selon l'auteur"
+    element: cone_danger
+    valeur: 18000000
+    unite: "km"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2013-06"
+    sources: [fs-4537064-023, fs-4537064-024]
+    formule: "4.5e6 * {evitement.duree}"
+    condition: "4500 km/s"
+    historique:
+      - {valeur: 30000000, unite: "km", date: "2009-02", sources: [t17527282-070, sp-911-073], note: "distance parcourue en 2 h"}
+      - {valeur: 10000000, unite: "km", date: "2012-02", sources: [fs-3929258-017], note: "cône de surveillance, base de 45 000 km de rayon (fs-3929258-018)"}
+  - id: cone_danger.longueur_vol_libre
+    nom: "longueur du cône de danger avec les valeurs actuelles"
+    element: cone_danger
+    valeur: 67000000
+    unite: "km"
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [fs-4537064-024, t74653641-065]
+    formule: "{trajet.vitesse_pointe} * {evitement.duree_vol_libre}"
+    condition: "vol libre"
+    visuel: true
+    note: "0,45 unité astronomique. Rayon de la base : 450 000 km, plus que la distance de la Terre à la Lune."
+
+  # --- Pulvériser l'obstacle ---
+  - id: canon.definition
+    nom: "ce qu'est le canon"
+    element: canon
+    valeur: "accélérateur électromagnétique logé le long du mât, côté proue, qui lance de petits projectiles métalliques"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2014-05"
+    sources: [t38300570-012, t33436839-023, t17527282-045, t17527282-046, sp-ce164-024]
+    visuel: true
+    note: "Toujours présenté comme une possibilité ; il n'existe pour de bon que dans les récits de 2012 et 2018 (« Balafré »). Aucun plan ne le montre."
+  - id: canon.longueur
+    nom: "longueur du canon"
+    element: canon
+    valeur: 10
+    unite: "km"
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2013-02"
+    sources: [t33436839-024]
+    visuel: true
+    note: "Tient dans le demi-mât avant (12,45 km). Même longueur dans les récits (t53432851-040)."
+  - id: canon.vitesse_projectile
+    nom: "vitesse des projectiles du canon"
+    element: canon
+    valeur: "plusieurs kilomètres par seconde"
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2009-02"
+    sources: [t17527282-046, sp-911-050]
+    note: "Les 100 km/s des récits (t53432851-083) demanderaient 50 000 g sur 10 km. La vitesse de l'arche fournit de toute façon l'essentiel de l'énergie."
+  - id: canon.usage
+    nom: "emplois du canon"
+    element: canon
+    valeur: ["pulvériser une cible décimétrique ou plus", "disperser un nuage de paillettes réfléchissantes pour le tir radar à retournement temporel", "lancer les nanosondes"]
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2014-05"
+    sources: [t38300570-011, t17527282-047, t17527282-049, sp-911-051]
+
+  # --- Brèche et dépressurisation ---
+  - id: breche.diametre_reference
+    nom: "diamètre du trou dans les calculs de fuite"
+    element: risques
+    valeur: 10
+    unite: "m"
+    confiance: source
+    etat: actuel
+    date: "2013-04"
+    sources: [sn-atmosphere-de-l-arche-014, t33454126-053, t17527282-089]
+  - id: breche.duree_seuil
+    nom: "temps pour perdre un dix-millième de la pression, seuil de réaction"
+    element: risques
+    valeur: 42
+    unite: "min"
+    confiance: source
+    etat: actuel
+    date: "2013-04"
+    sources: [sn-atmosphere-de-l-arche-015, sn-atmosphere-de-l-arche-016, t17527282-090, t33454126-051]
+    formule: "-log(0.9999) * {corps.volume} / (300 * pi * {breche.diametre_reference}**2 / 4)"
+    condition: "trou de 10 m"
+    note: "Loi : P = P0 exp(-u A t / V), u = 300 m/s. Prudente : un écoulement sonique réel débite environ 0,6 fois moins, donc les durées seraient plus longues (remarque du projet)."
+  - id: breche.duree_millieme
+    nom: "temps pour perdre un millième de la pression"
+    element: risques
+    valeur: 7
+    unite: "h"
+    confiance: source
+    etat: actuel
+    date: "2013-04"
+    sources: [sn-atmosphere-de-l-arche-017, t17527282-092]
+    formule: "-log(0.999) * {corps.volume} / (300 * pi * {breche.diametre_reference}**2 / 4)"
+    condition: "trou de 10 m"
+  - id: breche.duree_centieme
+    nom: "temps pour perdre 1 % de la pression"
+    element: risques
+    valeur: 3
+    unite: "j"
+    confiance: source
+    etat: actuel
+    date: "2013-04"
+    sources: [sn-atmosphere-de-l-arche-018, t17527282-093]
+    formule: "-log(0.99) * {corps.volume} / (300 * pi * {breche.diametre_reference}**2 / 4)"
+    condition: "trou de 10 m"
+  - id: breche.duree_moitie
+    nom: "temps pour perdre la moitié de la pression"
+    element: risques
+    valeur: 205
+    unite: "j"
+    confiance: source
+    etat: actuel
+    date: "2013-04"
+    sources: [sn-atmosphere-de-l-arche-019, t17527282-094]
+    formule: "-log(0.5) * {corps.volume} / (300 * pi * {breche.diametre_reference}**2 / 4)"
+    condition: "trou de 10 m"
+  - id: breche.duree_armstrong
+    nom: "temps pour atteindre la limite d'Armstrong (0,062 atm)"
+    element: risques
+    valeur: 1200
+    unite: "j"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2013-04"
+    sources: [sn-atmosphere-de-l-arche-020, t17527282-095]
+    formule: "-log(0.062) * {corps.volume} / (200 * pi * {breche.diametre_reference}**2 / 4)"
+    condition: "trou de 10 m, u = 200 m/s"
+  - id: breche.diametre_critique
+    nom: "diamètre du trou qui viderait l'arche de son air en un jour"
+    element: risques
+    valeur: 200
+    unite: "m"
+    precision: borne_min
+    confiance: source
+    etat: actuel
+    date: "2006-06"
+    sources: [t8785463-006, fs-671701-001]
+    note: "Définition du choc « vraiment sérieux ». Avec la loi de l'auteur, il reste un quart de la pression après 24 h."
+  - id: breche.delai_colmatage
+    nom: "délai pour amener un morceau intact du voile sur la brèche"
+    element: risques
+    valeur: 0.5
+    unite: "h"
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2013-02"
+    sources: [t33454126-050, fs-3737252-034, t17527523-008]
+    condition: "parois radiales"
+    note: "« Quelques minutes » en 2011. Inférieur au seuil de 42 minutes."
+  - id: breche.pression_voile
+    nom: "pression que le voile doit retenir sur une brèche"
+    element: risques
+    valeur: 1
+    unite: "bar"
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2013-02"
+    sources: [t33454126-048, fs-3737252-035, t17527523-007]
+    condition: "parois radiales"
+  - id: breche.pression_sous_ocean
+    nom: "pression à contenir au droit d'une brèche sous l'océan"
+    element: risques
+    valeur: 4
+    unite: "bar"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2006-11"
+    sources: [t9842698-016]
+    formule: "1000 * g0 * {ocean.profondeur} + 1e5"
+    tolerance: 0.15
+    note: "Calculé pour 30 m d'océan ; 3,5 bar pour les 25 m actuels."
+  - id: breche.vitesse_eau
+    nom: "vitesse de l'eau de l'océan à la sortie d'une brèche"
+    element: risques
+    valeur: 30
+    unite: "m/s"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2006-11"
+    sources: [t9842698-013]
+    formule: "sqrt(2 * (g0 * {ocean.profondeur} + 1e5 / 1000))"
+    tolerance: 0.15
+    note: "Trop rapide pour compter sur un bouchon de glace (t9842698-014)."
+  - id: breche.part_paroi_proue
+    nom: "part des grands trous qui se trouveraient sur la paroi radiale de proue"
+    element: risques
+    valeur: 99
+    unite: "%"
+    precision: borne_min
+    confiance: source
+    etat: actuel
+    date: "2009-02"
+    sources: [t17527523-001]
+    condition: "accélération et vol libre"
+    note: "Pas de vidange de l'océan dans ce cas : seul l'air fuit."
+  - id: breche.reparation_torons
+    nom: "comment une grande brèche se répare"
+    element: risques
+    valeur: "voile plaqué sur le trou, circuits d'eau des torons sectionnés isolés, puis repousse des torons"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2011-10"
+    sources: [fs-3737252-034, t17527523-004, t17527523-008, t17527523-009]
+    note: "Les petites brèches sont colmatées par le latex des fibres (t32529419-006). Pour un trou de plus de 10 m sous l'océan : laisser couler des plates-formes voisines dessus (t9842698-019, sp-ce164-029), envisagé."
+
+  # --- Rayonnement cosmique ---
+  - id: rayonnement.dose
+    nom: "débit de dose dans l'arche"
+    element: risques
+    valeur: "de 1 à 5 mSv par an, comme à la surface de la mer"
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2016-11"
+    sources: [fs-5749859-002, t66225992-005]
+    note: "« A priori ». En 2022 : devrait être inférieur à celui de la surface terrestre. Aucun calcul de l'auteur."
+  - id: rayonnement.ecran_radial
+    nom: "masse de matière entre l'espace et le sol, paroi et océan"
+    element: risques
+    valeur: 65
+    unite: "t/m²"
+    confiance: deduit
+    etat: actuel
+    date: "2022-06"
+    sources: [fs-5749767-006, fs-5752025-003, fs-1010703-023]
+    formule: "{paroi.masse_surfacique} + 1000 * {ocean.profondeur}"
+    note: "Six fois l'atmosphère terrestre, qui équivaut à 10 m d'eau, soit 10 t/m²."
+  - id: rayonnement.ecran_moyeu
+    nom: "masse de matière autour du Moyeu une fois séparé du corps"
+    element: risques
+    valeur: 10
+    unite: "t/m²"
+    confiance: deduit
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-008, t57003057-010, fs-5749767-008]
+    calcul: "10 m d'eau à 1 t/m³. Équivaut à l'atmosphère terrestre, comme l'auteur le dit."
+  - id: rayonnement.ecran_avant_vol_libre
+    nom: "masse de glace devant l'arche en vol libre"
+    element: risques
+    valeur: 220
+    unite: "t/m²"
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-093, fs-5752025-004]
+    formule: "{bouclier_carburant.epaisseur_vol_libre} * {bouclier_carburant.masse_volumique}"
+    condition: "B ; plusieurs kilomètres de glace au départ, rien à l'avant au freinage"
+  - id: rayonnement.bouclier_magnetique
+    nom: "bouclier magnétique"
+    element: risques
+    valeur: "aucun : protection passive par la glace, la paroi et l'eau"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2007-10"
+    sources: [t8864816-003, t8525564-020, sp-ce232-005, sp-c19690-025]
+    note: "Resté « envisageable, voire souhaitable » en octobre 2007 (sp-c19690-026), sans suite."
+
+  # --- Pannes, redondance, repli ---
+  - id: redondance.exemplaires
+    nom: "exemplaires de chaque système vital"
+    element: risques
+    valeur: 4
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2025-05"
+    sources: [t72960090-002, t58494950-006, fs-4537064-050]
+    note: "Paliers, poutres, centrales électriques."
+    historique:
+      - {valeur: 3, unite: "", date: "2006-02", sources: [t8531967-009, cs-6669-066, cs-17994-007], note: "un en service, un en doublage, un en révision"}
+  - id: redondance.roles
+    nom: "rôle des quatre exemplaires"
+    element: risques
+    valeur: ["en fonctionnement", "jumeau pour le remplacement à chaud", "démonté pour maintenance", "hors tension, prêt à prendre la relève"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58494950-005, fs-4537064-051]
+  - id: panne.rotation
+    nom: "panne de la rotation"
+    element: risques
+    valeur: "impossible : le corps continue indéfiniment sur sa lancée"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2006-02"
+    sources: [t7647180-023, t7647180-024]
+  - id: panne.refroidissement_survie
+    nom: "temps avant la mort de chaleur sans refroidissement"
+    element: risques
+    valeur: "moins de 6 mois"
+    unite: ""
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2015-09"
+    sources: [t43299857-017]
+    condition: "100 GW continuent d'entrer"
+    note: "Soit environ 30 K de plus."
+  - id: panne.energie
+    nom: "effet d'une perte totale d'énergie"
+    element: risques
+    valeur: "arche dans le noir, arrêt de la photosynthèse, mort de l'écosystème à très courte échéance ; les parois tiendraient un siècle ou deux"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2015-09"
+    sources: [t43299857-009, t43299857-010, t43299857-011]
+  - id: panne.moteur_choc_metrique
+    nom: "part de la propulsion détruite par un choc métrique"
+    element: risques
+    valeur: 1.0e-06
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2006-06"
+    sources: [t8785463-003, cs-18384-006]
+    note: "Au pire un moteur sur une centaine de milliers, à réparer ou remplacer (fs-3930704-005), soit 1e-5 avec le nombre de moteurs donné en 2012. Pas de bouclier par moteur (fs-3930704-006)."
+  - id: explosif.resistance
+    nom: "tenue de l'arche à une bombe"
+    element: risques
+    valeur: "plusieurs tonnes d'explosifs ne causent pas de dégât irrémédiable ; plusieurs kilotonnes seraient nécessaires pour percer la paroi"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2025-05"
+    sources: [t72960090-003, sp-c26703-024, t53432851-002, t16798519-001]
+  - id: epidemie.parades
+    nom: "parades contre une épidémie à bord"
+    element: risques
+    valeur: ["surveillance automatique des germes, sur les surfaces et dans l'air", "antiviral conçu en quelques jours", "isolement"]
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2009-02"
+    sources: [t17447280-006, t17447280-002, t17447280-003, t17447280-005]
+    note: "Danger « de magnitude très élevée » dans un petit système (t30555728-003). Entre arches : confinement et transfert de la population (fs-670746-014)."
+  - id: repli.lieu
+    nom: "refuge en cas de ruine du corps"
+    element: risques
+    valeur: "le Moyeu, seul canot de sauvetage ; toute la population y embarque, on le désaccouple du corps en gardant mât, corolle et carburant"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-001, t57003057-039, t57003057-040, fs-4537064-061, fs-5744626-035]
+    visuel: true
+  - id: repli.duree_habitable
+    nom: "durée pendant laquelle on doit pouvoir vivre dans le Moyeu"
+    element: risques
+    valeur: 100
+    unite: "an"
+    precision: borne_min
+    confiance: source
+    etat: actuel
+    date: "2007-06"
+    sources: [sp-867-021]
+    note: "« Au moins une génération longue, disons 1 siècle »."
+  - id: repli.facteur_acceleration
+    nom: "gain d'accélération avec le Moyeu seul"
+    element: risques
+    valeur: 100
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2010-10"
+    sources: [fs-3230222-009]
+    note: "« Plusieurs ordres de grandeur » en 2016 (fs-5744626-036). Le Moyeu pèse 130 Mt, le corps 20 Gt ; le gain dépend du carburant gardé."
+    historique:
+      - {valeur: 50, unite: "", date: "2006-02", sources: [t7643861-033]}
+  - id: repli.evacuation_navettes
+    nom: "durée d'une évacuation par les navettes"
+    element: risques
+    valeur: 1
+    unite: "an"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2006-06"
+    sources: [fs-671026-019]
+    formule: "50000 / (12 * 25 * 200) * an"
+    tolerance: 0.2
+    note: "Une douzaine de navettes, 25 personnes, 200 trajets par an. Trois fois moins avec les navettes des arches voisines (fs-671026-020)."

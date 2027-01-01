@@ -1,0 +1,223 @@
+# Registre : Carburant, fusion et bilan de masse. Format : docs/projet/briefs/1.7-arbitrage.md
+domaine: carburant
+
+contradictions:
+  - id: carburant-c01
+    sujet: Masse de l'arche, premier message du fil contre état actuel
+    elements: [arche, corps, bouclier_carburant]
+    versions:
+      - {enonce: "masse sèche de 55 Gt, près de 100 Gt au départ (premier message du fil, édité le 14 décembre 2018)", date: "2006-02", sources: [t7640805-033, t7640805-053]}
+      - {enonce: "20 Gt de corps, 380 Gt de bouclier, 400 Gt au départ", date: "2015-09 à 2022-10", sources: [pdf-t43183187-01-084, pdf-t43183187-01-092, t55774363-014, t56725817-004, t67018762-026]}
+    retenu: 20 + 380 = 400 Gt
+    raison: "Le premier message garde son texte de 2006 malgré l'édition de 2018 : les mêmes nombres, et près de trente phrases à l'identique, figurent dans un message d'un autre forum du 5 février 2006 (cs-6669-019 à -025). En mai 2017, l'auteur dit y avoir retrouvé « l'ancienne version » de l'arche, entièrement redessinée depuis : « On est passé de 54 à 20 Gt » (message t49841064). Tout ce que ce message dit des masses est daté de 2006."
+    certitude: tranche
+
+  - id: carburant-c02
+    sujet: Carburant de la propulsion, bore ou deutérium
+    elements: [fusion, bouclier_carburant]
+    versions:
+      - {enonce: "deutérium abandonné « pour l'instant », bore 11 et lithium 6/7 seulement", date: "2017-05", sources: [t49841064-010, t49830828-014]}
+      - {enonce: plusieurs milliards de tonnes de bore et de lithium à trouver, date: "2019-02", sources: [t55773735-009]}
+      - {enonce: le deutérium est finalement praticable, date: "2019-06", sources: [t56721084-001, t57292985-001]}
+      - {enonce: la seule solution technique viable est la fusion deutérium-deutérium, date: "2025-05", sources: [t72947341-005]}
+      - {enonce: "fusion sans neutrons obligatoire au freinage ; bore 11 produit à bord", date: "2026-05", sources: [t74653641-027, t74653641-028]}
+    retenu: "deutérium à l'accélération, proton-bore 11 au freinage (cette seconde moitié à l'état d'idée)"
+    raison: "Dernières déclarations. Le passage de juin 2019 est expliqué (l'eau des « boules de neige » absorbe les neutrons), celui de mai 2026 aussi (sans dilution au freinage, rien n'arrête les neutrons). Reste que le schéma des configurations, republié en 2026, date de la version au bore."
+    certitude: provisoire
+
+  - id: carburant-c03
+    sujet: Carburant de l'arche dans l'article du wiki, 21 ou 16 Gt
+    elements: [bouclier_carburant]
+    versions:
+      - {enonce: près de 21 Gt, date: "2012-08", sources: [sn-arche-interstellaire-article-105]}
+      - {enonce: 16 Gt sur 36 Gt de départ, date: "2012-08", sources: [sn-arche-interstellaire-article-170]}
+    retenu: "ni l'un ni l'autre aujourd'hui ; 16 Gt pour l'état 2007-2012"
+    raison: "21 Gt correspond à une masse sèche de 25 Gt (version de 2007 de l'article, sp-article-fr-155), 16 Gt à 20 Gt ; la première phrase n'a pas été mise à jour. Même rapport 0,82 dans les deux cas."
+    certitude: tranche
+
+  - id: carburant-c04
+    sujet: Quantité de matière fusionnée par seconde
+    elements: [fusion]
+    versions:
+      - {enonce: plus d'une tonne par seconde, date: "2018-06", sources: [t53443648-003]}
+      - {enonce: des tonnes de deutérium par seconde, date: "2025-05", sources: [t72894185-001]}
+      - {enonce: "puissance de propulsion de 10 PW, soit 0,11 t/s de deutérium ou 0,13 t/s de bore 11 à rendement parfait", date: "2015-09 à 2026-11", sources: [t75539719-002, t74653641-042, t31320566-025]}
+    retenu: environ 0,1 t/s de matière fusible pour 10 PW
+    raison: "La tonne par seconde vient de l'époque 2008-2012, où tout le carburant était fusible (5,2 t/s sur un siècle). Le jet actuel fait bien 27 t/s, mais c'est de l'eau à plus de 99 %. Les deux affirmations sont dans les sources ; seule la puissance va avec les masses, les durées et les vitesses du schéma. Un rendement de fusion de 10 % les réconcilierait, mais il porterait la masse fusible à des dizaines de Gt."
+    certitude: provisoire
+
+  - id: carburant-c05
+    sujet: Part d'eau de l'arche au départ en 2012
+    elements: [arche]
+    versions:
+      - {enonce: 83 % de la masse de départ est de l'eau, date: "2012-08", sources: [t31320566-048]}
+      - {enonce: "62,1 Gt d'eau propulsive et 8,2 Gt d'eau de structure sur 98,6 Gt, soit 71 %", date: "2012-08", sources: [t31320566-049, t31320566-050, t31320566-047]}
+    retenu: 71 % pour cet état du design
+    raison: "Recalcul : (62,1 + 8,2) / 98,6 = 0,713. Sans suite : la valeur actuelle est 96 %."
+    certitude: tranche
+
+  - id: carburant-c06
+    sujet: Part d'eau, 96 ou 99 %
+    elements: [arche, bouclier_carburant]
+    versions:
+      - {enonce: "400 Gt de matière, dont 96 % d'eau", date: "2018-02", sources: [t52315876-003, t52315876-004]}
+      - {enonce: "bouclier de 380 Gt, 99 % d'eau", date: "2015-09 à 2019-02", sources: [t55774363-042, t49841064-008, pdf-t43183187-01-093]}
+    retenu: "99 % pour le bouclier, 96 % pour l'arche entière"
+    raison: "Recalcul : (0,99 × 380 + 0,40 × 20) / 400 = 96,05 %. Les deux chiffres portent sur deux ensembles différents."
+    certitude: tranche
+
+  - id: carburant-c07
+    sujet: Teneur en deutérium de la glace
+    elements: [bouclier_carburant, fusion, chantier]
+    versions:
+      - {enonce: "rapport D/H d'environ 0,0001, et accumulation « pas excessivement coûteuse »", date: "2025-11", sources: [t73867083-017, t73867083-019]}
+      - {enonce: "1,7×10³⁸ neutrons à l'accélération, donc 2,3 Gt de deutérium", date: "2026-05", sources: [t74653641-030]}
+    retenu: "glace enrichie à environ 2,7 % de deutérium"
+    raison: "380 Gt de glace à la teneur naturelle ne contiennent que 8 à 9 Mt de deutérium. Il en faut 270 fois plus. L'auteur ne donne pas la teneur visée, mais pose la question de l'enrichissement (t70023496-007) et parle de glace « partiellement deutérée »."
+    certitude: provisoire
+
+  - id: carburant-c08
+    sujet: Rapport de masse et masse de départ de juin 2006
+    elements: [arche]
+    versions:
+      - {enonce: "exp(2 × 4,5 / 15) = 1,60, soit 56 Gt pour 35 Gt de masse sèche", date: "2006-06", sources: [fs-667789-019, fs-667789-025]}
+      - {enonce: "1,82, soit 62 Gt", date: "2006-06", sources: [fs-671269-001, fs-671269-002, cs-18388-005]}
+    retenu: "1,82 et 62 Gt (34 Gt × 1,82)"
+    raison: "L'auteur corrige son erreur trois jours plus tard. Pour 35 Gt, le calcul donnerait 64 Gt."
+    certitude: tranche
+
+  - id: carburant-c09
+    sujet: Sphère de même masse que l'arche
+    elements: [arche]
+    versions:
+      - {enonce: "100 Gt équivalent à une sphère de densité 1 de 1,8 km de rayon", date: "2006-02", sources: [t7640805-154]}
+      - {enonce: 56 Gt équivalent à une sphère de 2,4 km de rayon, date: "2006-06", sources: [fs-667789-027]}
+    retenu: "2,9 km de rayon pour 100 Gt ; 4,6 km pour les 400 Gt actuels"
+    raison: "Recalcul : (3 × 10¹¹ m³ / 4π)^(1/3) = 2 880 m. La valeur de juin 2006 est juste."
+    certitude: tranche
+
+  - id: carburant-c10
+    sujet: Dissolution du bore dans l'eau du bouclier (version 2013)
+    elements: [bouclier_carburant]
+    versions:
+      - {enonce: "16,5 Gt de bore transformées en acide borique et dissoutes dans 62,1 Gt d'eau, solubilité 47 g/l", date: "2013-09", sources: [fs-4595042-018, fs-4595042-019, fs-4595042-025, fs-4595042-026]}
+      - {enonce: fond d'acide borique solidifié sous de grands hexagones de glace, date: "2013-09", sources: [fs-4595042-027]}
+    retenu: dépôt solide ; état du design disparu
+    raison: "À 47 g/l, 62,1 Gt d'eau dissolvent 2,9 Gt d'acide borique, soit 0,5 Gt de bore, trente fois moins que prévu. Le fond solide du même message contourne la difficulté. Même limite pour l'eau borée du bouclier d'eau de 2026 (protection-c02)."
+    certitude: tranche
+
+  - id: carburant-c11
+    sujet: Décalage des pétales M1 et M2
+    elements: [bouclier_carburant]
+    versions:
+      - {enonce: "12 pétales par corolle, décalés d'une demi-période, soit pi/24", date: "2008-04", sources: [t14646181-016, t14646181-017, cs-90079-017]}
+    retenu: une demi-période, soit pi/12 (15°)
+    raison: "Douze pétales donnent une période de 30°. L'intention (couvrir les jointures) est claire. Élément disparu du design."
+    certitude: tranche
+
+  - id: carburant-c12
+    sujet: Masses M1 et M2 sur le schéma d'avril 2013
+    elements: [bouclier_carburant]
+    versions:
+      - {enonce: "boucliers M1 de 9,4 Gt et M2 de 7,0 Gt", date: "2013-04", sources: [fs-4477172-032, fs-4477172-031]}
+      - {enonce: "masses de carburant faites d'eau et de bore 11, donc 78,6 Gt", date: "2012-08 à 2013-09", sources: [fs-4477172-024, fs-4595042-020]}
+    retenu: 78,6 Gt pour la période d'août 2012 à 2015
+    raison: "Le schéma est celui de l'état précédent, republié sans mise à jour des masses."
+    certitude: tranche
+
+  - id: carburant-c13
+    sujet: Volume du bouclier, 450 ou 410 km³
+    elements: [bouclier_carburant]
+    versions:
+      - {enonce: 450 km³, date: "2015-05", sources: [t42071033-077]}
+      - {enonce: environ 410 km³, date: "2015-09 à 2019-02", sources: [pdf-t43183187-01-094, t55774363-043]}
+    retenu: 410 km³
+    raison: "Les cotes de 2015-2019 redonnent 409 km³. Le dessin de mai 2015 a une partie extérieure plus longue (environ 6 km à l'échelle, contre 5,1). Le changement a lieu entre mai et septembre 2015, sans explication."
+    certitude: tranche
+
+  - id: carburant-c14
+    sujet: Nature des glaces dans les textes repris
+    elements: [bouclier_carburant]
+    versions:
+      - {enonce: glaces d'hydrogène percées de galeries, date: "2018-06", sources: [t53525291-017]}
+      - {enonce: glace d'eau, date: "2012-08 à 2025-11", sources: [t55774363-015, t42071033-014, t73867083-037]}
+    retenu: glace d'eau
+    raison: "Le message de 2018 recopie l'article de 2007 (sp-article-fr-325). Les galeries, elles, sont redites pour la version eau et bore en 2013 (fs-4536149-028)."
+    certitude: tranche
+
+questions:
+  - id: carburant-q01
+    question: "Le bore 10 qui capture un neutron thermique donne surtout du lithium 7 et un noyau d'hélium, pas du bore 11. D'où viendrait alors le carburant du freinage ?"
+    elements: [fusion, bouclier_eau]
+    pourquoi: "La section efficace de 3840 barns citée par l'auteur est celle de cette réaction ; la capture simple qui produit du bore 11 est plusieurs milliers de fois plus rare (remarque du projet, physique générale, hors sources). Si l'objection tient, les 3,2 Gt de bore 11 surgénéré n'existent pas et il faut embarquer environ 2,6 Gt de bore 11. Sans réponse, le projet présente l'idée comme une piste."
+    pour: auteur
+    options: [embarquer le bore 11 du freinage, brûler le lithium 7 produit, autre idée]
+    sources: [t74653641-018, t74653641-032]
+  - id: carburant-q02
+    question: "Quelle teneur en deutérium la glace embarquée a-t-elle, et l'enrichissement se fait-il avant le départ ?"
+    elements: [bouclier_carburant, chantier]
+    pourquoi: "Le calcul du projet donne 2,7 % de deutérium dans l'hydrogène, 270 fois la teneur naturelle, soit le deutérium de 100 000 Gt de glace. C'est un dixième de l'astéroïde de 10¹⁸ kg des schémas de 2019 et 2022, mais dix fois celui de 10¹⁶ kg des schémas antérieurs. Sans réponse, la valeur reste déduite."
+    pour: auteur
+    sources: [t70023496-007, t73867083-020]
+  - id: carburant-q03
+    question: "Le jeu 20 + 380 Gt, calculé pour du bore 11, est-il à revoir avec le deutérium, les 2,9 Gt de bore 10 et le bouclier d'eau borée ?"
+    elements: [arche, bouclier_carburant, bouclier_eau]
+    pourquoi: "Les masses, vitesses et puissances du schéma restent cohérentes quel que soit le combustible, et l'auteur a republié le schéma tel quel en 2026. Le projet garde donc 400 Gt. Une révision déplacerait tout le bilan."
+    pour: auteur
+    options: [inchangé, à recalculer]
+    sources: [t74653641-035, t74653641-037]
+  - id: carburant-q04
+    question: "Les 20 Gt comprennent-elles la corolle, le mât, les câbles et le bouclier d'eau ?"
+    elements: [arche, corolle, mat, bouclier_eau]
+    pourquoi: "Paroi, océan, atmosphère et Moyeu suffisent à faire 20 Gt. Le bâti de 3,1 Gt (2011) inclut le mât et la câblerie, mais aucune masse de moteurs ni de corolle n'est donnée depuis 2006. S'y ajoutent les 2,9 Gt de bore 10, un septième des 20 Gt. Sans réponse, le projet n'affiche pas de masse pour ces pièces."
+    pour: auteur
+  - id: carburant-q05
+    question: "Pendant l'accélération, la glace est-elle prélevée d'abord dans le creux du corps ou sur la face avant ?"
+    elements: [bouclier_carburant]
+    pourquoi: "Il faut un ordre pour animer la fonte entre A1 et A2. Le schéma ne montre que le début (solide complet) et la fin (disque du rayon du corps contre la face avant)."
+    pour: projet
+    options: [recul de la face avant puis vidage du creux, vidage du creux puis recul de la face avant, les deux ensemble]
+    sources: [t74556255-062, t74556255-064]
+    reponse: "La face avant recule d'abord, le creux se vide ensuite."
+    date_reponse: "2027-01-01"
+lacunes:
+  - id: carburant-l01
+    manque: "L'auteur ne dessine que le début et la fin de la fonte du bouclier pendant A1, et ne dit pas comment on retire la glace engagée dans le creux du corps."
+    elements: [bouclier_carburant]
+    effet: mineur
+    proposition: "Comblé par le calcul : forme de la glace donnée tous les 20 ans pour les deux voyages (bouclier_carburant.courbe_usure et proxima_courbe_usure), avec sa loi (loi_usure). La masse est déduite ; seul l'ordre est un choix du projet (carburant-q05). Reste inconnu le moyen de prélever dans le creux, à ne pas montrer."
+  - id: carburant-l02
+    manque: "Masse de la corolle et des moteurs. Celles du mât et de l'eau du bouclier d'eau ne sont connues que par le calcul."
+    elements: [corolle, moteur, mat, bouclier_eau]
+    effet: mineur
+    proposition: "Ne rien afficher pour la corolle et les moteurs. Bouclier d'eau : 0,13 à 0,25 Gt d'eau (bouclier_eau.masse_eau), sans la réserve de bore 10. La valeur écrite du mât (0,52 Gt, t33552735-020) est quatre fois trop forte d'après ses propres données (0,13 Gt, mat.masse) et porte sur les deux demi-mâts de l'ancienne configuration ; celle de la corolle (28 Gt, t8818961-014) sur un état de 2006 où elle contenait le carburant."
+    sources: [t33552735-020, t8818961-014]
+  - id: carburant-l03
+    manque: "Forme du passage du mât dans le bouclier : l'évidement de 1 km (2013) n'est plus dessiné ensuite."
+    elements: [bouclier_carburant, mat]
+    effet: genant
+    proposition: "Dessiner un canal cylindrique de 1 km de diamètre, dans l'axe : il accorde le volume, la forme de tore dite en 2019 et le débattement du mât."
+    sources: [fs-4595978-004, t58377840-002]
+  - id: carburant-l04
+    manque: "Aspect de surface du bouclier actuel : joints, blocs ou hexagones, couleur, éclairage, attaches des câbles."
+    elements: [bouclier_carburant, cables]
+    effet: genant
+    proposition: "Pavage de grands hexagones de glace (idée de 2013), teinte bleue des schémas, faisceau de câbles entre le bord de la face avant et la sphère des métaux (schémas de 2015 à 2019), feux de position des récits."
+    sources: [fs-4595042-027, t55774363-059, t53432851-054]
+  - id: carburant-l05
+    manque: "Tracé des galeries qui parcourent la glace, et leur existence dans le bouclier de 380 Gt."
+    elements: [bouclier_carburant]
+    effet: mineur
+    proposition: "Quelques galeries à main courante près du canal du mât, signalées comme extrapolées."
+    sources: [fs-4536149-028, t53525291-017]
+  - id: carburant-l06
+    manque: "Répartition du corps par pièce depuis 2013. Le Moyeu a été multiplié par 65 sans que les autres masses soient reprises."
+    elements: [corps, paroi, ocean, moyeu]
+    effet: mineur
+    proposition: "Garder le relevé de 2010-2013 : avec le Moyeu à 130 Mt, la somme fait 20,1 Gt."
+  - id: carburant-l07
+    manque: "Refroidissement de la glace au freinage, quand elle passe en poupe."
+    elements: [bouclier_carburant]
+    effet: mineur
+    proposition: "En 2008, l'auteur proposait d'utiliser le mât de poupe, libéré, comme radiateur ; à présenter comme piste ancienne."
+    sources: [t14646181-009, t14646181-010]

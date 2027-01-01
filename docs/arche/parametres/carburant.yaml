@@ -1,0 +1,1088 @@
+# Paramètres : Carburant, fusion et bilan de masse. Format : docs/projet/briefs/1.7-arbitrage.md
+# Les masses d'ensemble et leur répartition par pièce portent l'identifiant arche.masse_…, quel que soit l'élément.
+domaine: carburant
+parametres:
+
+  # --- Masses d'ensemble (état « supermassif », présenté en septembre 2015, redonné jusqu'en 2026) ---
+  - id: arche.masse_depart
+    nom: masse de l'arche au départ, carburant compris
+    element: arche
+    valeur: 400
+    unite: Gt
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2022-10"
+    sources: [t67018762-026, t56999334-012, t56725817-004, t49828372-010, fs-5731383-008]
+    formule: "{arche.masse_corps} + {bouclier_carburant.masse}"
+    condition: au départ
+    note: Première publication en septembre 2015 (somme de 20 et 380 Gt, pdf-t43183187-01-084 et -092). La corolle, le mât et le bouclier d'eau ne sont pas comptés à part. En 2022, la légende « masse finale » porte sur le corps et son bouclier de glace.
+    historique:
+      - {valeur: 4.0e+15, unite: kg, date: "2005-07", sources: [fs-305899-005], note: "première version chiffrée, soit 4000 Gt"}
+      - {valeur: 100, unite: Gt, date: "2006-02", sources: [t7640805-053, cs-6669-025], note: "« frôle les 100 Gt » ; 55 × 1,70 donne 93,5. Texte toujours affiché dans le premier message du fil"}
+      - {valeur: 62, unite: Gt, date: "2006-06", sources: [fs-671269-002, cs-18388-005], note: corrige les 56 Gt annoncés trois jours plus tôt (fs-667789-025)}
+      - {valeur: 50, unite: Gt, date: "2006-12", sources: [t10217496-005, fs-895534-001], note: 27 Gt de structure et 22 Gt de carburant}
+      - {valeur: 46, unite: Gt, date: "2007-02", sources: [sp-article-fr-155], note: 25 Gt de structure et 21 Gt de carburant ; 45 Gt en avril 2007 (sp-692-041)}
+      - {valeur: 36.4, unite: Gt, date: "2008-11", sources: [t16747939-007, sp-1290-007, fs-3866638-060], note: "20 Gt × exp(2 × 4500 / 15 000) ; ordre de grandeur en place dès novembre 2007, conservé jusqu'à la mi-2012 (36 à 36,5 Gt)"}
+      - {valeur: 98.6, unite: Gt, date: "2012-08", sources: [t31320566-047, fs-4537064-021, t38987459-007], note: "20 Gt et 78,6 Gt de carburant ; arrondie à 100 Gt en 2013 et 2014"}
+
+  - id: arche.masse_finale
+    nom: masse de l'arche à l'arrivée, carburant épuisé (masse utile)
+    element: arche
+    valeur: 20
+    unite: Gt
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2025-11"
+    sources: [t73867083-012, t73105957-004, t49828372-012, t56725817-002]
+    formule: "{arche.masse_depart} / {arche.masse_rapport}"
+    condition: à la fin du freinage
+    note: L'auteur l'appelle selon les messages masse utile, masse sèche ou masse de structure. « Sèche » veut dire ici sans carburant, et non sans eau (elle contient 40 % d'eau).
+    historique:
+      - {valeur: 100, unite: Gt, date: "2005-11", sources: [fs-417094-014, fs-490779-001], note: cylindre long ; encore 100 Gt de charge utile en janvier 2006}
+      - {valeur: 55, unite: Gt, date: "2006-02", sources: [t7640805-033, cs-6669-021], note: "54 Gt de corps et 1 Gt pour le moyeu, la poutre et la corolle"}
+      - {valeur: 48, unite: Gt, date: "2006-02", sources: [t7764496-005], note: "océan ramené de 100 à 60 m"}
+      - {valeur: 37, unite: Gt, date: "2006-05", sources: [t8465833-019], note: 18 Gt de paroi et 19 Gt d'océan}
+      - {valeur: 35, unite: Gt, date: "2006-06", sources: [fs-667789-020], note: 34 Gt trois jours plus tard (cs-18388-001)}
+      - {valeur: 27, unite: Gt, date: "2006-12", sources: [t10217496-001, cs-39044-003], note: océan réduit à 30 m}
+      - {valeur: 25, unite: Gt, date: "2007-02", sources: [sp-article-fr-202, t14298709-003, sp-ce183-007], note: "valeur encore employée en mars 2008, alors que 20 Gt apparaît en septembre 2007"}
+
+  - id: arche.masse_corps
+    nom: masse du corps habité
+    element: corps
+    valeur: 20
+    unite: Gt
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2020-05"
+    sources: [sn-blog-question-denergie-057, yt-cZlJAk8DUvQ-050, t55774363-030, t47933709-016, pdf-t43183187-01-084]
+    formule: "{arche.masse_parois} + {arche.masse_ocean} + {arche.masse_atmosphere} + {arche.masse_moyeu}"
+    note: Stable depuis 2008, alors que la charge de carburant est passée de 16 à 380 Gt. Océan, plates-formes, atmosphère et Moyeu compris.
+    historique:
+      - {valeur: 54, unite: Gt, date: "2006-02", sources: [t7640805-031, cs-6669-019], note: paroi et surface habitable du premier message}
+
+  - id: arche.masse_rapport
+    nom: rapport de la masse de départ à la masse finale
+    element: arche
+    valeur: 20
+    unite: ""
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-06"
+    sources: [t56725817-002, pdf-t43183187-01-050]
+    formule: "exp({acceleration.vitesse_fin_a1} / {moteur.vitesse_ejection_a1}) * ({trajet.vitesse_pointe} / {acceleration.vitesse_fin_a1}) * exp({trajet.vitesse_pointe} / {moteur.vitesse_ejection_a3})"
+    note: "La formule enchaîne les trois phases avec les vitesses du schéma des configurations : A1 à vitesse d'éjection constante, A2 où l'éjection suit la vitesse (rapport v2/v1), A3 à vitesse constante. Elle redonne 20. L'expression exp(2v/u) rappelée en 2026 (t74556255-003) est le cas simple à une seule vitesse d'éjection, que l'auteur distingue lui-même du calcul réel."
+    historique:
+      - {valeur: 1.7, unite: "", date: "2006-02", sources: [t7640805-052], note: "exp(2 × 4/15)"}
+      - {valeur: 1.82, unite: "", date: "2006-06", sources: [cs-18388-004, fs-1587641-002, fs-2500271-006], note: "exp(2 × 4,5/15), jusqu'en 2012"}
+
+  - id: arche.masse_fin_a1
+    nom: masse de l'arche à la fin de la phase A1
+    element: arche
+    valeur: 81.4
+    unite: Gt
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-039, t56725817-004]
+    formule: "{arche.masse_depart} * exp(-{acceleration.vitesse_fin_a1} / {moteur.vitesse_ejection_a1})"
+    condition: fin de la phase A1 (1380 km/s)
+
+  - id: arche.masse_vol_libre
+    nom: masse de l'arche en vol libre
+    element: arche
+    valeur: 37.4
+    unite: Gt
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-067, t49828372-012]
+    formule: "{arche.masse_finale} * exp({trajet.vitesse_pointe} / {moteur.vitesse_ejection_a3})"
+    condition: phase B, moteurs éteints
+    historique:
+      - {valeur: 47, unite: Gt, date: "2006-06", sources: [t8794933-007]}
+      - {valeur: 27, unite: Gt, date: "2008-11", sources: [t16747939-015, sp-1290-015, fs-3866638-065], note: "20 Gt × exp(4500 / 15 000)"}
+
+  - id: arche.masse_part_eau
+    nom: part d'eau dans la masse de départ
+    element: arche
+    valeur: 96
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2018-02"
+    sources: [t52315876-004]
+    formule: "({arche.masse_part_eau_corps} * {arche.masse_corps} + {bouclier_carburant.part_eau} * {bouclier_carburant.masse}) / {arche.masse_depart}"
+    condition: au départ
+    note: L'auteur parle de « 400 Gt de matière, dont 96 % d'eau ». Le chiffre est exactement celui de l'arche entière, corps compris ; il ne contredit pas les 99 % du seul bouclier.
+    historique:
+      - {valeur: 83, unite: "%", date: "2012-08", sources: [t31320566-048], note: "ses propres masses donnent 71 % (carburant-c05)"}
+
+  # --- Répartition du corps par pièce (relevé complet de 2010-2013, Moyeu mis à jour en 2019) ---
+  - id: arche.masse_part_eau_corps
+    nom: part d'eau dans la masse du corps
+    element: corps
+    valeur: 40
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-031, t49841072-036, fs-5731417-005, pdf-t43183187-01-085]
+    formule: "{arche.masse_eau_corps} / {arche.masse_corps}"
+    historique:
+      - {valeur: 42, unite: "%", date: "2009-08", sources: [fs-2502327-003]}
+
+  - id: arche.masse_eau_corps
+    nom: masse d'eau du corps (eau « de structure »)
+    element: corps
+    valeur: 8.2
+    unite: Gt
+    confiance: source
+    etat: actuel
+    date: "2012-08"
+    sources: [t31320566-050, fs-3790262-005, t24368304-003]
+    formule: "{arche.masse_eau_oceanique} + {arche.masse_eau_lumieres} + {arche.masse_eau_constitutive}"
+    note: Confirmée en proportion (40 % de 20 Gt) jusqu'en 2019.
+
+  - id: arche.masse_eau_oceanique
+    nom: masse d'eau de l'océan seul
+    element: ocean
+    valeur: 3.5
+    unite: Gt
+    confiance: source
+    etat: actuel
+    date: "2012-08"
+    sources: [t31320566-051]
+    note: À ne pas confondre avec les 8 Gt de l'océan « et de ce qui surnage ».
+
+  - id: arche.masse_eau_lumieres
+    nom: masse de l'eau qui emplit la lumière centrale des torons
+    element: toron
+    valeur: 1.9
+    unite: Gt
+    confiance: source
+    etat: actuel
+    date: "2012-08"
+    sources: [t31320566-052]
+    note: "L'auteur écrit « eau lumineuse ». Lecture du projet : eau de la lumière centrale (le canal) des torons, et non du fuseau solaire ; c'est ce qui fait tomber juste la masse des parois. Avec les cotes des torons, le projet trouve plutôt 1,5 Gt de canaux pleins."
+
+  - id: arche.masse_eau_constitutive
+    nom: masse d'eau constitutive des tissus végétaux
+    element: toron
+    valeur: 2.8
+    unite: Gt
+    confiance: source
+    etat: actuel
+    date: "2012-08"
+    sources: [t31320566-053]
+
+  - id: arche.masse_fibre_vegetale
+    nom: masse de fibre végétale
+    element: toron
+    valeur: 6.6
+    unite: Gt
+    confiance: deduit
+    etat: actuel
+    date: "2009-08"
+    sources: [fs-2502327-005]
+    formule: "0.33 * {arche.masse_corps}"
+    note: "Avec l'eau constitutive (2,8 Gt), on retrouve les 9,4 Gt de torons humides donnés à part en 2010, 2011 et 2012 (t23108248-006, fs-3740343-018, fs-4097070-042)."
+
+  - id: arche.masse_parois
+    nom: masse des parois du corps
+    element: paroi
+    valeur: 11.3
+    unite: Gt
+    confiance: source
+    etat: actuel
+    date: "2013-04"
+    sources: [fs-4477172-036, fs-3930449-018, fs-3866638-011]
+    formule: "{arche.masse_fibre_vegetale} + {arche.masse_eau_constitutive} + {arche.masse_eau_lumieres}"
+    historique:
+      - {valeur: 18, unite: Gt, date: "2006-05", sources: [t8465833-017], note: "280 000 km de fibres, 800 kg/m³"}
+
+  - id: arche.masse_ocean
+    nom: masse de l'océan et de ce qu'il porte (plates-formes, sols, bâti)
+    element: ocean
+    valeur: 8
+    unite: Gt
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2016-12"
+    sources: [t47933709-017, fs-4477172-035, fs-3930449-017, sn-sol-de-l-arche-006, sp-1261-006]
+    formule: "{arche.masse_eau_oceanique} + {arche.masse_sols} + {arche.masse_bati}"
+    note: "Les schémas de 2012-2013 écrivent « océan 8 Gt » ; les textes précisent océan et surnageant (2008, 2011) ou océan et plates-formes (2016). Contrôle : 314 km² sur 25 m d'eau donnent 7,9 Gt, les corps flottants pesant autant que l'eau qu'ils déplacent."
+    historique:
+      - {valeur: 19, unite: Gt, date: "2006-05", sources: [t8465833-018], note: océan plus profond}
+
+  - id: arche.masse_sols
+    nom: masse des silicates des sols
+    element: sol
+    valeur: 1.3
+    unite: Gt
+    confiance: source
+    etat: actuel
+    date: "2011-11"
+    sources: [fs-3790262-003, fs-3364860-001]
+    formule: "0.06 * {arche.masse_corps}"
+    tolerance: 0.1
+    note: "La formule est la part de 6 % donnée en 2009 (fs-2502327-007). Trois mètres de sol à 1500 kg/m³ sur 70 % de la surface feraient 1,0 Gt."
+
+  - id: arche.masse_bati
+    nom: masse du bâti (plates-formes, Moyeu, poutres du mât, câblerie)
+    element: structure_carbone
+    valeur: 3.1
+    unite: Gt
+    confiance: source
+    etat: actuel
+    date: "2011-11"
+    sources: [fs-3790262-019, fs-2502327-011]
+    formule: "0.16 * {arche.masse_corps}"
+    note: "Essentiellement en carbone. « Environ 16 %, soit 3 Gt » en 2009. Comprend le mât et les câbles dans l'énumération de 2011, donc des pièces extérieures au corps."
+
+  - id: arche.masse_atmosphere
+    nom: masse de l'atmosphère
+    element: atmosphere
+    valeur: 0.7
+    unite: Gt
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2013-04"
+    sources: [fs-4477172-034, fs-3930449-016, fs-3866638-009]
+    note: "Contrôle avec la baisse de pression vers l'axe : 0,66 Gt pour 610 km³, 0,56 Gt pour les 510 km³ du profil dessiné. Les valeurs de l'auteur sont cohérentes."
+    historique:
+      - {valeur: 600, unite: Mt, date: "2008-07", sources: [fs-1802234-005]}
+
+  - id: arche.masse_moyeu
+    nom: masse du Moyeu
+    element: moyeu
+    valeur: 130
+    unite: Mt
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-033, t57003057-034]
+    note: Environ 160 fois moins que le corps. C'est la masse du canot de sauvetage que devient le Moyeu désaccouplé. La chemise d'eau en représenterait à elle seule 84 Mt (chemise_eau.masse) ; l'auteur ne dit pas si elle est comprise.
+    historique:
+      - {valeur: 2, unite: Mt, date: "2013-04", sources: [fs-4477172-033, fs-3930449-015, fs-3338405-019], note: schémas de 2010 à 2013}
+      - {valeur: 100, unite: Mt, date: "2016-12", sources: [t47926169-002]}
+
+  - id: arche.masse_sphere_metaux
+    nom: masse de la sphère des métaux
+    element: sphere_metaux
+    valeur: 5
+    unite: Mt
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-058, t49841072-043, fs-5731417-017, pdf-t43183187-01-098]
+    visuel: true
+    note: Réserve de métaux, à la pointe du mât, en avant du bouclier carburant.
+
+  - id: arche.masse_seche_croissance
+    nom: matière sèche de l'arche adulte dans le modèle de croissance
+    element: corps
+    valeur: 8
+    unite: Gt
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2014-08"
+    sources: [fs-4923218-003]
+    formule: "{arche.masse_fibre_vegetale} + {arche.masse_sols}"
+    note: "« Matière sèche uniquement », donc sans l'eau. La formule est un rapprochement du projet (fibre et sols, 7,9 Gt) ; l'auteur ne détaille pas. Le corps entier sans son eau pèse 12 Gt."
+
+  # --- Bouclier carburant : état actuel ---
+  - id: bouclier_carburant.masse
+    nom: masse du bouclier carburant
+    element: bouclier_carburant
+    valeur: 380
+    unite: Gt
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-014, t49841072-037, t49841064-007, fs-5731417-006, pdf-t43183187-01-092]
+    formule: "{arche.masse_finale} * ({arche.masse_rapport} - 1)"
+    condition: au départ
+    note: Eau et noyaux fusibles ensemble. C'est à la fois le carburant, la masse de réaction, le bouclier de proue et une réserve d'eau de secours.
+    historique:
+      - {valeur: 100, unite: Gt, date: "2005-09", sources: [fs-358425-003], note: "« matériaux fusibles »"}
+      - {valeur: 21, unite: Gt, date: "2006-06", sources: [fs-667789-021, sp-article-fr-080], note: valeur du calcul de l'article de 2007 ; toujours citée dans sa version du wiki en 2012}
+      - {valeur: 22, unite: Gt, date: "2006-12", sources: [t10217496-006, t10281023-002], note: hydrogène semi-lourd HD}
+      - {valeur: 20, unite: Gt, date: "2007-02", sources: [cs-42289-001]}
+      - {valeur: 16.4, unite: Gt, date: "2008-06", sources: [sp-1246-023, sp-1295-006, sp-c19905-010], note: "deutérium ; 16 Gt dès novembre 2007"}
+      - {valeur: 16.5, unite: Gt, date: "2009-10", sources: [sp-1327-002, fs-3866638-062, sn-trajet-de-l-arche-100], note: "arrondi du même calcul, D et He-3 ; jusqu'en 2012"}
+      - {valeur: 27, unite: Gt, date: "2011-11", sources: [fs-3795715-007], note: "essai p-B11 pur, rapport 1,34"}
+      - {valeur: 78.6, unite: Gt, date: "2012-08", sources: [fs-4136719-024, fs-4595042-020, fs-4542364-037], note: "première dilution par l'eau : 16,5 Gt de bore 11 et 62,1 Gt d'eau"}
+
+  - id: bouclier_carburant.part_eau
+    nom: part d'eau dans la masse du bouclier carburant
+    element: bouclier_carburant
+    valeur: 99
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-042, t49841064-008, t49841072-038, fs-5731417-007, pdf-t43183187-01-093]
+    note: "Le dernier 1 % (environ 4 à 5 Gt) est la part fusible. La valeur date de la version au bore 11 : 5,4 Gt de bore font 1,4 % de 380 Gt. Elle n'a pas été redonnée depuis le retour au deutérium, qui se trouve dans l'eau même."
+    historique:
+      - {valeur: 79, unite: "%", date: "2013-09", sources: [fs-4595042-019, fs-4595042-020], note: "62,1 Gt d'eau sur 78,6 Gt, calcul du projet"}
+
+  - id: bouclier_carburant.composition
+    nom: composition du bouclier carburant
+    element: bouclier_carburant
+    valeur: glace d'eau partiellement deutérée
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2025-11"
+    sources: [t73867083-037, t63140159-002, t55774363-015, t56839105-004]
+    visuel: true
+    note: "Le deutérium est extrait de la glace au fur et à mesure. L'auteur tient par ailleurs l'arche pour « multi-carburant »."
+    historique:
+      - {valeur: "hydrures et métaux légers : LiH, bore", unite: "", date: "2005-08", sources: [fs-334323-014, fs-415137-018]}
+      - {valeur: "glace d'hydrogène et de deutérium, LiH, fibre de bore", unite: "", date: "2006-02", sources: [cs-6669-059, t7640805-114], note: anneaux du premier message}
+      - {valeur: "hydrogène semi-lourd HD", unite: "", date: "2006-12", sources: [t10217496-016, t10281023-002]}
+      - {valeur: "glace de deutérium, avec hélium 3 enfoui en sphères", unite: "", date: "2008-12", sources: [t16918106-015, t17424164-023, sp-1329-019]}
+      - {valeur: "glace d'eau et bore", unite: "", date: "2012-08", sources: [t31320566-036, fs-4536149-008, fs-4595042-018]}
+      - {valeur: "blocs de bore, de lithium et de glace", unite: "", date: "2017-05", sources: [t49830828-007, t49841064-010]}
+
+  - id: bouclier_carburant.fluide_propulsif
+    nom: matière éjectée par les moteurs
+    element: bouclier_carburant
+    valeur: eau du bouclier, ionisée par l'énergie de fusion
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t55774363-016, fs-5731383-015, t73867083-037, t74653641-007]
+    note: "L'eau n'est pas un combustible : c'est la masse de réaction, qui ralentit le jet et absorbe les neutrons. Au freinage, le jet n'est plus dilué."
+
+  - id: bouclier_carburant.volume
+    nom: volume du bouclier carburant
+    element: bouclier_carburant
+    valeur: 410
+    unite: km³
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-043, t49841072-040, fs-5731417-013, pdf-t43183187-01-094]
+    formule: "pi/3 * {bouclier_carburant.longueur_logee} * ({bouclier_carburant.rayon_petit_bout}**2 + {bouclier_carburant.rayon_petit_bout}*{bouclier_carburant.rayon_base} + {bouclier_carburant.rayon_base}**2) + pi/3 * {bouclier_carburant.longueur_exterieure} * ({bouclier_carburant.rayon_base}**2 + {bouclier_carburant.rayon_base}*{bouclier_carburant.rayon_avant} + {bouclier_carburant.rayon_avant}**2) - pi/4 * {bouclier_carburant.diametre_evidement}**2 * {bouclier_carburant.longueur}"
+    visuel: true
+    note: "Deux troncs de cône accolés : 90 km³ dans le creux du corps et 326 km³ dehors, moins 6,4 km³ pour le passage du mât."
+    historique:
+      - {valeur: 213, unite: km³, date: "2006-12", sources: [t10217496-018], note: "22 Gt de HD à 105 kg/m³"}
+      - {valeur: 82.2, unite: km³, date: "2008-06", sources: [sp-1246-025, sp-1295-008], note: "16,4 Gt de deutérium à 200 kg/m³ ; 47 et 35 km³ pour M1 et M2 sur le schéma de 2011"}
+      - {valeur: 78, unite: km³, date: "2013-09", sources: [fs-4597112-022], note: "Mc, eau et bore ; un seul cône logé dans le creux avant"}
+      - {valeur: 450, unite: km³, date: "2015-05", sources: [t42071033-077], note: "premier dessin du grand bouclier, partie extérieure plus longue (environ 6 km au dessin)"}
+
+  - id: bouclier_carburant.masse_volumique
+    nom: masse volumique moyenne du bouclier carburant
+    element: bouclier_carburant
+    valeur: 927
+    unite: kg/m³
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-014, t55774363-043]
+    formule: "{bouclier_carburant.masse} / {bouclier_carburant.volume}"
+    note: "C'est celle de la glace d'eau compacte vers -60 °C : le bouclier est plein. L'auteur prenait 900 pour la glace d'eau en 2012."
+    historique:
+      - {valeur: 100, unite: kg/m³, date: "2006-06", sources: [fs-667789-022, t9946866-032], note: glace d'hydrogène}
+      - {valeur: 105, unite: kg/m³, date: "2006-12", sources: [t10217496-017], note: glace de HD}
+      - {valeur: 200, unite: kg/m³, date: "2008-06", sources: [sp-1246-024, sp-1295-007], note: glace de deutérium}
+
+  - id: bouclier_carburant.longueur_logee
+    nom: longueur de la partie logée dans le creux avant du corps
+    element: bouclier_carburant
+    valeur: 3100
+    unite: m
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-039, t49841072-031, fs-5731417-010, pdf-t43183187-01-095]
+    visuel: true
+
+  - id: bouclier_carburant.longueur_exterieure
+    nom: longueur de la partie qui dépasse en avant du corps
+    element: bouclier_carburant
+    valeur: 5100
+    unite: m
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-040, t49841072-032, fs-5731417-011, pdf-t43183187-01-096]
+    visuel: true
+
+  - id: bouclier_carburant.longueur
+    nom: longueur totale du bouclier carburant au départ
+    element: bouclier_carburant
+    valeur: 8200
+    unite: m
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-039, t55774363-040]
+    formule: "{bouclier_carburant.longueur_logee} + {bouclier_carburant.longueur_exterieure}"
+    visuel: true
+
+  - id: bouclier_carburant.rayon_base
+    nom: plus grand rayon du bouclier, au droit de la face avant du corps
+    element: bouclier_carburant
+    valeur: 5000
+    unite: m
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-037, t74653641-091]
+    calcul: "Le schéma coté fait coïncider ce rayon avec celui du corps (5000 m) ; contrôlé par le volume, 410 km³."
+    visuel: true
+
+  - id: bouclier_carburant.rayon_avant
+    nom: rayon de la face avant du bouclier
+    element: bouclier_carburant
+    valeur: 4000
+    unite: m
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-041, t49841072-033, fs-5731417-016, pdf-t43183187-01-097]
+    visuel: true
+    note: Face plane.
+
+  - id: bouclier_carburant.rayon_petit_bout
+    nom: rayon du petit bout, au ras du Moyeu
+    element: bouclier_carburant
+    valeur: 500
+    unite: m
+    confiance: deduit
+    etat: actuel
+    date: "2015-05"
+    sources: [t42071033-057, t42071033-075]
+    calcul: "Sur le plan de mai 2015, le petit bout du bouclier coïncide avec la cote b = 1000 m, soit 500 m de rayon. Au dessin de 2019, sans cote, il mesure plutôt 350 m ; l'effet sur le volume est de 3 km³."
+    visuel: true
+
+  - id: bouclier_carburant.diametre_evidement
+    nom: diamètre du passage du mât à travers le bouclier
+    element: bouclier_carburant
+    valeur: 1
+    unite: km
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2013-09"
+    sources: [fs-4595978-004]
+    visuel: true
+    note: "Donné pour la configuration à un seul mât de 2013. Les schémas de 2015 à 2019 ne dessinent pas l'évidement, mais l'auteur classe le bouclier parmi les tores en décembre 2019 (t58377840-002). Le volume ne tranche pas : 416 km³ sans évidement, 409 avec."
+
+  - id: bouclier_carburant.demi_angle_avant
+    nom: demi-angle du tronc de cône extérieur
+    element: bouclier_carburant
+    valeur: 11.1
+    unite: °
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-040, t55774363-041, t55774363-044]
+    formule: "atan(({bouclier_carburant.rayon_base} - {bouclier_carburant.rayon_avant}) / {bouclier_carburant.longueur_exterieure})"
+    visuel: true
+    note: "Identique aux 11° de la ligne d'enveloppe cotée sur le schéma : le flanc du bouclier suit la limite du cône d'ombre qui le protège du rayonnement de la corolle."
+
+  - id: bouclier_carburant.temperature_max
+    nom: température maximale de la glace carburant
+    element: bouclier_carburant
+    valeur: 213
+    unite: K
+    precision: borne_max
+    confiance: deduit
+    etat: actuel
+    date: "2019-07"
+    sources: [t56979229-008, t42071033-015, t31320566-037]
+    calcul: "L'auteur écrit « -60 °C max », soit 273 - 60 = 213 K ; au-delà la glace se sublime. Valeur sourcée, seule la conversion est du projet."
+    historique:
+      - {valeur: 14, unite: K, date: "2007-02", sources: [sp-ce257-006, sp-ce257-005], note: glace d'hydrogène}
+      - {valeur: 20, unite: K, date: "2007-08", sources: [sp-950-018], note: glace de deutérium}
+
+  - id: bouclier_carburant.part_consommee_a1
+    nom: part du carburant éjectée pendant la phase A1
+    element: bouclier_carburant
+    valeur: 84
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-039, t74556255-017, fs-5731383-018, pdf-t43183187-01-127]
+    formule: "({arche.masse_depart} - {arche.masse_fin_a1}) / {bouclier_carburant.masse}"
+    condition: phase A1
+
+  - id: bouclier_carburant.part_consommee_a2
+    nom: part du carburant éjectée pendant la phase A2
+    element: bouclier_carburant
+    valeur: 12
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-051, t74556255-022, fs-5731383-028, pdf-t43183187-01-128]
+    formule: "({arche.masse_fin_a1} - {arche.masse_vol_libre}) / {bouclier_carburant.masse}"
+    condition: phase A2
+
+  - id: bouclier_carburant.part_consommee_a3
+    nom: part du carburant éjectée pendant le freinage A3
+    element: bouclier_carburant
+    valeur: 5
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-067, t74556255-027, fs-5731383-038, pdf-t43183187-01-129]
+    formule: "({arche.masse_vol_libre} - {arche.masse_finale}) / {bouclier_carburant.masse}"
+    tolerance: 0.1
+    condition: phase A3
+    note: "4,6 % au calcul ; les trois parts arrondies font 101 %. L'auteur précise que la part M est celle de la masse de carburant."
+    historique:
+      - {valeur: 43, unite: "%", date: "2008-04", sources: [t14646181-014, t14298709-011], note: "part M2 du schéma à deux masses, 57 % pour M1"}
+
+  - id: bouclier_carburant.masse_fin_a1
+    nom: masse du bouclier à la fin de la phase A1
+    element: bouclier_carburant
+    valeur: 61.4
+    unite: Gt
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-039, t74653641-092]
+    formule: "{arche.masse_fin_a1} - {arche.masse_finale}"
+    condition: début de la phase A2
+
+  - id: bouclier_carburant.epaisseur_a2
+    nom: épaisseur du disque de glace restant au début de la phase A2
+    element: bouclier_carburant
+    valeur: 840
+    unite: m
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-092, t74556255-064]
+    formule: "{bouclier_carburant.masse_fin_a1} / {bouclier_carburant.masse_volumique} / (pi * {bouclier_carburant.rayon_base}**2)"
+    condition: début de la phase A2
+    visuel: true
+    note: "Suppose un disque plein du rayon du corps, forme dessinée par l'auteur, qui lui donne environ un dixième de la longueur du corps (1 à 1,4 km selon la mesure) : le dessin est un peu plus épais que la masse ne le permet."
+
+  - id: bouclier_carburant.masse_vol_libre
+    nom: masse du bouclier en vol libre
+    element: bouclier_carburant
+    valeur: 17.4
+    unite: Gt
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-067, t74653641-093]
+    formule: "{arche.masse_vol_libre} - {arche.masse_finale}"
+    condition: phase B, et début du freinage
+
+  - id: bouclier_carburant.epaisseur_vol_libre
+    nom: épaisseur du disque de glace restant en vol libre
+    element: bouclier_carburant
+    valeur: 240
+    unite: m
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-093, t74556255-066]
+    formule: "{bouclier_carburant.masse_vol_libre} / {bouclier_carburant.masse_volumique} / (pi * {bouclier_carburant.rayon_base}**2)"
+    condition: phase B, et début du freinage
+    visuel: true
+    note: "« Disque très mince » du rayon du corps sur le schéma. L'épaisseur tombe à zéro à la fin du freinage."
+
+  - id: bouclier_carburant.masse_creux
+    nom: masse de glace logée dans le creux avant du corps
+    element: bouclier_carburant
+    valeur: 81
+    unite: Gt
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-039, t55774363-043]
+    formule: "{bouclier_carburant.masse_volumique} * (pi/3 * {bouclier_carburant.longueur_logee} * ({bouclier_carburant.rayon_petit_bout}**2 + {bouclier_carburant.rayon_petit_bout}*{bouclier_carburant.rayon_base} + {bouclier_carburant.rayon_base}**2) - pi/4 * {bouclier_carburant.diametre_evidement}**2 * {bouclier_carburant.longueur_logee})"
+    condition: au départ
+    note: "Canal du mât déduit. Le reste, environ 299 Gt, dépasse devant le corps."
+
+  - id: bouclier_carburant.ordre_consommation
+    nom: ordre dans lequel la glace est prélevée
+    element: bouclier_carburant
+    valeur: la face avant recule d'abord jusqu'à 840 m du corps, le creux du corps se vide ensuite, le disque restant s'amincit enfin
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    visuel: true
+    note: "Choix du responsable du projet (carburant-q05) : l'auteur ne montre que le début et la fin de la phase A1. Le creux se vide en partant du petit bout, côté Moyeu : la glace qui reste touche toujours le disque de devant."
+
+  - id: bouclier_carburant.masse_disque_a2
+    nom: masse du disque de 840 m resté devant le corps quand le creux est vide
+    element: bouclier_carburant
+    valeur: 58.6
+    unite: Gt
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74556255-064, t74556255-065]
+    formule: "{bouclier_carburant.masse_volumique} * {bouclier_carburant.epaisseur_a2} * pi * (({bouclier_carburant.rayon_base}**2 + {bouclier_carburant.rayon_base} * ({bouclier_carburant.rayon_base} - tan({bouclier_carburant.demi_angle_avant}) * {bouclier_carburant.epaisseur_a2}) + ({bouclier_carburant.rayon_base} - tan({bouclier_carburant.demi_angle_avant}) * {bouclier_carburant.epaisseur_a2})**2) / 3 - {bouclier_carburant.diametre_evidement}**2 / 4)"
+    note: "Bord biseauté à 11° (le flanc d'origine, qui reste dans le cône d'ombre) et canal du mât déduits. D'où 2,8 Gt de moins que la glace restante à la fin de A1 : une couche d'environ 40 m est encore engagée dans le creux et part dans les premières années de A2."
+
+  - id: bouclier_carburant.debut_vidage_creux
+    nom: année où le creux du corps commence à se vider, vers Epsilon Eridani
+    element: bouclier_carburant
+    valeur: 286
+    unite: an
+    confiance: extrapole
+    etat: actuel
+    formule: "{acceleration.duree_a1} * ({bouclier_carburant.masse} - {bouclier_carburant.masse_creux} - {bouclier_carburant.masse_disque_a2}) / ({bouclier_carburant.masse} - {bouclier_carburant.masse_fin_a1})"
+    condition: voyage vers Epsilon Eridani, depuis l'allumage des moteurs
+    visuel: true
+    note: "Suit de l'ordre choisi (carburant-q05) et du débit constant de la phase A1."
+
+  - id: bouclier_carburant.fin_vidage_creux
+    nom: année où le creux du corps est vide, vers Epsilon Eridani
+    element: bouclier_carburant
+    valeur: 389
+    unite: an
+    confiance: extrapole
+    etat: actuel
+    formule: "{acceleration.duree_a1} + {acceleration.duree_a2} * {acceleration.vitesse_fin_a1} * ({arche.masse_fin_a1} / ({bouclier_carburant.masse_disque_a2} + {arche.masse_finale}) - 1) / ({trajet.vitesse_pointe} - {acceleration.vitesse_fin_a1})"
+    condition: voyage vers Epsilon Eridani, neuf ans après le début de A2
+    visuel: true
+    note: "Suit de carburant-q05. À la fin de A1 il ne reste déjà qu'une quarantaine de mètres de glace dans le creux."
+
+  - id: bouclier_carburant.proxima_debut_vidage_creux
+    nom: année où le creux du corps commence à se vider, vers Proxima
+    element: bouclier_carburant
+    valeur: 133
+    unite: an
+    confiance: extrapole
+    etat: actuel
+    formule: "{bouclier_carburant.debut_vidage_creux} * {proxima.duree_a1} / {acceleration.duree_a1}"
+    condition: voyage vers Proxima, avec vol libre
+    visuel: true
+    note: "Mêmes masses que vers Epsilon Eridani, phase A1 plus courte (carburant-q05, mission-q06). Le creux est vide vers l'an 180."
+
+  - id: bouclier_carburant.loi_usure
+    nom: loi de calcul de la forme de la glace au fil du voyage
+    element: bouclier_carburant
+    valeur:
+      - "Volume devant le corps, sur une épaisseur t : Vd(t) = pi*t/3*(R² + R*r + r²) - pi/4*D²*t, avec r = R - t*(R - Rav)/5100"
+      - "Volume dans le creux, sur une profondeur p : Vc(p) = pi*p/3*(R² + R*s + s²) - pi/4*D²*p, avec s = R - p*(R - Rpb)/3100"
+      - "Masse volumique : rho = 380 Gt / (Vd(5100) + Vc(3100)), soit 928 kg/m³"
+      - "Tant que la glace m dépasse rho*(Vd(840) + Vc(3100)) : p = 3100, et t se tire de rho*Vd(t) = m - rho*Vc(3100)"
+      - "Ensuite, tant que m dépasse rho*Vd(840) : t = 840, et p se tire de rho*Vc(p) = m - rho*Vd(840)"
+      - "Enfin : p = 0, et t se tire de rho*Vd(t) = m"
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    visuel: true
+    note: "R = 5000 m, Rav = 4000 m, Rpb = 500 m, D = 1000 m : paramètres rayon_base, rayon_avant, rayon_petit_bout et diametre_evidement. Vd et Vc croissent toujours : une dichotomie suffit. La forme ne dépend que de la masse restante, donc la loi sert pour tout voyage. Masse m de glace : droite de 380 à 61,4 Gt en A1 ; m = 81,4 Gt × v1 / v - 20 Gt en A2, la vitesse v montant à accélération constante ; constante en B ; droite jusqu'à zéro en A3. L'ordre est extrapolé (carburant-q05), les volumes et les masses sont déduits."
+
+  - id: bouclier_carburant.courbe_usure
+    nom: "forme de la glace au fil du voyage vers Epsilon Eridani : [année, glace restante (Gt), position de la face avant (m), rayon de la face avant (m), profondeur occupée dans le creux (m), forme]"
+    element: bouclier_carburant
+    valeur:
+      - [0, 380, 10100, 4000, 3100, bloc complet]
+      - [20, 363.2, 9740, 4070, 3100, bloc raccourci]
+      - [40, 346.5, 9390, 4140, 3100, bloc raccourci]
+      - [60, 329.7, 9060, 4200, 3100, bloc raccourci]
+      - [80, 312.9, 8730, 4270, 3100, bloc raccourci]
+      - [100, 296.2, 8420, 4330, 3100, bloc raccourci]
+      - [120, 279.4, 8110, 4390, 3100, bloc raccourci]
+      - [140, 262.6, 7810, 4450, 3100, bloc raccourci]
+      - [160, 245.9, 7520, 4510, 3100, bloc raccourci]
+      - [180, 229.1, 7240, 4560, 3100, bloc raccourci]
+      - [200, 212.3, 6960, 4610, 3100, bloc raccourci]
+      - [220, 195.6, 6690, 4670, 3100, bloc raccourci]
+      - [240, 178.8, 6430, 4720, 3100, bloc raccourci]
+      - [260, 162, 6170, 4770, 3100, bloc raccourci]
+      - [280, 145.3, 5920, 4820, 3100, bloc raccourci]
+      - [286, 140.2, 5840, 4840, 3100, bloc raccourci]
+      - [300, 128.5, 5840, 4840, 1610, creux en partie vidé]
+      - [320, 111.7, 5840, 4840, 1000, creux en partie vidé]
+      - [340, 95, 5840, 4840, 600, creux en partie vidé]
+      - [360, 78.2, 5840, 4840, 300, creux en partie vidé]
+      - [380, 61.4, 5840, 4840, 40, disque]
+      - [389, 58.6, 5840, 4840, 0, disque]
+      - [400, 55.3, 5790, 4840, 0, disque]
+      - [450, 43.5, 5620, 4880, 0, disque]
+      - [500, 34.8, 5490, 4900, 0, disque]
+      - [550, 28.2, 5400, 4920, 0, disque]
+      - [600, 23.1, 5320, 4940, 0, disque]
+      - [650, 18.9, 5260, 4950, 0, disque]
+      - [670, 17.4, 5240, 4950, 0, disque]
+      - [1090, 17.4, 5240, 4950, 0, disque]
+      - [1100, 17.1, -5240, 4950, 0, disque]
+      - [1200, 14.3, -5200, 4960, 0, disque]
+      - [1300, 11.6, -5160, 4970, 0, disque]
+      - [1400, 8.8, -5120, 4980, 0, disque]
+      - [1500, 6.1, -5080, 4980, 0, disque]
+      - [1600, 3.3, -5050, 4990, 0, disque]
+      - [1700, 0.6, -5010, 5000, 0, disque]
+      - [1720, 0, -5000, 5000, 0, épuisé]
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    condition: vers Epsilon Eridani ; phases A1 de 0 à 380, A2 jusqu'à 670, B jusqu'à 1090, A3 jusqu'à 1720
+    visuel: true
+    note: "Calculée par bouclier_carburant.loi_usure ; l'application recalcule, cette table sert de contrôle. Position sur l'axe comptée depuis le milieu du corps, positive vers la proue : le bord du corps est à 5000 m, l'épaisseur devant le corps est donc la position moins 5000. En A3 la glace est en poupe : position négative, la face libre est à l'arrière. Le jeu de 150 m entre la glace et le corps est négligé. Longueurs arrondies à 10 m. Rayon au droit du corps : toujours 5000 m."
+
+  - id: bouclier_carburant.proxima_courbe_usure
+    nom: "forme de la glace au fil du voyage vers Proxima : [année, glace restante (Gt), position de la face avant (m), rayon de la face avant (m), profondeur occupée dans le creux (m), forme]"
+    element: bouclier_carburant
+    valeur:
+      - [0, 380, 10100, 4000, 3100, bloc complet]
+      - [20, 343.8, 9340, 4150, 3100, bloc raccourci]
+      - [40, 307.6, 8630, 4290, 3100, bloc raccourci]
+      - [60, 271.4, 7970, 4420, 3100, bloc raccourci]
+      - [80, 235.2, 7340, 4540, 3100, bloc raccourci]
+      - [100, 199, 6750, 4660, 3100, bloc raccourci]
+      - [120, 162.8, 6180, 4770, 3100, bloc raccourci]
+      - [133, 139.3, 5840, 4840, 3100, bloc raccourci]
+      - [140, 126.6, 5840, 4840, 1520, creux en partie vidé]
+      - [160, 90.4, 5840, 4840, 510, creux en partie vidé]
+      - [176, 61.4, 5840, 4840, 40, disque]
+      - [180, 58.7, 5840, 4840, 0, disque]
+      - [200, 47.3, 5670, 4870, 0, disque]
+      - [220, 38.8, 5550, 4890, 0, disque]
+      - [240, 32.2, 5450, 4910, 0, disque]
+      - [260, 26.9, 5380, 4930, 0, disque]
+      - [280, 22.6, 5320, 4940, 0, disque]
+      - [300, 19, 5270, 4950, 0, disque]
+      - [310, 17.4, 5240, 4950, 0, disque]
+      - [646, 17.4, 5240, 4950, 0, disque]
+      - [650, 17.1, -5240, 4950, 0, disque]
+      - [700, 14.1, -5200, 4960, 0, disque]
+      - [750, 11.2, -5160, 4970, 0, disque]
+      - [800, 8.2, -5110, 4980, 0, disque]
+      - [850, 5.2, -5070, 4990, 0, disque]
+      - [900, 2.2, -5030, 4990, 0, disque]
+      - [937, 0, -5000, 5000, 0, épuisé]
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    condition: vers Proxima, avec vol libre ; phases A1 de 0 à 176, A2 jusqu'à 310, B jusqu'à 646, A3 jusqu'à 937
+    visuel: true
+    note: "Mêmes conventions et même loi que bouclier_carburant.courbe_usure, avec les durées et les vitesses des paramètres proxima.*. La glace passe par les mêmes formes, environ deux fois plus vite."
+
+  - id: bouclier_carburant.position_freinage
+    nom: place du bouclier pendant le freinage
+    element: bouclier_carburant
+    valeur: en poupe, à l'opposé de la corolle passée en proue
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-04"
+    sources: [t74556255-011, t74653641-094, fs-4595086-005, fs-4477172-023]
+    condition: phase A3
+    visuel: true
+    note: "L'arche freine donc sans bouclier de glace devant elle ; l'auteur juge que « ce n'est pas très cohérent »."
+
+  - id: bouclier_carburant.reserve_eau
+    nom: rôle de réserve d'eau
+    element: bouclier_carburant
+    valeur: compense une perte d'eau grave, au prix d'une vitesse de pointe moindre
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-06"
+    sources: [t56725817-008, t55774363-017, t55774363-018]
+
+  - id: bouclier_carburant.structure
+    nom: construction du bouclier
+    element: bouclier_carburant
+    valeur: grands hexagones de glace, reliés par des câbles à la proue du mât
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2013-09"
+    sources: [fs-4595042-027, fs-4595042-028]
+    visuel: true
+    note: "Pensé pour la version eau et bore, avec un fond d'acide borique solidifié. En 2017 le bouclier est fait de blocs déplaçables un à un (t49830828-008)."
+    historique:
+      - {valeur: "pétales jointifs, mosaïque de réservoirs hexagonaux", unite: "", date: "2009-02", sources: [t17424164-023, sn-arche-de-gilgamesh-028]}
+
+  - id: bouclier_carburant.rapport_deuterium
+    nom: teneur en deutérium que la glace doit avoir (D/H)
+    element: bouclier_carburant
+    valeur: 2.7
+    unite: "%"
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-030, t73867083-037, t55774363-014]
+    formule: "4 * {fusion.neutrons_acceleration} / (2 * {bouclier_carburant.masse} * {bouclier_carburant.part_eau} / 0.018015 * 6.02214e23)"
+    note: "Si tout le deutérium de l'accélération est dans la glace embarquée. La teneur naturelle prise par l'auteur est de 0,01 % : il faut enrichir environ 270 fois, ou puiser le deutérium de 100 000 Gt de glace ordinaire. Voir carburant-q02."
+
+  # --- Fusion ---
+  - id: fusion.reaction_acceleration
+    nom: réaction de fusion de la propulsion, à l'accélération
+    element: fusion
+    valeur: deutérium + deutérium
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t72947341-005, t73964937-001, t57292985-001, t56725817-021, t73867083-016]
+    condition: phases A1 et A2
+    note: "Choix repris en juin 2019 grâce aux « boules de neige » : l'eau qui entoure la charge absorbe les neutrons."
+    historique:
+      - {valeur: "mélange D, H, Li, B11", unite: "", date: "2006-02", sources: [cs-6669-026], note: "réactions à neutrons à l'accélération, Li et B au freinage (fs-667789-016)"}
+      - {valeur: "D + D avec surgénération dans l'hydrogène", unite: "", date: "2006-12", sources: [t10217496-008, t10217496-012], note: surgénération mise en doute en février 2007 (cs-42130-002)}
+      - {valeur: "D + D", unite: "", date: "2007-09", sources: [sp-996-002, cs-86270-028]}
+      - {valeur: "D + He-3", unite: "", date: "2008-12", sources: [t16918106-005, cs-243254-002]}
+      - {valeur: "p + B11", unite: "", date: "2012-06", sources: [t30749718-001, t31320566-010]}
+      - {valeur: "B11 et Li (6 et 7)", unite: "", date: "2017-05", sources: [t49841064-010, t53558015-003], note: "deutérium abandonné « pour l'instant » ; encore en février 2019 (t55773735-009)"}
+
+  - id: fusion.reaction_freinage
+    nom: réaction de fusion de la propulsion, au freinage
+    element: fusion
+    valeur: proton + bore 11
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2026-05"
+    sources: [t74653641-028, t74653641-027, t74653641-029]
+    condition: phase A3
+    note: "L'exigence d'une fusion sans neutrons au freinage est affirmée ; le bore 11 produit à bord est l'idée proposée pour y répondre. De 2019 à 2026, le deutérium était prévu pour tout le trajet."
+
+  - id: fusion.neutrons_acceleration
+    nom: nombre de neutrons produits pendant l'accélération
+    element: fusion
+    valeur: 1.7e+38
+    unite: ""
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-030]
+    condition: phases A1 et A2
+    note: "Contrôle : A1 et A2 demandent 2,1×10²⁶ J dans le jet ; à 7,3 MeV par neutron (les deux branches de D+D) cela fait 1,8×10³⁸."
+
+  - id: fusion.masse_deuterium_acceleration
+    nom: masse de deutérium brûlée pendant l'accélération
+    element: fusion
+    valeur: 2.3
+    unite: Gt
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-030]
+    formule: "4 * {fusion.neutrons_acceleration} * 3.3436e-27"
+    condition: phases A1 et A2
+    note: "Quatre noyaux de deutérium par neutron (branches à parts égales), sans brûler le tritium et l'hélium 3 produits, à rendement parfait."
+
+  - id: fusion.masse_bore_11_surgenere
+    nom: masse de bore 11 produite à bord pour le freinage
+    element: fusion
+    valeur: 3.2
+    unite: Gt
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2026-05"
+    sources: [t74653641-032]
+    formule: "{fusion.neutrons_acceleration} * 11.00931 * 1.66054e-27"
+    condition: capture parfaite des neutrons par le bore 10 du bouclier d'eau
+    note: "3,1 Gt au calcul. Le bore 10 à embarquer (2,9 Gt) relève du bouclier d'eau. Voir la réserve physique en carburant-q01."
+
+  - id: fusion.masse_bore_11_freinage
+    nom: masse de bore 11 nécessaire au freinage
+    element: fusion
+    valeur: 2.6
+    unite: Gt
+    confiance: deduit
+    etat: envisage
+    date: "2026-05"
+    sources: [t74653641-034, t31320566-025]
+    formule: "{freinage.energie} / 7.6e13"
+    condition: phase A3
+    note: "Énergie du freinage donnée par l'auteur, divisée par sa densité d'énergie du bore 11 (2012). Le bore surgénéré laisserait une marge d'un cinquième."
+    historique:
+      - {valeur: 23.6, unite: Gt, date: "2011-11", sources: [fs-3795715-027, fs-4136719-027], note: "tout le trajet, p-B11 pur, 4500 km/s ; 24,6 Gt dans le premier essai"}
+      - {valeur: 16.5, unite: Gt, date: "2012-08", sources: [t31320566-026, fs-4595042-018, t34830456-029], note: "tout le trajet, jet dilué à 5648 km/s, 4500 km/s ; soit 21 Gt de bore naturel"}
+
+  - id: fusion.debit_annonce
+    nom: rythme de fusion que l'arche suppose maîtrisé, selon l'auteur
+    element: fusion
+    valeur: 1
+    unite: t/s
+    precision: borne_min
+    confiance: source
+    etat: actuel
+    date: "2025-05"
+    sources: [t53443648-003, t72894185-001, t38976009-022]
+    note: "« Des tonnes de deutérium par seconde » en 2025. Ne s'accorde pas avec la puissance de 10 PW ; pour simuler, prendre fusion.debit_deuterium. Voir carburant-c04."
+    historique:
+      - {valeur: 5.2, unite: t/s, date: "2008-05", sources: [sp-1242-004, sp-1297-001, t26919296-010], note: "tout le carburant était alors fusible"}
+      - {valeur: 5, valeur_max: 10, unite: t/s, date: "2013-03", sources: [t33711338-003]}
+
+  - id: fusion.debit_deuterium
+    nom: débit de deutérium fusionné à 10 PW
+    element: fusion
+    valeur: 0.11
+    unite: t/s
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-042, t74653641-030]
+    formule: "{moteur.puissance} / (7.3 * 1.602e-13) * 4 * 3.3436e-27"
+    condition: phases A1 et A2, rendement parfait
+    note: "7,3 MeV et quatre deutériums par neutron. Le reste du débit éjecté (27 t/s en A1) est de l'eau."
+
+  - id: fusion.economie_energie
+    nom: énergie de propulsion économisée par le jet dilué
+    element: fusion
+    valeur: 10
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-06"
+    sources: [t56725817-003, t49841064-009]
+    note: "Par rapport à une vitesse d'éjection constante optimale, au prix d'un rapport de masse de 20. C'est la raison d'être de la montagne de glace."
+    historique:
+      - {valeur: 30, unite: "%", date: "2012-08", sources: [t31320566-027, t34830456-030], note: "premier pas : bore économisé par rapport au p-B11 pur"}
+
+  # --- États disparus : corolles de carburant M1 et M2 (2008-2013) ---
+  - id: bouclier_carburant.masse_m1
+    nom: masse de M1, carburant d'accélération
+    element: bouclier_carburant
+    valeur: 9.4
+    unite: Gt
+    confiance: source
+    etat: ancien
+    date: "2013-04"
+    sources: [fs-4477172-032, fs-3866638-007, fs-3930449-014]
+    formule: "20e12 * (exp(0.6) - exp(0.3))"
+    note: "9,5 Gt sur un autre schéma de 2012 (fs-3866638-063). 57 % du carburant. Le schéma d'avril 2013 porte encore ces masses alors que son texte parle d'eau et de bore 11."
+
+  - id: bouclier_carburant.masse_m2
+    nom: masse de M2, carburant de freinage
+    element: bouclier_carburant
+    valeur: 7.0
+    unite: Gt
+    confiance: source
+    etat: ancien
+    date: "2013-04"
+    sources: [fs-4477172-031, fs-3866638-006, fs-3338405-027]
+    formule: "20e12 * (exp(0.3) - 1)"
+    note: 43 % du carburant.
+
+  - id: bouclier_carburant.volume_m1
+    nom: volume de M1
+    element: bouclier_carburant
+    valeur: 47
+    unite: km³
+    confiance: source
+    etat: ancien
+    date: "2013-03"
+    sources: [t33552392-045, fs-3737252-058]
+    formule: "{bouclier_carburant.masse_m1} / 200"
+
+  - id: bouclier_carburant.volume_m2
+    nom: volume de M2
+    element: bouclier_carburant
+    valeur: 35
+    unite: km³
+    confiance: source
+    etat: ancien
+    date: "2013-03"
+    sources: [t33552392-044, fs-3737252-057]
+    formule: "{bouclier_carburant.masse_m2} / 200"
+
+  - id: bouclier_carburant.surface_m1
+    nom: surface du tronc de cône M1
+    element: bouclier_carburant
+    valeur: 99.2
+    unite: km²
+    confiance: source
+    etat: ancien
+    date: "2008-06"
+    sources: [sp-1246-013]
+    formule: "pi/2 * (10000 + 7189) * sqrt(((10000 - 7189)/2)**2 + 3395**2)"
+    note: "Grande base 10 000 m, petite base 7189 m (7200 sur les schémas), hauteur 3395 m (3400), génératrice 3674 m (3700). Devant le corps, se resserrant vers l'avant."
+
+  - id: bouclier_carburant.surface_m2
+    nom: surface du tronc de cône M2
+    element: bouclier_carburant
+    valeur: 74.8
+    unite: km²
+    confiance: source
+    etat: ancien
+    date: "2008-06"
+    sources: [sp-1246-018]
+    formule: "pi/2 * (9000 + 1000) * sqrt(((9000 - 1000)/2)**2 + 2588**2)"
+    note: "Grande base 9000 m, petite base 1000 m, hauteur 2588 m (2600 sur les schémas), génératrice 4764 m (4800). Logé dans le creux avant du corps."
+
+  - id: bouclier_carburant.epaisseur_corolles
+    nom: épaisseur de la couche de carburant des corolles M1 et M2
+    element: bouclier_carburant
+    valeur: 472
+    unite: m
+    confiance: source
+    etat: ancien
+    date: "2013-03"
+    sources: [t33552392-039, fs-3737252-052, sp-1246-019]
+    formule: "16.4e12 / 200 / ({bouclier_carburant.surface_m1} + {bouclier_carburant.surface_m2})"
+    note: "Passée à 500 m avec la glace d'eau en août 2012, plus 15 à 20 m de bore (t31322528-006 et -008)."
+    historique:
+      - {valeur: 600, unite: m, date: "2006-06", sources: [fs-667789-024, t17527282-026], note: "matelas avant ; redit jusqu'en 2009 dans des textes repris"}
+      - {valeur: 400, unite: m, date: "2009-02", sources: [t17487022-005], note: arrondi}
+
+  - id: bouclier_carburant.petales
+    nom: nombre de pétales jointifs par corolle de carburant
+    element: bouclier_carburant
+    valeur: 12
+    unite: ""
+    confiance: source
+    etat: ancien
+    date: "2012-08"
+    sources: [sn-arche-de-gilgamesh-027, sp-1246-006, t14646181-016]
+    note: "Pétales de M1 et M2 décalés d'une demi-période pour couvrir les jointures. Plus aucune mention depuis le bouclier plein de 2013."
+
+  - id: bouclier_carburant.spheres_helium_3
+    nom: nombre de sphères d'hélium 3 enfouies dans la glace
+    element: bouclier_carburant
+    valeur: 60
+    unite: ""
+    confiance: source
+    etat: ancien
+    date: "2008-12"
+    sources: [t16918106-016]
+    note: "Réservoirs de 18 m de diamètre, emplis d'aérogel de silicate, réserve de mille ans pour les centrales. L'hélium 3 est écarté en 2012, puis en 2019 et 2025."
+
+  - id: bouclier_carburant.fonte_quotidienne
+    nom: recul quotidien de la surface de glace pendant la propulsion
+    element: bouclier_carburant
+    valeur: 1.4
+    unite: cm
+    confiance: source
+    etat: ancien
+    date: "2013-09"
+    sources: [fs-4595042-032]
+    formule: "78e9 / 36525 / (2 * pi * 5000**2)"
+    condition: par jour, pendant un siècle de propulsion
+    note: "Retrouvé en supposant 78 km³ consommés en un siècle sur deux faces de 5000 m de rayon. Avec les 27 t/s actuels de la phase A1, la face avant reculerait de 3 à 5 cm par jour selon son rayon."

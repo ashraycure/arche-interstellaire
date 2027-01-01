@@ -1,0 +1,72 @@
+# Domaines de la documentation (étape E4) : répartition des faits de sources/faits/faits.jsonl.
+#
+# Chaque fait va dans un seul domaine : la première règle qui correspond, dans l'ordre du fichier.
+#   themes            thèmes de la grille du tri pris en entier
+#   themes_elements   thème -> éléments : le thème n'est pris que pour ces éléments
+#   elements          éléments dont ce domaine tient les paramètres ; exception : les masses d'ensemble
+#                     (arche.masse_…) sont tenues par « carburant »
+# Un dossier reçoit en annexe les grandeurs chiffrées des mêmes éléments rangées dans un autre domaine.
+
+domaines:
+  - id: geometrie
+    titre: Géométrie, dimensions, rotation et gravité
+    elements: [arche, corps, col, moyeu, locaux_moyeu, rotor_contrarotatif]
+    themes: [geometrie_dimensions, rotation_gravite]
+  - id: paroi
+    titre: Paroi et structure
+    elements: [paroi, paroi_perimetrique, paroi_radiale, toron, epiderme, interparoi, structure_carbone, peigne, cavalier, paroi_axiale, bots_arachneens, talus, remblais, sas]
+    themes: [paroi_structure]
+    themes_elements:
+      energie_thermique: [paroi, paroi_perimetrique, paroi_radiale, toron, epiderme, interparoi, peigne, structure_carbone]
+  - id: sol
+    titre: Sol, océan, plates-formes et cours d'eau
+    elements: [sol, ocean, plateforme, ballast, bordure_plateforme, sol_naturel, reseau_fluvial, bordure, relief, anneau_abyssal, ville]
+    themes: [habitat_interieur]
+  - id: climat
+    titre: Climat, écosystème et éclairage
+    elements: [atmosphere, compartiment_climatique, voile_climatique, ecosysteme, tente_froide, voile_ciel, source_lumineuse, arche_de_noe]
+    themes: [ecosysteme_climat, eclairage]
+    themes_elements:
+      energie_thermique: [source_lumineuse, atmosphere, compartiment_climatique, voile_climatique, ecosysteme]
+  - id: propulsion
+    titre: Propulsion, corolle, mât, palier et haubans
+    elements: [mat, palier, cage_ecureuil, sphere_metaux, cables, corolle, petale, moteur, tuyere_magnetique, poupe]
+    themes: [propulsion]
+    themes_elements:
+      energie_thermique: [moteur, corolle, petale, tuyere_magnetique, mat, palier, cables]
+  - id: carburant
+    titre: Carburant, fusion et bilan de masse
+    elements: [bouclier_carburant, fusion]
+    themes: [carburant, bilan_masse]
+  - id: energie
+    titre: Énergie de bord et évacuation de la chaleur
+    elements: [centrale_fusion, evacuation_chaleur, sinus_thermohalin, passerelle, chemise_eau, matelas_plasma, miroir]
+    themes: [energie_thermique]
+  - id: protection
+    titre: Protection, risques et pannes
+    elements: [bouclier_eau, jupe, cone_arriere, canon, radar, cone_danger, cone_ombre, risques]
+    themes: [protection, risques_pannes]
+  - id: construction
+    titre: Construction, croissance et précurseurs
+    elements: [chantier, asteroide, conduite_spatiale, raffinerie, aires_assemblage, mineuse, camp_de_base, precurseurs, croissance, acclimatation]
+    themes: [construction_croissance]
+  - id: mission
+    titre: Mission, trajectoire et phases du voyage
+    elements: [trajet, depart, acceleration, phase_a1, phase_a2, reconfiguration, vol_libre, freinage]
+    themes: [mission_trajectoire]
+  - id: arrivee
+    titre: Arrivée et installation
+    elements: [arrivee]
+    themes: [arrivee_colonisation]
+  - id: variantes
+    titre: Variantes étudiées
+    elements: [variantes_propulsion, stations_services]
+    themes: [variantes]
+  - id: vie
+    titre: Population, vie à bord et systèmes internes
+    elements: [population, transports_internes, memoire, alimentation, industrie, recyclage, lieux_recits]
+    themes: [vie_a_bord, systemes_internes]
+  - id: liaisons
+    titre: Navigation, communications et vaisseaux annexes
+    elements: [communications, proue, sonde, navette, flottille, pilotage]
+    themes: [navigation_communication, vaisseaux_annexes]

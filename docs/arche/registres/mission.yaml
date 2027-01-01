@@ -1,0 +1,255 @@
+# Registre : Mission, trajectoire et phases du voyage. Format : docs/projet/briefs/1.7-arbitrage.md
+domaine: mission
+
+contradictions:
+  - id: mission-c01
+    sujet: Distance du vol libre et somme des distances
+    elements: [vol_libre, trajet]
+    versions:
+      - {enonce: "phase B : 420 ans à 3000 km/s, 4,0 al", date: "2015-09 à 2026-05", sources: [t74653641-063, t74653641-064, t74653641-065, pdf-t43183187-01-136]}
+      - {enonce: "Epsilon Eridani, à 10,5 al", date: "2019-07", sources: [t56998013-001]}
+    retenu: "4,2 al pour la phase B, 10,5 al au total"
+    raison: "420 ans × 3000 km/s = 4,20 al ; 4,0 al ne prendraient que 400 ans. Avec 4,0, les quatre distances font 10,25 al ; avec 4,2, elles font 10,45 al, soit la distance visée. La courbe de vitesse de 2015 (pdf, page 17) montre bien un palier de 420 ans environ."
+    certitude: tranche
+
+  - id: mission-c02
+    sujet: Destination, Epsilon Eridani ou Proxima
+    elements: [trajet, arrivee]
+    versions:
+      - {enonce: "Epsilon Eridani, « cas d'école » du calcul des phases", date: "2007-01 à 2019-07", sources: [t10418249-002, fs-4477172-042, t49830828-019, t56998013-001]}
+      - {enonce: "scénario adapté à Proxima « à l'arrache »", date: "2019-07", sources: [t56998013-011, t56998013-012, t56998013-015]}
+      - {enonce: "Proxima, destination prise pour le voyage réel ; « probablement Proxima »", date: "2020-03 à 2024-01", sources: [yt-cZlJAk8DUvQ-002, t60808492-001, t69207882-002, t70023496-010]}
+      - {enonce: "le schéma calculé pour Epsilon Eridani, republié sans nommer de destination, et un trajet de 10 al", date: "2026-04 et 2026-05", sources: [t74556255-006, t74653641-068, t74552079-001]}
+    retenu: "Epsilon Eridani pour le profil de vol ; Proxima comme premier voyage probable, sans profil exact"
+    raison: "Seul le profil vers Epsilon Eridani est calculé, et c'est lui que l'auteur republie en 2026. La préférence pour Proxima vient de ce que la distance l'emporte sur les autres critères (t56839105-011, t60793835-007)."
+    certitude: provisoire
+
+  - id: mission-c03
+    sujet: Premier message du fil contre profil actuel
+    elements: [trajet, acceleration, vol_libre]
+    versions:
+      - {enonce: "vitesse de pointe de 4000 km/s, puis 4500 km/s dans le même message ; 670 ans de propulsion, 330 de vol libre, 1000 ans pour 10 al", date: "2006-02", sources: [t7640805-051, t7640805-058, t7640805-059, t7640805-060, t7640805-061]}
+      - {enonce: "3000 km/s, 1720 ans, 10,5 al en quatre phases", date: "2015-09 à 2026-05", sources: [pdf-t43183187-01-153, t56998013-013, t74653641-065, t74653641-068]}
+    retenu: profil actuel
+    raison: "Le premier message garde son texte de 2006 (voir carburant-c01) ; l'auteur écrit en mai 2017 que la vitesse est passée « de 4000/4500 à 3000 km/s » (message t49841064). Son écart interne vient du carburant : k = 0,45 donne bien 4484 km/s, 673 et 333 ans ; le rapport de masse 1,70, lui, vaut pour 4000 km/s et k = 0,41. Les 670 ans couvrent l'accélération et le freinage ensemble, et non la seule accélération."
+    certitude: tranche
+
+  - id: mission-c04
+    sujet: Profil vers Proxima obtenu par règle de trois
+    elements: [trajet, acceleration, freinage]
+    versions:
+      - {enonce: "A2 : 1,10 al en 150 ans ; A3 : 2,50 al en 450 ans ; pointe de 2200 km/s ; pas de phase B ; 980 ans", date: "2019-07", sources: [t56998013-007, t56998013-008, t56998013-009, t56998013-010, t56998013-012, t56998013-014, t56998013-015]}
+      - {enonce: "le trajet est prévu pour durer « mettons quatre siècles »", date: "2020-03 à 2020-05", sources: [yt-cZlJAk8DUvQ-040, sn-blog-question-denergie-049]}
+      - {enonce: une vingtaine de générations, date: "2020-09", sources: [t60808492-001]}
+    retenu: "environ un millénaire à 10 PW ; au recalcul du projet, 1005 ans sans vol libre et 937 ans avec, profil retenu (mission-q06)"
+    raison: "Les durées de 2019 vont avec 2200 km/s, pas les distances : A2 demanderait 2200 km/s de moyenne alors que la vitesse y monte de 1380 à 2200. Le projet garde la même arche (400 Gt, puis 20), les mêmes 10 PW et les mêmes lois par phase, et ramène toutes les vitesses dans le même rapport : 294, 224 et 487 ans, sans phase B, en 4,25 al. Une intégration pas à pas le confirme. D'autres hypothèses donnent 1015 ou 1210 ans (note de proxima_continu.duree). Le profil montré ajoute un vol libre, par choix du projet. Les quatre siècles de 2020 supposent une accélération instantanée, ce que l'auteur dit lui-même (yt-cZlJAk8DUvQ-003) ; vingt générations font 550 ans, du même ordre. La conclusion de l'auteur tient : à 10 PW, on n'atteint pas c/100 vers Proxima (t69207882-002)."
+    certitude: provisoire
+
+  - id: mission-c05
+    sujet: Accélération à la fin de A1, et accélération maximale du voyage
+    elements: [acceleration, freinage, arche, ocean]
+    versions:
+      - {enonce: "l'accélération passe de 1,8 à 2,3 km/s par an pendant A1", date: "2015-09 à 2026-05", sources: [pdf-t43183187-01-148, t49828372-024, t74556255-033, t74653641-047]}
+      - {enonce: "de 0 à 1380 km/s en 380 ans, poussée constante de 2,4 Mt, 84 % de la masse de carburant éjectée", date: "2015-09 à 2026-05", sources: [t74653641-040, t74653641-049, t74653641-039, pdf-t43183187-01-145]}
+      - {enonce: "l'accélération maximale est de 6,6 km/s par an, à la dernière seconde du freinage", date: "2016-11 et 2017-05", sources: [fs-5731383-009, t49828372-013]}
+    retenu: "8,9 km/s par an (0,28 mm/s²) à la fin de A1, maximum du voyage"
+    raison: "Atteindre 1380 km/s en 380 ans demande 3,6 km/s par an en moyenne : 2,3 ne peut pas être le maximum de la phase. 2,4 Mt sur 81 Gt donnent 8,9. La courbe de vitesse de l'auteur (pdf, page 17) est nettement convexe et finit A1 plus raide que A2, qui est à 5,7. Durée, distance, vitesse, débit, poussée et masse du schéma concordent toutes ; seul le 2,3 détonne, sans doute une faute de report."
+    certitude: tranche
+
+  - id: mission-c06
+    sujet: Accélération et distance de freinage du profil de 2008
+    elements: [freinage]
+    versions:
+      - {enonce: "4,47 mm/s² en fin de freinage ; 0,30 al parcourues", date: "2008-11 à 2012-06", sources: [t16747939-018, sp-1290-018, sn-trajet-de-l-arche-115, t16747939-017]}
+      - {enonce: "3,9 mm/s² sur les schémas", date: "2012-01 à 2013-04", sources: [fs-3866638-053, t32526944-071, fs-4477172-041]}
+    retenu: "3,9 mm/s² ; état disparu"
+    raison: "78 GN sur 20 Gt donnent 3,90 mm/s² ; la courbe de la planche de 2012 finit bien vers -3,9 malgré l'étiquette -4,47. La distance de freinage recalculée est de 0,34 al. Le reste du profil est juste : 57,6, 653 et 42,6 ans, 0,41 et 9,80 al, 2,15 et 2,89 mm/s²."
+    certitude: tranche
+
+  - id: mission-c07
+    sujet: Place du vol libre dans le voyage
+    elements: [trajet, vol_libre, acceleration]
+    versions:
+      - {enonce: "accélération et freinage aussi courts que possible, quelques décennies ; le vol libre représente la majeure partie du trajet", date: "2007-02 à 2018-06", sources: [sp-article-fr-351, sn-arche-interstellaire-article-403, t38355496-006, t53525291-044, t53525291-045]}
+      - {enonce: "plus raisonnable d'étaler l'accélération au maximum, à cause de la puissance", date: "2015-02", sources: [t41167732-001]}
+      - {enonce: "A1, A2 et A3 durent 1300 ans sur 1720 ; « l'accélération dure des siècles »", date: "2015-09 à 2026-05", sources: [t74653641-040, t74653641-052, t74653641-068, t55774363-019]}
+    retenu: "moteurs allumés les trois quarts du temps"
+    raison: "Changement assumé en février 2015. Les textes de 2014 et 2018 recopient l'article de 2007 presque mot pour mot. Le principe garde sa part de vérité : à puissance donnée, une phase balistique fait gagner du temps (pdf-t43183187-01-022)."
+    certitude: tranche
+
+  - id: mission-c08
+    sujet: Vitesse au passage du nuage de Oort, et place de ce nuage
+    elements: [acceleration]
+    versions:
+      - {enonce: "0,5 % de la vitesse de pointe, 10 à 15 km/s, à 3000 UA", date: "2005-11", sources: [fs-416673-006, fs-416673-004]}
+      - {enonce: "30 km/s avec 1e-4 m/s²", date: "2006-02", sources: [cs-6682-003]}
+      - {enonce: "210 km/s avec 7e-4 m/s²", date: "2006-02", sources: [t7643043-004]}
+      - {enonce: 420 km/s, date: "2007-02 à 2009-02", sources: [sp-c281-009, t17527282-009]}
+      - {enonce: "ceinture de Oort vers 45 700 UA, atteinte à 75 ans", date: "2009-02", sources: [t17443051-014]}
+    retenu: "250 km/s à 3000 UA, vers l'an 120, dans le profil actuel"
+    raison: "√(2ax) à 3000 UA donne 300 km/s pour 1e-4 m/s² et 790 pour 7e-4 : les deux calculs de 2006 sont faux. Celui de 2007 est juste (435 km/s) pour 0,05 al. L'auteur emploie deux distances du nuage : 3000 UA pour son bord intérieur, puis « pas très loin d'une année lumière » pour son étendue (message fs-4537064, 2013)."
+    certitude: tranche
+
+  - id: mission-c09
+    sujet: Tableau des distances de sortie du Système solaire (2009)
+    elements: [acceleration]
+    versions:
+      - {enonce: "45 679 UA à 75 ans, 85 566 UA à 100 ans, 475 454 UA à 200 ans", date: "2009-02", sources: [t17443051-014, t17443051-015, t17443051-016]}
+      - {enonce: "l'accélération de ce profil s'arrête à 57 ans, à 4500 km/s", date: "2008-11", sources: [t16747939-008, t16747939-005]}
+    retenu: "tableau valable jusqu'à 57 ans ; ensuite environ 42 700 UA à 75 ans et 66 500 UA à 100 ans, pour ce profil"
+    raison: "La formule prolonge l'accélération au-delà de l'extinction des moteurs. Sans objet pour le profil actuel, bien plus lent au départ : 65 UA à l'an 18, 115 UA à l'an 24, 41 000 UA à l'an 380."
+    certitude: tranche
+
+  - id: mission-c10
+    sujet: Lancement des nanosondes avant l'arrivée
+    elements: [sonde, freinage]
+    versions:
+      - {enonce: "lancement 50 ans avant l'arrivée, avant le freinage, pour profiter de la vitesse de l'arche", date: "2014-05", sources: [t38300570-008, t38300570-013, t38300570-014]}
+      - {enonce: le freinage commence 630 ans avant l'arrivée, date: "2015-09 à 2026-05", sources: [t74653641-068, pdf-t43183187-01-133]}
+    retenu: "lancement au plus tard au début du freinage, vers l'an 1090"
+    raison: "Les 50 ans suivent d'un freinage de 40 ans. Cinquante ans avant l'arrivée, l'arche actuelle ne va plus qu'à 320 km/s : l'avantage recherché a disparu. La règle (avant le freinage) est gardée, pas la date."
+    certitude: provisoire
+
+  - id: mission-c11
+    sujet: Énergie pour quitter le Soleil
+    elements: [depart]
+    versions:
+      - {enonce: "environ 9 MJ/kg depuis 1 UA", date: "2012-07", sources: [fs-4093847-004]}
+      - {enonce: "propulsion et freinage, 20 TJ/kg, 20 000 fois plus", date: "2012-07", sources: [fs-4093847-002, fs-4093847-005]}
+    retenu: "environ 890 MJ/kg, et un rapport de 20 000 à 23 000"
+    raison: "GM/R à 1 UA vaut 8,9×10⁸ J/kg. Le rapport annoncé suppose la bonne valeur : seule l'unité est fautive. À 3000 km/s, le rapport est de 10 000."
+    certitude: tranche
+
+  - id: mission-c12
+    sujet: Durée du trajet de septembre 2005
+    elements: [trajet]
+    versions:
+      - {enonce: "600 ans pour 10 al, 3400 ans pour 50 al, 7000 ans pour 100 al", date: "2005-09", sources: [fs-358139-012, fs-358139-013, fs-358139-014]}
+      - {enonce: "600 ans d'accélération et de freinage, 4300 km/s en vol libre", date: "2005-09", sources: [fs-358139-008, fs-358139-011]}
+    retenu: "environ 1000 ans pour 10 al ; état disparu"
+    raison: "Les phases motrices suffiraient à remplir les 600 ans en ne couvrant que 4,3 al ; il resterait 5,7 al à parcourir en vol libre, 400 ans. Pour 50 et 100 al le même calcul donne 3800 et 7300 ans, proches des valeurs de l'auteur."
+    certitude: tranche
+
+  - id: mission-c13
+    sujet: Vitesse où l'énergie de vie à bord égale l'énergie cinétique
+    elements: [trajet]
+    versions:
+      - {enonce: 22 km/s, date: "2006-05", sources: [t8548735-008]}
+      - {enonce: 14 000 ans pour 10 al à cette vitesse, date: "2006-05", sources: [t8548735-009]}
+    retenu: "environ 215 km/s, pour les masses de 2006"
+    raison: "log v = 16/3 donne 2,15×10⁵ m/s, et 10 al à cette vitesse prennent bien 14 000 ans. Une virgule est mal placée."
+    certitude: tranche
+
+  - id: mission-c14
+    sujet: Chance de trouver une cible selon la longueur du trajet
+    elements: [trajet, arrivee]
+    versions:
+      - {enonce: "probabilité proportionnelle à R^(1/3), parce que le nombre de cibles croît en R³", date: "2025-11", sources: [t73867083-029]}
+    retenu: "nombre de cibles en R³ ; exposant 1/3 non repris"
+    raison: "Les deux exposants ne décrivent pas la même grandeur et ne s'accordent pas. C'est la distance à la cible la plus proche qui varie comme la puissance 1/3, de l'inverse de la densité. Cela ne change rien au profil de vol."
+    certitude: provisoire
+
+  - id: mission-c15
+    sujet: Allure de l'accélération à poussée constante
+    elements: [acceleration]
+    versions:
+      - {enonce: "l'accélération croît linéairement avec le temps", date: "2012-02 et 2012-06", sources: [fs-3927578-018, sn-trajet-de-l-arche-091]}
+      - {enonce: "a(t) = uq/(m - qt)", date: "2008-03 à 2012-06", sources: [t14290966-004, sn-trajet-de-l-arche-093]}
+    retenu: la formule
+    raison: "La courbe est une hyperbole. Presque droite quand la masse ne perdait qu'un quart (2008), elle ne l'est plus du tout en A1, où la masse est divisée par cinq."
+    certitude: tranche
+
+  - id: mission-c16
+    sujet: Ordre de grandeur de l'accélération en fin de trajet
+    elements: [freinage, ocean]
+    versions:
+      - {enonce: "« quelques mm/s² en fin de trajet », avec 10 PW", date: "2025-06", sources: [t73105002-013]}
+      - {enonce: "6,6 km/s par an, soit 0,2 mm/s²", date: "2015-09 à 2026-05", sources: [t74653641-075, t49828372-013, fs-5731383-009]}
+    retenu: "0,2 mm/s² à la fin du freinage"
+    raison: "10 PW à 4800 km/s sur 20 Gt donnent 0,21 mm/s². « Quelques mm/s² » est la valeur des profils de 2008 à 2014, restée dans une phrase de conversation. L'écart de niveau de l'océan qui en découle est au plus de 0,3 m, à la fin de A1 (voir sol-c07)."
+    certitude: tranche
+
+  - id: mission-c17
+    sujet: Lieu du Départ
+    elements: [depart, chantier]
+    versions:
+      - {enonce: "orbite à 1 UA pendant la croissance", date: "2009-02 à 2012-08", sources: [sp-1277-007, sn-arche-de-gilgamesh-049]}
+      - {enonce: "assez loin pour s'extraire du rayonnement solaire, « par hypothèse »", date: "2015-05", sources: [t42071337-002]}
+      - {enonce: "orbite de Jupiter, au-dessus d'un astéroïde troyen", date: "2015-03 à 2025-02", sources: [fs-5166290-005, t63147938-005, t72340518-013, t72340518-014]}
+    retenu: "à la distance de Jupiter, au-dessus de l'astéroïde troyen du chantier"
+    raison: "Dernières déclarations, concordantes avec le calcul de 2015. L'hypothèse de mai 2015 sert un calcul de radiateurs, pas à situer le départ."
+    certitude: tranche
+
+  - id: mission-c18
+    sujet: Rapport de masse d'un essaim réduit avant le freinage
+    elements: [flottille, freinage]
+    versions:
+      - {enonce: "M0/M = [1 + N/n (exp(v/u) - 1)] exp(v/u), N arches au départ, n facteur de réduction, N/n = 7 arches au freinage", date: "2026-04", sources: [t74556255-014]}
+      - {enonce: "le rapport diminue quand n augmente, et la formule généralise le cas d'une seule arche, exp(2v/u)", date: "2026-04", sources: [t74556255-014, t74556255-008]}
+    retenu: "[1 + (1/n) (exp(v/u) - 1)] exp(v/u), masse de départ rapportée à chaque arche partie"
+    raison: "Pour N = n = 1, les deux écritures donnent bien exp(2v/u). Pour sept arches sans réduction (N = 7, n = 1), chacune devrait encore avoir exp(2v/u) ; l'écriture du message donne davantage. Avec N/n fixé à 7, elle ne dépend plus de n, alors que l'auteur dit que le rapport diminue. Le bilan de masse donne 1/n par arche partie, ou [N + N/n (exp(v/u) - 1)] exp(v/u) pour tout l'essaim. Le message ne définit pas M : l'auteur l'entend peut-être autrement. L'idée, elle, est juste."
+    certitude: provisoire
+
+questions:
+  - id: mission-q01
+    question: "Quel voyage l'application doit-elle montrer : Epsilon Eridani, seul profil calculé, ou Proxima, destination que l'auteur juge aujourd'hui la plus probable ?"
+    elements: [trajet, arrivee]
+    pourquoi: "Cela décide de la durée (1720 ou environ 1000 ans), de l'étoile d'arrivée, et de l'existence d'une phase moteurs éteints. Sans réponse, le projet montre Epsilon Eridani, profil republié en 2026, et mentionne Proxima en variante."
+    pour: projet
+    options: [Epsilon Eridani, "Proxima, avec un profil recalculé par le projet", les deux au choix du visiteur]
+    sources: [t56998013-001, t56998013-014, t70023496-010]
+    reponse: "Les deux, au choix du visiteur. Le profil vers Proxima est recalculé par le projet et marqué « déduit »."
+    date_reponse: "2027-01-01"
+  - id: mission-q02
+    question: "Le profil en quatre phases (380, 290, 420 et 630 ans) est-il toujours celui de l'arche, ou un premier voyage vers Proxima demande-t-il un autre réglage ?"
+    elements: [trajet]
+    pourquoi: "Le dernier calcul vers Proxima est une règle de trois, que l'auteur qualifie d'adaptation « à l'arrache ». Un profil propre donnerait la frise du premier voyage. Sans réponse, le projet garde le schéma de 2015."
+    pour: auteur
+    options: [profil inchangé, "Proxima à 10 PW, sans phase B", moteurs plus puissants]
+    sources: [t56998013-012, t69207882-002]
+  - id: mission-q04
+    question: "L'accélération de fin de A1 est-elle bien d'environ 9 km/s par an, et non de 2,3 ?"
+    elements: [acceleration]
+    pourquoi: "Le calcul ne laisse guère de doute, mais la valeur figure sur tous les schémas de 2015 à 2026. Elle fixe l'accélération maximale que la structure et l'océan doivent supporter."
+    pour: auteur
+    sources: [t74653641-047, fs-5731383-009]
+  - id: mission-q05
+    question: "Le changement de configuration avant le freinage se fait-il à la fin de la phase B, moteurs encore éteints, et combien de temps prend-il aujourd'hui ?"
+    elements: [vol_libre, freinage, corolle]
+    pourquoi: "L'auteur parle en 2017 de quelques mois avec 10 000 personnes (t49830828-012, t49830828-013). La frise place donc la manœuvre dans la dernière année de B, vers l'an 1089. Sans réponse, elle est signalée comme déduite."
+    pour: auteur
+    sources: [t49830828-006, t74653641-078]
+  - id: mission-q06
+    question: "Vers Proxima, faut-il garder un voyage sans phase B, comme l'auteur, ou couper les moteurs un temps, ce qui serait à la fois plus court et plus économe ?"
+    elements: [trajet, vol_libre]
+    pourquoi: "Avec la même arche et la même puissance, un palier de 335 ans à 2040 km/s donne 937 ans au lieu de 1005, et 1,9×10²⁶ J au lieu de 3,2. Le profil d'Epsilon Eridani, lui, est presque le plus court possible. Sans réponse, le projet suit l'auteur, qui écrit que la phase B disparaît."
+    pour: projet
+    options: ["sans phase B, 1005 ans, comme l'auteur", "avec une phase B de 335 ans, 937 ans"]
+    sources: [t56998013-014, t56998013-015, pdf-t43183187-01-022]
+    reponse: "Avec un vol libre, en quatre phases comme vers Epsilon Eridani : 937 ans, dont environ 335 moteurs éteints. Choix du projet, à dire comme tel ; l'auteur n'a pas de vol libre vers Proxima."
+    date_reponse: "2027-01-01"
+
+lacunes:
+  - id: mission-l01
+    manque: Aucune date de départ, seulement des ordres de grandeur en siècles.
+    elements: [depart]
+    effet: mineur
+    proposition: "Compter les années depuis l'allumage des moteurs, sans date de calendrier."
+    sources: [fs-3934122-015, t33497792-002, t70023496-006]
+  - id: mission-l02
+    manque: "Les évènements du voyage, hors changements de phase, ne sont pas datés pour le profil actuel : sortie du Système solaire, évitements, exercices, naissances, lancement des sondes."
+    elements: [trajet]
+    effet: genant
+    proposition: "Jalons calculés par le projet à partir de la loi du mouvement (tableau de la note), marqués « déduit » ; les évènements de vie à bord restent au domaine vie."
+  - id: mission-l03
+    manque: "La montée en régime des moteurs et leur extinction ne sont décrites que pour l'arche de 2006, environ un an chacune."
+    elements: [acceleration, freinage]
+    effet: mineur
+    proposition: "Reprendre un an, invisible à l'échelle de la frise."
+    sources: [fs-671026-001, fs-671026-013]
+  - id: mission-l04
+    manque: "L'auteur ne décrit pas le ciel vu de l'arche. Le projet l'a calculé (paramètres ciel.…) ; restent hors du calcul l'éblouissement du jet et le mouvement propre des étoiles pendant le voyage."
+    elements: [trajet]
+    effet: mineur
+    proposition: "Montrer les étoiles aux éclats calculés, du dehors, et atténuer celles qui sont dans la direction du jet quand les moteurs sont allumés."
+    sources: [fs-3927578-015, fs-3927578-014, t75582952-004]

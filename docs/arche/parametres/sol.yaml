@@ -1,0 +1,1042 @@
+# Paramètres : Sol, océan, plates-formes et cours d'eau. Format : docs/projet/briefs/1.7-arbitrage.md
+#
+# Repère de la carte déroulée, valable pour toutes les positions de ce fichier :
+#   longitude en degrés, positive vers l'est, négative vers l'ouest (carte : 60° ouest au bord gauche et au bord droit) ;
+#   distance en mètres à l'équateur (milieu de l'axe), positive vers le nord, de -5000 à +5000.
+# Un degré de longitude vaut 87,3 m. Surface, circonférence et longueur du sol : corps.surface_sol, corps.circonference,
+# corps.longueur (geometrie). Masses de l'océan et des sols : arche.masse_… (carburant).
+# Positions : toujours des listes de couples [longitude, distance], même pour un seul point.
+# « plan 2020 » : carte t58487733-07.png (590 pixels pour 10 km, 1 857 pixels pour 360°).
+# « coupe 2020 » : coupe t58510205-01.png, dont les cotes de 25, 3 et 2 m donnent la même échelle (29,5 pixels par mètre).
+domaine: sol
+parametres:
+
+  # --- Sol : dimensions et repère ---
+  - id: sol.repere
+    nom: repère des positions sur la carte déroulée
+    element: sol
+    valeur: "longitude de 0 à 180° est et ouest ; distance à l'équateur médian, positive vers le nord"
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-092, t33454126-079]
+    visuel: true
+    note: "Les longitudes et les noms Nord et Sud sont de l'auteur ; il ne gradue pas la direction nord-sud. La distance à l'équateur est une convention du projet, nécessaire pour placer les objets."
+  - id: sol.orientation_nord_sud
+    nom: extrémité de l'arche correspondant au sud
+    element: sol
+    valeur: "sud du côté de la corolle (arrière), nord du côté de la proue (avant)"
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t30532391-053, t58487733-092]
+    calcul: "Sur la vue de trois quarts de t58487733-01.png, le secteur chaud et humide est en pointillés (face éloignée) et le secteur chaud et sec en trait plein (face proche). Avec la carte vue du dessus du sol, nord en haut et est à droite, l'extrémité gauche du cylindre est alors le sud ; l'auteur dessine l'arrière à gauche. Un récit de 2012 dit de même « le sixième sud dirigé vers la corolle »."
+    visuel: true
+    note: "Aucun message technique ne le dit. À confirmer par l'auteur (sol-q01)."
+  - id: sol.degre_longitude
+    nom: longueur au sol d'un degré de longitude
+    element: sol
+    valeur: 87.3
+    unite: m
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-068]
+    formule: "{corps.circonference} / 360"
+    visuel: true
+  - id: sol.part_terres
+    nom: part des terres dans la surface du sol
+    element: sol
+    valeur: 70
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2018-06"
+    sources: [t53444368-024, fs-5744623-032, pdf-t43183187-01-222, fs-4556507-005, t27432118-005]
+    formule: "({plateforme.nombre} * {plateforme.surface} + {bordure.nombre} * {bordure.largeur} * {corps.circonference}) / {corps.surface_sol}"
+    visuel: true
+    note: "Plates-formes et bordures ensemble, soit 220 km² (t27432118-005). Sur le plan 2020 : hexagones et reliefs 63 %, bordures 5 %, eau douce 3,5 %."
+    historique:
+      - {valeur: 66, unite: "%", date: "2008-10 à 2011-09", sources: [t16547748-011, sn-sol-de-l-arche-016], note: "valeur associée à 314 hexagones"}
+  - id: sol.part_anthropisee
+    nom: part maximale de surface anthropisée
+    element: sol
+    valeur: 10
+    unite: "%"
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2018-09"
+    sources: [t54418433-005, fs-4556507-004, t33454126-021, t32166509-007, t27342949-001]
+    visuel: true
+    note: "Emprise des habitations et terrains attenants, sur les terres seules (fs-4556507-004). En 2026, l'objectif reste de la limiter fortement (t75584527-006)."
+  - id: sol.usages_exclus
+    nom: usages exclus du sol
+    element: sol
+    valeur: [route, agriculture, industrie]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-11"
+    sources: [t75584527-006, t58557802-015, t22529210-003]
+    visuel: true
+    note: "Agriculture et industrie sont dans le Moyeu ; au sol, de simples sentiers. En 2018 l'auteur gardait quelques vergers (t54418433-010)."
+
+  # --- Océan ---
+  - id: ocean.profondeur
+    nom: profondeur de l'océan au repos
+    element: ocean
+    valeur: 25
+    unite: m
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-015, t41618608-008, t27738732-013, sn-sol-de-l-arche-003, t18855478-001]
+    visuel: true
+    note: "Mesurée de la surface libre à la paroi. 24 m « dans la version actuelle » en 2016-2017 (sol-c01)."
+    historique:
+      - {valeur: 1000, unite: m, date: "2005-07", sources: [fs-300727-013], note: "pour un écosystème abyssal"}
+      - {valeur: 100, unite: m, date: "2005-07 à 2006-02", sources: [fs-308420-003, t7640805-026]}
+      - {valeur: 60, unite: m, date: "2006-02 à 2006-08", sources: [t7764496-002, fs-671026-006], note: "compatible avec la plongée humaine"}
+      - {valeur: 30, unite: m, date: "2006-08 à 2007-08", sources: [cs-22002-004, sp-article-fr-308, sp-c10918-006]}
+      - {valeur: 24, unite: m, date: "2016-11 à 2017-05", sources: [fs-5749767-006, t49828372-003], note: "donnée comme version actuelle ; la coupe republiée en 2020 porte 25 m"}
+  - id: ocean.rayon_surface
+    nom: distance de l'axe à la surface de l'océan
+    element: ocean
+    valeur: 4925
+    unite: m
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-015]
+    formule: "{corps.rayon} - {paroi_perimetrique.epaisseur} - {ocean.profondeur}"
+    tolerance: 0.001
+    visuel: true
+    note: "Avec 5 000 m à la face extérieure du corps. Le fond de l'océan est à 4 950 m."
+  - id: ocean.part_surface
+    nom: part de la surface en eau libre océanique
+    element: ocean
+    valeur: 30
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2018-06"
+    sources: [t53444368-023, fs-5744623-031, fs-4556507-006, t17937843-001]
+    formule: "1 - {sol.part_terres}"
+    visuel: true
+    note: "Mesuré sur le plan 2020 : 29 %."
+    historique:
+      - {valeur: 34, unite: "%", date: "2008-10 à 2011-09", sources: [t16547748-012, sn-sol-de-l-arche-017]}
+  - id: ocean.bassins
+    nom: principales étendues d'océan libre
+    element: ocean
+    valeur: [["chaud et humide", [28, -1680], [108, 780]], ["tempéré, ouest de la tente", [123, -3800], [152, 1190]], ["sous la tente froide", [154, -830], [-173, 3750]], ["tempéré, est de la tente", [-171, -830], [-127, 2070]], ["chenal sud du compartiment tempéré", [152, -3850], [-127, -2150]], ["chaud et sec", [-60, -4750], [-25, 4750]]]
+    unite: ""
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-101, t53444368-090, t58487733-139]
+    calcul: "Emprises relevées par programme sur le plan 2020."
+    visuel: true
+    note: "Nom, coin sud-ouest, coin nord-est. Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Rectangles qui contiennent l'étendue d'eau, dont le bord suit les hexagones ; le dernier se prolonge à l'ouest par deux chenaux et porte le lac exutoire."
+  - id: ocean.hauteur_sous_plateforme
+    nom: hauteur d'eau laissée sous les plates-formes
+    element: ocean
+    valeur: 5
+    unite: m
+    confiance: source
+    etat: actuel
+    date: "2011-09"
+    sources: [t27738732-015, sn-sol-de-l-arche-122, t17527282-033]
+    formule: "{ocean.profondeur} - {plateforme.tirant_eau}"
+    visuel: true
+    note: "Sécurité et passage de la faune. L'océan est donc continu sous les terres."
+    historique:
+      - {valeur: 10, unite: m, date: "2006-05 à 2007-07", sources: [t8525564-021, sp-911-039], note: "océan de 60 puis 30 m"}
+  - id: ocean.salinite
+    nom: salinité de l'océan
+    element: ocean
+    valeur: 35
+    unite: kg/m³
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30748051-044, t11770783-032, t7798987-005]
+    note: "35 g de sel par litre. L'auteur envisage de la diminuer, compartiment par compartiment (t14471860-018)."
+  - id: ocean.acceleration_max
+    nom: accélération linéaire qui découvrirait le fond de l'océan à l'avant
+    element: ocean
+    valeur: 0.0245
+    unite: m/s²
+    confiance: deduit
+    etat: ancien
+    date: "2008-01"
+    sources: [sp-ci29208-007, sp-ce216-006]
+    formule: "g0 * tan(asin({ocean.profondeur} / {corps.longueur}))"
+    note: "Critère de 2007-2008, remplacé en 2014 par celui du raclage des plates-formes (ocean.acceleration_echouage). La formule compte la baisse de l'eau à l'avant pour l'écart entier entre les deux bouts ; elle n'en est que la moitié (sol-c16, ocean.acceleration_max_recalculee) ; 87 fois la plus forte accélération du voyage vers Epsilon Eridani (0,28 mm/s²), 58 fois celle vers Proxima (0,42 mm/s²)."
+  - id: ocean.acceleration_max_recalculee
+    nom: accélération qui découvrirait le fond de l'océan à l'avant, à volume d'eau constant
+    element: ocean
+    valeur: 0.049
+    unite: m/s²
+    precision: arrondie
+    confiance: deduit
+    etat: ancien
+    date: "2027-01"
+    sources: [sp-ci29208-007, fs-671026-012]
+    formule: "2 * g0 * {ocean.profondeur} / {corps.longueur}"
+    note: "La surface pivote autour du milieu de l'arche : elle baisse à l'avant de la moitié de l'écart total (sol-c16)."
+  - id: ocean.acceleration_echouage
+    nom: accélération à laquelle les plates-formes de l'avant toucheraient le fond
+    element: ocean
+    valeur: 0.0098
+    unite: m/s²
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t40107265-004, t40107265-005, t27738732-015]
+    formule: "2 * g0 * {ocean.hauteur_sous_plateforme} / {corps.longueur}"
+    note: "Baisse de 5 m à l'avant, la hauteur d'eau laissée sous les plates-formes. 23 fois la plus forte accélération des deux voyages. L'auteur a énoncé ce critère en 2014 : les caissons de proue ne doivent pas racler la paroi. Il n'en donne pas le nombre."
+  - id: ocean.denivele_max
+    nom: plus grand écart de niveau de l'océan entre les deux bouts de l'arche
+    element: ocean
+    valeur: 0.29
+    unite: m
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-039, t74653641-049, t40113687-014]
+    formule: "{corps.longueur} * {acceleration.acceleration_fin_a1_recalculee} / {corps.pesanteur_sol}"
+    condition: "fin de la phase A1, 0,28 mm/s², voyage vers Epsilon Eridani"
+    note: "Un mètre d'écart par mm/s². Au départ 0,06 m, en A2 0,18 m, en fin de freinage 0,21 m en sens inverse. L'eau monte vers l'arrière à l'accélération, vers l'avant au freinage (sol-c07, mission-c16)."
+    historique:
+      - {valeur: 7, unite: m, date: "2006-06", sources: [fs-671026-012], note: "sur-profondeur à l'arrière"}
+      - {valeur: 9, unite: m, date: "2014-11", sources: [t40113687-014], note: "4 m en fin d'accélération, pour 4 et 9 mm/s²"}
+  - id: ocean.denivele_max_proxima
+    nom: plus grand écart de niveau de l'océan entre les deux bouts, vers Proxima
+    element: ocean
+    valeur: 0.42
+    unite: m
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t40113687-014, t56998013-011]
+    formule: "{corps.longueur} * {proxima.acceleration_fin_a1} / {corps.pesanteur_sol}"
+    condition: "fin de la phase A1, 0,42 mm/s², voyage vers Proxima"
+    note: "0,31 m en fin de freinage, en sens inverse."
+
+  # --- Plates-formes ---
+  - id: plateforme.nombre
+    nom: nombre de plates-formes hexagonales
+    element: plateforme
+    valeur: 340
+    unite: ""
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2011-09"
+    sources: [sn-sol-de-l-arche-005]
+    visuel: true
+    note: "Seul nombre compatible avec 70 % de terres. Le relevé du plan 2020 en compte 320 émergées et 22 cases de lac (plateforme.nombre_carte)."
+    historique:
+      - {valeur: 314, unite: "", date: "2008-10 à 2010-11", sources: [t16547748-005, sn-interieur-de-l-arche-003], note: "compatible avec 66 % de terres ; encore écrit plus bas dans la page de 2011"}
+  - id: plateforme.nombre_carte
+    nom: hexagones émergés sur la carte de 2020
+    element: plateforme
+    valeur: 320
+    unite: ""
+    precision: exacte
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-070, t58487733-140]
+    calcul: "Relevé case par case, docs/arche/carte/hexagones.csv : 245 de terre, dont 5 îles du lac et 2 champs de glace, 63 sur les flancs des reliefs, 11 îlots mobiles et la ville. S'y ajoutent 22 cases de lac, dont le fond est fait d'hexagones noyés : 342 en tout."
+    visuel: true
+    note: "330 avec les dix îlots que le projet ajoute."
+  - id: plateforme.largeur
+    nom: plus grande largeur d'un hexagone, de sommet à sommet
+    element: plateforme
+    valeur: 960
+    unite: m
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2011-09"
+    sources: [sn-sol-de-l-arche-007, t25503846-004, t18855478-005, t16547748-006]
+    visuel: true
+  - id: plateforme.surface
+    nom: surface d'un hexagone
+    element: plateforme
+    valeur: 60
+    unite: ha
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2011-09"
+    sources: [sn-sol-de-l-arche-008, t16547748-007]
+    formule: "3 * sqrt(3) / 8 * {plateforme.largeur} ** 2"
+    visuel: true
+  - id: plateforme.pas_nord_sud
+    nom: largeur d'un hexagone entre côtés plats, pas du pavage du nord au sud
+    element: plateforme
+    valeur: 831
+    unite: m
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-070]
+    formule: "sqrt(3) / 2 * {plateforme.largeur}"
+    visuel: true
+    note: "Mesuré sur le plan 2020 : 835 m."
+  - id: plateforme.pas_est_ouest
+    nom: pas des colonnes d'hexagones d'ouest en est
+    element: plateforme
+    valeur: 720
+    unite: m
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-070]
+    formule: "3 / 4 * {plateforme.largeur}"
+    visuel: true
+    note: "Le tour ferait 43,6 colonnes, nombre qui n'est ni entier ni pair : voir sol-q03."
+  - id: plateforme.orientation
+    nom: orientation des hexagones
+    element: plateforme
+    valeur: "côtés plats au nord et au sud, sommets à l'est et à l'ouest, colonnes décalées d'un demi-pas"
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-070, fs-5744623-055]
+    calcul: "Relevé sur toutes les cartes de 2008 à 2020."
+    visuel: true
+  - id: plateforme.pavage_reference
+    nom: centre d'un hexagone de référence par compartiment
+    element: plateforme
+    valeur: [["chaud et humide", [12.3, -30]], ["tempéré et froid", [145, -30]], ["chaud et sec, moitié ouest", [-99.2, -30]], ["chaud et sec, moitié est", [-37.1, -30]]]
+    unite: ""
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-070, t58487733-140]
+    calcul: "Relevé sur le plan 2020. Colonnes tous les 8,3° (724 m mesurés, 720 calculés), hexagones tous les 835 m mesurés (831 calculés)."
+    visuel: true
+    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Hexagones CH-01-06, TF-03-06, CS-02-06 et CS-09-06 de docs/arche/carte/hexagones.csv, sur l'équateur à 30 m près. Leur colonne compte 11 hexagones, 5 de chaque côté ; les colonnes voisines sont décalées d'un demi-pas et en ont 10. Colonnes visibles entre les reliefs : 12 de 12,3° à 103,5° est ; 13 de 128,4° est à 132,1° ouest ; 6 de 107,4° à 66,0° ouest et 6 de 53,7° à 12,2° ouest. Les deux moitiés du compartiment sec sont séparées par un chenal d'environ 120 m à 60° ouest, où la carte est coupée."
+  - id: plateforme.pavage_decalage
+    nom: décalage à donner à chaque compartiment pour des reliefs espacés de 120°
+    element: plateforme
+    valeur: [["chaud et humide", 2], ["tempéré et froid", 2], ["chaud et sec", 0]]
+    unite: "°"
+    precision: arrondie
+    confiance: extrapole
+    etat: actuel
+    sources: [t58495015-007, t58487733-070]
+    visuel: true
+    note: "Vers l'est. La carte trace le relief de l'est à 116° ; le mettre à 120° élargit le premier compartiment et resserre le deuxième. Décaler de 2°, soit 175 m, le pavage de ces deux compartiments et tout ce qu'il porte (lacs, fleuve, îlots, tente froide) les recentre entre leurs reliefs, dont les flancs couvrent les raccords. Les positions de ce fichier sont celles de la carte, sans ce décalage."
+  - id: plateforme.tirant_eau
+    nom: tirant d'eau des plates-formes
+    element: plateforme
+    valeur: 20
+    unite: m
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2013-07"
+    sources: [fs-4556507-013, sn-sol-de-l-arche-010, t18855478-003]
+    visuel: true
+    note: "Coupe 2020 : montants à 20,2 m sous la surface, bord bas du caisson à 18,4 m."
+  - id: plateforme.charge_max
+    nom: charge surfacique maximale, sol et structure compris
+    element: plateforme
+    valeur: 20
+    unite: t/m²
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58493760-004, t49828372-004, fs-4556507-012, sn-sol-de-l-arche-123]
+    formule: "1000 * {plateforme.tirant_eau}"
+  - id: plateforme.altitude_sol
+    nom: hauteur du sol au-dessus de l'océan, au bord d'un hexagone
+    element: plateforme
+    valeur: 3.2
+    unite: m
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-018]
+    calcul: "Coupe 2020 : 96 pixels entre la surface du sol et celle de l'océan, à 29,5 pixels par mètre."
+    visuel: true
+    note: "Valeur d'une position de réglage : le niveau de chaque hexagone se hausse ou s'abaisse, jusqu'à passer sous l'océan (sn-sol-de-l-arche-031, -033)."
+  - id: plateforme.epaisseur_totale
+    nom: épaisseur totale d'une plate-forme, du sol au bas de la structure
+    element: plateforme
+    valeur: 23
+    unite: m
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-018, fs-4556507-013]
+    formule: "{plateforme.altitude_sol} + {plateforme.tirant_eau}"
+    visuel: true
+    historique:
+      - {valeur: 100, unite: m, date: "2005-07", sources: [fs-300727-012], note: "épaisseur des continents"}
+      - {valeur: "10 m de sol et roches sur 50 m de ballast", unite: "", date: "2006-02 à 2006-03", sources: [cs-6669-016, cs-6669-017, t7798987-015, t7798987-020]}
+  - id: plateforme.epaisseur_dalle
+    nom: épaisseur de la dalle porteuse
+    element: plateforme
+    valeur: 1
+    unite: m
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-016]
+    calcul: "Coupe 2020 : 31 pixels, à 29,5 pixels par mètre ; moitié de la cote de 2 m."
+    visuel: true
+  - id: plateforme.structure
+    nom: structure d'une plate-forme
+    element: plateforme
+    valeur: "caisson creux ouvert vers le bas, dalle et trois poutres courbes en carbone, double boudin au pourtour"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-001, t58510205-008, t58510205-030, t58510205-009]
+    visuel: true
+    note: "L'auteur dit le dessin de la charpente « vague ». Un pavage intérieur triangulaire a sa préférence en 2011 (t25503846-005)."
+  - id: plateforme.ilots_mobiles_nombre
+    nom: nombre d'îlots mobiles, hors la ville
+    element: plateforme
+    valeur: 21
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2011-09"
+    sources: [sn-sol-de-l-arche-176, sn-interieur-de-l-arche-105, t16547748-050]
+    visuel: true
+    note: "Le plan 2020 n'en dessine plus que 11. Le projet en place 21 (sol-q04) : 11 lus sur la carte de 2020, 2 sur celle de 2008, 8 ajoutés."
+  - id: plateforme.ilots_mobiles_positions
+    nom: positions des îlots mobiles dessinés sur la carte de 2020
+    element: plateforme
+    valeur: [[-153.2, 790], [-147.5, -3010], [-96.7, 420], [-80.6, -2860], [-53.7, -3030], [-52.9, 2360], [-42.6, 2740], [46, -210], [56.4, -700], [127.9, 550], [144.6, -2920]]
+    unite: ""
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-085, t58487733-102, t58487733-123, t58487733-138]
+    calcul: "Centres des onze hexagones gris relevés par programme sur le plan 2020."
+    visuel: true
+    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Chacun est un hexagone, et mobile : positions de mouillage. Les deux hexagones bleu très pâle sous la tente froide sont des champs de glace (ecosysteme.biome_glace), non des îlots."
+  - id: plateforme.ilots_mobiles_positions_2008
+    nom: positions d'îlots mobiles lues sur la carte de 2008 et encore libres en 2020
+    element: plateforme
+    valeur: [[72.7, -520], [-141.9, 370]]
+    unite: ""
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2008-10"
+    sources: [t16547748-082, fs-1965083-095]
+    calcul: "La carte t16547748-01.png montre 21 hexagones gris (1 150 pixels pour 360°, 36,6 pixels par kilomètre) ; onze sont ceux de 2020. Des dix autres, ces deux-là tombent en pleine eau sur le plan 2020."
+    visuel: true
+    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Le premier figure encore sur la carte de 2011."
+  - id: plateforme.ilots_mobiles_positions_ajoutees
+    nom: positions choisies par le projet pour les huit îlots mobiles restants
+    element: plateforme
+    valeur: [[135.6, -2030], [-135.2, -3010], [-85.9, 790], [-154.0, -230], [-20.8, -10], [96.6, -150], [135.1, -560], [89.2, -990]]
+    unite: ""
+    precision: arrondie
+    confiance: extrapole
+    etat: actuel
+    sources: [t16547748-082, t16547748-050]
+    visuel: true
+    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. En 2008 ces îlots étaient en [132.7, -2080], [-131.2, -3060], [-107.7, 790], [-127.1, 770], [-18.5, -160], [112.1, -150], [120.2, -560] et [112.1, -990], places occupées depuis par les reliefs ou par des terres. Chacun est déplacé vers l'eau libre la plus proche du plan 2020, à 1 km au moins du centre de tout autre îlot et de la ville, hors de l'emprise des reliefs."
+
+  # --- Ballasts ---
+  - id: ballast.pression
+    nom: pression dans les caissons, au-dessus de l'atmosphère
+    element: ballast
+    valeur: 2
+    unite: bar
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-003]
+    formule: "1000 * g0 * {plateforme.tirant_eau}"
+    note: "Pression de 20 m d'eau : c'est une surpression, soit environ 3 bars absolus pour 1 bar en surface."
+    historique:
+      - {valeur: 2, valeur_max: 3, unite: atm, date: "2008-10 à 2011-09", sources: [t16547748-021, sn-sol-de-l-arche-045]}
+      - {valeur: 2.5, unite: bar, date: "2013-06", sources: [fs-4536149-007]}
+  - id: ballast.hauteur
+    nom: hauteur intérieure du caisson
+    element: ballast
+    valeur: 16.4
+    unite: m
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-017]
+    calcul: "Coupe 2020 : 485 pixels du dessous de la dalle au plan d'eau intérieur, à 29,5 pixels par mètre."
+    visuel: true
+    historique:
+      - {valeur: 50, unite: m, date: "2006-02 à 2006-03", sources: [t7640805-029, t7798987-020]}
+  - id: ballast.milieu
+    nom: milieu souterrain des ballasts
+    element: ballast
+    valeur: "cloche renversée sur une surface d'eau libre, accessible par des sas, éclairée quand il fait nuit en surface"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-002, sn-sol-de-l-arche-046, sn-sol-de-l-arche-048, sn-sol-de-l-arche-044]
+    visuel: true
+    note: "Milieu écologique à part ; ballasts reliés de proche en proche par des conduits d'air (sn-sol-de-l-arche-049, -050). L'éclairage n'est plus redit après 2011."
+  - id: ballast.onde_altitude
+    nom: amplitude de l'onde d'altitude qui imite les marées
+    element: ballast
+    valeur: 2
+    unite: m
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2011-09"
+    sources: [sn-sol-de-l-arche-054, t16547748-029]
+    visuel: true
+    note: "Obtenue en ouvrant et fermant les conduits d'air de façon coordonnée ; parcourt l'arche dans les deux sens est-ouest. Période non donnée."
+
+  # --- Bordure des hexagones ---
+  - id: bordure_plateforme.pression
+    nom: pression du double boudin
+    element: bordure_plateforme
+    valeur: 10
+    unite: bar
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-010, t18855478-009]
+  - id: bordure_plateforme.hauteur
+    nom: hauteur d'un boudin de bordure
+    element: bordure_plateforme
+    valeur: 23.8
+    unite: m
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-023]
+    calcul: "Coupe 2020 : 702 pixels, à 29,5 pixels par mètre."
+    visuel: true
+  - id: bordure_plateforme.largeur
+    nom: largeur d'un boudin de bordure
+    element: bordure_plateforme
+    valeur: 13.8
+    unite: m
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-023]
+    calcul: "Coupe 2020 : 406 pixels, à 29,5 pixels par mètre ; les deux boudins ont la même largeur."
+    visuel: true
+  - id: bordure_plateforme.crete
+    nom: hauteur de la digue au-dessus de l'océan
+    element: bordure_plateforme
+    valeur: 5.2
+    unite: m
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-022, t58510205-018]
+    calcul: "Coupe 2020 : 154 pixels, à 29,5 pixels par mètre ; la digue domine le sol de 2 m, par un talus long de 6 m."
+    visuel: true
+  - id: bordure_plateforme.ecart
+    nom: écart minimal entre les boudins de deux hexagones voisins
+    element: bordure_plateforme
+    valeur: 3.2
+    unite: m
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-024, t58510205-028]
+    calcul: "Coupe 2020 : 93 pixels, à 29,5 pixels par mètre. De bord extérieur à bord extérieur, la jonction fait 30,7 m."
+    visuel: true
+  - id: bordure_plateforme.profil
+    nom: profil d'un boudin
+    element: bordure_plateforme
+    valeur: "goutte triangulaire arrondie à double paroi, flanc presque vertical côté hexagone, pointe vers le chenal à mi-hauteur"
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-020, t58510205-021]
+    calcul: "Forme relevée sur la coupe 2020."
+    visuel: true
+
+  # --- Sol naturel ---
+  - id: sol_naturel.epaisseur
+    nom: épaisseur de terre
+    element: sol_naturel
+    valeur: 3
+    unite: m
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-006, sn-sol-de-l-arche-038, t18855478-016]
+    visuel: true
+    note: "« 1 à 10 m » en 2005-2007 ; la phrase est recopiée d'un texte ancien en 2018 (t53525291-012)."
+    historique:
+      - {valeur: 30, unite: m, date: "2005-07", sources: [fs-313833-006], note: "remblai"}
+      - {valeur: 1, valeur_max: 10, unite: m, date: "2005-08 à 2007-08", sources: [fs-334323-004, sp-c10918-008]}
+  - id: sol_naturel.milieu_filtrant
+    nom: épaisseur du milieu filtrant avec la dalle porteuse
+    element: sol_naturel
+    valeur: 2
+    unite: m
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-014]
+    visuel: true
+    note: "Environ 1 m de milieu filtrant, imputrescible, de type laine de roche, parcouru de drains, et 1 m de dalle."
+  - id: sol_naturel.densite
+    nom: masse volumique du sol naturel
+    element: sol_naturel
+    valeur: 1500
+    unite: kg/m³
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2011-09"
+    sources: [sn-sol-de-l-arche-039]
+    historique:
+      - {valeur: 2500, unite: kg/m³, date: "2009-06 à 2010-11", sources: [t18855478-017, sn-interieur-de-l-arche-018]}
+  - id: sol_naturel.part_charge
+    nom: part du sol naturel dans la charge d'une plate-forme
+    element: sol_naturel
+    valeur: 25
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2011-09"
+    sources: [sn-sol-de-l-arche-040]
+    formule: "{sol_naturel.epaisseur} * {sol_naturel.densite} / {plateforme.charge_max}"
+    tolerance: 0.12
+    historique:
+      - {valeur: 40, unite: "%", date: "2009-06 à 2010-11", sources: [t18855478-018, sn-interieur-de-l-arche-019], note: "pour une densité de 2,5"}
+  - id: sol_naturel.origine
+    nom: matière du sol
+    element: sol_naturel
+    valeur: "régolite d'astéroïde transformé en argiles et humus"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-007, t43293132-008, t41631265-014, fs-3790262-004]
+    visuel: true
+
+  # --- Bordures nord et sud ---
+  - id: bordure.nombre
+    nom: nombre de bordures le long des parois radiales
+    element: bordure
+    valeur: 2
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2011-09"
+    sources: [sn-sol-de-l-arche-014, t16547748-009]
+    visuel: true
+  - id: bordure.largeur
+    nom: largeur d'une bordure
+    element: bordure
+    valeur: 250
+    unite: m
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2011-09"
+    sources: [sn-sol-de-l-arche-015, t16547748-010]
+    visuel: true
+    note: "Les liserés rayés du plan 2020, sans légende, mesurent 254 et 237 m : ce sont elles. Interrompues par les reliefs."
+
+  # --- Reliefs ---
+  - id: relief.nombre
+    nom: nombre de reliefs
+    element: relief
+    valeur: 3
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [sn-sol-de-l-arche-129, t33686209-007, t58487733-041]
+    visuel: true
+  - id: relief.hauteur
+    nom: hauteur des crêtes
+    element: relief
+    valeur: 600
+    unite: m
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58493760-009, t58487733-005, sn-sol-de-l-arche-128]
+    visuel: true
+    note: "« Sans doute généreux », sans calcul (t58493760-010)."
+    historique:
+      - {valeur: 500, unite: m, date: "2013-03", sources: [t33686209-006], note: "hauteur posée pour raisonner, 600 m étant le rêve"}
+  - id: relief.longitudes
+    nom: longitudes des trois crêtes
+    element: relief
+    valeur: [0, 120, -120]
+    unite: "°"
+    precision: exacte
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-041, t58495015-007, pdf-t43183187-01-230]
+    calcul: "Trois reliefs au pied des trois voiles, espacés de 120° ; la découpe en trois parties est symétrique d'après l'auteur."
+    visuel: true
+    note: "Le plan 2020 trace la crête de l'est à 116° et non 120° (sol-c12)."
+  - id: relief.largeur_base
+    nom: largeur d'un relief à la base
+    element: relief
+    valeur: 1650
+    unite: m
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-079, t58487733-077]
+    calcul: "Plan 2020 : 97 pixels, à 59 pixels par kilomètre ; environ 820 m de chaque côté de la crête."
+    visuel: true
+    note: "La section de la même planche donne environ 720 m (sol-c11)."
+  - id: relief.pente
+    nom: pente moyenne des flancs
+    element: relief
+    valeur: 36
+    unite: "°"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58493760-009, t58487733-079]
+    formule: "atan({relief.hauteur} / ({relief.largeur_base} / 2))"
+    visuel: true
+  - id: relief.longueur_crete
+    nom: longueur de la crête
+    element: relief
+    valeur: 7900
+    unite: m
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-040, t58487733-076]
+    calcul: "Plan 2020 : crête de -3 950 à +3 970 m ; à chaque bout, une face triangulaire en biseau de 1 050 m rejoint la paroi radiale."
+    visuel: true
+  - id: relief.passages_fleuve
+    nom: passages de l'Euphrate sous les reliefs
+    element: relief
+    valeur: [[120, 1850], [-120, -1300]]
+    unite: ""
+    precision: arrondie
+    confiance: extrapole
+    etat: actuel
+    sources: [t58487733-084, t30580989-022]
+    visuel: true
+    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Choix du projet, faute d'indication (sol-q02) : à chaque point, une voûte de 60 m de large et 40 m de haut traverse le relief d'est en ouest sur toute sa base, pour le fleuve, ses deux rives et les cabines suspendues à 25 m. Un rideau transparent y prolonge le voile. Position prise entre les derniers points du fleuve tracés de part et d'autre. L'idée du tunnel transparent vient d'un récit, pour la zone froide."
+  - id: relief.forme
+    nom: forme des reliefs
+    element: relief
+    valeur: "crête de section triangulaire, parallèle à l'axe, flancs en terrasses, creuse, tirée vers le haut par le voile"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-003, t58487733-004, t58493760-006, t58493760-007]
+    visuel: true
+    note: "Seuls reliefs de l'arche. Aspect de surface évoquant la pierre (t58493760-005)."
+
+  # --- Réseau d'eau douce ---
+  - id: reseau_fluvial.nom_fleuve
+    nom: nom du cours d'eau principal
+    element: reseau_fluvial
+    valeur: Euphrate
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2015-09"
+    sources: [pdf-t43183187-01-235, sn-sol-de-l-arche-159, t16550443-004]
+  - id: reseau_fluvial.debit
+    nom: débit moyen de l'Euphrate
+    element: reseau_fluvial
+    valeur: 20
+    unite: m³/s
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2011-09"
+    sources: [sn-sol-de-l-arche-161, t16550443-007]
+    note: "Dans la rigole de la coupe 2020 (9,6 m sur 6,6 m), cela donne environ 0,6 m/s."
+  - id: reseau_fluvial.sens
+    nom: sens d'écoulement de l'Euphrate
+    element: reseau_fluvial
+    valeur: "vers l'est, des longitudes est aux longitudes ouest en passant par 180°"
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-019, t58487733-023, t58487733-084]
+    calcul: "Ordre des milieux traversés dans le texte de 2020, reporté sur la carte ; flèche du schéma t58487733-02.png."
+    visuel: true
+    note: "Les textes de 2008 et 2011 disent « d'Est en Ouest » (sol-c06)."
+  - id: reseau_fluvial.trace
+    nom: tracé simplifié de l'Euphrate
+    element: reseau_fluvial
+    valeur: [[43, 1200], [54, 1600], [62, 1200], [70, 1600], [78, 1200], [87, 1600], [96, 1200], [101, 1600], [126, 2100], [136, 1600], [145, 2500], [150, 1900], [151, -1850], [170.5, -2100], [-171, -1700], [-170, -1300], [-139, -1300], [-107, -1300], [-91, -1300], [-74, -1300], [-46, -1300]]
+    unite: ""
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-084, t58487733-121, t58487733-122, t58487733-137]
+    calcul: "Points relevés sur le plan 2020, du lac émissaire au lac exutoire."
+    visuel: true
+    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. En réalité le lit suit en ligne brisée les bords des hexagones. Rien n'est dessiné à la traversée des reliefs (sol-q02)."
+  - id: reseau_fluvial.longueur
+    nom: longueur de l'Euphrate
+    element: reseau_fluvial
+    valeur: 29
+    unite: km
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-084]
+    calcul: "Somme des segments du tracé simplifié ; davantage en suivant chaque bord d'hexagone."
+  - id: reseau_fluvial.part_surface
+    nom: part de la surface en eau douce
+    element: reseau_fluvial
+    valeur: 3.5
+    unite: "%"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-083, t58487733-104]
+    calcul: "Plan 2020 : 38 700 pixels bleu clair sur 1 095 630, soit 11 km², dont 6,5 km² pour le lac émissaire."
+    visuel: true
+  - id: reseau_fluvial.lac_emissaire
+    nom: emprise du lac émissaire
+    element: reseau_fluvial
+    valeur: [[8, -3760], [48, 3320]]
+    unite: ""
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-083, t58487733-104, t58487733-016]
+    calcul: "Relevé sur le plan 2020 : 22 591 pixels, soit 6,5 km²."
+    visuel: true
+    note: "Coins sud-ouest et nord-est du rectangle qui le contient. Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Chaîne sinueuse qui entoure cinq hexagones de forêt. « Outlet lake » sur les cartes en anglais : c'est la source du fleuve. Fond fait d'hexagones noyés, réglables (sn-sol-de-l-arche-157)."
+  - id: reseau_fluvial.lac_emissaire_cases
+    nom: cases du pavage qui forment le bassin du lac émissaire
+    element: reseau_fluvial
+    valeur: [[12.3, -30], [12.3, -860], [20.6, 1230], [20.6, 390], [20.6, -440], [20.6, -1280], [20.6, -2110], [28.9, 1650], [28.9, 810], [28.9, -1700], [28.9, -2530], [28.9, -3370], [37.2, 2900], [37.2, 2060], [37.2, 1230], [37.2, -2950]]
+    unite: ""
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-104, t58487733-148]
+    calcul: "Cases sans hexagone de rive sur le plan 2020. 16 cases, moins les 5 îles, font 11 hexagones d'eau, soit 6,6 km², pour 6,5 km² mesurés."
+    visuel: true
+    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Le contour du lac est le bord extérieur de ces 16 hexagones."
+  - id: reseau_fluvial.lac_emissaire_iles
+    nom: centres des cinq hexagones de forêt entourés par le lac émissaire
+    element: reseau_fluvial
+    valeur: [[13.5, 10], [16.4, -880], [22.3, 1090], [22.5, -2010], [31.4, 1510]]
+    unite: ""
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-104, t58487733-148]
+    calcul: "Relevé sur le plan 2020."
+    visuel: true
+    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Ils ne sont pas calés sur le pavage : l'eau en fait le tour."
+  - id: reseau_fluvial.lac_exutoire
+    nom: position du lac exutoire
+    element: reseau_fluvial
+    valeur: [[-45.4, -1280]]
+    unite: ""
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-082, t27805536-032]
+    calcul: "Centre de l'hexagone d'eau, relevé sur le plan 2020."
+    visuel: true
+    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Un hexagone. « Inlet lake » sur les cartes en anglais, « lac déversoir » dans le texte de 2020 : c'est la fin du fleuve."
+  - id: reseau_fluvial.lacs_traverses
+    nom: positions des lacs d'un hexagone que l'Euphrate traverse
+    element: reseau_fluvial
+    valeur: [[145, 2480], [-140.4, -1280], [-107.4, -1280], [-90.9, -1280], [-74.3, -1280]]
+    unite: ""
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-122, t58487733-137]
+    calcul: "Centres des hexagones d'eau douce, relevés sur le plan 2020."
+    visuel: true
+    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Les deux premiers encadrent la tente froide, les trois autres sont dans la bande méditerranéenne. La carte de détail t58487733-06.png met cinq lacs dans cette bande, exutoire compris."
+  - id: reseau_fluvial.filtre_sable
+    nom: épaisseur de sable filtrant sous le lac exutoire
+    element: reseau_fluvial
+    valeur: 6
+    unite: m
+    confiance: source
+    etat: actuel
+    date: "2011-09"
+    sources: [sn-sol-de-l-arche-167, t16550443-012]
+    note: "Le sable communique avec l'interparois sous vide : une part de l'eau s'évapore, le reste est réinjecté dans les fibres par pompe."
+  - id: reseau_fluvial.largeur
+    nom: largeur du fleuve au niveau courant
+    element: reseau_fluvial
+    valeur: 9.6
+    valeur_max: 18.3
+    unite: m
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-025, t58510205-027]
+    calcul: "Coupe 2020 : 283 pixels au niveau courant, 539 au niveau maximal, à 29,5 pixels par mètre."
+    condition: "entre deux hexagones accolés"
+    visuel: true
+  - id: reseau_fluvial.profondeur
+    nom: profondeur du fleuve au milieu du lit
+    element: reseau_fluvial
+    valeur: 6.6
+    valeur_max: 11.4
+    unite: m
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-026, t58510205-027]
+    calcul: "Coupe 2020 : 195 pixels au niveau courant, 337 au niveau maximal, à 29,5 pixels par mètre."
+    visuel: true
+  - id: reseau_fluvial.vitesse
+    nom: vitesse moyenne du courant
+    element: reseau_fluvial
+    valeur: 0.6
+    unite: m/s
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [sn-sol-de-l-arche-161, t58510205-025]
+    calcul: "20 m³/s dans une section mouillée d'environ 35 m², mesurée sur la coupe 2020 au niveau courant."
+    condition: "si tout le débit passe dans une seule rigole"
+  - id: reseau_fluvial.niveau
+    nom: niveau du fleuve par rapport à l'océan
+    element: reseau_fluvial
+    valeur: -1.3
+    valeur_max: 3.5
+    unite: m
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58510205-027]
+    calcul: "Coupe 2020 : 39 pixels sous la surface de l'océan au niveau courant, 103 au-dessus au niveau maximal."
+    visuel: true
+    note: "L'eau douce flotte sur l'eau de mer, séparée par la jupe ; elle ne pèse pas sur les plates-formes."
+
+  # --- Ville ---
+  - id: ville.nombre
+    nom: nombre de villes
+    element: ville
+    valeur: 1
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2026-11"
+    sources: [t75584527-007, fs-4556507-002, t16800561-002]
+    visuel: true
+    note: "Une cité flottante, un hexagone, mobile. Jusqu'à dix si la population décuple (t54418433, 2018)."
+  - id: ville.nom
+    nom: nom de la ville
+    element: ville
+    valeur: Kaluga
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-07"
+    sources: [fs-4556507-001, sn-interieur-de-l-arche-103, t16547748-047]
+    note: "« Town » sur les cartes depuis 2015."
+  - id: ville.position
+    nom: position de la ville
+    element: ville
+    valeur: [[-71, 570]]
+    unite: ""
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58487733-086, t53444368-035, t16547748-083]
+    calcul: "Centre relevé sur le plan 2020, à 1 801 pixels du bord de 60° ouest."
+    visuel: true
+    note: "Convention : [longitude en degrés, est positif ; distance à l'équateur en mètres, nord positif]. Position de mouillage : la ville se déplace d'un bout à l'autre de l'arche. Les cartes de détail la mettent vers 40° ouest (sol-c05)."
+  - id: ville.profondeur
+    nom: profondeur bâtie sous l'eau
+    element: ville
+    valeur: 20
+    unite: m
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2016-12"
+    sources: [t47930901-006, fs-4556507-023]
+    formule: "{plateforme.tirant_eau}"
+    visuel: true
+    note: "Tout le volume du ballast est bâti (fs-4556507-019) ; il est segmenté en appartements (t54418433-015), avec de vastes baies sur l'océan et un amphithéâtre central de 20 m de profondeur (2013)."
+  - id: ville.niveaux
+    nom: nombre total de niveaux de la ville
+    element: ville
+    valeur: 10
+    unite: ""
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2016-12"
+    sources: [t47930901-008]
+    visuel: true
+    note: "Dont un seul étage en surface."

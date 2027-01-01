@@ -7,7 +7,7 @@ La phase 1 se termine en quatre étapes. Chacune se lance par **un seul prompt**
 | E1 | **Collecte complète** : autres sources, mise à jour du fil, dernière reprise dans les archives du web | Opus | — | 1 à 2 millions de jetons Opus |
 | E2 | **Lecture** : tri des nouveaux textes, analyse de toutes les images et des PDF | Opus | E1 | 4 à 6 millions de jetons Sonnet |
 | E3 | **Extraction des faits**, toutes sources | Opus | E2 | 8 à 16 millions de jetons Sonnet annoncés ; une trentaine mesurés |
-| E4 | **Documentation** : arbitrage, rédaction, vérification des chiffres | Fable | E3 | 1 à 2 millions Fable, 3 millions Opus |
+| E4 | **Documentation** : arbitrage, rédaction, vérification des chiffres | Opus (D60) | E3 | 1 à 2 millions Fable et 3 millions Opus annoncés ; environ 11 millions Opus mesurés |
 
 Les ordres de grandeur sont des estimations tirées du coût mesuré pendant le tri des messages ; ils servent à décider du moment où lancer une étape, pas à la facturer.
 
@@ -25,7 +25,7 @@ Même phrase pour E2, E3 et E4, en changeant le numéro. Pour savoir où on en e
 
 ## Point de départ
 
-Les étapes E1, E2 et E3 sont faites : toutes les sources sont collectées, chaque texte de l'auteur a son étiquette, chaque image distincte sa fiche, chaque PDF sa ligne de tri, et la base des faits est fusionnée (`sources/faits/faits.jsonl`). L'étape E4 part de `docs/projet/ETAT.md` (section « Prochaine étape »), du rapport `sources/faits/rapport-1.6.md` et du brief `1.6-extraction-faits.md`, qui dit ce qu'est un fait et ce que valent ses champs.
+La phase 1 est faite : sources collectées (E1), lues (E2), transformées en faits (E3), arbitrées et rédigées (E4). La documentation est dans `docs/arche/`, à commencer par `README.md` et `01-vue-d-ensemble.md`. **Aucune étape de la phase 2 ne se lance avant que le responsable du projet ait relu et validé cette documentation** (jalon du plan, décision D1).
 
 ## Règles de la session d'étape
 
@@ -102,7 +102,28 @@ Fait quand : la documentation se suffit à elle-même, chaque fait renvoie à sa
 
 ## Phase 2 — Application 3D
 
-Même fonctionnement. Ses étapes seront écrites à la fin de E4 ; la première est le comparatif mesuré des technologies.
+Même fonctionnement : un prompt par étape, « Exécute l'étape P1 de docs/projet/05-sessions.md ». Le découpage suit le plan (`02-plan.md`, étapes 2.1 à 2.9) ; seules les deux premières sont détaillées ici, les suivantes s'écrivent à la fin de P2, quand la technologie est connue.
+
+| Étape | Contenu | Plan | Dépend de |
+|---|---|---|---|
+| P1 | **Comparatif mesuré des technologies** : protocole, prototypes sur les points durs, recommandation | 2.1 | validation de la documentation |
+| P2 | **Architecture et maquette** : architecture de l'application, budget de performance, liste des calques de données et des modèles du simulateur tirée des paramètres et de leurs formules (cahier des charges, 3.5), maquette aux dimensions exactes en formes simples, générée depuis les paramètres | 2.2, 2.3 | P1, choix validé |
+| P3 et suite | extérieur, intérieur, interface, phases animées, fonctions complémentaires, optimisation | 2.4 à 2.9 | P2 |
+
+### P1 — Comparatif des technologies
+
+1. Protocole : critères (rendu, fluidité, temps de chargement, facilité de contribution au même rang, cahier des charges section 4), machines et mesures, candidats.
+2. Prototypes jetables sur les points durs, avec les vraies cotes de `docs/arche/parametres/` : la silhouette entière (25 km) et un hexagone (960 m) dans la même scène ; le monde intérieur courbe éclairé par le fuseau ; un océan ; de la végétation en masse.
+3. Mesures sur la même machine, captures relues, recommandation dans `docs/projet/techno.md`.
+
+Fait quand : chaque candidat a ses mesures sur les mêmes scènes et le responsable du projet a choisi.
+
+### Ce que la phase 1 donne à l'application
+
+- `docs/arche/parametres/*.yaml` : valeurs, unités, confiance, sources, historique ; les formules alimentent le simulateur (`{id}` en unités SI).
+- `docs/arche/nomenclature.yaml` : éléments, parents, noms ; identifiants des fiches.
+- `docs/arche/registres/*.yaml`, champ `reponse` : choix de représentation arrêtés par le responsable du projet.
+- Silhouette et repères le long de l'axe : document 02. Couches de la paroi : 03. Carte du sol : 05. Lumière et climat : 06, 07. Frise du voyage : 14. Étapes de croissance : 13.
 
 ## Suivi
 
@@ -112,4 +133,4 @@ Même fonctionnement. Ses étapes seront écrites à la fin de E4 ; la première
 | E1 | **faite le 2026-12-31.** Toutes les sources du brief ont un statut ; inventaire unique dans `sources/medias.jsonl` ; bilan dans `sources/autres/rapport-1.3.md`. Écarts : 28 fils de plus que prévu dans les forums (D39, D40, D41) ; sous-titres relevés par navigateur piloté ; aucune image nouvelle pour le fil dans les archives du web. Reste : 23 adresses du fil et six fils de groupes de discussion à reprendre, sans enjeu ; éditions de messages anciens du fil non recherchées. |
 | E2 | **faite le 2026-12-31.** 871 textes des autres sources étiquetés (grille en version 3), 421 images décrites dans leur meilleure version (481 fichiers couverts), 36 PDF triés dont un document de l'auteur lu en entier, 65 schémas de référence décrits deux fois et leurs désaccords listés. Écarts : essai des images refait sur deux lots et non trois (D45) ; passages complets confiés à des agents orchestrateurs (D49) ; treize pages du wiki d'attribution incertaine (D47). Reste : rien de bloquant ; les désaccords de géométrie se tranchent à l'étape E4, image sous les yeux. |
 | E3 | **faite le 2026-12-31.** 20 267 faits tirés de 1 271 textes, toutes sources, en 241 lots ; chaque citation contrôlée par programme ; rapport dans `sources/faits/rapport-1.6.md`. Écarts : essai sur quatre lots et non trois (D52) ; brief révisé après l'essai, surtout pour les images (D53) ; pas de relecture complète des oublis, remplacée par un contrôle de couverture par programme, une relecture ciblée et des lots témoins (D55, D57) ; coût double de l'annonce, les descriptions d'images n'ayant pas été comptées (D56) ; une interruption par la limite d'usage, reprise sans perte. Reste : rien de bloquant ; nomenclature définitive, dédoublonnage et arbitrage des valeurs se font à l'étape E4. |
-| E4 | — |
+| E4 | **faite le 2027-01-01.** Vingt documents, paramètres, registres et nomenclature définitive dans `docs/arche/` ; outillage dans `outils/documentation/`. Écarts : étape menée sous Opus (D60) ; un fichier de paramètres par domaine (D61) ; chaque document rédigé par l'agent qui avait arbitré le domaine (D62) ; coût d'environ 11 millions de jetons Opus, pour 4 à 5 annoncés. Ajouts demandés en cours d'étape : relevé des hexagones, milieux naturels, fonte de la glace, ciel vu de l'arche (D67). Reste : relecture et validation par le responsable du projet avant la phase 2 ; 61 questions prêtes pour l'auteur. |

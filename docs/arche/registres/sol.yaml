@@ -1,0 +1,259 @@
+domaine: sol
+contradictions:
+  - id: sol-c01
+    sujet: Profondeur de l'océan
+    elements: [ocean]
+    versions:
+      - {enonce: 25 m, date: "2007-02 à 2015-09, puis 2020-01", sources: [t58510205-015, t41618608-008, t27738732-013, sn-sol-de-l-arche-003]}
+      - {enonce: "24 m, « dans la version actuelle »", date: "2016-11 à 2017-05", sources: [t49828372-003, fs-5749767-006, fs-5752025-003]}
+    retenu: 25 m
+    raison: "La coupe publiée sans réserve en 2020 porte 25 m, et sa cote est à la même échelle que celles de 3 et 2 m. Les calculs liés (20 m de tirant d'eau, 5 m sous les terres, 8 Gt) supposent 25 m."
+    certitude: tranche
+  - id: sol-c02
+    sujet: Nombre d'hexagones
+    elements: [plateforme]
+    versions:
+      - {enonce: environ 314, date: "2008-10 à 2010-11", sources: [t16547748-005, sn-interieur-de-l-arche-003]}
+      - {enonce: 360 (biomes répartis sur les hexagones), date: "2008-10", sources: [t16547748-035, cs-111969-033]}
+      - {enonce: environ 5000, date: "2011-02", sources: [t25503846-002]}
+      - {enonce: "environ 340 en tête de page, 314 plus bas dans la même page", date: "2011-09", sources: [sn-sol-de-l-arche-005, sn-sol-de-l-arche-089]}
+    retenu: environ 340
+    raison: "340 hexagones de 60 ha et deux bordures de 250 m couvrent 219,6 km², soit 70 % du sol, le chiffre donné de 2009 à 2018 ; 314 en couvrent 65 %, le chiffre de 2008. La page de 2011 a donc été corrigée en un seul endroit. 5000 hexagones de 60 ha feraient 3 000 km², dix fois le sol. Le relevé de la carte de 2020 compte 320 hexagones émergés et 22 cases de lac, soit 342."
+    certitude: tranche
+  - id: sol-c03
+    sujet: Part des terres
+    elements: [sol, plateforme, ocean]
+    versions:
+      - {enonce: "66 % de terres, 34 % d'eau libre", date: "2008-10 à 2011-09", sources: [t16547748-011, sn-sol-de-l-arche-016]}
+      - {enonce: "70 % de terres (220 km²), 30 % d'océan", date: "2009-03 à 2018-06", sources: [t53444368-024, fs-4556507-005, t27432118-005]}
+      - {enonce: "environ 200 km² de continents sur 310, soit 65 %", date: "2023-12", sources: [t69778497-003]}
+    retenu: 70 % de terres, 30 % d'océan
+    raison: "Écrit sur la carte des biomes de 2015 à 2018. Les 200 km² de 2023 sont une valeur de conversation : c'est aussi la surface des seuls milieux naturels en 2011 et, à peu près, celle des hexagones sans les bordures."
+    certitude: tranche
+  - id: sol-c04
+    sujet: Nombre d'îlots mobiles
+    elements: [plateforme]
+    versions:
+      - {enonce: 21 hexagones mobiles hors la ville, date: "2008-10 à 2011-09", sources: [t16547748-050, sn-sol-de-l-arche-176]}
+      - {enonce: 11 hexagones gris dessinés, plus deux champs de glace longtemps pris pour des îlots, date: "2020-01", sources: [t58487733-085, t58487733-102, t58487733-123, t58487733-138]}
+    retenu: 21
+    raison: "La carte de 2008 en montre bien 21. L'ajout des trois reliefs en 2011 en a fait disparaître du dessin sans que le texte change. Choix du responsable du projet (sol-q04) : 21, dont onze à leur place de 2020, deux à leur place de 2008 et huit déplacés vers l'eau libre voisine."
+    certitude: tranche
+  - id: sol-c05
+    sujet: Emplacement de la ville
+    elements: [ville]
+    versions:
+      - {enonce: "vers 71° ouest, 570 m au nord de l'équateur (carte d'ensemble)", date: "2008-10 à 2020-01", sources: [t58487733-086, t53444368-035, t16547748-083]}
+      - {enonce: "vers 40° ouest (carte de détail du secteur chaud et sec)", date: "2016-11 à 2018-06", sources: [t53444368-075, fs-5744623-094]}
+    retenu: 71° ouest, 570 m au nord
+    raison: "La carte d'ensemble est à l'échelle et constante depuis 2008. La carte de détail recolle deux morceaux avec un vide d'environ 5° entre 60° et 30° ouest, et la ville y est redessinée. Les deux sont republiées dans le même message de 2020. La ville étant mobile, aucune des deux n'est fausse."
+    certitude: tranche
+  - id: sol-c06
+    sujet: Sens de l'Euphrate
+    elements: [reseau_fluvial]
+    versions:
+      - {enonce: "« d'Est en Ouest »", date: "2008-10 à 2011-09", sources: [t16550443-006, sn-sol-de-l-arche-160]}
+      - {enonce: "du lac émissaire (0 à 48° est) vers l'est, sous la tente froide, puis jusqu'au lac exutoire (46° ouest)", date: "2009-03 à 2020-01", sources: [t58487733-019, t58487733-023, t58487733-084, t17937843-014]}
+    retenu: écoulement vers l'est
+    raison: "Toutes les cartes et l'ordre des milieux donné en 2020 concordent. La phrase ancienne se comprend si elle va des longitudes est aux longitudes ouest."
+    certitude: tranche
+  - id: sol-c07
+    sujet: Pente de l'océan sous l'accélération
+    elements: [ocean, acceleration, freinage]
+    versions:
+      - {enonce: 7 m de sur-profondeur à l'arrière, date: "2006-06", sources: [fs-671026-012]}
+      - {enonce: "4 m d'écart en fin d'accélération, 9 m en fin de freinage", date: "2014-11", sources: [t40113687-013, t40113687-014]}
+      - {enonce: "accélération de 0,05 à 0,2 mm/s², ce qui donne 0,05 à 0,2 m d'écart", date: "2017-05", sources: [t49828372-011, t49828372-013]}
+      - {enonce: "« quelques mm/s² » en fin de trajet, ce qui donne quelques mètres", date: "2025-06", sources: [t73105002-013]}
+    retenu: "Vers Epsilon Eridani, 0,29 m au plus, en fin de A1 ; vers Proxima, 0,42 m"
+    raison: "Le calcul de 2014 est juste pour les accélérations d'alors, 4 et 9 mm/s². L'auteur ne l'a pas refait après les avoir divisées par dix à quarante. mission-c16 retient 0,21 mm/s² en fin de freinage et écarte la phrase de 2025, reste des anciens profils ; le maximum est de 0,28 mm/s² en fin de A1 vers Epsilon Eridani, et de 0,42 vers Proxima, voyage recalculé par le projet. L'écart suit à raison d'un mètre par mm/s²."
+    certitude: tranche
+  - id: sol-c08
+    sujet: Densité du sol naturel
+    elements: [sol_naturel]
+    versions:
+      - {enonce: "2,5, soit 40 % de la charge", date: "2009-06 à 2010-11", sources: [t18855478-017, t18855478-018, sn-interieur-de-l-arche-018]}
+      - {enonce: "1,5, soit 25 % de la charge", date: "2011-09", sources: [sn-sol-de-l-arche-039, sn-sol-de-l-arche-040]}
+    retenu: "1,5"
+    raison: "Valeur la plus récente, corrigée avec le pourcentage associé. Recalcul sur 20 t/m² : 37,5 % et 22,5 %."
+    certitude: tranche
+  - id: sol-c09
+    sujet: Pression dans les ballasts
+    elements: [ballast]
+    versions:
+      - {enonce: "quelques dizaines de bars", date: "2006-05", sources: [t8558338-015]}
+      - {enonce: 2 à 3 atmosphères, date: "2008-10 à 2011-09", sources: [sn-sol-de-l-arche-045, t16547748-021]}
+      - {enonce: "2,5 bars", date: "2013-06", sources: [fs-4536149-007]}
+      - {enonce: "2 bars, pression de 20 m d'eau", date: "2020-01", sources: [t58510205-003]}
+    retenu: 2 bars au-dessus de la pression de surface
+    raison: "Conséquence directe des 20 m de tirant d'eau. L'auteur ne dit pas s'il compte en pression absolue ; 20 m d'eau ajoutent 2 bars à l'atmosphère. Les dizaines de bars de 2006 ne correspondent à aucun calcul."
+    certitude: tranche
+  - id: sol-c10
+    sujet: Surface de la ville
+    elements: [ville, plateforme]
+    versions:
+      - {enonce: "un hexagone d'environ 1 km²", date: "2016-12", sources: [t47930901-004]}
+      - {enonce: "un hexagone de 60 ha, soit 0,6 km²", date: "2011-09", sources: [sn-sol-de-l-arche-008]}
+    retenu: 0,6 km²
+    raison: "Arrondi de conversation. Son propre calcul (50 m² par personne, 50 000 habitants, moitié en logements, 10 niveaux) redonne 0,5 km² au sol."
+    certitude: tranche
+  - id: sol-c11
+    sujet: Largeur des reliefs à la base
+    elements: [relief]
+    versions:
+      - {enonce: "environ 1 650 m sur la carte déroulée, pente de 36°", date: "2020-01", sources: [t58487733-079, t58487733-077]}
+      - {enonce: "environ 720 m sur la section radiale, pente de près de 60°", date: "2020-01", sources: [t58487733-041, t58487733-042]}
+    retenu: 1 650 m
+    raison: "La carte est à l'échelle, vérifiée sur les bordures et les hexagones ; la section est un schéma de principe. Une base large convient mieux à des terrasses et à une charge limitée à 20 t/m²."
+    certitude: provisoire
+  - id: sol-c12
+    sujet: Longitude du relief et du voile de l'est
+    elements: [relief, voile_climatique]
+    versions:
+      - {enonce: "trois parties symétriques, reliefs espacés de 120°", date: "2020-01", sources: [t58495015-007, t58487733-041]}
+      - {enonce: "crête tracée à 116° est sur les cartes, les deux autres à 0° et 120° ouest", date: "2011-08 à 2020-01", sources: [t27432118-020, t58487733-070]}
+    retenu: 120° est
+    raison: "Le tracé suit le pavage dessiné, dont les colonnes ne tombent pas juste. L'écart est de 370 m. L'auteur tient à la symétrie, qui évite le balourd."
+    certitude: tranche
+  - id: sol-c13
+    sujet: Noms des deux lacs en anglais
+    elements: [reseau_fluvial]
+    versions:
+      - {enonce: "lac émissaire = source, lac exutoire ou déversoir = fin", date: "2008-10 à 2020-01", sources: [t16550443-011, t58487733-016, t58487733-023]}
+      - {enonce: "« Outlet lake » à la place du lac émissaire, « Inlet lake » à la place du lac exutoire", date: "2015-09 à 2020-01", sources: [pdf-t43183187-01-232, t58487733-082, t58487733-083]}
+    retenu: lac émissaire à l'est du voile de 0°, lac exutoire à l'ouest
+    raison: "Même carte, mêmes lacs, étiquettes traduites : ce qui sort du lac émissaire, ce qui entre dans le lac exutoire. Ne pas traduire « Inlet lake » par « lac d'entrée du circuit »."
+    certitude: tranche
+  - id: sol-c14
+    sujet: Débit du fleuve
+    elements: [reseau_fluvial]
+    versions:
+      - {enonce: "vingt fois le débit normal de 4 m³/s, soit 80 m³/s", date: "2007-05", sources: [sp-727-003, sp-727-004]}
+      - {enonce: de l'ordre de 20 m³/s, date: "2008-10 à 2011-09", sources: [t16550443-007, sn-sol-de-l-arche-161]}
+    retenu: 20 m³/s
+    raison: "Le chiffre de 2007 suppose que toute la vapeur de la production d'énergie retombe en pluie ; celui de 2008 décrit le fleuve et a été repris ensuite."
+    certitude: tranche
+  - id: sol-c15
+    sujet: Cultures au sol
+    elements: [sol, plateforme]
+    versions:
+      - {enonce: "des hexagones cultivés, moins de 10 % en arboriculture, puis quelques vergers", date: "2009-02 à 2018-09", sources: [t17424164-005, sp-1316-090, t54418433-010]}
+      - {enonce: "ni route ni agriculture au sol", date: "2026-11", sources: [t75584527-006]}
+    retenu: pas d'agriculture au sol
+    raison: "Déclaration la plus récente. Des vergers d'agrément restent possibles sans la contredire vraiment."
+    certitude: tranche
+  - id: sol-c16
+    sujet: Accélération qui découvrirait le fond de l'océan
+    elements: [ocean, acceleration]
+    versions:
+      - {enonce: "a_max = g tan(arcsin(x/L)), soit 0,0245 m/s² pour 25 m d'eau", date: "2007-02 à 2008-01", sources: [sp-ce216-005, sp-ci29208-007]}
+      - {enonce: "sur-profondeur à l'arrière et sous-profondeur équivalente à l'avant : la surface pivote autour du milieu", date: "2006-06", sources: [fs-671026-012]}
+      - {enonce: "la limite vient aussi du tirant d'eau : les caissons de proue vont racler la paroi", date: "2014-11", sources: [t40107265-004, t40107265-005]}
+    retenu: "Critère de 2014, soit 0,0098 m/s² ; la formule de 2007 est conservée comme ancienne"
+    raison: "La formule prend pour baisse à l'avant l'écart entier entre les deux bouts, L tan(angle). À volume d'eau constant, la surface pivote autour du milieu et ne baisse à l'avant que de la moitié, comme l'auteur l'écrivait en 2006 : le fond se découvre à une accélération deux fois plus forte. En 2014 l'auteur change de critère et compte le tirant d'eau, sans donner de nombre : avec 5 m d'eau sous elles, les plates-formes de l'avant toucheraient le fond vers 0,0098 m/s². Les accélérations prévues restent très en dessous."
+    certitude: tranche
+questions:
+  - id: sol-q01
+    question: "Le sud de la carte est-il bien du côté de la corolle, et l'arche tourne-t-elle vers l'est ?"
+    elements: [sol, corps]
+    pourquoi: "Fixe la main de tout le modèle : une erreur mettrait la carte en miroir ou à l'envers par rapport au vaisseau. Sans réponse, on suit la déduction tirée de la vue de trois quarts, qu'un récit confirme."
+    pour: auteur
+    options: ["sud à la corolle, rotation vers l'est (déduit)", "nord à la corolle"]
+  - id: sol-q02
+    question: "Comment l'Euphrate, l'océan et les hexagones mobiles franchissent-ils les reliefs et les voiles de 120° est et 120° ouest ?"
+    elements: [reseau_fluvial, ocean, ville, voile_climatique, relief]
+    pourquoi: "La carte arrête le fleuve au pied des reliefs et le reprend derrière ; la ville est dite capable d'aller d'un bout à l'autre de l'arche. Sans réponse, le projet retient une voûte sous chaque relief pour le fleuve et les cabines (relief.passages_fleuve) ; l'océan communique par-dessous, dans les 5 m d'eau laissés sous les plates-formes ; la ville et les îlots restent dans leur compartiment."
+    pour: auteur
+    options: ["passage voûté sous le relief", "écluse ou porte dans le relief", "déplacement limité à chaque compartiment"]
+    sources: [t58487733-084, fs-4556507-018, fs-1010703-016]
+  - id: sol-q03
+    question: "Comment fermer le pavage sur le tour, qui ferait 43,6 colonnes d'hexagones ?"
+    elements: [plateforme]
+    pourquoi: "Un pavage continu demande un nombre pair de colonnes. Les trois reliefs peuvent absorber l'écart."
+    pour: projet
+    options: ["pavage propre à chaque compartiment, calé sur la carte de 2020, raccords cachés par les reliefs", "44 colonnes et hexagones de 952 m"]
+    reponse: "Un pavage propre à chaque compartiment, calé sur la carte de 2020, raccords cachés par les reliefs."
+    date_reponse: "2027-01-01"
+  - id: sol-q04
+    question: "Faut-il dessiner 21 îlots mobiles, comme dans le texte, ou les 11 de la carte de 2020 ?"
+    elements: [plateforme]
+    pourquoi: "Fidélité au dernier dessin ou au seul nombre écrit. Sans décision : les positions de la carte."
+    pour: projet
+    options: ["11, carte de 2020", "21, positions complétées par la carte de 2008"]
+    reponse: "21 îlots, comme dans le texte ; positions manquantes complétées par la carte de 2008."
+    date_reponse: "2027-01-01"
+  - id: sol-q05
+    question: "Quelle est la largeur des reliefs à la base, 1 650 m ou 720 m ?"
+    elements: [relief]
+    pourquoi: "Change la silhouette des trois crêtes, seuls reliefs de l'arche, et les pentes habitables. Sans réponse : 1 650 m."
+    pour: auteur
+  - id: sol-q06
+    question: "Le relief de l'est se place-t-il à 116°, comme sur la carte de 2020, ou à 120°, comme dans le texte ?"
+    elements: [relief, plateforme]
+    pourquoi: "Trois compartiments égaux demandent 120° ; la carte doit alors être décalée de 2° dans deux compartiments."
+    pour: projet
+    options: ["120°, comme le texte", "116°, comme la carte"]
+    reponse: "À 120° : trois compartiments égaux, carte décalée de 2° vers l'est dans le compartiment humide et le tempéré."
+    date_reponse: "2027-01-01"
+  - id: sol-q07
+    question: "Comment le fleuve, les cabines et l'océan franchissent-ils les reliefs ?"
+    elements: [relief, reseau_fluvial, ocean]
+    pourquoi: "L'auteur ne dessine rien à ces endroits (sol-q02)."
+    pour: projet
+    options: ["voûtes, et océan sous les plates-formes", "gorges ouvertes jusqu'en haut", "rien de visible"]
+    reponse: "Voûtes de 60 m sur 40 pour le fleuve et les cabines ; l'océan communique sous les plates-formes ; la ville et les îlots restent dans leur compartiment."
+    date_reponse: "2027-01-01"
+lacunes:
+  - id: sol-l01
+    manque: "Le relevé des hexagones est fait (docs/arche/carte/hexagones.csv). Restent inconnus la colonne coupée par le bord de la carte, à 60° ouest, et le nom exact de trois milieux que les cartes de 2020 ne légendent plus."
+    elements: [plateforme, ecosysteme]
+    effet: mineur
+    proposition: "Laisser le chenal de 60° ouest tel que la carte d'ensemble le montre ; garder les noms de 2011 pour la savane inondée, la forêt tropicale sèche et les conifères tempérés."
+  - id: sol-l02
+    manque: "Le rivage d'un hexagone littoral n'est pas décrit : la coupe de 2020 dessine l'océan contre le flanc extérieur du second boudin, sans dire si c'est un rivage voulu ou un raccourci de dessin ; les textes parlent de littoraux balayés par les vagues."
+    elements: [bordure_plateforme, ocean]
+    effet: genant
+    proposition: "Digue visible par défaut ; plages et mangroves possibles là où le niveau de l'hexagone est abaissé, réglage que l'auteur prévoit."
+  - id: sol-l03
+    manque: "Le modelé du terrain à l'intérieur d'un hexagone (collines, creux, pentes vers les drains) n'est pas donné."
+    elements: [plateforme, sol_naturel]
+    effet: genant
+    proposition: "Ondulations de quelques mètres, dans l'épaisseur de terre de 1 à 10 m des textes de 2005 à 2007 et sous la charge de 20 t/m²."
+  - id: sol-l04
+    manque: "La charpente intérieure du caisson n'est pas dimensionnée : nombre, espacement et section des poutres ou des anneaux."
+    elements: [plateforme, bordure_plateforme]
+    effet: genant
+    proposition: "Pavage triangulaire préféré par l'auteur en 2011, trois nappes de poutres courbes comme sur la coupe de 2020."
+  - id: sol-l05
+    manque: "Profondeur des lacs et nature de leurs rives."
+    elements: [reseau_fluvial]
+    effet: mineur
+    proposition: "Fond d'hexagones noyés : prendre la profondeur du fleuve, de 6 à 11 m."
+  - id: sol-l06
+    manque: "Tracé des cours d'eau secondaires qui partent de l'Euphrate et y reviennent."
+    elements: [reseau_fluvial]
+    effet: mineur
+    proposition: "Suivre les bords d'hexagones au sein d'un même biome, sans jamais atteindre l'océan."
+  - id: sol-l07
+    manque: "Aspect des bordures nord et sud : la carte les hachure en vert et orangé, sans légende, et rien ne dit si elles sont fixes, plantées ou bâties."
+    elements: [bordure, paroi_radiale]
+    effet: genant
+    proposition: "Bande de terre végétalisée de 250 m au pied des parois radiales, support possible de hautes structures (fs-4556507-016)."
+    sources: [t58487733-146, fs-4556507-016]
+  - id: sol-l08
+    manque: "Structure intérieure des reliefs et usage de leur volume creux."
+    elements: [relief]
+    effet: mineur
+    proposition: "Forêt de tubes et de câbles, d'après la description de 2011."
+    sources: [t27738732-018, sn-sol-de-l-arche-125]
+  - id: sol-l09
+    manque: "Emplacement et taille des hameaux dispersés dans les milieux naturels."
+    elements: [sol, population]
+    effet: mineur
+    proposition: "Maisons basses avec jardin, sur moins de 10 % des terres, le long du fleuve et des stations de téléphérique."
+    sources: [t47930901-014, t54418433-017]
+  - id: sol-l10
+    manque: "Période et vitesse de l'onde d'altitude."
+    elements: [ballast]
+    effet: mineur
+    proposition: "Deux cycles par jour, comme les marées terrestres qu'elle reproduit."

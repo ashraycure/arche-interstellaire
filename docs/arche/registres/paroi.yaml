@@ -1,0 +1,284 @@
+# Registre : Paroi et structure. Format : docs/projet/briefs/1.7-arbitrage.md
+domaine: paroi
+contradictions:
+  - id: paroi-c01
+    sujet: Épaisseur de la paroi sous l'océan
+    elements: [paroi, paroi_perimetrique]
+    versions:
+      - {enonce: "Environ 100 m", date: "2005-07 et 2006-02", sources: [fs-300727-015, t7640805-022]}
+      - {enonce: "50 m sur le schéma en coupe", date: "2006-03", sources: [t7798987-025]}
+      - {enonce: "60 m sous les continents, 20 m pour les flancs", date: "2006-05 à 2007-07", sources: [t8525564-022, sp-911-037]}
+      - {enonce: "25 à 30 m, comme l'océan", date: "2007-01 à 2009-02", sources: [cs-40134-034, sp-ce228-031, t17527282-031]}
+      - {enonce: "50 m", date: "2007-07 à 2022-06", sources: [sp-905-006, sp-ce56931-027, t34646183-001, t41618608-010, t66225992-002]}
+    retenu: 50 m
+    raison: Seule valeur répétée après 2009, dans six messages jusqu'en 2022, et retrouvée par un calcul en 2015. Les valeurs de 25 et 30 m se croisent avec 50 m entre 2007 et 2009 sans explication.
+    certitude: tranche
+  - id: paroi-c02
+    sujet: Dix rangs de torons ne remplissent pas 50 m
+    elements: [paroi_perimetrique, paroi_radiale, toron]
+    versions:
+      - {enonce: "Dix rangs de torons périmétriques font 40 m", date: "2008-11 et 2009-10", sources: [sp-1316-045, cs-111968-019]}
+      - {enonce: "Avec deux bandes radiales de 8 m, « plus de 50 m » ; la somme donne 56 m, 58 m avec les emboîtements réels et l'épiderme", date: "2009-10", sources: [sp-1316-054, sp-1316-052]}
+      - {enonce: "50 m de bois, sans parler des bandes radiales", date: "2013-06 à 2022-06", sources: [t41618608-010, t66225992-002]}
+    retenu: 50 m d'épaisseur totale, dix rangs périmétriques en 4-2-4, et des bandes radiales d'un toron d'épaisseur
+    raison: C'est la seule combinaison qui respecte à la fois l'épaisseur actuelle et le compte de rangs (50,3 m). Les bandes d'un toron sont celles que l'auteur dessine en 2011 et republie jusqu'en 2013. Ce choix de dessin est du projet.
+    certitude: provisoire
+  - id: paroi-c03
+    sujet: Ordre et nombre des rangs dans la paroi périmétrique
+    elements: [paroi_perimetrique, paroi_radiale]
+    versions:
+      - {enonce: "Bandes radiales près du bord extérieur, gros des torons périmétriques côté océan (coupe de 2007, non cotée)", date: "2007-02", sources: [sp-article-fr-312, sp-article-fr-313]}
+      - {enonce: "Motif 4-2-4, dix rangs", date: "2009-10", sources: [sp-1316-048, sp-1316-043]}
+      - {enonce: "De l'océan vers le vide : un rang, une bande, un rang, une bande, cinq rangs (coupe non cotée)", date: "2011-09 à 2013-09", sources: [fs-3737252-099, t32528633-018, fs-4598135-091]}
+      - {enonce: "Neuf rangs périmétriques et aucune bande (coupe non cotée)", date: "2017-07", sources: [t50363041-014, t50363041-017]}
+    retenu: Motif 4-2-4 et dix rangs
+    raison: Seul jeu chiffré, écrit d'un bloc en 2009 avec les épaisseurs. Les coupes ne sont pas cotées ; mises à l'échelle, elles ne font que 34 m et montrent donc une paroi abrégée. Toutes s'accordent sur le principe de deux bandes radiales séparées par des rangs périmétriques, sauf celle de 2017.
+    certitude: provisoire
+  - id: paroi-c04
+    sujet: Quatre mètres cinquante, rayon ou diamètre du toron
+    elements: [toron]
+    versions:
+      - {enonce: "Fibres de 4,50 m de rayon, dix rangs font 40 m", date: "2008-11 et 2009-10", sources: [cs-111968-018, sp-1316-044, sp-1316-045]}
+      - {enonce: "R = 4,5 m", date: "2010-05", sources: [t22428496-006]}
+      - {enonce: "Toron de 4,5 m de diamètre", date: "2013-09", sources: [fs-4598135-030]}
+    retenu: 4,5 m de diamètre
+    raison: Dix rangs de 4,5 m de diamètre font 39,6 m, les 40 m annoncés ; avec 4,5 m de rayon ce serait 79 m. Canal de 1,5 m et deux épaisseurs de bois de 1,5 m redonnent 4,5 m. Le pas mesuré sur les coupes de 2011 et 2017 est de 4,3 m.
+    certitude: tranche
+  - id: paroi-c05
+    sujet: Dimensions du toron dans la simulation de croissance de 2016
+    elements: [toron]
+    versions:
+      - {enonce: "Diamètre de 4,5 m, canal de 1,5 m, plus de 200 m entre deux peignes", date: "2010-05 à 2013-09", sources: [fs-4598135-030, t34629892-002, t22428496-002]}
+      - {enonce: "Fibres de 2,4 m de diamètre externe, 0,8 m de diamètre intérieur, 100 m de long au plus", date: "2016-12", sources: [t47933709-011, t47933709-010, t47933709-012]}
+    retenu: 4,5 m, canal de 1,5 m
+    raison: Les chiffres de 2016 sont les réglages d'un petit programme, présentés comme tels ; la coupe republiée en 2017 garde des torons de 4,3 m. Le rapport entre canal et toron est le même, un tiers. Un canal de 0,8 m ne permettrait plus à un plongeur de se retourner.
+    certitude: provisoire
+  - id: paroi-c06
+    sujet: Épaisseur de l'épiderme
+    elements: [epiderme]
+    versions:
+      - {enonce: "80 cm, jugés suffisants pour une étanchéité absolue", date: "2005-07 à 2009-02", sources: [t8538514-032, sp-ce228-043, t17527282-028]}
+      - {enonce: "Une couche de bitume « d'une brasse », soit environ 1,6 m", date: "2009-10", sources: [sp-1316-078]}
+      - {enonce: "50 cm, peut-être déjà trop", date: "2008-12 et 2013-06", sources: [t16931551-014, t34629892-007, t34648951-009]}
+      - {enonce: "Quelques dizaines de centimètres", date: "2015-05", sources: [t42071033-008]}
+    retenu: 50 cm
+    raison: Dernière valeur chiffrée, compatible avec la formule de 2015. Le schéma à 80 cm republié ce jour-là est qualifié de « préhistorique » par l'auteur. La brasse est une image. Les 50 cm restent toutefois l'hypothèse d'un calcul thermique.
+    certitude: provisoire
+  - id: paroi-c07
+    sujet: Torons en boucle ou en segments droits
+    elements: [toron, peigne]
+    versions:
+      - {enonce: "Torons en boucles fermées autour de cavaliers", date: "2008-11 à 2012-07", sources: [cs-111968-026, sp-1316-059, t23849272-008, fs-4097070-056]}
+      - {enonce: "Boucles abandonnées ; segments droits, et boucles seulement au niveau des fibres", date: "2013-09", sources: [fs-4598135-024, fs-4598135-029]}
+      - {enonce: "« Chaque module ou boucle de la paroi » ; « on fait repousser une nouvelle boucle »", date: "2014-11", sources: [t40103934-012, t40103934-014]}
+    retenu: Segments droits
+    raison: L'abandon de 2013 est argumenté (points de pression, vide au milieu de la boucle). Le mot boucle de 2014 semble une habitude de langage, dans un message sur les mutations.
+    certitude: tranche
+  - id: paroi-c08
+    sujet: Nombre de torons élémentaires
+    elements: [toron]
+    versions:
+      - {enonce: "2,5 millions de boucles toroniques", date: "2010-06 à 2012-07", sources: [t23108248-018, fs-3740343-035, fs-4097070-056]}
+      - {enonce: "Les cotes de 2009 et 2010 donnent 3,2 millions de segments périmétriques et 0,4 million de radiaux, soit 1,8 million de boucles à deux brins", date: "2010-05", sources: [sp-1316-043, t22428496-002, t22428496-003]}
+    retenu: 2,5 millions, valeur de l'auteur
+    raison: Même ordre de grandeur ; l'auteur n'a pas montré son calcul.
+    certitude: provisoire
+  - id: paroi-c09
+    sujet: Surface qui rayonne
+    elements: [paroi_perimetrique, epiderme]
+    versions:
+      - {enonce: "Environ 30 km² à 1 °C pour 100 GW", date: "2015-05", sources: [t42070447-009, t42070447-010]}
+      - {enonce: "314 km² à 8 °C, émissivité 0,9, pour 100 GW", date: "2011-10 à 2013-03", sources: [t33552392-005, t33552392-006, t33552392-007]}
+    retenu: 314 km²
+    raison: Faute de frappe. 100 GW sur 30 km² demanderaient 219 °C ; sur 314 km², le calcul donne bien 1 °C avec une émissivité de 1, et 8 °C avec 0,9.
+    certitude: tranche
+  - id: paroi-c10
+    sujet: Couleur du corps vu de l'espace
+    elements: [epiderme, corps]
+    versions:
+      - {enonce: "Noir, très sombre, bitume tout noir", date: "2007-06 à 2008-11", sources: [sp-867-005, cs-86270-001, t16839090-002, cs-113885-003]}
+      - {enonce: "Vert olive très sombre sur les rendus", date: "2008-04 et 2015-09", sources: [t14640506-013, pdf-t43183187-01-207]}
+      - {enonce: "Noir mat et grenu sur le rendu", date: "2016-11", sources: [fs-5744621-027]}
+    retenu: Noir mat
+    raison: Dernier rendu, d'accord avec tous les textes et avec le choix d'un corps noir. L'auteur dit noir en montrant le rendu olive, qui est donc une nuance d'éclairage ou de matière.
+    certitude: tranche
+  - id: paroi-c11
+    sujet: Masse de paroi par mètre carré
+    elements: [paroi]
+    versions:
+      - {enonce: "De l'ordre de 10 m d'eau, comme l'atmosphère terrestre", date: "2010-09", sources: [t23849272-003]}
+      - {enonce: "50 m à 0,8 de densité, soit 40 m d'eau ; 29 m avec dix rangs de torons creux", date: "2015-04", sources: [t41618608-010, t41618608-009]}
+    retenu: 40 t/m²
+    raison: Simple comparaison de l'auteur, pour dire que l'on est à l'abri du rayonnement ; elle est prudente.
+    certitude: tranche
+  - id: paroi-c12
+    sujet: Section de bois qui porte vraiment
+    elements: [paroi_perimetrique, toron]
+    versions:
+      - {enonce: "50 m de bois plein à 400 MPa ; la contrainte calculée est de 64 MPa, soit un coefficient de 6,3", date: "2015-04", sources: [t41618608-010, t44688822-003]}
+      - {enonce: "Dix rangs de torons creux de 4,5 m ne représentent que 31 m de bois ; la contrainte monte à 84 MPa, soit un coefficient de 4,7", date: "2009-10 et 2013-09", sources: [sp-1316-043, fs-4598135-030]}
+    retenu: 64 MPa avec les données de l'auteur
+    raison: L'auteur raisonne en épaisseur pleine. La marge réelle est plus faible, et la pression de l'air ajoute 10 MPa sur 50 m (16 MPa sur 31 m) ; le coefficient reste d'environ 4.
+    certitude: provisoire
+  - id: paroi-c13
+    sujet: Longueur des fibres calculée en 2006
+    elements: [toron, paroi_radiale, paroi_perimetrique]
+    versions:
+      - {enonce: "Six couches de torons de 10 m, « soit 0,45 toron par mètre »", date: "2006-05", sources: [t8465833-004, t8465833-005, t8465833-002]}
+      - {enonce: "Six couches de torons de 10 m donnent 0,6 toron par mètre ; et 1/sin 30° vaut 2, non 2/racine(3)", date: "2006-05", sources: [t8465833-014]}
+    retenu: Sans effet sur l'arche actuelle ; 860 000 km recalculés avec les torons de 4,5 m
+    raison: Deux erreurs dans le calcul d'une version remplacée. La masse de 18 Gt qui en découle est cohérente avec la longueur écrite.
+    certitude: tranche
+  - id: paroi-c14
+    sujet: Contrainte dans un disque de titane, première version
+    elements: [paroi]
+    versions:
+      - {enonce: "770 MPa pour un alliage de titane tournant à 1 g", date: "2005-07", sources: [fs-299666-021]}
+      - {enonce: "Avec le rayon de 25 km alors retenu, la formule écrite donne environ 370 MPa ; 770 MPa correspondent à 50 km", date: "2005-07", sources: [fs-299666-021, fs-299666-018]}
+    retenu: Sans effet sur l'arche actuelle
+    raison: Diamètre pris pour le rayon, comme dans geometrie-c08. L'argument contre le métal ne repose pas sur ce seul chiffre.
+    certitude: tranche
+  - id: paroi-c15
+    sujet: Nombre de rangs dans les parois radiales
+    elements: [paroi_radiale]
+    versions:
+      - {enonce: "2 x 3 couches, dessinées", date: "2008-06", sources: [sp-1247-007, sp-ce56931-031, sp-1247-016]}
+      - {enonce: "Deux épaisseurs de deux couches, 8 m chacune, 45 m avec le vide", date: "2009-10", sources: [sp-1316-049, sp-1316-051, sp-1316-052, sp-1316-053]}
+    retenu: Deux rangs par épaisseur
+    raison: Déclaration la plus récente, et les 8 m tombent juste avec deux rangs de 4,5 m emboîtés (8,4 m). La somme 8 + 30 + 8 fait 46 m, arrondie à 45. Le dessin de 2008 n'a jamais été refait.
+    certitude: tranche
+  - id: paroi-c16
+    sujet: Pression de la vapeur dans l'interparoi
+    elements: [interparoi]
+    versions:
+      - {enonce: "0,2 bar", date: "2007-08", sources: [fs-1239244-003]}
+      - {enonce: "0,02 bar, saturation à 20 °C", date: "2007-05 à 2012-06", sources: [sp-722-026, sp-1247-013, t30748051-052]}
+    retenu: 0,02 bar
+    raison: La vapeur d'eau sature à 0,023 bar à 20 °C ; 0,2 bar est une faute de frappe.
+    certitude: tranche
+  - id: paroi-c17
+    sujet: Écart entre les peignes
+    elements: [peigne]
+    versions:
+      - {enonce: "60 peignes sur le tour, tous les 500 à 520 m ; 24 étages sur les parois radiales, soit environ 240 m", date: "2007-02 à 2009-10", sources: [sp-292-075, sp-1316-057, sp-1316-060, sp-1316-082]}
+      - {enonce: "220 m sur la paroi périmétrique, 375 m sur les parois radiales, moins chargées", date: "2010-05", sources: [t22428496-002, t22428496-003, t22428496-004]}
+    retenu: 220 m et 375 m, soit 144 peignes sur le tour et 15 étages sur chaque fond
+    raison: Déclaration la plus récente, reprise de 2010 à 2012 par les 100 m de trajet jusqu'à un peigne. Le rapport entre les deux parois s'inverse sans que l'auteur le relève.
+    certitude: tranche
+  - id: paroi-c18
+    sujet: L'eau peut-elle passer d'un toron à l'autre ?
+    elements: [toron, peigne]
+    versions:
+      - {enonce: "Normalement non, mais des vannes commandées, dans les peignes, peuvent la laisser passer d'un faisceau à l'autre ; l'eau est la seule chose qui puisse circuler d'un toron à l'autre", date: "2008-12 et 2010-09", sources: [t16918106-036, t16918106-037, t23849272-010]}
+      - {enonce: "Chaque toron a sa propre alimentation ; l'eau ne passe jamais d'un toron à l'autre", date: "2013-09 et 2016-02", sources: [fs-4598135-015, t44691368-002, t44691368-008]}
+    retenu: Circuits séparés, sans passage
+    raison: Déclaration la plus récente, répétée et motivée par la crainte des épidémies. L'auteur ne dit pas explicitement que les vannes disparaissent.
+    certitude: tranche
+  - id: paroi-c19
+    sujet: Un seul clone ou plusieurs souches
+    elements: [paroi, toron]
+    versions:
+      - {enonce: "Un clone unique est écarté, trop vulnérable ; des populations génétiquement distinctes sont réparties dans chaque toron", date: "2007-01", sources: [t10503624-023, t10503624-024, sp-292-031]}
+      - {enonce: "« L'arche est un clone végétatif : elle ne forme ni fleur ni graine »", date: "2014-11", sources: [t40103934-011]}
+    retenu: Multiplication sans fleur ni graine, à partir de plusieurs souches
+    raison: En 2014, l'auteur parle du mode de reproduction, pour dire qu'une mutation ne se répand pas. Il ne revient pas sur la diversité voulue en 2007, seule réponse argumentée à la question.
+    certitude: provisoire
+questions:
+  - id: paroi-q01
+    question: Comment sont rangées les couches de la paroi sous l'océan ? Combien de rangs de torons périmétriques, et où passent les torons radiaux ?
+    elements: [paroi_perimetrique, paroi_radiale, toron]
+    pourquoi: Fixe la coupe éclatée de la paroi. Sans réponse, dix rangs en 4-2-4 séparés par deux bandes radiales, 50 m en tout.
+    pour: auteur
+    options: ["4-2-4, comme écrit en 2009", "1-1-5 ou davantage à l'extérieur, comme dessiné en 2011", "neuf rangs sans torons radiaux, comme dessiné en 2017"]
+    sources: [sp-1316-048, fs-3737252-099, t50363041-014]
+  - id: paroi-q02
+    question: Les torons radiaux courent-ils sous l'océan sur toute la longueur du corps, ou s'arrêtent-ils à quelque distance des fonds ?
+    elements: [paroi_radiale, paroi_perimetrique]
+    pourquoi: Change la coupe du milieu du corps, et ajoute environ 1,8 Gt s'ils vont d'un fond à l'autre. La coupe de 2007 les prolonge jusqu'au bord du dessin ; celle de 2017 n'en montre pas. À défaut, on les fait courir partout.
+    pour: auteur
+    options: ["d'un fond à l'autre", "sur une bande près de chaque fond"]
+    sources: [sp-article-fr-312, t32528633-005, t50363041-014]
+  - id: paroi-q03
+    question: Un toron fait-il toujours 4,5 m de diamètre, ou 2,4 m comme dans la simulation de croissance de 2016 ? Et quelle est sa longueur, 100 ou 220 m ?
+    elements: [toron, peigne]
+    pourquoi: Taille des bourrelets visibles sur la coque, nombre de rangs dans 50 m, nombre de peignes. À défaut, 4,5 m et 220 m.
+    pour: auteur
+    sources: [fs-4598135-030, t47933709-011, t47933709-012, t22428496-002]
+  - id: paroi-q04
+    question: Le calcul de la tension des parois annoncé en août 2019 peut-il être retrouvé ? Quelle contrainte et quelle épaisseur donne-t-il ?
+    elements: [paroi, paroi_perimetrique]
+    pourquoi: L'auteur dit y être « enfin parvenu » et que cette tension dimensionne toute la masse. Aucun résultat n'est publié. À défaut, on affiche notre recalcul de 64 MPa sur les données de 2015.
+    pour: auteur
+    sources: [t57292985-002]
+  - id: paroi-q05
+    question: Que devient le nombre de torons radiaux entre le col et le sol, où le tour est dix fois plus grand ?
+    elements: [paroi_radiale, toron, peigne]
+    pourquoi: Des torons de diamètre constant ne peuvent couvrir les deux. L'auteur envisage en 2008 plus de couches au centre qu'au bord, mais ne donne que deux rangs. À défaut, deux rangs partout, et de nouveaux torons insérés à chaque étage de peignes.
+    pour: auteur
+    options: ["plus de rangs près du col", "torons ajoutés à chaque peigne", "torons plus fins près du col"]
+    sources: [cs-113926-002, cs-113926-004, cs-40031-020]
+  - id: paroi-q06
+    question: Quelle épaisseur a l'épiderme, 50 cm ou 80 cm ?
+    elements: [epiderme]
+    pourquoi: Peu visible sur la représentation, mais l'épaisseur commande l'évacuation de la chaleur. À défaut, 50 cm.
+    pour: auteur
+    sources: [t34648951-009, t17527282-028, t42071033-008]
+  - id: paroi-q07
+    question: Faut-il montrer dans l'application les bourrelets de la coque, larges de 4,5 m, ou un simple cylindre noir ?
+    elements: [epiderme, toron]
+    pourquoi: Sur dix kilomètres, 2220 bourrelets sont invisibles de loin et coûteux de près. Un relief simulé par la matière, remplacé par la géométrie à courte distance, suffirait.
+    pour: projet
+    options: ["matière striée, puis géométrie de près", "cylindre lisse"]
+    sources: [fs-4598135-097, t42071033-037]
+    reponse: "Matière striée de loin, vrais bourrelets de près."
+    date_reponse: "2027-01-01"
+  - id: paroi-q08
+    question: La coque pousse-t-elle à partir d'une seule souche, ou de plusieurs souches génétiquement différentes ?
+    elements: [paroi, toron]
+    pourquoi: Sans effet sur le dessin, mais décide de la réponse aux maladies. À défaut, plusieurs souches.
+    pour: auteur
+    options: ["plusieurs souches mêlées, comme en 2007", "un seul clone, comme écrit en 2014"]
+    sources: [t10503624-024, t40103934-011]
+lacunes:
+  - id: paroi-l01
+    manque: Rien ne dit ce qui sépare l'eau salée de l'océan de la première couche de torons. Les vieux schémas dessinent une fine couche grise sans légende, les coupes récentes rien.
+    elements: [paroi_perimetrique, ocean]
+    effet: genant
+    proposition: Prolonger le latex noir qui enrobe chaque toron en une pellicule continue au fond de l'océan, sans épaisseur propre.
+    sources: [t7798987-029, t42071033-029, fs-4598135-090]
+  - id: paroi-l02
+    manque: Le raccord entre les fonds et le cylindre n'est montré que par un dessin de 2007, non coté.
+    elements: [paroi_radiale, paroi_perimetrique]
+    effet: genant
+    proposition: "Suivre ce dessin : les deux épaisseurs du fond s'arrondissent dans l'angle et se prolongent sous l'océan en deux bandes ; les torons périmétriques remplissent le coin et remontent un peu entre elles. Arrondi de 40 m pour l'épaisseur externe et de 35 m pour l'interne, d'après les proportions du dessin ; les quatre rangs extérieurs s'arrêtent où commence l'arrondi. Lèvre selon corps.profil_fond."
+    sources: [sp-article-fr-312, cs-17994-011, sp-1316-047]
+  - id: paroi-l03
+    manque: Rien ne dit ce qui tient les deux épaisseurs d'une paroi radiale à 30 m l'une de l'autre, ni si l'on voit des entretoises.
+    elements: [interparoi, paroi_radiale]
+    effet: genant
+    proposition: Faire traverser le vide par les peignes, à chacun des 15 étages, puisqu'on y circule et qu'ils cloisonnent la paroi.
+    sources: [t16918106-043, fs-4598135-039]
+  - id: paroi-l04
+    manque: Forme, épaisseur et relief des peignes ne sont pas donnés ; seuls des schémas de travail en montrent le principe.
+    elements: [peigne]
+    effet: genant
+    proposition: Mur creux de carbone de toute l'épaisseur de la paroi, épais d'un toron (4,5 m), parcouru par une galerie de 2 m à chaque rang, garni de 27 cavaliers par toron.
+    sources: [fs-4598135-039, t16920902-026, fs-4598135-072]
+  - id: paroi-l05
+    manque: Les torons de la paroi axiale n'ont ni épaisseur ni nombre de rangs.
+    elements: [paroi_axiale]
+    effet: mineur
+    proposition: "Même composition que les parois radiales, dont elle prolonge les deux épaisseurs (coupe fs-3934122-02.png) : 46 m, de 500 à 546 m de l'axe."
+    sources: [fs-4595042-042, sp-292-054]
+  - id: paroi-l06
+    manque: L'aspect des parois radiales vues de l'intérieur n'est pas décrit, sinon par le voile opaque bleu qui les couvre.
+    elements: [paroi_radiale]
+    effet: mineur
+    proposition: Montrer le voile (domaine climat) ; derrière lui, bois brun humide à torons rayonnants, noirci de latex.
+    sources: [t58487733-012, t58487733-013, t43299857-022]
+  - id: paroi-l07
+    manque: Dimensions et mécanisme du grand sas du col ne sont pas donnés.
+    elements: [sas]
+    effet: mineur
+    proposition: Le dimensionner sur la plus grande largeur d'une plate-forme, 960 m, ce que la circonférence du col (3140 m) permet.
+    sources: [fs-5744626-047]

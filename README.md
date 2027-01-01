@@ -15,14 +15,14 @@ Il avance en deux temps :
 
 ## Où en est-on
 
-Le projet démarre. L'état courant est tenu dans [`docs/projet/ETAT.md`](docs/projet/ETAT.md).
+La documentation technique est écrite : commencer par la [vue d'ensemble](docs/arche/01-vue-d-ensemble.md). Elle attend sa relecture avant le début de l'application 3D. L'état courant est tenu dans [`docs/projet/ETAT.md`](docs/projet/ETAT.md).
 
 ## Contenu du dépôt
 
 | Dossier | Contenu |
 |---|---|
 | `docs/projet/` | cahier des charges, plan, décisions, état d'avancement |
-| `docs/arche/` | documentation technique de l'arche (à venir) |
+| [`docs/arche/`](docs/arche/README.md) | documentation technique de l'arche : vingt documents, paramètres, glossaire |
 | `sources/` | archive du fil et de ses médias, et ce qui en est extrait |
 | `outils/` | scripts de collecte, d'extraction et de calcul |
 | `app/` | application web 3D (à venir) |

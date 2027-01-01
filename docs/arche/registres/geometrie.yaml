@@ -1,0 +1,219 @@
+# Registre : Géométrie, dimensions, rotation et gravité. Format : docs/projet/briefs/1.7-arbitrage.md
+domaine: geometrie
+contradictions:
+  - id: geometrie-c01
+    sujet: Longueur hors tout, cote et tracé
+    elements: [arche, mat]
+    versions:
+      - {enonce: "24 000 m, deux mâts de 12 km ; le tracé donne 24 900 m", date: "2011-10 à 2013-03", sources: [fs-3737252-037, t33552392-024]}
+      - {enonce: "18 000 m, un mât unique qui s'arrête juste devant le corps ; le tracé donne 18 100 m", date: "2013-09", sources: [fs-4595978-010, fs-4597112-010]}
+      - {enonce: "18 000 m écrits, mais mât de nouveau en deux fuseaux et bouclier carburant de 5100 m devant le corps ; le tracé donne 25 000 m", date: "2015-05 à 2026-05", sources: [t42071033-046, t55774363-022, t55774363-055, t74653641-098]}
+    retenu: 18 000 m conservés comme cote de l'auteur, 25 000 m pour dessiner
+    raison: Les cotes du même plan imposent 5196 + 10 000 + 5100 = 20 300 m entre la corolle et l'avant du bouclier carburant, sans compter les pointes du mât. Les 18 000 m étaient justes en 2013 et n'ont pas été remis à jour quand le mât avant et le bouclier long sont revenus.
+    certitude: provisoire
+  - id: geometrie-c02
+    sujet: Cotes R, r et b du plan de 2013
+    elements: [corps, moyeu, paroi_radiale]
+    versions:
+      - {enonce: "R = 5000 m, r = 3650 m, b = 1400 m, soit b/2 + r = 4350 m ; il manque 650 m", date: "2013-09", sources: [fs-4597112-019, fs-4597112-020, fs-4597112-017]}
+      - {enonce: "R = 5000 m, r = 4550 m, b = 1000 m", date: "2011-10 puis 2015-05", sources: [t42071033-049, t42071033-050, t42071033-057, fs-3737252-054]}
+    retenu: R = 5000 m, r = 4550 m, b = 1000 m
+    raison: Le plan de 2015 revient au jeu de 2011, seul cohérent avec un Moyeu de 450 m de rayon. En 2013, r aurait dû valoir 4300 m ; la valeur 0,14 g confirme que b = 1400 m est bien un diamètre (0,14 x 5000 = 700 m).
+    certitude: tranche
+  - id: geometrie-c03
+    sujet: Rayon du col axial du corps
+    elements: [corps, moyeu]
+    versions:
+      - {enonce: "500 m, moitié de la cote b = 1000 m", date: "2015-05", sources: [t42071033-057]}
+      - {enonce: "450 m, soit R moins r, qui est aussi le rayon extérieur du Moyeu", date: "2015-05 et 2019-07", sources: [t42071033-050, t57003057-005]}
+      - {enonce: "364 m, mesuré sur les plans de 2015 et 2019", date: "2015-05 et 2019-02", sources: [t42071033-056, t55774363-034]}
+    retenu: Col de 500 m de rayon côté axe et d'environ 546 m côté air, Moyeu de 450 m de rayon extérieur
+    raison: Seule lecture où les trois cotes tiennent ensemble et où il reste un vide entre le Moyeu et le corps, comme l'auteur le dit (t44357407-047). Le tracé, plus étroit, n'est pas coté.
+    certitude: provisoire
+  - id: geometrie-c04
+    sujet: Volume du corps et surface des fonds, cotes et tracé
+    elements: [corps, paroi_radiale]
+    versions:
+      - {enonce: "Volume de 610 km³, 92 km² par fond", date: "2011-10 à 2019-02", sources: [t55774363-032, t55774363-029, t42071033-054, fs-3737252-056]}
+      - {enonce: "Fonds dessinés bombés vers l'intérieur ; intégration du profil : 510 km³ et 110 km² par fond", date: "2015-05 et 2019-02", sources: [t42071033-055, t55774363-027]}
+    retenu: 610 km³ et 92 km² comme valeurs de l'auteur ; le profil dessiné pour la représentation
+    raison: Les deux cotes sont celles de fonds coniques droits (602 km³ et 94 km² pour des troncs de cône de 5000 à 500 m sur 3100 m). La courbure du dessin n'a pas été reportée dans le calcul ; l'écart est de 16 à 20 %.
+    certitude: tranche
+  - id: geometrie-c05
+    sujet: Sens de courbure des fonds rentrants
+    elements: [paroi_radiale, corps]
+    versions:
+      - {enonce: "Flancs presque droits, très légèrement bombés vers l'espace, coins arrondis", date: "2005-11", sources: [fs-422654-006, sp-1091-043]}
+      - {enonce: "Flancs bombés vers l'intérieur du corps, raides au col et presque parallèles au sol près du bord", date: "2006-06 à 2019-02", sources: [t8718923-010, t8719593-026, t42071033-055, t55774363-027]}
+    retenu: Bombés vers l'intérieur du corps, donc creux vus de l'espace
+    raison: Évolution du dessin et non erreur de lecture. Vérifié en mesurant les deux images. Le passage coïncide avec l'idée de flancs qui retombent en chaînette sous la force centrifuge (juin 2006), que l'auteur n'annonce pas comme un changement.
+    certitude: tranche
+  - id: geometrie-c06
+    sujet: Longueur du Moyeu, 3800 m ou 3000 m
+    elements: [moyeu, corps]
+    versions:
+      - {enonce: "3800 m, cote centrale des plans, que les fiches rattachent au moyeu", date: "2013-09 à 2019-02", sources: [fs-4597112-018, t42071033-058, t55774363-033]}
+      - {enonce: "Tube de 3000 m de long, 450 m de rayon extérieur, 250 m de rayon intérieur", date: "2019-07", sources: [t57003057-004, t57003057-005, t57003057-006]}
+    retenu: 3800 m pour le col du corps, 3000 m pour le Moyeu qui y est logé
+    raison: La cote de 3800 m n'est pas nommée sur les plans. Le mot moyeu désigne tantôt le tunnel axial, tantôt le tube habité ; les deux longueurs sont compatibles.
+    certitude: tranche
+  - id: geometrie-c07
+    sujet: Surface développée du Moyeu
+    elements: [moyeu]
+    versions:
+      - {enonce: "100 km² pour 20 niveaux de 1270 m de long et 350 m de diamètre extérieur ; ces données donnent moins de 28 km²", date: "2009-02", sources: [t17424164-014, t17424164-012, t17424164-013]}
+      - {enonce: "30 km² sur 25 niveaux", date: "2010-10", sources: [fs-3230222-002, fs-3230222-003]}
+      - {enonce: "100 km² sur 20 niveaux, 1700 m de long, 700 m de diamètre ; ces données donnent moins de 75 km²", date: "2010-12", sources: [fs-3338405-017, fs-3338405-018, fs-3338405-015, fs-3338405-016]}
+    retenu: 100 km² en ordre de grandeur
+    raison: Dernière déclaration, et seule compatible avec les dimensions de 2019, qui donnent 132 km² pour 20 niveaux de 10 m.
+    certitude: provisoire
+  - id: geometrie-c08
+    sujet: Période de rotation de la première version
+    elements: [corps]
+    versions:
+      - {enonce: "448 s par tour", date: "2007-11 et 2019-11", sources: [sp-1063-015, t58053251-013]}
+      - {enonce: "Cylindre de 50 km de diamètre, à 1 g au plancher ; la période serait de 317 s", date: "2005-07", sources: [fs-299666-016, fs-299666-015]}
+    retenu: Sans effet sur l'arche actuelle ; les 448 s correspondent à un rayon de 50 km
+    raison: "2 pi racine(R/g) donne 317 s pour R = 25 km et 449 s pour R = 50 km : le diamètre a été pris pour le rayon. Les 174 s des versions 2 et 3 sont justes pour R = 7,5 km."
+    certitude: tranche
+  - id: geometrie-c09
+    sujet: Écart dû à Coriolis lors d'un saut de 5 m
+    elements: [corps]
+    versions:
+      - {enonce: "Écart de vitesse de 4e-5 m/s et écart au point visé de 40 microns", date: "2006-02", sources: [t7647180-027, t7647180-029]}
+      - {enonce: "Avec w h = 0,22 m/s et une chute de 1 s, l'écart est de l'ordre de 0,1 à 0,2 m", date: "2006-02", sources: [t7647180-026, t7647180-028]}
+    retenu: L'effet est faible, mais de l'ordre du décimètre et non du micron
+    raison: La division de w h par le rayon n'a pas lieu d'être. Le raisonnement qualitatif de l'auteur (effet faible à l'échelle animale, t7647180-025) reste juste.
+    certitude: tranche
+  - id: geometrie-c10
+    sujet: Pesanteur propre de l'arche et vitesse de satellisation
+    elements: [arche]
+    versions:
+      - {enonce: "Un millionième de g", date: "2007-02 à 2018-06", sources: [t53525291-053, sp-article-fr-361]}
+      - {enonce: "3e-5 au maximum, pour 45 Gt à 10 km ; juste si l'unité est le m/s²", date: "2007-04", sources: [sp-692-040]}
+      - {enonce: "20 km/h suffisent pour se satelliser", date: "2006-02 et 2009-02", sources: [t7643861-036, t17421340-022]}
+    retenu: Ordre de grandeur de l'auteur conservé, 1e-6 g
+    raison: "G M / d² pour 400 Gt à 10 km donne 2,7e-4 m/s², soit 3e-5 g au départ, et 1e-6 g pour les 20 Gt du corps seul. La vitesse de satellisation serait de 1,6 m/s (6 km/h) au départ. Sans effet sur la représentation."
+    certitude: provisoire
+  - id: geometrie-c11
+    sujet: Force limite de flambage du cylindre
+    elements: [corps]
+    versions:
+      - {enonce: "5,7e16 N, 6 ordres de grandeur au-dessus de la poussée", date: "2007-07", sources: [sp-905-008, sp-905-009]}
+      - {enonce: "Les données écrites donnent 4,8e15 N, et le diamètre y est pris à 5000 m au lieu de 10 000 m", date: "2007-07", sources: [sp-905-004, sp-905-005, sp-905-007]}
+    retenu: Aucune valeur retenue comme paramètre
+    raison: Résultat non reproductible et rayon confondu avec le diamètre. La conclusion (large marge) n'est pas remise en cause.
+    certitude: tranche
+  - id: geometrie-c12
+    sujet: Raccourcissement de 2013
+    elements: [arche, mat]
+    versions:
+      - {enonce: "L'arche est raccourcie de 5 km", date: "2013-09", sources: [fs-4595978-011]}
+      - {enonce: "Le mât passe de 2 x 12 = 24 km à 18 km, soit 6 km de moins", date: "2013-09", sources: [fs-4595978-010]}
+    retenu: 6 km, sans objet aujourd'hui
+    raison: Arrondi dans le texte ; de plus le mât est redessiné à sa longueur d'avant dès 2015.
+    certitude: tranche
+  - id: geometrie-c13
+    sujet: Déviation d'un ballon par la rotation
+    elements: [corps]
+    versions:
+      - {enonce: "À peine quelques millimètres sur une trajectoire de quelques dizaines de mètres", date: "2006-06", sources: [fs-671701-006]}
+      - {enonce: "Avec la vitesse angulaire de l'auteur, 0,044 rad/s, un tir à 20 m/s sur 30 m dans le sens de la rotation ou contre lui dévie d'environ 2 m en hauteur", date: "2006-06", sources: [t8818089-005, fs-671701-005]}
+    retenu: L'effet est sensible, de l'ordre du mètre pour un tir tendu autour de l'arche
+    raison: "Accélération de Coriolis 2 x 0,044 x 20 = 1,8 m/s², soit 18 % de la pesanteur, pendant 1,5 s : ½ x 1,8 x 1,5² = 2 m. Un tir parallèle à l'axe n'est dévié que par sa vitesse verticale. Le sens décrit par l'auteur est juste."
+    certitude: tranche
+questions:
+  - id: geometrie-q01
+    question: La longueur hors tout de 18 000 m, encore écrite en 2026, est-elle un reste du plan à mât unique de 2013 ? Le mât actuel fait-il environ 25 km ?
+    elements: [arche, mat]
+    pourquoi: Fixe la longueur du mât et la position de la sphère des métaux et des haubans. Sans réponse, on dessine 25 000 m, comme sur les plans, et on signale l'écart avec la cote.
+    pour: auteur
+    options: ["25 km, comme dessiné", "24 km, deux mâts de 12 km", "18 km, et le dessin est à refaire"]
+    sources: [t55774363-022, t55774363-055, t74653641-098]
+  - id: geometrie-q02
+    question: Dans quel sens le corps tourne-t-il, vu de la poupe ?
+    elements: [corps]
+    pourquoi: Sens de l'animation, et position de l'est et de l'ouest sur les cartes de l'intérieur. Les coupes montrent une flèche antihoraire sans dire de quel bout on regarde. Le schéma climatique de 2020 et la carte conduisent à un sens antihoraire vu de poupe, le sol avançant vers l'est.
+    pour: auteur
+    sources: [fs-1797770-027, fs-5744623-012, fs-3737252-116]
+  - id: geometrie-q03
+    question: Le rayon de 5000 m est-il celui de la face extérieure de la paroi ou celui du sol ?
+    elements: [corps, sol, paroi_perimetrique]
+    pourquoi: L'empilement paroi, océan et plates-formes se loge en dedans ou en dehors de 5000 m. Les plans disent rayon extérieur, les calculs de pesanteur prennent 5000 m au sol. L'écart est de 2 à 3 %, visible seulement de près.
+    pour: projet
+    options: ["5000 m à la face extérieure, comme sur les plans", "5000 m au niveau du sol"]
+    sources: [t42071033-049, t10099649-002]
+    reponse: "5000 m à la face extérieure de la paroi, comme sur les plans."
+    date_reponse: "2027-01-01"
+  - id: geometrie-q04
+    question: Faut-il dessiner les fonds bombés des plans, qui donnent 510 km³, ou des fonds coniques, qui donnent les 610 km³ écrits ?
+    elements: [corps, paroi_radiale]
+    pourquoi: Forme la plus visible de l'intérieur. Le choix par défaut est le dessin, constant depuis 2006, en affichant 610 km³ comme valeur de l'auteur.
+    pour: projet
+    options: ["fonds bombés, comme dessinés", "fonds coniques"]
+    sources: [t55774363-027, t55774363-032]
+    reponse: "Fonds bombés, comme dessinés ; les 610 km³ restent affichés comme valeur de l'auteur, avec l'écart signalé."
+    date_reponse: "2027-01-01"
+  - id: geometrie-q05
+    question: Quelle largeur a le vide entre le Moyeu et le corps, et par quoi le Moyeu est-il tenu et relié au corps ?
+    elements: [moyeu, corps]
+    pourquoi: Raccord visible depuis l'intérieur comme depuis le mât, et passage des habitants entre le Moyeu et le sol. Sans réponse, vide de 50 m et liaisons à inventer.
+    pour: auteur
+    sources: [fs-5744626-046, fs-3934122-042, fs-3934122-043]
+  - id: geometrie-q06
+    question: Les rectangles turquoise de 1170 m dessinés autour du mât en 2019 sont-ils le Moyeu, et faut-il les porter aux 3000 m donnés cinq mois plus tard ?
+    elements: [moyeu]
+    pourquoi: Taille du Moyeu sur la coupe. Le texte de 2019-07 étant plus récent et plus précis, on dessine 3000 m.
+    pour: auteur
+    sources: [t55774363-036, t57003057-004]
+  - id: geometrie-q07
+    question: "Quelles pièces reculer pour laisser un jeu entre le corps, qui tourne, et ses voisines fixes ?"
+    elements: [corps, corolle, bouclier_eau, bouclier_carburant]
+    pourquoi: "Le jeu n'est pas coté. Les plans montrent environ 200 m derrière le corps et 150 m devant."
+    pour: projet
+    options: ["les pièces fixes", "le corps, raccourci d'environ 350 m"]
+    reponse: "Les pièces fixes : corolle et bouclier d'eau reculés de 200 m, glace avancée de 150 m ; le corps garde ses 10 000 m."
+    date_reponse: "2027-01-01"
+  - id: geometrie-q08
+    question: "Le trait des fonds, sur le plan de l'auteur, est-il la face côté espace ou la face côté habitants de leur paroi de 46 m ?"
+    elements: [paroi_radiale, corps]
+    pourquoi: "Le plan ne trace qu'un trait. Sur la longueur du cylindre, le même trait marque la face extérieure."
+    pour: projet
+    options: ["face côté espace", "face côté habitants"]
+    reponse: "Face côté espace : la paroi s'épaissit vers les habitants."
+    date_reponse: "2027-01-01"
+lacunes:
+  - id: geometrie-l01
+    manque: Le profil des fonds rentrants n'a aucune cote intermédiaire. L'auteur en nomme la loi, chaînette en 2006 puis corde à sauter en 2013 et 2019, sans en donner les paramètres.
+    elements: [paroi_radiale, corps]
+    effet: genant
+    proposition: Profil relevé en quinze points sur le plan de 2019 (corps.profil_fond), recoupé en deux points sur celui de 2015, à 40 m près.
+  - id: geometrie-l02
+    manque: Aucun plan de l'extérieur n'a suivi l'annonce de janvier 2020 (« faut que je redessine »).
+    elements: [arche]
+    effet: genant
+    proposition: S'en tenir au plan de 2019, dont un morceau est republié sans réserve en mai 2026.
+    sources: [t58487130-002]
+  - id: geometrie-l03
+    manque: Les jeux entre pièces voisines (corolle, bouclier d'eau, corps, bouclier carburant) ne sont pas cotés.
+    elements: [arche]
+    effet: mineur
+    proposition: Le corps ne bouge pas. La corolle et le bouclier d'eau reculent ensemble de 200 m vers la poupe (plan de 2015), la glace avance d'un bloc de 150 m vers la proue (plan de 2019). Mât et sphère des métaux restent en place. En A3, mêmes jeux, de l'autre côté.
+  - id: geometrie-l04
+    manque: La forme du bouclier carburant en A2, B et A3 n'est cotée nulle part.
+    elements: [bouclier_carburant]
+    effet: mineur
+    proposition: "Forme à chaque date calculée par la masse restante : bouclier_carburant.courbe_usure et bouclier_carburant.loi_usure ; disques de 840 m au début de A2 et de 240 m en vol libre, à bord biseauté de 11°. Le dessin en montre 1100 et 300."
+    sources: [t74653641-051, t74653641-067]
+  - id: geometrie-l05
+    manque: On ne sait pas comment sont fermés les deux bouts du col et ceux du Moyeu, ni quelle pièce sépare l'atmosphère du corps du vide de l'axe.
+    elements: [moyeu, corps, paroi_radiale]
+    effet: genant
+    proposition: Prolonger la paroi des fonds par la paroi cylindrique du col, comme sur la coupe de la région de l'axe (fs-3934122-02.png), et fermer le Moyeu par deux cloisons annulaires.
+    sources: [fs-3934122-028, fs-3934122-042]
+  - id: geometrie-l06
+    manque: La déformation du corps sous l'accélération n'a pas été calculée. En 2013, l'auteur l'estime à plusieurs dizaines de mètres dans le profil du cylindre (juin), puis à quelques mètres à l'attache du Moyeu (septembre), pour 4 mm/s² au plus.
+    elements: [corps, moyeu]
+    effet: mineur
+    proposition: L'ignorer dans la représentation ; l'accélération ne dépasse plus 0,28 mm/s², quatorze fois moins qu'alors.
+    sources: [fs-4537064-057, fs-4598135-052, fs-4598135-053]

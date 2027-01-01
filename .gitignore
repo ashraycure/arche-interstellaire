@@ -28,3 +28,6 @@ sources/analyses/pdf/lots/
 # Passages bruts recopiés par outils/analyse/controler_couverture_faits.py : reconstructibles, non publiés
 sources/faits/couverture.jsonl
 sources/faits/couverture.md
+
+# Reconstructible par outils/documentation/preparer_dossiers.py
+sources/arbitrage/dossiers/

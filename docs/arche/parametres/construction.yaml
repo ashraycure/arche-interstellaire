@@ -1,0 +1,1544 @@
+# Paramètres : construction, croissance et précurseurs. Format : docs/projet/briefs/1.7-arbitrage.md
+domaine: construction
+parametres:
+
+  # ───────────── Chantier : le lieu ─────────────
+  - id: chantier.lieu
+    nom: lieu de la construction
+    element: chantier
+    valeur: "orbite stationnaire autour d'un astéroïde troyen glacé, à la distance de Jupiter"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2025-02"
+    sources: [t72340518-013, t67018762-018, t63147938-005, t55773735-005, t40316845-005]
+    visuel: true
+    note: "L'arche ne quitte pas ce lieu avant le Départ. La conduite rend inutile tout transport de glace vers l'orbite terrestre."
+    historique:
+      - {valeur: "points de Lagrange L4 ou L5 du système Terre-Soleil", unite: "", date: "2005-08", sources: [fs-322771-005], note: "envisagé, avec Cruithne pour port d'attache"}
+      - {valeur: "orbite à 1 UA du Soleil, glaces désorbitées depuis Jupiter", unite: "", date: "2009-02 à 2012-08", sources: [t17457282-001, sn-arche-de-gilgamesh-049], note: "abandonné en décembre 2014 (t40316845-003, -004)"}
+  - id: chantier.distance_soleil
+    nom: distance du chantier au Soleil
+    element: chantier
+    valeur: 5.2
+    unite: UA
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2015-04"
+    sources: [t41631265-007]
+    note: "Donnée comme exemple pour un Troyen. Le Soleil y éclaire 27 fois moins qu'à la Terre."
+    historique:
+      - {valeur: 1, unite: UA, date: "2009-02 à 2012-08", sources: [fs-2502618-002, sn-arche-de-gilgamesh-049]}
+  - id: chantier.duree_trajet_terre
+    nom: durée du trajet entre la Terre et le chantier
+    element: chantier
+    valeur: 1
+    unite: an
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2021-06"
+    sources: [t63147938-006]
+    historique:
+      - {valeur: 6, unite: mois, date: "2009-02 à 2012-08", sources: [cs-122543-021, sn-arche-de-gilgamesh-111], note: "navettes minières de 12 personnes, missions d'un an et demi au plus"}
+  - id: chantier.asteroide_exemple
+    nom: astéroïde pris en exemple
+    element: asteroide
+    valeur: "911 Agamemnon"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t56999334-002, t56999334-006, t56999334-007]
+    visuel: true
+    note: "Cas d'école, pas un choix définitif. Le schéma de 2022 garde son rayon et sa masse sans le nommer."
+    historique:
+      - {valeur: "Cruithne", unite: "", date: "2005-08 à 2006-10", sources: [fs-322771-006, t9817991-019], note: "envisagé comme port d'attache et première source"}
+      - {valeur: "Patroclus et Menoetius, système double", unite: "", date: "2009-02 à 2012-08", sources: [t17640767-018, sn-arche-de-gilgamesh-141], note: "cas d'école"}
+  - id: chantier.asteroide_forme
+    nom: aspect de l'astéroïde
+    element: asteroide
+    valeur: "corps irrégulier et renflé, en forme de patate, tournant sur lui-même"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2022-10"
+    sources: [t67018762-009, t67018762-010, t47926169-022]
+    visuel: true
+  - id: chantier.asteroide_rayon
+    nom: rayon de l'astéroïde
+    element: asteroide
+    valeur: 65
+    unite: km
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2022-10"
+    sources: [t67018762-007, t56999334-006]
+    visuel: true
+    historique:
+      - {valeur: 60, unite: km, date: "2009-02 à 2012-08", sources: [t17640767-020, sn-arche-de-gilgamesh-142], note: "chacun des deux corps de Patroclus-Menoetius"}
+      - {valeur: 15, unite: km, date: "2015-09 à 2016-12", sources: [pdf-t43183187-01-067, t47926169-015]}
+      - {valeur: 50, unite: km, date: "2016-01", sources: [fs-5459997-009], note: "diamètre écrit dans le texte, soit 25 km de rayon, alors que le schéma joint porte 15 km"}
+  - id: chantier.asteroide_masse
+    nom: masse de l'astéroïde
+    element: asteroide
+    valeur: 1.0e+18
+    unite: kg
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2022-10"
+    sources: [t67018762-008, t56999334-007]
+    historique:
+      - {valeur: 1.0e+16, unite: kg, date: "2015-09 à 2016-12", sources: [pdf-t43183187-01-068, t47926169-016]}
+  - id: chantier.asteroide_densite
+    nom: masse volumique de l'astéroïde
+    element: asteroide
+    valeur: 870
+    unite: kg/m³
+    confiance: deduit
+    etat: actuel
+    formule: "{chantier.asteroide_masse} / (4 / 3 * pi * {chantier.asteroide_rayon}**3)"
+    note: "Moins dense que la glace pleine : corps poreux. Cohérent avec un astre glacé."
+  - id: chantier.asteroide_pesanteur
+    nom: pesanteur à la surface de l'astéroïde
+    element: asteroide
+    valeur: 0.0158
+    unite: m/s²
+    confiance: deduit
+    etat: actuel
+    formule: "G * {chantier.asteroide_masse} / {chantier.asteroide_rayon}**2"
+    note: "Environ 1/600 de la pesanteur terrestre."
+  - id: chantier.asteroide_vitesse_liberation
+    nom: vitesse de libération de l'astéroïde
+    element: asteroide
+    valeur: 45
+    unite: m/s
+    confiance: deduit
+    etat: actuel
+    formule: "sqrt(2 * G * {chantier.asteroide_masse} / {chantier.asteroide_rayon})"
+    note: "Proche des 40 m/s que l'auteur jugeait rassurants pour Patroclus en 2009 : une fausse manœuvre n'éjecte personne (cs-122543-055). Avec l'astéroïde de 2015 elle n'était que de 9 m/s."
+  - id: chantier.part_asteroide_prelevee
+    nom: part de l'astéroïde que l'arche et son carburant représentent
+    element: asteroide
+    valeur: 0.04
+    unite: "%"
+    confiance: deduit
+    etat: actuel
+    formule: "{arche.masse_depart} / {chantier.asteroide_masse}"
+    note: "Sans compter le deutérium : s'il faut l'extraire de glace ordinaire, 10 % de l'astéroïde y passe (carburant-c07)."
+  - id: chantier.surface_rayonnante
+    nom: évacuation de la chaleur du chantier
+    element: chantier
+    valeur: "surface rayonnante étendue sur l'astéroïde, émettant dans l'infrarouge"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t56999334-015]
+    visuel: true
+    note: "Dessinée comme un grand demi-disque plaqué sur l'astéroïde, à l'opposé des puits, garni d'arcs concentriques allant du bleu au rouge. Absente du schéma de 2022."
+
+  # ───────────── Chantier : l'orbite et la conduite ─────────────
+  - id: chantier.orbite_demi_grand_axe
+    nom: rayon de l'orbite stationnaire de l'arche, depuis le centre de l'astéroïde
+    element: chantier
+    valeur: 100
+    unite: km
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2022-10"
+    sources: [t67018762-020, fs-5744621-005, t47926169-017]
+    visuel: true
+    historique:
+      - {valeur: 50, unite: km, date: "2019-07", sources: [t56999334-008], note: "impossible : inférieur au rayon de 65 km écrit sur le même schéma"}
+  - id: chantier.orbite_periode
+    nom: période de l'orbite stationnaire, égale au jour de l'astéroïde
+    element: chantier
+    valeur: 6.6
+    unite: h
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t56999334-009]
+    formule: "2 * pi * sqrt({chantier.orbite_demi_grand_axe}**3 / (G * {chantier.asteroide_masse}))"
+    visuel: true
+    note: "Seule période compatible avec 10¹⁸ kg et 100 km. Le schéma de 2022 écrit de nouveau « 10 jours », reste de celui de 2015 : voir construction-c02."
+    historique:
+      - {valeur: 10, unite: j, date: "2015-09 à 2022-10", sources: [pdf-t43183187-01-071, t47926169-018, t67018762-021]}
+  - id: chantier.orbite_altitude
+    nom: hauteur de l'arche au-dessus de l'astéroïde
+    element: chantier
+    valeur: 35
+    unite: km
+    confiance: deduit
+    etat: actuel
+    formule: "{chantier.orbite_demi_grand_axe} - {chantier.asteroide_rayon}"
+    visuel: true
+    note: "Longueur à dessiner pour la conduite. L'auteur écrit « une centaine de km d'altitude » (t41631265-015), mais pour un astéroïde bien plus petit."
+  - id: chantier.orientation_arche
+    nom: orientation de l'arche en croissance
+    element: chantier
+    valeur: "axe de l'arche parallèle à l'axe de rotation de l'astéroïde, perpendiculaire au plan de l'orbite ; bouclier de glace en haut"
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2022-10"
+    sources: [t67018762-024, t67018762-025, t47926169-025]
+    calcul: "Lecture des quatre schémas : les deux axes y sont verticaux. C'est aussi la seule orientation qu'un corps en rotation garde sans effort au cours de l'orbite."
+    visuel: true
+  - id: chantier.conduite_longueur
+    nom: longueur de la conduite spatiale, selon l'auteur
+    element: conduite_spatiale
+    valeur: 100
+    unite: km
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2016-12"
+    sources: [t47926169-008, t41146710-007]
+    note: "Vaut pour l'astéroïde de 15 km de rayon. Avec celui de 65 km, dessiner 35 km (chantier.orbite_altitude)."
+    historique:
+      - {valeur: "quelques dizaines de km", unite: "", date: "2014-12", sources: [t40316845-006], note: envisagé}
+  - id: chantier.conduite_debit
+    nom: débit de la conduite spatiale
+    element: conduite_spatiale
+    valeur: 40
+    unite: t/s
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2022-10"
+    sources: [t67018762-017, t56999334-010, t47926169-019, fs-5744621-011]
+    formule: "{arche.masse_depart} / {croissance.duree_schemas}"
+    tolerance: 0.1
+    note: "400 Gt en 300 ans font 42 t/s. L'essentiel du débit sert au bouclier de glace, pas au corps."
+    historique:
+      - {valeur: 100, unite: t/s, date: "2015-09 à 2016-01", sources: [pdf-t43183187-01-076, fs-5459997-039], note: "pour une croissance d'un siècle : 316 Gt"}
+  - id: chantier.conduite_pression
+    nom: pression à la base de la conduite spatiale
+    element: conduite_spatiale
+    valeur: 10
+    unite: bar
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2022-10"
+    sources: [t67018762-016, t47926169-009, fs-5459997-014, t41146710-008]
+  - id: chantier.conduite_pression_poids
+    nom: pression due au poids de l'eau dans la conduite
+    element: conduite_spatiale
+    valeur: 1.7
+    unite: bar
+    confiance: deduit
+    etat: actuel
+    formule: "1000 * (G * {chantier.asteroide_masse} * (1 / {chantier.asteroide_rayon} - 1 / {chantier.orbite_demi_grand_axe}) - G * {chantier.asteroide_masse} / {chantier.orbite_demi_grand_axe}**3 * ({chantier.orbite_demi_grand_axe}**2 - {chantier.asteroide_rayon}**2) / 2)"
+    note: "Colonne d'eau de l'astéroïde à l'orbite, force centrifuge déduite. Les 10 bars de l'auteur suffisent, le reste pousse le fluide."
+  - id: chantier.conduite_nombre_tubes
+    nom: nombre de tubes de la conduite spatiale
+    element: conduite_spatiale
+    valeur: 12
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2014-12"
+    sources: [t40316845-010]
+    visuel: true
+  - id: chantier.conduite_contenu
+    nom: fluides montés à l'arche
+    element: conduite_spatiale
+    valeur: ["eau très pure pour le bouclier carburant", "eau de composition océanique", "liquide nutritif des parois", "méthane pour les nappes de carbone", "boues de régolite pour les sols", "gaz de l'atmosphère"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2016-01"
+    sources: [fs-5459997-019, fs-5459997-020, fs-5459997-021, fs-5459997-023, t40316845-011]
+    note: "Préparés à la surface, chacun dans son tube."
+  - id: chantier.conduite_arrivee
+    nom: point d'arrivée de la conduite sur l'arche
+    element: conduite_spatiale
+    valeur: "pointe du mât, au-dessus du bouclier de glace"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2022-10"
+    sources: [t67018762-015, t56999334-016, t47926169-025, fs-5459997-043]
+    visuel: true
+    note: "Le mât ne tourne pas avec le corps, ce qui permet d'y raccorder une conduite. Les liquides sont ensuite reçus par le Moyeu (t57003057-015)."
+
+  # ───────────── Chantier : extraction et raffinage ─────────────
+  - id: chantier.ordre_construction
+    nom: ordre de construction
+    element: chantier
+    valeur: ["Moyeu", "corps végétal", "océan, plates-formes et écosystèmes au fur et à mesure", "bouclier carburant", "mât, corolle et moteurs"]
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2024-01"
+    sources: [t70023496-002, t47342615-003, t47342615-006, cs-111968-044, t7645098-017]
+    calcul: "Le Moyeu puis le cylindre : 2016 et 2024. Mât et corolle après le corps : 2006 et 2008. Le bouclier de glace grossit en même temps que le corps sur les schémas de 2016 à 2022."
+    visuel: true
+    note: "Les schémas montrent un fuseau dans l'axe dès la croissance : voir construction-c05."
+  - id: chantier.methode_extraction
+    nom: méthode d'extraction
+    element: raffinerie
+    valeur: "de la vapeur est injectée dans des puits forés ; le manteau fondu ou vaporisé remonte vers une tour de distillation en surface"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2022-10"
+    sources: [t67018762-012, t67018762-013, t56999334-014, t41631265-009]
+    visuel: true
+    historique:
+      - {valeur: "mineuses, engins à vis qui avancent dans la glace", unite: "", date: "2005-08 à 2014-12", sources: [t17457282-012, t40316845-001], note: "abandonné en décembre 2014"}
+  - id: chantier.profondeur_puits
+    nom: profondeur des puits
+    element: raffinerie
+    valeur: "quelques km"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2016-01"
+    sources: [fs-5459997-016]
+    visuel: true
+  - id: chantier.conduites_surface
+    nom: conduites de vapeur mobiles à la surface de l'astéroïde
+    element: raffinerie
+    valeur: "quelques dizaines de km, jusqu'au point de forage"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2014-12"
+    sources: [t40316845-008]
+    visuel: true
+  - id: chantier.installations_surface
+    nom: installations à la surface de l'astéroïde
+    element: chantier
+    valeur: ["puits", "centrale à fusion produisant vapeur et électricité", "tour de distillation", "station de pompage au pied de la conduite", "surface rayonnante"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2022-10"
+    sources: [t67018762-012, t41631265-005, t41631265-008, t56999334-015, t47926169-009]
+    visuel: true
+  - id: chantier.produits_extraits
+    nom: produits de la distillation
+    element: raffinerie
+    valeur: ["eau", "dioxyde de carbone", "méthane", "ammoniac", "boues de silicates, métaux et sels"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2022-10"
+    sources: [t67018762-014, t56999334-013, fs-5459997-018]
+    note: "Le texte de 2016 ajoute le monoxyde de carbone. L'eau fait les trois quarts des glaces."
+  - id: chantier.energie_extraction
+    nom: énergie de sublimation des glaces du corps
+    element: chantier
+    valeur: 6.0e+19
+    unite: J
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2014-08"
+    sources: [fs-4923218-013, t17654046-005]
+    formule: "{arche.masse_corps} / 0.018 * 50000"
+    tolerance: 0.1
+    note: "50 kJ par mole, 18 g par mole. Ne compte que les 20 Gt du corps."
+  - id: chantier.energie_extraction_totale
+    nom: énergie de sublimation des glaces du corps et du bouclier
+    element: chantier
+    valeur: 1.1e+21
+    unite: J
+    confiance: deduit
+    etat: actuel
+    formule: "{arche.masse_depart} / 0.018 * 50000"
+    note: "Même hypothèse que l'auteur, étendue au bouclier carburant de 380 Gt, vingt fois plus lourd que ce qu'il comptait en 2009 et 2014."
+  - id: chantier.puissance_extraction
+    nom: puissance de vaporisation au débit de la conduite
+    element: chantier
+    valeur: 110
+    unite: GW
+    confiance: deduit
+    etat: actuel
+    formule: "{chantier.conduite_debit} / 0.018 * 50000"
+    note: "Ordre de grandeur de la centrale à fusion de l'astéroïde. Fondre la glace sans la vaporiser demanderait bien moins ; récupérer la chaleur de condensation aussi."
+  - id: chantier.duree_remplissage
+    nom: temps qu'il faut à la conduite pour amener toute la masse de l'arche
+    element: chantier
+    valeur: 317
+    unite: an
+    confiance: deduit
+    etat: actuel
+    formule: "{arche.masse_depart} / {chantier.conduite_debit}"
+    note: "C'est le bouclier carburant, et non le corps, qui fixe la durée du chantier."
+  - id: chantier.duree_matiere_corps
+    nom: temps qu'il faut à la conduite pour amener la matière du corps seul
+    element: chantier
+    valeur: 16
+    unite: an
+    confiance: deduit
+    etat: actuel
+    formule: "{arche.masse_corps} / {chantier.conduite_debit}"
+    note: "La croissance du corps est limitée par la lumière et la biologie, pas par l'approvisionnement."
+  - id: chantier.duree_matiere_ocean
+    nom: temps qu'il faut à la conduite pour amener l'océan et les plates-formes
+    element: chantier
+    valeur: 6.3
+    unite: an
+    confiance: deduit
+    etat: actuel
+    formule: "{arche.masse_ocean} / {chantier.conduite_debit}"
+    note: "À plein débit. En pratique l'océan suit l'agrandissement du corps."
+  - id: chantier.nombre_arches_asteroide
+    nom: nombre d'arches chargées que contient la masse de l'astéroïde
+    element: asteroide
+    valeur: 2500
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    formule: "{chantier.asteroide_masse} / {arche.masse_depart}"
+    note: "Borne : toute la masse, sans pertes ni tri. Pour l'ensemble des Troyens, voir construction-c17."
+  - id: chantier.rapport_azote
+    nom: part d'azote dans l'arche rapportée à celle des glaces planétaires
+    element: chantier
+    valeur: 9.5
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-08"
+    sources: [sn-arche-de-gilgamesh-171, t17486483-017]
+    note: "L'azote est l'élément qui oblige à traiter le plus de glace : près de dix fois la masse retenue."
+  - id: chantier.rapport_carbone
+    nom: part de carbone dans l'arche rapportée à celle des glaces planétaires
+    element: chantier
+    valeur: 2.5
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-08"
+    sources: [sn-arche-de-gilgamesh-162, t17486483-008]
+  - id: chantier.rapport_hydrogene
+    nom: part d'hydrogène dans l'arche rapportée à celle des glaces planétaires
+    element: chantier
+    valeur: 0.9
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-08"
+    sources: [sn-arche-de-gilgamesh-165, t17486483-011]
+  - id: chantier.rapport_oxygene
+    nom: part d'oxygène dans l'arche rapportée à celle des glaces planétaires
+    element: chantier
+    valeur: 0.7
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-08"
+    sources: [sn-arche-de-gilgamesh-168, t17486483-014]
+  - id: chantier.taux_extraction
+    nom: part utile de la matière brute traitée
+    element: chantier
+    valeur: 10
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2012-08"
+    sources: [sn-arche-de-gilgamesh-173, fs-2502336-048]
+    formule: "1 / {chantier.rapport_azote}"
+    tolerance: 0.1
+    note: "Fixé par l'azote. Ne vaut que pour la matière du corps, pas pour l'eau du bouclier."
+
+  # ───────────── Chantier : ateliers ─────────────
+  - id: chantier.usine_carbone
+    nom: usine de nappes de fibre de carbone
+    element: chantier
+    valeur: "accolée à l'arche au niveau du Moyeu ; tire les nappes du méthane de l'astéroïde"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-017, t41631265-017, t41631265-018]
+    visuel: true
+    note: "Sert à tout ce qui n'est pas végétal : Moyeu, caissons des hexagones, câbles (t41631265-019)."
+  - id: chantier.production_carbone
+    nom: capacité de production de carbone pour le bâti
+    element: chantier
+    valeur: 1
+    unite: t/s
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2011-11"
+    sources: [fs-3790262-017]
+    formule: "{arche.masse_bati} / (100 * an)"
+    note: "3,1 Gt en un siècle. Sur 350 ans, 0,3 t/s suffirait."
+  - id: chantier.aires_assemblage_nombre
+    nom: nombre de plates-formes des aires d'assemblage
+    element: aires_assemblage
+    valeur: 12
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2016-11"
+    sources: [fs-5744626-039, t44357407-039]
+    visuel: true
+  - id: chantier.aires_assemblage
+    nom: aires d'assemblage
+    element: aires_assemblage
+    valeur: "plates-formes triangulaires à la périphérie du Moyeu, sol de quelques mètres d'épaisseur, où l'on compose et ensemence chaque hexagone avant de le descendre dans le corps"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2016-11"
+    sources: [fs-5744626-038, fs-5744626-040, fs-5744626-041, fs-5744626-042, t44357407-038]
+    visuel: true
+    note: "« Périphérie du cylindre » : le contexte (passage du Moyeu au corps) désigne le cylindre du Moyeu."
+  - id: chantier.perpetuel
+    nom: avenir du chantier
+    element: chantier
+    valeur: "perpétuel : il passe d'un corps glacé à l'autre et peut se dupliquer"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2022-10"
+    sources: [t67018762-002, t67018762-003, t63147938-007]
+
+  # ───────────── Croissance : durées et stades ─────────────
+  - id: croissance.principe
+    nom: principe de la croissance
+    element: croissance
+    valeur: "des fibres végétales vivantes, nourries d'eau, de dioxyde de carbone et de sels, éclairées de l'intérieur, fabriquent les parois"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-11"
+    sources: [t75541520-005, t73867083-003, t41631265-012, fs-5459997-021, t50362826-001]
+  - id: croissance.duree
+    nom: durée de la croissance jusqu'à la taille adulte
+    element: croissance
+    valeur: 500
+    unite: an
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2026-11"
+    sources: [t75583650-007, t73867083-005, t72340518-014]
+    note: "« Disons, cinq siècles ». Les 350 ans de croissance biologique plus une marge donnent le même chiffre en 2025. Du premier départ vers le Troyen au Départ, l'auteur compte aussi 500 ans."
+    historique:
+      - {valeur: 1, unite: siècle, date: "2005-08 à 2009-02", sources: [fs-322771-001, sp-782-003, t16798127-002], note: "au moins un siècle"}
+      - {valeur: 2, valeur_max: 3, unite: siècles, date: "2006-02 à 2012-08", sources: [t7640805-098, sn-arche-interstellaire-article-310]}
+      - {valeur: 150, unite: an, date: "2014-08", sources: [fs-4923218-006], note: "courbe logistique"}
+      - {valeur: 1, unite: siècle, date: "2015-09", sources: [pdf-t43183187-01-065], note: "corrigé par l'auteur en janvier 2016"}
+      - {valeur: 250, unite: an, date: "2016-01", sources: [fs-5459997-005]}
+      - {valeur: 300, unite: an, date: "2016-02 à 2022-10", sources: [t44710151-003, t47933709-018, t67018762-005]}
+      - {valeur: 350, unite: an, date: "2021-06", sources: [t63147938-001], note: "durée minimale"}
+  - id: croissance.duree_min
+    nom: durée minimale de la croissance, sous éclairement constant
+    element: croissance
+    valeur: 350
+    unite: an
+    precision: borne_min
+    confiance: source
+    etat: actuel
+    date: "2025-11"
+    sources: [t73867083-004, t63147938-001]
+  - id: croissance.duree_schemas
+    nom: durée de croissance inscrite sur les schémas du chantier
+    element: croissance
+    valeur: 300
+    unite: an
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2022-10"
+    sources: [t67018762-005, t47926169-013]
+    note: "Va avec le débit de 40 t/s et les 400 Gt. Les durées de 2025 et 2026 n'ont pas été reportées sur les schémas : construction-c01."
+  - id: croissance.marge
+    nom: marge ajoutée à la croissance biologique
+    element: croissance
+    valeur: 150
+    unite: an
+    confiance: deduit
+    etat: actuel
+    formule: "{croissance.duree} - {croissance.duree_min}"
+    note: "Le calendrier de l'application y place l'installation du chantier et la construction du Moyeu (choix du projet)."
+  - id: croissance.depart
+    nom: point de départ de la croissance
+    element: croissance
+    valeur: "un cocon embryonnaire de fibres, fabriqué et assemblé à partir du Moyeu, qui grandit autour de lui"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2024-01"
+    sources: [t70023496-002, t57003057-016, t57003057-013]
+    visuel: true
+    historique:
+      - {valeur: "double anneau qui extrude le cylindre d'un bout à l'autre, à son diamètre final", unite: "", date: "2005-08", sources: [fs-322282-011, fs-490833-006]}
+      - {valeur: "embryon élevé dans l'eau jusqu'à quelques mètres, puis sorti dans le vide", unite: "", date: "2006-01 à 2006-02", sources: [fs-490833-013, t7642479-016, t7642479-023], note: envisagé}
+  - id: croissance.delai_habitable
+    nom: temps avant que l'arche soit habitable hors du Moyeu
+    element: croissance
+    valeur: 250
+    unite: an
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2025-02"
+    sources: [t72340518-015, t72340518-020]
+    formule: "0.5 * {croissance.duree}"
+    condition: "compté depuis le premier départ vers le Troyen"
+    visuel: true
+    historique:
+      - {valeur: "quelques décennies", unite: "", date: "2006-02", sources: [fs-510081-003]}
+  - id: croissance.rayon_habitable
+    nom: rayon à partir duquel l'arche devient habitable
+    element: croissance
+    valeur: 1
+    unite: km
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2016-01"
+    sources: [fs-5459997-029]
+    visuel: true
+    note: "En 2025 : « un diamètre suffisant et un environnement accueillant », sans chiffre (t72340518-016)."
+    historique:
+      - {valeur: "quelques dizaines de mètres", unite: "", date: "2006-01 à 2011-01", sources: [fs-490833-023, t7643231-005, fs-3362473-024]}
+      - {valeur: "quelques centaines de mètres", unite: "", date: "2007-09 à 2014-08", sources: [sp-ce13547-003, fs-4923218-022]}
+  - id: croissance.apparence
+    nom: aspect de l'arche en croissance
+    element: croissance
+    valeur: "petit cylindre à peu près aussi haut que large, en rotation, coiffé d'un disque de glace de même diamètre et moins haut, séparé par un petit intervalle, le tout traversé par un long fuseau"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2022-10"
+    sources: [t67018762-022, t67018762-024, t67018762-025, t47926169-027, t47926169-028]
+    visuel: true
+    note: "Pictogramme sans échelle. Rapport longueur sur diamètre proche de 1, comme l'arche adulte."
+
+  # ───────────── Croissance : mécanisme ─────────────
+  - id: croissance.source_energie
+    nom: source de l'énergie de croissance
+    element: croissance
+    valeur: "centrales à fusion du Moyeu, qui éclairent l'intérieur de l'arche et celui des fibres ; pas la lumière du Soleil"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2024-01"
+    sources: [t70023496-003, t47342615-010, t47342615-011, t47933709-001]
+    historique:
+      - {valeur: "lumière du Soleil, captée par miroirs et fibres optiques", unite: "", date: "2005-08 à 2012-08", sources: [fs-322771-003, fs-3364860-010, sn-arche-interstellaire-article-309], note: "l'arche croissait alors à 1 UA"}
+  - id: croissance.eclairement
+    nom: éclairement à l'intérieur des fibres
+    element: croissance
+    valeur: 300
+    unite: W/m²
+    confiance: source
+    etat: actuel
+    date: "2016-12"
+    sources: [t47933709-002, fs-5459997-003]
+    note: "« C'est beaucoup », écrit l'auteur."
+  - id: croissance.longueur_onde
+    nom: longueur d'onde de la lumière de croissance
+    element: croissance
+    valeur: 640
+    unite: nm
+    confiance: source
+    etat: actuel
+    date: "2016-12"
+    sources: [t47933709-003, fs-5459997-002]
+    visuel: true
+    note: "Rouge. Utile pour colorer l'intérieur d'une fibre en coupe."
+  - id: croissance.absorption
+    nom: part de la lumière absorbée par le photosystème
+    element: croissance
+    valeur: 70
+    unite: "%"
+    confiance: source
+    etat: actuel
+    date: "2016-12"
+    sources: [t47933709-004, fs-5459997-004]
+  - id: croissance.rendement_quantique
+    nom: dioxyde de carbone fixé par photon absorbé
+    element: croissance
+    valeur: 0.1
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2016-12"
+    sources: [t47933709-006, fs-5459997-001]
+  - id: croissance.rendement_simulation
+    nom: part de la lumière convertie en matière dans la simulation de 2016
+    element: croissance
+    valeur: 17
+    unite: "%"
+    confiance: deduit
+    etat: actuel
+    formule: "{croissance.absorption} * {croissance.rendement_quantique} * 465000 * {croissance.longueur_onde} / (6.626e-34 * c * 6.022e23)"
+    note: "465 kJ par mole fixée (t47933709-005). Quatre fois plus que les 4 % admis en 2014 : construction-c08."
+  - id: croissance.rendement_biomasse
+    nom: rendement énergétique de la photosynthèse
+    element: croissance
+    valeur: 4
+    unite: "%"
+    confiance: source
+    etat: actuel
+    date: "2014-08"
+    sources: [fs-4923218-008]
+  - id: croissance.energie_lumineuse
+    nom: énergie lumineuse nécessaire à la croissance
+    element: croissance
+    valeur: 2.0e+21
+    unite: J
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2014-08"
+    sources: [fs-4923218-009]
+    formule: "{arche.masse_seche_croissance} * 1e7 / {croissance.rendement_biomasse}"
+    note: "8 Gt de matière sèche à 10 MJ/kg."
+    historique:
+      - {valeur: 1.8e+22, unite: J, date: "2007-01", sources: [cs-40138-008], note: "bilan de 2007, sur 18 Gt de matière humide (construction-c09)"}
+  - id: croissance.puissance_lumineuse
+    nom: puissance lumineuse moyenne pendant la croissance
+    element: croissance
+    valeur: 180
+    unite: GW
+    confiance: deduit
+    etat: actuel
+    formule: "{croissance.energie_lumineuse} / {croissance.duree_min}"
+    note: "Moyenne sur 350 ans. En fin de croissance la demande est bien plus forte ; l'arche en vieillissant se rapproche de son régime d'entretien."
+  - id: croissance.liquide_nutritif
+    nom: liquide nutritif des parois
+    element: croissance
+    valeur: "solution de Knop, eau chargée de sels d'azote, de phosphore et de potassium"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2016-01"
+    sources: [fs-5459997-021, t41631265-010, t40316845-012]
+  - id: croissance.part_co2
+    nom: teneur du liquide nutritif en dioxyde de carbone
+    element: croissance
+    valeur: 4
+    unite: "%"
+    confiance: source
+    etat: actuel
+    date: "2016-01"
+    sources: [fs-5459997-022]
+  - id: croissance.etapes_fibre
+    nom: étapes de la croissance d'une fibre
+    element: croissance
+    valeur: ["le canal s'élargit", "la paroi du tube s'épaissit", "le tube s'allonge", "arrêt"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2016-12"
+    sources: [t47933709-013]
+    visuel: true
+  - id: croissance.fibre_diametre_initial
+    nom: diamètre d'une fibre au départ de la simulation
+    element: croissance
+    valeur: 2
+    unite: cm
+    confiance: source
+    etat: actuel
+    date: "2016-12"
+    sources: [t47933709-008]
+  - id: croissance.fibre_longueur_initiale
+    nom: longueur d'une fibre au départ de la simulation
+    element: croissance
+    valeur: 1
+    unite: cm
+    confiance: source
+    etat: actuel
+    date: "2016-12"
+    sources: [t47933709-009]
+  - id: croissance.fibre_canal_max
+    nom: diamètre intérieur maximal d'une fibre dans la simulation
+    element: croissance
+    valeur: 80
+    unite: cm
+    confiance: source
+    etat: actuel
+    date: "2016-12"
+    sources: [t47933709-010]
+    note: "Dimensions propres à la simulation. Le toron de l'arche adulte est tenu par le domaine paroi (4,5 m, canal de 1,5 m) : construction-c10."
+  - id: croissance.fibre_diametre_max
+    nom: diamètre extérieur maximal d'une fibre dans la simulation
+    element: croissance
+    valeur: 2.4
+    unite: m
+    confiance: source
+    etat: actuel
+    date: "2016-12"
+    sources: [t47933709-011]
+  - id: croissance.fibre_longueur_max
+    nom: longueur maximale d'une fibre dans la simulation
+    element: croissance
+    valeur: 100
+    unite: m
+    confiance: source
+    etat: actuel
+    date: "2016-12"
+    sources: [t47933709-012]
+  - id: croissance.arret
+    nom: ce qui arrête la croissance
+    element: croissance
+    valeur: "la tension : passé un seuil, elle comprime les radicelles et coupe le flux nutritif, qui ne sert plus qu'à l'entretien"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2017-07"
+    sources: [t50363106-005, sp-1316-026, sp-1316-028]
+  - id: croissance.agrandissement
+    nom: façon dont le corps s'agrandit
+    element: croissance
+    valeur: "les 60 peignes sont d'abord serrés les uns contre les autres ; ils s'écartent à mesure que les torons s'allongent, et le diamètre augmente"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2008-11"
+    sources: [cs-111968-038, cs-111968-039]
+    visuel: true
+    note: "« Un peu plus complexe que cela », précise l'auteur. La largeur, elle, ne peut plus croître une fois les parois tissées (cs-111968-040)."
+  - id: croissance.vitesse_radiale
+    nom: vitesse moyenne à laquelle le rayon augmente
+    element: croissance
+    valeur: 13
+    unite: m/an
+    confiance: deduit
+    etat: actuel
+    formule: "({corps.rayon} - {corps.rayon_col}) / {croissance.duree_min}"
+    note: "Environ 3,5 cm par jour, de la paroi du Moyeu au rayon adulte en 350 ans. Moyenne : la croissance est lente au début, rapide au milieu, lente à la fin."
+
+  # ───────────── Croissance : modèle de 2014 et courbe du projet ─────────────
+  - id: croissance.logistique_masse_initiale
+    nom: masse initiale du modèle logistique de 2014
+    element: croissance
+    valeur: 1
+    unite: Mt
+    confiance: source
+    etat: ancien
+    date: "2014-08"
+    sources: [fs-4923218-004]
+    note: "La simulation de 2016 part de quelques dizaines de tonnes (t47933709-015)."
+  - id: croissance.logistique_taux
+    nom: taux de croissance annuel initial du modèle logistique de 2014
+    element: croissance
+    valeur: 10
+    unite: "%"
+    confiance: source
+    etat: ancien
+    date: "2014-08"
+    sources: [fs-4923218-005]
+    condition: par an
+  - id: croissance.logistique_duree
+    nom: durée pour atteindre la masse adulte, modèle logistique de 2014
+    element: croissance
+    valeur: 150
+    unite: an
+    confiance: source
+    etat: ancien
+    date: "2014-08"
+    sources: [fs-4923218-006]
+    formule: "log(({arche.masse_seche_croissance} / {croissance.logistique_masse_initiale} - 1) * 400) / {croissance.logistique_taux} * an"
+    note: "m(t) = M / (1 + (M/m0 - 1) exp(-r t)). À 150 ans la masse atteint 99,75 % de M, d'où le facteur 400."
+  - id: croissance.courbe_taux
+    nom: taux de croissance annuel de la courbe de l'application
+    element: croissance
+    valeur: 3.8
+    unite: "%"
+    confiance: extrapole
+    etat: actuel
+    formule: "log(({corps.rayon} / {croissance.rayon_habitable})**3 * 99) / ({croissance.duree} - {croissance.delai_habitable}) * an"
+    condition: par an
+    visuel: true
+    note: "Choix du projet, avec la forme logistique de l'auteur. Calé sur trois de ses valeurs : 1 km de rayon à 250 ans, 5 km à 500 ans (99 % de la masse), masse proportionnelle au cube du rayon (croissance semblable à elle-même, fs-490833-021)."
+  - id: croissance.temps_doublement
+    nom: temps de doublement de la masse au début de la courbe
+    element: croissance
+    valeur: 18
+    unite: an
+    confiance: deduit
+    etat: actuel
+    formule: "log(2) / {croissance.courbe_taux} * an"
+  - id: croissance.courbe_rayon
+    nom: "rayon du corps au cours du temps : couples [année, rayon en mètres]"
+    element: croissance
+    valeur: [[150, 500], [200, 535], [225, 730], [250, 1000], [275, 1360], [300, 1850], [325, 2460], [350, 3190], [375, 3890], [400, 4430], [425, 4750], [450, 4890], [500, 5000]]
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    visuel: true
+    note: "Année 0 : premier départ vers le Troyen. Choix du projet pour animer la croissance, voir croissance.courbe_taux. R = 5000 × (1 + 124 exp(-0,0377 (t - 250)))^(-1/3), sans descendre sous 500 m, le rayon du col qui entoure le Moyeu. L'auteur ne donne aucune courbe de taille."
+  - id: croissance.courbe_masse
+    nom: "masse du corps au cours du temps : couples [année, masse en Gt]"
+    element: croissance
+    valeur: [[200, 0.02], [250, 0.16], [275, 0.41], [300, 1.0], [325, 2.4], [350, 5.2], [375, 9.4], [400, 13.9], [425, 17.1], [450, 18.8], [500, 20]]
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    visuel: true
+    note: "Même courbe que croissance.courbe_rayon, M = 20 Gt × (R / 5000)³. Au rythme le plus rapide, vers 378 ans, le corps gagne 0,19 Gt par an, soit 6 t/s : la conduite y suffit."
+  - id: croissance.courbe_glace
+    nom: "masse du bouclier de glace au cours du temps : couples [année, masse en Gt]"
+    element: croissance
+    valeur: [[200, 0.45], [250, 2.9], [300, 18.0], [325, 44.0], [350, 94.0], [375, 170.0], [400, 250.0], [425, 310.0], [450, 340.0], [500, 380]]
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    visuel: true
+    note: "Choix du projet : disque au rayon du corps et de hauteur égale à ce rayon (927 kg/m³), donc moins haut que le corps comme sur les schémas ; 364 Gt à la taille adulte, portés à 380 par 16 Gt ajoutés à la mise en forme finale. Le débit de glace passe par un maximum d'environ 110 t/s vers l'année 378, plus que les 40 t/s des schémas : construction-l06."
+  - id: croissance.courbe_rotation
+    nom: "durée d'un tour du corps au cours du temps : couples [année, secondes]"
+    element: croissance
+    valeur: [[150, 45], [200, 46], [250, 63], [300, 86], [350, 113], [400, 134], [450, 140], [500, 142]]
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    visuel: true
+    note: "Choix du projet : 1 g au sol à tout âge, T = 2 pi racine(R / g). L'auteur dit que le corps en croissance tourne et qu'on y vit, sans donner sa pesanteur. Le corps ralentit donc en grandissant."
+  - id: croissance.reperes_taille
+    nom: "tailles de l'arche en croissance tous les cinquante ans : [année, rayon en m, longueur en m, masse du corps en Gt, masse de glace en Gt, durée d'un tour en s]"
+    element: croissance
+    valeur: [[150, 500, 3800, 0, 0, 45], [200, 535, 3850, 0.02, 0.45, 46], [250, 1000, 4490, 0.16, 2.9, 63], [300, 1850, 5660, 1.0, 18, 86], [350, 3190, 7510, 5.2, 94, 113], [400, 4430, 9210, 13.9, 250, 134], [450, 4890, 9850, 18.8, 340, 140], [500, 5000, 10000, 20, 380, 142]]
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    visuel: true
+    note: "Récapitule les courbes voisines aux mêmes dates, avec la longueur L = 3800 + 6200 × (R - 500) / 4500. En l'an 150, le corps et la glace ont une masse négligeable, notée 0."
+  - id: croissance.longueur_embryon
+    nom: longueur du corps au début de la croissance
+    element: croissance
+    valeur: 3800
+    unite: m
+    confiance: extrapole
+    etat: actuel
+    formule: "{corps.longueur_col}"
+    visuel: true
+    note: "L'auteur ne donne pas la forme du corps jeune. Le projet le fait partir d'un manchon de la longueur du col, autour du Moyeu, et allonge le corps en même temps que le rayon : L = 3800 + 6200 × (R - 500) / 4500. Voir construction-q02."
+
+  # ───────────── Anneau de croissance (2005) ─────────────
+  - id: anneau_croissance.forme
+    nom: anneau de croissance de la première version
+    element: croissance
+    valeur: "deux bassins transparents concentriques, en forme de C, tournés vers le Soleil, où la paroi pousse par la tranche"
+    unite: ""
+    confiance: source
+    etat: ancien
+    date: "2005-08"
+    sources: [fs-322282-011, fs-322282-012, fs-322590-001]
+  - id: anneau_croissance.epaisseur_interieur
+    nom: épaisseur de l'anneau de croissance intérieur
+    element: croissance
+    valeur: 60
+    unite: m
+    confiance: source
+    etat: ancien
+    date: "2005-08"
+    sources: [fs-322282-016]
+  - id: anneau_croissance.epaisseur_exterieur
+    nom: épaisseur de l'anneau de croissance extérieur
+    element: croissance
+    valeur: 20
+    unite: m
+    confiance: source
+    etat: ancien
+    date: "2005-08"
+    sources: [fs-322282-017]
+  - id: anneau_croissance.vitesse
+    nom: avancée de la paroi dans l'anneau de croissance
+    element: croissance
+    valeur: 68
+    unite: cm/j
+    confiance: deduit
+    etat: ancien
+    date: "2005-08"
+    sources: [fs-322771-002]
+    calcul: "25 km de cylindre, longueur retenue cet été-là, en un siècle : 25 000 m / 36 525 jours = 0,68 m par jour. L'auteur écrit « quelques dizaines de cm par jour »."
+
+  # ───────────── Solutions abandonnées : mineuses, Alambic, miroirs ─────────────
+  - id: chantier.mineuse_diametre
+    nom: diamètre d'une mineuse
+    element: mineuse
+    valeur: 10
+    unite: m
+    confiance: source
+    etat: ancien
+    date: "2012-08"
+    sources: [sn-arche-de-gilgamesh-115, t17457282-011, cs-122543-093]
+  - id: chantier.mineuse_longueur
+    nom: longueur du tube d'une mineuse
+    element: mineuse
+    valeur: 35
+    unite: m
+    confiance: deduit
+    etat: ancien
+    date: "2012-08"
+    sources: [sn-arche-de-gilgamesh-186]
+    formule: "3.5 * {chantier.mineuse_diametre}"
+    note: "Rapport lu sur le schéma : trois à quatre fois le diamètre."
+  - id: chantier.mineuse_nombre
+    nom: nombre de mineuses en service
+    element: mineuse
+    valeur: 100
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: ancien
+    date: "2012-08"
+    sources: [sn-arche-de-gilgamesh-197, t9817991-014]
+  - id: chantier.mineuse_vitesse
+    nom: vitesse d'avance d'une mineuse
+    element: mineuse
+    valeur: 0.01
+    unite: m/s
+    confiance: source
+    etat: ancien
+    date: "2012-08"
+    sources: [sn-arche-de-gilgamesh-196, t17640767-062]
+  - id: chantier.mineuse_duree
+    nom: durée d'extraction de la matière du corps par les mineuses
+    element: mineuse
+    valeur: 100
+    unite: an
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: ancien
+    date: "2012-08"
+    sources: [sn-arche-de-gilgamesh-198, fs-2502336-060]
+    formule: "{arche.masse_corps} / ({chantier.mineuse_nombre} * pi * {chantier.mineuse_diametre}**2 / 4 * {chantier.mineuse_vitesse} * 1000 * {chantier.taux_extraction})"
+    tolerance: 0.25
+    note: "81 ans avec une glace à 1000 kg/m³ : l'ordre de grandeur est juste."
+  - id: chantier.energie_desorbitation
+    nom: énergie pour amener la matière du corps de Jupiter à l'orbite terrestre
+    element: chantier
+    valeur: 1.5e+20
+    unite: J
+    confiance: source
+    etat: ancien
+    date: "2012-08"
+    sources: [sn-arche-de-gilgamesh-105, t17640767-012]
+    formule: "{arche.masse_corps} * {chantier.dv_desorbitation}**2 / 2"
+    note: "Contre 8,1×10²⁰ J depuis la Terre (sn-arche-de-gilgamesh-106). Sans objet depuis que l'arche croît sur place."
+  - id: chantier.dv_desorbitation
+    nom: variation de vitesse pour ramener la glace à l'orbite terrestre
+    element: chantier
+    valeur: 3.9
+    unite: km/s
+    confiance: source
+    etat: ancien
+    date: "2012-08"
+    sources: [sn-arche-de-gilgamesh-053, t17640767-009]
+    note: "La formule citée donne 5,6 ou 8,6 km/s selon la version, pas 3,9 : construction-c11."
+  - id: chantier.alambic
+    nom: Alambic, distillerie solaire de deutérium
+    element: mineuse
+    valeur: "long tunnel de polymère gonflé, une face transparente et l'autre aluminée en miroir, tube de carbone au foyer, immenses réservoirs à l'ombre et à angle droit ; à un point de Lagrange Terre-Lune"
+    unite: ""
+    confiance: source
+    etat: ancien
+    date: "2012-08"
+    sources: [sn-arche-de-gilgamesh-123, sn-arche-de-gilgamesh-124, sn-arche-de-gilgamesh-125, sn-arche-de-gilgamesh-129, sn-arche-de-gilgamesh-130]
+    note: "Séparait les molécules deutérées par évaporations et condensations répétées, puis les craquait par la chaleur. Le besoin d'enrichir le deutérium est redevenu actuel, le dispositif non repris."
+  - id: chantier.miroirs_surface
+    nom: surface des miroirs de craquage de l'eau
+    element: chantier
+    valeur: 12500
+    unite: km²
+    confiance: source
+    etat: ancien
+    date: "2007-01"
+    sources: [t10281023-049]
+    note: "À 3 UA, sur 50 ans. Film d'aluminium de 0,1 µm : 3400 t, 5000 t en tout (t10281023-050, -051)."
+  - id: chantier.eau_mer_volume
+    nom: volume d'eau de mer à filtrer pour en tirer bore et lithium
+    element: chantier
+    valeur: 1.5e+6
+    unite: km³
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2016-12"
+    sources: [t47933709-027]
+    condition: "si le carburant est le bore ou le lithium"
+    note: "Hors du chantier : réseau de tubes à membranes au fond des océans terrestres (t47933709-030). Le carburant d'accélération est aujourd'hui le deutérium."
+  - id: chantier.eau_mer_debit
+    nom: débit d'eau de mer à filtrer pendant 300 ans
+    element: chantier
+    valeur: 150000
+    unite: m³/s
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2016-12"
+    sources: [t47933709-029]
+    formule: "{chantier.eau_mer_volume} / (300 * an)"
+    tolerance: 0.1
+
+  # ───────────── Acclimatation et peuplement ─────────────
+  - id: acclimatation.population_initiale
+    nom: population souche, qui bâtit l'arche
+    element: acclimatation
+    valeur: 5000
+    unite: hab
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2026-09"
+    sources: [t75234865-004, t72340518-022, t53573424-005, fs-4536142-013]
+    note: "« Pourrait ne pas dépasser » 5000. Pourrait être l'effectif permanent du chantier (t72340518-023)."
+    historique:
+      - {valeur: 1000, unite: hab, date: "2007-02 à 2007-06", sources: [fs-985845-001, sp-843-048], note: "« un petit millier » de bâtisseurs"}
+  - id: acclimatation.debut
+    nom: début de la vie dans l'arche en croissance
+    element: acclimatation
+    valeur: "dès le premier siècle de croissance, dès que le cylindre peut être mis en rotation"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2026-09"
+    sources: [t75234865-002, t75234865-001]
+    visuel: true
+  - id: acclimatation.duree
+    nom: durée de vie à bord avant le Départ
+    element: acclimatation
+    valeur: 250
+    unite: an
+    confiance: deduit
+    etat: actuel
+    date: "2025-02"
+    sources: [t72340518-015, t72340518-020]
+    formule: "{croissance.duree} - {croissance.delai_habitable}"
+    note: "Le temps que la population passe de 5000 à 50 000 personnes. « Au moins un siècle » reste la borne basse constante depuis 2005."
+    historique:
+      - {valeur: 1, unite: siècle, date: "2005-08 à 2018-06", sources: [fs-334323-039, t7641914-007, fs-4098537-002, t53525291-038], note: "au moins un siècle"}
+  - id: acclimatation.taux_croissance
+    nom: croissance annuelle de la population avant le Départ
+    element: acclimatation
+    valeur: 0.92
+    unite: "%"
+    confiance: deduit
+    etat: actuel
+    formule: "log(10) / {acclimatation.duree} * an"
+    condition: par an
+    note: "Décuplement en 250 ans. L'auteur compte 2,8 enfants par femme (t72340518-021)."
+  - id: acclimatation.periode_probatoire
+    nom: période d'essai en autonomie avant le Départ
+    element: acclimatation
+    valeur: 100
+    unite: an
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2011-01"
+    sources: [fs-3359098-001, fs-3359092-010]
+    note: "Si la population ne se stabilise pas seule dans ce siècle, l'arche ne part probablement pas."
+
+  # ───────────── Précurseurs ─────────────
+  - id: precurseurs.habitat_intermediaire
+    nom: habitat intermédiaire entre la station spatiale et l'arche
+    element: precurseurs
+    valeur: "autonome plusieurs années, eau et air entièrement recyclés, nourriture produite par photosynthèse ; sert aux trajets jusqu'à Jupiter"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2025-02"
+    sources: [t72340518-001, t72340518-003]
+    visuel: true
+    historique:
+      - {valeur: "« biosphère III » de quelques centaines de m², en pesanteur artificielle, près de la Station spatiale", unite: "", date: "2006-02 à 2020-11", sources: [t9817991-005, t9817991-003, yt-fre--_orLNM-021]}
+  - id: precurseurs.pesanteur
+    nom: pesanteur dans l'habitat intermédiaire
+    element: precurseurs
+    valeur: 1
+    unite: g0
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2025-02"
+    sources: [t72340518-002]
+  - id: precurseurs.forme
+    nom: forme de l'habitat intermédiaire
+    element: precurseurs
+    valeur: "segment du Moyeu : cylindre de quelques dizaines de mètres de large et de quelques centaines de mètres de diamètre ; les segments s'arriment bout à bout pour former le Moyeu"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2025-02"
+    sources: [t72340518-005, t72340518-006, t72340518-007, t72340518-008]
+    visuel: true
+  - id: precurseurs.frequence_rotation
+    nom: vitesse de rotation d'un segment du Moyeu à 1 g
+    element: precurseurs
+    valeur: 1.4
+    unite: tr/min
+    confiance: deduit
+    etat: envisage
+    formule: "sqrt({precurseurs.pesanteur} / {moyeu.rayon_exterieur})"
+    visuel: true
+    note: "Au rayon extérieur du Moyeu, 450 m. Une fois dans l'arche, le même segment ne tourne plus qu'à 0,4 tr/min et n'offre que 0,09 g."
+  - id: precurseurs.atelier
+    nom: segment atelier en orbite terrestre basse
+    element: precurseurs
+    valeur: "tisse des km² de fibre de carbone pour former de nouvelles coques, avec du carbone, du plastique et des métaux envoyés de la Terre par cargos inhabités"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2025-02"
+    sources: [t72340518-010, t72340518-011, t72340518-012]
+    visuel: true
+  - id: precurseurs.baisse_cout_acces
+    nom: baisse du coût d'accès à l'orbite nécessaire au projet
+    element: precurseurs
+    valeur: 1000
+    unite: ""
+    precision: borne_min
+    confiance: source
+    etat: actuel
+    date: "2020-11"
+    sources: [fs-4922408-002, yt-fre--_orLNM-018]
+    note: "Facteur de division. Ordre de prix cité : 10 000 € le trajet (yt-fre--_orLNM-019)."
+
+  # ───────────── Camp de base ─────────────
+  - id: camp_de_base.forme
+    nom: forme du Camp de base
+    element: camp_de_base
+    valeur: "deux modules demi-cylindriques opposés, plancher plat vers l'extérieur et voûte vers le centre, reliés par deux câbles parallèles tangents à un moyeu central en forme de disque"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-084, t60608327-086, t60608327-089, t60608327-014, t60608327-017]
+    visuel: true
+    note: "Symétrie par demi-tour autour de l'axe."
+    historique:
+      - {valeur: "un seul module tournant autour d'un contrepoids", unite: "", date: "avant 2007-02", sources: [t10655937-017, fs-995624-016], note: "écarté : accostage impossible sans point fixe"}
+  - id: camp_de_base.nombre_modules
+    nom: nombre de modules habités
+    element: camp_de_base
+    valeur: 2
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-080, t60608327-084, t10655937-085]
+    visuel: true
+    note: "Le projet est d'accoler ensuite plusieurs ensembles côte à côte (t60608327-061)."
+  - id: camp_de_base.module_diametre
+    nom: diamètre d'un module, largeur de son plancher
+    element: camp_de_base
+    valeur: 8
+    unite: m
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-012, fs-995624-011]
+    visuel: true
+    note: "Taille d'un fuselage d'A380 ou du réservoir de la navette."
+  - id: camp_de_base.module_longueur
+    nom: longueur d'un module
+    element: camp_de_base
+    valeur: 32
+    unite: m
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-015, fs-995624-014]
+    visuel: true
+    note: "Parallèle à l'axe de rotation : le schéma montre les modules en bout."
+  - id: camp_de_base.module_hauteur
+    nom: hauteur sous la voûte
+    element: camp_de_base
+    valeur: 4
+    unite: m
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-071]
+    formule: "{camp_de_base.module_diametre} / 2"
+    visuel: true
+    note: "« Un demi-diamètre », hauteur maximale de la végétation. Les 50 cm de sol sont à en déduire."
+  - id: camp_de_base.module_surface
+    nom: surface au sol d'un module
+    element: camp_de_base
+    valeur: 256
+    unite: m²
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-016, fs-995624-015]
+    formule: "{camp_de_base.module_diametre} * {camp_de_base.module_longueur}"
+  - id: camp_de_base.module_volume
+    nom: volume d'un module, selon l'auteur
+    element: camp_de_base
+    valeur: 400
+    unite: m³
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-076, fs-995624-066]
+    note: "La moitié du volume de la forme décrite : construction-c07."
+  - id: camp_de_base.module_volume_recalcule
+    nom: volume du demi-cylindre décrit
+    element: camp_de_base
+    valeur: 800
+    unite: m³
+    confiance: deduit
+    etat: actuel
+    formule: "pi * {camp_de_base.module_diametre}**2 / 8 * {camp_de_base.module_longueur}"
+    visuel: true
+    note: "670 m³ d'air une fois retirés 50 cm de sol."
+  - id: camp_de_base.rayon
+    nom: rayon de rotation du Camp de base, de l'axe au plancher
+    element: camp_de_base
+    valeur: 250
+    unite: m
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-048, t10655937-051, fs-996947-004]
+    visuel: true
+    note: "« On va se caler sur ». Le schéma n'est pas à cette échelle : il représente 50 m de rayon."
+    historique:
+      - {valeur: 50, unite: m, date: "2007-02", sources: [fs-995624-029, fs-995624-026], note: "premier essai, et schéma joint (100 m d'un module à l'autre)"}
+      - {valeur: 500, unite: m, date: "2007-02", sources: [fs-995624-037, fs-995624-035], note: "rayon pour ne pas dépasser un tour par minute"}
+  - id: camp_de_base.distance_modules
+    nom: distance entre les planchers des deux modules
+    element: camp_de_base
+    valeur: 500
+    unite: m
+    confiance: deduit
+    etat: actuel
+    formule: "2 * {camp_de_base.rayon}"
+    visuel: true
+    note: "L'auteur demande « 1 km minimum environ » deux paragraphes plus haut (t60608327-037), avant de retenir 250 m de rayon : construction-c06."
+  - id: camp_de_base.pesanteur
+    nom: pesanteur au plancher du Camp de base
+    element: camp_de_base
+    valeur: 0.5
+    unite: g0
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-046, t10655937-049]
+  - id: camp_de_base.vitesse_angulaire
+    nom: vitesse angulaire du Camp de base
+    element: camp_de_base
+    valeur: 0.14
+    unite: rad/s
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-049]
+    formule: "sqrt({camp_de_base.pesanteur} / {camp_de_base.rayon})"
+    visuel: true
+  - id: camp_de_base.frequence_rotation
+    nom: fréquence de rotation du Camp de base
+    element: camp_de_base
+    valeur: 1.33
+    unite: tr/min
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-050, cs-42682-006]
+    formule: "{camp_de_base.vitesse_angulaire}"
+    visuel: true
+    note: "Soit un tour en 45 s. L'auteur l'appelle « période »."
+  - id: camp_de_base.periode_rotation
+    nom: durée d'un tour du Camp de base
+    element: camp_de_base
+    valeur: 45
+    unite: s
+    confiance: deduit
+    etat: actuel
+    formule: "2 * pi / {camp_de_base.vitesse_angulaire}"
+    visuel: true
+  - id: camp_de_base.vitesse_tangentielle
+    nom: vitesse des modules
+    element: camp_de_base
+    valeur: 35
+    unite: m/s
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-052, fs-996947-008]
+    formule: "{camp_de_base.vitesse_angulaire} * {camp_de_base.rayon}"
+  - id: camp_de_base.moyeu_diametre
+    nom: diamètre du moyeu central
+    element: camp_de_base
+    valeur: 8
+    unite: m
+    confiance: deduit
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-087]
+    formule: "{camp_de_base.module_diametre}"
+    visuel: true
+    note: "Le dessin lui donne exactement la largeur d'un module et l'écart des deux câbles."
+  - id: camp_de_base.acces
+    nom: accès et circulation
+    element: camp_de_base
+    valeur: "accostage au sas central du moyeu ; deux sas donnent sur les câbles, le long desquels on descend en tyrolienne, en pesanteur croissante, jusqu'au sas de chaque module"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-020, t60608327-025, t60608327-026, t60608327-027, t60608327-092]
+    visuel: true
+  - id: camp_de_base.panneaux
+    nom: panneaux du Camp de base
+    element: camp_de_base
+    valeur: "deux panneaux de part et d'autre de chaque module, une face miroir et une face photovoltaïque"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-054, t60608327-056]
+    visuel: true
+    note: "Absents du schéma. Dos au Soleil ils produisent, face au Soleil ils éclairent le module d'en face."
+  - id: camp_de_base.panneaux_angle
+    nom: angle des panneaux
+    element: camp_de_base
+    valeur: 45
+    unite: "°"
+    confiance: source
+    etat: envisage
+    date: "2020-08"
+    sources: [t60608327-062]
+    visuel: true
+  - id: camp_de_base.altitude
+    nom: altitude du Camp de base
+    element: camp_de_base
+    valeur: 500
+    unite: km
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-063, fs-995624-052]
+    visuel: true
+    note: "Autour de la Terre : au-dessus du freinage atmosphérique, sous la protection du champ magnétique (fs-996947-009, -010)."
+  - id: camp_de_base.duree_sejour
+    nom: durée d'un séjour
+    element: camp_de_base
+    valeur: 1
+    unite: an
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-005, t60608327-006, fs-4923218-018, fs-3362473-019]
+    note: "« Supérieure au mois, sans excéder une année » dans le texte de 2007 et 2020 ; « plus d'un an » dans les textes de 2010 à 2014."
+  - id: camp_de_base.sol_epaisseur
+    nom: épaisseur moyenne du sol cultivé
+    element: camp_de_base
+    valeur: 50
+    unite: cm
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-070, t10655937-074]
+    note: "Laine de roche ou billes d'argile, 100 kg/m³ avec l'eau. Jusqu'à 1,5 m par endroits (fs-998945-006, envisagé)."
+  - id: camp_de_base.sol_masse
+    nom: masse de sol d'un module
+    element: camp_de_base
+    valeur: 13
+    unite: t
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-073]
+    formule: "{camp_de_base.module_surface} * {camp_de_base.sol_epaisseur} * 100"
+  - id: camp_de_base.biomasse
+    nom: biomasse d'un module à la mise en service
+    element: camp_de_base
+    valeur: 400
+    unite: kg
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-074]
+    note: "1200 kg après croissance (t60608327-075)."
+  - id: camp_de_base.air_masse
+    nom: masse d'air d'un module
+    element: camp_de_base
+    valeur: 500
+    unite: kg
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-078]
+    formule: "1.3 * {camp_de_base.module_volume}"
+  - id: camp_de_base.masse_surfacique
+    nom: masse de structure par unité de surface
+    element: camp_de_base
+    valeur: 20
+    unite: kg/m²
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-064]
+  - id: camp_de_base.module_masse
+    nom: masse d'un module
+    element: camp_de_base
+    valeur: 35
+    unite: t
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-079]
+    note: "Les postes chiffrés (708 m² de coque, sol, biomasse, air) font 28 t ; 7 t ne sont pas détaillées."
+  - id: camp_de_base.moyeu_masse
+    nom: masse du moyeu central
+    element: camp_de_base
+    valeur: 40
+    unite: t
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-081]
+  - id: camp_de_base.masse
+    nom: masse totale du Camp de base
+    element: camp_de_base
+    valeur: 110
+    unite: t
+    confiance: source
+    etat: actuel
+    date: "2020-08"
+    sources: [t60608327-082]
+    formule: "{camp_de_base.nombre_modules} * {camp_de_base.module_masse} + {camp_de_base.moyeu_masse}"
+    note: "Mise en orbite en deux ou trois fois (t60608327-083). Les câbles ne sont pas comptés."
+  - id: camp_de_base.temperature
+    nom: température à bord du Camp de base
+    element: camp_de_base
+    valeur: 20
+    unite: "°C"
+    confiance: source
+    etat: actuel
+    date: "2007-03"
+    sources: [fs-998945-003]
+  - id: camp_de_base.pression
+    nom: pression à bord du Camp de base
+    element: camp_de_base
+    valeur: 1
+    unite: atm
+    confiance: source
+    etat: actuel
+    date: "2007-03"
+    sources: [fs-998945-004]

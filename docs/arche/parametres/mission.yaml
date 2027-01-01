@@ -1,0 +1,1672 @@
+# Paramètres : Mission, trajectoire et phases du voyage. Format : docs/projet/briefs/1.7-arbitrage.md
+# Le jeu actuel est celui du schéma « Configurations de l'Arche » (septembre 2015, republié en avril et mai 2026).
+# Origine des temps : allumage des moteurs. Les masses par phase sont dans carburant.yaml, les moteurs dans propulsion.yaml.
+domaine: mission
+parametres:
+
+  # --- Le voyage dans son ensemble ---
+  - id: trajet.strategie
+    nom: stratégie de voyage
+    element: trajet
+    valeur: "stratégie longue (S II) : lente, multigénérationnelle, sans retour"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2025-06"
+    sources: [t73105002-001, fs-4542364-012, sn-arche-interstellaire-article-049, t8565524-005]
+    note: "Par opposition à S0 (trajet instantané) et S I (courte, dans une vie d'homme)."
+
+  - id: trajet.destination
+    nom: système de destination du profil de vol
+    element: trajet
+    valeur: Epsilon Eridani
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t56998013-001, t49830828-019, fs-5166290-003, sn-trajet-de-l-arche-001]
+    visuel: true
+    note: "« Cas d'école » sur lequel les phases sont calculées. Depuis 2019, l'auteur nomme plutôt Proxima quand il parle d'un premier voyage réel (« probablement Proxima », janvier 2024, t70023496-010), sans en refaire le profil. Voir mission-c02 et mission-q01."
+
+  - id: trajet.distance
+    nom: distance à parcourir
+    element: trajet
+    valeur: 10.5
+    unite: al
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t56998013-001, fs-4477172-042, sn-trajet-de-l-arche-039, t16747939-006]
+    formule: "{acceleration.distance} + {vol_libre.distance_recalculee} + {freinage.distance}"
+    condition: vers Epsilon Eridani
+    note: "Avec les 4,0 al inscrites pour la phase B, la somme des phases ne fait que 10,25 al (mission-c01). En 2026, l'auteur prend 10 al en chiffre rond (t74552079-001)."
+    historique:
+      - {valeur: 100, unite: al, date: "2005-07", sources: [fs-300504-003, fs-303200-008], note: premières hypothèses}
+      - {valeur: 10, valeur_max: 100, unite: al, date: "2005-11", sources: [fs-415137-003]}
+      - {valeur: 10, unite: al, date: "2006-02", sources: [t7640805-062], note: premier message du fil}
+      - {valeur: 10.3, unite: al, date: "2010-09", sources: [sn-arche-interstellaire-020], note: valeur isolée}
+
+  - id: trajet.distance_max
+    nom: portée maximale d'un trajet
+    element: trajet
+    valeur: 10
+    unite: al
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-013, t37816159-005, t27802089-003]
+    note: "Limite fixée par les pertes d'eau à travers les parois et par l'horizon d'une société. C'est aussi l'écart typique entre étoiles (t37816159-006). En avril 2026, l'idée d'essaim ouvre des trajets plus longs (domaine liaisons)."
+    historique:
+      - {valeur: 50, unite: al, date: "2006-02", sources: [t7642479-036, t27277641-007], note: rayon de recherche des cibles ; redit en 2011}
+      - {valeur: 20, unite: al, date: "2006-05", sources: [t8451138-004, t33763388-002], note: redit en 2013}
+      - {valeur: 25, unite: al, date: "2011-10", sources: [fs-3737252-006], note: sphère explorable avant la mission}
+      - {valeur: 10, valeur_max: 15, unite: al, date: "2012-06", sources: [fs-4084655-018]}
+
+  - id: trajet.duree
+    nom: durée totale du voyage
+    element: trajet
+    valeur: 1720
+    unite: an
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-040, t74653641-052, t74653641-063, t74653641-068, t56998013-013]
+    formule: "{acceleration.duree} + {vol_libre.duree} + {freinage.duree}"
+    visuel: true
+    note: "L'auteur écrit « environ 1700 ans » en 2019. Sa courbe de vitesse de 2015 s'achève vers 1720 ans (pdf-t43183187-01-056). « Un millénaire », souvent redit, est l'ordre de grandeur des anciens profils et du trajet vers Proxima."
+    historique:
+      - {valeur: 2000, unite: an, date: "2005-07", sources: [fs-303324-002], note: 2 millénaires}
+      - {valeur: 2000, valeur_max: 3000, unite: an, date: "2005-11", sources: [fs-415137-004]}
+      - {valeur: 1000, unite: an, date: "2006-02", sources: [t7640805-061], note: "premier message : 670 ans de propulsion et 330 de vol libre, pour 10 al"}
+      - {valeur: 740, unite: an, date: "2007-01", sources: [t10418249-009, cs-39044-009], note: "734 ans dans l'article (sp-article-fr-162)"}
+      - {valeur: 752, unite: an, date: "2008-11", sources: [t16747939-019, sp-1290-019, sn-arche-interstellaire-article-178], note: "57 + 653 + 42 ans, jusqu'en 2013"}
+      - {valeur: 600, unite: an, date: "2011-11", sources: [fs-3795715-008], note: valeur isolée}
+
+  - id: trajet.duree_max
+    nom: durée qu'un trajet ne devrait pas dépasser
+    element: trajet
+    valeur: 1000
+    valeur_max: 2000
+    unite: an
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-012, sn-blog-question-denergie-026, yt-cZlJAk8DUvQ-015]
+    note: "« Un à deux millénaires » pour les pertes d'eau (2019) ; un millénaire au titre de l'horizon temporel (2020). En 2023 : « pas précisément bornée » (t69540632-004)."
+
+  - id: trajet.generations
+    nom: nombre de générations du voyage
+    element: trajet
+    valeur: 63
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74552079-009, t74653641-068]
+    formule: "{trajet.duree} / {population.duree_generation}"
+    note: "À 27,5 ans par génération, durée employée par l'auteur en 2026. Près d'un million de personnes se succèdent à bord (population.total_trajet)."
+    historique:
+      - {valeur: 25, unite: "", date: "2013-04", sources: [t33897954-001, t17404457-030], note: pour 752 ans}
+
+  - id: trajet.nombre_phases
+    nom: nombre de phases du voyage
+    element: trajet
+    valeur: 4
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2017-05"
+    sources: [pdf-t43183187-01-123, t49828372-016, t56998013-016]
+    visuel: true
+    note: "A1, A2, B, A3 : trois phases motrices et une balistique, profil que l'auteur appelle « AABA »."
+    historique:
+      - {valeur: "2 demi-trajets symétriques, accélération puis freinage", unite: "", date: "2005-07", sources: [fs-303200-004]}
+      - {valeur: 3, unite: "", date: "2006-02", sources: [t7640805-048, fs-4477172-019], note: "accélération, vol libre, freinage ; schéma à trois configurations jusqu'en 2013"}
+
+  - id: trajet.vitesse_pointe
+    nom: vitesse de pointe
+    element: trajet
+    valeur: 3000
+    unite: km/s
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-065, t74556255-042, t74556255-002, t73867083-013, t56995817-001]
+    formule: "0.01 * c"
+    visuel: true
+    note: "Un centième de la vitesse de la lumière, soit une année-lumière par siècle. L'auteur annonce le passage de 4000/4500 à 3000 km/s en mai 2017 (message t49841064) ; c/100 revient dès juillet 2014 (t38976009-020)."
+    historique:
+      - {valeur: 0.1, unite: c, date: "2005-07", sources: [fs-299666-007, fs-303200-005]}
+      - {valeur: 3000, unite: km/s, date: "2005-09", sources: [fs-358425-002, sp-911-014]}
+      - {valeur: 4300, unite: km/s, date: "2005-09", sources: [fs-358139-011]}
+      - {valeur: 4000, unite: km/s, date: "2006-02", sources: [t7640805-051, cs-6669-023], note: "sert au rapport de masse du premier message, qui calcule la durée avec 4500 (mission-c03)"}
+      - {valeur: 4500, unite: km/s, date: "2006-02", sources: [t7640805-058, fs-667761-011, fs-4477172-039, t32526944-051], note: "vitesse de référence jusqu'en 2013"}
+
+  - id: trajet.vitesse_moyenne
+    nom: vitesse moyenne du voyage
+    element: trajet
+    valeur: 1830
+    unite: km/s
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t56998013-001, t74653641-068]
+    formule: "{trajet.distance} / {trajet.duree}"
+    note: "61 % de la vitesse de pointe, contre 93 % en 2008-2012 : le vol à pleine vitesse n'est plus l'essentiel du voyage."
+    historique:
+      - {valeur: 4187, unite: km/s, date: "2008-11", sources: [t16747939-020, sp-1290-020, sn-trajet-de-l-arche-110]}
+
+  - id: trajet.duree_propulsee
+    nom: durée totale de fonctionnement des moteurs
+    element: trajet
+    valeur: 1300
+    unite: an
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-040, t74653641-052, t74653641-068]
+    formule: "{acceleration.duree} + {freinage.duree}"
+    historique:
+      - {valeur: 600, unite: an, date: "2005-09", sources: [fs-358139-008]}
+      - {valeur: 670, unite: an, date: "2006-02", sources: [t7640805-059], note: "accélération et décélération ensemble, sur 5 al"}
+      - {valeur: 67, unite: an, date: "2007-02", sources: [sp-article-fr-158], note: "70 ans en juin 2007 (sp-867-008)"}
+      - {valeur: 100, unite: an, date: "2008-11", sources: [sn-arche-interstellaire-article-174, fs-4595042-021], note: "57 + 42 ans, « un siècle »"}
+
+  - id: trajet.energie
+    nom: énergie fournie par les moteurs pour le voyage
+    element: trajet
+    valeur: 4.0e+26
+    unite: J
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2025-11"
+    sources: [t73867083-014, t56810649-001]
+    formule: "1e16 * {trajet.duree_propulsee}"
+    note: "10 PW pendant 1300 ans font 4,1×10²⁶ J, soit une seconde de rayonnement du Soleil. C'est l'énergie du jet, pertes non comptées."
+    historique:
+      - {valeur: 7.2e+27, unite: J, date: "2011-06", sources: [t26919296-019, sn-trajet-de-l-arche-109], note: "4500 km/s, carburant entièrement fusible"}
+      - {valeur: 1.0e+26, unite: J, date: "2016-10", sources: [t47345234-002, t47260346-006], note: "ordre de grandeur, d'après m v²"}
+
+  - id: trajet.energie_utile_par_kg
+    nom: énergie cinétique à fournir puis à reprendre, par kilogramme de masse utile
+    element: trajet
+    valeur: 1.0e+13
+    unite: J
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2020-05"
+    sources: [sn-blog-question-denergie-030, yt-cZlJAk8DUvQ-020]
+    formule: "{trajet.vitesse_pointe}**2"
+    tolerance: 0.15
+    condition: par kilogramme de masse utile
+    note: "E = v², accélération et freinage compris, sans le carburant à pousser. L'auteur multiplie par 2 au minimum, plus probablement par 3 (sn-blog-question-denergie-032 et -033) ; le profil actuel donne 2,3."
+    historique:
+      - {valeur: 2.0e+13, unite: J, date: "2012-07", sources: [fs-4093847-002], note: "à 4500 km/s"}
+
+  - id: trajet.rendement_propulsif
+    nom: rendement propulsif global
+    element: trajet
+    valeur: 0.44
+    unite: ""
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2015-09"
+    sources: [pdf-t43183187-01-051]
+    formule: "{arche.masse_finale} * {trajet.vitesse_pointe}**2 / {trajet.energie}"
+    note: "Énergie cinétique utile, m v² pour accélérer puis freiner, rapportée à l'énergie du jet. La référence à une seule vitesse d'éjection vaut 0,39 pour un rapport de masse de 8,9 ; l'optimum théorique, à rapport de masse infini, 0,49."
+
+  - id: trajet.rapport_vitesse_a1
+    nom: part de la vitesse de pointe atteinte à la fin de A1 (r)
+    element: trajet
+    valeur: 0.46
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-049, t74653641-062, pdf-t43183187-01-047]
+    formule: "{acceleration.vitesse_fin_a1} / {trajet.vitesse_pointe}"
+    note: "C'est le réglage du compromis : plus r est petit, meilleur est le rendement et plus la masse de départ est grande. L'auteur écrit r ~ 0,5."
+
+  - id: trajet.facteur_lorentz
+    nom: facteur de Lorentz à la vitesse de pointe
+    element: trajet
+    valeur: 1.00005
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2021-06"
+    sources: [t63208488-001, t63208488-002]
+    formule: "1 / sqrt(1 - ({trajet.vitesse_pointe} / c)**2)"
+    tolerance: 0.000001
+    note: "Moins de deux jours de décalage par siècle à pleine vitesse : horloges de bord et de la Terre peuvent être confondues dans la frise."
+    historique:
+      - {valeur: 1.00011, unite: "", date: "2012-07", sources: [fs-4097360-002, t14298709-013], note: "à 4500 km/s, 4 jours par siècle"}
+
+  - id: trajet.demi_tour
+    nom: possibilité de demi-tour
+    element: trajet
+    valeur: "seulement pendant l'accélération ; ensuite le voyage est sans retour"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2016-02"
+    sources: [t44710151-005, t17394546-001, fs-3338405-006]
+
+  - id: trajet.courbe
+    nom: "courbe du voyage : année, vitesse (km/s), distance au Soleil (al), masse (Gt)"
+    element: trajet
+    valeur: [[0, 0, 0, 400], [100, 204, 0.03, 316], [200, 471, 0.14, 232], [300, 859, 0.36, 149], [380, 1380, 0.65, 81], [400, 1492, 0.75, 75], [500, 2050, 1.34, 55], [600, 2609, 2.12, 43], [670, 3000, 2.77, 37], [800, 3000, 4.07, 37], [900, 3000, 5.07, 37], [1000, 3000, 6.07, 37], [1090, 3000, 6.97, 37], [1200, 2594, 8.00, 34], [1300, 2192, 8.80, 32], [1400, 1754, 9.46, 29], [1500, 1271, 9.97, 26], [1600, 735, 10.30, 23], [1700, 131, 10.45, 21], [1720, 0, 10.45, 20]]
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-040, t74653641-049, t74653641-062, t74653641-076]
+    calcul: "Loi de A1 et de A3 à débit constant (acceleration.loi_a1), accélération constante en A2 avec masse en 1/v, vitesse constante en B ; durées et vitesses du schéma."
+    condition: vers Epsilon Eridani
+    visuel: true
+    note: "Table de contrôle pour l'application, qui doit recalculer la courbe avec les lois. Total de 10,45 al."
+
+  - id: trajet.jalons
+    nom: jalons du voyage
+    element: trajet
+    valeur: ["an 18 : 65 UA, ceinture de Kuiper, 34 km/s", "an 24 : 115 UA, limite de l'héliosphère, 45 km/s", "an 120 : 3000 UA, bord intérieur du nuage de Oort, 250 km/s", "an 156 : un mois-lumière, 340 km/s", "an 447 : une année-lumière, 1750 km/s", "an 915 : mi-parcours, 3000 km/s", "an 1399 : reste une année-lumière, 1760 km/s", "an 1653 : reste 3000 UA, 420 km/s"]
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-040, t74653641-049, t74653641-062, t74653641-076]
+    calcul: "Mêmes lois. Les bornes de 65, 115 et 3000 UA sont celles que l'auteur emploie (t17443051-008, t17443051-009, t17527282-003)."
+    condition: vers Epsilon Eridani
+    visuel: true
+    note: "Le nuage de Oort s'étend, pour l'auteur, jusqu'à près d'une année-lumière du Soleil. L'arche passe 45 % de la durée du voyage, pour 19 % de la distance, à moins d'une année-lumière de l'une des deux étoiles ; c'est une borne haute du temps passé dans un nuage de Oort, dont on ignore l'étendue autour d'Epsilon Eridani."
+
+  # --- Départ ---
+  - id: depart.definition
+    nom: ce qu'est le Départ
+    element: depart
+    valeur: allumage des moteurs à pleine puissance
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2024-01"
+    sources: [t70023496-008, fs-4537698-002, t34794622-002]
+    visuel: true
+    note: "Origine des temps de la frise. Moment solennel, sans rupture dans la vie à bord."
+
+  - id: depart.delai
+    nom: temps à attendre avant qu'une arche puisse partir
+    element: depart
+    valeur: 500
+    valeur_max: 1000
+    unite: an
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2013-03"
+    sources: [t33497792-002, fs-3934122-015, fs-4094395-001, sp-c194368-007, fs-1790287-014]
+    condition: à partir de l'époque de l'auteur
+    note: "« Au mieux dans 5 siècles » (2012) ; optimum dans un millénaire si la production d'énergie croît de 1,4 % par an (2013). En 2024 : « des siècles », le temps de la croissance et de l'accumulation du carburant (t70023496-006). L'auteur ne donne aucune date : la frise compte à partir de l'an 0."
+
+  - id: depart.generations
+    nom: génération qui prend le départ
+    element: depart
+    valeur: 10
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2021-06"
+    sources: [t63147938-004]
+    note: "Comptée depuis les fondateurs : « ce n'est qu'à la dixième génération qu'on largue les amarres »."
+
+  - id: depart.lieu
+    nom: lieu du Départ
+    element: depart
+    valeur: "au-dessus de l'astéroïde troyen qui a servi de chantier, à la distance de Jupiter"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2025-02"
+    sources: [t72340518-013, t72340518-014, t63147938-004, t63147938-005]
+    visuel: true
+    note: "L'arche grandit « à l'orbite jovienne » et part de là ; le chantier, resté en arrière, gagne un autre corps glacé (chantier.lieu). Le calcul de 2015 partait déjà de Jupiter (fs-5166290-005)."
+    historique:
+      - {valeur: 1, unite: UA, date: "2009-02", sources: [sp-1277-007, sn-arche-de-gilgamesh-049, fs-4093847-003], note: "orbite de croissance de 2009, reprise dans un calcul d'énergie de 2012"}
+
+  - id: depart.vitesse_liberation
+    nom: vitesse de libération du Système solaire
+    element: depart
+    valeur: 18
+    unite: km/s
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2015-03"
+    sources: [fs-5166290-007]
+    formule: "sqrt(2 * G * 1.989e30 / (5.46 * 1.495978707e11))"
+    condition: depuis la distance de Jupiter à l'aphélie, 5,46 UA
+    note: "Négligeable devant les 6000 km/s d'accélération et de freinage. La vitesse orbitale en fournirait une partie."
+
+  # --- Accélération, A1 puis A2 ---
+  - id: acceleration.duree
+    nom: durée totale de l'accélération
+    element: acceleration
+    valeur: 670
+    unite: an
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-040, t74653641-052]
+    formule: "{acceleration.duree_a1} + {acceleration.duree_a2}"
+    condition: phases A1 et A2
+    historique:
+      - {valeur: 950, unite: an, date: "2005-07", sources: [fs-303200-006], note: jusqu'à c/10}
+      - {valeur: 20, valeur_max: 30, unite: an, date: "2006-06", sources: [fs-671026-010]}
+      - {valeur: 30, valeur_max: 40, unite: an, date: "2007-01", sources: [cs-40134-020, sp-ce228-018], note: "34 ans dans l'article (sp-article-fr-159)"}
+      - {valeur: 57, unite: an, date: "2008-03", sources: [fs-1587618-005, t16747939-008, fs-4477172-026], note: "jusqu'en 2013"}
+
+  - id: acceleration.distance
+    nom: distance parcourue pendant l'accélération
+    element: acceleration
+    valeur: 2.75
+    unite: al
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-041, t74653641-053]
+    formule: "{acceleration.distance_a1} + {acceleration.distance_a2}"
+    condition: phases A1 et A2
+    historique:
+      - {valeur: 0.5, unite: al, date: "2007-01", sources: [t10418249-008, t17527282-002]}
+      - {valeur: 0.55, unite: al, date: "2008-03", sources: [fs-1587618-007]}
+      - {valeur: 0.41, unite: al, date: "2008-11", sources: [t16747939-009, sp-1290-009, sn-arche-interstellaire-article-172]}
+
+  - id: acceleration.duree_a1
+    nom: durée de la phase A1
+    element: phase_a1
+    valeur: 380
+    unite: an
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-040, t74556255-018, t56998013-021, t49828372-019, pdf-t43183187-01-130]
+    formule: "({arche.masse_depart} - {arche.masse_fin_a1}) / (2 * 1e16 / 867e3**2)"
+    condition: phase A1
+    visuel: true
+    note: "La formule divise la glace éjectée par le débit que donnent 10 PW à 867 km/s (26,6 t/s)."
+
+  - id: acceleration.distance_a1
+    nom: distance parcourue pendant la phase A1
+    element: phase_a1
+    valeur: 0.65
+    unite: al
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-041, t74556255-019, t56998013-022, t49828372-020, pdf-t43183187-01-134]
+    formule: "867e3 * {acceleration.duree_a1} * (1 - log({arche.masse_depart}/{arche.masse_fin_a1}) / ({arche.masse_depart}/{arche.masse_fin_a1} - 1))"
+    condition: phase A1
+    visuel: true
+
+  - id: acceleration.vitesse_fin_a1
+    nom: vitesse à la fin de la phase A1
+    element: phase_a1
+    valeur: 1380
+    unite: km/s
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-049, t74556255-034, t56998013-028, fs-5731383-026, pdf-t43183187-01-151]
+    formule: "867e3 * log({arche.masse_depart} / {arche.masse_fin_a1})"
+    condition: fin de la phase A1
+    visuel: true
+
+  - id: acceleration.loi_a1
+    nom: loi du mouvement pendant A1 (et A3)
+    element: phase_a1
+    valeur: "a = u q / (m - q t) ; v = u ln(m / (m - q t)) ; x = u t [1 + ln(m/(m - q t))] - (u m / q) ln(m/(m - q t))"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [sn-trajet-de-l-arche-093, sn-trajet-de-l-arche-094, sn-trajet-de-l-arche-095, fs-1587618-001, t14290966-004]
+    condition: "vitesse d'éjection u et débit q constants, m masse au début de la phase"
+    note: "Formules de l'auteur (2008), pour départ arrêté ; au freinage, retrancher v de 3000 km/s. En A2, où u = v, l'accélération est constante : a = 2P/(m1 v1) (t41164376-001) et la masse vaut m1 v1 / v."
+
+  - id: acceleration.acceleration_depart
+    nom: accélération au départ
+    element: phase_a1
+    valeur: 1.8
+    unite: km/s/an
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-046, t74556255-033, t49828372-011, pdf-t43183187-01-148]
+    formule: "2 * 1e16 / 867e3 / {arche.masse_depart}"
+    condition: début de la phase A1, 400 Gt
+    note: "Soit 0,06 mm/s², six millionièmes de g."
+    historique:
+      - {valeur: 0.0001, unite: g0, date: "2005-07", sources: [fs-300504-004, cs-6669-064], note: "borne haute, redite en 2006"}
+      - {valeur: 7, unite: "mm/s²", date: "2006-06", sources: [cs-18384-002, fs-671026-002, fs-895534-012], note: "« +210 km/s par an »"}
+      - {valeur: 0.5, unite: "mm/s²", date: "2008-01", sources: [sp-ci29208-004]}
+      - {valeur: 1.59, unite: "mm/s²", date: "2008-03", sources: [fs-1587618-004], note: "ses données donnent 2,1"}
+      - {valeur: 2.15, unite: "mm/s²", date: "2008-11", sources: [t16747939-011, sp-1290-011, fs-3866638-071], note: "2,2 sur les schémas jusqu'en 2013"}
+      - {valeur: 1.8, unite: "mm/s²", date: "2012-08", sources: [t31322528-011], note: "première dilution par l'eau"}
+
+  - id: acceleration.acceleration_fin_a1
+    nom: accélération à la fin de A1, inscrite sur le schéma
+    element: phase_a1
+    valeur: 2.3
+    unite: km/s/an
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-047, t74556255-033, t49828372-024, pdf-t43183187-01-148]
+    condition: fin de la phase A1
+    note: "À ne pas employer : incompatible avec la poussée, la masse, la durée et la vitesse du même schéma (mission-c05). Prendre acceleration.acceleration_fin_a1_recalculee."
+
+  - id: acceleration.acceleration_fin_a1_recalculee
+    nom: accélération à la fin de A1, recalculée
+    element: phase_a1
+    valeur: 8.9
+    unite: km/s/an
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-039, t74653641-049]
+    formule: "2 * 1e16 / 867e3 / {arche.masse_fin_a1}"
+    condition: fin de la phase A1, 81 Gt
+    note: "0,28 mm/s². La poussée reste de 2,4 Mt alors que la masse est divisée par cinq. C'est la plus forte accélération du voyage. Elle tombe à 5,6 au passage en A2."
+    historique:
+      - {valeur: 2.91, unite: "mm/s²", date: "2008-11", sources: [t16747939-012, fs-3929258-015], note: "fin de l'accélération de l'ancien profil, calcul juste"}
+      - {valeur: 4, unite: "mm/s²", date: "2013-09", sources: [fs-4598135-051, t40113687-004], note: "arche de 100 Gt au départ"}
+
+  - id: acceleration.duree_a2
+    nom: durée de la phase A2
+    element: phase_a2
+    valeur: 290
+    unite: an
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-052, t74556255-023, t56998013-031, t49828372-028, pdf-t43183187-01-131]
+    formule: "({trajet.vitesse_pointe} - {acceleration.vitesse_fin_a1}) / (2 * 1e16 / ({arche.masse_fin_a1} * {acceleration.vitesse_fin_a1}))"
+    condition: phase A2
+    visuel: true
+
+  - id: acceleration.distance_a2
+    nom: distance parcourue pendant la phase A2
+    element: phase_a2
+    valeur: 2.1
+    unite: al
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-053, t74556255-024, t56998013-032, t49828372-029, pdf-t43183187-01-135]
+    formule: "({acceleration.vitesse_fin_a1} + {trajet.vitesse_pointe}) / 2 * {acceleration.duree_a2}"
+    condition: phase A2
+    visuel: true
+
+  - id: acceleration.acceleration_a2
+    nom: accélération pendant la phase A2
+    element: phase_a2
+    valeur: 5.7
+    unite: km/s/an
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-060, t74556255-038, t56998013-037, pdf-t43183187-01-149]
+    formule: "2 * 1e16 / ({arche.masse_fin_a1} * {acceleration.vitesse_fin_a1})"
+    condition: phase A2, constante
+    note: "0,18 mm/s². Constante parce que la poussée baisse dans le même rapport que la masse (t41164376-001)."
+
+  - id: acceleration.part_energie_a1
+    nom: part de l'énergie dépensée en A1
+    element: phase_a1
+    valeur: 29
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-038, t74556255-016, pdf-t43183187-01-124]
+    formule: "{acceleration.duree_a1} / {trajet.duree_propulsee}"
+    condition: phase A1
+    note: "À puissance constante, la part d'énergie est la part de durée motrice."
+
+  - id: acceleration.part_energie_a2
+    nom: part de l'énergie dépensée en A2
+    element: phase_a2
+    valeur: 22
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-050, t74556255-021, pdf-t43183187-01-125]
+    formule: "{acceleration.duree_a2} / {trajet.duree_propulsee}"
+    condition: phase A2
+
+  - id: acceleration.passage_3000_ua
+    nom: vitesse de l'arche à 3000 UA du Soleil
+    element: acceleration
+    valeur: 250
+    unite: km/s
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-046, t17527282-003]
+    calcul: "Loi de A1 (400 Gt, 26,6 t/s, 867 km/s) : 3000 UA sont franchies vers l'an 120, à 250 km/s. Autres jalons, même calcul : 4 UA à l'an 4,6 (8 km/s) ; 65 UA à l'an 18 (34 km/s) ; 115 UA à l'an 24 (45 km/s) ; un mois-lumière à l'an 156 (340 km/s) ; 1 al à l'an 447 (1750 km/s, en A2)."
+    note: "3000 UA est la distance où l'auteur place le nuage de Oort dans ses calculs de choc de 2005 à 2009 ; ailleurs il l'étend jusqu'à près d'une année-lumière (message fs-4537064)."
+    historique:
+      - {valeur: 10, valeur_max: 15, unite: km/s, date: "2005-11", sources: [fs-416673-006]}
+      - {valeur: 210, unite: km/s, date: "2006-02", sources: [t7643043-004], note: "« 30 km/s » une semaine plus tôt sur un autre forum, erreur de calcul (mission-c08)"}
+      - {valeur: 420, unite: km/s, date: "2007-02", sources: [sp-c281-009, t17527282-009]}
+
+  # --- Vol libre, B ---
+  - id: vol_libre.duree
+    nom: durée du vol libre
+    element: vol_libre
+    valeur: 420
+    unite: an
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-063, t74556255-040, t56998013-039, t49828372-035, pdf-t43183187-01-132]
+    condition: phase B
+    visuel: true
+    historique:
+      - {valeur: 330, unite: an, date: "2006-02", sources: [t7640805-060], note: "5 al à 4500 km/s"}
+      - {valeur: 667, unite: an, date: "2007-02", sources: [sp-article-fr-161]}
+      - {valeur: 653, unite: an, date: "2008-11", sources: [t16747939-013, fs-4477172-037], note: "9,8 al à 4500 km/s ; 652 dans l'article du wiki"}
+
+  - id: vol_libre.distance
+    nom: distance parcourue en vol libre, inscrite sur le schéma
+    element: vol_libre
+    valeur: 4.0
+    unite: al
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-064, t74556255-041, t56998013-040, t49828372-036, pdf-t43183187-01-136]
+    condition: phase B
+    note: "420 ans à 3000 km/s font 4,2 al. Pour la frise, prendre vol_libre.distance_recalculee (mission-c01)."
+    historique:
+      - {valeur: 5, unite: al, date: "2006-02", sources: [t7640805-056]}
+      - {valeur: 9.8, unite: al, date: "2008-11", sources: [t16747939-014, sp-1290-014]}
+
+  - id: vol_libre.distance_recalculee
+    nom: distance parcourue en vol libre, recalculée
+    element: vol_libre
+    valeur: 4.2
+    unite: al
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-063, t74653641-065]
+    formule: "{vol_libre.duree} * {trajet.vitesse_pointe}"
+    condition: phase B
+    visuel: true
+    note: "Avec cette valeur, la somme des phases retombe sur les 10,5 al d'Epsilon Eridani."
+
+  - id: vol_libre.part_du_trajet
+    nom: part du vol libre dans la durée du voyage
+    element: vol_libre
+    valeur: 24
+    unite: "%"
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-063, t41167732-001]
+    formule: "{vol_libre.duree} / {trajet.duree}"
+    note: "Renversement assumé en février 2015 : accélérer lentement et longtemps, pour ne pas exiger une puissance démesurée."
+    historique:
+      - {valeur: 90, unite: "%", date: "2007-04", sources: [sp-692-037], note: "87 % dans le profil de 2008-2013"}
+
+  - id: vol_libre.corrections
+    nom: usage des moteurs en vol libre
+    element: vol_libre
+    valeur: "éteints, avec de petites poussées de correction de trajectoire"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2017-05"
+    sources: [t49830828-020, fs-5731383-012]
+    condition: phase B
+    visuel: true
+    note: "Ils doivent pouvoir être rallumés à tout moment pour une manœuvre d'évitement (fs-4537064-028, fs-5456756-006)."
+
+  # --- Freinage, A3 ---
+  - id: freinage.debut
+    nom: année où commence le freinage
+    element: freinage
+    valeur: 1090
+    unite: an
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-040, t74653641-052, t74653641-063, pdf-t43183187-01-055]
+    formule: "{acceleration.duree} + {vol_libre.duree}"
+    condition: comptée depuis l'allumage des moteurs
+    visuel: true
+
+  - id: freinage.distance_debut
+    nom: distance au Soleil au début du freinage
+    element: freinage
+    valeur: 6.95
+    unite: al
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-041, t74653641-053, t74653641-063]
+    formule: "{acceleration.distance} + {vol_libre.distance_recalculee}"
+    historique:
+      - {valeur: 10.2, unite: al, date: "2012-01", sources: [fs-3866638-074, sn-trajet-de-l-arche-117]}
+
+  - id: freinage.duree
+    nom: durée du freinage
+    element: freinage
+    valeur: 630
+    unite: an
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-11"
+    sources: [t75519231-004, t74653641-068, t74556255-006, t49828372-040, pdf-t43183187-01-133]
+    formule: "({arche.masse_vol_libre} - {arche.masse_finale}) / (2 * 1e16 / 4800e3**2)"
+    condition: phase A3
+    visuel: true
+    note: "En novembre 2026, l'auteur parle d'une décélération visible « sur une durée supérieure à six siècles »."
+    historique:
+      - {valeur: 20, valeur_max: 30, unite: an, date: "2006-06", sources: [fs-671026-011]}
+      - {valeur: 34, unite: an, date: "2007-02", sources: [sp-article-fr-160]}
+      - {valeur: 42, unite: an, date: "2008-11", sources: [t16747939-016, fs-4477172-040], note: "43 ans dans l'article du wiki ; une quarantaine d'années encore en novembre 2014"}
+
+  - id: freinage.distance
+    nom: distance parcourue pendant le freinage
+    element: freinage
+    valeur: 3.5
+    unite: al
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-069, t74556255-028, t56998013-045, t49828372-041, pdf-t43183187-01-137]
+    formule: "{trajet.vitesse_pointe} * {freinage.duree} - 4800e3 * {freinage.duree} * (1 - log({arche.masse_vol_libre}/{arche.masse_finale}) / ({arche.masse_vol_libre}/{arche.masse_finale} - 1))"
+    condition: phase A3
+    visuel: true
+    historique:
+      - {valeur: 10000, unite: UA, date: "2006-06", sources: [cs-18104-007]}
+      - {valeur: 0.30, unite: al, date: "2008-11", sources: [t16747939-017, sp-1290-017, sn-arche-interstellaire-article-173], note: "0,34 au recalcul"}
+
+  - id: freinage.acceleration_debut
+    nom: accélération au début du freinage
+    element: freinage
+    valeur: -3.5
+    unite: km/s/an
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-074, t74556255-046, t49828372-045, pdf-t43183187-01-150]
+    formule: "-2 * 1e16 / 4800e3 / {arche.masse_vol_libre}"
+    condition: début de la phase A3
+    note: "0,11 mm/s²."
+    historique:
+      - {valeur: 2.9, unite: "mm/s²", date: "2012-01", sources: [fs-3866638-052, fs-3930449-060, fs-4477172-041], note: "4 mm/s² en novembre 2014 (t40113687-007)"}
+
+  - id: freinage.acceleration_fin
+    nom: accélération à la fin du freinage
+    element: freinage
+    valeur: -6.6
+    unite: km/s/an
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-075, t74556255-046, fs-5731383-009, t49828372-013, pdf-t43183187-01-150]
+    formule: "-2 * 1e16 / 4800e3 / {arche.masse_finale}"
+    condition: dernier instant de la phase A3, 20 Gt
+    note: "0,2 mm/s². L'auteur la donne pour l'accélération maximale du voyage ; la fin de A1 la dépasse (mission-c05)."
+    historique:
+      - {valeur: 4.47, unite: "mm/s²", date: "2008-11", sources: [t16747939-018, sp-1290-018, fs-3866638-072], note: "faux d'après ses données (mission-c06)"}
+      - {valeur: 3.9, unite: "mm/s²", date: "2012-01", sources: [fs-3866638-053, t32526944-071, fs-4477172-041], note: "valeur juste de l'ancien profil"}
+      - {valeur: 9, unite: "mm/s²", date: "2014-11", sources: [t40113687-008], note: "arche de 100 Gt au départ"}
+
+  - id: freinage.part_energie
+    nom: part de l'énergie dépensée au freinage
+    element: freinage
+    valeur: 49
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-066, t74556255-026, pdf-t43183187-01-126]
+    formule: "{freinage.duree} / {trajet.duree_propulsee}"
+    condition: phase A3
+
+  - id: freinage.energie
+    nom: énergie nécessaire au freinage
+    element: freinage
+    valeur: 2.0e+26
+    unite: J
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-034]
+    formule: "1e16 * {freinage.duree}"
+    condition: phase A3
+
+  - id: freinage.moyen
+    nom: moyen de freiner
+    element: freinage
+    valeur: "les moteurs seuls, corolle passée de la poupe à la proue ; l'arche ne se retourne pas"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-078, t49830828-004, fs-4477172-066, t17418530-004]
+    condition: phase A3
+    visuel: true
+    note: "Écartés : gravité de l'étoile (elle accélère l'arche), fronde, voile magnétique, collision avec des corps. La voile solaire est une variante de 2006."
+    historique:
+      - {valeur: retournement du vaisseau entier, unite: "", date: "2005-11", sources: [fs-416567-001]}
+      - {valeur: "sans retournement", unite: "", date: "2006-02", sources: [t7640805-123, cs-18104-001], note: "panneaux basculants, puis seconde corolle prépositionnée à l'avant (fs-670746-012)"}
+
+  # --- Voyage vers Proxima, recalculé par le projet (réponses à mission-q01 et mission-q06, janvier 2027) ---
+  # Hypothèse : même arche (400 Gt au départ, 20 Gt à l'arrivée), même puissance (10 PW), mêmes lois par phase :
+  # A1 à éjection constante u = 0,63 v1, A2 à u = v, B moteurs éteints, A3 à éjection constante u = 1,6 vmax ; v1 = 0,46 vmax.
+  # Les masses ne changent donc pas ; vitesses × k, durées motrices × k², distances motrices × k³, le vol libre couvrant le reste.
+  # Vérifié par intégration pas à pas (Runge-Kutta 4), sans loi d'échelle : 938 ans, 4,255 al, 20,05 Gt.
+
+  - id: proxima.distance
+    nom: "distance à parcourir vers Proxima"
+    element: trajet
+    valeur: 4.25
+    unite: "al"
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t56998013-011]
+    condition: "voyage vers Proxima"
+    visuel: true
+    note: "Distance employée par l'auteur dans son adaptation de 2019 ; il écrit 4,2 al en 2020 (yt-cZlJAk8DUvQ-002)."
+
+  - id: proxima.choix_vol_libre
+    nom: "choix d'une phase moteurs éteints vers Proxima"
+    element: vol_libre
+    valeur: "quatre phases, comme vers Epsilon Eridani ; la durée du vol libre est celle qui rend le voyage le plus court"
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-014, pdf-t43183187-01-022]
+    condition: "voyage vers Proxima"
+    visuel: true
+    note: "Choix du responsable du projet (mission-q06). L'auteur, lui, fait disparaître cette phase. Tous les autres paramètres proxima.* en découlent par le calcul."
+
+  - id: proxima.echelle
+    nom: "rapport des vitesses entre le voyage vers Proxima et le profil de référence (k)"
+    element: trajet
+    valeur: 0.68
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041, t74653641-053, t74653641-069]
+    formule: "({proxima.distance} / (2 * ({trajet.duree_propulsee} * {trajet.vitesse_pointe} - {acceleration.distance} - {freinage.distance})))**(1/3)"
+    condition: "voyage vers Proxima"
+    note: "À puissance et masses égales, si toutes les vitesses, jet compris, sont multipliées par k, les durées motrices le sont par k² et les distances motrices par k³ ; le vol libre couvre le reste. La formule donne le k qui rend la durée totale minimale. Ce minimum est très plat : de 1950 à 2130 km/s, la durée change de moins de 2 ans."
+
+  - id: proxima.duree
+    nom: "durée totale du voyage vers Proxima"
+    element: trajet
+    valeur: 937
+    unite: "an"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.duree_a1} + {proxima.duree_a2} + {proxima.duree_b} + {proxima.duree_a3}"
+    condition: "voyage vers Proxima"
+    visuel: true
+    note: "L'auteur trouvait 980 ans par règle de trois, sans vol libre (proxima_auteur.duree)."
+
+  - id: proxima.generations
+    nom: "nombre de générations du voyage vers Proxima"
+    element: trajet
+    valeur: 34
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.duree} / {population.duree_generation}"
+    condition: "voyage vers Proxima"
+    note: "L'auteur dit « une vingtaine » en 2020 (t60808492-001)."
+
+  - id: proxima.vitesse_pointe
+    nom: "vitesse de pointe vers Proxima"
+    element: trajet
+    valeur: 2040
+    unite: "km/s"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.echelle} * {trajet.vitesse_pointe}"
+    condition: "voyage vers Proxima"
+    visuel: true
+    note: "Tenue pendant tout le vol libre."
+
+  - id: proxima.vitesse_moyenne
+    nom: "vitesse moyenne vers Proxima"
+    element: trajet
+    valeur: 1360
+    unite: "km/s"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.distance} / {proxima.duree}"
+    condition: "voyage vers Proxima"
+
+  - id: proxima.puissance
+    nom: "puissance des moteurs vers Proxima"
+    element: trajet
+    valeur: 10
+    unite: "PW"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{moteur.puissance}"
+    condition: "voyage vers Proxima, phases A1, A2 et A3"
+    note: "Inchangée, comme le veut l'auteur (t56998013-017)."
+
+  - id: proxima.duree_propulsee
+    nom: "durée de fonctionnement des moteurs vers Proxima"
+    element: trajet
+    valeur: 601
+    unite: "an"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.duree_a1} + {proxima.duree_a2} + {proxima.duree_a3}"
+    condition: "voyage vers Proxima"
+
+  - id: proxima.energie
+    nom: "énergie fournie par les moteurs vers Proxima"
+    element: trajet
+    valeur: 1.9e+26
+    unite: "J"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.puissance} * {proxima.duree_propulsee}"
+    condition: "voyage vers Proxima"
+    note: "L'énergie suit le carré de la vitesse : 46 % de celle du voyage vers Epsilon Eridani, et 40 % de moins qu'à moteurs toujours allumés (proxima_continu.energie). Les parts restent 29, 22 et 49 % pour A1, A2 et A3."
+
+  - id: proxima.masse_depart
+    nom: "masse au départ vers Proxima"
+    element: depart
+    valeur: 400
+    unite: "Gt"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{arche.masse_depart}"
+    condition: "voyage vers Proxima, au départ"
+    note: "Choix d'hypothèse : même chargement que vers Epsilon Eridani."
+
+  - id: proxima.masse_glace_depart
+    nom: "masse de glace au départ vers Proxima"
+    element: depart
+    valeur: 380
+    unite: "Gt"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.masse_depart} - {proxima.masse_finale}"
+    condition: "voyage vers Proxima, au départ"
+    note: "Inchangée bien que l'arche aille moins vite : cette eau sert à ralentir le jet dans la même proportion que l'arche, ce qui abaisse l'énergie. Avec le jet d'Epsilon Eridani (867 et 4800 km/s), 202 Gt de glace suffiraient, mais les moteurs dépenseraient 10 % d'énergie de plus et le voyage durerait 972 ans."
+
+  - id: proxima.duree_a1
+    nom: "durée de la phase A1 vers Proxima"
+    element: phase_a1
+    valeur: 176
+    unite: "an"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.echelle}**2 * {acceleration.duree_a1}"
+    condition: "voyage vers Proxima, phase A1"
+    visuel: true
+
+  - id: proxima.distance_a1
+    nom: "distance parcourue en A1 vers Proxima"
+    element: phase_a1
+    valeur: 0.204
+    unite: "al"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.echelle}**3 * {acceleration.distance_a1}"
+    condition: "voyage vers Proxima, phase A1"
+    visuel: true
+
+  - id: proxima.vitesse_fin_a1
+    nom: "vitesse à la fin de A1 vers Proxima"
+    element: phase_a1
+    valeur: 938
+    unite: "km/s"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.echelle} * {acceleration.vitesse_fin_a1}"
+    condition: "voyage vers Proxima, fin de la phase A1"
+    visuel: true
+
+  - id: proxima.masse_fin_a1
+    nom: "masse à la fin de A1 vers Proxima"
+    element: phase_a1
+    valeur: 81.4
+    unite: "Gt"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.masse_depart} * exp(-{proxima.vitesse_fin_a1} / {proxima.ejection_a1})"
+    condition: "voyage vers Proxima, fin de la phase A1"
+
+  - id: proxima.ejection_a1
+    nom: "vitesse d'éjection en A1 vers Proxima"
+    element: phase_a1
+    valeur: 590
+    unite: "km/s"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.echelle} * 867e3"
+    condition: "voyage vers Proxima, phase A1"
+    note: "Jet plus dilué que les 867 km/s du profil de référence, pour garder le rapport optimal de 0,63 à la vitesse de fin de A1."
+
+  - id: proxima.debit_a1
+    nom: "débit éjecté en A1 vers Proxima"
+    element: phase_a1
+    valeur: 57.5
+    unite: "t/s"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "2 * {proxima.puissance} / {proxima.ejection_a1}**2"
+    condition: "voyage vers Proxima, phase A1"
+    note: "Le double du profil de référence."
+
+  - id: proxima.poussee_a1
+    nom: "poussée en A1 vers Proxima"
+    element: phase_a1
+    valeur: 3.46
+    unite: "Mtf"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "2 * {proxima.puissance} / {proxima.ejection_a1}"
+    condition: "voyage vers Proxima, phase A1, constante"
+    note: "47 % de plus que le profil de référence (2,35 Mt au calcul, 2,4 sur le schéma) : charge à vérifier pour le mât et les haubans."
+
+  - id: proxima.acceleration_depart
+    nom: "accélération au départ vers Proxima"
+    element: phase_a1
+    valeur: 2.68
+    unite: "km/s/an"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.poussee_a1} / {proxima.masse_depart}"
+    condition: "voyage vers Proxima, début de la phase A1"
+
+  - id: proxima.acceleration_fin_a1
+    nom: "accélération à la fin de A1 vers Proxima"
+    element: phase_a1
+    valeur: 13.1
+    unite: "km/s/an"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.poussee_a1} / {proxima.masse_fin_a1}"
+    condition: "voyage vers Proxima, fin de la phase A1"
+    note: "0,42 mm/s², maximum des deux voyages."
+
+  - id: proxima.duree_a2
+    nom: "durée de la phase A2 vers Proxima"
+    element: phase_a2
+    valeur: 134
+    unite: "an"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.echelle}**2 * {acceleration.duree_a2}"
+    condition: "voyage vers Proxima, phase A2"
+    visuel: true
+
+  - id: proxima.distance_a2
+    nom: "distance parcourue en A2 vers Proxima"
+    element: phase_a2
+    valeur: 0.66
+    unite: "al"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.echelle}**3 * {acceleration.distance_a2}"
+    condition: "voyage vers Proxima, phase A2"
+    visuel: true
+
+  - id: proxima.acceleration_a2
+    nom: "accélération en A2 vers Proxima"
+    element: phase_a2
+    valeur: 8.3
+    unite: "km/s/an"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "2 * {proxima.puissance} / ({proxima.masse_fin_a1} * {proxima.vitesse_fin_a1})"
+    condition: "voyage vers Proxima, phase A2, constante"
+    note: "La vitesse d'éjection suit celle de l'arche, de 938 à 2040 km/s ; le débit tombe de 22,7 à 4,8 t/s et la poussée de 2,17 à 1,00 Mt."
+
+  - id: proxima.duree_acceleration
+    nom: "durée totale de l'accélération vers Proxima"
+    element: acceleration
+    valeur: 310
+    unite: "an"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.duree_a1} + {proxima.duree_a2}"
+    condition: "voyage vers Proxima, phases A1 et A2"
+    visuel: true
+
+  - id: proxima.duree_b
+    nom: "durée du vol libre vers Proxima"
+    element: vol_libre
+    valeur: 336
+    unite: "an"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.distance_b} / {proxima.vitesse_pointe}"
+    condition: "voyage vers Proxima, phase B"
+    visuel: true
+    note: "« 335 ans » dans la question posée au responsable du projet : 335,8 au calcul."
+
+  - id: proxima.distance_b
+    nom: "distance parcourue en vol libre vers Proxima"
+    element: vol_libre
+    valeur: 2.285
+    unite: "al"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.distance} - {proxima.distance_a1} - {proxima.distance_a2} - {proxima.distance_a3}"
+    condition: "voyage vers Proxima, phase B"
+    visuel: true
+
+  - id: proxima.masse_freinage
+    nom: "masse en vol libre et au début du freinage vers Proxima"
+    element: vol_libre
+    valeur: 37.4
+    unite: "Gt"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.masse_fin_a1} * {proxima.vitesse_fin_a1} / {proxima.vitesse_pointe}"
+    condition: "voyage vers Proxima, phase B et début de A3"
+
+  - id: proxima.debut_freinage
+    nom: "année où commence le freinage vers Proxima"
+    element: reconfiguration
+    valeur: 646
+    unite: "an"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.duree_acceleration} + {proxima.duree_b}"
+    condition: "voyage vers Proxima, comptée depuis l'allumage des moteurs"
+    visuel: true
+    note: "La corolle et la glace changent de bout dans la dernière année du vol libre, comme vers Epsilon Eridani."
+
+  - id: proxima.duree_a3
+    nom: "durée du freinage vers Proxima"
+    element: freinage
+    valeur: 291
+    unite: "an"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.echelle}**2 * {freinage.duree}"
+    condition: "voyage vers Proxima, phase A3"
+    visuel: true
+
+  - id: proxima.distance_a3
+    nom: "distance parcourue pendant le freinage vers Proxima"
+    element: freinage
+    valeur: 1.1
+    unite: "al"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.echelle}**3 * {freinage.distance}"
+    condition: "voyage vers Proxima, phase A3"
+    visuel: true
+
+  - id: proxima.ejection_a3
+    nom: "vitesse d'éjection au freinage vers Proxima"
+    element: freinage
+    valeur: 3264
+    unite: "km/s"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.echelle} * 4800e3"
+    condition: "voyage vers Proxima, phase A3"
+
+  - id: proxima.debit_a3
+    nom: "débit éjecté au freinage vers Proxima"
+    element: freinage
+    valeur: 1.88
+    unite: "t/s"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "2 * {proxima.puissance} / {proxima.ejection_a3}**2"
+    condition: "voyage vers Proxima, phase A3"
+
+  - id: proxima.poussee_a3
+    nom: "poussée au freinage vers Proxima"
+    element: freinage
+    valeur: 0.625
+    unite: "Mtf"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "2 * {proxima.puissance} / {proxima.ejection_a3}"
+    condition: "voyage vers Proxima, phase A3, constante"
+
+  - id: proxima.acceleration_debut_a3
+    nom: "accélération au début du freinage vers Proxima"
+    element: freinage
+    valeur: -5.2
+    unite: "km/s/an"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "-{proxima.poussee_a3} / {proxima.masse_freinage}"
+    condition: "voyage vers Proxima, début de la phase A3"
+
+  - id: proxima.acceleration_fin_a3
+    nom: "accélération à la fin du freinage vers Proxima"
+    element: freinage
+    valeur: -9.7
+    unite: "km/s/an"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "-{proxima.poussee_a3} / {proxima.masse_finale}"
+    condition: "voyage vers Proxima, fin de la phase A3"
+    note: "0,31 mm/s²."
+
+  - id: proxima.masse_finale
+    nom: "masse à l'arrivée vers Proxima"
+    element: freinage
+    valeur: 20
+    unite: "Gt"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.masse_freinage} * exp(-{proxima.vitesse_pointe} / {proxima.ejection_a3})"
+    condition: "voyage vers Proxima, fin de la phase A3"
+
+  - id: proxima.courbe
+    nom: "courbe du voyage vers Proxima : année, vitesse (km/s), distance au Soleil (al), masse (Gt)"
+    element: trajet
+    valeur: [[0, 0, 0, 400], [100, 358, 0.05, 218], [176, 938, 0.20, 81], [200, 1144, 0.29, 67], [300, 1972, 0.81, 39], [310, 2040, 0.88, 37], [400, 2040, 1.49, 37], [500, 2040, 2.17, 37], [600, 2040, 2.85, 37], [646, 2040, 3.16, 37], [700, 1734, 3.50, 34], [800, 1110, 3.98, 28], [900, 338, 4.23, 22], [937, 0, 4.25, 20]]
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-040, t74653641-049]
+    calcul: "Intégration pas à pas à puissance constante, ramenée aux durées et à la distance retenues."
+    condition: "voyage vers Proxima"
+    visuel: true
+    note: "Table de contrôle pour l'application."
+
+  - id: proxima.jalons
+    nom: "jalons du voyage vers Proxima"
+    element: trajet
+    valeur: ["an 15 : 65 UA, ceinture de Kuiper, 42 km/s", "an 20 : 115 UA, limite de l'héliosphère, 56 km/s", "an 95 : 3000 UA, bord intérieur du nuage de Oort, 330 km/s", "an 122 : un mois-lumière, 475 km/s", "an 328 : une année-lumière, 2040 km/s", "an 493 : mi-parcours, moteurs éteints, 2040 km/s", "an 659 : reste une année-lumière, 1960 km/s", "an 881 : reste 3000 UA, 500 km/s"]
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-040, t56840491-001]
+    calcul: "Même intégration."
+    condition: "voyage vers Proxima"
+    visuel: true
+    note: "65 % de la durée du voyage à moins d'une année-lumière de l'une des deux étoiles : l'auteur l'avait vu en 2019 (t56840491-001)."
+
+  # --- Variante de calcul : voyage vers Proxima sans vol libre, moteurs toujours allumés (non montrée) ---
+
+  - id: proxima_continu.echelle
+    nom: "rapport des vitesses au profil de référence, sans vol libre"
+    element: trajet
+    valeur: 0.879
+    unite: ""
+    confiance: deduit
+    etat: envisage
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "({proxima.distance} / ({acceleration.distance} + {freinage.distance}))**(1/3)"
+    condition: "voyage vers Proxima, variante sans vol libre"
+    note: "Les trois phases motrices remplissent toute la distance."
+
+  - id: proxima_continu.duree
+    nom: "durée du voyage vers Proxima, moteurs toujours allumés"
+    element: trajet
+    valeur: 1005
+    unite: "an"
+    confiance: deduit
+    etat: envisage
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima_continu.echelle}**2 * {trajet.duree_propulsee}"
+    condition: "voyage vers Proxima, variante sans vol libre"
+    note: "294, 224 et 487 ans pour A1, A2 et A3 ; 0,44, 1,43 et 2,38 al ; freinage à partir de l'an 518. Intégration indépendante : 1008 ans, 4,26 al. Avec le jet inchangé et 303 Gt de glace, 1015 ans ; avec le jet et la glace inchangés, 1210 ans."
+
+  - id: proxima_continu.vitesse_pointe
+    nom: "vitesse de pointe vers Proxima, moteurs toujours allumés"
+    element: trajet
+    valeur: 2640
+    unite: "km/s"
+    confiance: deduit
+    etat: envisage
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima_continu.echelle} * {trajet.vitesse_pointe}"
+    condition: "voyage vers Proxima, variante sans vol libre"
+
+  - id: proxima_continu.energie
+    nom: "énergie vers Proxima, moteurs toujours allumés"
+    element: trajet
+    valeur: 3.2e+26
+    unite: "J"
+    confiance: deduit
+    etat: envisage
+    date: "2027-01"
+    sources: [t56998013-011, t74653641-041]
+    formule: "{proxima.puissance} * {proxima_continu.duree}"
+    condition: "voyage vers Proxima, variante sans vol libre"
+
+  # --- Le ciel pendant le voyage (calcul du projet, janvier 2027 ; données d'astronomie hors sources) ---
+
+  - id: ciel.point_de_vue
+    nom: "d'où l'application montre le ciel"
+    element: trajet
+    valeur: "du dehors : caméra libre autour de l'arche, navette ou télescopes de la proue ; jamais depuis le sol"
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    sources: [t75582952-004, t17424164-026]
+    condition: "les deux voyages"
+    visuel: true
+    note: "Choix du projet, faute de description : la coque n'a pas de hublot. Le ciel calculé ne tient pas compte de l'éblouissement du jet, qui part du côté du Soleil en A1 et A2 et du côté de l'étoile visée en A3."
+
+  - id: ciel.etoiles
+    nom: "étoiles du calcul : nom, ascension droite (°), déclinaison (°), distance au Soleil (al), magnitude visuelle absolue"
+    element: trajet
+    valeur: [["Soleil", 0, 0, 0, 4.83], ["Epsilon Eridani", 53.23, -9.46, 10.5, 6.19], ["Proxima du Centaure", 217.43, -62.68, 4.25, 15.56], ["Alpha du Centaure A et B", 219.90, -60.83, 4.34, 4.11], ["Sirius", 101.29, -16.72, 8.60, 1.43], ["Canopus", 95.99, -52.70, 310, -5.63]]
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    calcul: "Données de catalogue usuelles, arrondies, hors sources du projet."
+    condition: "coordonnées équatoriales J2000"
+    note: "Magnitude : plus le nombre est petit, plus l'astre brille ; un écart de 1 vaut un facteur 2,5 ; l'œil nu voit jusqu'à 6 environ. Proxima est une étoile à éruptions, dont l'éclat varie."
+
+  - id: ciel.aberration_max
+    nom: "déplacement apparent maximal des étoiles, dû à la vitesse"
+    element: trajet
+    valeur: 0.57
+    unite: "°"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    formule: "asin({trajet.vitesse_pointe} / c)"
+    condition: "à 3000 km/s"
+    visuel: true
+    note: "Les étoiles se resserrent un peu vers l'avant ; le maximum vaut pour celles vues à angle droit. 0,39° à 2040 km/s vers Proxima. C'est un peu plus que la largeur de la Lune, sans repère pour s'en rendre compte."
+
+  - id: ciel.doppler_max
+    nom: "décalage relatif maximal des couleurs, dû à la vitesse"
+    element: trajet
+    valeur: 1
+    unite: "%"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    formule: "{trajet.vitesse_pointe} / c"
+    condition: "à 3000 km/s"
+    visuel: true
+    note: "Vers le bleu devant, vers le rouge derrière : 5,5 nm pour une lumière verte de 550 nm, invisible à l'œil. L'éclat change de 0,04 magnitude au plus. 0,7 % vers Proxima."
+
+  - id: ciel.eri_eclats
+    nom: "éclat apparent en route : année, distance au Soleil (al), magnitude du Soleil, d'Epsilon Eridani, de Sirius"
+    element: trajet
+    valeur: [[120, 0.05, -9.3, 3.7, -1.5], [380, 0.65, -3.7, 3.6, -1.6], [447, 1.0, -2.7, 3.5, -1.6], [535, 1.6, -1.7, 3.4, -1.7], [670, 2.8, -0.5, 3.1, -1.9], [915, 5.25, 0.9, 2.2, -2.1], [1090, 7.0, 1.5, 1.3, -2.1], [1200, 8.0, 1.8, 0.6, -2.0], [1300, 8.8, 2.0, -0.3, -1.9], [1430, 9.7, 2.2, -1.8, -1.8], [1500, 10.0, 2.3, -2.9, -1.7], [1600, 10.35, 2.3, -5.5, -1.7], [1700, 10.5, 2.4, -13.2, -1.7]]
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    calcul: "m = M + 5 log10(d / 10 parsecs), distances prises le long de la trajectoire, étoiles supposées fixes. Magnitudes absolues et positions : données usuelles, hors sources (ciel.etoiles)."
+    condition: "vers Epsilon Eridani"
+    visuel: true
+    note: "Positions de la courbe trajet.courbe, étirées de 0,5 % pour finir à 10,5 al."
+
+  - id: ciel.eri_soleil_depasse
+    nom: "année où le Soleil cesse d'être l'étoile la plus brillante"
+    element: trajet
+    valeur: 535
+    unite: "an"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    calcul: "Sirius le dépasse à 1,59 al du Soleil : tous deux sont alors de magnitude -1,7. Position tirée de trajet.courbe."
+    condition: "vers Epsilon Eridani"
+    visuel: true
+
+  - id: ciel.eri_dominante
+    nom: "année où Epsilon Eridani devient l'étoile la plus brillante"
+    element: trajet
+    valeur: 1430
+    unite: "an"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    calcul: "Elle dépasse le Soleil vers l'an 1074, puis Sirius à 9,67 al du Soleil, soit 0,83 al de l'arrivée, à la magnitude -1,8."
+    condition: "vers Epsilon Eridani"
+    visuel: true
+
+  - id: ciel.eri_soleil_arrivee
+    nom: "magnitude du Soleil vu d'Epsilon Eridani"
+    element: trajet
+    valeur: 2.4
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    formule: "4.83 + 5 * log10({trajet.distance} / (10 * 3.0857e16))"
+    condition: "vers Epsilon Eridani"
+    visuel: true
+    note: "Une étoile ordinaire, dans la constellation du Serpent, à l'opposé de l'Éridan dans notre ciel."
+
+  - id: ciel.eri_diametre
+    nom: "diamètre apparent d'Epsilon Eridani, à 1 UA"
+    element: trajet
+    valeur: 0.39
+    unite: "°"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    sources: [sn-trajet-de-l-arche-066]
+    formule: "2 * atan(0.735 * 6.957e8 / 1.495978707e11)"
+    condition: "vers Epsilon Eridani, à 1 UA de l'étoile"
+    visuel: true
+    note: "Rayon de 0,735 rayon solaire. Les trois quarts du Soleil vu de la Terre, 0,53°. L'étoile ne montre un disque à l'œil nu qu'à moins de 24 UA, dans les six dernières années. Où l'arche s'arrête n'est pas dit : arrivee-q01."
+
+  - id: ciel.proxima_eclats
+    nom: "éclat apparent en route : année, distance au Soleil (al), magnitude du Soleil, de Proxima, d'Alpha du Centaure (A et B ensemble), de Sirius"
+    element: trajet
+    valeur: [[95, 0.05, -9.3, 11.1, -0.3, -1.5], [176, 0.2, -6.2, 11.0, -0.4, -1.5], [310, 0.9, -3.0, 10.6, -0.8, -1.5], [449, 1.8, -1.4, 9.9, -1.4, -1.4], [493, 2.1, -1.1, 9.6, -1.7, -1.4], [600, 2.85, -0.5, 8.7, -2.6, -1.4], [646, 3.15, -0.2, 8.2, -3.1, -1.4], [700, 3.5, 0.0, 7.4, -3.8, -1.3], [768, 3.85, 0.2, 6.0, -4.9, -1.3], [800, 4.0, 0.3, 5.1, -5.5, -1.3], [893, 4.2, 0.4, 0.4, -6.9, -1.3], [929, 4.245, 0.4, -7.0, -7.1, -1.3]]
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    calcul: "m = M + 5 log10(d / 10 parsecs), distances prises le long de la trajectoire, étoiles supposées fixes. Magnitudes absolues et positions : données usuelles, hors sources (ciel.etoiles)."
+    condition: "voyage vers Proxima"
+    visuel: true
+    note: "Positions de proxima.courbe. Alpha du Centaure n'est qu'à 0,2 al de Proxima."
+
+  - id: ciel.proxima_soleil_depasse
+    nom: "année où le Soleil cesse d'être l'étoile la plus brillante"
+    element: trajet
+    valeur: 449
+    unite: "an"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    calcul: "À 1,8 al du Soleil, celui-ci, Sirius et Alpha du Centaure ont presque le même éclat, magnitude -1,4 ; Alpha du Centaure prend ensuite la première place."
+    condition: "voyage vers Proxima"
+    visuel: true
+
+  - id: ciel.proxima_oeil_nu
+    nom: "année où Proxima devient visible à l'œil nu"
+    element: trajet
+    valeur: 768
+    unite: "an"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    calcul: "Magnitude 6 atteinte à 0,40 al de Proxima, 169 ans avant l'arrivée."
+    condition: "voyage vers Proxima"
+    visuel: true
+
+  - id: ciel.proxima_dominante
+    nom: "année où Proxima devient l'étoile la plus brillante"
+    element: trajet
+    valeur: 929
+    unite: "an"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    calcul: "Elle dépasse le Soleil vers l'an 893, Sirius vers l'an 909, et Alpha du Centaure à environ 70 UA d'elle, huit ans avant l'arrivée."
+    condition: "voyage vers Proxima"
+    visuel: true
+
+  - id: ciel.proxima_soleil_arrivee
+    nom: "magnitude du Soleil vu de Proxima"
+    element: trajet
+    valeur: 0.4
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    formule: "4.83 + 5 * log10({proxima.distance} / (10 * 3.0857e16))"
+    condition: "voyage vers Proxima"
+    visuel: true
+    note: "Parmi les étoiles brillantes du ciel, dans la constellation de Cassiopée."
+
+  - id: ciel.proxima_diametre
+    nom: "diamètre apparent de Proxima, à la distance de sa planète b"
+    element: trajet
+    valeur: 1.7
+    unite: "°"
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    formule: "2 * atan(0.154 * 6.957e8 / (0.0485 * 1.495978707e11))"
+    condition: "voyage vers Proxima, à 0,0485 UA de l'étoile"
+    visuel: true
+    note: "Rayon de 0,154 rayon solaire, donnée usuelle hors sources. Trois fois le Soleil vu de la Terre, mais un disque rouge et bien plus terne. Un disque n'est visible à l'œil nu qu'à moins de 5 UA, dans les deux ou trois dernières années."
+
+  - id: ciel.constellations
+    nom: "déplacement apparent des étoiles entre le départ et l'arrivée"
+    element: trajet
+    valeur: ["vers Epsilon Eridani : Sirius 79°, Procyon 54°, Alpha du Centaure 52°, Altaïr 24°, Véga 14°, Capella 14°, Arcturus 5°, étoiles de la Grande Ourse 4 à 7°, Bételgeuse 0,7°, Rigel 0,3°", "vers Proxima : Alpha du Centaure 58°, Sirius 27°, Procyon 19°, Altaïr 14°, Véga 8°, Arcturus 7°, étoiles de la Grande Ourse 2°, Bételgeuse 0,4°, Rigel 0,3°"]
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2027-01"
+    calcul: "Angle entre les directions de l'étoile vue du Soleil et vue de l'arrivée. Positions de catalogue, hors sources ; mouvement propre des étoiles négligé (2° pour Alpha du Centaure en deux mille ans)."
+    condition: "les deux voyages"
+    visuel: true
+
+  # --- Voyage vers Proxima, chiffres donnés par l'auteur en juillet 2019 (« à l'arrache (règle de 3) ») ---
+  # Conservés comme valeurs de l'auteur ; ne pas s'en servir pour simuler (mission-c04).
+
+  - id: proxima_auteur.duree
+    nom: durée totale vers Proxima, selon l'auteur
+    element: trajet
+    valeur: 980
+    unite: "an"
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2019-07"
+    sources: [t56998013-012]
+    formule: "(380 + 150 + 450) * an"
+    condition: "voyage vers Proxima, règle de trois de l'auteur"
+    note: "« Allez, disons un millénaire. » À moteurs toujours allumés, comme ici, le recalcul donne 1005 ans, 3 % de plus (proxima_continu.duree)."
+
+  - id: proxima_auteur.vitesse_pointe
+    nom: vitesse de pointe vers Proxima, selon l'auteur
+    element: trajet
+    valeur: 2200
+    unite: "km/s"
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2019-07"
+    sources: [t56998013-015]
+    condition: "voyage vers Proxima, règle de trois de l'auteur"
+    note: "À moteurs toujours allumés, le recalcul donne 2640 km/s, 20 % de plus (proxima_continu.vitesse_pointe). 2200 correspond à 150 ans d'une accélération de 5,7 km/s par an après A1."
+
+  - id: proxima_auteur.duree_a1
+    nom: durée de A1 vers Proxima, selon l'auteur
+    element: phase_a1
+    valeur: 380
+    unite: "an"
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2019-07"
+    sources: [t56998013-006]
+    condition: "voyage vers Proxima, règle de trois de l'auteur, phase A1"
+    note: "Reprise telle quelle du profil d'Epsilon Eridani. Recalcul sans vol libre : 294 ans."
+
+  - id: proxima_auteur.distance_a1
+    nom: distance de A1 vers Proxima, selon l'auteur
+    element: phase_a1
+    valeur: 0.65
+    unite: "al"
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2019-07"
+    sources: [t56998013-005]
+    condition: "voyage vers Proxima, règle de trois de l'auteur, phase A1"
+    note: "Recalcul sans vol libre : 0,44 al."
+
+  - id: proxima_auteur.duree_a2
+    nom: durée de A2 vers Proxima, selon l'auteur
+    element: phase_a2
+    valeur: 150
+    unite: "an"
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2019-07"
+    sources: [t56998013-008]
+    condition: "voyage vers Proxima, règle de trois de l'auteur, phase A2"
+    note: "Recalcul sans vol libre : 224 ans."
+
+  - id: proxima_auteur.distance_a2
+    nom: distance de A2 vers Proxima, selon l'auteur
+    element: phase_a2
+    valeur: 1.1
+    unite: "al"
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2019-07"
+    sources: [t56998013-007]
+    condition: "voyage vers Proxima, règle de trois de l'auteur, phase A2"
+    note: "1,10 al en 150 ans supposent 2200 km/s de moyenne, alors que la vitesse y monte de 1380 à 2200. Recalcul sans vol libre : 1,43 al en 224 ans."
+
+  - id: proxima_auteur.duree_a3
+    nom: durée du freinage vers Proxima, selon l'auteur
+    element: freinage
+    valeur: 450
+    unite: "an"
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2019-07"
+    sources: [t56998013-010]
+    condition: "voyage vers Proxima, règle de trois de l'auteur, phase A3"
+    note: "Recalcul sans vol libre : 487 ans."
+
+  - id: proxima_auteur.distance_a3
+    nom: distance du freinage vers Proxima, selon l'auteur
+    element: freinage
+    valeur: 2.5
+    unite: "al"
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2019-07"
+    sources: [t56998013-009]
+    condition: "voyage vers Proxima, règle de trois de l'auteur, phase A3"
+    note: "Recalcul sans vol libre : 2,38 al."

@@ -1,0 +1,1115 @@
+# Paramètres : Population, vie à bord et systèmes internes. Format : docs/projet/briefs/1.7-arbitrage.md
+# Effectifs en « hab ». Les octets n'ont pas d'unité dans la table : nombres purs, « en octets » dans le nom.
+# Les lieux des récits sont de la fiction : ils portent l'état « envisage » et la condition « récit de fiction de l'auteur ».
+domaine: vie
+parametres:
+  # ───────────── Population ─────────────
+  - id: population.effectif
+    nom: "nombre d'habitants, valeur nominale au départ"
+    element: population
+    valeur: 50000
+    unite: "hab"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2025-02"
+    sources: [t72340518-018, t60305356-004, t57003057-026, t53525291-032, t43300038-001]
+    visuel: true
+    note: "Valeur retenue « au doigt mouillé », confirmée selon l'auteur par un calcul d'Icarus Interstellar (message t43300038, 2015), et qui sert de base à tous les dimensionnements (logement, cabines, surfaces, énergie). C'est une variable d'ajustement, pas une constante. L'auteur emploie aussi 100 000 depuis 2020 : voir vie-c01 et vie-q01."
+    historique:
+      - {valeur: 1000, valeur_max: 1000000, unite: "hab", date: "2005-07", sources: [fs-308612-005, fs-308612-008], note: "selon la durée du trajet : 1 000 pour 10 ans, 10 000 pour un siècle, 100 000 pour dix, 1 000 000 au-delà de cent siècles"}
+      - {valeur: 10000, unite: "hab", date: "2006-02", sources: [t7641741-004], note: "« à défaut de mieux », les 50 000 lui paraissant déjà plus sûrs"}
+  - id: population.effectif_min
+    nom: "population minimale"
+    element: population
+    valeur: 10000
+    unite: "hab"
+    precision: borne_min
+    confiance: source
+    etat: actuel
+    date: "2024-01"
+    sources: [t70018102-002, t60305356-005, t43300038-004, t9051233-003]
+    note: "« Grand minimum ». Inférieur à la charge de travail que l'auteur chiffre en 2021 : voir vie-c02. À ce niveau toute l'activité est communautaire."
+    historique:
+      - {valeur: 1000, unite: "hab", date: "2005-07", sources: [fs-308612-003], note: "minimum pour réunir les compétences"}
+  - id: population.effectif_min_fonctionnel
+    nom: "population minimale compatible avec une charge fixe de 10 000 équivalents temps plein"
+    element: population
+    valeur: 25000
+    unite: "hab"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2018-09"
+    sources: [t54418433-024, t54418433-003]
+    condition: "charge de travail communautaire de 10 000 équivalents temps plein, vieux et enfants compris"
+    note: "Avec les 15 000 équivalents temps plein de 2021, la même règle donne 37 500 (vie-c02)."
+  - id: population.effectif_max
+    nom: "population maximale"
+    element: population
+    valeur: 1000000
+    unite: "hab"
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2024-01"
+    sources: [t70018102-002, t60305356-005, t54418433-003, t38654176-007]
+    note: "Grand maximum, en surpopulation. La borne vient de la place à laisser aux milieux naturels (sn-blog-question-denergie-065), pas de la masse ni de l'énergie."
+    historique:
+      - {valeur: 1000000, unite: "hab", date: "2005-07", sources: [fs-308612-009], note: "pour un trajet de cent siècles et plus"}
+      - {valeur: 500000, unite: "hab", date: "2012-10", sources: [t32166509-008], note: "point critique, avec plates-formes ajoutées sur l'océan"}
+      - {valeur: 100000, unite: "hab", date: "2015-09", sources: [t43300038-005], note: "effectif permettant de développer d'autres activités"}
+  - id: population.densite
+    nom: "densité de population, rapportée à tout le sol"
+    element: population
+    valeur: 160
+    unite: "hab/km²"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2020-07"
+    sources: [t60305356-003, t32166509-003, cs-87980-005, sp-843-023, t8584571-010]
+    formule: "{population.effectif} / {corps.surface_sol}"
+    visuel: true
+    note: "Environ 14 fois la moyenne terrestre de 2006 (t8584571-003), moins que l'Allemagne. Entre 32 et 3 200 pour les bornes de population."
+    historique:
+      - {valeur: 1000, unite: "hab/km²", date: "2005-07", sources: [fs-308612-014], note: "100 à 100 000 selon la durée du trajet"}
+      - {valeur: 30, unite: "hab/km²", date: "2006-02", sources: [t7640805-109], note: ""}
+      - {valeur: 35, unite: "hab/km²", date: "2006-08", sources: [t9097717-007, fs-705983-009], note: "seuil bas de la loi densité-durée"}
+  - id: population.effectif_souche
+    nom: "population initiale qui s'acclimate et fait souche dans l'arche en croissance"
+    element: population
+    valeur: 5000
+    unite: "hab"
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2026-09"
+    sources: [t75234865-004, t72340518-022, t53573424-005, t53525291-036, fs-334323-037]
+    condition: "pendant la croissance de l'arche, avant le départ"
+    note: "Environ 2 000 foyers d'adultes compétents, avec leurs enfants (t53525291-035). C'est aussi le maximum d'une société où tout le monde se connaît (t53573424-017)."
+  - id: population.foyers_souche
+    nom: "nombre de foyers du peuplement initial"
+    element: population
+    valeur: 2000
+    unite: ""
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2018-06"
+    sources: [t53525291-035, sn-arche-interstellaire-article-396, fs-334323-036]
+  - id: population.seuil_genetique
+    nom: "effectif à partir duquel la consanguinité est évitée"
+    element: population
+    valeur: "quelques centaines de personnes au départ"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2024-01"
+    sources: [t70023801-001, t53426199-001, t7723340-001]
+    note: "La génétique n'est « pas en soi un point critique » en 2018 (t53426199-001) ; en 2020 elle reste citée comme critère de la borne basse, après la charge de travail (yt-cZlJAk8DUvQ-061). L'effectif de départ sera plutôt de quelques milliers (t70023801-003). Un tiers cite 30 000 à 40 000 (t47926169-006), ce qui a conforté l'auteur."
+    historique:
+      - {valeur: "plus de 1 000 personnes", unite: "", date: "2005-09", sources: [fs-337953-007], note: ""}
+      - {valeur: "500 individus", unite: "", date: "2006-02", sources: [t7723340-001], note: "seuil des premiers problèmes"}
+  - id: population.croissance_duree
+    nom: "durée pour passer de 5 000 à 50 000 habitants"
+    element: population
+    valeur: 250
+    unite: "an"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2025-02"
+    sources: [t72340518-020]
+    condition: "avant le départ, à partir du moment où l'arche est habitable"
+    historique:
+      - {valeur: 200, unite: "an", date: "2016-11", sources: [fs-5744155-012], note: "simulation : natalité de 22 pour mille au début, 10 pour mille à l'équilibre"}
+  - id: population.fecondite_croissance
+    nom: "enfants par femme pour décupler la population en 250 ans"
+    element: population
+    valeur: 2.8
+    unite: ""
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2025-02"
+    sources: [t72340518-021]
+    calcul: "Décuplement en 250 ans : ln(10)/250 par an ; 2,8 enfants par femme, soit 1,4 par génération, supposent 6,8 générations de 36 ans."
+    condition: "avant le départ"
+    note: "Suppose des générations de 36 ans ; avec les 27,5 ans de 2026, il suffirait de 2,6 (vie-c07)."
+    historique:
+      - {valeur: 2.42, unite: "", date: "2013-06", sources: [fs-4537698-012, t53573424-011], note: "décuplement en 12 générations"}
+  - id: population.duree_generation
+    nom: "durée d'une génération"
+    element: population
+    valeur: 27.5
+    unite: "an"
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2026-04"
+    sources: [t74552079-009]
+  - id: population.croissance_annuelle_essaim
+    nom: "croissance annuelle pour peupler dix arches"
+    element: population
+    valeur: 0.14
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-04"
+    sources: [t74552079-008, t74552079-007]
+    formule: "log(10) / 1660"
+    condition: "une arche en devient dix en 1 660 ans"
+    note: "Le message écrit une fois 1 600 et deux fois 1 660 ; le résultat suppose 1 660."
+  - id: population.fecondite_essaim
+    nom: "enfants par femme pour peupler dix arches"
+    element: population
+    valeur: 2.1
+    unite: ""
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2026-04"
+    sources: [t74552079-010]
+    formule: "2 * exp({population.croissance_annuelle_essaim} * {population.duree_generation} / an)"
+    condition: "une arche en devient dix en 1 660 ans"
+  - id: population.esperance_vie
+    nom: "espérance de vie à la naissance"
+    element: population
+    valeur: 90
+    unite: "an"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2011-06"
+    sources: [t26919296-022]
+    historique:
+      - {valeur: 120, unite: "an", date: "2007-06", sources: [sp-c3634-008], note: "borne haute prise pour la pyramide des âges"}
+  - id: population.total_trajet
+    nom: "nombre d'habitants successifs pendant le trajet"
+    element: population
+    valeur: 960000
+    unite: "hab"
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t26919296-023, t26919296-022]
+    formule: "{population.effectif} * {trajet.duree} / {population.esperance_vie}"
+    note: "Méthode de l'auteur, avec la durée de trajet de 2026. Son propre résultat était de 420 000 pour 750 ans (2011)."
+    historique:
+      - {valeur: 420000, unite: "hab", date: "2011-06", sources: [t26919296-023], note: "750 ans de trajet"}
+  - id: population.part_actifs
+    nom: "part des actifs, 16 à 70 ans"
+    element: population
+    valeur: 67
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2011-01"
+    sources: [fs-3359098-004, fs-3359098-005]
+    note: "Voir vie-c03 : la moitié en 2007, 40 % sous-entendus en 2018."
+    historique:
+      - {valeur: 50, unite: "%", date: "2007-06", sources: [sp-c3634-010], note: "15 à 70 ans, longévité jusqu'à 120 ans ; 15 % de moins de 15 ans, 35 % de plus de 70 ans, âge moyen 55 ans"}
+  - id: population.sommeil_artificiel
+    nom: "hibernation ou cryogénisation"
+    element: population
+    valeur: "aucune : les habitants vivent éveillés toute leur vie"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2018-06"
+    sources: [t53443648-001, fs-3751490-001, t7642479-005]
+    note: "Écartée de 2006 à 2020. Les hypothèses H et V de 2013 comparent des stratégies de voyage (domaine variantes)."
+  - id: population.tolerance_pesanteur
+    nom: "écart de pesanteur toléré par l'espèce"
+    element: population
+    valeur: 10
+    unite: "%"
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2018-12"
+    sources: [t55290202-040]
+    condition: "critère de choix d'une planète"
+  - id: population.tolerance_oxygene
+    nom: "écart toléré de pression partielle d'oxygène"
+    element: population
+    valeur: 10
+    unite: "%"
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2018-12"
+    sources: [t55290202-041]
+    condition: "critère de choix d'une planète"
+    note: "L'auteur dira en 2023 avoir un peu exagéré cette exigence (t69795671-001)."
+  - id: population.tolerance_co2
+    nom: "teneur maximale en gaz carbonique tolérée"
+    element: population
+    valeur: 4
+    unite: "%"
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2018-12"
+    sources: [t55290202-042]
+    condition: "critère de choix d'une planète"
+  - id: population.tolerance_temperature
+    nom: "intervalle de température toléré"
+    element: population
+    valeur: -50
+    valeur_max: 50
+    unite: "°C"
+    confiance: source
+    etat: actuel
+    date: "2018-12"
+    sources: [t55290202-043]
+    condition: "critère de choix d'une planète, au maximum"
+  # ───────────── Logement ─────────────
+  - id: population.logements_nombre
+    nom: "nombre de logements par habitant"
+    element: population
+    valeur: 3
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-028, t47930901-012, t47930901-013, t47930901-014]
+    visuel: true
+    note: "Un appartement en ville, une maison à la campagne, une cabine dans le Moyeu."
+    historique:
+      - {valeur: 2, unite: "", date: "2009-09", sources: [fs-2541886-007, fs-4556507-003], note: "ville et campagne seulement"}
+  - id: population.logement_ville_surface
+    nom: "surface d'habitation par personne en ville"
+    element: population
+    valeur: 50
+    unite: "m²"
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2016-12"
+    sources: [t47930901-010]
+    formule: "{ville.nombre} * {plateforme.surface} * {ville.niveaux} * {population.logement_ville_part} / {population.effectif}"
+    tolerance: 0.25
+    visuel: true
+    note: "Appartement sous l'eau, dans le ballast de l'hexagone, avec baies sur l'océan. Le calcul de l'auteur donnerait 100 m² pour 1 km², ou 60 m² pour l'hexagone réel de 60 ha : voir vie-c04."
+  - id: population.logement_ville_part
+    nom: "part de la surface développée de la ville en habitations"
+    element: population
+    valeur: 50
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2016-12"
+    sources: [t47930901-009]
+    note: "Le reste est en lieux publics."
+  - id: population.logement_terrain
+    nom: "terrain disponible par personne à la campagne, maison et terrain attenant"
+    element: population
+    valeur: 440
+    unite: "m²"
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2013-07"
+    sources: [fs-4556507-007]
+    formule: "{sol.part_anthropisee} * {sol.part_terres} * {corps.surface_sol} / {population.effectif}"
+    visuel: true
+    note: "Limite, pas surface bâtie. À un million d'habitants il ne reste que 22 m² : la campagne passe alors à l'habitat collectif construit sous la surface (t54418433-021)."
+  - id: population.maison_forme
+    nom: "forme des maisons"
+    element: population
+    valeur: "maison basse, le plus souvent de plain-pied, avec jardin, isolée ou en petits hameaux"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2018-09"
+    sources: [t54418433-017, t47930901-014, fs-4556507-015, sp-c10918-011]
+    visuel: true
+    note: "Toute architecture verticale monumentale est exclue par la charge de flottaison de 20 t/m². De hautes structures ne sont imaginables qu'arrimées aux parois, sur les deux bords (fs-4556507-016)."
+  - id: population.maison_materiaux
+    nom: "matériaux des constructions"
+    element: population
+    valeur: ["bois", "fibre de carbone", "plastiques et polymères organiques"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-07"
+    sources: [fs-4556507-011, t33454126-005, t9096692-006, sp-c10918-011]
+    visuel: true
+    note: "A priori ni pierre, ni béton, ni verre, ni acier en mur (fs-4556507-010)."
+  - id: population.lieu_rassemblement
+    nom: "lieu où toute la population se réunit"
+    element: population
+    valeur: "grand amphithéâtre au centre de Kaluga, profond de 20 m, où toute la population tient assise"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-07"
+    sources: [fs-4556507-022, fs-4556507-023, fs-4556507-024]
+    visuel: true
+    note: "Diamètre non donné : voir vie-l01."
+  - id: population.cabine_surface
+    nom: "surface d'une cabine individuelle dans le Moyeu"
+    element: population
+    valeur: 9
+    unite: "m²"
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-023]
+    visuel: true
+  - id: population.cabine_hauteur
+    nom: "hauteur sous plafond d'une cabine du Moyeu"
+    element: population
+    valeur: 3
+    unite: "m"
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-024]
+    visuel: true
+  - id: population.cabine_volume
+    nom: "volume d'une cabine du Moyeu"
+    element: population
+    valeur: 27
+    unite: "m³"
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-025]
+    formule: "{population.cabine_surface} * {population.cabine_hauteur}"
+  - id: population.cabines_part_moyeu
+    nom: "part du volume du Moyeu occupée par les cabines de tous les habitants"
+    element: population
+    valeur: 0.1
+    unite: "%"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-027]
+    formule: "{population.effectif} * {population.cabine_volume} / {moyeu.volume_interieur}"
+    tolerance: 0.1
+    note: "Soit 0,45 km² de plancher sur une centaine."
+  # ───────────── Travail et énergie ─────────────
+  - id: population.charge_travail
+    nom: "travail communautaire propre à l'arche, en équivalents temps plein"
+    element: population
+    valeur: 15000
+    unite: "hab"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2021-06"
+    sources: [t63140159-018, t63140159-017]
+    formule: "{population.compartiments_nombre} * {population.compartiment_effectif}"
+    note: "Fixe : elle dépend des surfaces de paroi, des écosystèmes et des moteurs, pas de l'effectif (t54418433-022)."
+    historique:
+      - {valeur: 10000, unite: "hab", date: "2018-09", sources: [t54418433-023], note: "valeur prise pour l'exemple"}
+  - id: population.compartiments
+    nom: "grands compartiments d'activité"
+    element: population
+    valeur: ["propulsion", "structure en carbone", "paroi végétale", "industrie du Moyeu", "écosystème"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2021-06"
+    sources: [t63140159-018, t63140159-001, t63140159-008]
+    note: "Du plus automatisé, la propulsion, au moins automatisé, l'écosystème. L'industrie du Moyeu comprend l'électricité et les micro-algues."
+  - id: population.compartiments_nombre
+    nom: "nombre de compartiments d'activité"
+    element: population
+    valeur: 5
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2021-06"
+    sources: [t63140159-018]
+  - id: population.compartiment_effectif
+    nom: "effectif de chaque compartiment, trois équipes de 1 000"
+    element: population
+    valeur: 3000
+    unite: "hab"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2021-06"
+    sources: [t63140159-017, t63140159-016]
+  - id: population.part_travail_communautaire
+    nom: "part du travail communautaire dans l'activité des actifs"
+    element: population
+    valeur: 45
+    unite: "%"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2021-06"
+    sources: [t63140159-018, fs-3359098-004]
+    formule: "{population.charge_travail} / ({population.part_actifs} * {population.effectif})"
+    note: "L'auteur dit la moitié, avec 10 000 équivalents temps plein (t54418433-026)."
+  - id: population.effectif_propulsion
+    nom: "effectif affecté à la propulsion"
+    element: population
+    valeur: 3000
+    unite: "hab"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2021-06"
+    sources: [t63140159-017]
+    note: "Presque tous « sur le pont » pendant les phases propulsives selon le texte de 2013 (fs-4537064-063)."
+    historique:
+      - {valeur: 10000, unite: "hab", date: "2008-03", sources: [cs-86865-003], note: "20 % de la population, 230 heures par moteur et par an"}
+      - {valeur: 5000, unite: "hab", date: "2016-01", sources: [fs-5456756-003], note: "« plutôt 5 000 que 50 »"}
+  - id: population.journee_moyeu
+    nom: "temps de travail quotidien dans le Moyeu"
+    element: population
+    valeur: 8
+    unite: "h"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2006-12"
+    sources: [t10118719-005]
+    note: "Les 16 autres heures se passent au sol, à pesanteur normale (t10118719-006). Trois équipes se relaient (2021) : le trafic avec le Moyeu ne s'arrête pas la nuit."
+  - id: population.puissance_par_habitant
+    nom: "puissance consommée par les activités humaines, par habitant"
+    element: population
+    valeur: 10
+    unite: "kW"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2011-01"
+    sources: [fs-3359092-008, t20235579-007]
+    historique:
+      - {valeur: 6.1, unite: "kW", date: "2007-05", sources: [cs-47475-060, t11770678-062], note: "électricité seule"}
+  - id: population.puissance_totale
+    nom: "puissance consommée par toutes les activités humaines"
+    element: population
+    valeur: 500
+    unite: "MW"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2009-10"
+    sources: [t20235579-008]
+    formule: "{population.puissance_par_habitant} * {population.effectif}"
+    note: "Négligeable devant l'éclairage : de l'ordre de 0,5 % de l'électricité produite (t27342949)."
+    historique:
+      - {valeur: 300, unite: "MW", date: "2007-05", sources: [cs-47475-062, sp-722-057], note: "6,1 kW par personne"}
+  # ───────────── Alimentation ─────────────
+  - id: alimentation.base
+    nom: "base de l'alimentation"
+    element: alimentation
+    valeur: "micro-algues et bactéries photosynthétiques cultivées dans la chemise d'eau du Moyeu"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2021-06"
+    sources: [t63140159-010, t58497490-005, t57003057-009, t54418433-006, fs-5749767-009]
+    visuel: true
+    note: "Eau enrichie en gaz carbonique et en nutriments, éclairée par flashs intenses (t33454126-010, sp-1332-013). En 2026 toute l'agriculture est au Moyeu (t75584527-008)."
+    historique:
+      - {valeur: "chemise d'eau, torons et quelques hexagones mis en culture", unite: "", date: "2009-02", sources: [t17405319-006], note: ""}
+  - id: alimentation.part_base
+    nom: "part de la ration produite dans la chemise d'eau"
+    element: alimentation
+    valeur: 90
+    unite: "%"
+    precision: borne_min
+    confiance: source
+    etat: actuel
+    date: "2018-09"
+    sources: [t54418433-007, t54418433-006]
+    note: "La moitié seulement en 2013 : voir vie-c05."
+  - id: alimentation.complements
+    nom: "compléments de la ration"
+    element: alimentation
+    valeur: ["cueillette, chasse et pêche mesurées dans les milieux sauvages", "faune des torons : poissons, crustacés, coquillages", "quelques vergers et vignes"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2021-06"
+    sources: [t63140159-015, t54418433-010, t33454126-026, cs-111968-032]
+    note: "L'élevage sur moins de dix hexagones et l'aquaculture (2013) ne sont pas repris ; ni route ni agriculture au sol en 2026 (sol-c15)."
+  - id: alimentation.regime
+    nom: "régime alimentaire de base"
+    element: alimentation
+    valeur: "végétarien, par nécessité et par conviction"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-03"
+    sources: [t33592209-012, t33454126-029]
+  - id: alimentation.energie_journaliere
+    nom: "énergie alimentaire quotidienne d'un adulte"
+    element: alimentation
+    valeur: 10
+    unite: "MJ"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2009-10"
+    sources: [sp-1327-015]
+    condition: "par personne et par jour"
+  - id: alimentation.puissance_totale
+    nom: "puissance alimentaire de toute la population"
+    element: alimentation
+    valeur: 5.8
+    unite: "MW"
+    confiance: deduit
+    etat: actuel
+    date: "2025-02"
+    sources: [sp-1327-015, t72340518-018]
+    formule: "{alimentation.energie_journaliere} / 86400 * {population.effectif}"
+  - id: alimentation.surface_culture
+    nom: "surface de la chemise d'eau du Moyeu"
+    element: alimentation
+    valeur: 8.5
+    unite: "km²"
+    confiance: deduit
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-007, t57003057-004, t57003057-005]
+    formule: "2 * pi * {moyeu.rayon_exterieur} * {moyeu.longueur}"
+    visuel: true
+  - id: alimentation.volume_culture
+    nom: "volume d'eau de la chemise du Moyeu"
+    element: alimentation
+    valeur: 0.084
+    unite: "km³"
+    confiance: deduit
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-008, t57003057-007]
+    formule: "pi * ({moyeu.rayon_exterieur}**2 - ({moyeu.rayon_exterieur} - {chemise_eau.epaisseur})**2) * {moyeu.longueur}"
+    note: "10 m d'épaisseur, comprise ici dans le rayon extérieur de 450 m : c'est ce qui redonne le volume intérieur de 1,25 km³."
+  - id: alimentation.surface_par_habitant
+    nom: "surface de culture par habitant"
+    element: alimentation
+    valeur: 170
+    unite: "m²"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2019-07"
+    sources: [t57003057-007, t57003057-026]
+    formule: "{alimentation.surface_culture} / {population.effectif}"
+  - id: alimentation.rendement_requis
+    nom: "énergie alimentaire à produire par mètre carré de chemise d'eau"
+    element: alimentation
+    valeur: 0.61
+    unite: "W/m²"
+    confiance: deduit
+    etat: actuel
+    date: "2019-07"
+    sources: [t54418433-007, sp-1327-015, t57003057-009]
+    formule: "{alimentation.part_base} * {alimentation.puissance_totale} / {alimentation.surface_culture}"
+    note: "Environ le double d'un bon champ de blé (0,33 W/m² en moyenne annuelle, donnée extérieure : 7,5 t/ha à 14 MJ/kg). Le gain de 8 à 10 que l'auteur envisage (sp-1332-015) suffirait pour 250 000 habitants ; un million en demanderait 37 fois le blé. Voir vie-l06."
+  - id: alimentation.effectif
+    nom: "personnes occupées à produire la nourriture"
+    element: alimentation
+    valeur: 200
+    unite: "hab"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2009-02"
+    sources: [t17405319-005]
+  - id: alimentation.gain_rendement
+    nom: "gain de rendement visé sur la biomasse"
+    element: alimentation
+    valeur: 8
+    valeur_max: 10
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2009-11"
+    sources: [sp-1332-015]
+  # ───────────── Transports intérieurs ─────────────
+  - id: transports_internes.routes
+    nom: "routes"
+    element: transports_internes
+    valeur: "aucune ; au sol, de simples sentiers"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-11"
+    sources: [t75584527-006, t58557802-015, t43293132-012, fs-4556507-025, t27342949-002]
+    visuel: true
+    note: "Une route est une surface stérile et une masse travaillant en compression."
+  - id: transports_internes.type
+    nom: "mode de déplacement rapide"
+    element: transports_internes
+    valeur: "cabines autotractées suspendues à des câbles fixes : la cabine avance, le câble ne bouge pas"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58557802-004, fs-4556507-026, t27342949-003, t43293132-011]
+    visuel: true
+    historique:
+      - {valeur: "voies rapides dans l'inter-sol", unite: "", date: "2006-02", sources: [t7678390-017], note: "cité dans l'inventaire des milieux ; disparu ensuite"}
+      - {valeur: "téléphérique sur la circonférence", unite: "", date: "2007-08", sources: [sp-c10918-018], note: "première mention"}
+  - id: transports_internes.hauteur_cabines
+    nom: "hauteur des cabines au-dessus du sol"
+    element: transports_internes
+    valeur: 25
+    unite: "m"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58557802-007]
+    visuel: true
+  - id: transports_internes.hauteur_passerelles
+    nom: "hauteur des passerelles pour piétons au-dessus du sol"
+    element: transports_internes
+    valeur: 15
+    unite: "m"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58557802-013]
+    visuel: true
+  - id: transports_internes.passerelles_forme
+    nom: "forme des passerelles"
+    element: transports_internes
+    valeur: "tablier de planches suspendu à des câbles porteurs, garde-corps à mailles de câbles, assez large pour deux petits véhicules à moteur de front"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58557802-011, t58557802-012, fs-4556507-034]
+    visuel: true
+    note: "Modèle montré par l'auteur : photo t58557802-01.jpg, « en plus large et confortable ». Elles passent au-dessus de la grosse faune. Les petits véhicules sont une éventualité. En 2013 elles ne quadrillaient que les hexagones à faune dangereuse ; en 2020 l'auteur les décrit sous tout le réseau de câbles."
+  - id: transports_internes.vitesse_max
+    nom: "vitesse des cabines"
+    element: transports_internes
+    valeur: 100
+    unite: "km/h"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58557802-009]
+    visuel: true
+    note: "« Suffit largement ». Le récit de 2012 donne la même vitesse maximale (t30580989-013)."
+  - id: transports_internes.distance_max
+    nom: "plus long déplacement utile au sol"
+    element: transports_internes
+    valeur: 15
+    unite: "km"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58557802-008]
+    formule: "pi * {corps.rayon}"
+    note: "C'est la demi-circonférence, 15,7 km."
+  - id: transports_internes.duree_max
+    nom: "durée du plus long déplacement au sol"
+    element: transports_internes
+    valeur: 540
+    unite: "s"
+    confiance: deduit
+    etat: actuel
+    date: "2020-01"
+    sources: [t58557802-008, t58557802-009]
+    formule: "{transports_internes.distance_max} / {transports_internes.vitesse_max}"
+    note: "Neuf minutes, à vitesse constante."
+  - id: transports_internes.cables_par_voie
+    nom: "nombre de câbles par voie"
+    element: transports_internes
+    valeur: 3
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2013-07"
+    sources: [fs-4556507-027, t27342949-004]
+    visuel: true
+  - id: transports_internes.cables_materiau
+    nom: "matériau des câbles"
+    element: transports_internes
+    valeur: "carbone conducteur ; les câbles alimentent les cabines en électricité"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-07"
+    sources: [fs-4556507-028, t27342949-005]
+    visuel: true
+  - id: transports_internes.propulsion
+    nom: "propulsion des cabines"
+    element: transports_internes
+    valeur: "électrique"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58557802-006, fs-4556507-026, t27342949-003]
+    note: "« Quelconque » en 2020 ; du genre moteur linéaire en 2011."
+  - id: transports_internes.cabines_types
+    nom: "types de cabines"
+    element: transports_internes
+    valeur: ["cabine pour deux", "cabine de passagers", "porte-conteneur", "fret liquide ou solide"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-01"
+    sources: [t58557802-005, fs-4556507-029]
+    visuel: true
+    note: "S'accolent en trains (fs-4556507-030) et changent de voie à la volée (t27342949-010)."
+  - id: transports_internes.usage
+    nom: "mode d'emploi"
+    element: transports_internes
+    valeur: "on prend une cabine au garage d'une station, on saisit la destination, le système ramène la cabine vide"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-07"
+    sources: [fs-4556507-031, fs-4556507-032]
+  - id: transports_internes.trace_principal
+    nom: "tracé du circuit principal"
+    element: transports_internes
+    valeur: "le long de l'Euphrate, sur ses deux rives"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2011-09"
+    sources: [sn-sol-de-l-arche-172, t16547748-046, t27342949-012]
+    visuel: true
+    note: "Coordonnées du fleuve : reseau_fluvial.trace (domaine sol)."
+  - id: transports_internes.trace_secondaire
+    nom: "tracé des autres voies"
+    element: transports_internes
+    valeur: "une ligne est-ouest le long de chaque paroi radiale ; embranchements en arêtes de poisson vers les lieux habités"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2011-08"
+    sources: [t27342949-012, sn-sol-de-l-arche-172]
+    visuel: true
+    note: "« Je visualise encore pas trop bien quelle densité de réseau est souhaitable » (t27342949-011). Choix du projet (vie-q05) : trois lignes est-ouest et une branche vers chaque milieu habité."
+  - id: transports_internes.supports
+    nom: "supports des câbles"
+    element: transports_internes
+    valeur: "pylônes, d'un hexagone à l'autre"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2011-09"
+    sources: [sn-sol-de-l-arche-171, t16547748-045]
+    visuel: true
+  - id: transports_internes.portee_cables
+    nom: "distance entre deux pylônes"
+    element: transports_internes
+    valeur: 480
+    unite: "m"
+    confiance: extrapole
+    etat: actuel
+    date: "2020-01"
+    sources: [sn-sol-de-l-arche-171]
+    formule: "{plateforme.largeur} / 2"
+    visuel: true
+    note: "Choix du projet : un pylône à chaque sommet d'hexagone, donc un côté d'hexagone entre deux. L'auteur dit seulement « d'un hexagone à l'autre ». Avec une flèche de 1/40, les pylônes montent à une quarantaine de mètres."
+  - id: transports_internes.liaison_moyeu
+    nom: "liaison entre le sol et le Moyeu"
+    element: transports_internes
+    valeur: "téléphériques classiques arrimés aux deux parois radiales"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-07"
+    sources: [fs-4556507-035, t43293132-011]
+    visuel: true
+    note: "« Classiques », donc cabines tirées par le câble. Voir vie-c06. On peut aussi monter et descendre par la voie des airs (fs-4556507-036)."
+    historique:
+      - {valeur: "ascenseur fixé à la paroi", unite: "", date: "2006-06", sources: [t8818961-023], note: "envisagé"}
+      - {valeur: "téléphérique", unite: "", date: "2006-12", sources: [t10109527-008], note: "envisagé"}
+      - {valeur: "même système que les cabines du sol", unite: "", date: "2011-08", sources: [t27342949-008], note: ""}
+  - id: transports_internes.elevation_moyeu
+    nom: "dénivelé entre le sol et le Moyeu"
+    element: transports_internes
+    valeur: 5000
+    unite: "m"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2009-02"
+    sources: [t17421340-014]
+    formule: "{corps.hauteur_moyeu}"
+    tolerance: 0.1
+    note: "Arrondi ; 4 550 m avec les cotes actuelles."
+  - id: transports_internes.longueur_moyeu
+    nom: "longueur de câble entre le bord du sol et l'entrée du col"
+    element: transports_internes
+    valeur: 5460
+    unite: "m"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [fs-4556507-035, t55774363-033]
+    formule: "sqrt(({corps.rayon} - {corps.rayon_col})**2 + {corps.profondeur_fond}**2)"
+    visuel: true
+    note: "Corde tendue en ligne droite du bord du sol à la lèvre du col. Le fond étant bombé vers l'intérieur, le câble doit en suivre la courbe : longueur réelle un peu plus grande."
+  - id: transports_internes.planeur
+    nom: "descente du Moyeu par les airs"
+    element: transports_internes
+    valeur: "planeur ; en rêve d'auteur, « scoot-planeur » à pilotage automatique ou parachute"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-07"
+    sources: [fs-4556507-036, fs-4536149-018, t7643861-040, t10109527-002, t10120651-001]
+    visuel: true
+    note: "Position dans le tube, glissade lente, accélération, déploiement des ailes, atterrissage (t10109527-003, -006). Le lieu d'arrivée n'est qu'imaginé : aéroport central (2006), Grande Prairie du 120° ouest (récit, 2012)."
+  # ───────────── Industrie et recyclage ─────────────
+  - id: industrie.lieu
+    nom: "lieu de l'industrie"
+    element: industrie
+    valeur: "Moyeu"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-11"
+    sources: [t75584527-008, yt-fre--_orLNM-033, t57003057-032, t53525291-054]
+    visuel: true
+    note: "Rien au sol, pour lui garder l'apparence d'un éden. La pesanteur faible sert les procédés."
+  - id: industrie.ateliers
+    nom: "ateliers nécessaires"
+    element: industrie
+    valeur: ["usinage des métaux", "construction mécanique", "menuiserie", "polymères et plasturgie", "chimie, biochimie et pharmacie", "verrerie et faïencerie", "textile", "agroalimentaire", "électronique en salle blanche"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-02"
+    sources: [t33454126-015, fs-3931615-018, fs-3931615-016, t9096692-016]
+    visuel: true
+    note: "S'y ajoutent les structures carbonées (2012), l'optique et la sidérurgie (t60093543-003). La salle blanche est réaffirmée en 2020 (t58494950-002)."
+  - id: industrie.ateliers_nombre
+    nom: "nombre d'ateliers"
+    element: industrie
+    valeur: 10
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2013-02"
+    sources: [t33454126-016, t9096692-018]
+  - id: industrie.exemplaires
+    nom: "nombre d'exemplaires de chaque atelier"
+    element: industrie
+    valeur: 1
+    unite: ""
+    precision: exacte
+    confiance: source
+    etat: actuel
+    date: "2012-02"
+    sources: [fs-3931615-014, t17607784-010, t17607784-011]
+    note: "Choix assumé : aucune redondance de l'appareil industriel."
+  - id: industrie.effectif_atelier
+    nom: "personnes par atelier"
+    element: industrie
+    valeur: 100
+    unite: "hab"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2013-02"
+    sources: [t33454126-017, t9096692-019]
+    note: "Secondées par des machines-outils numériques (t33454126-018)."
+  - id: industrie.effectif
+    nom: "personnes occupées à la production d'objets"
+    element: industrie
+    valeur: 1000
+    unite: "hab"
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2013-02"
+    sources: [t33454126-016, t33454126-017, t9104079-001]
+    formule: "{industrie.ateliers_nombre} * {industrie.effectif_atelier}"
+    note: "Les 3 000 de 2021 comprennent aussi l'électricité et les micro-algues."
+    historique:
+      - {valeur: 2000, unite: "hab", date: "2009-02", sources: [t17405319-007], note: "dix fois l'effectif de la nourriture, envisagé"}
+  - id: industrie.stock_matiere
+    nom: "stock de matière brute industrielle"
+    element: industrie
+    valeur: 200000
+    unite: "t"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2009-02"
+    sources: [t17607784-013]
+    formule: "1e-5 * {arche.masse_finale}"
+    note: "Un cent-millième de la masse de l'arche. Stock initial, ensuite recyclé."
+  - id: recyclage.taux
+    nom: "part de la matière recyclée"
+    element: recyclage
+    valeur: 99.99
+    unite: "%"
+    precision: borne_min
+    confiance: source
+    etat: actuel
+    date: "2013-02"
+    sources: [t33454126-001, fs-3931615-003, t9096692-002]
+    visuel: false
+  - id: recyclage.procede
+    nom: "traitement des rebuts difficiles"
+    element: recyclage
+    valeur: "vaporisation par un plasma puis dépôt fractionné sous vide"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-02"
+    sources: [t33454126-002, fs-3931615-005, t17607784-015]
+    note: "Le plasma vient de la production électrique du Moyeu. En 2006 ces unités étaient sur la face avant de la corolle (t9096692-004)."
+  # ───────────── Mémoire ─────────────
+  - id: memoire.contenu
+    nom: "contenu de la mémoire embarquée"
+    element: memoire
+    valeur: "toute la mémoire terrestre disponible sous forme numérique au départ"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2018-06"
+    sources: [t53434364-001, t53525291-061, fs-3740343-013, t23108248-001]
+  - id: memoire.quantite
+    nom: "quantité de données embarquées, en octets"
+    element: memoire
+    valeur: 1.0e+21
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2012-07"
+    sources: [fs-4097070-036, fs-3740343-014, t23108248-002]
+    note: "Un zettaoctet, valeur d'époque : l'auteur attend beaucoup plus dans quelques siècles. Voir vie-c08."
+    historique:
+      - {valeur: 1.0e+20, unite: "", date: "2005-08", sources: [fs-334323-044, t7678390-039, t53525291-062], note: "repris sans changement dans l'article jusqu'en 2018"}
+  - id: memoire.modes
+    nom: "modes de stockage"
+    element: memoire
+    valeur: ["e-Zo ou Zoé : électronique, d'accès rapide, unité centrale", "b-Zo : biologique, dans l'ADN des cellules de la paroi, d'accès lent"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2015-09"
+    sources: [t43293132-024, fs-3740343-016, fs-3740343-017, t23108248-004]
+    note: "Les deux communiquent par les peignes de carbone (fs-3740343-036). Rien à voir de l'extérieur."
+  - id: memoire.octets_par_cellule
+    nom: "données stockées par cellule, en octets"
+    element: memoire
+    valeur: 10000000.0
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2014-11"
+    sources: [t40103934-004]
+    historique:
+      - {valeur: 1, unite: "", date: "2010-06", sources: [t23108248-012, fs-3740343-024], note: "suffisant pour 240 copies d'un zettaoctet"}
+      - {valeur: 1000, unite: "", date: "2012-07", sources: [fs-4097070-049], note: "stockage massivement redondant"}
+  - id: memoire.capacite
+    nom: "capacité de la mémoire biologique, en octets"
+    element: memoire
+    valeur: 1.0e+30
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2014-11"
+    sources: [t40103934-005]
+    formule: "{paroi.nombre_cellules} * {memoire.octets_par_cellule}"
+  - id: memoire.exemplaires
+    nom: "nombre de copies réparties dans toute la structure"
+    element: memoire
+    valeur: 1000
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2014-11"
+    sources: [t40103934-006]
+    note: "Contre les pertes accidentelles."
+  - id: memoire.duree_lecture
+    nom: "temps de lecture d'une donnée biologique"
+    element: memoire
+    valeur: 1
+    unite: "s"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2012-07"
+    sources: [fs-4097070-061, fs-3740343-040, t23108248-023]
+    calcul: "100 m de trajet à 100 m/s."
+    note: "100 m de trajet dans le toron, à 100 m/s le long d'un tissu nerveux rudimentaire."
+  # ───────────── Lieux des récits : fiction, à ne jamais présenter comme une spécification ─────────────
+  - id: lieux_recits.hopital_largeur
+    nom: "largeur de l'hôpital 0G, segment d'anneau autour du Moyeu"
+    element: lieux_recits
+    valeur: 100
+    unite: "m"
+    confiance: source
+    etat: envisage
+    date: "2012-06"
+    sources: [t30547516-003, t30547516-002, t30547516-004]
+    condition: "récit de fiction de l'auteur"
+    note: "Un peu décalé vers l'avant du Moyeu ; plancher donnant sur l'eau verte de la chemise."
+  - id: lieux_recits.baumes
+    nom: "secteur des Baumes"
+    element: lieux_recits
+    valeur: "très grande pièce sans plafond au château arrière du Moyeu, ateliers de soins sur trois murs, fond transparent sur la chemise d'eau, vue sur le mât et le Soleil ; au centre, le Stix"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2018-05"
+    sources: [t53432851-004, t53432851-005, t53432851-020, t53432851-023, t53432851-027]
+    condition: "récit de fiction de l'auteur"
+  - id: lieux_recits.stix
+    nom: "bassin du Stix"
+    element: lieux_recits
+    valeur: "immense bassin de calcaire blanc et noir, chauffé, rempli d'un bitume végétal fluide, bordé de loges et de nacelles en cercle"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2018-05"
+    sources: [t53432851-006, t53432851-011, t53432851-013, t53432851-014, t53432851-033]
+    condition: "récit de fiction de l'auteur"
+  - id: lieux_recits.station_transit
+    nom: "station de transit vers la corolle"
+    element: lieux_recits
+    valeur: "petite station pivotante en haut du bouclier d'eau, au quai fragile, deux navettes en entrée"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2012-06"
+    sources: [t30532391-026, t30532391-045, t30532391-046, t30532391-047, t30532391-111]
+    condition: "récit de fiction de l'auteur"
+    note: "Même lieu que navette.quai_haut (domaine liaisons)."
+  - id: lieux_recits.hexagone_sacre
+    nom: "Hexagone Sacré"
+    element: lieux_recits
+    valeur: "cimetière où 225 coques de navettes enfouies affleurent par leur bord découpé"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2012-06"
+    sources: [t30532391-052, t30532391-053, t30532391-054, t30532391-051, t17056354-002]
+    condition: "récit de fiction de l'auteur"
+    note: "Hors récit, l'auteur imagine en 2008 un hexagone sacré mobile, comme Kaluga."

@@ -1,0 +1,1313 @@
+# Paramètres : Navigation, communications et vaisseaux annexes. Format : docs/projet/briefs/1.7-arbitrage.md
+# Débits en bits par seconde, unité vide (le validateur n'a pas d'unité de débit).
+# « condition: récit » : le détail ne vient que des récits de fiction de l'auteur (2009, 2012, 2018).
+# Tenus ailleurs : radar de proue, évitement et canon par « protection » ; Zo par « vie » ; sphère (masse) par « carburant ».
+domaine: liaisons
+parametres:
+  # --- Liaison directe avec la Terre : le laser ---
+  - id: communications.principe
+    nom: "moyen de la liaison avec la Terre"
+    element: "communications"
+    valeur: "faisceau laser direct, dans l'infrarouge proche ; le Soleil servant en plus de lentille gravitationnelle est la solution d'avenir"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2018-12"
+    sources: [t55290202-001, t55290202-002, t53525291-064, t67011549-001, sp-ce163-003]
+    visuel: true
+    note: "Le contact ne s'interrompt jamais ; redit en 2026-09 sans détail technique (t75234865-003). « Lien radio » est, chez l'auteur, le nom courant de toute la liaison."
+    historique:
+      - {valeur: "radio ; un radiotélescope suffit", unite: "", date: "2005-09", sources: [fs-357643-010, fs-357556-001], note: "remplacé par le laser en janvier 2007"}
+  - id: communications.longueur_onde
+    nom: "longueur d'onde du laser"
+    element: "communications"
+    valeur: 1
+    unite: "µm"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2018-12"
+    sources: [t55290202-006, t53559156-001, sn-arche-interstellaire-article-425, cs-38667-005]
+    visuel: true
+    note: "Invisible à l'œil. Infrarouge parce que ce domaine est sans doute le moins brouillé par le plasma des moteurs (t53525291-065). Piste optique, dans le vert, en 2012 : liaisons-c03."
+  - id: communications.puissance
+    nom: "puissance émise par le laser"
+    element: "communications"
+    valeur: 1
+    unite: "MW"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2018-12"
+    sources: [t55290202-013, t53525291-069, t17607784-003, fs-3177265-009]
+    note: "Négligeable devant les 100 GW d'entretien du corps."
+    historique:
+      - {valeur: 1, unite: "kW", date: "2007-01", sources: [cs-38667-008], note: "premier essai ; « ne fait pas beaucoup » (cs-38672-001)"}
+  - id: communications.puissance_personnelle
+    nom: "puissance qui donne à chaque archonaute un lien suivi avec la Terre"
+    element: "communications"
+    valeur: 1
+    unite: "GW"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2012-07"
+    sources: [fs-4097070-025, t26218254-014, sp-c223621-025]
+    condition: "à moins de 30 à 40 années-lumière"
+    note: "« À peine 1 GW ». Lien public et lien privé, à faible débit, de mois en mois."
+  - id: communications.rayon_faisceau_emission
+    nom: "rayon du faisceau à la sortie de l'émetteur"
+    element: "communications"
+    valeur: 1
+    unite: "m"
+    confiance: source
+    etat: actuel
+    date: "2018-12"
+    sources: [t55290202-007, t53558326-006, fs-4536142-041]
+    visuel: true
+    note: "Soit un miroir d'émission d'environ 2 m de diamètre, minuscule à l'échelle de l'arche. Calcul de lambda0, participant du forum (message cs-38712), recopié et adopté par l'auteur. Le tout premier essai de l'auteur prenait une ouverture de 1 m de diamètre (cs-38667-006)."
+  - id: communications.divergence
+    nom: "demi-angle de divergence du faisceau"
+    element: "communications"
+    valeur: 3.18e-07
+    unite: "rad"
+    confiance: deduit
+    etat: actuel
+    date: "2018-12"
+    sources: [t55290202-005]
+    formule: "{communications.longueur_onde} / (pi * {communications.rayon_faisceau_emission})"
+    note: "Faisceau gaussien. Calcul de lambda0, participant du forum (message cs-38712), recopié et adopté par l'auteur."
+  - id: communications.rayon_faisceau_10al
+    nom: "rayon du faisceau à 10 années-lumière"
+    element: "communications"
+    valeur: 30000000
+    unite: "km"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2018-06"
+    sources: [t53559156-003]
+    formule: "{communications.divergence} * 10 * 9.4607e15"
+    note: "Un cinquième de la distance de la Terre au Soleil : la Terre entière est arrosée, et il faut viser l'endroit où elle sera à l'arrivée du signal."
+  - id: communications.surface_reception
+    nom: "surface du récepteur, côté Terre"
+    element: "communications"
+    valeur: 10000
+    unite: "m²"
+    confiance: source
+    etat: actuel
+    date: "2018-12"
+    sources: [t55290202-010, t53558326-009, fs-4536142-044, t17607784-007]
+    visuel: true
+    note: "1 ha, soit un disque de 113 m de diamètre ou un réseau de miroirs. L'agrandir est le moyen le plus simple d'augmenter le débit (fs-4097070-021). Calcul de lambda0, participant du forum (message cs-38712), recopié et adopté par l'auteur."
+    historique:
+      - {valeur: "radiotélescope de 100 m de diamètre", unite: "", date: "2007-01", sources: [cs-38667-002]}
+  - id: communications.eclairement_1al
+    nom: "éclairement reçu au centre du faisceau, à 1 année-lumière"
+    element: "communications"
+    valeur: 7.0e-14
+    unite: "W/m²"
+    confiance: source
+    etat: actuel
+    date: "2018-12"
+    sources: [t55290202-011, t53558326-010, fs-4536142-045]
+    formule: "2 * {communications.puissance} / (pi * ({communications.divergence} * 9.4607e15)**2)"
+    note: "353 000 photons par seconde et par mètre carré. Calcul de lambda0, participant du forum (message cs-38712), recopié et adopté par l'auteur."
+  - id: communications.photons_par_impulsion
+    nom: "photons à recevoir pour un bit"
+    element: "communications"
+    valeur: 100
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2018-12"
+    sources: [t55290202-004, fs-4536142-039, fs-4097070-006]
+    note: "Modulation par impulsions ; quelques dizaines de photons dominent le bruit de comptage. Calcul de lambda0, participant du forum (message cs-38712), recopié et adopté par l'auteur."
+  - id: communications.debit_theorique_1al
+    nom: "débit théorique à 1 année-lumière, en bits par seconde"
+    element: "communications"
+    valeur: 35000000
+    unite: ""
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2018-12"
+    sources: [t55290202-013, t53558326-012, fs-4536142-047]
+    formule: "{communications.eclairement_1al} * {communications.surface_reception} * {communications.longueur_onde} / (6.62607e-34 * c) / {communications.photons_par_impulsion}"
+    condition: "1 MW"
+    note: "Recalcul exact : 35,3 Mbit/s, soit 35 bits par joule émis (cs-38754-002). Calcul de lambda0, participant du forum (message cs-38712), recopié et adopté par l'auteur."
+  - id: communications.debit_1al
+    nom: "débit utile à 1 année-lumière, en bits par seconde"
+    element: "communications"
+    valeur: 10000000
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2018-12"
+    sources: [t55290202-014, t53558326-013, fs-4536142-048, fs-4097070-016]
+    condition: "1 MW"
+    note: "10 Mbit/s, après bruits, pertes et pointage imparfait. Les « 10 Mo/s » de l'article confondent octets et bits : liaisons-c01. Calcul de lambda0, participant du forum (message cs-38712), recopié et adopté par l'auteur."
+  - id: communications.debit_10al
+    nom: "débit à 10 années-lumière, en bits par seconde"
+    element: "communications"
+    valeur: 100000
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2018-12"
+    sources: [t55290202-015, t53558326-014, fs-4536142-049]
+    formule: "{communications.debit_1al} / 10**2"
+    condition: "1 MW"
+    note: "Le débit décroît comme le carré de la distance. Signal utile moindre encore, à cause des codes de correction : au plus un modem de 56 kbit/s (t55290202-017). Calcul de lambda0, participant du forum (message cs-38712), recopié et adopté par l'auteur."
+  - id: communications.debit_destination
+    nom: "débit à la distance de la destination, en bits par seconde"
+    element: "communications"
+    valeur: 91000
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2018-12"
+    sources: [t55290202-014]
+    formule: "{communications.debit_1al} * (9.4607e15 / {trajet.distance})**2"
+    condition: "1 MW, Epsilon Eridani"
+    note: "Loi pour la frise : 10 Mbit/s divisés par le carré de la distance en années-lumière."
+  - id: communications.debit_proxima
+    nom: "débit à la distance de Proxima, en bits par seconde"
+    element: "communications"
+    valeur: 550000
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2018-12"
+    sources: [t55290202-014]
+    formule: "{communications.debit_1al} * (9.4607e15 / {proxima.distance})**2"
+    condition: "1 MW, voyage vers Proxima"
+  - id: communications.debit_100al
+    nom: "débit à 100 années-lumière avec 1 GW, en bits par seconde"
+    element: "communications"
+    valeur: 1000000
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2011-04"
+    sources: [t26218254-010, sp-c223621-022]
+    formule: "{communications.debit_1al} * {communications.puissance_personnelle} / {communications.puissance} / 100**2"
+    condition: "1 GW"
+  - id: communications.pointage
+    nom: "précision de pointage demandée"
+    element: "communications"
+    valeur: 1.0e-09
+    unite: "rad"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2011-04"
+    sources: [t26218254-005]
+    note: "Trois cents fois plus fin que la divergence du faisceau de 1 m : liaisons-c05."
+    historique:
+      - {valeur: "0,02 seconde d'angle, soit 1e-7 rad", unite: "", date: "2007-01", sources: [cs-38667-009], note: "« rien de surhumain »"}
+  - id: communications.delai_aller
+    nom: "temps que met un message à parvenir, à la destination"
+    element: "communications"
+    valeur: 10.5
+    unite: "an"
+    confiance: deduit
+    etat: actuel
+    date: "2013-06"
+    sources: [fs-4536142-058, fs-3740343-008, t17365760-003]
+    formule: "{trajet.distance} / c"
+    note: "À tout moment, d/c : autant d'années que d'années-lumière parcourues. « Présent différé » (t53525291-063)."
+  - id: communications.delai_aller_proxima
+    nom: "temps que met un message à parvenir, à Proxima"
+    element: "communications"
+    valeur: 4.25
+    unite: "an"
+    confiance: deduit
+    etat: actuel
+    date: "2013-06"
+    sources: [fs-4536142-058]
+    formule: "{proxima.distance} / c"
+    condition: "voyage vers Proxima"
+  - id: communications.delai_reponse
+    nom: "temps entre un message et sa réponse, à la destination"
+    element: "communications"
+    valeur: 21
+    unite: "an"
+    confiance: deduit
+    etat: actuel
+    date: "2013-06"
+    sources: [fs-4536142-059, t17365760-004]
+    formule: "2 * {communications.delai_aller}"
+    note: "2 d/c."
+  - id: communications.distance_echange_personnel
+    nom: "distance au-delà de laquelle un aller-retour dépasse une vie"
+    element: "communications"
+    valeur: 50
+    unite: "al"
+    precision: borne_max
+    confiance: source
+    etat: actuel
+    date: "2012-07"
+    sources: [fs-4097070-028, t26218254-017, sp-c223621-027]
+    note: "Un siècle d'aller-retour. Jamais atteinte sur le trajet actuel."
+  - id: communications.contenu
+    nom: "ce que transporte la liaison"
+    element: "communications"
+    valeur: ["position de l'arche", "état civil", "histoire et chronique", "un quotidien", "photos de tous", "synthèses des connaissances et actualités, dans les deux sens"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2018-12"
+    sources: [t55290202-019, t53558326-019, fs-4536142-054, fs-4097070-024]
+  - id: communications.organisation
+    nom: "partage du débit"
+    element: "communications"
+    valeur: "centralisé, avec une pile de priorités ; voix et image personnelles de temps à autre, texte peut-être à volonté"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2018-12"
+    sources: [t55290202-018, t53558326-017, fs-4536142-052]
+  - id: communications.codage
+    nom: "codage du signal"
+    element: "communications"
+    valeur: "numérique, redondant, avec codes de correction, faute de pouvoir demander une réémission"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2018-12"
+    sources: [t55290202-016, t53558326-015, t55290202-003]
+    note: "Calcul de lambda0, participant du forum (message cs-38712), recopié et adopté par l'auteur."
+  - id: communications.correspondants
+    nom: "correspondants terrestres par archonaute"
+    element: "communications"
+    valeur: 10
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2012-07"
+    sources: [fs-3740343-010, fs-4097070-033]
+    note: "Ils forment le RCT, Réseau des Correspondants Terrestres."
+  - id: communications.emplacement_emetteur
+    nom: "place de l'émetteur laser sur l'arche"
+    element: "communications"
+    valeur: "à la pointe arrière du mât, sur l'axe, tourné vers la Terre"
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    sources: [cs-108134-003, t31375394-002]
+    visuel: true
+    note: "Aucune source ne le place. Choix du projet : pièce fixe, tournée vers le Soleil pendant tout le trajet, au centre de la couronne de jets et non dans un jet. En A3, elle voisine avec la sphère des métaux (liaisons-q01, liaisons-l01)."
+
+  # --- Le Soleil comme lentille gravitationnelle ---
+  - id: lentille.principe
+    nom: "antenne gravitationnelle"
+    element: "communications"
+    valeur: "le Soleil courbe les ondes et les concentre sur la demi-droite opposée à l'arche ; il agit comme une antenne en anneau de son propre diamètre"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2022-10"
+    sources: [t67011549-001, t60274962-001, t55290202-022, t30474412-001]
+    note: "Idée signalée par Geb, un participant ; calcul de Claudio Maccone. Sert aussi à observer les planètes de la cible (t67011549-002)."
+  - id: lentille.sens
+    nom: "sens de la liaison avec l'arche en mouvement"
+    element: "communications"
+    valeur: "dans les deux sens"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2012-06"
+    sources: [t30474412-003, t30506882-002]
+    note: "« J'avais mal lu » : la focalisation se fait sur une demi-droite, pas en un point."
+    historique:
+      - {valeur: "descendante seulement, de l'arche vers la Terre", unite: "", date: "2011-10", sources: [t28163402-024, fs-3752053-014]}
+  - id: lentille.distance_min
+    nom: "distance minimale du relais au Soleil"
+    element: "communications"
+    valeur: 550
+    unite: "UA"
+    precision: borne_min
+    confiance: source
+    etat: envisage
+    date: "2018-12"
+    sources: [t55290202-023, t53558326-025, fs-4536142-019]
+    formule: "6.957e8**2 * c**2 / (4 * G * 1.989e30)"
+  - id: lentille.distance_relais
+    nom: "distance du Soleil où l'auteur place l'antenne d'écoute"
+    element: "communications"
+    valeur: 700
+    unite: "UA"
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2013-03"
+    sources: [t33767417-058, t28163402-012, fs-3752053-001]
+    note: "De l'autre côté du Soleil, dans l'axe exact de l'arche. Elle retransmet à la Terre par radio ou laser ordinaire (t28163402-015)."
+  - id: lentille.precision_position
+    nom: "précision de position du relais, sur deux axes"
+    element: "communications"
+    valeur: 10
+    unite: "m"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2013-06"
+    sources: [fs-4536142-023, t28163402-013, t30474412-002]
+  - id: lentille.frequence
+    nom: "fréquence du calcul de liaison"
+    element: "communications"
+    valeur: 32
+    unite: "GHz"
+    confiance: source
+    etat: envisage
+    date: "2020-07"
+    sources: [t55290202-035, t28163402-019, t60280981-004]
+    note: "Bande Ka, exemple de Maccone pour une sonde à Alpha du Centaure ; rien ne dit que l'arche s'y tienne."
+  - id: lentille.gain
+    nom: "gain apporté par le Soleil"
+    element: "communications"
+    valeur: 1.24e+07
+    unite: ""
+    confiance: deduit
+    etat: envisage
+    date: "2011-10"
+    sources: [t28163402-021]
+    formule: "8 * pi**2 * G * 1.989e30 / c**2 / (c / {lentille.frequence})"
+    note: "71 dB à 32 GHz ; 113 dB à 0,53 µm, ce qui retrouve les 112 dB cités pour le visible (fs-5169701-011)."
+  - id: lentille.antenne_diametre
+    nom: "diamètre de l'antenne d'émission au loin"
+    element: "communications"
+    valeur: 12
+    unite: "m"
+    confiance: source
+    etat: envisage
+    date: "2018-12"
+    sources: [t55290202-029, t53558326-030, t28163402-007]
+    visuel: true
+  - id: lentille.antenne_epaisseur
+    nom: "épaisseur de cette antenne, en Mylar"
+    element: "communications"
+    valeur: 1
+    unite: "µm"
+    confiance: source
+    etat: envisage
+    date: "2018-12"
+    sources: [t55290202-031, t28163402-009]
+  - id: lentille.antenne_masse
+    nom: "masse de cette antenne"
+    element: "communications"
+    valeur: 150
+    unite: "g"
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2018-12"
+    sources: [t55290202-032, t28163402-010]
+    formule: "pi * ({lentille.antenne_diametre} / 2)**2 * {lentille.antenne_epaisseur} * 1390"
+  - id: lentille.debit
+    nom: "débit de l'exemple, en bits par seconde"
+    element: "communications"
+    valeur: 32000
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2018-12"
+    sources: [t55290202-036, t28163402-020]
+    condition: "depuis Alpha du Centaure"
+  - id: lentille.puissance
+    nom: "puissance d'émission avec une seule lentille"
+    element: "communications"
+    valeur: 40
+    unite: "W"
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2018-12"
+    sources: [t55290202-034, t53558326-034, t28163402-018]
+    condition: "depuis Alpha du Centaure, 32 kbit/s, antenne de 12 m"
+    note: "Bilan de liaison du projet : 4e-17 W reçus par une antenne de 12 m, soit 1e-21 J par bit ; l'ordre de grandeur tient."
+  - id: lentille.puissance_pont
+    nom: "puissance d'émission avec une lentille à chaque bout, ou pont radio"
+    element: "communications"
+    valeur: 0.0001
+    unite: "W"
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2018-12"
+    sources: [t55290202-038, t53558326-038, t28163402-023]
+    condition: "une antenne derrière chaque étoile ; donc après l'arrivée"
+    note: "0,1 mW. Deux textes l'attribuent à une lentille unique : liaisons-c04."
+
+  # --- Proue : observatoire et sphère ---
+  - id: proue.contenu
+    nom: "ce qui se trouve à la proue au départ"
+    element: "proue"
+    valeur: ["face avant du bouclier carburant", "télescopes et paraboles radar posés sur cette face", "haubans vers la pointe du mât", "sphère des métaux à la pointe"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-020, t55774363-056, t17424164-026, fs-4537064-027, t43293132-018]
+    condition: "A1, A2 et B"
+    visuel: true
+    note: "Seuls la face, les haubans et la sphère sont dessinés par l'auteur ; télescopes et radars ne figurent sur aucun plan. Radar : voir « protection »."
+  - id: proue.telescopes_nombre
+    nom: "nombre de grands télescopes"
+    element: "proue"
+    valeur: 12
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2009-02"
+    sources: [t17424164-026, sp-c143-002]
+    visuel: true
+    note: "Un par secteur ; posés sur le bouclier carburant."
+    historique:
+      - {valeur: "télescopes en orbite autour de l'arche", unite: "", date: "2005-07", sources: [fs-308669-004], note: "envisagé"}
+      - {valeur: "une douzaine, au bout des pétales de la corolle avant", unite: "", date: "2007-02", sources: [sp-c143-002, sp-c143-003], note: "cette corolle avant a disparu en 2008"}
+  - id: proue.telescopes_diametre
+    nom: "diamètre des paraboles d'observation"
+    element: "proue"
+    valeur: 1
+    unite: "km"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2014-11"
+    sources: [t40103369-005]
+    visuel: true
+    note: "« Pourrait dépasser le km, si on veut »."
+    historique:
+      - {valeur: "plusieurs centaines de mètres", unite: "", date: "2007-02", sources: [sp-c143-007], note: "miroirs très minces, sans optique adaptative"}
+  - id: proue.telescopes_diametre_trace
+    nom: "diamètre à dessiner pour chaque télescope"
+    element: "proue"
+    valeur: 1000
+    unite: "m"
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    sources: [t40103369-005, t17424164-026]
+    visuel: true
+    note: "Choix du projet : la valeur de 2014, à la fois visible et compatible avec douze appareils sur la face avant."
+  - id: proue.telescopes_rayon_cercle
+    nom: "rayon du cercle où dessiner les télescopes"
+    element: "proue"
+    valeur: 2200
+    unite: "m"
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    sources: [t17424164-026]
+    visuel: true
+    note: "Choix du projet : douze miroirs de 1000 m tiennent côte à côte (1139 m d'un centre à l'autre) entre 1700 et 2700 m de l'axe, sans toucher le mât ni les paraboles radar de 200 m, placées sur un cercle de 3000 m (radar.rayon_cercle)."
+  - id: proue.miroir_geant
+    nom: "diamètre du miroir géant imaginé à la proue"
+    element: "proue"
+    valeur: 7
+    unite: "km"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2019-06"
+    sources: [t56839105-010]
+    visuel: true
+    note: "« Imagine un truc de 7 km de diamètre ». Couvrirait presque toute la face avant, de 8 km de diamètre, et serait percé par le mât."
+  - id: proue.conditions_observation
+    nom: "qualités du lieu d'observation"
+    element: "proue"
+    valeur: ["micropesanteur", "vide", "froid cryogénique", "obscurité", "appui sur une structure"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-06"
+    sources: [t56839105-009, t40103369-006, sp-c143-004]
+  - id: proue.observatoire_domaine
+    nom: "ce que voit l'observatoire"
+    element: "proue"
+    valeur: "tout le spectre électromagnétique ; le système de destination et les systèmes voisins, pendant tout le trajet"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2014-11"
+    sources: [t27342949-024, t38300570-007, t40103369-004]
+    note: "Fonctionnement en interférométrie envisagé (sp-c143-008)."
+  - id: proue.sphere_role
+    nom: "rôle de la sphère de proue"
+    element: "sphere_metaux"
+    valeur: "réserve de métaux"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2019-02"
+    sources: [t43293132-018, t55774363-056]
+    visuel: true
+    note: "Masse 5 Mt, position +12 500 m : voir « carburant » et « géométrie ». Les récits de 2012 et 2018 en font la « sphère des Oboles », où l'on expose les morts (t53432851-035)."
+  - id: proue.sphere_rayon
+    nom: "rayon de la sphère à dessiner"
+    element: "sphere_metaux"
+    valeur: 70
+    unite: "m"
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-057, t55774363-058]
+    calcul: "Point de 8 px de diamètre sur t55774363-01.png, à 17,76 m/px : 142 m de diamètre. Une boule de fer pleine de 5 Mt aurait 53 m de rayon (volume 635 000 m³ à 7870 kg/m³) : ordre de grandeur confirmé."
+    visuel: true
+    note: "Jamais coté ; le point du plan peut n'être qu'un symbole."
+  - id: proue.freinage
+    nom: "état de la proue pendant le freinage"
+    element: "proue"
+    valeur: "corolle motrice à la place de la glace ; ni bouclier ni place connue pour les télescopes"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-04"
+    sources: [t74556255-011]
+    condition: "A3"
+    visuel: true
+    note: "Renfort de carbone derrière la corolle, tiré des arches abandonnées, envisagé en essaim (t74556255-013)."
+
+  # --- Pilotage et navigation ---
+  - id: pilotage.salles_nombre
+    nom: "nombre de salles de pilotage fixes"
+    element: pilotage
+    valeur: 4
+    unite: ""
+    precision: borne_min
+    confiance: deduit
+    etat: envisage
+    date: "2013-06"
+    sources: [fs-4537064-064, fs-4537064-065, fs-4537064-066]
+    calcul: "Au moins une dans le Moyeu et une dans le corps, « et probablement le double, c'est un minimum » : 2 x 2."
+    note: "Moitié dans le Moyeu, en apesanteur, moitié dans le corps, à 1 g ; une ou deux de plus, mobiles, peut-être dans une navette (fs-4537064-067). Aucune image."
+  - id: pilotage.commandes
+    nom: "commande des moteurs pendant le voyage"
+    element: pilotage
+    valeur: "marche ou arrêt, quatre fois en tout : allumer et éteindre à l'accélération, puis au freinage"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2013-06"
+    sources: [fs-4537064-010, fs-4537064-006]
+    note: "Cap, durées et dates sont fixés au départ (t38300570-004) ; il reste des ajustements fins (fs-4537064-011) et de petites corrections, voir « mission »."
+  - id: pilotage.changement_cap
+    nom: "façon de changer de direction"
+    element: pilotage
+    valeur: "en crabe : la poussée s'incline, l'arche se décale sans tourner, son axe restant parallèle à lui-même"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2017-05"
+    sources: [t8790495-002, fs-670746-010, sn-arche-interstellaire-article-262, t49830828-004]
+    visuel: true
+    note: "La rotation du corps fait de l'arche un gyroscope. Angle de la corolle : « propulsion » ; durée d'un écart : « protection »."
+  - id: pilotage.reperes
+    nom: "repères de navigation"
+    element: pilotage
+    valeur: ["étoiles proches, par leur parallaxe", "effet Doppler et aberration des étoiles", "fond radio cosmologique, repère absolu de vitesse"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [sn-trajet-de-l-arche-075, sn-trajet-de-l-arche-082, sn-trajet-de-l-arche-085, sn-trajet-de-l-arche-086, sn-trajet-de-l-arche-087]
+  - id: pilotage.anisotropie_cmb
+    nom: "écart du fond radio cosmologique entre l'avant et l'arrière, à la vitesse de pointe"
+    element: pilotage
+    valeur: 1
+    unite: "%"
+    confiance: deduit
+    etat: actuel
+    date: "2012-06"
+    sources: [sn-trajet-de-l-arche-089]
+    formule: "{trajet.vitesse_pointe} / c"
+    note: "Amplitude du dipôle, v/c."
+    historique:
+      - {valeur: 1.5, unite: "%", date: "2012-06", sources: [sn-trajet-de-l-arche-089], note: "à 4500 km/s, vitesse de pointe de l'époque"}
+
+  # --- Navettes de service, sur câbles ---
+  - id: navette.types
+    nom: "les familles de navettes"
+    element: "navette"
+    valeur: ["navette de service : coque d'eau sur câbles, entre l'arrière du corps, la corolle et le Moyeu", "navette atmosphérique : vaisseau de débarquement et de déplacement spatial"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2020-06"
+    sources: [t60093543-001, t30533724-001, t17424164-020, sp-1329-004]
+    visuel: true
+    note: "Le partage en deux familles est une lecture du projet : l'auteur dit « navette » pour les deux (liaisons-c10). Navettes interplanétaires du chantier : voir « construction »."
+  - id: navette.service_places
+    nom: "places d'une navette de service"
+    element: "navette"
+    valeur: 6
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30533724-002, t30532391-008]
+    visuel: true
+    note: "Dit hors récit par l'auteur."
+  - id: navette.service_coque
+    nom: "nature de la navette de service"
+    element: "navette"
+    valeur: "coque d'eau étanche au rayonnement, avec un bras pour s'accrocher aux câbles et un petit propulseur de secours pour s'éjecter dans l'espace"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30533724-001, t30533724-003, t30533724-004]
+    visuel: true
+    note: "Des navettes « sèches », sans cargaison d'eau, protègent moins que celles qui en transportent (t30532391-009, t30532391-010)."
+  - id: navette.service_forme
+    nom: "forme de la navette de service"
+    element: "navette"
+    valeur: "gros œuf oblong et massif ; une lourde porte arrière bascule et complète l'œuf"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30532391-034, t30532391-016, t30532391-018, t17860802-032]
+    condition: "récit"
+    visuel: true
+    note: "Huit points de fermeture (t30532391-019). Aucune image ni cote."
+  - id: navette.service_interieur
+    nom: "aménagement intérieur"
+    element: "navette"
+    valeur: ["pilote et copilote à l'avant, devant la console", "banquettes basses en vis-à-vis derrière eux", "ombilics d'eau reliant les scaphandres à la paroi", "indicateur de remplissage d'eau", "parois transparentes"]
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2018-05"
+    sources: [t53432851-049, t53432851-050, t30532391-021, t30532391-022, t30532391-020]
+    condition: "récit"
+    visuel: true
+  - id: navette.service_accroche
+    nom: "prise sur les câbles"
+    element: "navette"
+    valeur: "bras courts disposés en étoile, dont les poings sont des moteurs électromagnétiques qui se referment sur les câbles"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30532391-035, t17860802-033, t30533724-003]
+    condition: "récit"
+    visuel: true
+    note: "« Un bras » dans le message hors récit ; un bras par câble, soit trois, dans le récit."
+  - id: navette.service_cables
+    nom: "nombre de câbles suivis par une navette"
+    element: "navette"
+    valeur: 3
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30532391-023, t17860802-022]
+    condition: "récit"
+    visuel: true
+    note: "Carbone et aluminium, jaune vif (t30532391-024, t30532391-025). Sans rapport avec les haubans de carbone."
+  - id: navette.service_longueur
+    nom: "longueur à dessiner d'une navette de service"
+    element: "navette"
+    valeur: 8
+    unite: "m"
+    precision: ordre_de_grandeur
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    sources: [t30533724-002, t30532391-021]
+    visuel: true
+    note: "Choix du projet : deux pilotes, six places en vis-à-vis et une coque d'eau d'environ 0,75 m. Largeur 4 m. Doit passer dans les tubes du mât, de 24 m de diamètre intérieur."
+  - id: navette.trajet_bouclier
+    nom: "longueur du trajet sur câbles, le long de la jupe du bouclier d'eau"
+    element: "navette"
+    valeur: 2580
+    unite: "m"
+    precision: arrondie
+    confiance: deduit
+    etat: actuel
+    date: "2019-02"
+    sources: [t55774363-046, t30532391-026]
+    formule: "sqrt(({arche.rayon_bord_jupe} - {corps.rayon})**2 + ({corps.longueur} / 2 + {arche.position_bord_jupe})**2)"
+    visuel: true
+    note: "Du pied au bord libre de la jupe actuelle. Le récit a été écrit avec une jupe tournée vers l'avant (liaisons-c11)."
+  - id: navette.trajet_bouclier_duree
+    nom: "durée de ce trajet"
+    element: "navette"
+    valeur: 2
+    unite: "min"
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30532391-037, t17860802-035]
+    condition: "récit"
+    visuel: true
+  - id: navette.trajet_bouclier_vitesse
+    nom: "vitesse moyenne sur ce trajet"
+    element: "navette"
+    valeur: 21
+    unite: "m/s"
+    confiance: deduit
+    etat: actuel
+    date: "2012-06"
+    sources: [t30532391-037]
+    formule: "{navette.trajet_bouclier} / {navette.trajet_bouclier_duree}"
+    visuel: true
+    note: "77 km/h. Passagers « écrasés » au démarrage (t30532391-110)."
+  - id: navette.trajet_mat
+    nom: "trajet dans un tube du mât, du sas au Moyeu"
+    element: "navette"
+    valeur: 5
+    unite: "km"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30532391-070]
+    condition: "récit"
+    visuel: true
+    note: "Sur le plan de 2019, 3500 m de la face arrière du corps au bout du Moyeu, 5000 m jusqu'au centre."
+  - id: navette.lignes_mat
+    nom: "lignes de câbles menant au mât"
+    element: "navette"
+    valeur: 12
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2012-06"
+    sources: [t30532391-065, t30532391-061]
+    calcul: "Une ligne aboutit sur chacun des tubes du mât, qui en compte douze."
+    condition: "récit"
+    visuel: true
+  - id: navette.espacement
+    nom: "distance entre deux navettes sur les câbles"
+    element: "navette"
+    valeur: 100
+    unite: "m"
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30532391-033, t17860802-031]
+    condition: "récit"
+    visuel: true
+    note: "Départ cinq secondes après la précédente (t30532391-109)."
+  - id: navette.quai_depart
+    nom: "quai des navettes de service"
+    element: "navette"
+    valeur: "au pied du bouclier d'eau, côté ombre, dans le vide ; la navette y attend l'arrière branché sur un sas à fenêtre"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30532391-017, t30532391-027, t30532391-028, t30532391-030, t17860802-014]
+    condition: "récit"
+    visuel: true
+    note: "On y voit la paroi du corps rouler en contrebas, noire et calme. Place sur le plan actuel : x = -5000 à -5200 m, r = 5000 m, à confirmer (liaisons-q03)."
+  - id: navette.quai_haut
+    nom: "quai du haut du bouclier"
+    element: "navette"
+    valeur: "petit quai d'aspect fragile au bord de la jupe, avec deux sas ; la station pivote pour lancer les navettes vers la corolle"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30532391-111, t30532391-044, t30532391-046, t30532391-047]
+    condition: "récit"
+    visuel: true
+    note: "Deux navettes au plus en entrée. Même objet que lieux_recits.station_transit, domaine « vie »."
+  - id: navette.sas_mat
+    nom: "entrée des navettes dans un tube du mât"
+    element: "navette"
+    valeur: "sas rond aux bords épaissis en bourrelet fuselé, qui ressemble à un œil ; deux paupières mobiles s'ouvrent l'une après l'autre"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30532391-066, t30532391-067, t30532391-069]
+    condition: "récit"
+    visuel: true
+  - id: navette.passage_moyeu
+    nom: "passage du mât fixe au Moyeu tournant"
+    element: "navette"
+    valeur: "hall torique ; rail circulaire, puis quatre poteaux carrés du plafond tournant saisissent la navette par les flancs et la descendent vers la périphérie"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30532391-071, t30532391-072, t30532391-077, t30532391-078, t30532391-079]
+    condition: "récit"
+    visuel: true
+    note: "« Le dessus dessous ». Au bout, un quai de l'hôpital (t30547516-025)."
+  - id: navette.guidage
+    nom: "conduite dans le vide"
+    element: "navette"
+    valeur: "intelligence pilote et robots de guidage, sans contrôle de l'équipage ; transpondeur et boîtes noires"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-06"
+    sources: [t30532391-049, t30532391-048, t30532391-050]
+    condition: "récit"
+    note: "Deux navettes peuvent s'atteler et convoyer un appareil accidenté (t30532391-056)."
+
+  # --- Navettes atmosphériques, ou de débarquement ---
+  - id: navette.debarquement_nombre
+    nom: "nombre de navettes atmosphériques"
+    element: "navette"
+    valeur: 12
+    unite: ""
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2009-10"
+    sources: [sp-1329-004, t17424164-020, fs-671026-016, t8516125-035]
+    visuel: true
+    note: "Une par secteur de l'arche (t8516125-036)."
+    historique:
+      - {valeur: "moins de 10", unite: "", date: "2006-05", sources: [t8516125-034], note: "même message que les 12"}
+  - id: navette.debarquement_place
+    nom: "où sont les navettes atmosphériques"
+    element: "navette"
+    valeur: "sur le mât, à l'arrière"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2009-02"
+    sources: [fs-671026-016, t17424164-020]
+    visuel: true
+    note: "Aucun plan ne les montre. À dessiner une par tube, à l'abri du cône arrière du bouclier d'eau (liaisons-l03)."
+  - id: navette.debarquement_capacite
+    nom: "passagers d'une navette atmosphérique"
+    element: "navette"
+    valeur: 100
+    unite: ""
+    precision: borne_max
+    confiance: source
+    etat: envisage
+    date: "2009-10"
+    sources: [sp-1329-006]
+    note: "« Moins d'une centaine »."
+    historique:
+      - {valeur: 25, unite: "", date: "2006-06", sources: [fs-671026-017, t8516125-032], note: "5000 personnes par an en 200 rotations"}
+      - {valeur: "quelques douzaines", unite: "", date: "2008-06", sources: [sp-ce55404-010]}
+  - id: navette.debarquement_charge
+    nom: "charge utile"
+    element: "navette"
+    valeur: 100
+    unite: "t"
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2008-06"
+    sources: [sp-ce55404-011]
+  - id: navette.debarquement_longueur
+    nom: "longueur à dessiner d'une navette atmosphérique"
+    element: "navette"
+    valeur: 60
+    unite: "m"
+    precision: ordre_de_grandeur
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    sources: [sp-ce55404-011]
+    visuel: true
+    note: "Choix du projet : navette spatiale américaine (37 m, 25 t de charge) agrandie pour 100 t, soit un facteur racine cubique de 4. Engin ailé, puisqu'il décolle horizontalement et freine dans l'atmosphère."
+  - id: navette.debarquement_propulsion
+    nom: "propulsion d'une navette atmosphérique"
+    element: "navette"
+    valeur: "mixte, pour le vide et l'atmosphère : turboréacteur et statoréacteur à chaleur nucléaire, puis fusée à hydrogène"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2013-07"
+    sources: [fs-3011121-001, fs-3011121-003, sp-1329-005, fs-4556512-001, fs-4556512-004]
+    visuel: true
+    note: "En 2013, tuyère à impulsion spécifique variable, hydrogène et source électrique nucléaire, si possible à fusion (fs-4556512-005)."
+    historique:
+      - {valeur: "fusion", unite: "", date: "2008-06", sources: [sp-ce55404-012], note: "envisagé"}
+  - id: navette.debarquement_isp
+    nom: "impulsion spécifique du moteur fusée"
+    element: "navette"
+    valeur: 3000
+    unite: "s"
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2010-05"
+    sources: [fs-3011121-004]
+  - id: navette.debarquement_rapport_masse
+    nom: "rapport de la masse avec carburant à la masse sèche, pour atteindre l'orbite"
+    element: "navette"
+    valeur: 1.3
+    unite: ""
+    precision: arrondie
+    confiance: source
+    etat: envisage
+    date: "2010-05"
+    sources: [fs-3011121-006]
+    formule: "exp(7880 / ({navette.debarquement_isp} * g0))"
+    condition: "planète de masse et de rayon terrestres"
+    note: "300 kg d'hydrogène par tonne mise en orbite (fs-3011121-007)."
+  - id: navette.debarquement_vol
+    nom: "façon de voler"
+    element: "navette"
+    valeur: "décollage horizontal ; descente par freinage atmosphérique ; allers et retours possibles"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2010-05"
+    sources: [fs-3011121-002, t8516125-037]
+    visuel: true
+  - id: navette.rotations
+    nom: "rotations par an pendant un débarquement"
+    element: "navette"
+    valeur: 200
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2006-06"
+    sources: [fs-671026-018, t8516125-031]
+    note: "Durée d'une évacuation complète : repli.evacuation_navettes, domaine « protection »."
+  - id: navette.entre_arches_duree
+    nom: "durée maximale d'un aller-retour entre arches"
+    element: "navette"
+    valeur: 12
+    unite: "h"
+    precision: borne_max
+    confiance: deduit
+    etat: envisage
+    date: "2014-07"
+    sources: [t38976009-062]
+    calcul: "« Moins d'une demi-journée »."
+    condition: "en essaim"
+    note: "Sans éjecter de matière (t38976009-063). Accostage par un petit sas sur le Moyeu (fs-671108-001)."
+
+  # --- Sondes éclaireuses, en avant de l'arche ---
+  - id: sonde.eclaireuse_role
+    nom: "rôle des sondes éclaireuses"
+    element: "sonde"
+    valeur: "repérer au radar les corps trop petits pour le radar de proue, les vaporiser ou les percuter, alerter l'arche"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2015-09"
+    sources: [t43293132-022, fs-4537064-025, t17527282-085, fs-3931239-024, t33436839-021]
+    visuel: true
+    note: "Indispensables depuis 2013 dans les textes de l'auteur, mais jamais dessinées à côté de l'arche."
+  - id: sonde.eclaireuse_nombre
+    nom: "nombre de sondes éclaireuses"
+    element: "sonde"
+    valeur: 220
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: actuel
+    date: "2012-02"
+    sources: [fs-3931239-014, fs-3931239-018]
+    note: "« Quelques centaines ». Calcul indicatif, non reproductible et fondé sur l'ancienne vitesse d'évitement : liaisons-c07."
+  - id: sonde.eclaireuse_nombre_actuel
+    nom: "nombre de sondes qu'il faudrait avec le design actuel"
+    element: "sonde"
+    valeur: 25000
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [fs-3929258-021, fs-3929258-023, fs-3931239-012]
+    formule: "(20e3 * {evitement.duree_vol_libre})**2 / {sonde.eclaireuse_portee}**2"
+    condition: "vol libre"
+    note: "Méthode de l'auteur : surface de la base du cône divisée par celle que voit une sonde. L'évitement prend 6 h au lieu de 37 min."
+  - id: sonde.eclaireuse_espacement
+    nom: "écart entre deux sondes éclaireuses"
+    element: "sonde"
+    valeur: "quelques milliers de kilomètres"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2012-02"
+    sources: [fs-3931239-018]
+    visuel: true
+    note: "Elles sont donc invisibles l'une de l'autre et de l'arche : à figurer par un schéma, pas à l'échelle."
+  - id: sonde.eclaireuse_distance
+    nom: "distance des sondes en avant de l'arche"
+    element: "sonde"
+    valeur: 10000000
+    unite: "km"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2012-02"
+    sources: [fs-3929258-017]
+    condition: "pleine vitesse, 4500 km/s, évitement en 2200 s"
+    note: "Avec le design actuel : 67 millions de km, voir cone_danger.longueur_vol_libre. Repositionnées sans cesse : plus loin et plus serrées quand l'arche accélère (fs-3929258-002)."
+    historique:
+      - {valeur: "quelques dizaines de millions de km", unite: "", date: "2009-02", sources: [t17527282-085, sp-911-085]}
+  - id: sonde.eclaireuse_taille
+    nom: "taille d'une sonde éclaireuse"
+    element: "sonde"
+    valeur: 10
+    unite: "m"
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: envisage
+    date: "2013-02"
+    sources: [t33436839-019, fs-3927766-012, t17527282-021]
+    calcul: "« Décamétrique », de l'ordre de 10 m."
+    visuel: true
+    note: "Les sondes éclaireuses sont dites « de taille décamétrique » depuis 2005 (fs-303324-020)."
+  - id: sonde.eclaireuse_antenne
+    nom: "diamètre de la parabole d'une sonde éclaireuse"
+    element: "sonde"
+    valeur: 10
+    unite: "m"
+    confiance: source
+    etat: actuel
+    date: "2012-02"
+    sources: [fs-3931239-006]
+    visuel: true
+    note: "Miroirs qui pourraient aussi servir d'observatoire (fs-3931239-027)."
+  - id: sonde.eclaireuse_radar_puissance
+    nom: "puissance du radar d'une sonde"
+    element: "sonde"
+    valeur: 100
+    unite: "kW"
+    confiance: source
+    etat: actuel
+    date: "2012-02"
+    sources: [fs-3931239-003]
+  - id: sonde.eclaireuse_radar_longueur_onde
+    nom: "longueur d'onde du radar d'une sonde"
+    element: "sonde"
+    valeur: 0.1
+    unite: "mm"
+    confiance: source
+    etat: actuel
+    date: "2012-02"
+    sources: [fs-3931239-005]
+  - id: sonde.eclaireuse_portee
+    nom: "portée de détection d'une sonde, pour un grain de 1 mm"
+    element: "sonde"
+    valeur: 2800
+    unite: "km"
+    precision: arrondie
+    confiance: source
+    etat: actuel
+    date: "2012-02"
+    sources: [fs-3931239-012]
+    note: "Recalcul avec ses propres données : 1500 km, ou 150 km avec le gain qu'il écrit (liaisons-c07)."
+  - id: sonde.eclaireuse_lignes
+    nom: "lignes de sondes"
+    element: "sonde"
+    valeur: 2
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2012-02"
+    sources: [fs-3931239-024, fs-3931239-025, fs-3931239-026]
+    calcul: "Première ligne : détecte, tire, suit les débris, alerte. Seconde ligne, plus proche de l'arche : sondes plus légères, à forte poussée, pour la finition."
+    visuel: true
+  - id: sonde.eclaireuse_architecture
+    nom: "composition d'une sonde éclaireuse"
+    element: "sonde"
+    valeur: ["centrale électrique à fusion", "plusieurs moteurs à plasma à impulsion spécifique variable", "réservoir d'hydrogène, ravitaillé auprès de l'arche", "parabole radar", "lasers à impulsions"]
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2013-02"
+    sources: [fs-3929534-006, fs-3929534-007, fs-3929534-008, t33436839-021]
+    visuel: true
+    note: "Pas de moteur à fusion : l'arche est dans leur panache (fs-3929534-003)."
+
+  # --- Sondes de reconnaissance et satellites ---
+  - id: sonde.reconnaissance_role
+    nom: "reconnaissance de la cible"
+    element: "sonde"
+    valeur: "armada de sondes automatiques envoyée avant tout départ ; aucun trajet n'est tenté sans elle"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2024-01"
+    sources: [t70023496-009, t60280815-002, t73105957-012, t38300570-009]
+  - id: sonde.reconnaissance_vitesse
+    nom: "vitesse des nanosondes"
+    element: "sonde"
+    valeur: 0.1
+    unite: "c"
+    confiance: source
+    etat: actuel
+    date: "2018-12"
+    sources: [t55290202-027, t38300570-010, t53558326-028, fs-5169701-013]
+  - id: sonde.reconnaissance_nombre
+    nom: "nombre de nanosondes"
+    element: "sonde"
+    valeur: "des milliers de milliards"
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2020-11"
+    sources: [yt-fre--_orLNM-014, t33763388-005]
+    historique:
+      - {valeur: "des milliards", unite: "", date: "2007-07", sources: [sp-914-016, t40103369-010]}
+  - id: sonde.reconnaissance_taille
+    nom: "taille d'une microsonde"
+    element: "sonde"
+    valeur: "de quelques microns à une centaine de microns"
+    unite: ""
+    precision: ordre_de_grandeur
+    confiance: source
+    etat: envisage
+    date: "2020-11"
+    sources: [yt-fre--_orLNM-013, t33767417-023]
+    historique:
+      - {valeur: "sondes décamétriques avec orbiteur d'un millier de tonnes, atterrisseurs, drones et plongeurs", unite: "", date: "2005-08", sources: [fs-303324-020, fs-322227-005, fs-322227-008, fs-358806-009], note: "exploration depuis la Terre"}
+  - id: sonde.reconnaissance_delai
+    nom: "attente des résultats d'une cible à 10 années-lumière"
+    element: "sonde"
+    valeur: 110
+    unite: "an"
+    precision: ordre_de_grandeur
+    confiance: deduit
+    etat: actuel
+    date: "2014-11"
+    sources: [sp-c19690-034, t40103369-013, t33763388-007]
+    formule: "10 * 9.4607e15 / {sonde.reconnaissance_vitesse} + 10 * 9.4607e15 / c"
+    note: "« Un siècle » chez l'auteur, « un siècle ou deux » en 2013 et 2014."
+  - id: sonde.reconnaissance_lancement
+    nom: "lancement depuis l'arche, pour le voyage suivant"
+    element: "sonde"
+    valeur: "avant le freinage, par exemple par le canon électromagnétique du mât, pour profiter de la vitesse de l'arche"
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2014-05"
+    sources: [t38300570-008, t38300570-013, t38300570-011]
+    visuel: true
+    note: "« 50 ans avant l'arrivée », à redater : voir mission-c10."
+  - id: sonde.reconnaissance_assemblage
+    nom: "ce que font les microsondes"
+    element: "sonde"
+    valeur: ["se propulser par éjection de particules alpha", "se rassembler en vol dans le faisceau d'un laser ultraviolet de 100 MW ou plus", "s'assembler en antenne et en instruments", "mesurer et transmettre par lentille gravitationnelle"]
+    unite: ""
+    confiance: source
+    etat: envisage
+    date: "2020-07"
+    sources: [t60280815-003, t60280815-004, t33767417-014, t33767417-034, t33767417-035]
+    note: "Scénario détaillé de mars 2013. Propulsion par particules alpha : idée de Lambda0, reprise par l'auteur."
+  - id: sonde.vaisseau_accompagnateur
+    nom: "charge utile du vaisseau qui accompagne les microsondes"
+    element: "sonde"
+    valeur: 1
+    unite: "kt"
+    precision: borne_max
+    confiance: source
+    etat: envisage
+    date: "2013-03"
+    sources: [t33767417-003, t33767417-054]
+    note: "Précède l'essaim, survole la cible et freine les microsondes au laser."
+  - id: sonde.satellites
+    nom: "satellites d'observation autour de l'arche"
+    element: "sonde"
+    valeur: "en orbite autour de l'arche, visités par de courts trajets spatiaux"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2013-06"
+    sources: [fs-4536149-015, fs-4536149-026, t7678390-016, fs-334323-019]
+    visuel: true
+    note: "Nombre, taille et orbite jamais donnés ; rien sur la façon dont ils suivent l'arche pendant les phases motrices."
+
+  # --- Voyager à plusieurs ---
+  - id: flottille.ratio_alpha
+    nom: "arches par siècle de voyage"
+    element: "flottille"
+    valeur: 1
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-04"
+    sources: [t74552079-003, t73867083-033]
+    note: "« Pour fixer les idées ». Loi : N = α R / v (t73867083-035)."
+  - id: flottille.nombre_10al
+    nom: "nombre d'arches d'un essaim pour 10 années-lumière"
+    element: "flottille"
+    valeur: 10
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-04"
+    sources: [t74552079-004, t73867083-034]
+    formule: "{flottille.ratio_alpha} / (100 * an) * 10 * 9.4607e15 / (0.01 * c)"
+    condition: "toute la durée comptée à c/100"
+    note: "Raison : si une arche est détruite, les autres accueillent sa population (t73867083-031)."
+    historique:
+      - {valeur: 3, unite: "", date: "2008-11", sources: [t16798519-005, fs-670746-013, fs-322771-007], note: "de conserve ; 150 000 habitants en tout"}
+  - id: flottille.nombre_trajet_type
+    nom: "nombre d'arches selon la même règle, pour le trajet type"
+    element: "flottille"
+    valeur: 18
+    unite: ""
+    confiance: deduit
+    etat: actuel
+    date: "2026-04"
+    sources: [t74552079-003, t73867083-033]
+    formule: "{flottille.ratio_alpha} * {trajet.duree} / (100 * an)"
+    condition: "1720 ans, arrondi au-dessus"
+    note: "L'auteur compte 1000 ans pour 10 années-lumière ; sa frise en compte 1720 : liaisons-c09."
+  - id: flottille.nombre_freinage
+    nom: "arches gardées pour le freinage"
+    element: "flottille"
+    valeur: 7
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2026-04"
+    sources: [t74556255-007]
+    formule: "{flottille.ratio_alpha} * {freinage.duree} / (100 * an)"
+    tolerance: 0.12
+    condition: "630 ans de freinage, arrondi au-dessus"
+    note: "Les autres, « sacrificielles », sont vidées et abandonnées avant le freinage (t74556255-012) : moins de carburant à emporter."
+  - id: flottille.accostage
+    nom: "passage d'une arche à l'autre"
+    element: "flottille"
+    valeur: "par un petit sas sur le Moyeu"
+    unite: ""
+    confiance: source
+    etat: actuel
+    date: "2006-06"
+    sources: [fs-671108-001]
+    visuel: true
+  - id: flottille.representation
+    nom: "nombre d'arches à montrer"
+    element: "flottille"
+    valeur: 1
+    unite: ""
+    confiance: extrapole
+    etat: actuel
+    date: "2027-01"
+    sources: [t74556255-007, t74552079-004]
+    visuel: true
+    note: "Choix du projet : l'auteur dessine et calcule toujours « une arche unique », le voyage en essaim étant un complément de 2025 et 2026 (liaisons-q05)."
+  - id: stations_services.principe
+    nom: "petits corps lancés en avant comme réserves"
+    element: "stations_services"
+    valeur: "corps de taille kilométrique, propulsés par leurs propres centrales à fusion, croisés à intervalles réguliers"
+    unite: ""
+    confiance: source
+    etat: ancien
+    date: "2005-07"
+    sources: [fs-303324-004, fs-303324-007, fs-303324-009]
+    note: "Vingt corps pour un croisement par siècle (fs-303324-011). Idée jamais reprise."
