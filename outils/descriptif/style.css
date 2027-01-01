@@ -1,0 +1,58 @@
+@page { size: 210mm 297mm; margin: 0; }
+:root { --encre: #17212B; --gris: #56626E; --filet: #C9D1D8; --fond: #F3F6F8; --rouge: #C23F25;
+  --titre: Bahnschrift, "DIN Alternate", Barlow, "Roboto Condensed", sans-serif; --corps: "Sitka Text", Sitka, "Source Serif 4", "Noto Serif", Georgia, serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 10.5pt/1.47 var(--corps); color: var(--encre); counter-reset: page; font-variant-numeric: lining-nums; hyphens: manual; }
+svg { display: block; overflow: hidden; }
+svg text { font-family: var(--titre); }
+.page { position: relative; width: 210mm; height: 297mm; padding: 17mm 18mm 20mm; overflow: hidden; break-after: page; counter-increment: page; display: flex; flex-direction: column; }
+.page:last-child { break-after: auto; }
+.page::after { content: counter(page); position: absolute; right: 18mm; bottom: 9mm; font: 600 9pt var(--titre); }
+.page::before { content: "L'arche interstellaire, descriptif technique"; position: absolute; left: 18mm; bottom: 9mm; font: 7.4pt var(--titre); color: var(--gris); }
+h1 { font: 600 23pt/1.08 var(--titre); letter-spacing: -.01em; margin-bottom: 3mm; text-wrap: balance; }
+.lead { font-size: 12.6pt; line-height: 1.4; max-width: 168mm; margin-bottom: 5mm; text-wrap: pretty; }
+h2 { font: 600 12.8pt/1.25 var(--titre); margin: 0 0 1.2mm; }
+p { margin-bottom: 2.2mm; text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+b { font-weight: 700; }
+figure { margin: 0 0 5mm; }
+figcaption { font: 8.7pt/1.36 var(--titre); color: var(--gris); margin-top: 1.6mm; max-width: 165mm; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm 8mm; margin-bottom: 5mm; }
+.cols.trois { grid-template-columns: repeat(3, 1fr); gap: 4mm 7mm; }
+.cote { display: flex; gap: 8mm; align-items: flex-start; margin-bottom: 5mm; }
+.cote > div { flex: 1; min-width: 0; }
+.cote figure { margin: 0; flex: none; width: min-content; }
+table { width: 100%; border-collapse: collapse; font: 9.5pt/1.32 var(--titre); margin-bottom: 5mm; }
+th { text-align: left; font-weight: 600; padding: 1.1mm 3mm 1.1mm 0; border-bottom: .35mm solid var(--encre); white-space: nowrap; }
+td.an { white-space: nowrap; }
+td { padding: 1.25mm 3mm 1.25mm 0; border-bottom: .15mm solid var(--filet); vertical-align: top; }
+td:first-child { font-weight: 600; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pousse { margin-top: auto; }
+.choix { margin-top: auto; padding-top: 3mm; font: 7.3pt/1.35 var(--titre); color: var(--gris); max-width: 168mm; }
+ol.legende { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 2.2mm 8mm; margin-bottom: 5mm; counter-reset: rep; }
+ol.legende.trois { grid-template-columns: repeat(3, 1fr); gap: 2.2mm 6mm; }
+ol.legende li { counter-increment: rep; position: relative; padding-left: 7.4mm; font-size: 9.9pt; line-height: 1.38; }
+ol.legende li::before { content: counter(rep); position: absolute; left: 0; top: .1mm; width: 4.7mm; height: 4.7mm; border-radius: 50%; background: var(--encre); color: #fff; font: 600 7.6pt/4.8mm var(--titre); text-align: center; }
+ol.legende b { font-family: var(--titre); font-weight: 600; font-size: 10.7pt; }
+.chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm 6mm; margin: 1mm 0 7mm; }
+.chiffres div { font: 9.2pt/1.3 var(--titre); color: var(--gris); border-top: .5mm solid var(--encre); padding-top: 1.8mm; }
+.chiffres b { display: block; font: 600 20pt/1.1 var(--titre); color: var(--encre); white-space: nowrap; margin-bottom: .6mm; }
+.sommaire { columns: 2; column-gap: 8mm; list-style: none; font: 9.8pt/1.3 var(--titre); }
+.sommaire li { display: flex; justify-content: space-between; border-bottom: .15mm solid var(--filet); padding: .95mm 0; break-inside: avoid; }
+.sommaire span { font-variant-numeric: tabular-nums; color: var(--gris); }
+.sommaire a { color: inherit; text-decoration: none; }
+/* couverture */
+.couverture { padding: 0; background: #000; color: #fff; }
+.couverture::before, .couverture::after { content: none; }
+.couverture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.couverture header { position: absolute; left: 18mm; top: 20mm; right: 18mm; }
+.couverture h1 { font-size: 46pt; line-height: 1; margin-bottom: 4mm; }
+.couverture .sous { font: 15pt/1.35 var(--titre); color: #D5DEE6; }
+.couverture footer { position: absolute; left: 18mm; bottom: 17mm; right: 18mm; font: 10.5pt/1.45 var(--titre); color: #D5DEE6; }
+.couverture footer b { color: #fff; font-weight: 600; font-size: 13pt; }
+/* pleine largeur */
+.plein { margin: -17mm -18mm 6mm; }
+.plein img { display: block; width: 210mm; height: 150mm; object-fit: cover; object-position: 50% 70%; }
+.plein figcaption { margin: 2mm 18mm 0; }

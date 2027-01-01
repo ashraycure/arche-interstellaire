@@ -17,7 +17,7 @@ Toute session se termine en mettant à jour `ETAT.md`, et `03-decisions.md` si q
 ## Règles
 
 1. **Documentation avant 3D.** Aucune modélisation ni code d'affichage tant que la documentation de la phase 1 n'a pas été validée (jalon du plan).
-2. **Traçabilité.** Chaque fait technique cite sa source : identifiant du message, date, auteur, ou fichier média. Trois niveaux de confiance, toujours indiqués : `sourcé` (dit par l'auteur), `déduit` (calculé à partir de données sourcées, calcul montré), `extrapolé` (choix de représentation faute d'information).
+2. **Traçabilité.** Chaque fait technique cite sa source : identifiant du message, date, auteur, ou fichier média. Trois niveaux de confiance, toujours indiqués : `sourcé` (dit par l'auteur), `déduit` (calculé à partir de données sourcées, calcul montré), `extrapolé` (choix de représentation faute d'information). Cette règle vaut pour la documentation technique. Dans tout ce qui est destiné au public (application, descriptif PDF), les sources sont discrètes : masquées par défaut ou en petit en bas, jamais de marques dans le texte.
 3. **Évolutions du design.** La déclaration la plus récente de l'auteur fait foi. Les valeurs remplacées sont conservées dans l'historique, jamais effacées.
 4. **Exhaustivité technique.** Tout ce qui touche à la technique de l'arche est documenté. Les aspects humains (gouvernement, nation, société) sont hors périmètre ; on peut les garder en archive mais ils ne sont pas synthétisés.
 5. **Confidentialité.** Ce dossier est destiné à être partagé. Il ne contient aucune donnée personnelle sur ses contributeurs (nom, adresse électronique, identifiants, chemins absolus de machine) et aucune copie de prompts ou de conversations : les demandes sont reformulées en exigences et décisions neutres. Les scripts n'utilisent que des chemins relatifs à la racine du projet. Les dossiers `.claude/` et `_prive/` ne sont pas partagés.
@@ -49,6 +49,7 @@ Les sous-tâches indépendantes d'une étape se lancent en parallèle, sans atte
 CLAUDE.md              ce fichier
 docs/projet/           pilotage : cahier des charges, plan, décisions, état, briefs
 docs/arche/            documentation technique de l'arche (livrable de la phase 1)
+docs/descriptif/       descriptif technique illustré, en PDF, pour tous (généré par outils/descriptif/)
 sources/               archives brutes et dérivées (forum, médias, PDF, autres sources)
 outils/                scripts de collecte, d'extraction et de calcul
 app/                   application web 3D (phase 2)

@@ -29,5 +29,8 @@ sources/analyses/pdf/lots/
 sources/faits/couverture.jsonl
 sources/faits/couverture.md
 
+# Images de synthèse et pages intermédiaires, reconstructibles par outils/descriptif/
+outils/descriptif/_rendu/
+
 # Reconstructible par outils/documentation/preparer_dossiers.py
 sources/arbitrage/dossiers/

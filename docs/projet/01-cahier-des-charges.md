@@ -38,6 +38,10 @@ L'auteur n'est pas sollicité à ce stade. Le dossier pourra lui être transmis 
 - La dernière déclaration de l'auteur fait foi ; l'historique est conservé.
 - Les aspects humains (gouvernement, nation) sont hors périmètre de synthèse.
 
+### 2.4 Descriptif technique illustré
+
+Un PDF destiné à tous présente l'arche, ses parties, sa construction et son voyage, chaque page étant illustrée (`docs/descriptif/`). Ses schémas et images sont tous créés par le projet : aucune image des sources n'y est reprise. Il suit les règles d'affichage des sources de la section 3.3.
+
 ## 3. Phase 2 — Application 3D
 
 ### 3.1 Rendu et performance
@@ -58,7 +62,8 @@ L'auteur n'est pas sollicité à ce stade. Le dossier pourra lui être transmis 
 ### 3.3 Information
 
 - À l'approche d'un élément : son nom, son rôle, ses dimensions, sa masse et les autres données connues.
-- Chaque fiche indique sa source et son niveau de confiance.
+- Priorité à l'essentiel : un affichage rapide, fiable et pertinent de ce qu'est l'élément. Le détail n'apparaît que s'il est utile, et à la demande.
+- La source et le niveau de confiance restent accessibles pour chaque fiche, mais discrets : masqués par défaut, ou en petit en bas. Aucune marque du type `[S …]` dans un texte destiné au visiteur. Ce que le projet a choisi lui-même est signalé, sans peser sur la lecture.
 - L'auteur de l'arche est crédité de façon visible dès l'écran d'accueil, avec un lien vers son fil.
 - Interface en français et en anglais.
 

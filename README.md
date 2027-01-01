@@ -15,7 +15,9 @@ Il avance en deux temps :
 
 ## Où en est-on
 
-La documentation technique est écrite : commencer par la [vue d'ensemble](docs/arche/01-vue-d-ensemble.md). Elle est validée ; la prochaine étape est le choix de la technologie 3D. L'état courant est tenu dans [`docs/projet/ETAT.md`](docs/projet/ETAT.md).
+Pour découvrir l'arche, le plus simple est le [descriptif technique illustré](docs/descriptif/arche-descriptif-technique.pdf) (PDF, 24 pages).
+
+La documentation technique complète est écrite : commencer par la [vue d'ensemble](docs/arche/01-vue-d-ensemble.md). Elle est validée ; la prochaine étape est le choix de la technologie 3D. L'état courant est tenu dans [`docs/projet/ETAT.md`](docs/projet/ETAT.md).
 
 ## Contenu du dépôt
 
@@ -23,6 +25,7 @@ La documentation technique est écrite : commencer par la [vue d'ensemble](docs/
 |---|---|
 | `docs/projet/` | cahier des charges, plan, décisions, état d'avancement |
 | [`docs/arche/`](docs/arche/README.md) | documentation technique de l'arche : vingt documents, paramètres, glossaire |
+| [`docs/descriptif/`](docs/descriptif/arche-descriptif-technique.pdf) | descriptif technique illustré, en PDF |
 | `sources/` | archive du fil et de ses médias, et ce qui en est extrait |
 | `outils/` | scripts de collecte, d'extraction et de calcul |
 | `app/` | application web 3D (à venir) |
