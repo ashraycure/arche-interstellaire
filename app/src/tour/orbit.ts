@@ -12,6 +12,8 @@ import { allowedShare, createRoom, MARGIN } from './room.ts';
 export interface OrbitInput {
   readonly yaw: number; readonly pitch: number; readonly zoom: number;
   readonly panX?: number; readonly panY?: number; readonly lookYaw?: number; readonly lookPitch?: number;
+  /** Un nouveau geste commence : bouton ou touche qu'on vient d'enfoncer. */
+  readonly fresh?: boolean;
 }
 /** La caméra : où elle est, le point autour duquel elle tourne, droit devant elle, et la verticale qu'elle garde. */
 interface Rig { readonly position: Vec3; readonly pivot: Vec3; readonly pole: Vec3 }
@@ -72,6 +74,11 @@ export function createOrbit(ark: Ark) {
   let resting = false;
   /** La tête a tourné : le point autour duquel tourner est à retrouver. */
   let astray = false;
+  /**
+   * Tourner autour du sujet bute sur une paroi : le même geste continue alors en tournant la tête, du même côté. `lean` : de combien, depuis la
+   * butée ; `way` : le sens du geste. Revenir en arrière ramène d'abord la tête, puis la caméra repart autour du sujet.
+   */
+  let lean: readonly [number, number] | null = null, way: readonly [number, number] = [0, 0];
   let rescue: { readonly from: Rig; readonly shift: Vec3; time: number } | null = null;
 
   const roomAt = (position: Vec3, { frame }: Pose, state: ArkState): number => Math.min(room(position, frame, state), RULE.world - length(position));
@@ -108,13 +115,15 @@ export function createOrbit(ark: Ark) {
     get moved() { return touched; },
     /** Elle est en train de bouger. */
     get moving() { return rescue !== null || !idle(); },
-    add({ yaw, pitch, zoom, panX = 0, panY = 0, lookYaw = 0, lookPitch = 0 }: OrbitInput): void {
+    add({ yaw, pitch, zoom, panX = 0, panY = 0, lookYaw = 0, lookPitch = 0, fresh = false }: OrbitInput): void {
+      // Geste suivant : on tourne autour de ce qu'on a maintenant devant soi.
+      if (fresh && lean) { lean = null; astray = true; }
       // Pendant un rappel, rien : la caméra serait encore dans la paroi.
       if (rescue || (yaw === 0 && pitch === 0 && zoom === 0 && panX === 0 && panY === 0 && lookYaw === 0 && lookPitch === 0)) return;
       touched = true;
       pending[0] += yaw; pending[1] += pitch; pending[2] += zoom; pending[3] += panX; pending[4] += panY; pending[5] += lookYaw; pending[6] += lookPitch;
     },
-    clear(): void { rig = null; touched = false; pending.fill(0); rescue = null; resting = false; astray = false; },
+    clear(): void { rig = null; touched = false; pending.fill(0); rescue = null; resting = false; astray = false; lean = null; },
     /** Avance de `seconds` secondes ; `base` : le cadrage de la vue à cet instant. */
     update(seconds: number, base: Pose, state: ArkState): Pose {
       if (!touched) return base;
@@ -140,7 +149,12 @@ export function createOrbit(ark: Ark) {
         held = turned(held, pending[5] * step, pending[6] * step); astray = true;
         pending[5] *= 1 - step; pending[6] *= 1 - step;
       }
-      if (pending[0] !== 0 || pending[1] !== 0 || pending[2] !== 0 || pending[3] !== 0 || pending[4] !== 0) {
+      if (lean && (pending[0] !== 0 || pending[1] !== 0)) {
+        const yaw = pending[0] * step, pitch = pending[1] * step;
+        held = turned(held, yaw, pitch); lean = [lean[0] + yaw, lean[1] + pitch];
+        pending[0] *= 1 - step; pending[1] *= 1 - step;
+        if (lean[0] * way[0] + lean[1] * way[1] <= 0) { lean = null; resting = false; }
+      } else if (pending[0] !== 0 || pending[1] !== 0 || pending[2] !== 0 || pending[3] !== 0 || pending[4] !== 0) {
         if (astray || (pending[2] < 0 && distance(held.position, held.pivot) < RULE.nearest * 1.5)) { held = focus(held, base, state); astray = false; }
         const near = distance(held.position, held.pivot);
         pending[2] = clamp(pending[2], Math.min(0, Math.log(RULE.nearest / near)), Math.max(0, Math.log(RULE.farthest / near)));
@@ -150,8 +164,11 @@ export function createOrbit(ark: Ark) {
         // Le retard du geste diminue d'autant que la caméra freine : elle ralentit d'un seul mouvement, et le geste inverse agit tout de suite.
         resting = part === 0;
         if (part > 0) held = moved(from, gesture, part, slope);
-        const left = part === 1 ? 1 - step : (1 - step * part) * part;
-        for (let i = 0; i < 5; i++) pending[i] *= left;
+        const left = part === 1 ? 1 - step : (1 - step * part) * part, turning = gesture[0] !== 0 || gesture[1] !== 0;
+        // La rotation, elle, garde son allure : ce que la caméra ne fait plus autour du sujet, la tête le fait.
+        if (turning && part < 1) held = turned(held, gesture[0] * (1 - part), gesture[1] * (1 - part));
+        if (turning && resting) { lean = [gesture[0], gesture[1]]; way = lean; }
+        for (let i = 0; i < 5; i++) pending[i] *= i < 2 ? 1 - step : left;
       }
       for (let i = 0; i < pending.length; i++) if (Math.abs(pending[i]) < 1e-9) pending[i] = 0;
       rig = held;

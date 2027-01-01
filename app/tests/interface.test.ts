@@ -22,7 +22,7 @@ describe('textes de l\'interface', () => {
   });
   it('a aussi ceux dont le nom se compose, dans les deux langues', () => {
     const composed = (prefix: string, keys: readonly string[]): string[] => keys.flatMap((k) => [`${prefix}.${k}`, `${prefix}.touche.${k}`]);
-    const keys = [...composed('camera', ['tourner', 'deplacer', 'zoomer', 'regarder', 'recadrer']), ...composed('deplacement', ['tourner', 'deplacer', 'avancer', 'clavier', 'ouvrir', 'quitter']), ...composed('vol', ['avancer', 'monter', 'regarder', 'vitesse', 'ouvrir', 'quitter']),
+    const keys = [...composed('camera', ['tourner', 'deplacer', 'zoomer', 'regarder', 'recadrer']), ...composed('dedans', ['tourner', 'regarder']), ...composed('deplacement', ['tourner', 'deplacer', 'avancer', 'clavier', 'ouvrir', 'quitter']), ...composed('vol', ['avancer', 'monter', 'regarder', 'vitesse', 'ouvrir', 'quitter']),
       ...composed('clavier', ['lecture', 'etapes', 'tourner', 'deplacer', 'regarder', 'zoomer', 'recadrer', 'vol', 'lieux', 'etiquettes', 'degagee', 'panneau', 'plein_ecran', 'fermer']),
       ...PACES.flatMap((p) => [`vitesse.${p}`, `vitesse.signe.${p}`, `rythme.${p}`]), ...['auto', 'bas', 'moyen', 'haut'].map((q) => `qualite.${q}`), 'vol.se_deplacer.aide', 'vol.piloter.aide', 'fil.adresse'];
     for (const key of keys) for (const language of ['fr', 'en'] as const) expect(texts[key]?.[language], key).toBeTruthy();

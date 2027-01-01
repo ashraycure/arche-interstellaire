@@ -418,7 +418,7 @@ export function createInterface({ data, root, actions, qualities, start, prefere
       h('div', { class: 'content columns' },
         h('div', {}, h('p', { class: 'body lead' }, t('credit')), h('p', { class: 'body' }, t('a_propos.projet')), h('p', { class: 'body' }, site('fil')), h('p', { class: 'body' }, t('a_propos.choix')),
           h('h3', {}, t('credits')), h('p', { class: 'body' }, t('credits.composants')), h('p', { class: 'body' }, h('a', { href: 'licences.txt', target: '_blank', rel: 'noopener' }, t('credits.licences')))),
-        h('div', {}, h('h3', {}, t('camera')), list('camera', ['tourner', 'deplacer', 'zoomer', 'regarder', 'recadrer']), h('h3', {}, t('clavier')), list('clavier', ['lecture', 'etapes', 'tourner', 'deplacer', 'regarder', 'zoomer', 'recadrer', 'vol', 'lieux', 'etiquettes', 'degagee', 'panneau', 'plein_ecran', 'fermer']),
+        h('div', {}, h('h3', {}, t('camera')), list('camera', ['tourner', 'deplacer', 'zoomer', 'regarder', 'recadrer']), h('h3', {}, t('dedans')), list('dedans', ['tourner', 'regarder']), h('h3', {}, t('clavier')), list('clavier', ['lecture', 'etapes', 'tourner', 'deplacer', 'regarder', 'zoomer', 'recadrer', 'vol', 'lieux', 'etiquettes', 'degagee', 'panneau', 'plein_ecran', 'fermer']),
           h('h3', {}, t('diagnostic')), h('p', { class: 'note' }, [`${viewer.engine} ${viewer.version}`, viewer.mode, viewer.adapter, t(`qualite.${quality}`), counters].filter(Boolean).join(' · ')))));
   }
 
@@ -465,7 +465,7 @@ export function createInterface({ data, root, actions, qualities, start, prefere
     hint.hidden = mode === null;
     if (!mode) return;
     hint.firstElementChild?.setAttribute('aria-label', t('gestes'));
-    gestures.replaceChildren(h('h3', {}, t('gestes')), h('dl', { class: 'keys' }, ...(mode === 'camera' ? ['tourner', 'deplacer', 'zoomer', 'regarder', 'recadrer'] : ['tourner', 'deplacer', 'avancer', 'clavier']).map((k) => h('div', {}, h('dt', {}, t(`${mode}.touche.${k}`)), h('dd', {}, t(`${mode}.${k}`))))));
+    gestures.replaceChildren(h('h3', {}, t('gestes')), h('dl', { class: 'keys' }, ...(mode === 'camera' ? ['tourner', 'deplacer', 'zoomer', 'regarder', 'recadrer'] : ['tourner', 'deplacer', 'avancer', 'clavier']).map((k) => { const from = mode === 'camera' && shown.inside && (k === 'tourner' || k === 'regarder') ? 'dedans' : mode; return h('div', {}, h('dt', {}, t(`${from}.touche.${k}`)), h('dd', {}, t(`${from}.${k}`))); })));
   }
 
   function draw(all = false): void {
@@ -504,7 +504,7 @@ export function createInterface({ data, root, actions, qualities, start, prefere
       shown = next;
       draw();
       showPlayback();
-      if (root.hasAttribute('data-inside') !== shown.inside) root.toggleAttribute('data-inside', shown.inside);
+      if (root.hasAttribute('data-inside') !== shown.inside) { root.toggleAttribute('data-inside', shown.inside); drawGestures(); }
       const travel = shown.progress < 1;
       if (root.hasAttribute('data-travel') !== travel) root.toggleAttribute('data-travel', travel);
       const date = shown.mode === 'tour' && Math.floor(shown.date) > 0 ? t('annee', { annee: formatYear(shown.date, language.current) }) : '';

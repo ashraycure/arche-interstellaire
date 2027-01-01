@@ -146,10 +146,12 @@ export async function createExperience({ ark, viewer, dataset, root, surface, ch
       setQuality(choice) { memory.set(QUALITY_KEY, choice); applyQuality(choice); },
     },
   });
-  const view = createViewControls(canvas, CLICK_SLACK, () => !driven && (!flight || flying === 'stroll'));
+  const view = createViewControls(canvas, CLICK_SLACK, () => !driven && (!flight || flying === 'stroll'), () => inHabitat());
+  /** La caméra est dans le monde intérieur. */
+  const inHabitat = (): boolean => ark.region(convertFrame(viewer.pose.position, viewer.pose.frame, 'body', state.rotation)) === 'habitat';
   const shownNow = (progress: number, veil: number, adjusted = false): Shown => {
     const { place } = player;
-    return { mode: flight ? flying : place.kind === 'point' ? 'point' : 'tour', step: stepIndex, point: place.kind === 'point' ? place.id : null, progress, veil, adjusted, date: state.date, open: (opening?.to ?? state.opening.width) > 0, speed: flight?.speed ?? 0, inside: ark.region(convertFrame(viewer.pose.position, viewer.pose.frame, 'body', state.rotation)) === 'habitat' };
+    return { mode: flight ? flying : place.kind === 'point' ? 'point' : 'tour', step: stepIndex, point: place.kind === 'point' ? place.id : null, progress, veil, adjusted, date: state.date, open: (opening?.to ?? state.opening.width) > 0, speed: flight?.speed ?? 0, inside: inHabitat() };
   };
 
   // ─── Boucle ───────────────────────────────────────────────────────────────────────────────────────────────────

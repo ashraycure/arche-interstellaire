@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { ArkState, Pose, Vec3 } from '../src/app/contracts.ts';
 import { add, convertPose, createRandom, cross, distance, dot, hashString, length, polarPoint, poseBasis, scale, sub, toPolar } from '../src/model/index.ts';
 import { countWords, createAutoplay, createOrbit, createPlayer, createRoom, createTimeline, createTransitions, destinationOf, DWELL, PACES, pointState, readingTime, stepWait, type PlaybackSettings, type Shot, type Transition } from '../src/tour/index.ts';
+import { dragOf, gestureOf } from '../src/app/view-controls.ts';
 import { ark, dataset } from './outils.ts';
 
 const { steps, pointsOfInterest: points } = dataset.content, { size, mastRadius, terrainAltitude } = ark.geometry;
@@ -314,6 +315,15 @@ describe('caméra déplacée dans une vue', () => {
     const side = (p: readonly number[], q: readonly number[], s: readonly number[]): number => Math.sign((q[0] - p[0]) * (s[1] - p[1]) - (q[1] - p[1]) * (s[0] - p[0]));
     return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
   };
+  /** Le plus grand déplacement, en part de la distance au sujet, qu'obtient l'un des gestes ordinaires, essayés l'un après l'autre. */
+  function leeway(player: ReturnType<typeof createPlayer>): number {
+    const moves = [[0.02, 0, 0, 0, 0], [-0.02, 0, 0, 0, 0], [0, 0.02, 0, 0, 0], [0, -0.02, 0, 0, 0], [0, 0, 0.02, 0, 0], [0, 0, -0.02, 0, 0], [0, 0, 0, 0.02, 0], [0, 0, 0, -0.02, 0], [0, 0, 0, 0, 0.02], [0, 0, 0, 0, -0.02]];
+    return Math.max(...moves.map(([yaw, pitch, zoom, panX, panY]) => {
+      const { pose } = player.frame();
+      for (let i = 0; i < 10; i++) { player.orbit({ yaw, pitch, zoom, panX, panY, fresh: i === 0 }); player.update(FRAME); }
+      return distance(player.frame().pose.position, pose.position) / distance(pose.position, pose.target);
+    }));
+  }
   it.each(views)('%s : poussée contre un obstacle, par rotation ou par zoom, n\'entre dans aucune pièce et s\'en dégage toujours', (id, go) => {
     const pushes = [[0.03, 0, 0], [-0.03, 0, 0], [0, 0.03, 0], [0, -0.03, 0], [0, 0, 0.05], [0, 0, -0.05], [0.02, 0.02, 0.03], [-0.02, -0.02, 0.03]] as const;
     for (const [yaw, pitch, zoom] of pushes) {
@@ -328,9 +338,12 @@ describe('caméra déplacée dans une vue', () => {
       };
       for (let i = 0; i < 200; i++) step(1);
       const stuck = player.frame().pose, reach = distance(stuck.position, stuck.target);
+      // Le geste inverse ramène d'abord la tête, qui a continué de tourner contre l'obstacle ; et la caméra peut toujours s'en aller.
       for (let i = 0; i < 20; i++) step(-1);
       for (let i = 0; i < 30; i++) step(0);
-      expect(distance(player.frame().pose.position, stuck.position) / reach, `${id}, geste ${yaw} ${pitch} ${zoom} : coincée`).toBeGreaterThan(0.01);
+      const { pose } = player.frame();
+      expect(distance(pose.position, stuck.position) / reach + distance(poseBasis(pose).forward, poseBasis(stuck).forward), `${id}, geste ${yaw} ${pitch} ${zoom} : sans effet`).toBeGreaterThan(0.01);
+      expect(leeway(player), `${id}, geste ${yaw} ${pitch} ${zoom} : coincée`).toBeGreaterThan(0.01);
     }
   }, 60000);
   it.each(views)('%s : un geste maintenu avance sans jamais revenir, freine, puis s\'arrête tout à fait', (id, go) => {
@@ -352,10 +365,12 @@ describe('caméra déplacée dans une vue', () => {
         } else before = move;
         fastest = Math.max(fastest, step); position = pose.position;
       }
-      // Le geste inverse agit dès l'image suivante.
+      // Le geste inverse agit dès l'image suivante : il ramène la tête, ou fait repartir la caméra.
       if (stopped) {
+        const { forward } = poseBasis(player.frame().pose);
         player.orbit({ yaw: -yaw, pitch: -pitch, zoom: -zoom });
-        expect(distance(player.update(FRAME).pose.position, position), `${what} : geste inverse`).toBeGreaterThan(0);
+        const { pose } = player.update(FRAME);
+        expect(distance(pose.position, position) + distance(poseBasis(pose).forward, forward), `${what} : geste inverse`).toBeGreaterThan(0);
       }
     }
   }, 60000);
@@ -363,14 +378,9 @@ describe('caméra déplacée dans une vue', () => {
     const random = createRandom(hashString(id)), player = arrive(go);
     for (let k = 0; k < 100; k++) {
       const [yaw, pitch, zoom] = [0, 1, 2].map(() => 0.08 * (random() - 0.5));
-      for (let i = 0; i < 20; i++) { player.orbit({ yaw, pitch, zoom }); expect(fault(player.update(FRAME)), id).toBeNull(); }
+      for (let i = 0; i < 20; i++) { player.orbit({ yaw, pitch, zoom, fresh: i === 0 }); expect(fault(player.update(FRAME)), id).toBeNull(); }
       if (k % 10) continue;
-      const moves = [[0.02, 0, 0], [-0.02, 0, 0], [0, 0.02, 0], [0, -0.02, 0], [0, 0, 0.02], [0, 0, -0.02]].map(([y, p, z]) => {
-        const { pose } = player.frame();
-        for (let i = 0; i < 10; i++) { player.orbit({ yaw: y, pitch: p, zoom: z }); player.update(FRAME); }
-        return distance(player.frame().pose.position, pose.position) / distance(pose.position, pose.target);
-      });
-      expect(Math.max(...moves), `${id}, après ${k + 1} gestes`).toBeGreaterThan(0.01);
+      expect(leeway(player), `${id}, après ${k + 1} gestes`).toBeGreaterThan(0.01);
     }
   }, 60000);
   it('ramène au point libre le plus proche une caméra que l\'état a mise du mauvais côté', () => {
@@ -418,6 +428,50 @@ describe('caméra déplacée dans une vue', () => {
       expect(distance(pose.position, position), id).toBeLessThan(1e-9);
     }
   }, 60000);
+  /** Comme le ferait une main, du seul bouton gauche : des glissers de quelques images, relâchés puis repris, vers une direction. Rend l'écart qui reste, en degrés. */
+  function dragTowards(player: ReturnType<typeof createPlayer>, goal: () => Vec3, drags = 60): number {
+    const height = 900, off = (): number => { const { forward } = poseBasis(player.frame().pose), to = goal(); return Math.acos(Math.min(1, dot(to, forward) / length(to))) * 180 / Math.PI; };
+    const wrap = (v: number): number => Math.max(-50, Math.min(50, v));
+    for (let k = 0; k < drags && off() > 2; k++) {
+      const { pose, state } = player.frame(), within = ark.region(convertPose(pose, 'body', state.rotation).position) === 'habitat', gesture = gestureOf(0, false, within), unit = dragOf(gesture, 1, 1, height);
+      const perX = gesture === 'look' ? unit.lookYaw ?? 0 : unit.yaw, perY = gesture === 'look' ? unit.lookPitch ?? 0 : unit.pitch;
+      for (let i = 0; i < 12; i++) {
+        const now = player.frame().pose, { forward } = poseBasis(now), pole = scale(now.up, 1 / length(now.up)), to = scale(goal(), 1 / length(goal())), flat = (v: Vec3): Vec3 => sub(v, scale(pole, dot(v, pole)));
+        const a = flat(forward), b = flat(to), yaw = length(b) < 0.03 ? 0 : Math.atan2(dot(cross(a, b), pole), dot(a, b)), pitch = Math.acos(Math.max(-1, Math.min(1, dot(forward, pole)))) - Math.acos(Math.max(-1, Math.min(1, dot(to, pole))));
+        player.orbit({ ...dragOf(gesture, wrap(0.25 * yaw / perX), wrap(0.25 * pitch / perY), height), fresh: i === 0 });
+        expect(fault(player.update(FRAME))).toBeNull();
+      }
+      for (let i = 0; i < 20; i++) player.update(FRAME);
+    }
+    return off();
+  }
+  it('le bouton gauche fait le tour du sujet dehors et tourne la tête dedans, l\'image suivant la main ; Maj ou le milieu font l\'inverse', () => {
+    expect([gestureOf(0, false, false), gestureOf(0, false, true), gestureOf(0, true, false), gestureOf(1, false, true), gestureOf(2, false, true)]).toEqual(['orbit', 'look', 'look', 'orbit', 'pan']);
+    const { lookYaw = 0, lookPitch = 0 } = dragOf('look', 10, 10, 900), { yaw, pitch } = dragOf('orbit', 10, 10, 900);
+    expect(lookYaw > 0 && lookPitch > 0 && yaw < 0 && pitch < 0).toBe(true);
+  });
+  it.each(inside)('%s : le seul bouton gauche amène le soleil intérieur, le sol d\'en face et les pieds au milieu de l\'image', (id, go) => {
+    const player = arrive(go), { position } = player.frame().pose, q = toPolar(position);
+    for (const [name, goal] of [['soleil', [0, 0, 0]], ['sol d\'en face', polarPoint(q.x, size.seaRadius, q.lon + 180)], ['pieds', polarPoint(q.x, size.seaRadius, q.lon)]] as const) expect(dragTowards(player, () => sub(goal, player.frame().pose.position)), `${id}, ${name}`).toBeLessThan(4);
+  }, 60000);
+  it.each(views.filter(([id]) => !inside.some(([other]) => other === id)))('%s : dehors, le seul bouton gauche montre toutes les directions, et l\'arche sous tous ses côtés', (id, go) => {
+    for (const way of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]] as const) {
+      const player = arrive(go), far = length(player.frame().pose.position) > 25000 && length(player.frame().pose.target) < 12000;
+      expect(dragTowards(player, () => way), `${id}, vers ${way}`).toBeLessThan(4);
+      // Vue d'ensemble, dont le sujet est l'arche et non un de ses bouts : regarder vers une direction, c'est voir l'arche depuis le côté opposé : elle reste devant.
+      const { pose } = player.frame();
+      if (far) expect(dot(scale(pose.position, -1 / length(pose.position)), way), `${id}, vers ${way}`).toBeGreaterThan(0.6);
+    }
+  }, 60000);
+  it('bute sur le sol sans à-coup : la rotation de l\'image garde son allure, puis revient par le même chemin', () => {
+    const player = arrive((p) => p.jumpTo(steps.findIndex((s) => s.id === 'coque'))), turn: number[] = [];
+    const go = (pitch: number, frames: number): void => { for (let i = 0; i < frames; i++) { const a = poseBasis(player.frame().pose).forward; player.orbit({ yaw: 0, pitch, zoom: 0 }); const b = poseBasis(player.update(FRAME).pose).forward; turn.push(distance(a, b)); } };
+    const start = player.frame().pose;
+    go(0.01, 90);
+    for (let i = 30; i < turn.length; i++) expect(Math.abs(turn[i] - turn[i - 1]), `image ${i}`).toBeLessThan(0.002);
+    go(-0.01, 90); for (let i = 0; i < 60; i++) player.update(FRAME);
+    expect(distance(player.frame().pose.position, start.position)).toBeLessThan(0.1 * distance(start.position, start.target));
+  });
   it.each(inside)('%s : on peut s\'éloigner assez pour voir le pays entier', (id, go) => {
     const player = arrive(go), start = player.frame().pose;
     // Lever la tête vers l'axe, puis s'en approcher : du sol jusqu'au milieu de l'arche.

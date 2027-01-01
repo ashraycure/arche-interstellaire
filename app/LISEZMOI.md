@@ -81,12 +81,12 @@ Pour juger un cadrage ou l'interface sans attendre le rendu : `npm run dev`, pui
 
 | Geste | Dans une vue du parcours ou un lieu | « Se déplacer » | « Piloter un vaisseau » |
 |---|---|---|---|
-| glisser, bouton gauche | tourner autour du sujet | tourner la tête | regarder |
+| glisser, bouton gauche | dehors : tourner autour du sujet ; dans l'arche : regarder autour de soi | tourner la tête | regarder |
 | glisser, bouton droit | déplacer la vue | aller de côté, monter, descendre | |
-| glisser, bouton du milieu ou `Maj` | tourner la tête, sans bouger | de même | |
+| glisser, bouton du milieu ou `Maj` | l'inverse | tourner la tête | |
 | molette | s'approcher, s'éloigner | avancer, reculer | régler l'allure |
 | flèches | changer d'étape | avancer, reculer, tourner | regarder |
-| `Maj`, `Ctrl`, `Ctrl` + `Maj` et flèches | tourner autour, déplacer, tourner la tête | | |
+| `Maj`, `Ctrl`, `Ctrl` + `Maj` et flèches | comme les boutons gauche, droit et du milieu | | |
 | `+`, `-` | s'approcher, s'éloigner | avancer, reculer | |
 | double clic, `R`, bouton « Revenir au cadrage » | revenir au cadrage de la vue | | |
 | clic sans glisser | ouvrir la fiche de l'élément | de même | de même |
@@ -97,7 +97,7 @@ Le rappel de ces gestes s'affiche au survol de la petite souris, en bas à droit
 
 Partout : `V` se déplacer, `L` lieux, `I` à propos, `E` étiquettes, `H` vue dégagée, `P` panneau, `F` plein écran.
 
-La caméra ne traverse aucun obstacle que le modèle connaît : elle freine à son approche, s'arrête à distance de garde, et repart dès qu'un geste l'en éloigne (`src/tour/room.ts`). Les gestes sont sans effet pendant un trajet. Le regard, lui, va partout. Après avoir tourné la tête, on tourne autour de ce qu'on a devant soi, et l'on s'en approche. L'étape suivante part de la pose où l'on est. Réglages : `src/tour/orbit.ts` (bornes), `src/app/view-controls.ts` (sensibilité), `src/flight/flight.ts` (élans de « Se déplacer »).
+La caméra ne traverse aucun obstacle que le modèle connaît : elle freine à son approche, s'arrête à distance de garde, et repart dès qu'un geste l'en éloigne (`src/tour/room.ts`). Les gestes sont sans effet pendant un trajet. **Le seul bouton gauche montre tout** : dans l'arche il tourne la tête, dans toutes les directions ; dehors il fait le tour du sujet, et si une paroi arrête la caméra, le même geste continue en tournant la tête, du même côté. Partout, l'image suit la main. Après avoir tourné la tête, on tourne autour de ce qu'on a devant soi, et l'on s'en approche. L'étape suivante part de la pose où l'on est. Réglages : `src/tour/orbit.ts` (bornes), `src/app/view-controls.ts` (sensibilité), `src/flight/flight.ts` (élans de « Se déplacer »).
 
 **Lecture automatique.** En marche à l'ouverture, sauf réglage contraire ou si le visiteur ou son système demande moins d'animations. L'attente sur une étape compte à partir de l'arrivée de la caméra : temps de lecture du titre et du texte dans la langue affichée, au rythme choisi, plus une marge (`contenu/lecture.yaml`). Poser le pointeur sur le texte suspend le compte. Déplacer la caméra, ouvrir un menu ou une fiche, revenir en arrière, choisir un passage ou un lieu, entrer en vol libre, cacher l'onglet mettent en pause ; seuls « Lecture » et « Suivant » la relancent. « Pause » arrête aussi le trajet en cours. Logique : `src/tour/autoplay.ts`. Le parcours rejoué par les outils (`?banc=1`, `capturer`, `mesurer`) n'en dépend pas.
 
