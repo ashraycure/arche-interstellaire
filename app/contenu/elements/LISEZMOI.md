@@ -17,6 +17,11 @@ Ces termes valent pour toute l'application : parcours, points d'intérêt, fiche
 | `paroi_perimetrique` | la coque | the hull | projet |
 | `paroi_radiale` | les fonds | the end walls | projet |
 | `paroi_axiale` | la paroi du col | the neck wall | projet |
+| `toron` | les torons | the ropes of wood | **auteur** : « fiber » (p. 24, 25) ; « rope » est du projet, pour le distinguer de ses fibres |
+| `epiderme` | l'épiderme | the outer skin | projet |
+| `interparoi` | l'interparoi | the gap between the walls | projet |
+| `peigne` | les peignes | the combs | projet, traduction littérale |
+| `cavalier` | les cavaliers | the saddles | projet |
 | `col` | le col | the neck | projet |
 | `passerelle` | les passerelles | the walkways | projet |
 | `moyeu` | le Moyeu | the hub | **auteur** : « hub » (p. 24) |

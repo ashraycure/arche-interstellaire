@@ -72,7 +72,7 @@ describe('dépendances déclarées', () => {
     expect(partChanges(ark.parts, base, { ...base, rotation: 12, date: 101 })).toEqual([]);
     expect(ids(moved.ice!, 'shape')).toEqual(['ice-shield']);
     expect(ids(moved.engines!, 'material')).toEqual(['petal-cells']);
-    expect(ids(moved.opening!, 'placement')).toEqual(['hull-slices', 'ocean-slices']);
+    expect(ids(moved.opening!, 'placement')).toEqual(ark.parts.map((p) => p.id).filter((id) => /-slices$|^block-/.test(id)).sort());
   });
   it('seules des pièces du corps sont coupées', () => expect(ark.parts.filter((p) => p.cut && p.frame !== 'body')).toEqual([]));
 });

@@ -3,11 +3,13 @@ import type { AnyPattern } from './pattern.ts';
 import { grain } from './grain.ts';
 import { hexagons } from './hexagons.ts';
 import { ridges } from './ridges.ts';
+import { strands } from './strands.ts';
 
 export const PATTERNS: readonly AnyPattern[] = [
   grain,
   hexagons,
   ridges,
+  strands,
 ];
 
 export const patternOf = (type: string): AnyPattern => {

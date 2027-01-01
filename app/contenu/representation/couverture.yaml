@@ -5,12 +5,7 @@
 absents:
   - {element: fusion, raison: non_materiel, texte: "réaction, pas un objet"}
   - {element: evacuation_chaleur, raison: non_materiel, texte: "bilan et dispositif d'ensemble ; les passerelles en montrent la part visible"}
-  - {element: toron, raison: trop_petit, texte: "4,5 m de diamètre : rendu par les bourrelets de la matière de la coque"}
-  - {element: epiderme, raison: confondu, texte: "couche de 0,5 m, même surface que la face externe de la paroi"}
-  - {element: interparoi, raison: cache, texte: "vide entre les deux épaisseurs d'un fond, dans la tranche de la coupe"}
-  - {element: structure_carbone, raison: sans_cote, texte: "nappes dans l'épaisseur de la paroi, place non donnée"}
-  - {element: peigne, raison: cache, texte: "murs dans l'épaisseur de la paroi ; cotes connues, à montrer avec les coupes"}
-  - {element: cavalier, raison: trop_petit, texte: "dent d'un peigne"}
+  - {element: structure_carbone, raison: sans_cote, texte: "pas de pièce à elle : les peignes et les cavaliers la montrent ; place des autres nappes non donnée"}
   - {element: bots_arachneens, raison: trop_petit, texte: "robots de 10 kg, taille non donnée"}
   - {element: sas, raison: sans_cote, texte: "ni dimension ni place précise"}
   - {element: ballast, raison: cache, texte: "volume d'air sous la dalle d'une plate-forme ; hauteur connue, à montrer en coupe"}
