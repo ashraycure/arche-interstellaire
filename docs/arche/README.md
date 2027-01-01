@@ -29,7 +29,7 @@ Pour commencer : [Vue d'ensemble](01-vue-d-ensemble.md).
 | [19 — Variantes étudiées](19-variantes-etudiees.md) | voile, autres moteurs, autres missions |
 | [20 — Chronologie du design](20-chronologie.md) | les états successifs de l'arche depuis 2005 |
 
-Tableaux tirés des fichiers de données : [glossaire](vues/glossaire.md), [paramètres](vues/parametres.md), [contradictions](vues/contradictions.md), [questions ouvertes](vues/questions.md), [lacunes](vues/lacunes.md), et les passages exacts cités dans les documents, par source : [HardWare.fr](vues/references-hfr.md), [Futura-Sciences](vues/references-futura.md), [strangepaths](vues/references-strangepaths.md), [conquête spatiale](vues/references-astronautique.md), [wiki, article, blog et vidéos](vues/references-pages.md), [exposé de 2015](vues/references-pdf.md).
+Tableaux tirés des fichiers de données : [glossaire](vues/glossaire.md), [paramètres](vues/parametres.md) par domaine, [contradictions](vues/contradictions.md), [questions ouvertes](vues/questions.md), [lacunes](vues/lacunes.md), et les passages exacts cités dans les documents, par source : [HardWare.fr](vues/references-hfr.md) et [Futura-Sciences](vues/references-futura.md), année par année, [strangepaths](vues/references-strangepaths.md), [conquête spatiale](vues/references-astronautique.md), [wiki, article, blog et vidéos](vues/references-pages.md), [exposé de 2015](vues/references-pdf.md).
 
 ## Ce que valent les informations
 
@@ -41,7 +41,9 @@ Chaque affirmation technique porte une marque :
 | `[D …]` | **déduit** : calculé ou mesuré à partir de ce qu'il a donné |
 | `[E …]` | **extrapolé** : choix de ce projet, faute d'information ; n'engage pas l'auteur |
 
-Dans la marque, un identifiant comme `t42071033-015` désigne un passage précis d'un message : le chercher dans les références ci-dessus. Un identifiant comme `corps.longueur` désigne un paramètre, avec ses sources et ses valeurs antérieures : le chercher dans le tableau des paramètres.
+Dans la marque, chaque identifiant se clique. [`t42071033-015`](vues/references-hfr-2015.md#t42071033-015) désigne un passage précis d'un message : le lien mène à la citation exacte, avec l'adresse du message. [`corps.longueur`](vues/parametres-geometrie.md#corps.longueur) désigne un paramètre : le lien mène à sa valeur, à ses sources et à ses valeurs antérieures. [`sol-q03`](vues/questions.md#sol-q03) désigne une entrée des registres : une contradiction (`c`), une question (`q`) ou une lacune (`l`). Chaque entrée donne en retour les documents qui la citent.
+
+Les schémas des documents sont tracés par ce projet à partir des paramètres : aucun n'est de l'auteur, et leur légende le rappelle. Les dessins de l'auteur sont cités par leur nom de fichier, qui mène à l'image.
 
 Trois règles expliquent le reste :
 
@@ -53,11 +55,12 @@ Trois règles expliquent le reste :
 
 | Fichiers | Contenu |
 |---|---|
-| `nomenclature.yaml` | les éléments de l'arche, leurs noms et leur place |
-| `parametres/*.yaml` | les valeurs, par domaine : c'est ce que lit l'application |
-| `registres/*.yaml` | contradictions, questions, lacunes, par domaine |
+| [`nomenclature.yaml`](nomenclature.yaml) | les éléments de l'arche, leurs noms et leur place |
+| [`parametres/*.yaml`](parametres/) | les valeurs, par domaine : c'est ce que lit l'application |
+| [`registres/*.yaml`](registres/) | contradictions, questions, lacunes, par domaine |
 | [`milieux/`](milieux/LISEZMOI.md) | les milieux naturels : aspect, plantes, animaux |
 | [`carte/`](carte/LISEZMOI.md) | les hexagones du sol, un par ligne, avec leur place et leur milieu naturel : le relevé de la carte de l'auteur, et la carte du projet, qui se referme sur le tour |
-| `vues/` | tableaux générés ; ne pas les modifier à la main |
+| [`schemas/`](schemas/) | les schémas des documents, générés ; ne pas les modifier à la main |
+| [`vues/`](vues/) | tableaux générés ; ne pas les modifier à la main |
 
 Format et règles : [`docs/projet/briefs/1.7-arbitrage.md`](../projet/briefs/1.7-arbitrage.md) et [`docs/projet/briefs/1.8-redaction.md`](../projet/briefs/1.8-redaction.md). Outils : [`outils/documentation/LISEZMOI.md`](../../outils/documentation/LISEZMOI.md).

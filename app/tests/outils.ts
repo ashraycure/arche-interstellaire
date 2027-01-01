@@ -102,7 +102,7 @@ export function documentTable(heading: string): string[][] {
   if (start < 0) throw new Error(`titre absent du document 02 : ${heading}`);
   const lines = text.slice(start).split(/\r?\n/), first = lines.findIndex((l) => l.startsWith('|')), table = lines.slice(first);
   const end = table.findIndex((l) => !l.startsWith('|'));
-  return table.slice(0, end).filter((l) => !/^\|[-| ]+\|$/.test(l)).map((l) => l.split('|').slice(1, -1).map((c) => c.replace(/\[[SDE] [^\]]*\]/g, '').trim()));
+  return table.slice(0, end).filter((l) => !/^\|[-| ]+\|$/.test(l)).map((l) => l.split('|').slice(1, -1).map((c) => c.replace(/\[[SDE] (?:[^[\]]|\[[^\]]*\])*\]/g, '').trim()));
 }
 /** Nombres d'une cellule : « -12 400 », « vers +6200 », « -1900 à +1900 ». */
 export const numbers = (cell: string): number[] => [...cell.matchAll(/[-+]?\d+(?: \d{3})*/g)].map((m) => Number(m[0].replaceAll(' ', '')));

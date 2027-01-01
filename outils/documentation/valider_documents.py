@@ -4,9 +4,10 @@ Marques attendues dans le texte (docs/projet/briefs/1.8-redaction.md) :
   [S t42071033-015, t55774363-023]    sourcé : faits de la base
   [D corps.surface_sol]               déduit : paramètre déduit, ou faits de départ
   [E paroi_radiale.profil]            extrapolé : paramètre ou lacune du registre
+lier_documents.py les met sous la forme [S [t42071033-015], [t55774363-023]] ; les deux sont acceptées.
 
-Erreurs : identifiant inconnu, marque mal formée, lien interne rompu, niveau qui ne correspond pas à
-celui du paramètre cité. Avertissements : bloc chiffré sans marque, nombre qu'aucune source citée dans
+Erreurs : identifiant inconnu, marque mal formée, lien interne rompu, document qui n'est pas à jour de ses
+liens, niveau qui ne correspond pas à celui du paramètre cité. Avertissements : bloc chiffré sans marque, nombre qu'aucune source citée dans
 le bloc ne porte. Option --couverture : faits affirmés d'un domaine que rien ne cite.
 """
 
@@ -18,14 +19,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from commun_doc import DOCS, ROOT, domain_of, format_value, load_domains, load_facts, load_yaml
+from commun_doc import DOCS, domain_of, format_value, load_domains
+from liens_doc import (DEFINITION, GENERATED, MARK, Catalogue, link_document, mark_names, media_index, split_definitions,
+                       unlink)
 
-MARK = re.compile(r"\[([SDE]) ([^\]\n]+)\]")
 SUSPECT_MARK = re.compile(r"\[(?:[sde]|sourcé|déduit|extrapolé)[ :][^\]\n]*\](?!\()", re.IGNORECASE)
 NUMBER = re.compile(r"(?<![\w.,-])\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d+)?|(?<![\w-])\d+(?:[.,]\d+)?")
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 LEVELS = {"S": "source", "D": "deduit", "E": "extrapole"}
-GENERATED = "<!-- généré"
 
 
 def to_number(text):
@@ -49,18 +50,18 @@ def same_number(value, candidate):
     return False
 
 
-class Library:
+class Library(Catalogue):
     def __init__(self):
-        self.facts = {fact["id"]: fact for fact in load_facts()}
-        self.parameters, self.registers = {}, {}
-        for path in sorted((DOCS / "parametres").glob("*.yaml")):
-            for item in (load_yaml(path) or {}).get("parametres") or []:
-                self.parameters[item["id"]] = item
-        for path in sorted((DOCS / "registres").glob("*.yaml")):
-            data = load_yaml(path) or {}
-            for section in ("contradictions", "questions", "lacunes"):
-                for item in data.get(section) or []:
-                    self.registers[item["id"]] = item
+        super().__init__()
+        self.medias, self.anchors = media_index(), {}
+
+    def anchors_of(self, path):
+        """Ancres d'un fichier : titres et ancres explicites <a id="…">."""
+        if path not in self.anchors:
+            text = path.read_text(encoding="utf-8")
+            self.anchors[path] = {slug(line.lstrip("#")) for line in text.split("\n") if line.startswith("#")}
+            self.anchors[path].update(re.findall(r'<a id="([^"]+)">', text))
+        return self.anchors[path]
 
     def numbers_of(self, name):
         if name in self.facts:
@@ -101,7 +102,7 @@ def blocks_of(text):
 
 
 def slug(title):
-    title = re.sub(r"[`*]", "", title).strip().lower()
+    title = re.sub(r"<[^>]+>|[`*]", "", title).strip().lower()
     return re.sub(r"\s", "-", re.sub(r"[^\w\s-]", "", title))
 
 
@@ -110,6 +111,10 @@ def check_document(path, library, errors, warnings, cited):
     where = path.relative_to(DOCS).as_posix()
     if text.startswith(GENERATED):
         return
+    if link_document(text, path, library, library.medias)[0] != text:
+        errors.append(f"{where} : liens pas à jour, lancer python -X utf8 outils/documentation/lier_documents.py")
+    text, definitions = split_definitions(text)
+    text = unlink(text, library)
     for number, block in blocks_of(text):
         place = f"{where}:{number}"
         block = re.sub(r"`[^`]*`", "`…`", block)
@@ -119,7 +124,7 @@ def check_document(path, library, errors, warnings, cited):
                 errors.append(f"{place} : marque mal formée {match.group(0)}")
         names = []
         for level, content in MARK.findall(block):
-            for name in (part.strip() for part in content.split(",")):
+            for name in mark_names(content):
                 names.append(name)
                 cited[name] += 1
                 if name in library.facts:
@@ -148,19 +153,15 @@ def check_document(path, library, errors, warnings, cited):
         if missing:
             shown = ", ".join(f"{value:g}" for value in missing[:6])
             warnings.append(f"{place} : absent des sources citées : {shown}")
-    anchors = {slug(line.lstrip("#")) for line in text.split("\n") if line.startswith("#")}
-    for target in LINK.findall(text):
+    for target in LINK.findall(text) + [target for _, target in DEFINITION.findall(definitions)]:
         if re.match(r"[a-z]+:", target):
             continue
         file_part, _, anchor = target.partition("#")
         destination = (path.parent / file_part).resolve() if file_part else path
         if not destination.exists():
             errors.append(f"{where} : lien rompu {target}")
-        elif anchor:
-            titles = anchors if not file_part else {
-                slug(line.lstrip("#")) for line in destination.read_text(encoding="utf-8").split("\n") if line.startswith("#")}
-            if anchor not in titles:
-                errors.append(f"{where} : ancre introuvable {target}")
+        elif anchor and anchor not in library.anchors_of(destination):
+            errors.append(f"{where} : ancre introuvable {target}")
 
 
 def show_coverage(library, cited, wanted):

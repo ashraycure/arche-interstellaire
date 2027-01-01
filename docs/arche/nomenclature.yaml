@@ -302,7 +302,7 @@ elements:
     parent: arche
     statut: actuel
     alias: [moyeu central, moyeu industriel, cylindre du Moyeu, moyeu intérieur, canot de sauvetage]
-    note: Tube habité en faible pesanteur, logé dans le col et solidaire du corps. Avant 2008 environ, le mot désigne aussi le tunnel central lui-même (col).
+    note: Tube où l'on travaille, en faible pesanteur, logé dans le col et solidaire du corps. Avant 2008 environ, le mot désigne aussi le tunnel central lui-même (col).
 
   - id: chemise_eau
     nom: chemise d'eau

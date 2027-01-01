@@ -55,7 +55,7 @@ contradictions:
       - {enonce: "3800 m, cote centrale des plans, que les fiches rattachent au moyeu", date: "2013-09 à 2019-02", sources: [fs-4597112-018, t42071033-058, t55774363-033]}
       - {enonce: "Tube de 3000 m de long, 450 m de rayon extérieur, 250 m de rayon intérieur", date: "2019-07", sources: [t57003057-004, t57003057-005, t57003057-006]}
     retenu: 3800 m pour le col du corps, 3000 m pour le Moyeu qui y est logé
-    raison: La cote de 3800 m n'est pas nommée sur les plans. Le mot moyeu désigne tantôt le tunnel axial, tantôt le tube habité ; les deux longueurs sont compatibles.
+    raison: La cote de 3800 m n'est pas nommée sur les plans. Le mot moyeu désigne tantôt le tunnel axial, tantôt le tube où l'on travaille ; les deux longueurs sont compatibles.
     certitude: tranche
   - id: geometrie-c07
     sujet: Surface développée du Moyeu
