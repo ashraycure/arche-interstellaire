@@ -15,7 +15,7 @@ Il avance en deux temps :
 
 ## Où en est-on
 
-La documentation technique est écrite : commencer par la [vue d'ensemble](docs/arche/01-vue-d-ensemble.md). Elle attend sa relecture avant le début de l'application 3D. L'état courant est tenu dans [`docs/projet/ETAT.md`](docs/projet/ETAT.md).
+La documentation technique est écrite : commencer par la [vue d'ensemble](docs/arche/01-vue-d-ensemble.md). Elle est validée ; la prochaine étape est le choix de la technologie 3D. L'état courant est tenu dans [`docs/projet/ETAT.md`](docs/projet/ETAT.md).
 
 ## Contenu du dépôt
 
