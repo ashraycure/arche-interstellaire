@@ -248,7 +248,7 @@ button:disabled { opacity: .38; cursor: default; }
 .tag.behind .name { border-style: dashed; border-color: var(--link); background: rgb(15 27 42 / .92); }
 .tag.behind::after { width: 0; background: none; border-left: 1px dashed var(--link); }
 .tag.behind::before { background: var(--space); border: 1px solid var(--link); }
-.tag.left .name { left: auto; right: -1px; }
+.tag.left .name { translate: calc(-100% + 1px) 0; }
 .tag.hot { z-index: 1; }
 .tag.hot .name { background: var(--orange); border-color: var(--orange); color: var(--on-orange); font-weight: 500; }
 .tag.hot::before, .tag.hot::after { background: var(--orange); }

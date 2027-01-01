@@ -6,7 +6,8 @@ import { Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import { DirectionalLight } from '@babylonjs/core/Lights/directionalLight.js';
 import type { AbstractEngine } from '@babylonjs/core/Engines/abstractEngine.js';
-import type { ArkState, ChromeInsets, LabelPlacement, Part, PickResult, Pose, QualityLevel, RenderMode, Seam, StateVariable, Vec3, Viewer } from '../app/contracts.ts';
+import type { AnchorCandidate } from '../model/index.ts';
+import type { ArkState, ChromeInsets, Frame, LabelPlacement, Part, PickResult, Pose, QualityLevel, RenderMode, Seam, StateVariable, Vec3, Viewer } from '../app/contracts.ts';
 import { add, addScaled, bodyQuaternion, bodyToFixed, convertPose, cross, DEG, dot, fixedToBody, normalize, poseBasis, scale, smoothstep, type Ark, type CatalogueStar } from '../model/index.ts';
 import { createBreather, type LoadingStage, type Progress } from '../app/loading.ts';
 import { AnchorTracker } from './anchors.ts';
@@ -33,6 +34,10 @@ const CUT_RANGE = [4, 30] as const;
 const JUMP = 0.5;
 /** Une pièce mise en avant plus petite que cela à l'écran (rayon, en pixels CSS) est entourée d'un cercle, de ce rayon-ci. */
 const TINY = 12, CIRCLE = 16;
+/** Un élément filiforme, ou fait de plus de tant d'exemplaires, ne s'entoure pas en entier : on n'y comprendrait rien. Seul se dessine ce qui est à moins de tant de pixels du point désigné. */
+const MANY = 24, SECTION = 80;
+/** Points de l'image où l'on cherche le plus proche morceau d'un tel élément, en largeur et en hauteur. */
+const SIGHTS = [15, 11] as const;
 /** Largeur de la couture au bord du panneau, en pixels CSS. */
 const SEAM_WIDTH = 90;
 const READY_TIMEOUT = 60000;
@@ -94,6 +99,10 @@ export class BabylonViewer implements Viewer {
   private readonly masked = new FrameList();
   /** Pièces de l'élément mis en avant. */
   private marked: readonly PartObject[] = [];
+  /** Pour un tronçon : le point autour duquel l'entourer, un endroit de l'élément ou celui que touche le pointeur ; `null` : tout entourer. */
+  private section: AnchorCandidate | { readonly frame: Frame; readonly point: Vec3 } | null = null;
+  private slender = false;
+  private readonly slenderAt = new Float64Array(3);
   /** Dernier exemplaire désigné : voir `GRIP`. */
   private held: { readonly element: string; readonly instance: string } | null = null;
   /** Élément au-dessus de chaque élément. */
@@ -213,10 +222,41 @@ export class BabylonViewer implements Viewer {
   setInsets(insets: ChromeInsets): void { this.screen.insets = insets; this.screen.layout(); }
   setSeam(seam: Seam): void { this.seam = seam; }
   anchors(elements: readonly string[], out: LabelPlacement[]): void { this.tracker.place(elements, out); }
-  highlight(element: string | null, picked: Pick<PickResult, 'part' | 'instance'> | null = null): void {
-    const touched = picked && this.objects.find(({ part }) => part.id === picked.part), chosen = element === null ? null : touched ? this.exemplar(touched, picked.instance) : this.whole(element);
+  highlight(element: string | null, asked: Pick<PickResult, 'part' | 'instance' | 'point' | 'frame'> | null = null): void {
+    const picked = asked ?? (element !== null && this.isRepeated(element) ? this.nearestSight(element) : null);
+    this.tracker.pin = element !== null && picked ? { element, at: { kind: 'point', part: picked.part, frame: picked.frame, position: picked.point } } : null;
+    const touched = picked && this.objects.find(({ part }) => part.id === picked.part);
+    // Un détail qui n'existe que près de la caméra (les montants d'une passerelle) ne s'entoure pas : on montre la pièce qu'il habille.
+    const detail = touched && element !== null && touched.part.follows && touched.part.fades && this.whole(element).size > 0;
+    const chosen = element === null ? null : touched && !detail ? this.exemplar(touched, picked.instance) : this.whole(element);
+    this.section = null;
+    if (chosen && picked && touched && (detail || touched.part.thin || touched.part.band !== undefined)) this.section = { frame: picked.frame, point: picked.point };
+    else if (chosen && !picked && this.isRepeated(element!)) this.section = this.tracker.bestOf(element!) ?? { frame: 'fixed', point: [NaN, NaN, NaN] };
     for (const object of this.objects) object.mark(chosen?.get(object) ?? null);
     this.marked = chosen ? [...chosen.keys()] : [];
+  }
+  /** Un élément filiforme ou répété : voir `MANY`. */
+  private isRepeated(element: string): boolean {
+    // D'après sa plus grande pièce : les colliers et les cordages du mât ne font pas de lui un faisceau de fils.
+    let main: PartObject | null = null;
+    for (const [object] of this.whole(element)) if (!object.part.follows && (!main || object.radius > main.radius)) main = object;
+    return main !== null && (main.part.thin !== null || main.part.band !== undefined || main.instances.count > MANY);
+  }
+  /** Ce qui se voit le mieux d'un élément : proche, et pas trop loin du centre de la zone libre. On le cherche comme le ferait un pointeur, en quelques points de l'image. */
+  private nearestSight(element: string): PickResult | null {
+    const { screen: { width, height, insets, centerX, centerY, half }, held } = this, { parts } = this.ark.anchorsOf(element), [columns, rows] = SIGHTS;
+    let best: PickResult | null = null, least = Infinity;
+    const at = this.picker();
+    for (let i = 0; i < columns; i++) for (let j = 0; j < rows; j++) {
+      const x = insets.left + (width - insets.left - insets.right) * (i + 0.5) / columns, y = insets.top + (height - insets.top - insets.bottom) * (j + 0.5) / rows, hit = at(x, y);
+      if (!hit || !parts.has(hit.target.part.id)) continue;
+      // Une lampe ou une attache le dirait moins bien qu'une grande pièce.
+      const { target: { source, instances: { scales } }, index } = hit, size = source.bounds.radius * Math.max(scales[3 * index], scales[3 * index + 1], scales[3 * index + 2]) / (hit.distance * this.screen.pixelAngle);
+      const note = Math.log10(hit.distance) + Math.hypot(x - centerX, y - centerY) / half / 2 - Math.log10(Math.min(100, size)) / 2;
+      if (note < least) { least = note; best = this.resultOf(hit); }
+    }
+    this.held = held;
+    return best;
   }
   /** Deux pièces qui peuvent montrer le même exemplaire : même élément, ou deux parties d'un même ensemble (les moteurs et leur pétale). */
   private related(a: PartObject, b: PartObject): boolean { const { parents } = this, [one, two] = [a.part.element, b.part.element]; return one === two || (parents.get(one) ?? one) === (parents.get(two) ?? two); }
@@ -233,7 +273,7 @@ export class BabylonViewer implements Viewer {
   }
   /** Tout l'élément, et ce qui porte les mêmes noms : sans leurs pétales, les moteurs ne seraient qu'une poussière de contours. */
   private whole(element: string): ReadonlyMap<PartObject, Marked> {
-    const { parts } = this.ark.anchorsOf(element), own = this.objects.filter((object) => parts.has(object.part.id) && !object.intangible), found = new Map<PartObject, Marked>(own.map((object) => [object, ALL]));
+    const { parts } = this.ark.anchorsOf(element), all = this.objects.filter((object) => parts.has(object.part.id) && !object.intangible), plain = all.filter(({ part }) => !part.fades), own = plain.length ? plain : all, found = new Map<PartObject, Marked>(own.map((object) => [object, ALL]));
     const named = own.filter(({ part, instances }) => !part.follows && instances.count > 1), names = new Set(named.flatMap(({ instances }) => instances.ids));
     for (const object of this.objects) if (!found.has(object) && !object.part.follows && object.instances.ids.some((id) => names.has(id)) && named.some((other) => this.related(object, other))) found.set(object, names);
     return found;
@@ -493,6 +533,8 @@ export class BabylonViewer implements Viewer {
     masked.end();
     this.pipeline.setMarksActive(masked.count > 0);
     mark[0] = masked.count && !all ? this.shared.markStrength : 0; mark[3] = 0;
+    this.shared.spotReach = Infinity;
+    if (this.section && marked.length) { if (!this.placeSection(this.section, cos, sin)) mark[0] = 0; else if (this.slender) { mark[1] = this.slenderAt[0] / screen.width; mark[2] = 1 - this.slenderAt[1] / screen.height; mark[3] = CIRCLE * this.engine.getRenderHeight() / screen.height; } return; }
     let largest = 0;
     for (let k = 0; k < marked.length; k++) {
       const { empty, center, radius: extent, part, markIndex, spheres } = marked[k];
@@ -505,6 +547,22 @@ export class BabylonViewer implements Viewer {
       largest = size;
       mark[1] = spot[0] / screen.width; mark[2] = 1 - spot[1] / screen.height; mark[3] = size < TINY ? CIRCLE * this.engine.getRenderHeight() / screen.height : 0;
     }
+  }
+
+  /** Règle le tronçon à entourer ; faux s'il n'est pas dans l'image. */
+  private placeSection(section: NonNullable<BabylonViewer['section']>, cos: number, sin: number): boolean {
+    const { spot, screen, shared } = this;
+    if ('point' in section) {
+      const { frame, point: p } = section, turning = frame === 'body';
+      spot[0] = p[0]; spot[1] = turning ? p[1] * cos + p[2] * sin : p[1]; spot[2] = turning ? p[2] * cos - p[1] * sin : p[2];
+    } else if (!this.tracker.placeIn(section, spot)) return false;
+    const x = spot[0] - screen.eye[0], y = spot[1] - screen.eye[1], z = spot[2] - screen.eye[2], reach = SECTION * screen.pixelAngle * Math.hypot(x, y, z);
+    // Un anneau de quelques mètres vu de quarante kilomètres n'a pas de contour : un cercle dit où il est.
+    const wide = this.marked[0]?.part.band;
+    this.slender = wide !== undefined && wide < 1.5 * reach / SECTION;
+    if (this.slender) screen.project(spot[0], spot[1], spot[2], this.slenderAt);
+    shared.spot.set(x, y, z); shared.spotReach = this.slender ? 0 : reach;
+    return reach > 0;
   }
 
   /** Largeur de la marge gauche où seules les étoiles se dessinent, en pixels CSS : toute la marge dehors, rien dedans. `eye` : dans le repère du corps. */
@@ -562,15 +620,20 @@ export class BabylonViewer implements Viewer {
 
   // ─── Désignation ──────────────────────────────────────────────────────────────────────────────────────────────
 
-  pick(x: number, y: number): Promise<PickResult | null> {
+  private resultOf(hit: PickHit): PickResult { const { target: { part, instances }, index, point, distance } = hit; return { part: part.id, element: part.element, instance: instances.count > 1 ? instances.ids[index] : null, point, frame: part.frame, distance }; }
+  /** Ce que touche le regard par un point de l'écran, dans l'état de la dernière image. */
+  private picker(): (x: number, y: number) => PickHit | null {
     const { rotation, opening } = this.applied, pose = convertPose(this.currentPose, 'fixed', rotation), { right, up, forward } = poseBasis(pose), { hidden } = this.tracker;
     this.screen.aim(pose.position, right, up, forward, pose.fov);
     const targets = this.objects.filter((o) => !o.empty && !o.intangible && o.material.lighting !== hidden).map(({ part, source, instances, material }) => ({ part, source, instances, opacity: material.opacity, doubleSided: material.doubleSided }));
     const { parents } = this, kin = (a: string, b: string): boolean => parents.get(a) === b || parents.get(b) === a;
-    const at = (px: number, py: number): PickHit | null => {
+    return (px, py) => {
       const direction = normalize(addScaled(addScaled(forward, right, this.screen.across(px)), up, this.screen.along(py)));
       return pick(targets, { fixed: { origin: pose.position, direction }, body: { origin: fixedToBody(pose.position, rotation), direction: fixedToBody(direction, rotation) } }, opening, this.screen.pixelAngle, kin);
     };
+  }
+  pick(x: number, y: number): Promise<PickResult | null> {
+    const at = this.picker();
     let hit = at(x, y);
     // Le pointeur est dans un creux de ce qu'il désignait, ou sur une autre pièce du même exemplaire : la désignation ne change pas.
     const { held } = this, nameOf = (found: PickHit): string => found.target.instances.ids[found.index];
@@ -579,9 +642,7 @@ export class BabylonViewer implements Viewer {
       if (near?.target.part.element === held.element) { hit = near; break; }
     }
     this.held = hit && { element: hit.target.part.element, instance: nameOf(hit) };
-    if (!hit) return Promise.resolve(null);
-    const { part, instances } = hit.target;
-    return Promise.resolve({ part: part.id, element: part.element, instance: instances.count > 1 ? nameOf(hit) : null, point: hit.point, frame: part.frame, distance: hit.distance });
+    return Promise.resolve(hit && this.resultOf(hit));
   }
 
   /** Programmes de matériaux en service : diagnostic. */

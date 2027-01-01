@@ -400,8 +400,11 @@ export interface Viewer {
   setSeam(seam: Seam): void;
   /** Ancrage de chaque élément demandé pour la dernière image dessinée ; `visible` faux s'il est caché ou hors champ. Remplit `out`, sans rien allouer. */
   anchors(elements: readonly string[], out: LabelPlacement[]): void;
-  /** Entoure un élément d'un contour fin, ou, si `picked` est donné, le seul exemplaire désigné ; `null` pour aucun. */
-  highlight(element: string | null, picked?: Pick<PickResult, 'part' | 'instance'> | null): void;
+  /**
+   * Entoure un élément d'un contour fin, ou, si `picked` est donné, le seul exemplaire désigné ; `null` pour aucun. D'un élément filiforme ou
+   * répété, n'entoure qu'un tronçon : autour du point touché, sinon là où il se voit le mieux.
+   */
+  highlight(element: string | null, picked?: Pick<PickResult, 'part' | 'instance' | 'point' | 'frame'> | null): void;
   /** Comptes de la dernière image dessinée. */
   counters(): Counters;
   dispose(): void;

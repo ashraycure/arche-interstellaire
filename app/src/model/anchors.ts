@@ -12,7 +12,7 @@ import { instanceMatrix } from './mesh.ts';
 export type AnchorCandidate =
   /** Sur un cercle autour de l'axe, à la longitude de la caméra (à l'opposé si la surface regarde l'axe), ou à `lon` si elle est donnée. `r` : NaN si la pièce manque. */
   | { readonly kind: 'ring'; readonly part: string; readonly frame: Frame; readonly x: (state: ArkState) => number; readonly r: (state: ArkState) => number; readonly inward: boolean; readonly lon?: (state: ArkState) => number }
-  | { readonly kind: 'point'; readonly part: string; readonly frame: Frame; readonly position: Vec3 }
+  | { readonly kind: 'point'; readonly part: string; readonly frame: Frame; readonly position: Vec3; /** Ne sert que de plus près que cela, en mètres. */ readonly within?: number }
   /** Milieu d'un exemplaire, ou son point `at` dans le repère du maillage ; `share` : son rang, en part de leur nombre. */
   | { readonly kind: 'instance'; readonly part: string; readonly frame: Frame; readonly share: number; readonly at?: Vec3 };
 export interface ElementAnchors {
@@ -36,7 +36,10 @@ export function createAnchors({ nomenclature }: Dataset, { size, parameters, cel
   const both = (x: number): readonly number[] => [x, -x];
 
   const capRadii = [(size.neckRadius + R) / 2, lerp(size.neckRadius, R, 3 / 4)], lake = parameters.number('reseau_fluvial.niveau');
-  const hull = [0, L / 2, -L / 2].map((x) => ring('hull', x, R + LIFT));
+  // La coque se montre entre deux passerelles, qui la cacheraient.
+  const decks = ((p) => (p ? Array.from({ length: p.placement(start).count }, (_, i) => p.placement(start).anchors[3 * i]) : []))(byId.get('walkways')).sort((a, b) => a - b);
+  const betweenDecks = (x: number): number => { const k = decks.findIndex((d) => d > x); return k > 0 ? (decks[k - 1] + decks[k]) / 2 : x; };
+  const hull = [0, L / 2, -L / 2].map((x) => ring('hull', betweenDecks(x), R + LIFT));
   const tiles = spread(cells.filter((c) => c.tile && c.scale === 1)), onTiles = tiles.map((c) => ground('tiles', c.lon, c.x, size.groundAltitude));
   const walkways = (): AnchorCandidate[] => { const { anchors, count } = byId.get('walkways')!.placement(start); return [1 / 2, 1 / 4, 3 / 4].map((t) => ring('walkways', anchors[3 * Math.floor(t * count)], R + LIFT)); };
   /** Points d'un maillage, pris au long de sa liste de sommets : pour une toile, à mi-largeur de quelques rangées. */
@@ -75,7 +78,7 @@ export function createAnchors({ nomenclature }: Dataset, { size, parameters, cel
   /** Au-dessus de la personne en scaphandre, à cette hauteur (m) : sur la passerelle, ce qui est à la longitude de la caméra est hors champ. */
   const suit = (part: string, up: number): AnchorCandidate[] => {
     const { anchors: a, count } = byId.get('walkway-suit')!.placement(start), r = Math.hypot(a[1], a[2]);
-    return count ? [{ kind: 'point', part, frame: 'body', position: [a[0], a[1] * (r - up) / r, a[2] * (r - up) / r] }] : [];
+    return count ? [{ kind: 'point', part, frame: 'body', within: 200, position: [a[0], a[1] * (r - up) / r, a[2] * (r - up) / r] }] : [];
   };
   const onSlices = (part: string, points: readonly (readonly [number, number])[]): AnchorCandidate[] => points.flatMap(([x, r]) => [0, 1 / 2].map((share): AnchorCandidate => ({ kind: 'instance', part, frame: 'body', share, at: [x, -r, LIFT] })));
   const capGap = capRadii.flatMap((r) => both((capOuterAt(r).x + capAirAt(r).x) / 2).map((x) => [x, r] as const));

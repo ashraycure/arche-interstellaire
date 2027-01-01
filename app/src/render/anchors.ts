@@ -94,10 +94,22 @@ export class AnchorTracker {
       at.element = elements[i];
       at.visible = item.current >= 0 && this.locate(item.anchors.candidates[item.current]);
       at.occluded = at.visible && !item.clear;
+      if (this.pin?.element === elements[i] && this.locate(this.pin.at)) { at.visible = true; at.occluded = false; }
       if (at.visible) { at.x = this.spot[0]; at.y = this.spot[1]; }
     }
     if (out.length !== elements.length) out.length = elements.length;
   }
+
+  /** Point montré pour un élément tant qu'il est à l'écran, au lieu de celui que l'on suit : là où il est entouré. */
+  pin: { readonly element: string; readonly at: AnchorCandidate } | null = null;
+  /** Le point de l'élément le mieux placé à l'écran, de préférence là où rien ne le cache ; `null` s'il n'y en a pas. */
+  bestOf(element: string): AnchorCandidate | null {
+    const item: Followed = { anchors: this.ark.anchorsOf(element), current: -1, clear: false, doubts: 0, tried: -Infinity, exploring: false };
+    this.settle(item);
+    return item.current < 0 ? null : item.anchors.candidates[item.current];
+  }
+  /** Place ce point dans le référentiel fixe ; faux s'il n'est pas dans la zone libre. */
+  placeIn(candidate: AnchorCandidate, out: Float64Array): boolean { if (!this.locate(candidate)) return false; out.set(this.fixed); return true; }
 
   private start(element: string): Followed {
     const made: Followed = { anchors: this.ark.anchorsOf(element), current: -1, clear: false, doubts: 0, tried: -Infinity, exploring: false };
@@ -160,7 +172,7 @@ export class AnchorTracker {
     if (object.part.cut && this.open(local[1], local[2])) return false;
     fixed[0] = local[0]; fixed[1] = turning ? local[1] * this.cos + local[2] * this.sin : local[1]; fixed[2] = turning ? local[2] * this.cos - local[1] * this.sin : local[2];
     this.screen.project(fixed[0], fixed[1], fixed[2], spot);
-    return spot[2] > 0 && this.screen.isFree(spot[0], spot[1]);
+    return spot[2] > 0 && !(candidate.kind === 'point' && candidate.within !== undefined && spot[2] > candidate.within) && this.screen.isFree(spot[0], spot[1]);
   }
   /** Ce point du corps est-il dans le secteur ouvert ? */
   private open(y: number, z: number): boolean {

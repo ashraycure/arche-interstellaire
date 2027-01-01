@@ -31,6 +31,8 @@ export function createWindow(layer: HTMLElement, onClose: () => void) {
       node.hidden = false; node.scrollTop = 0;
     },
     /** Pose la fenêtre ; à appeler une fois le contenu en place. */
+    /** Place qu'elle prend à l'écran. */
+    get box() { return box; },
     settle(anchor: { readonly x: number; readonly y: number } | null, zone: Zone): void {
       node.style.maxHeight = `${Math.max(160, zone.bottom - zone.top - 2 * EDGE)}px`;
       const width = node.offsetWidth, height = node.offsetHeight, at = placeWindow(anchor, { width, height }, zone);

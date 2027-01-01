@@ -21,6 +21,19 @@ export function createRoom(ark: Ark): Room {
   };
 }
 
+/**
+ * Distance à la surface la plus proche, pour juger de ce qui défile. Le corps ouvert, la place libre se compte jusqu'aux bords du secteur, même
+ * là où il n'y a pas de paroi : hors de son épaisseur, celle du corps refermé est alors plus juste.
+ */
+export function createNearest(ark: Ark): Room {
+  const room = createRoom(ark);
+  return (position, frame, state) => {
+    const found = room(position, frame, state);
+    if (state.opening.width <= 0 || ark.region(convertFrame(position, frame, 'body', state.rotation)) === 'wall') return found;
+    return Math.max(found, room(position, frame, { ...state, opening: { ...state.opening, width: 0 } }));
+  };
+}
+
 /** Distance de garde à un obstacle, en mètres. */
 export const MARGIN = 1.5;
 const RULE = {
