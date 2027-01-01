@@ -10,6 +10,10 @@ liaisons:
   bouclier_carburant.longueur_logee: "{corps.profondeur_fond}"
   # L'arête avant de la glace touche la droite du cône d'ombre, qui va du bout de la corolle au bord avant du corps (3993 m pour 4000)
   bouclier_carburant.rayon_avant: "{bouclier_carburant.rayon_base} - {bouclier_carburant.longueur_exterieure} * ({arche.rayon_hors_tout} - {corps.rayon}) / ({corps.longueur} + {petale.longueur} * cos({corolle.angle_axe}))"
+  # Autant de pétales que l'ordre de symétrie, un faisceau de haubans par vide, le premier vide à la longitude 0
+  corolle.nombre_petales: "{arche.symetrie}"
+  cables.haubans_corolle_nombre: "{corolle.nombre_petales}"
+  petale.decalage_angulaire: "pi / {corolle.nombre_petales}"
   # Ce qui dépasse aux deux bouts garde sa distance à la face du corps
   arche.position_pointe_poupe: "-({corps.longueur} / 2 + 7400)"
   arche.position_cone_arriere: "-({corps.longueur} / 2 + 7000)"

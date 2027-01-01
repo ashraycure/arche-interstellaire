@@ -43,6 +43,7 @@ Ces termes valent pour toute l'application : parcours, points d'intérêt, fiche
 | `corolle` | la corolle | the corolla | **auteur** : « driving corolla » (p. 20, 24) |
 | `petale` | les pétales | the petals | projet ; l'auteur écrit « motor paddle » (p. 20) |
 | `moteur` | les moteurs | the engines | **auteur** : « engines » (p. 22, 23) |
+| `tuyere_magnetique` | la tuyère magnétique | the magnetic nozzle | projet |
 | `bouclier_eau` | le bouclier d'eau | the water shield | **auteur** (p. 20) |
 | `jupe` | la jupe du bouclier d'eau | the water shield skirt | projet, comme le mot français |
 | `cone_arriere` | le cône du bouclier d'eau | the water shield cone | projet, comme le mot français |

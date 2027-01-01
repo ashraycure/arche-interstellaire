@@ -71,11 +71,15 @@ function pierces(a: Vec3, b: Vec3, [p, q, r]: Triangle): boolean {
 }
 /** Nombre de paires de triangles qui se coupent, d'une surface à l'autre. */
 export function crossings(first: readonly Triangle[], second: readonly Triangle[]): number {
-  const box = (t: Triangle) => [0, 1, 2].map((k) => [Math.min(t[0][k], t[1][k], t[2][k]), Math.max(t[0][k], t[1][k], t[2][k])]);
-  const others = second.map((t) => ({ t, b: box(t) }));
+  // Boîtes à plat : un pétale a dix mille triangles, le bouclier plus de mille.
+  const boxes = (list: readonly Triangle[]) => Float64Array.from(list.flatMap((t) => [0, 1, 2].flatMap((k) => [Math.min(t[0][k], t[1][k], t[2][k]), Math.max(t[0][k], t[1][k], t[2][k])])));
+  const a = boxes(first), b = boxes(second);
   const cuts = (a: Triangle, b: Triangle): boolean => a.some((p, k) => pierces(p, a[(k + 1) % 3], b));
   let count = 0;
-  for (const t of first) { const b = box(t); for (const o of others) if (b.every(([low, high], k) => low <= o.b[k][1] && high >= o.b[k][0]) && (cuts(t, o.t) || cuts(o.t, t))) count++; }
+  for (let i = 0; i < a.length; i += 6) for (let j = 0; j < b.length; j += 6) {
+    if (a[i] > b[j + 1] || a[i + 1] < b[j] || a[i + 2] > b[j + 3] || a[i + 3] < b[j + 2] || a[i + 4] > b[j + 5] || a[i + 5] < b[j + 4]) continue;
+    if (cuts(first[i / 6], second[j / 6]) || cuts(second[j / 6], first[i / 6])) count++;
+  }
   return count;
 }
 

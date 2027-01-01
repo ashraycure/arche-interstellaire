@@ -1,0 +1,38 @@
+# Choix de dessin de la corolle. L'auteur donne les pétales, le nombre de moteurs et leur ouverture ; il tient la structure du moteur pour un
+# point d'interrogation. Ce qui suit est du projet : raisons dans docs/projet/briefs/2.4-pieces/choix-P1.md. Mètres, sauf mention.
+
+# ─── Pétale : un filet de câbles ───
+recul_petales: 0              # recul des pétales derrière le bouclier d'eau, en plus du jeu de maquette.yaml ; 70 : trapèze presque entier
+vide_minimal: 60              # entre deux pétales, au grand bord : un pétale trop élargi s'arrête là
+rive_largeur: 10              # câble de rive, tendu sur le trapèze coté
+rive_epaisseur: 6
+joint_hexagones: 6            # jour entre deux grands hexagones
+plaque_epaisseur: 12          # sous le fond des moteurs
+porteur_diametre: 4           # câbles porteurs, dans la longueur, un par colonne d'hexagones
+nappe_diametre: 2.4           # câbles en biais de la nappe du dos
+etai_diametre: 1.6            # de la nappe du dos aux coins des hexagones
+cable_cotes: 3                # mailles autour d'un câble du filet, en qualité « haut »
+
+# ─── Moteur ───
+puits_profondeur: 0.3         # en part de l'ouverture : plus creux, les puits obliques cacheraient leur fond vu de face
+ouverture_maximale: 0.8       # en part du pas des moteurs : il reste une paroi entre deux puits
+bobine_diametre: 2            # anneaux de la tuyère magnétique
+culot_hauteur: 7              # saillie d'un moteur au dos du pétale
+paroi_jour: 0.6               # entre deux moteurs voisins
+buse_diametre: 1.6            # orifice d'où sort la charge
+fenetres: 4                   # fenêtres de tir autour de la buse
+puits_cotes: 24               # mailles autour d'un puits, en qualité « haut »
+puits_portee: 6.5               # rayon où les vrais puits remplacent le motif, en pas de moteurs
+puits_plein: 0.5              # part de ce rayon où ils ont toute leur profondeur
+
+# ─── Haubans et liens ───
+brins_ecart: 5                # entre deux câbles d'un même brin : un choc ne doit pas les couper tous
+entretoise_pas: 500
+entretoise_diametre: 0.5
+chape_longueur: 7             # pièce d'attache, au nœud et au bord des pétales
+liens_diametre: 0.5           # câbles entre deux pétales, en part du diamètre d'un hauban
+
+# ─── Jets ───
+jet_longueur: 2               # au départ, en longueurs de corps ; ensuite selon la racine cubique du débit. Il ne s'efface pas vraiment si tôt
+jet_ouverture: 4              # degrés au plus : au-delà, le souffle atteindrait les haubans
+jet_feuillets: 5              # nappes superposées qui lui donnent son épaisseur
