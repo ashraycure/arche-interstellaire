@@ -205,6 +205,8 @@ L'ordre est celui des fichiers, puis des étapes dans le fichier. Les chapitres 
 
 `src/tour/` est de la logique pure : il reçoit les étapes, rend à chaque instant une vue et un état. Une transition a une durée et une loi d'aisance ; l'état s'interpole variable par variable ; la caméra se déplace **en coordonnées de l'arche** (x, r, longitude), ce qui l'empêche de traverser l'axe ou la coque par une ligne droite : `tour` contourne l'axe à rayon croissant ou décroissant, `axe` emprunte le tunnel, `direct` vaut pour deux vues proches. Le regard et le champ s'interpolent de même. On ne coupe jamais : Suivant, Précédent et un saut par la frise déclenchent tous une transition, plus courte pour un saut lointain. Pour qui a demandé moins d'animations à son système, la transition devient un fondu.
 
+Un changement d'état que l'étape veut montrer (glace, moteurs, passage de la corolle, bascule sur l'œil nu) ne se joue pas pendant le trajet, où on ne le verrait pas : le champ `changement: {debut, duree}` de la transition dit quand il commence (1 : à l'arrivée de la caméra) et combien il dure (décision D113). La lecture automatique attend sa fin. Pendant un trajet, l'allure ne retombe pas près de zéro et la distance à la destination ne fait pas d'aller-retour : deux contrôles le vérifient sur tous les enchaînements.
+
 Le séquenceur est rejouable : à un instant donné du parcours correspond toujours la même image. C'est ce qui permet au banc de mesurer le parcours entier et aux captures de se comparer d'une étape à l'autre. L'étape courante est dans l'adresse de la page, pour partager un lien vers un passage.
 
 ### 7.3 Vol libre
@@ -213,7 +215,7 @@ En option, depuis n'importe quelle étape. Un seul pilote en mode arcade, dont l
 
 ## 8. Interface
 
-HTML et CSS par-dessus le canevas ; aucun texte n'est dessiné dans la scène 3D. Au démarrage : le titre, le crédit « une arche imaginée par Gilgamesh d'Uruk » avec le lien vers son fil, visible dès le premier écran et rappelé dans le panneau d'information ; le texte de l'étape ; Suivant et Précédent ; la frise des chapitres ; le choix de la langue ; l'entrée en vol libre ; la liste des points d'intérêt. Un élément désigné à la souris montre son nom ; « en savoir plus » ouvre sa fiche.
+HTML et CSS par-dessus le canevas ; aucun texte n'est dessiné dans la scène 3D. Au démarrage : le titre, le crédit « une arche imaginée par Gilgamesh d'Uruk » avec le lien vers son fil, visible dès le premier écran et rappelé dans le panneau d'information ; le texte de l'étape ; Suivant et Précédent ; la frise des chapitres ; le choix de la langue ; l'entrée en vol libre ; la liste des points d'intérêt. Un élément désigné à la souris montre son nom et un contour fin, jamais un aplat : on désigne l'exemplaire sous le pointeur, une petite pièce passe avant la grande surface derrière elle, et les fonds (océan, ciel, sol vu de loin) ne s'annoncent pas au survol (décision D112) ; « en savoir plus » ouvre sa fiche.
 
 Tout se fait au clavier ; les contrastes et les tailles de texte suivent les recommandations d'accessibilité usuelles. Langue : celle du navigateur si c'est le français, l'anglais sinon ; le choix du visiteur est gardé.
 
@@ -254,7 +256,7 @@ Règles de mesure tirées de la vérification du comparatif (décision D78) : la
 | Mémoire du script | 400 Mo |
 | Mémoire de la carte graphique (tampons et textures) | 1 Go en `haut`, 300 Mo en `bas` |
 | Téléchargé avant la première image, compressé | 1,5 Mo, moteur compris |
-| Première image complète, serveur local, à froid | 3 s |
+| Première image complète, serveur local, à froid | 10 s, avec une barre de chargement qui avance (décision D110 ; 3 s jusqu'à l'étape P2) |
 | Site entier | 30 Mo |
 
 **Durée des mesures** (décision D104). Aucune mesure prévue pour durer plus de 20 minutes ne se lance sans l'accord explicite du responsable du projet, et une mesure se taille à la question posée : pour chercher une cause, un tronçon du parcours et un régime, quelques dizaines de secondes (`npm run mesurer -- --de 10 --a 14`). La règle des trois passages par régime ci-dessus, qui demande trois quarts d'heure pour les deux modes, est suspendue : la mesure du parcours se fait une fois, à la clôture de l'étape, dans une forme courte proposée au responsable du projet. Le banc relève la charge de la machine à chaque passage (`mesures/p3-fluidite.md`).
