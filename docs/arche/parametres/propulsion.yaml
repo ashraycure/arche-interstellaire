@@ -830,7 +830,7 @@ parametres:
     etat: actuel
     date: "2019-02"
     sources: [t55774363-051, t55774363-049]
-    formule: "2 * ({corolle.rayon_interieur} * sin(pi / 12) - {petale.petit_cote} / 2 * cos(pi / 12))"
+    formule: "2 * ({corolle.rayon_interieur} * sin(pi / {corolle.nombre_petales}) - {petale.petit_cote} / 2 * cos(pi / {corolle.nombre_petales}))"
     visuel: true
     note: "C'est par ces vides que passent les haubans, hors du souffle du plasma (sp-290-003, cs-6694-003)."
   - id: petale.intervalle_exterieur
@@ -842,7 +842,7 @@ parametres:
     etat: actuel
     date: "2019-02"
     sources: [t55774363-052, t55774363-049]
-    formule: "2 * ({arche.rayon_hors_tout} * sin(pi / 12) - {petale.grand_cote} / 2 * cos(pi / 12))"
+    formule: "2 * ({arche.rayon_hors_tout} * sin(pi / {corolle.nombre_petales}) - {petale.grand_cote} / 2 * cos(pi / {corolle.nombre_petales}))"
     visuel: true
     note: "Avec le grand côté coté. Les images montrent un vide plus large : voir propulsion-c08."
   - id: petale.epaisseur
