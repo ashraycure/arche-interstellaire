@@ -30,7 +30,6 @@ describe('aucune cote en dur dans le modèle', () => {
     'model/obstacles.ts': { 10: 'pas d\'échantillonnage d\'un trajet', 16: 'segments du mât', 20: 'pas le long du profil d\'un fond' },
     'model/mesh.ts': { ...Object.fromEntries([9, 10, 11, 12, 13, 14, 15, 16].map((n) => [n, 'rangs d\'une matrice 4×4'])), 65535: 'plus grand indice sur 16 bits' },
     'model/petal-paving.ts': { 100: 'phases essayées pour le pavage', 256: 'réduction à chaque essai', 1000: 'essais au plus' },
-    'model/petal-paving.ts': { 100: 'phases essayées pour le pavage' },
     'model/sky.ts': {
       10: 'dix parsecs', 648000: 'secondes d\'arc par demi-tour', 1e5: 'éloignement d\'une étoile sans distance', 0.656: 'indice de couleur du Soleil', 4600: 'formule de Ballesteros', 0.92: 'formule de Ballesteros', 1.7: 'formule de Ballesteros', 0.62: 'formule de Ballesteros',
       6500: 'blanc de l\'écran (K)', 683: 'lumens par watt', 285.4: 'sensibilité de l\'œil', 1e6: 'mètres en micromètres',
