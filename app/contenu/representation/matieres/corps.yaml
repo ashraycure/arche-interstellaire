@@ -1,9 +1,9 @@
 # Matières du corps vu du dehors : coque, fonds, col, passerelles. Format et règles : LISEZMOI.md de ce dossier.
 matieres:
-  # La peau est noire ; relevée jusqu'au gris sombre, pour qu'on la distingue du ciel et qu'on voie ses bourrelets. Noir réel : "#1c1c1e", relevé
-  # sur le rendu de l'auteur. Cette ligne règle toute la peau du corps.
+  # La peau est noire : c'est le noir de l'auteur, relevé sur son rendu (epiderme.couleur), choisi par le responsable du projet sous la lumière
+  # retenue (décision D108). Le gris sombre relevé de la maquette était "#32343a". Cette ligne règle toute la peau du corps.
   - id: hull
-    couleur: &peau "#32343a"
+    couleur: &peau "#1c1c1e"
     rugosite: &mat 0.95
     metal: 0
     eclairage: exterieur
