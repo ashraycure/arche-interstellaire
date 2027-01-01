@@ -11,7 +11,7 @@ matieres:
     rugosite: 0.38
     metal: 0
     eclairage: exterieur
-    motif: {type: glace, hexagone: "{petale.largeur_hexagone}", joint: 4, bloc: 50, intervalle: 0.35, couleur_joint: "#5f7d95", couleur_limpide: "#cbdde9", contraste: 0.4, contraste_blocs: 0.35, contraste_givre: 0.06, ombre_joint: 0.22, ombre_largeur: 14, clarte_flanc: 0.93, trait_de_scie: 0.6}
+    motif: {type: glace, hexagone: "{petale.largeur_hexagone}", joint: 3, bloc: 50, intervalle: 0.35, couleur_joint: "#9fb6c6", couleur_limpide: "#cbdde9", contraste: 0.22, contraste_blocs: 0.16, contraste_givre: 0.06, ombre_joint: 0.08, ombre_largeur: 14, clarte_flanc: 0.93, trait_de_scie: 0.6}
   # Miroirs : ils n'émettent rien. Ils reflètent les étoiles ; un dixième de la lumière s'y diffuse, sans quoi on croirait des trous. Segments hexagonaux, un quarantième du diamètre.
   - {id: telescope-mirror, couleur: "#eef1f4", rugosite: 0.12, metal: 0.9, eclairage: exterieur, motif: {type: segments, largeur: 0.025, joint: 0.0004, clarte_joint: 0.3, contraste: 0.05}}
   - {id: radar-mirror, couleur: "#e8c987", rugosite: 0.12, metal: 0.9, eclairage: exterieur, motif: {type: segments, largeur: 0.025, joint: 0.0004, clarte_joint: 0.3, contraste: 0.05}}

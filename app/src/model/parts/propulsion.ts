@@ -366,6 +366,13 @@ export function propulsionParts({ geometry, flip, ice, drawing }: Workshop, make
       shape: { fill: strandBundle, coarser: spread ? [{ loses: 2 * spread, fill: (b, d) => b.tube([0, 0, 0], [1, 0, 0], stayRadius / strandRadius, stayRadius / strandRadius, Math.max(3, d.count('cableSides'))) }] : [] },
       placement: { on: ['flip'], list: stays, around: ring(stayCount, Array.from({ length: attachments }, (_, a) => ['', '-east', '-west'].map((leg) => (k: number) => `stay-${k}-${a}${leg}`)).flat()) },
     }),
+    // Âme opaque de chaque câble, de près : un câble se dessine sans s'inscrire dans la profondeur, et sans elle un hauban lointain passe
+    // par-dessus un hauban proche. Même réglage que les câbles du mât (dessin/mat.yaml).
+    make({
+      id: 'corolla-stay-cores', element: 'cables', frame: 'fixed', material: 'cable', smallest: 2 * strandRadius * mastDraw('ame_portee'),
+      shape: { fill: (b, d) => { const core = mastDraw('ame_rayon'); for (let k = 0; k < strands; k++) { const a = strandAngle(k), y = spread * Math.cos(a) / strandRadius, z = spread * Math.sin(a) / strandRadius; b.tube([0, y, z], [1, y, z], core, core, Math.max(3, d.count('cableSides'))); } } },
+      placement: { on: ['flip'], list: stays, around: ring(stayCount, Array.from({ length: attachments }, (_, a) => ['', '-east', '-west'].map((leg) => (k: number) => `stay-${k}-${a}${leg}`)).flat()) },
+    }),
     make({ id: 'stay-spacers', element: 'cables', frame: 'fixed', material: 'fitting', smallest: spread || strandRadius, shape: { fill: spacer }, placement: { on: ['flip'], list: spacers, around: named(spacerSteps.reduce((a, b) => a + b, 0), 'spacer') } }),
     make({ id: 'stay-fittings', element: 'cables', frame: 'fixed', material: 'fitting', smallest: clevisLength, shape: { fill: clevis }, placement: { on: ['flip'], list: fittings, around: named(3 * attachments + (attachments > 1 ? 1 : 0), 'clevis') } }),
     make({ id: 'petal-links', element: 'cables', frame: 'fixed', material: 'cable', thin: { radius: linkRadius }, shape: { fill: unitCable }, placement: { on: ['flip'], list: links, around: ring(size.petalCount, Array.from({ length: 2 * attachments }, (_, i) => (k: number) => `link-${k}-${i}`)) } }),

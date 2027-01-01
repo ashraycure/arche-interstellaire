@@ -149,7 +149,7 @@ export function createOutside(p: Parameters, geometry: Geometry, flip: Flip, sta
   }
 
   // ─── Ombre portée par l'arche devant le Soleil ────────────────────────────────────────────────────────────────
-  // Ce qui la porte est rond autour de l'axe ou presque : le bord de la jupe, celui du corps, et la corolle, tenue pour un cône percé des
+  // Ce qui la porte est rond autour de l'axe ou presque : le bord de la jupe, celui du corps, le cône du bouclier d'eau, et la corolle, tenue pour un cône percé des
   // vides entre ses pétales. Aucune carte d'ombres.
   const attach = flip.corolla(0), slope = Math.tan(size.petalAngle), pitch = 360 / size.petalCount, first = flip.petalLongitude(0);
   /** Disques pleins, d'arrière en avant : x et rayon. Corolle à la proue, il ne reste que le corps. */
@@ -157,6 +157,23 @@ export function createOutside(p: Parameters, geometry: Geometry, flip: Flip, sta
   const petals = { x: attach.x, r: attach.r, slope, pitch, first, length: size.petalLength * Math.cos(size.petalAngle), inner: size.petalInner, outer: size.petalOuter };
   const skirt = { x: attach.x, r: size.corollaRadius, slope: (size.skirtRadius - size.corollaRadius) / (attach.x - size.skirtX) };
   const edge = (inside: number, blur: number): number => clamp(inside / blur + 0.5, 0, 1);
+  /** Le cône du bouclier d'eau, sous les pétales : petit bout (x, r), grand bout (x), pente. Tenu pour plein. */
+  const cone = { x: size.coneX, r: size.coneRadius, end: attach.x, slope: (size.corollaRadius - size.coneRadius) / (attach.x - size.coneX) };
+  /**
+   * Part du Soleil que cache le cône du bouclier d'eau : on cherche, entre ses deux bouts, l'endroit où le rayon passe au plus près de lui, ou
+   * le plus loin en lui. Le cône ne se fait pas d'ombre à lui-même, ni au pied des pétales, qui le touche.
+   */
+  function coneShade(point: Vec3, toward: Vec3, penumbra: number): number {
+    const dx = Math.min(toward[0], -1e-4), radiusAt = (x: number): number => cone.r + cone.slope * (x - cone.x);
+    const from = Math.max(SELF, (cone.end - point[0]) / dx), to = (cone.x - point[0]) / dx;
+    if (to < from) return 0;
+    const a = toward[1] ** 2 + toward[2] ** 2, b = point[1] * toward[1] + point[2] * toward[2], c = point[1] ** 2 + point[2] ** 2, k2 = (cone.slope * dx) ** 2, rest = a - k2;
+    // Le rayon s'éloigne de l'axe plus lentement que le cône ne s'affine : il ne fait que s'en écarter, et le plus près est au départ.
+    const nearest = rest >= 1e-9 ? (-Math.sqrt(Math.max(0, k2 * (c * a - b * b) / Math.max(rest, 1e-9))) - b) / Math.max(a, 1e-9) : 0, t = Math.max(Math.min(nearest, to), from);
+    const gap = Math.hypot(point[1] + t * toward[1], point[2] + t * toward[2]) - radiusAt(point[0] + t * dx);
+    const own = point[0] >= cone.x && point[0] < cone.end ? clamp((Math.sqrt(c) - radiusAt(point[0])) / SELF, 0, 1) : 1;
+    return edge(-gap, Math.max(SHARPEST, penumbra * t)) * own;
+  }
 
   /** Part du Soleil qui atteint un point du référentiel fixe, de 0 à 1. `discsOnly` : sans les pétales, pour ce qui tient au corps, qu'ils n'ombrent jamais seuls. */
   function sunShare(point: Vec3, toward: Vec3, penumbra: number, side: 1 | -1 = -1, discsOnly = false): number {
@@ -166,6 +183,7 @@ export function createOutside(p: Parameters, geometry: Geometry, flip: Flip, sta
     const aft = side < 0 && Math.hypot(point[1], point[2]) < skirt.r + skirt.slope * (skirt.x - point[0]);
     for (const [rank, [x, r]] of discs(side).entries()) { const t = (x - point[0]) / dx; if (t > 0 && !(aft && rank === 0)) share *= 1 - edge(r - at(t), Math.max(SHARPEST, penumbra * t)); }
     if (side > 0 || discsOnly) return share;
+    share *= 1 - coneShade(point, toward, penumbra);
     const base = petals.r + slope * (petals.x - point[0]), k = slope * toward[0];
     let a = toward[1] ** 2 + toward[2] ** 2 - k * k;
     if (Math.abs(a) < 1e-5) a = 1e-5;
@@ -200,7 +218,7 @@ export function createOutside(p: Parameters, geometry: Geometry, flip: Flip, sta
     }) as unknown as Vec3;
   }
   return {
-    sky, glow, values, update, sunShare, jetVeil, surroundings, temperature, coreLuminance, coreColor, appoint, petals, discs, schemes: Object.keys(settings.schemes), warmth, skirt, jet: settings.jet,
+    sky, glow, values, update, sunShare, jetVeil, surroundings, temperature, coreLuminance, coreColor, appoint, petals, discs, cone, schemes: Object.keys(settings.schemes), warmth, skirt, jet: settings.jet,
     /** À appeler une fois le catalogue lu : ce qui y est dessiné ne compte plus dans la clarté du fond. */
     setFaint: (luminance: number): void => { faint = luminance; },
   };

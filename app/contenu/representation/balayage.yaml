@@ -36,6 +36,7 @@ constructions:
   - {piece: walkway-suit, avec: [walkways], raison: "debout sur le plancher"}
   - {piece: cage-rings, avec: [cage-rods], raison: "les anneaux tiennent les tiges"}
   - {piece: corolla-stays, avec: [corolla-stays, mast, petal-slab, petal-net], raison: "haubans noués entre eux, à la pointe du mât et au bord des pétales"}
+  - {piece: corolla-stay-cores, avec: [corolla-stay-cores, corolla-stays, mast, mast-clevises, mast-nodes, petal-slab, petal-net, petal-links, stay-fittings, stay-spacers], raison: "l'âme de chaque hauban, dans le hauban : elle touche tout ce qu'il touche"}
   - {piece: stay-fittings, avec: [corolla-stays, petal-slab, petal-net, petal-links, stay-fittings, mast, rear-cone], raison: "chapes serrées sur les haubans, le câble de rive et la pointe du mât ; celle du premier brin est là où il sort du cône"}
   - {piece: stay-spacers, avec: [corolla-stays, rear-cone], raison: "entretoises prises dans les haubans ; elles passent avec eux dans la fente du cône"}
   - {piece: petal-links, avec: [petal-slab, petal-net, corolla-stays], raison: "liens noués au câble de rive, aux attaches des haubans"}

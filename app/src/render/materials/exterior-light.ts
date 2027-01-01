@@ -181,6 +181,16 @@ function sunShare({ values, model, shadeError }: OutsideLight, x: Node, y: Node,
     share = share ? mul(share, lit) : ahead ? mix(1, lit, ahead) : lit;
   }
   if (discsOnly) return share!;
+  {
+    // Le cône du bouclier d'eau : `coneShade` du modèle.
+    const { cone } = model, radiusAt = (at: Node): Node => add(mul(sub(at, cone.x), cone.slope), cone.r);
+    const from = max(div(sub(cone.end, x), dx), SELF), to = div(sub(cone.x, x), dx);
+    const a = add(mul(d.y, d.y), mul(d.z, d.z)), b = add(mul(y, d.y), mul(z, d.z)), c = add(mul(y, y), mul(z, z)), slant = mul(dx, cone.slope), k2 = mul(slant, slant), rest = sub(a, k2);
+    const nearest = mul(div(sub(mul(sqrt(max(div(mul(k2, sub(mul(c, a), mul(b, b))), max(rest, 1e-9)), 0)), -1), b), max(a, 1e-9)), step(1e-9, rest)), t = max(min(nearest, to), from);
+    const gap = sub(length(vec2(add(y, mul(t, d.y)), add(z, mul(t, d.z)))), radiusAt(add(x, mul(t, dx))));
+    const within = mul(step(cone.x, x), sub(1, step(cone.end, x))), own = mix(1, clamp(div(sub(sqrt(c), radiusAt(x)), SELF), 0, 1), within);
+    share = mul(share!, sub(1, product(edge(mul(gap, -1), blurAt(t)), own, step(from, to), sub(1, behind))));
+  }
   const base = add(mul(sub(petals.x, x), petals.slope), petals.r), k = mul(d.x, petals.slope), raw = sub(add(mul(d.y, d.y), mul(d.z, d.z)), mul(k, k));
   const a = mix(raw, 1e-5, sub(1, step(1e-5, abs(raw)))), b = sum(mul(y, d.y), mul(z, d.z), mul(base, k)), c = sub(add(mul(y, y), mul(z, z)), mul(base, base));
   const disc = sub(mul(b, b), mul(a, c)), root = sqrt(max(disc, 0)), met = mul(step(0, disc), sub(1, behind));

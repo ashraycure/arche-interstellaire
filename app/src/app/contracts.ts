@@ -121,6 +121,12 @@ export interface MeshLevel { readonly mesh: Mesh; readonly from: number }
  * Une pièce de l'arche. C'est une recette, pas un objet figé : `shape` et `placement` sont des fonctions pures et
  * déterministes de l'état, à rappeler seulement quand une variable de `dependsOn` a changé (`partChanges` du modèle le dit).
  */
+/**
+ * Profil des bourrelets, en mètres : d'un sillon au suivant, rayon de l'arc d'un bourrelet et demi-largeur d'un toron, rayon des crêtes,
+ * abscisse du premier sillon, demi-longueur de la partie droite du corps, et distances à la caméra entre lesquelles le relief s'efface.
+ */
+export interface Scallop { readonly period: number; readonly bulge: number; readonly half: number; readonly crest: number; readonly first: number; readonly until: number; readonly fade: readonly [number, number] }
+
 export interface Part {
   readonly id: string;
   /** Élément de la nomenclature représenté : fiche, désignation à la souris. */
@@ -136,6 +142,12 @@ export interface Part {
    * `ocean-slices`) ne le sont pas.
    */
   readonly cut: boolean;
+  /**
+   * Suit les bourrelets de la coque : près de la caméra, là où la coque montre son vrai relief, écarter les fragments qui dépassent de son
+   * profil festonné et combleraient un sillon. Pour les tranches du secteur ouvert, planes jusqu'au rayon des crêtes. Seules des pièces
+   * `body` le sont. Voir `Scallop`.
+   */
+  readonly scalloped?: Scallop | null;
   /** Câble ou tige : rayon réel en mètres. Le rendu lui garde une épaisseur minimale à l'écran. Échelle des exemplaires : [longueur, rayon, rayon]. */
   readonly thin: { readonly radius: number } | null;
   /**

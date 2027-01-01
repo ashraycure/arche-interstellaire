@@ -7,10 +7,10 @@
 # famille : valeur_donnee | boucle | modele | deduite_ou_fichier, les quatre de l'étape P7 (docs/projet/05-sessions.md)
 ecarts:
   # ─── Extérieur : corolle et haubans ───
-  - {valeurs: [cables.haubans_corolle_nombre], controle: traversee, sujets: [corolla-stays + petal-cells], sort: admis, raison: "un faisceau par vide : leur nombre suit celui des pétales (liaisons.yaml) ; déplacé seul, il le contredit"}
+  - {valeurs: [cables.haubans_corolle_nombre], controle: traversee, sujets: [corolla-stays + petal-cells, corolla-stay-cores + petal-cells], sort: admis, raison: "un faisceau par vide : leur nombre suit celui des pétales (liaisons.yaml) ; déplacé seul, il le contredit"}
   - {valeurs: [cables.haubans_corolle_attaches], controle: cable_libre, sujets: [corolla-stays], sort: admis, raison: "au début du passage, les haubans rentrent et leur bout est libre : leur part change un peu avec le nombre d'attaches"}
   - {valeurs: [cables.haubans_corolle_attaches], controle: ordre_axial, sujets: [mast-collars + stay-fittings], sort: admis, raison: "les chapes sont sur les pétales et au ras du bouclier d'eau, à des kilomètres des colliers : leur rang le long de l'axe ne veut rien dire"}
-  - {valeurs: [documentation], controle: cone_ombre, sujets: [petal-slab, petal-cells, petal-net, petal-links, corolla-stays, stay-fittings], sort: admis, raison: "la droite passe au milieu du grand bord, à 8000 m de l'axe ; un pétale est plat, ses coins sont plus loin (8234 m), et son dos aussi"}
+  - {valeurs: [documentation], controle: cone_ombre, sujets: [petal-slab, petal-cells, petal-net, petal-links, corolla-stays, corolla-stay-cores, stay-fittings], sort: admis, raison: "la droite passe au milieu du grand bord, à 8000 m de l'axe ; un pétale est plat, ses coins sont plus loin (8234 m), et son dos aussi"}
   - {valeurs: [documentation], controle: encombrement, sujets: [rayon hors tout, rayon pendant le passage de la corolle], sort: admis, raison: "de même : la documentation mesure au milieu du grand bord"}
   - {valeurs: [petale.grand_cote], controle: calcul, sujets: [petale.intervalle_exterieur], sort: P7, famille: valeur_donnee, raison: "au-delà de 4290 m environ, douze pétales ne tiennent plus côte à côte : les pétales dessinés s'arrêtent avant de se toucher (vide_minimal), le vide annoncé devient négatif ; borne à poser dans le simulateur"}
   - {valeurs: [petale.grand_cote, petale.petit_cote, petale.longueur, corolle.nombre_petales, arche.symetrie], controle: cone_ombre, sujets: [petal-cells], sort: admis, raison: "les coins s'écartent avec la largeur du pétale, la droite se mesure au milieu"}
@@ -49,7 +49,7 @@ ecarts:
   - {valeurs: [proue.sphere_rayon], controle: masse_volumique, sujets: [sphère des métaux], sort: P7, famille: valeur_donnee, raison: "masse de l'auteur, rayon mesuré sur un symbole du plan : rien ne les relie"}
   - {valeurs: [arche.masse_corps], controle: parts, sujets: [masses du corps], sort: P7, famille: boucle, raison: "somme de masses dont plusieurs sont elles-mêmes une part du corps"}
   - {valeurs: [arche.rayon_hors_tout], controle: encombrement, sujets: [rayon hors tout], sort: P7, famille: boucle, raison: "le rayon hors tout, la longueur des pétales et leur angle se définissent l'un par l'autre : déplacé seul, le rayon hors tout n'entraîne pas les pétales ; grandeur tenue fixe à choisir"}
-  - {valeurs: [arche.rayon_hors_tout], controle: cone_ombre, sujets: [petal-slab, petal-cells, petal-net, petal-links, corolla-stays, stay-fittings, stay-spacers], sort: P7, famille: boucle, raison: "de même : la droite de l'ombre bouge, les pétales non"}
+  - {valeurs: [arche.rayon_hors_tout], controle: cone_ombre, sujets: [petal-slab, petal-cells, petal-net, petal-links, corolla-stays, corolla-stay-cores, stay-fittings, stay-spacers], sort: P7, famille: boucle, raison: "de même : la droite de l'ombre bouge, les pétales non"}
   - {valeurs: [arche.rayon_hors_tout], controle: calcul, sujets: [petale.intervalle_exterieur], sort: P7, famille: boucle, raison: "de même : le vide entre deux pétales est calculé au rayon hors tout"}
   # ─── Rien à corriger ───
   - {valeurs: ["corps.profil_fond#1", "corps.profil_fond#2"], controle: sans_effet, sujets: [pieces], sort: admis, raison: "le profil est ramené au rayon et à la profondeur du fond : seules ses proportions comptent"}

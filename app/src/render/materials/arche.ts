@@ -12,11 +12,11 @@ import { ShadowDepthWrapper } from '@babylonjs/core/Materials/shadowDepthWrapper
 import { Material as EngineMaterial } from '@babylonjs/core/Materials/material.js';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import type { Scene } from '@babylonjs/core/scene.js';
-import type { Pattern, Vec3 } from '../../app/contracts.ts';
+import type { Pattern, Scallop, Vec3 } from '../../app/contracts.ts';
 import type { LightSettings } from '../../data/content.ts';
 import {
   abs, add, atan2, attribute, clamp, degrees, discardBelow, div, dot, exp, fwidth, length, max, min, mix, mul,
-  normalize, parameter, product, smoothstep, split, sqrt, step, sub, system, transform, uniform, vec3, vec4, wrap, type Node,
+  normalize, parameter, product, smoothstep, split, sqrt, step, sub, system, transform, uniform, vec2, vec3, vec4, wrap, type Node,
 } from './graph.ts';
 import { exteriorEmission, exteriorLight, type ExteriorSurface } from './exterior-light.ts';
 import { blurred } from './filters.ts';
@@ -53,6 +53,8 @@ export interface Recipe {
   /** Miroir du dehors : reflète les étoiles une à une. */
   readonly mirror: boolean;
   readonly cut: boolean;
+  /** Fragments écartés hors du profil des bourrelets de la coque (`Part.scalloped`), ou null. */
+  readonly scallop?: Scallop | null;
   readonly doubleSided: boolean;
   readonly blend: boolean;
   readonly thin: boolean;
@@ -143,6 +145,12 @@ export function createArcheMaterial(name: string, scene: Scene, recipe: Recipe, 
   if (recipe.cut) {
     const from = uniform('archeSectorFrom', 'Float', () => shared.sectorFrom), width = uniform('archeSectorWidth', 'Float', () => shared.sectorWidth);
     material.addOutputNode(discardBelow(longitude(place.y, place.z, from), width));
+  }
+  if (recipe.scallop) {
+    // Dans un sillon, la coque est en retrait de ses crêtes ; la tranche, plane, ne doit pas le combler. De loin la coque est lisse, et rien n'est écarté.
+    const { period, bulge, half, crest, first, until, fade } = recipe.scallop, across = sub(wrap(sub(place.x, first), period), period / 2);
+    const depth = sub(bulge, sqrt(max(sub(bulge * bulge, min(mul(across, across), half * half)), 0))), near = sub(1, smoothstep(fade[0], fade[1], length(ray))), straight = sub(1, step(until, abs(place.x)));
+    material.addOutputNode(discardBelow(sub(sub(crest, mul(mul(depth, near), straight)), length(vec2(place.y, place.z))), 0));
   }
   let kept: Node | null = null;
   if (recipe.fades) {

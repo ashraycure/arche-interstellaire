@@ -122,6 +122,9 @@ export function cutawayParts(workshop: Workshop, make: PartMaker): Part[] {
     const c = Math.cos(lon * DEG), s = Math.sin(lon * DEG);
     return quaternionFromBasis([-1, 0, 0], [0, c, -s], [0, -s, -c]);
   };
+  // Les tranches sont planes jusqu'au rayon des crêtes : de près, ce qui dépasse dans un sillon de la coque n'est pas dessiné. Mêmes distances que le vrai relief (hull.ts).
+  const corps = workshop.drawing('corps'), reliefRange = workshop.detailReach(surface.groove);
+  const scalloped = { period, bulge: surface.bulge, half: geometry.parameters.number('toron.diametre') / 2, crest: size.radius, first: -size.halfLength, until: straightEnd, fade: [corps('relief_plein') * reliefRange, corps('relief_bord') * reliefRange] as const };
   const placement = {
     on: ['opening'] as const,
     list: ({ opening }: ArkState): InstanceSpec[] => (opening.width <= 0 ? [] : [
@@ -132,8 +135,8 @@ export function cutawayParts(workshop: Workshop, make: PartMaker): Part[] {
   };
 
   return [
-    make({ id: 'hull-slices', element: 'paroi', includes: ['toron'], frame: 'body', material: 'hull-cut', shape: { fill: woodSlices }, placement }),
-    make({ id: 'skin-slices', element: 'epiderme', frame: 'body', material: 'skin-cut', shape: { fill: skinSlices }, placement }),
+    make({ id: 'hull-slices', element: 'paroi', includes: ['toron'], frame: 'body', material: 'hull-cut', shape: { fill: woodSlices }, placement, scalloped }),
+    make({ id: 'skin-slices', element: 'epiderme', frame: 'body', material: 'skin-cut', shape: { fill: skinSlices }, placement, scalloped }),
     make({ id: 'gap-slices', element: 'interparoi', frame: 'body', material: 'gap-cut', shape: { fill: gapSlices }, placement }),
     make({ id: 'comb-slices', element: 'peigne', frame: 'body', material: 'comb-cut', shape: { fill: combSlices }, placement }),
     make({

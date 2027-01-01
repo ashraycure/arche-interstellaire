@@ -1,5 +1,5 @@
 // Fabrique des pièces : complète une description, garde les maillages et les exemplaires qui ne dépendent pas de l'état.
-import type { ArkState, Frame, Instances, Mesh, MeshLevel, Part, QualityLevel, StateVariable, Vec3 } from '../../app/contracts.ts';
+import type { ArkState, Frame, Instances, Mesh, MeshLevel, Part, QualityLevel, Scallop, StateVariable, Vec3 } from '../../app/contracts.ts';
 import type { Representation, Tessellation } from '../../data/content.ts';
 import { cross, distance, normalize, quaternionFromBasis, sub } from '../math.ts';
 import { Builder, createInstances, InstanceWriter, spreadAround, type InstanceSpec, type Ring } from '../mesh.ts';
@@ -63,6 +63,8 @@ export interface PartDescription {
   readonly frame: Frame;
   readonly material: string;
   readonly cut?: boolean;
+  /** Voir `Part.scalloped`. */
+  readonly scalloped?: Scallop;
   readonly thin?: { readonly radius: number };
   /** Voir `Part.band`. */
   readonly band?: number;
@@ -100,7 +102,7 @@ export type PartMaker = (description: PartDescription) => Part;
 
 export function createPartMaker(representation: Representation): PartMaker {
   const detailReach = createDetailReach(representation);
-  return ({ id, element, includes = [], frame, material, cut = false, thin = null, band, smallest, fades = false, shape, placement }) => {
+  return ({ id, element, includes = [], frame, material, cut = false, scalloped = null, thin = null, band, smallest, fades = false, shape, placement }) => {
     const settings = representation.materials.find((m) => m.id === material);
     if (!settings) throw new Error(`${id} : matière inconnue « ${material} »`);
     if (fades && smallest === undefined) throw new Error(`${id} : une pièce qui se fond doit donner la taille de son plus petit détail`);
@@ -119,7 +121,7 @@ export function createPartMaker(representation: Representation): PartMaker {
       });
     };
     return {
-      id, element, includes, frame, material, cut, thin, ...(band !== undefined && { band }),
+      id, element, includes, frame, material, cut, scalloped, thin, ...(band !== undefined && { band }),
       ...(smallest !== undefined && { reach: detailReach(smallest), fades }), ...(following && { follows: { step: following.step } }),
       dependsOn: {
         shape: shape.on ?? [], placement: placement?.on ?? [],

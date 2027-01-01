@@ -70,7 +70,7 @@ Les restes sans étape d'accueil ont été traités à la clôture : contrôles 
 
 - **Renvoyé à l'étape P4, avec les trajets de l'intérieur** (D116) : deux enchaînements (vers « Au sol » et « Le soleil intérieur ») gardent un virage marqué ; de l'étape des moteurs au lieu « ville », le regard change deux fois de côté (exception inscrite dans le contrôle du parcours).
 - **Exceptions inscrites dans le contrôle des trajets entre étapes et lieux**, nommées une à une avec leur raison (`app/tests/parcours.test.ts`), sur 1 344 trajets : deux fondus, faute de chemin sûr pendant le passage de la corolle à la proue (de « bascule » au quai des navettes, de « corde de bois » à « bascule ») ; trois demi-tours serrés, la caméra contournant la jupe du bouclier d'eau pour atteindre le quai ou la station des navettes depuis la vue du freinage. Ce contrôle s'arrêtait à son premier échec, qui cachait les autres ; il les relève maintenant tous.
-- **Défauts d'image connus, non traités** : haubans de la corolle dont l'ordre se trompe de près ; ombre du cône du bouclier d'eau sur les pétales non calculée ; découpage de la glace qui fait carrelage ; tranche de la coupe qui remplit les sillons le long de la coque. Ce sont des travaux à construire, pas des retouches.
+- **Quatre défauts d'image traités à la clôture** (D120) : la tranche de la coupe suit les bourrelets de la coque ; les haubans de la corolle ont une âme opaque de près ; la glace a des joints adoucis ; l'ombre du cône du bouclier d'eau est calculée, sans effet sur l'image au Départ, où elle ne touche aucun pétale.
 - **Ce que la relecture des captures a relevé**, presque tout en choix d'aspect à juger à l'écran : corolle allumée en aplat blanc, palier difficile à lire, coque presque noire, bouclier d'eau qui n'évoque pas l'eau, télescopes et miroirs lus comme des trous, image qui s'arrête net au bord du panneau dans les vues de près.
 - **Sept étiquettes sur 53** ne se montrent pas à 1280×720 ; la liste est dans le même fichier.
 - **Fluidité** : une image de 34,1 ms en WebGPU au processeur ralenti, d'origine non établie ; parcours entier non mesuré ; aucune machine modeste.
@@ -88,6 +88,7 @@ Faits pendant l'étape faute d'indication de l'auteur, gardés par le responsabl
 | Jets des moteurs discrets | `jet`, `representation/lumiere.yaml` |
 | Bouclier d'eau : une face qui renvoie la lumière des moteurs, l'autre en graphite | `representation/matieres/boucliers.yaml` |
 | Coque en noir réel (D108), glace gris clair, miroirs de proue en disques très sombres | `representation/matieres/` |
+| Glace : joints entre hexagones et contrastes entre blocs, adoucis à la clôture (D120) | `joint`, `couleur_joint`, `contraste`, `contraste_blocs`, `ombre_joint`, matière `ice`, `representation/matieres/boucliers.yaml` |
 | Part de la Voie lactée montrée, et poussière d'étoiles fines (D117) | `fond`, `representation/lumiere.yaml` ; `DUST`, `app/src/render/materials/stars.ts` |
 | Une personne en scaphandre sur une passerelle, pour l'échelle | `silhouette_*`, `representation/dessin/corps.yaml` |
 | Ordre des couches de la paroi en coupe, intérieur du peigne | `representation/dessin/coupe.yaml` |
