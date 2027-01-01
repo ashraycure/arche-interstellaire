@@ -11,7 +11,7 @@ Commande : `node outils/mesurer.mjs --passages 1 --reprises 0 --de 5 --a 82 --sa
 
 ## Résultat
 
-**Les moyennes tiennent partout avec une large marge. Le mode de repli, WebGL 2, tient tout le budget sur ce tronçon. En WebGPU, une image dépasse le seuil d'un millième de seconde au processeur ralenti quatre fois.**
+**Les moyennes tiennent partout avec une large marge. Le mode de repli, WebGL 2, tient tout le budget sur ce tronçon. En WebGPU, une image isolée dépasse le seuil à la sortie du tunnel du Moyeu, dans quatre passages sur cinq (34 à 62 ms) : voir la fin de cette page.**
 
 Passages retenus :
 
@@ -32,6 +32,15 @@ La première série a fait les six passages d'affilée. Pendant ses trois passag
 
 La seconde série a refait ces deux passages, machine tranquille, avec l'application telle que validée ensuite (poussière d'étoiles de la Voie lactée comprise), plus un passage WebGL 2 en `4k` pour voir ce que coûte cette poussière. Ce sont eux que le tableau retient pour ces trois lignes. Le passage WebGL 2 de la seconde série est marqué pollué par le banc (une pointe de charge à 52 %) ; il est dans le budget malgré cela.
 
-**Établi** : l'image de 61,8 ms en `4k` WebGPU n'a pas reparu machine tranquille. La poussière d'étoiles ne coûte rien de mesurable : les moyennes en `4k` sont plus hautes après qu'avant, dans les deux modes.
+**Établi alors, et démenti depuis (voir plus bas)** : l'image de 61,8 ms en `4k` WebGPU n'a pas reparu dans ce passage-là. La poussière d'étoiles ne coûte rien de mesurable : les moyennes en `4k` sont plus hautes après qu'avant, dans les deux modes.
 
 **Pas établi** : l'origine de l'image de 34,1 ms en `cpu4` WebGPU. Elle tombe au même enchaînement que dans la première série, à la sortie du tunnel du Moyeu vers le bouclier d'eau ; un seul passage ne dit pas si elle revient à chaque fois. La baisse en `cpu4` WebGPU relevée au début de l'étape (`p3-fluidite.md`) reste sans explication : 158 images par seconde en WebGPU contre 200 en WebGL 2.
+
+## Après les corrections d'image (D120)
+
+Un seul passage, WebGPU en `4k`, même tronçon, machine tranquille (9 % d'autre charge en moyenne, 16 % au plus), pour voir ce que coûtent la découpe de la tranche et l'ombre du cône ajoutées au rendu.
+
+- **Moyenne : 470 images par seconde**, dans la fourchette des passages d'avant (469 et 506) : ces ajouts ne coûtent rien de mesurable.
+- **Pire image : 42,8 ms, vers le bouclier d'eau, pour un seuil de 25.**
+
+Cette image longue dément la conclusion de la seconde série. En WebGPU, elle est apparue au même enchaînement, la sortie du tunnel du Moyeu vers le bouclier d'eau, dans quatre passages sur cinq : 61,8 et 42,8 ms en `4k`, 40,7 et 34,1 ms en `cpu4` ; un seul passage `4k` ne l'a pas eue (15,3 ms). Elle ne tient donc pas à la charge de la machine. **Elle est réelle, intermittente, propre à WebGPU sur ce tronçon, et sa cause n'est pas cherchée.** WebGL 2 ne l'a montrée dans aucun de ses quatre passages.
