@@ -6,6 +6,7 @@ import { incandescent } from './incandescent.ts';
 import { net } from './net.ts';
 import { ridges } from './ridges.ts';
 import { veil } from './veil.ts';
+import { strands } from './strands.ts';
 
 export const PATTERNS: readonly AnyPattern[] = [
   grain,
@@ -14,6 +15,7 @@ export const PATTERNS: readonly AnyPattern[] = [
   net,
   ridges,
   veil,
+  strands,
 ];
 
 export const patternOf = (type: string): AnyPattern => {

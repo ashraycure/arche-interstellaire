@@ -1,0 +1,30 @@
+# Choix de dessin de la paroi en coupe (fiche docs/projet/briefs/2.4-pieces/corps.md, sections 4 à 8 et 20 ; raisons dans choix-c2.md).
+# Les épaisseurs, les diamètres, les nombres de rangs et de fibres viennent des paramètres. Ce qui suit, aucun document ne le donne.
+
+plan_de_coupe: 0.12            # écart du plan de coupe à l'axe des torons, en part de leur diamètre : tous les rangs montrent alors du bois, et un sur deux son canal
+pellicule: 0.15                # m, latex noir au fond de l'océan : « sans épaisseur » dans la documentation, un trait ici
+
+# Le bloc à trois faces, posé contre la tranche ouest du secteur ouvert
+bloc_position: 0.2             # où, en part de la demi-longueur du corps vers la proue ; ramené au milieu de deux passerelles
+bloc_torons: 10                # torons d'un rang, le long de l'axe : 45 m
+bloc_avant_peigne: 2           # torons en long entre la tranche et le peigne
+bloc_apres_peigne: 1           # de même entre le peigne et le bord de la couche la plus courte
+bloc_recul: 1                  # recul d'une couche sur la précédente, en diamètres de toron : une bande en long y montre un toron entier
+bloc_place: 2                  # le bloc paraît quand le secteur ouvert est plus large que lui, tant de fois
+depassement: 0.9               # part du recul qu'atteint le plus long des torons tronqués
+
+# Le toron
+pas_helice: 4                  # pas de la torsion, en diamètres : de 3 à 5 pour un câble ; sens inversé d'un rang à l'autre
+facettes_fibre: 3              # mailles en travers d'une fibre, en qualité « haut »
+segments_helice: 12            # segments par tour d'hélice
+
+# Le peigne : murs doubles, conduites entre les deux, galerie au milieu
+galerie: 2                     # m, largeur de la galerie (registre paroi-l04)
+tole_dehors: 0.25              # m, paroi de carbone du côté des torons
+tole_dedans: 0.12              # m, paroi du côté de la galerie
+plancher: 0.1                  # m
+conduite_eau: 0.25             # m, rayon
+conduite_optique: 0.1          # m, rayon
+hublots_rangees: 6             # fenêtres par niveau et par côté, depuis la face coupée
+boucle: 2                      # longueur des boucles au bout d'un toron, en diamètres de fibre
+selle_rayon: 0.16              # m, rayon de la selle d'un cavalier

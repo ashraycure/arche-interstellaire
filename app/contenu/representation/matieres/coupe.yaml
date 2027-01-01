@@ -1,4 +1,13 @@
 # Matières de la paroi en coupe. Format et règles : LISEZMOI.md de ce dossier.
+# Couleurs tirées des schémas de l'auteur pour le bois (#CC6600, #D08B00), l'eau (#BBE0E3) et le liseré vivant (#99CC00), assombries : ce sont
+# des couleurs de dessin. Le reste est un choix du projet.
 matieres:
-  - {id: hull-cut, couleur: "#8a5a1e", rugosite: 0.9, metal: 0, eclairage: exterieur}
+  # Blanche : la teinte du bois vient des sommets, plus sombre vu en bout que vu en long, comme tout bois.
+  - {id: hull-cut, couleur: "#ffffff", rugosite: 0.85, metal: 0, eclairage: exterieur, motif: {type: torons, periode: {taille: "{toron.diametre}", etendue: "{corps.longueur}"}, diametre: "{toron.diametre}", canal: "{toron.diametre_canal}", latex: "#17130f", eau: "#4f8f9b", lisere: "#7fa51c"}}
   - {id: water-cut, couleur: "#0f4c66", rugosite: 0.3, metal: 0, eclairage: exterieur}
+  - {id: skin-cut, couleur: "#2a2b30", rugosite: 0.95, metal: 0, eclairage: exterieur}
+  - {id: gap-cut, couleur: "#050608", rugosite: 1, metal: 0, eclairage: exterieur}
+  - {id: comb-cut, couleur: "#5d666f", rugosite: 0.45, metal: 0.1, eclairage: exterieur}
+  - {id: strand, couleur: "#ffffff", rugosite: 0.8, metal: 0, eclairage: exterieur}
+  - {id: comb-light, couleur: "#ffffff", rugosite: 0.6, metal: 0, emission: 0.5, eclairage: exterieur}
+  - {id: cutaway-person, couleur: "#e8e4da", rugosite: 0.8, metal: 0, eclairage: exterieur}

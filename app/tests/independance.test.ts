@@ -40,6 +40,7 @@ describe('aucune cote en dur dans le modèle', () => {
     'model/parts/propulsion.ts': Object.fromEntries([9, 10, 11, 12, 13, 14, 15, 16].map((n) => [n, 'rangs d\'un repère et de son quaternion'])),
     'model/parts/link-forms.ts': { 9: 'proportion d\'une forme', 10: 'proportion d\'une forme', 12: 'facettes, proportion d\'une forme', 16: 'proportion d\'une forme', 2000: 'une vitre se pose à tant près sur la peau' },
     'model/parts/mast.ts': { 12: 'facettes au moins d\'une sphère' },
+    'model/parts/wall-block.ts': { 10: 'facettes de la silhouette', 12: 'facettes d\'une conduite ; carré de la distance des petits canaux, en pas du réseau', 20: 'facettes d\'une fenêtre ronde' },
     'model/parts/world.ts': { 10: 'facettes de la silhouette', 12: 'facettes de la silhouette', 14: 'facettes de la silhouette' },
   };
   // math.ts : constantes des générateurs pseudo-aléatoires et de la conversion des couleurs, sans rapport avec l'arche.

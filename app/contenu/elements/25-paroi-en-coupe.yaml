@@ -1,0 +1,22 @@
+# Ce que la paroi montre en coupe, corps ouvert. L'ordre des couches, l'intérieur d'un peigne et la forme des cavaliers sont des choix du projet.
+elements:
+  - id: toron
+    nom: {fr: "Les torons", en: "The ropes of wood"}
+    resume: {fr: "Les cordes de bois vivant dont toute la paroi est faite. L'eau et la lumière passent dans leur canal. L'ordre de leurs couches est une proposition : les dessins de l'auteur varient.", en: "The ropes of living wood that make up the whole wall. Water and light run through their central channel. The order of their layers is a proposal: the author's drawings vary."}
+    parametres: [toron.diametre, toron.diametre_canal, toron.nombre_fibres, paroi_perimetrique.nombre_rangs]
+  - id: epiderme
+    nom: {fr: "L'épiderme", en: "The outer skin"}
+    resume: {fr: "La peau de bitume végétal qui rend la coque étanche, au contact du vide.", en: "The skin of plant bitumen that seals the hull, in contact with the vacuum."}
+    parametres: [epiderme.epaisseur, epiderme.couleur, epiderme.temperature]
+  - id: interparoi
+    nom: {fr: "L'interparoi", en: "The gap between the walls"}
+    resume: {fr: "Le vide partiel qui sépare les deux épaisseurs d'un fond. De la vapeur d'eau y circule, à très basse pression.", en: "The partial vacuum between the two layers of an end wall. Water vapour moves through it at very low pressure."}
+    parametres: [interparoi.largeur, interparoi.pression, interparoi.temperature]
+  - id: peigne
+    nom: {fr: "Les peignes", en: "The combs"}
+    resume: {fr: "Des murs creux de carbone en travers des torons, qui leur amènent l'eau et la lumière et où passent les techniciens. Leur intérieur est une proposition : l'auteur ne l'a pas dessiné.", en: "Hollow carbon walls set across the ropes. They bring them water and light, and technicians walk inside. Their interior is a proposal: the author has not drawn it."}
+    parametres: [peigne.espacement_perimetrique, peigne.espacement_radial, peigne.nombre_perimetrique]
+  - id: cavalier
+    nom: {fr: "Les cavaliers", en: "The saddles"}
+    resume: {fr: "Les dents d'un peigne, autour desquelles les fibres d'un toron font demi-tour. Leur forme est une proposition : l'auteur tient cet accrochage pour non résolu.", en: "The teeth of a comb, around which the fibres of a rope turn back. Their shape is a proposal: the author considers this fastening unsolved."}
+    parametres: [peigne.cavaliers_par_toron]

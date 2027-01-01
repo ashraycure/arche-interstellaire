@@ -180,7 +180,7 @@ Après tout changement : `node outils/vues-rendu.mjs --dossier <dossier> --piece
 | Groupe | Modèle, `src/model/parts/` | Vues, `src/render/dev/views/` | Autres fichiers du groupe |
 |---|---|---|---|
 | `corps` : coque, fonds, col, paroi axiale, passerelles | `hull.ts` | `body.ts` | |
-| `coupe` : paroi en coupe | `cutaway.ts` | `cutaway.ts` | |
+| `coupe` : paroi en coupe | `cutaway.ts`, `wall-layers.ts`, `wall-block.ts` | `cutaway.ts` | `patterns/strands.ts` |
 | `liaisons` : quais, navettes, station, émetteur | `links.ts` | `links.ts` | |
 | `propulsion` : corolle, moteurs, haubans | `propulsion.ts` | `propulsion.ts` | `src/model/petal-paving.ts`, `patterns/hexagons.ts` |
 | `mat` : mât, palier, sphère des métaux | `mast.ts` | `mast.ts` | |

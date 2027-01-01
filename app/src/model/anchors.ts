@@ -65,11 +65,19 @@ export function createAnchors({ nomenclature }: Dataset, { size, parameters, cel
   const town = cells.find((c) => c.nature === 'ville');
   const sliceRadius = (size.wallInnerRadius + R) / 2;
 
+  /** Corps ouvert seulement : milieu d'une pièce du bloc de paroi, et points des deux tranches (x, r). */
+  const block = (part: string): AnchorCandidate => ({ kind: 'instance', part, frame: 'body', share: 0 });
+  const onSlices = (part: string, points: readonly (readonly [number, number])[]): AnchorCandidate[] => points.flatMap(([x, r]) => [0, 1 / 2].map((share): AnchorCandidate => ({ kind: 'instance', part, frame: 'body', share, at: [x, -r, LIFT] })));
+  const capGap = capRadii.flatMap((r) => both((capOuterAt(r).x + capAirAt(r).x) / 2).map((x) => [x, r] as const));
+
   /** Éléments dont le milieu des exemplaires ne dirait rien : surfaces autour de l'axe, sol, toiles. */
   const special: Readonly<Record<string, () => readonly AnchorCandidate[]>> = {
     arche: () => hull, corps: () => [...hull, ...onTiles],
     paroi: () => [...[0, L / 2, -L / 2].flatMap((x) => [-1, 1].map((side) => ring('hull-slices', x, (s) => (s.opening.width > 0 ? sliceRadius : NaN), false, (s) => s.opening.longitude + side * s.opening.width / 2))), ...hull],
     paroi_perimetrique: () => hull,
+    toron: () => [block('block-strands'), ...onSlices('hull-slices', [0, L / 2, -L / 2].map((x) => [x, sliceRadius]))],
+    epiderme: () => [block('block-skin'), ...onSlices('skin-slices', [0, L / 2, -L / 2].map((x) => [x, R]))],
+    interparoi: () => onSlices('gap-slices', capGap), peigne: () => [block('block-comb'), ...onSlices('comb-slices', capGap)], cavalier: () => [block('block-riders')],
     paroi_radiale: () => capRadii.flatMap((r) => both(capOuterAt(r).x + LIFT).map((x) => ring('caps-outer', x, r))),
     voile_ciel: () => capRadii.flatMap((r) => both(capAirAt(r).x - LIFT).map((x) => ring('sky-veil', x, r))),
     paroi_axiale: () => both((size.sourceHalf + size.neckHalf) / 2).map((x) => ring('column-air', x, size.neckAirRadius + LIFT)),
