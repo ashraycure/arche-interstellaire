@@ -26,6 +26,8 @@ export const stepWait = (step: Step, language: Language, settings: PlaybackSetti
 
 /** Ce que l'habillage peut montrer. */
 export interface PlaybackView {
+  /** Étape dont parle le reste ; -1 au tout début. Une image peut montrer déjà la suivante. */
+  readonly step: number;
   readonly playing: boolean;
   /** Le compte à rebours de l'étape est commencé. */
   readonly waiting: boolean;
@@ -33,6 +35,8 @@ export interface PlaybackView {
   readonly held: boolean;
   /** Attente totale sur l'étape, et temps déjà passé, en secondes. */
   readonly wait: number; readonly spent: number;
+  /** Part faite de l'étape, de 0 à 1, pour la frise : ne recule jamais tant qu'on y reste, et ne vaut 1 qu'à la fin. */
+  readonly filled: number;
   /** Arrêtée à la dernière étape : relancer reprend au début. */
   readonly ended: boolean;
 }
@@ -48,27 +52,30 @@ export interface Situation {
 }
 
 export function createAutoplay(count: number, playing = true) {
-  let step = -1, waiting = false, held = false, wait = 0, spent = 0, ended = false;
-  const rewind = (): void => { spent = 0; waiting = false; held = false; };
-  const pause = (): void => { playing = false; rewind(); };
+  let step = -1, waiting = false, held = false, wait = 0, spent = 0, filled = 0, ended = false;
+  const suspend = (): void => { waiting = false; held = false; };
+  /** Le temps déjà passé sur l'étape reste acquis : la reprise continue d'où l'on en était. */
+  const pause = (): void => { playing = false; suspend(); };
   const play = (): void => { playing = true; ended = false; };
   return {
-    get playing() { return playing; }, get waiting() { return waiting; }, get held() { return held; },
-    get wait() { return wait; }, get spent() { return spent; }, get ended() { return ended; },
+    get step() { return step; }, get playing() { return playing; }, get waiting() { return waiting; }, get held() { return held; },
+    get wait() { return wait; }, get spent() { return spent; }, get filled() { return filled; }, get ended() { return ended; },
     play, pause,
     toggle(): void { if (playing) pause(); else play(); },
     /** Avance de `seconds` secondes. Vrai quand il est temps d'aller à l'étape suivante : à l'appelant de la demander. */
     update(seconds: number, now: Situation): boolean {
-      if (now.step !== step) { step = now.step; ended = false; rewind(); }
+      if (now.step !== step) { step = now.step; ended = false; spent = 0; filled = 0; suspend(); }
       if (!playing) return false;
-      if (!now.arrived) { rewind(); return false; }
+      if (!now.arrived) { suspend(); return false; }
       // Arrivée au bout : rien ne suit, la lecture s'arrête d'elle-même.
-      if (step >= count - 1) { pause(); ended = true; return false; }
+      if (step >= count - 1) { pause(); ended = true; filled = 1; return false; }
       waiting = true; held = now.reading; wait = now.wait;
       if (held) return false;
       spent += seconds;
+      // Un changement de langue ou de rythme allonge l'attente : la part faite attend alors d'être rattrapée.
+      filled = Math.max(filled, Math.min(1, spent / wait));
       if (spent < wait) return false;
-      rewind();
+      suspend();
       return true;
     },
   } satisfies PlaybackView & Record<string, unknown>;

@@ -542,15 +542,34 @@ describe('lecture automatique', () => {
     expect([auto.playing, auto.held, auto.spent]).toEqual([true, true, 1]);
     expect(run(auto, 1, at(0))).toBe(true);
   });
-  it('en pause, ne repart que si on le demande, et recompte alors tout le temps de lecture', () => {
+  it('en pause, ne repart que si on le demande, et reprend alors où elle en était', () => {
     const auto = createAutoplay(3);
     run(auto, 1.5, at(0)); auto.pause();
     expect(run(auto, 60, at(0))).toBe(false);
     expect(run(auto, 60, at(1))).toBe(false);
     auto.toggle();
     expect(run(auto, 1.75, at(1))).toBe(false);
+    auto.pause(); expect(run(auto, 60, at(1))).toBe(false); auto.play();
     expect(run(auto, 0.25, at(1))).toBe(true);
     expect(createAutoplay(3, false).playing).toBe(false);
+  });
+  it('remplit le trait de l\'étape une seule fois, dans un seul sens, quoi qu\'il arrive en chemin', () => {
+    const auto = createAutoplay(3), seen: number[] = [], play = (seconds: number, now: ReturnType<typeof at>): boolean => { let done = false; for (let t = 0; t < seconds - 1e-9 && !done; t += 0.05) { done = auto.update(0.05, now); seen.push(auto.filled); } return done; };
+    play(3, at(0, { arrived: false, wait: 4 })); expect(auto.filled).toBe(0);
+    play(1, at(0, { wait: 4 })); expect(auto.filled).toBeCloseTo(0.25);
+    play(2, at(0, { wait: 4, reading: true }));
+    auto.pause(); play(2, at(0, { wait: 4 })); auto.play();
+    play(1, at(0, { arrived: false, wait: 4 })); // retour au cadrage
+    play(1, at(0, { wait: 4 })); play(0.5, at(0, { wait: 8 })); // une langue plus longue à lire
+    expect(play(60, at(0, { wait: 8 }))).toBe(true);
+    for (let i = 1; i < seen.length; i++) expect(seen[i]).toBeGreaterThanOrEqual(seen[i - 1]);
+    expect(seen.filter((v) => v === 1)).toHaveLength(1);
+    expect(seen[seen.length - 1]).toBe(1);
+    expect(auto.step).toBe(0); // l'image qui montre déjà l'étape suivante ne prend pas ce plein pour elle
+    auto.update(0.05, at(1, { arrived: false })); expect([auto.step, auto.filled]).toEqual([1, 0]);
+    auto.update(0.05, at(0)); expect(auto.filled).toBeLessThan(0.05);
+    auto.update(0.05, at(2, { arrived: false })); expect(auto.filled).toBe(0);
+    auto.update(0.05, at(2)); expect([auto.ended, auto.filled]).toEqual([true, 1]);
   });
   it('s\'arrête à la dernière étape', () => {
     const auto = createAutoplay(2);

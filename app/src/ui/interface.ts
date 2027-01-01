@@ -114,6 +114,8 @@ export interface Interface {
 const LABELS_KEY = 'arche.etiquettes', PANEL_KEY = 'arche.panneau';
 /** Patience avant d'éteindre ce qui n'est plus survolé (ms) : passer d'une ligne à l'autre d'un mot, ou d'un triangle à l'autre d'une pièce, ne fait pas clignoter. */
 const LINGER = 180;
+/** Crans du remplissage d'une étape. */
+const FINE = 400;
 
 export function createInterface({ data, root, actions, qualities, start, preferences, playback, represented, bearing, sources, info }: InterfaceOptions): Interface {
   const { steps, chapters, pointsOfInterest: points, interface: texts } = data.content, parents = new Map(data.nomenclature.map((e) => [e.id, e.parent]));
@@ -244,7 +246,8 @@ export function createInterface({ data, root, actions, qualities, start, prefere
   // ─── Frise ────────────────────────────────────────────────────────────────────────────────────────────────────
   // Construite une fois par langue : au départ d'une transition, l'image n'attend que quelques classes à changer.
   let marks: { readonly previous: HTMLButtonElement; readonly play: HTMLButtonElement; readonly next: HTMLButtonElement; readonly pace: HTMLButtonElement; readonly left: HTMLElement; readonly ticks: readonly HTMLButtonElement[]; readonly chapters: readonly (readonly [HTMLElement, string])[] } | null = null;
-  const gauge = h('i', { class: 'gauge' });
+  // Remplissage de l'étape en cours, sur la frise et sur la ligne de la vue dégagée.
+  const gauge = h('i', { class: 'gauge' }), thin = h('i', { class: 'gauge' });
   function drawBar(): void {
     const tool = (name: IconName, key: string, action: () => void, keys: string, more = ''): HTMLButtonElement => button(icon(name), action, { class: `square ${more}`, 'aria-label': t(key), title: `${t(key)} (${keys})`, 'data-tool': key });
     const ticks = steps.map((step, i) => button(h('i'), () => actions.goToStep(i), { class: 'tick', 'aria-label': `${i + 1}. ${of(step.title)}`, 'data-tip': of(step.title), 'data-tool': `step-${i}` }));
@@ -268,7 +271,7 @@ export function createInterface({ data, root, actions, qualities, start, prefere
     marks.previous.disabled = here <= 0; marks.next.disabled = here >= steps.length - 1;
     marks.ticks.forEach((tick, i) => { const mark = markOf(i, here); tick.classList.toggle('past', mark === 'past'); if (mark === 'now') tick.setAttribute('aria-current', 'step'); else tick.removeAttribute('aria-current'); progress.children[i].className = mark; });
     for (const [item, chapter] of marks.chapters) item.classList.toggle('current', chapter === steps[here].chapter);
-    marks.ticks[here].append(gauge);
+    marks.ticks[here].append(gauge); progress.children[here].append(thin);
   }
   function drawPace(): void {
     if (!marks) return;
@@ -278,7 +281,7 @@ export function createInterface({ data, root, actions, qualities, start, prefere
   function setPace(pace: Pace): void { chosen.pace = pace; actions.setPace(pace); drawPace(); if (menu === 'settings') drawMenu(); }
 
   // ─── Lecture automatique ──────────────────────────────────────────────────────────────────────────────────────
-  let over = false, told = '', counted = -1, countdown: Animation | null = null, total = -1;
+  let over = false, told = '', counted = -1, filled = -1;
   card.addEventListener('pointerenter', (event) => { over = event.pointerType === 'mouse'; });
   card.addEventListener('pointerleave', () => { over = false; });
   function showPlayback(): void {
@@ -291,16 +294,12 @@ export function createInterface({ data, root, actions, qualities, start, prefere
       const name = t(playing ? 'lecture.pause' : ended ? 'lecture.revoir' : 'lecture.lancer');
       marks.play.setAttribute('aria-label', name); marks.play.title = `${name} (${t('clavier.touche.lecture')})`;
     }
-    // Le texte ne change qu'une fois par seconde, et le navigateur anime la jauge seul : rien à écrire à chaque image.
+    // Le texte ne change qu'une fois par seconde, pour ne rien écrire à chaque image.
     const left = !playing ? -2 : waiting ? held ? -3 : Math.ceil(wait - spent) : -4;
     if (left !== counted) { counted = left; setText(marks.left, left === -2 ? t(ended ? 'lecture.fin' : 'lecture.pause_etat') : left === -3 ? t('lecture.retenue') : left === -4 ? t('lecture.trajet') : t('lecture.suite', { secondes: left })); }
-    if (!waiting) { if (countdown) { countdown.cancel(); countdown = null; } return; }
-    if (!countdown || total !== wait) {
-      countdown?.cancel(); total = wait;
-      countdown = gauge.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: wait * 1000, fill: 'both' });
-      countdown.currentTime = spent * 1000;
-    }
-    if (held !== (countdown.playState === 'paused')) { if (held) countdown.pause(); else countdown.play(); }
+    // Le trait ne se remplit que dans un sens. On n'écrit que lorsqu'il gagne au moins une fraction de pixel.
+    const part = playback.step === shown.step ? Math.floor(playback.filled * FINE) / FINE : 0;
+    if (part !== filled) { filled = part; gauge.style.transform = thin.style.transform = `scaleX(${part})`; }
   }
 
   // ─── Menu ─────────────────────────────────────────────────────────────────────────────────────────────────────
