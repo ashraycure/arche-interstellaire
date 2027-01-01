@@ -478,6 +478,9 @@ Passages exacts de l'auteur sur lesquels s'appuie la documentation. « image » 
 
 - **fs-490833-005** : « Là je crois pouvoir proposer un truc vachement plus mignon : l'Arche serait d'abord embryonnaire. »
 - **fs-490833-006** : « Au départ j'étais partie d'une Arche-tube et la croissance commençait d'un bout pour finir par l'autre (méthode du tas de bois), à R=cte. »
+- **fs-490833-007** : « Cela supposait de réaliser un anneau transparent remplis d'eau et de nutriment »
+- **fs-490833-008** : « de diamètre correspondant à la taille finale (qq km) »
+- **fs-490833-009** : « la croissance des parois, mètre par mètre. Un genre d'extrusion à l'envers de matériau vivant sous l'effet de l'énergie solaire. »
 - **fs-490833-010** : « La forme en diabolo est nettement plus complexe à "extruder". »
 - **fs-490833-012** : « il y a quand même la question de réaliser une superstructure de 60 km de périmètre »
 - **fs-490833-013** : « Ce serait d'abord une petite chose flottant entre deux eaux dans un tube à essai. »

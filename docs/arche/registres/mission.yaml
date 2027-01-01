@@ -228,7 +228,14 @@ questions:
     sources: [t56998013-014, t56998013-015, pdf-t43183187-01-022]
     reponse: "Avec un vol libre, en quatre phases comme vers Epsilon Eridani : 937 ans, dont environ 335 moteurs éteints. Choix du projet, à dire comme tel ; l'auteur n'a pas de vol libre vers Proxima."
     date_reponse: "2027-01-01"
-
+  - id: mission-q07
+    question: "Faut-il garder le voyage vers Proxima, dont la poussée dépasse de 47 % celle du voyage vers Epsilon Eridani ?"
+    elements: [trajet, mat, cables]
+    pourquoi: "Le mât tient au calcul avec une marge de 1,7 au lieu de 2,4 ; les haubans de la corolle sont à épaissir d'un quart."
+    pour: projet
+    options: ["garder ce voyage", "limiter la poussée"]
+    reponse: "On le garde ; le vaisseau a les haubans les plus épais, 3,2 m, pour les deux voyages."
+    date_reponse: "2027-01-01"
 lacunes:
   - id: mission-l01
     manque: Aucune date de départ, seulement des ordres de grandeur en siècles.

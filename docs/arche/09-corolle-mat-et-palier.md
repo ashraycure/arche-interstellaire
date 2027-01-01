@@ -182,7 +182,7 @@ Les efforts, calculés par le projet pour la poussée du départ, sont les suiva
 
 - traction totale dans les haubans : 40 GN [D cables.haubans_corolle_tension] ;
 - section totale de câble : 66 m², sous la contrainte de 600 MPa choisie par l'auteur [D cables.haubans_corolle_section] [S cables.contrainte] ;
-- soit douze faisceaux d'environ 2,6 m de diamètre [D cables.haubans_corolle_diametre].
+- soit douze faisceaux d'environ 2,6 m de diamètre [D cables.haubans_corolle_diametre]. Le voyage vers Proxima en demande 3,2 m [D cables.haubans_corolle_diametre_proxima] ; le projet dessine cette valeur pour les deux voyages [E mission-q07].
 
 À l'échelle de l'arche, ces câbles sont invisibles de loin ; à l'écran, il faut leur donner une épaisseur minimale.
 
@@ -243,7 +243,7 @@ Le dispositif existe des deux côtés, poupe et proue [S t33552735-053]. En fonc
 
 ### Où est-il ?
 
-Les plans de 2015 à 2026 croisent les deux fuseaux au centre du corps, là où les coupes antérieures légendent « palier central (centre de poussée) » [D palier.emplacement]. Le projet place donc le palier à cet endroit.
+Les plans de 2015 à 2026 croisent les deux fuseaux au centre du corps, là où les coupes antérieures légendent « palier central (centre de poussée) » [D palier.emplacement]. Le projet place donc le palier à cet endroit [E propulsion-q09].
 
 Un doute sérieux demeure. En septembre 2013, l'auteur s'aperçoit que la poussée doit s'appliquer au centre de gravité de **toute** l'arche, et que les masses de carburant déplacent ce point vers l'avant [S fs-4595086-001, fs-4595086-002]. Il place alors le palier 7300 m devant le milieu du corps [S fs-4595086-020], puis, le lendemain, à la proue, au bout d'un mât unique : tirée par l'avant, l'arche est toujours stable [S fs-4595978-002, fs-4595978-005]. En 2015, les deux fuseaux reviennent sans explication.
 
@@ -310,7 +310,7 @@ Un schéma dit autre chose : « moteurs désassemblés et réassemblés en proue
 
 ### Comment le projet l'anime
 
-Le mouvement exact n'est décrit nulle part. Le projet propose celui d'un parapluie qui se retourne [E propulsion-l06] :
+Le mouvement exact n'est décrit nulle part. Le projet retient celui d'un parapluie qui se retourne [E propulsion-q10, propulsion-l06] :
 
 1. Les moteurs s'éteignent. Les pétales passent du blanc au rouge sombre, puis au gris.
 2. Les haubans d'un pétale se détachent de la pointe arrière et sont repris par la pointe avant.

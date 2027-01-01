@@ -265,6 +265,22 @@ questions:
     sources: [pdf-t43183187-01-247, t14646181-019, fs-5744621-023]
     reponse: "Blanche en vue réaliste, rouge dans les vues schématiques."
     date_reponse: "2027-01-01"
+  - id: propulsion-q09
+    question: "Où dessiner le palier ?"
+    elements: [palier]
+    pourquoi: "Au centre du corps sur les plans depuis 2015, alors que le centre de gravité est bien plus en avant (propulsion-c13)."
+    pour: projet
+    options: ["au centre du corps", "à l'avant, comme en 2013"]
+    reponse: "Au centre du corps, comme dessiné ; l'objection de 2013 est expliquée dans la fiche."
+    date_reponse: "2027-01-01"
+  - id: propulsion-q10
+    question: "Comment animer le passage de la corolle à la proue ?"
+    elements: [corolle]
+    pourquoi: "L'auteur donne le début et la fin, pas le mouvement (propulsion-l06, propulsion-c07)."
+    pour: projet
+    options: ["parapluie qui se retourne", "démontage et remontage", "fondu sans mouvement"]
+    reponse: "Comme un parapluie qui se retourne : les pétales glissent le long du corps en pivotant."
+    date_reponse: "2027-01-01"
 lacunes:
   - id: propulsion-l01
     manque: "Le tracé des haubans de la corolle actuelle : nombre de brins, points d'attache, passage au travers du cône arrière du bouclier d'eau."

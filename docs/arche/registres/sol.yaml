@@ -156,7 +156,7 @@ questions:
   - id: sol-q01
     question: "Le sud de la carte est-il bien du côté de la corolle, et l'arche tourne-t-elle vers l'est ?"
     elements: [sol, corps]
-    pourquoi: "Fixe la main de tout le modèle : une erreur mettrait la carte en miroir ou à l'envers par rapport au vaisseau. Sans réponse, on suit la déduction tirée de la vue de trois quarts, qu'un récit confirme."
+    pourquoi: "Fixe de quel côté du vaisseau se trouve le nord de la carte. La rotation vers l'est se lit sur la section de 2020 et ne dépend pas de ce choix ; la carte elle-même ne changerait pas. Sans réponse, on suit la déduction tirée de la vue de trois quarts, qu'un récit confirme."
     pour: auteur
     options: ["sud à la corolle, rotation vers l'est (déduit)", "nord à la corolle"]
   - id: sol-q02
@@ -202,6 +202,14 @@ questions:
     pour: projet
     options: ["voûtes, et océan sous les plates-formes", "gorges ouvertes jusqu'en haut", "rien de visible"]
     reponse: "Voûtes de 60 m sur 40 pour le fleuve et les cabines ; l'océan communique sous les plates-formes ; la ville et les îlots restent dans leur compartiment."
+    date_reponse: "2027-01-01"
+  - id: sol-q08
+    question: "En attendant l'auteur, de quel côté du vaisseau placer le sud de la carte ?"
+    elements: [sol, corps]
+    pourquoi: "L'auteur ne le dit pas (sol-q01). La carte ne change pas ; seuls ses deux bouts s'échangent par rapport au vaisseau."
+    pour: projet
+    options: ["côté corolle", "côté proue"]
+    reponse: "Côté corolle."
     date_reponse: "2027-01-01"
 lacunes:
   - id: sol-l01

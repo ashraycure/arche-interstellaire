@@ -162,6 +162,14 @@ questions:
     sources: [t56979229-009, t31422179-003]
     reponse: "Oui, une vue infrarouge parmi les calques de données."
     date_reponse: "2027-01-01"
+  - id: energie-q07
+    question: "Quelle température de surface montrer dans la vue infrarouge et le simulateur ?"
+    elements: [evacuation_chaleur, epiderme]
+    pourquoi: "200 GW à 15 °C ne tombe juste qu'en comptant les deux bouts du corps (energie-c02)."
+    pour: projet
+    options: ["15 °C, avec l'écart affiché", "52 °C, valeur recalculée pour le cylindre seul"]
+    reponse: "52 °C, valeur recalculée ; les 15 °C restent cités comme la valeur de l'auteur."
+    date_reponse: "2027-01-01"
 lacunes:
   - id: energie-l01
     manque: "Les centrales n'ont aucun dessin : ni orientation, ni position le long de l'axe, ni attache, ni câbles vers le fuseau solaire."
@@ -184,7 +192,7 @@ lacunes:
     manque: "Le bilan thermique n'est jamais bouclé : débit d'eau, puissance de pompage et température de surface ne sont pas donnés ensemble."
     elements: [evacuation_chaleur]
     effet: genant
-    proposition: "Le simulateur montre le calcul, surface, température et puissance, et laisse voir l'écart au lieu de le masquer."
+    proposition: "Le simulateur part de 52 °C pour le cylindre seul (energie-q07), montre le calcul, et rappelle les 15 °C de l'auteur."
   - id: energie-l05
     manque: "Structure de la chemise d'eau : parois, cloisons, éclairage, circulation, raccord avec les bouts du Moyeu."
     elements: [chemise_eau]

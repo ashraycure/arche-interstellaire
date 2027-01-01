@@ -75,7 +75,7 @@ Cette contrainte suffit à retrouver des cotes que le plan ne donne pas. La jupe
 
 ### Longueur hors tout : une cote qui ne correspond plus au dessin
 
-Les plans de 2013 à 2026 portent tous une « longueur hors tout » de 18 000 m [S arche.longueur_hors_tout]. Le dessin dit autre chose. Avec l'échelle du corps, l'arche de 2019 mesure 25 000 m d'une pointe du mât à l'autre [D arche.longueur_tracee]. Les cotes écrites sur ce même plan suffisent d'ailleurs à dépasser 18 000 m : la corolle, le corps et la glace occupent à eux seuls 5200 + 10 000 + 5100 = 20 300 m [D arche.longueur_tracee, arche.position_bord_corolle].
+Les plans de 2013 à 2026 portent tous une « longueur hors tout » de 18 000 m [S arche.longueur_hors_tout]. Le dessin dit autre chose. Avec l'échelle du corps, l'arche de 2019 mesure 25 000 m d'une pointe du mât à l'autre [D arche.longueur_tracee]. Les cotes écrites sur ce même plan suffisent d'ailleurs à dépasser 18 000 m : la corolle, le corps et la glace occupent à eux seuls 5200 + 10 000 + 5100 = 20 300 m [D arche.longueur_tracee, arche.position_bord_corolle]. Le projet dessine 25 000 m [E geometrie-q09].
 
 L'explication probable est un oubli. En septembre 2013, l'auteur avait réduit le mât à un seul fuseau de 18 km, qui s'arrêtait juste devant le corps [S fs-4595978-010]. Le mât avant et le long bouclier de glace sont revenus dès 2015, mais pas la cote. Le projet dessine 25 000 m et conserve les 18 000 m comme valeur écrite de l'auteur [E geometrie-c01]. La question reste ouverte pour lui [E geometrie-q01].
 
@@ -252,7 +252,7 @@ Conséquence utile aux circuits : comme la pesanteur s'annule sur l'axe, faire m
 
 ### Sens de rotation
 
-Vu de la poupe en regardant vers la proue, le corps tourne dans le sens inverse des aiguilles d'une montre ; pour un habitant, le sol avance vers l'est [D corps.sens_rotation]. L'auteur ne l'a pas écrit. Ses coupes portent toutes une flèche dans ce sens, sans préciser de quel bout on regarde ; la carte de l'intérieur et le schéma climatique de 2020 ont permis de choisir. La question lui reste posée : une erreur mettrait toute la carte en miroir [E geometrie-q02].
+Vu de la poupe en regardant vers la proue, le corps tourne dans le sens inverse des aiguilles d'une montre ; pour un habitant, le sol avance vers l'est [D corps.sens_rotation]. L'auteur ne l'a pas écrit. Ses coupes portent toutes une flèche dans ce sens, sans préciser de quel bout on regarde ; la carte de l'intérieur et le schéma climatique de 2020 ont permis de choisir. La rotation vers l'est se lit directement sur la section ; le bout d'où l'on regarde est supposé, et la question lui reste posée [E geometrie-q02].
 
 ### Ce qui tourne et ce qui ne tourne pas
 

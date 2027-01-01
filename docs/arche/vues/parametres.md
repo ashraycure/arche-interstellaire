@@ -483,6 +483,8 @@ Tiré de `docs/arche/parametres/`. Marques : ~ arrondi, ≈ ordre de grandeur, �
 | masse des deux fuseaux (`mat.masse`) | 0,13 Gt | déduit | actuel | 2013-03 | t33552735-005, t33552735-013 | 0,52 Gt (2013-03) |
 | poussée qu'un tube supporte avant de flamber (`mat.resistance_poutre`) | 4,7 GN | déduit | actuel | 2013-03 | t33552735-011, t33552735-015 | 10 GN (2013-03) |
 | poussée portée par chaque tube aujourd'hui, au plus fort (`mat.poussee_par_poutre`) — A1 | 1,96 GN | déduit | actuel | 2026-05 | t74653641-045, t33552735-017 | 6,5 GN (2013-03) |
+| poussée portée par chaque tube dans le voyage vers Proxima, au plus fort (`mat.poussee_par_poutre_proxima`) — A1, voyage vers Proxima | 2,83 GN | déduit | actuel | 2026-05 | t74653641-045, t33552735-017 |  |
+| diamètre de chaque faisceau de haubans de la corolle pour le voyage vers Proxima (`cables.haubans_corolle_diametre_proxima`) — voyage vers Proxima | 3,2 m | déduit | actuel | 2026-05 | t74653641-045 |  |
 | maintien des douze tubes (`mat.colliers`) | colliers de section carrée sur chaque tube, traversés par un faisceau de câbles qui les relie entre eux, répétés sur toute la longueur | sourcé | actuel | 2015-09 | pdf-t43183187-01-245, pdf-t43183187-01-246, sp-1173-024, sp-1173-020, t16839090-001 | rotule au milieu de chaque fuseau (2005-11) |
 | nombre de cerclages de câbles par fuseau (`mat.nombre_colliers`) | 11 | extrapolé | actuel | 2008-03 | sp-1173-024 |  |
 | rôle et type du palier central (`palier.principe`) | palier magnétique supraconducteur, à géométrie sphérique (rotule), qui passe la poussée du mât fixe au corps tournant sans frottement | sourcé | actuel | 2013-06 | fs-4537064-048, t33552735-022, t33552735-063, sp-692-013, t33552735-021 | un palier de chaque côté, au bout du moyeu (2005-11) ; 3 x 2 paliers annulaires de plusieurs centaines de mètres, au niveau des brides (2006-05) ; un point de poussée unique au barycentre (2006-06) |
@@ -639,6 +641,7 @@ Tiré de `docs/arche/parametres/`. Marques : ~ arrondi, ≈ ordre de grandeur, �
 | surface du corps qui voit le ciel (`evacuation_chaleur.surface_ciel`) | ~ 314 km² | sourcé | actuel | 2015-05 | t42070447-008, t33552392-005 | 380 km² (2006-02) |
 | température du cylindre pour rayonner la seule puissance d'entretien (`evacuation_chaleur.temperature_100_gw`) — 100 GW, cylindre seul, émissivité 1 | ~ 1 °C | sourcé | actuel | 2015-05 | t42070447-010 | 6 °C (2006-02) ; 10 °C (2008-07) ; 8 °C (2012-06) |
 | température du cylindre pour rayonner toute la chaleur sans l'aide des fonds (`evacuation_chaleur.temperature_200_gw`) — 200 GW, cylindre seul, émissivité 1 | 52 °C | déduit | actuel | 2019-07 | t56979229-005, t42070447-008 |  |
+| température du corps montrée par la vue infrarouge et le simulateur (`evacuation_chaleur.temperature_affichee`) | 52 °C | extrapolé | actuel |  |  |  |
 | chaleur rayonnée par le cylindre seul à 15 °C (`evacuation_chaleur.puissance_cylindre_15`) | 122 GW | déduit | actuel | 2019-07 | t56979229-006, t42070447-008 |  |
 | longueur d'onde où l'arche rayonne le plus, moteurs éteints (`evacuation_chaleur.longueur_onde`) | ~ 10 µm | sourcé | actuel | 2012-08 | t31422179-003 |  |
 | température de l'eau à l'entrée du circuit (`evacuation_chaleur.temperature_entree`) | ~ 20 °C | sourcé | actuel | 2013-06 | t34629892-012, t16931551-008 | 45 °C (2005-07) |

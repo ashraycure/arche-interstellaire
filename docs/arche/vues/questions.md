@@ -120,7 +120,7 @@ Sources : t10503624-024, t40103934-011
 
 **Le sud de la carte est-il bien du côté de la corolle, et l'arche tourne-t-elle vers l'est ?**
 
-Fixe la main de tout le modèle : une erreur mettrait la carte en miroir ou à l'envers par rapport au vaisseau. Sans réponse, on suit la déduction tirée de la vue de trois quarts, qu'un récit confirme.
+Fixe de quel côté du vaisseau se trouve le nord de la carte. La rotation vers l'est se lit sur la section de 2020 et ne dépend pas de ce choix ; la carte elle-même ne changerait pas. Sans réponse, on suit la déduction tirée de la vue de trois quarts, qu'un récit confirme.
 
 - sud à la corolle, rotation vers l'est (déduit)
 - nord à la corolle
@@ -651,22 +651,29 @@ Choix de représentation du projet, faute d'indication de l'auteur. Ils ne l'eng
 | geometrie-q04 — Faut-il dessiner les fonds bombés des plans, qui donnent 510 km³, ou des fonds coniques, qui donnent les 610 km³ écrits ? | Fonds bombés, comme dessinés ; les 610 km³ restent affichés comme valeur de l'auteur, avec l'écart signalé. | 2027-01-01 |
 | geometrie-q07 — Quelles pièces reculer pour laisser un jeu entre le corps, qui tourne, et ses voisines fixes ? | Les pièces fixes : corolle et bouclier d'eau reculés de 200 m, glace avancée de 150 m ; le corps garde ses 10 000 m. | 2027-01-01 |
 | geometrie-q08 — Le trait des fonds, sur le plan de l'auteur, est-il la face côté espace ou la face côté habitants de leur paroi de 46 m ? | Face côté espace : la paroi s'épaissit vers les habitants. | 2027-01-01 |
+| geometrie-q09 — Quelle longueur hors tout dessiner ? | 25 000 m, comme dessiné ; les 18 000 m restent affichés comme valeur de l'auteur, avec l'écart. | 2027-01-01 |
 | paroi-q07 — Faut-il montrer dans l'application les bourrelets de la coque, larges de 4,5 m, ou un simple cylindre noir ? | Matière striée de loin, vrais bourrelets de près. | 2027-01-01 |
+| paroi-q09 — Quel empilement montrer dans la vue éclatée de la paroi sous l'océan ? | 4-2-4 avec deux bandes d'un toron d'épaisseur, 50 m en tout. | 2027-01-01 |
 | sol-q03 — Comment fermer le pavage sur le tour, qui ferait 43,6 colonnes d'hexagones ? | Un pavage propre à chaque compartiment, calé sur la carte de 2020, raccords cachés par les reliefs. | 2027-01-01 |
 | sol-q04 — Faut-il dessiner 21 îlots mobiles, comme dans le texte, ou les 11 de la carte de 2020 ? | 21 îlots, comme dans le texte ; positions manquantes complétées par la carte de 2008. | 2027-01-01 |
 | sol-q06 — Le relief de l'est se place-t-il à 116°, comme sur la carte de 2020, ou à 120°, comme dans le texte ? | À 120° : trois compartiments égaux, carte décalée de 2° vers l'est dans le compartiment humide et le tempéré. | 2027-01-01 |
 | sol-q07 — Comment le fleuve, les cabines et l'océan franchissent-ils les reliefs ? | Voûtes de 60 m sur 40 pour le fleuve et les cabines ; l'océan communique sous les plates-formes ; la ville et les îlots restent dans leur compartiment. | 2027-01-01 |
+| sol-q08 — En attendant l'auteur, de quel côté du vaisseau placer le sud de la carte ? | Côté corolle. | 2027-01-01 |
 | climat-q05 — Faut-il appliquer à la lettre le profil d'éclairement du schéma, qui tombe à zéro à la tente froide ? | Profil exact dans le calque de données, adouci dans le rendu. | 2027-01-01 |
 | climat-q06 — Comment montrer l'aube et le soir, avec un soleil qui ne bouge pas ? | Variation d'intensité et de couleur, lumière plus rouge le matin et le soir. | 2027-01-01 |
 | propulsion-q07 — Faut-il dessiner les pétales avec le grand côté coté (3900 m, vides qui se resserrent vers le bord) ou comme sur la vue de profil et les rendus (environ 2800 m, vides qui s'élargissent) ? | 3900 m, comme coté. | 2027-01-01 |
 | propulsion-q08 — Quel aspect donner à la corolle allumée : blanc éblouissant comme sur les rendus de 2008, ou rouge comme sur les schémas ? | Blanche en vue réaliste, rouge dans les vues schématiques. | 2027-01-01 |
+| propulsion-q09 — Où dessiner le palier ? | Au centre du corps, comme dessiné ; l'objection de 2013 est expliquée dans la fiche. | 2027-01-01 |
+| propulsion-q10 — Comment animer le passage de la corolle à la proue ? | Comme un parapluie qui se retourne : les pétales glissent le long du corps en pivotant. | 2027-01-01 |
 | carburant-q05 — Pendant l'accélération, la glace est-elle prélevée d'abord dans le creux du corps ou sur la face avant ? | La face avant recule d'abord, le creux se vide ensuite. | 2027-01-01 |
 | energie-q06 — Faut-il proposer une vue infrarouge de l'arche, en fausses couleurs ? | Oui, une vue infrarouge parmi les calques de données. | 2027-01-01 |
+| energie-q07 — Quelle température de surface montrer dans la vue infrarouge et le simulateur ? | 52 °C, valeur recalculée ; les 15 °C restent cités comme la valeur de l'auteur. | 2027-01-01 |
 | protection-q06 — Faut-il dessiner le canon électromagnétique ? | En option, affichable ou non, marqué « envisagé ». | 2027-01-01 |
 | protection-q07 — Combien de paraboles radar dessiner sur le bouclier carburant, et où ? | 12 paraboles de 200 m sur la face avant du bouclier de glace, marquées comme un choix du projet. | 2027-01-01 |
 | construction-q07 — Quel calendrier l'application anime-t-elle pour la phase de croissance ? | 500 ans, avec la courbe proposée, affichée comme un choix du projet. | 2027-01-01 |
 | mission-q01 — Quel voyage l'application doit-elle montrer : Epsilon Eridani, seul profil calculé, ou Proxima, destination que l'auteur juge aujourd'hui la plus probable ? | Les deux, au choix du visiteur. Le profil vers Proxima est recalculé par le projet et marqué « déduit ». | 2027-01-01 |
 | mission-q06 — Vers Proxima, faut-il garder un voyage sans phase B, comme l'auteur, ou couper les moteurs un temps, ce qui serait à la fois plus court et plus économe ? | Avec un vol libre, en quatre phases comme vers Epsilon Eridani : 937 ans, dont environ 335 moteurs éteints. Choix du projet, à dire comme tel ; l'auteur n'a pas de vol libre vers Proxima. | 2027-01-01 |
+| mission-q07 — Faut-il garder le voyage vers Proxima, dont la poussée dépasse de 47 % celle du voyage vers Epsilon Eridani ? | On le garde ; le vaisseau a les haubans les plus épais, 3,2 m, pour les deux voyages. | 2027-01-01 |
 | arrivee-q04 — Quel système et quelle planète l'application montre-t-elle à l'arrivée ? | Les deux, au choix du visiteur (même décision que mission-q01). | 2027-01-01 |
 | arrivee-q05 — L'installation au sol (stations, membranes, ville préfabriquée) entre-t-elle dans l'application ? | Texte seulement. | 2027-01-01 |
 | variantes-q03 — L'application doit-elle montrer une variante, et laquelle ? | Aucune variante montrée ; un texte suffit. | 2027-01-01 |

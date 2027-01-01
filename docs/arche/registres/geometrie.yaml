@@ -182,6 +182,14 @@ questions:
     options: ["face côté espace", "face côté habitants"]
     reponse: "Face côté espace : la paroi s'épaissit vers les habitants."
     date_reponse: "2027-01-01"
+  - id: geometrie-q09
+    question: "Quelle longueur hors tout dessiner ?"
+    elements: [arche, mat]
+    pourquoi: "L'auteur écrit 18 000 m et en dessine 25 000 (geometrie-c01, geometrie-q01)."
+    pour: projet
+    options: ["25 000 m, comme dessiné", "24 000 m, deux mâts de 12 km"]
+    reponse: "25 000 m, comme dessiné ; les 18 000 m restent affichés comme valeur de l'auteur, avec l'écart."
+    date_reponse: "2027-01-01"
 lacunes:
   - id: geometrie-l01
     manque: Le profil des fonds rentrants n'a aucune cote intermédiaire. L'auteur en nomme la loi, chaînette en 2006 puis corde à sauter en 2013 et 2019, sans en donner les paramètres.

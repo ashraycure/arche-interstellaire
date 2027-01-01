@@ -239,6 +239,14 @@ questions:
     pour: auteur
     options: ["plusieurs souches mêlées, comme en 2007", "un seul clone, comme écrit en 2014"]
     sources: [t10503624-024, t40103934-011]
+  - id: paroi-q09
+    question: "Quel empilement montrer dans la vue éclatée de la paroi sous l'océan ?"
+    elements: [paroi_perimetrique, toron]
+    pourquoi: "Les textes donnent dix rangs en 4-2-4 et deux bandes en travers ; le dernier dessin, de 2017, n'a pas de bande (paroi-c02, paroi-c03)."
+    pour: projet
+    options: ["4-2-4 avec deux bandes", "torons en bout seulement, comme en 2017"]
+    reponse: "4-2-4 avec deux bandes d'un toron d'épaisseur, 50 m en tout."
+    date_reponse: "2027-01-01"
 lacunes:
   - id: paroi-l01
     manque: Rien ne dit ce qui sépare l'eau salée de l'océan de la première couche de torons. Les vieux schémas dessinent une fine couche grise sans légende, les coupes récentes rien.

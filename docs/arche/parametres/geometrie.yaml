@@ -635,7 +635,7 @@ parametres:
     date: "2020-01"
     sources: [t58487733-032, fs-5744623-012, fs-1797770-027, fs-3737252-116]
     visuel: true
-    note: "Les coupes de 2008, 2011, 2016 et 2020 portent toutes une flèche antihoraire, sans dire de quel bout on regarde ; la vue de trois quarts et un récit appuient la vue de poupe. À confirmer par l'auteur (geometrie-q02) : une erreur mettrait la carte du sol en miroir."
+    note: "Les coupes de 2008, 2011, 2016 et 2020 portent toutes une flèche antihoraire, sans dire de quel bout on regarde ; la vue de trois quarts et un récit appuient la vue de poupe. À confirmer par l'auteur (geometrie-q02) : le sol avance vers l'est dans tous les cas ; si l'on regardait de la proue, c'est le nord de la carte qui serait du côté de la corolle."
     calcul: "Sur la section de t58487733-01.png, la flèche de rotation est antihoraire ; du secteur sec au secteur humide en passant par le voile de 0°, donc d'ouest en est, on tourne aussi dans le sens antihoraire."
   - id: corps.moment_inertie
     nom: "moment d'inertie du corps"

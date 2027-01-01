@@ -1063,6 +1063,30 @@ parametres:
     note: "Cinq tubes sur douze suffiraient donc à la poussée actuelle."
     historique:
       - {valeur: 6.5, unite: "GN", date: "2013-03", sources: [t33552735-018, sp-1173-017], note: "poussée de 8 Mt"}
+  - id: mat.poussee_par_poutre_proxima
+    nom: "poussée portée par chaque tube dans le voyage vers Proxima, au plus fort"
+    element: "mat"
+    valeur: 2.83
+    unite: "GN"
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-045, t33552735-017]
+    condition: "A1, voyage vers Proxima"
+    formule: "{proxima.poussee_a1} / {mat.nombre_poutres}"
+    note: "Un tube supporte 4,7 GN avant de flamber (mat.resistance_poutre) : la marge est de 1,7, contre 2,4 vers Epsilon Eridani. Huit tubes sur douze suffiraient. Vérification statique seulement."
+  - id: cables.haubans_corolle_diametre_proxima
+    nom: "diamètre de chaque faisceau de haubans de la corolle pour le voyage vers Proxima"
+    element: "cables"
+    valeur: 3.2
+    unite: "m"
+    confiance: deduit
+    etat: actuel
+    date: "2026-05"
+    sources: [t74653641-045]
+    condition: "voyage vers Proxima"
+    formule: "{cables.haubans_corolle_diametre} * sqrt({proxima.poussee_a1} / {moteur.poussee_a1})"
+    note: "À contrainte égale, la section suit la poussée. Un vaisseau prévu pour les deux voyages prendrait cette valeur."
   - id: mat.colliers
     nom: "maintien des douze tubes"
     element: "mat"

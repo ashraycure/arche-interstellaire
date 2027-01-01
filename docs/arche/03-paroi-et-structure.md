@@ -53,7 +53,7 @@ L'auteur a donné les éléments de cet empilement en plusieurs fois, et ils ne 
 - **Deux bandes de torons radiaux**, de 8 m chacune, qui portent le total à « plus de 50 m » [S paroi_perimetrique.epaisseur_bande_radiale, sp-1316-054].
 - **Une épaisseur de 50 m**, répétée de 2013 à 2022 sans parler de ces bandes [S t34646183-001, t41618608-010, t66225992-002].
 
-Avec deux bandes de 8 m, l'empilement réel ferait 58 m. Pour tenir dans 50 m, le projet donne à chaque bande l'épaisseur d'un seul toron, comme l'auteur la dessine sur sa coupe de 2011 [E paroi-c02].
+Avec deux bandes de 8 m, l'empilement réel ferait 58 m. Pour tenir dans 50 m, le projet donne à chaque bande l'épaisseur d'un seul toron, comme l'auteur la dessine sur sa coupe de 2011 [E paroi-q09, paroi-c02].
 
 Les dessins ne tranchent pas l'ordre des couches [E paroi-c03]. Tous ne montrent pas la même chose :
 

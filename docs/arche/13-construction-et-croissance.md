@@ -192,6 +192,8 @@ Entre ces cages, où chaque espèce vit isolée, et la nature libre du corps, l'
 
 ### Des parois qui s'étirent
 
+La paroi ne pousse pas sur un échafaudage à la taille de l'arche adulte. C'était la première idée de l'auteur : un anneau de croissance du diamètre final, où la paroi aurait poussé mètre par mètre [S fs-490833-007, fs-490833-008, fs-490833-009]. Il l'abandonne en janvier 2006 pour une arche d'abord minuscule, qui grandit dans toutes ses dimensions [S fs-490833-005]. Aujourd'hui, seul le Moyeu est bâti d'avance à sa taille définitive ; le squelette de carbone de la paroi, lui, s'écarte avec elle.
+
 Les parois sont faites de **torons**, d'épaisses cordes vivantes tendues entre des pièces de carbone appelées peignes (voir [Paroi et structure](03-paroi-et-structure.md)). Au départ, les peignes sont serrés les uns contre les autres, et le diamètre est tout petit. Les torons s'allongent, les peignes s'écartent, le diamètre augmente [S croissance.agrandissement]. L'auteur prévient que « c'est un peu plus complexe que cela ». La largeur, elle, est fixée une fois les parois tissées ensemble [S cs-111968-040].
 
 Chaque fibre pousse à l'inverse d'un arbre : ses couches s'ajoutent vers l'extérieur, à partir d'un canal central [S t50363106-003, t50363106-004]. Dans la simulation de 2016, le canal s'élargit d'abord, puis la paroi s'épaissit, puis la fibre s'allonge, et tout s'arrête [S croissance.etapes_fibre].

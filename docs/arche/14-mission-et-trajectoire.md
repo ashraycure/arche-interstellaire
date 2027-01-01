@@ -226,7 +226,7 @@ L'énergie suit donc le carré de la vitesse. À puissance égale, elle se lit d
 
 On pourrait aussi garder le jet du premier voyage et n'emporter que 202 Gt de glace. Les moteurs dépenseraient alors 10 % de plus, pour 972 ans de trajet [D proxima.masse_glace_depart].
 
-Ce réglage a une contrepartie : en A1, la poussée dépasse de 47 % celle du voyage vers Epsilon Eridani [D proxima.poussee_a1]. Le mât et les haubans devraient la supporter.
+Ce réglage a une contrepartie : en A1, la poussée dépasse de 47 % celle du voyage vers Epsilon Eridani [D proxima.poussee_a1]. Le mât la supporterait : chaque tube porterait 2,8 GN pour 4,7 avant de flamber, une marge de 1,7 au lieu de 2,4 [D mat.poussee_par_poutre_proxima, mat.resistance_poutre]. Les haubans de la corolle devraient passer de 2,6 à 3,2 m de diamètre [D cables.haubans_corolle_diametre_proxima].
 
 ### Comparaison avec l'auteur
 

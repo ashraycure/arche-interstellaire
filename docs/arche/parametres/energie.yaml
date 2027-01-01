@@ -416,6 +416,16 @@ parametres:
     formule: "({corps.puissance_rayonnee} / (sigma * {evacuation_chaleur.surface_ciel}))**0.25"
     condition: "200 GW, cylindre seul, émissivité 1"
     note: "Contre 15 °C annoncés : l'écart est dans energie-c02."
+  - id: evacuation_chaleur.temperature_affichee
+    nom: "température du corps montrée par la vue infrarouge et le simulateur"
+    element: evacuation_chaleur
+    valeur: 52
+    unite: "°C"
+    confiance: extrapole
+    etat: actuel
+    visuel: true
+    formule: "({corps.puissance_rayonnee} / (sigma * {evacuation_chaleur.surface_ciel}))**0.25"
+    note: "Choix du responsable du projet (energie-q07) : valeur pour laquelle le cylindre seul rayonne 200 GW. L'auteur écrit 15 °C. Une coque à 52 °C, plus chaude que l'intérieur, suppose des pompes à chaleur, que l'auteur ne décrit pas."
   - id: evacuation_chaleur.puissance_cylindre_15
     nom: "chaleur rayonnée par le cylindre seul à 15 °C"
     element: evacuation_chaleur
