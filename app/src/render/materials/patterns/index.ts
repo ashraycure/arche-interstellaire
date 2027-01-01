@@ -5,6 +5,9 @@ import { grating } from './grating.ts';
 import { hexagons } from './hexagons.ts';
 import { incandescent } from './incandescent.ts';
 import { net } from './net.ts';
+import { hexJoints } from './hex-joints.ts';
+import { ice } from './ice.ts';
+import { panels } from './panels.ts';
 import { ridges } from './ridges.ts';
 import { veil } from './veil.ts';
 import { strands } from './strands.ts';
@@ -15,6 +18,9 @@ export const PATTERNS: readonly AnyPattern[] = [
   hexagons,
   incandescent,
   net,
+  hexJoints,
+  ice,
+  panels,
   ridges,
   veil,
   strands,

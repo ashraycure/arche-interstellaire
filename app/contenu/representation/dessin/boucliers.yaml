@@ -1,0 +1,33 @@
+# Choix de dessin de la glace, du bouclier d'eau et de la proue. Raisons : docs/projet/briefs/2.4-pieces/choix-boucliers.md.
+
+# Face avant de la glace : une carrière. La taille des hexagones, des joints et des blocs est dans la matière « ice ».
+gradins: 3                     # niveaux de taille, d'un bloc de haut en tout
+part_en_taille: 0.25           # part des hexagones dont une moitié des blocs est déjà enlevée
+
+# Mains courantes de la banquise : l'auteur les dit repositionnables ; leurs cotes sont d'usage.
+main_courante_hauteur: 1.1     # m
+main_courante_diametre: 0.06   # m
+main_courante_retrait: 1.5     # m, du bord du gradin
+main_courante_poteaux: 5       # m, d'un poteau au suivant
+
+# Haubans de proue, d'après le plan de septembre 2015 : rayons d'attache, en part du rayon de la face avant.
+haubans_proue_cercles: 6       # 1 : tous les câbles au bord, comme le dit la documentation
+haubans_proue_cercle_1: 1
+haubans_proue_cercle_2: 0.89
+haubans_proue_cercle_3: 0.79
+haubans_proue_cercle_4: 0.68
+haubans_proue_cercle_5: 0.52
+haubans_proue_cercle_6: 0.34
+haubans_proue_garde: 20        # m, entre un câble et un miroir ou son foyer
+
+# Télescopes et radars
+miroir_degagement: 40          # m, sous le miroir, au-dessus du plus haut gradin : il faut prélever la glace dessous
+miroir_barre: 0.005            # diamètre des barres du foyer, en part de celui du miroir
+miroir_pied: 0.016             # de même, des pieds
+miroir_recepteur: 0.05         # de même, du récepteur placé au foyer
+miroir_coque: 0.012            # épaisseur de la coque du miroir, en part de son diamètre
+
+# Bouclier d'eau
+fente_largeur: 10              # m ; les haubans de la corolle y passent
+couronne_caissons: 16          # caissons dans la hauteur d'une couronne ; leur nombre sur le tour change de l'une à l'autre
+nervure_rayon: 1.5             # m ; bourrelet des bords, des fentes et des douze secteurs

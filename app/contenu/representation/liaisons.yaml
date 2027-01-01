@@ -16,6 +16,9 @@ liaisons:
   petale.decalage_angulaire: "pi / {corolle.nombre_petales}"
   # Le Moyeu garde son vide de 50 m dans le col, quand l'évidement où il est logé change
   moyeu.rayon_exterieur: "{moyeu.diametre_evidement} / 2 - 50"
+  # Un télescope par secteur de symétrie, et un radar entre deux télescopes
+  proue.telescopes_nombre: "{arche.symetrie}"
+  radar.nombre_dessine: "{proue.telescopes_nombre}"
   # Ce qui dépasse aux deux bouts garde sa distance à la face du corps
   arche.position_pointe_poupe: "-({corps.longueur} / 2 + 7400)"
   arche.position_cone_arriere: "-({corps.longueur} / 2 + 7000)"

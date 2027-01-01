@@ -45,7 +45,7 @@ describe('le balayage voit une faute introduite', () => {
     expect(faultsWith({ 'corolle.nombre_petales': 24 })).toContain('traversee petal-slab + petal-slab');
     expect(faultsWith({ 'moyeu.rayon_interieur': 110 })).toContain('traversee hub + mast');
   });
-  it('une pièce enfermée dans le corps', () => expect(faultsWith({ 'bouclier_carburant.longueur_logee': 4200 })).toContain('traversee corps + ice-shield'));
+  it('une pièce enfermée dans le corps', () => expect(faultsWith({ 'bouclier_carburant.rayon_petit_bout': 2500 })).toContain('traversee corps + ice-shield'));
   it('une pièce hors du cône d\'ombre', () => expect(faultsWith({ 'arche.rayon_bord_jupe': 7600 })).toContain('cone_ombre skirt'));
   it('une matière dont la masse volumique change', () => expect(faultsWith({ 'proue.sphere_rayon': 90 })).toContain('masse_volumique sphère des métaux'));
   it('un nombre de pièces que d\'autres ne suivent pas', () => expect(faultsWith({ 'cables.haubans_corolle_nombre': 11 }).some((f) => f === 'cable_libre corolla-stays' || f === 'traversee corolla-stays + petal-cells')).toBe(true));

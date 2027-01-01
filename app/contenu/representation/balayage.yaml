@@ -41,7 +41,6 @@ constructions:
   - {piece: petal-links, avec: [petal-slab, petal-net, corolla-stays], raison: "liens noués au câble de rive, aux attaches des haubans"}
   - {piece: petal-net, avec: [petal-slab, petal-cells], raison: "le filet porte les hexagones, et son bord est pris dans le câble de rive"}
   - {piece: ice-stays, avec: [ice-stays, metal-sphere, ice-shield], raison: "haubans noués dans la sphère et au bord de la face avant de la glace"}
-  - {piece: telescopes, avec: [ice-shield], raison: "miroirs posés sur la glace"}
   - {piece: lander-moorings, avec: [mast, mast-landers], raison: "tunnel et bras, du tube du mât au dos du vaisseau"}
   - {piece: mast-airlocks, avec: [mast], raison: "bourrelet posé sur le tube"}
   - {piece: emitter, avec: [corolla-stays, emitter-arms], raison: "socle pris dans le nœud des haubans, et tenu par ses bras"}
@@ -52,6 +51,12 @@ constructions:
   - {piece: quay-rails, avec: [quay-rails], raison: "lisses et montants"}
   - {piece: service-lights, avec: [shuttle-station, line-gantries], raison: "feux posés sur ce qu'ils éclairent"}
   - {piece: service-shuttle-frames, avec: [service-shuttle-shells], raison: "une seule navette, en deux matières"}
+  - {piece: telescopes, avec: [telescope-frames], raison: "le miroir est au ras de sa coque"}
+  - {piece: radars, avec: [radar-frames], raison: "de même"}
+  - {piece: ice-benches, avec: [ice-shield, ice-stays, telescope-frames, radar-frames], raison: "gradins posés sur la face ; câbles et pieds les traversent jusqu'à elle"}
+  - {piece: telescope-frames, avec: [ice-shield], raison: "pieds ancrés dans la glace"}
+  - {piece: radar-frames, avec: [ice-shield], raison: "de même"}
+  - {piece: water-shield-ribs, avec: [water-shield-ribs, rear-cone, skirt, water-shield-back], raison: "nervures qui bordent les deux faces du bouclier d'eau"}
   # Dedans
   - {piece: inner-sun, avec: [column-air], raison: "le soleil entoure la colonne"}
   - {piece: sky-veil, avec: [ocean, borders, relief-0, relief-1, relief-2, climate-veils, cold-tent], raison: "chacun entre un peu dans la face du fond, pour ne pas laisser de jour"}

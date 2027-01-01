@@ -184,7 +184,7 @@ Après tout changement : `node outils/vues-rendu.mjs --dossier <dossier> --piece
 | `liaisons` : quais, navettes, station, émetteur | `links.ts` | `links.ts` | |
 | `propulsion` : corolle, moteurs, haubans | `propulsion.ts` | `propulsion.ts` | `src/model/petal-paving.ts`, `patterns/hexagons.ts` |
 | `mat` : mât, palier, sphère des métaux | `mast.ts` | `mast.ts` | |
-| `boucliers` : glace et ses câbles, bouclier d'eau, télescopes, radars | `shields.ts` | `shields.ts` | `src/model/ice.ts` |
+| `boucliers` : glace et ses câbles, bouclier d'eau, télescopes, radars | `shields.ts` | `shields.ts` | `src/model/ice.ts`, `ice-benches.ts`, `water-shield.ts`, `patterns/ice.ts`, `hex-grid.ts`, `hex-joints.ts`, `panels.ts`, `light-noise.ts` |
 | `ciel` : étoiles, lumière du dehors | | `sky.ts` | `src/model/sky.ts`, `exterior-light.ts`, `corolla-glow.ts`, `contenu/etoiles/`, `src/render/stars.ts`, `materials/stars.ts`, `materials/exterior-light.ts`, `contenu/representation/lumiere.yaml` |
 | `monde-interieur`, région de l'axe comprise | `world.ts`, `axis.ts` | `interior.ts` | |
 
