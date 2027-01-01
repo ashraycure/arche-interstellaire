@@ -318,7 +318,7 @@ Le mouvement exact n'est décrit nulle part. Le projet retient celui d'un parapl
 4. Les autres pétales suivent, par paires opposées, pour garder l'équilibre.
 5. Le bouclier d'eau, puis les blocs de glace, changent de bout. Les haubans se tendent et les moteurs s'allument vers l'étoile cible.
 
-**Un point reste ouvert.** Le pivot de 120° ne suffit pas : à lui seul, il laisse la face des moteurs tournée vers l'arrière, et le pétale traverserait la jupe du bouclier d'eau. La maquette ajoute provisoirement un demi-tour de chaque pétale sur sa longueur et vide le bouclier pendant le passage ; le choix n'est pas fait [E propulsion-q11]. En 2006, l'auteur écrivait que les panneaux de la corolle peuvent « pivoter sur leur axe radial » avant de basculer vers l'avant [S t7640805-121, t7640805-122].
+**Le pivot de 120° ne suffit pas** : à lui seul, il laisse la face des moteurs tournée vers l'arrière, et le pétale traverserait la jupe du bouclier d'eau. Le projet ajoute donc un demi-tour de chaque pétale sur sa longueur, quand il est presque perpendiculaire à l'axe, et vide le bouclier d'eau pendant le passage [E propulsion-q11]. C'est un choix de représentation du projet. En 2006, l'auteur écrivait que les panneaux de la corolle peuvent « pivoter sur leur axe radial » avant de basculer vers l'avant [S t7640805-121, t7640805-122].
 
 Pendant le freinage, la proue n'a plus de bouclier de glace. Le flux de plasma qu'elle émet vers l'avant protège un peu la corolle [S fs-3930704-008]. À l'arrivée, l'arche doit pouvoir vivre sans corolle [S sp-867-033].
 
@@ -351,7 +351,7 @@ Pendant le freinage, la proue n'a plus de bouclier de glace. Le flux de plasma q
 | Place du palier par rapport au centre de gravité | [question propulsion-q04](vues/questions.md) |
 | Débattement réel du mât | [question propulsion-q05](vues/questions.md) |
 | Bascule d'un bloc ou démontage | [question propulsion-q03](vues/questions.md) |
-| Retournement des moteurs et passage de la jupe pendant la bascule | [question propulsion-q11](vues/questions.md) |
+| Retournement des moteurs et passage de la jupe pendant la bascule : choix du projet, à confirmer par l'auteur | [question propulsion-q11](vues/questions.md) |
 | Tracé des haubans et passage dans le bouclier d'eau | [lacune propulsion-l01](vues/lacunes.md) |
 | Raccord des tubes à la pointe et au palier | [lacune propulsion-l04](vues/lacunes.md) |
 | Cotes de la cage et des brides | [lacune propulsion-l08](vues/lacunes.md) |

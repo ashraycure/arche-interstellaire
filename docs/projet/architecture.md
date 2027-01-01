@@ -298,7 +298,7 @@ Réserves : l'océan et la végétation n'ont pas été essayés. La végétatio
 
 - **Changer une cote.** La compilation refuse une documentation incohérente : si l'on change une cote dont d'autres valeurs découlent par formule, elle nomme les valeurs à mettre à jour. C'est la règle de la documentation elle-même (`outils/documentation/LISEZMOI.md`). Le simulateur, lui, recalcule en mémoire sans toucher aux fichiers.
 - **Liaisons de représentation.** Quelques cotes sans formule dans la documentation suivent une autre cote quand le simulateur la change (par exemple le rayon d'attache de la corolle suit celui du corps). Ces liaisons sont des choix du projet ; elles vivent dans `app/contenu/representation/liaisons.yaml` et ne servent qu'au recalcul.
-- **Passage de la corolle à la proue.** Le pivot de 120° décrit par la documentation laisse la face des moteurs tournée vers l'arrière. La maquette y ajoute un demi-tour de chaque pétale sur sa longueur, et vide le bouclier d'eau pendant le passage. Point ouvert, soumis au responsable du projet.
+- **Passage de la corolle à la proue.** Le pivot de 120° décrit par la documentation laisse la face des moteurs tournée vers l'arrière. La maquette y ajoute un demi-tour de chaque pétale sur sa longueur, et vide le bouclier d'eau pendant le passage. Choix de représentation arrêté par le responsable du projet (D87, registre `propulsion-q11`).
 
 ### 12.3 Mesure de la maquette
 

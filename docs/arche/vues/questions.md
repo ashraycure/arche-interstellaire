@@ -265,20 +265,6 @@ Perpendiculaires au pétale, les jets partiraient à 60° de l'axe et la moitié
 
 Sources : t42071033-063, sp-686-022
 
-### propulsion-q11 (pour le projet)
-
-**Pendant le passage de la corolle à la proue, comment les moteurs se retrouvent-ils tournés vers l'avant, et comment les pétales franchissent-ils la jupe du bouclier d'eau ?**
-
-Le pivot de 120° autour du petit bord (propulsion-q10) met chaque pétale à sa place, mais pas dans le bon sens. En poupe, la face des moteurs regarde vers l'arrière et vers l'axe ; après le pivot, elle regarde encore vers l'arrière, et vers l'extérieur. La position voulue est l'image de la première dans un miroir, ce qu'aucun pivot dans ce plan ne donne. De plus, la jupe, à 60° de l'axe, est sur le chemin du pétale, qui balaie tous les angles de 30° à 150°. La maquette fait provisoirement tourner chaque pétale d'un demi-tour sur sa longueur, quand il est presque perpendiculaire à l'axe, et vide le bouclier d'eau pendant le passage. En 2006, l'auteur écrivait que les panneaux de la corolle « peuvent pivoter sur leur axe radial », puis basculer « en position symétrique vers l'avant » : le projet y lit ce demi-tour, sans certitude, car la corolle a changé depuis. Le même point est à lui demander avec propulsion-q03.
-
-- demi-tour de chaque pétale sur sa longueur, comme dans la maquette
-- pétale sans demi-tour, chaque moteur retourné dans sa maille du filet
-- moteurs démontés puis remontés face vers l'avant ; le schéma de 2015 à 2026 parle de démontage, sans dire la face
-- pour la jupe : bouclier d'eau vidé pendant le passage, comme dans la maquette
-- pour la jupe : pétales d'abord reculés derrière elle, puis passés au-delà de ses 7230 m de rayon
-
-Sources : t49830828-006, t7640805-121, t7640805-122, t74653641-078, t55774363-046
-
 ## Carburant, fusion et bilan de masse
 
 ### carburant-q01 (pour l'auteur)
@@ -715,6 +701,7 @@ Choix de représentation du projet, faute d'indication de l'auteur. Ils ne l'eng
 | propulsion-q08 — Quel aspect donner à la corolle allumée : blanc éblouissant comme sur les rendus de 2008, ou rouge comme sur les schémas ? | Blanche en vue réaliste, rouge dans les vues schématiques. | 2027-01-01 |
 | propulsion-q09 — Où dessiner le palier ? | Au centre du corps, comme dessiné ; l'objection de 2013 est expliquée dans la fiche. | 2027-01-01 |
 | propulsion-q10 — Comment animer le passage de la corolle à la proue ? | Comme un parapluie qui se retourne : les pétales glissent le long du corps en pivotant. | 2027-01-01 |
+| propulsion-q11 — Pendant le passage de la corolle à la proue, comment les moteurs se retrouvent-ils tournés vers l'avant, et comment les pétales franchissent-ils la jupe du bouclier d'eau ? | Demi-tour de chaque pétale sur sa longueur, et bouclier d'eau vidé pendant le passage, comme dans la maquette. | 2027-01-01 |
 | carburant-q05 — Pendant l'accélération, la glace est-elle prélevée d'abord dans le creux du corps ou sur la face avant ? | La face avant recule d'abord, le creux se vide ensuite. | 2027-01-01 |
 | energie-q06 — Faut-il proposer une vue infrarouge de l'arche, en fausses couleurs ? | Oui, une vue infrarouge parmi les calques de données. | 2027-01-01 |
 | energie-q07 — Quelle température de surface montrer dans la vue infrarouge et le simulateur ? | 15 °C, valeur de l'auteur, avec l'écart affiché : 78 GW manquent si seul le cylindre rayonne. Les 52 °C, d'abord retenus, sont abandonnés le même jour. | 2027-01-01 |
